@@ -232,39 +232,38 @@ struct ProgressTabView: View {
         return WrappedPresentation(report: report, units: .current(), mode: .reopened)
     }
 
-    /// The range picker and what sits under it: arrows for a rolling window,
-    /// the chosen dates for Custom.
-    @ViewBuilder
+    /// The range picker and the dates it stands for, as one group: arrows for a rolling
+    /// window, the chosen dates for Custom.
     private var rangeControls: some View {
-        Picker("Time Range", selection: rangeSelection) {
-            ForEach(TimeRange.allCases, id: \.self) { range in
-                Text(range.title).tag(ProgressRangeOption.preset(range))
+        VStack(spacing: 0) {
+            Picker("Time Range", selection: rangeSelection) {
+                ForEach(TimeRange.allCases, id: \.self) { range in
+                    Text(range.title).tag(ProgressRangeOption.preset(range))
+                }
+                // A calendar instead of its name, so seven segments still fit a
+                // small phone in every language.
+                Image(systemName: "calendar")
+                    .accessibilityLabel(Text("Custom Range", comment: "Progress: the range whose start and end dates the user picks."))
+                    .tag(ProgressRangeOption.custom)
             }
-            // A calendar instead of its name, so seven segments still fit a
-            // small phone in every language.
-            Image(systemName: "calendar")
-                .accessibilityLabel(Text("Custom Range", comment: "Progress: the range whose start and end dates the user picks."))
-                .tag(ProgressRangeOption.custom)
-        }
-        .pickerStyle(.segmented)
-        .tint(AppColors.calorie)
-        .padding(.horizontal)
+            .pickerStyle(.segmented)
+            .tint(AppColors.calorie)
 
-        if usesCustomRange {
-            ProgressCustomRangeBar(
-                label: TimeRange.periodLabel(for: dateRange),
-                onEdit: { showCustomRange = true }
-            )
-            .padding(.horizontal)
-        } else if timeRange.supportsPeriodNavigation {
-            ProgressPeriodNavigator(
-                label: TimeRange.periodLabel(for: dateRange),
-                canGoForward: periodOffset > 0,
-                onPrevious: { periodOffset += 1 },
-                onNext: { periodOffset = max(0, periodOffset - 1) }
-            )
-            .padding(.horizontal)
+            if usesCustomRange {
+                ProgressCustomRangeBar(
+                    label: TimeRange.periodLabel(for: dateRange),
+                    onEdit: { showCustomRange = true }
+                )
+            } else if timeRange.supportsPeriodNavigation {
+                ProgressPeriodNavigator(
+                    label: TimeRange.periodLabel(for: dateRange),
+                    canGoForward: periodOffset > 0,
+                    onPrevious: { periodOffset += 1 },
+                    onNext: { periodOffset = max(0, periodOffset - 1) }
+                )
+            }
         }
+        .padding(.horizontal)
     }
 
     var body: some View {
@@ -275,11 +274,22 @@ struct ProgressTabView: View {
                 .padding(.horizontal)
                 .padding(.top, 10)
                 .padding(.bottom, 4)
+                // What scrolls under the switch fades out instead of ending in a hard line.
+                .overlay(alignment: .bottom) {
+                    LinearGradient(
+                        colors: [AppColors.appBackground, AppColors.appBackground.opacity(0)],
+                        startPoint: .top, endPoint: .bottom
+                    )
+                    .frame(height: 16)
+                    .offset(y: 16)
+                    .allowsHitTesting(false)
+                }
+                .zIndex(1)
 
                 if progressOverviewMode == .myProgress {
                     ScrollViewReader { scroller in
                     ScrollView {
-                        VStack(spacing: 18) {
+                        VStack(spacing: AppLayout.cardSpacing) {
                     if showsWrappedBanner {
                         WrappedBanner(action: openWrapped, hide: { WrappedNotification.setHidden(true) }, isLoading: isOpeningWrapped)
                             .padding(.horizontal)
@@ -290,7 +300,6 @@ struct ProgressTabView: View {
                         metrics: availableProgressMetrics,
                         selection: $progressMetric
                     )
-                    .padding(.horizontal)
 
                     Group {
                         switch progressMetric {
@@ -332,30 +341,38 @@ struct ProgressTabView: View {
                         switch progressMetric {
                         case .weight:
                             if !weightStore.entries.isEmpty {
-                                WeightHistoryLink(
-                                    totalCount: weightStore.entries.count,
-                                    onTap: { showAllWeights = true }
-                                )
+                                ProgressHistoryLink(
+                                    title: String(localized: "Weight History"),
+                                    count: weightStore.entries.count,
+                                    systemImage: "list.bullet"
+                                ) { showAllWeights = true }
                             }
                         case .bodyFat:
                             if !bodyFatStore.entries.isEmpty {
-                                BodyFatHistoryLink(
-                                    totalCount: bodyFatStore.entries.count,
-                                    onTap: { showAllBodyFat = true }
-                                )
+                                ProgressHistoryLink(
+                                    title: String(localized: "Body Fat History"),
+                                    count: bodyFatStore.entries.count,
+                                    systemImage: "list.bullet"
+                                ) { showAllBodyFat = true }
                             }
                         case .workouts:
                             if !workoutCalorieSessions.isEmpty {
-                                WorkoutHistoryLink(
-                                    sessions: workoutCalorieSessions,
-                                    onTap: { showWorkoutHistory = true }
-                                )
+                                ProgressHistoryLink(
+                                    title: String(localized: "Workout History"),
+                                    count: workoutCalorieSessions.count,
+                                    systemImage: "flame.fill",
+                                    color: AppColors.energyBurn
+                                ) { showWorkoutHistory = true }
+                                .accessibilityHint("Opens workout calorie history")
                             }
                             if !importedHealthWorkouts.isEmpty {
-                                ImportedHealthWorkoutHistoryLink(
-                                    workouts: importedHealthWorkouts,
-                                    onTap: { showImportedHealthWorkoutHistory = true }
-                                )
+                                ProgressHistoryLink(
+                                    title: String(localized: "Apple Health Workouts"),
+                                    count: importedHealthWorkouts.count,
+                                    systemImage: "applewatch",
+                                    color: AppColors.energyBurn
+                                ) { showImportedHealthWorkoutHistory = true }
+                                .accessibilityHint("Opens imported Apple Health workout history")
                             }
                         case .steps:
                             EmptyView()
@@ -405,8 +422,8 @@ struct ProgressTabView: View {
 
                         if calorieFloor > 0 || calorieCeiling > 0 {
                             CalorieRangeSettings()
-                                .padding()
-                                .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16))
+                                .font(.system(.subheadline, design: .rounded))
+                                .appCard()
                                 .padding(.horizontal)
                                 .accessibilityIdentifier("progress.calorieRange")
                         }
@@ -449,24 +466,24 @@ struct ProgressTabView: View {
                     }
                 } else if progressOverviewMode == .health {
                     ScrollView {
-                        VStack(spacing: 18) {
+                        VStack(spacing: AppLayout.cardSpacing) {
                             if let healthAgeReport {
                                 HealthAgeCard(report: healthAgeReport)
                             } else if !showDietQualityScore, healthAgeUnavailable {
                                 // Nothing else is on this view, so say why it is empty.
                                 Text("Health age needs your age (18 or older), height and weight in your profile.", tableName: HealthInsightsText.table)
-                                    .font(.subheadline)
+                                    .font(.system(.subheadline, design: .rounded))
                                     .foregroundStyle(.secondary)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding()
-                                    .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16))
+                                    .appCard()
                                     .padding(.horizontal)
                             }
                             if showDietQualityScore {
                                 // The diet quality score is for the window chosen here.
-                                rangeControls
-
-                                DietQualitySection(dateRange: dateRange)
+                                VStack(spacing: 4) {
+                                    rangeControls
+                                    DietQualitySection(dateRange: dateRange)
+                                }
+                                .padding(.top, AppLayout.sectionSpacing - AppLayout.cardSpacing)
                             }
                         }
                         .padding(.vertical)

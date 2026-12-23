@@ -1,25 +1,5 @@
+import Charts
 import SwiftUI
-
-private struct ProgressCardStyle: ViewModifier {
-    let cornerRadius: CGFloat
-
-    func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        content
-            .background(AppColors.appCard)
-            .overlay {
-                shape.stroke(AppColors.calorie.opacity(0.09), lineWidth: 0.75)
-            }
-            .compositingGroup()
-            .clipShape(shape)
-    }
-}
-
-extension View {
-    func progressCardStyle(cornerRadius: CGFloat = 20) -> some View {
-        modifier(ProgressCardStyle(cornerRadius: cornerRadius))
-    }
-}
 
 // MARK: - Macro Averages Section
 
@@ -133,8 +113,7 @@ struct ProgressNutritionLoadingCard: View {
                 .foregroundStyle(.secondary)
             Spacer(minLength: 0)
         }
-        .padding()
-        .progressCardStyle()
+        .appCard()
         .accessibilityElement(children: .combine)
         .accessibilityLabel(LocalizedDisplayText.text("Loading nutrition…", polish: "Ładowanie wartości odżywczych…"))
     }
@@ -150,15 +129,13 @@ struct MacroAveragesSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Macro Averages")
-                .font(.system(.headline, design: .rounded, weight: .semibold))
+            AppCardHeader(title: String(localized: "Macro Averages"))
 
-            MacroProgressRow(label: "Protein", current: avgProtein, goal: proteinGoal, unit: "g", color: AppColors.protein, gradientColors: AppColors.proteinGradient)
-            MacroProgressRow(label: "Carbs", current: avgCarbs, goal: carbsGoal, unit: "g", color: AppColors.carbs, gradientColors: AppColors.carbsGradient)
-            MacroProgressRow(label: "Fat", current: avgFat, goal: fatGoal, unit: "g", color: AppColors.fat, gradientColors: AppColors.fatGradient)
+            MacroProgressRow(label: "Protein", current: avgProtein, goal: proteinGoal)
+            MacroProgressRow(label: "Carbs", current: avgCarbs, goal: carbsGoal)
+            MacroProgressRow(label: "Fat", current: avgFat, goal: fatGoal)
         }
-        .padding()
-        .progressCardStyle()
+        .appCard()
     }
 }
 
@@ -175,8 +152,7 @@ struct NutrientAveragesSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Nutrient Averages")
-                .font(.system(.headline, design: .rounded, weight: .semibold))
+            AppCardHeader(title: String(localized: "Nutrient Averages"))
 
             ForEach(items) { item in
                 MacroProgressRow(
@@ -184,14 +160,11 @@ struct NutrientAveragesSection: View {
                     current: item.current,
                     goal: item.goal,
                     unit: item.unit,
-                    color: AppColors.calorie,
-                    gradientColors: AppColors.calorieGradient,
                     localizeLabel: false
                 )
             }
         }
-        .padding()
-        .progressCardStyle()
+        .appCard()
     }
 }
 
@@ -200,122 +173,249 @@ struct MacroProgressRow: View {
     let current: Double
     let goal: Int
     var unit: String = "g"
-    let color: Color
-    let gradientColors: [Color]
     var localizeLabel: Bool = true
 
     private var progress: Double {
         goal > 0 ? min(current / Double(goal), 1.0) : 0
     }
 
-    private var valueText: String {
-        let amount = "\(MacroValueFormatter.string(current))\(unit)"
-        if goal > 0 {
-            return "\(amount) / \(goal)\(unit)"
-        }
-        return amount
+    /// How far past the goal, in Home's words; nil up to the goal.
+    private var overText: String? {
+        let over = current - Double(goal)
+        guard goal > 0, over >= 0.05 else { return nil }
+        return String(localized: "\(MacroValueFormatter.grouped(over))\(unit) over")
+    }
+
+    private var valueText: Text {
+        let amount = Text(verbatim: "\(MacroValueFormatter.display(current))\(unit)").fontWeight(.bold)
+        guard goal > 0 else { return amount }
+        return amount + Text(verbatim: " / \(goal)\(unit)").foregroundStyle(.secondary)
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text(localizeLabel ? LocalizedDisplayText.text(label) : label)
-                    .font(.system(.subheadline, design: .rounded, weight: .medium))
-                Spacer()
-                Text(valueText)
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                // A long name moves what's over below it, so neither is cut.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) { nameAndOver }
+                    VStack(alignment: .leading, spacing: 1) { nameAndOver }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                valueText
+                    .monospacedDigit()
+                    .layoutPriority(1)
             }
+            .font(.system(.subheadline, design: .rounded))
 
-            SlantedProgressBar(progress: progress, colors: gradientColors, height: 8, count: 16)
+            SlantedProgressBar(
+                progress: progress, colors: [AppColors.calorie], height: 6, count: 20,
+                glows: false, track: Color.primary.opacity(0.1)
+            )
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var nameAndOver: some View {
+        Text(localizeLabel ? LocalizedDisplayText.text(label) : label)
+        if let overText {
+            Text(overText).font(.system(.caption, design: .rounded, weight: .bold))
         }
     }
 }
 
-// MARK: - Stats Section
+// MARK: - Shared by the Progress cards
 
-struct StatsSection: View {
-    let streak: Int
-    let daysOnTarget: Int
-    let totalEntries: Int
-    let bestStreak: Int
+/// A few numbers side by side with thin lines between them, the first one in the theme color.
+/// They stand below each other when the text is large.
+struct StatColumns: View {
+    let items: [(label: String, value: String)]
+
+    init(_ items: [(label: String, value: String)]) { self.items = items }
+
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Streaks & Stats")
-                .font(.system(.headline, design: .rounded, weight: .semibold))
-
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                StatTile(icon: "flame.fill", label: "Current Streak", value: String(localized: "\(streak) days"), color: AppColors.calorie)
-                StatTile(icon: "trophy.fill", label: "Best Streak", value: String(localized: "\(bestStreak) days"), color: AppColors.carbs)
-                StatTile(icon: "target", label: "Days on Target", value: "\(daysOnTarget)", color: AppColors.protein)
-                StatTile(icon: "fork.knife", label: "Total Entries", value: "\(totalEntries)", color: AppColors.fat)
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(items, id: \.label) { item in
+                    VStack(alignment: .leading, spacing: 0) {
+                        label(item)
+                        value(item)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        } else {
+            // Two rows when one would have to cut a label.
+            ViewThatFits(in: .horizontal) {
+                row(items)
+                VStack(spacing: 10) {
+                    row(items.prefix(2))
+                    row(items.dropFirst(2))
+                }
             }
         }
-        .padding()
-        .background(AppColors.appCard)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func row(_ items: some RandomAccessCollection<(label: String, value: String)>) -> some View {
+        HStack(spacing: 0) {
+            ForEach(items, id: \.label) { item in
+                if item.label != items.first?.label {
+                    Divider().frame(height: 28)
+                }
+                Spacer(minLength: 5)
+                VStack(spacing: 2) {
+                    value(item)
+                    label(item)
+                }
+                .lineLimit(1)
+                .accessibilityElement(children: .combine)
+                Spacer(minLength: 5)
+            }
+        }
+    }
+
+    private func value(_ item: (label: String, value: String)) -> some View {
+        Text(item.value)
+            .font(.system(.callout, design: .rounded, weight: .bold))
+            .monospacedDigit()
+            .foregroundStyle(item.label == items.first?.label ? AppColors.calorie : Color.primary)
+    }
+
+    private func label(_ item: (label: String, value: String)) -> some View {
+        Text(LocalizedDisplayText.text(item.label))
+            .font(.system(.caption, design: .rounded))
+            .foregroundStyle(.secondary)
     }
 }
 
-struct StatTile: View {
-    let icon: String
-    let label: String
+/// The day and value under the finger on a chart.
+struct ProgressChartBubble: View {
+    let date: Date
     let value: String
-    let color: Color
 
     var body: some View {
-        VStack(spacing: 6) {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundStyle(color)
-
+        VStack(spacing: 1) {
+            Text(date.formatted(date: .abbreviated, time: .omitted))
+                .font(.system(.caption2, design: .rounded, weight: .medium))
             Text(value)
-                .font(.system(.title3, design: .rounded, weight: .bold))
-
-            Text(LocalizedDisplayText.text(label))
-                .font(.system(.caption, design: .rounded))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+                .font(.system(.subheadline, design: .rounded, weight: .bold))
+                .monospacedDigit()
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
-        .background(color.opacity(0.08))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .foregroundStyle(AppColors.onCalorie)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(AppColors.calorie, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 }
 
-struct StatBadge: View {
-    let label: String
-    let value: String
+/// X-axis policy for the dated charts. Strides derive from the plotted DATE
+/// SPAN — the old entry-count strides collapsed once users logged multiple
+/// readings per day (506 entries over 2 years still picked a 60-day stride
+/// and mashed the "All" labels into each other). Labels pick up the year
+/// whenever a longer range crosses a calendar-year boundary, so "going back
+/// into 2025" reads "Sep 2025" instead of an ambiguous "Sep 20".
+private struct TrendXAxis {
+    private let first: Date
+    private let spanDays: Int
+    private let showsYear: Bool
+
+    init(_ dates: [Date]) {
+        first = dates.min() ?? .now
+        guard let last = dates.max() else {
+            spanDays = 0
+            showsYear = false
+            return
+        }
+        spanDays = max(0, Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: first), to: last).day ?? 0)
+        showsYear = spanDays > 150
+            && !Calendar.current.isDate(first, equalTo: last, toGranularity: .year)
+    }
+
+    /// The days that get a date, clear of the chart's sides.
+    var labeledDays: [Date] {
+        let step = strideDays
+        return stride(from: step / 2, through: spanDays - step / 4, by: step).compactMap {
+            Calendar.current.date(byAdding: .day, value: $0, to: first)?.middleOfDay
+        }
+    }
+
+    private var strideDays: Int {
+        if showsYear { return max(75, spanDays / 4) }
+        if spanDays <= 8 { return 1 }
+        if spanDays <= 35 { return 5 }
+        if spanDays <= 100 { return 14 }
+        if spanDays <= 200 { return 30 }
+        return 60
+    }
+
+    var labelFormat: Date.FormatStyle {
+        showsYear ? .dateTime.month(.abbreviated).year() : .dateTime.month(.abbreviated).day()
+    }
+}
+
+extension Date {
+    /// Where a day's bar or dot stands on a chart that gives each day the same room.
+    var middleOfDay: Date { Calendar.current.startOfDay(for: self).addingTimeInterval(12 * 3600) }
+}
+
+extension View {
+    /// The grid, labels and height every dated Progress chart has, for the days it plots.
+    func progressChartAxes(dates: [Date]) -> some View {
+        let xAxis = TrendXAxis(dates)
+        return chartXAxis {
+            AxisMarks(values: xAxis.labeledDays) { mark in
+                // A date that would touch its neighbour is left out.
+                AxisValueLabel(collisionResolution: .greedy(minimumSpacing: 5), horizontalSpacing: 0) {
+                    if let day = mark.as(Date.self) {
+                        // Charts starts a date at its day; half its width back centres it there.
+                        Text(day, format: xAxis.labelFormat)
+                            .visualEffect { label, geometry in label.offset(x: -geometry.size.width / 2) }
+                    }
+                }
+                .foregroundStyle(Color.secondary)
+            }
+        }
+        .chartYAxis {
+            AxisMarks(position: .trailing, values: .automatic(desiredCount: 5)) {
+                AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6))
+                    .foregroundStyle(Color.primary.opacity(0.10))
+                AxisValueLabel()
+                    .foregroundStyle(Color.secondary)
+            }
+        }
+        .chartTextSize()
+        .frame(height: 190)
+    }
+
+    /// Dates and values beside a chart stop growing before they cover each other.
+    func chartTextSize() -> some View { dynamicTypeSize(...DynamicTypeSize.xxxLarge) }
+}
+
+/// The card that opens everything logged behind a chart.
+struct ProgressHistoryLink: View {
+    let title: String
+    let count: Int
+    let systemImage: String
+    var color: Color = AppColors.body
+    let onTap: () -> Void
 
     var body: some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            Text(LocalizedDisplayText.text(label))
-                .font(.system(.caption2, design: .rounded))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
+        Button(action: onTap) {
+            AppRow(
+                systemImage: systemImage,
+                color: color,
+                title: title,
+                subtitle: ProgressHistoryCountText.localized(count)
+            ) {
+                Image(systemName: "chevron.forward")
+                    .font(.system(.footnote, weight: .semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.vertical, 6)
+            .padding(.horizontal, AppLayout.cardPadding)
+            .appCard(padding: 0)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 4)
-        .padding(.vertical, 8)
-        .background(
-            AppColors.calorie.opacity(0.055),
-            in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-        )
+        .buttonStyle(.plain)
     }
-}
-
-// MARK: - Helpers
-
-func emptyState(_ message: String) -> some View {
-    Text(message)
-        .font(.system(.subheadline, design: .rounded))
-        .foregroundStyle(.secondary)
-        .frame(maxWidth: .infinity, minHeight: 80)
 }

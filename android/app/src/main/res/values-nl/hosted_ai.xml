@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">Optioneel: laat ons de AI-sleutels regelen</string>
     <string name="hosted_upsell_body">Fud AI is gratis met je eigen API-sleutels (BYOK) — en dat blijft zo. Vind je al die sleutels verwarrend? Dan regelen de Plus- en Pro-abonnementen de AI voor je, zonder sleutels om te beheren. Helemaal optioneel: er verandert niets tenzij je overstapt.</string>
     <string name="hosted_upsell_cta">Bekijk Plus- &amp; Pro-abonnementen</string>
-    <string name="hosted_upsell_keep">BYOK houden (gratis)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI voert de AI voor je uit, zonder dat je een API-sleutel hoeft in te stellen. Je kunt in Instellingen altijd overschakelen naar je eigen sleutel.</string>

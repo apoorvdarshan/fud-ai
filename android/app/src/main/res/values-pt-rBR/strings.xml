@@ -47,7 +47,6 @@
     <string name="action_reset">Redefinir</string>
     <string name="action_keep_going">Continuar</string>
     <string name="action_send">Enviar</string>
-    <string name="action_pin">Fixar</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -429,7 +428,6 @@
     <string name="home_sodium_format">Sódio: %1$.1fmg</string>
     <string name="home_potassium_format">Potássio: %1$.1fmg</string>
     <string name="home_cholesterol_format">Colesterol: %1$.1fmg</string>
-    <string name="home_serving_format">Porção: ~%1$dg</string>
     <string name="home_protein_value">Proteína: %1$dg</string>
     <string name="home_carbs_value">Carboidratos: %1$dg</string>
     <string name="home_fat_value">Gordura: %1$dg</string>
@@ -453,7 +451,6 @@
     <string name="error_barcode_title">Não foi possível usar este código de barras</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Detalhes do alimento</string>
     <string name="sheet_serving">Porção</string>
     <string name="recipe_servings_title">Porções da receita</string>
     <string name="recipe_servings_footer">Defina isto depois de adicionar todos os ingredientes. O Fud AI divide a receita para você registrar 1 porção, e as Refeições salvas mantêm esse tamanho de porção.</string>
@@ -470,7 +467,6 @@
     <string name="settings_add_menu_title">Menu +</string>
     <string name="settings_add_menu_food_section">Menu de adicionar alimento</string>
     <string name="settings_add_menu_groups">Grupos</string>
-    <string name="sheet_nutrition">Nutrição</string>
     <string name="sheet_meal">Refeição</string>
     <string name="sheet_more_nutrition">Mais nutrição</string>
     <string name="sheet_name">Nome</string>
@@ -956,7 +952,6 @@
     <string name="sheet_gender">Sexo</string>
     <string name="sheet_activity_level">Nível de atividade</string>
     <string name="sheet_goal">Meta</string>
-    <string name="sheet_target_weight">Peso-meta</string>
     <string name="sheet_weight">Peso</string>
     <string name="sheet_birthday">Data de nascimento</string>
     <string name="sheet_appearance">Aparência</string>
@@ -973,7 +968,6 @@
     <string name="sheet_selected_a11y">Selecionado</string>
     <string name="sheet_reset_to_auto">Redefinir para balanceamento automático</string>
 
-    <string name="sheet_macros">Macros</string>
     <string name="sheet_macros_subtitle">Fixe até 2 macros em gramas exatas. Os não fixados são balanceados automaticamente a partir das calorias restantes.</string>
     <string name="sheet_macro_pinned">fixado</string>
     <string name="sheet_macro_auto">auto</string>
@@ -1201,7 +1195,6 @@
     <string name="export_range">Intervalo</string>
     <string name="export_format">Formato</string>
     <string name="export_action">Exportar</string>
-    <string name="settings_other_nutrients">Outros nutrientes</string>
     <string name="settings_other_nutrient_goals">Outras metas de nutrientes</string>
     <string name="settings_fasting_tracking">Acompanhamento de jejum</string>
     <string name="settings_walk_run_quick_log">Caminhada e corrida</string>
@@ -1292,9 +1285,6 @@
     <string name="settings_reset_autobalance">Redefinir para balanceamento automático</string>
     <string name="settings_pace_loss_format">Perda de %1$s/semana</string>
     <string name="settings_pace_gain_format">Ganho de %1$s/semana</string>
-    <string name="settings_macro_pin_hint">Fixe até 2 macros em gramas exatas. Os não fixados são balanceados automaticamente a partir das calorias restantes.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (fixado)</string>
-    <string name="settings_macro_auto_label_format">%1$s (auto)</string>
     <string name="vm_health_connect_needed">Health Connect necessário</string>
     <string name="vm_not_enough_energy">Dados de energia insuficientes</string>
     <string name="vm_adaptive_on_message">As metas adaptativas estão ativadas. O Fud AI vai verificar uma vez por semana quando houver dados suficientes de alimentação e peso.</string>
@@ -1415,8 +1405,6 @@
         <item quantity="many">Copiar %1$d alimentos para %2$s</item>
         <item quantity="other">Copiar %1$d alimentos para %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">Primeira foto salva</string>
-    <string name="home_take_second_shot">Tire a segunda foto</string>
     <string name="edit_reprocess_section">Reprocessar com IA</string>
     <string name="edit_reprocess_hint">Adicione uma nota para refinar este registro — ex.: tigela grande, azeite extra — e toque em Reprocessar</string>
     <string name="edit_reprocess">Reprocessar</string>
@@ -1426,8 +1414,6 @@
     <string name="edit_remove_from_favorites">Remover dos favoritos</string>
     <string name="edit_delete_food_log">Apagar registro alimentar</string>
     <string name="edit_reprocessing_failed">Falha ao reprocessar</string>
-    <string name="section_date_time">Data e hora</string>
-    <string name="section_share">Compartilhar</string>
     <string name="placeholder_hour">Hora</string>
     <string name="placeholder_minute">Minuto</string>
     <string name="nutrition_label_trans_fat">Gordura trans</string>
@@ -1462,21 +1448,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">Também salvar fotos de refeições na galeria ao registrar</string>
     <string name="settings_other_nutrients_note">Suas metas personalizadas são mantidas nas atualizações. Restaure o valor padrão de um nutriente para que a IA volte a ajustá-lo.</string>
     <string name="settings_amino_acids_note">Quando ativado, as análises de alimentos por IA também estimam os 9 aminoácidos essenciais. Os valores são estimativas da IA, não medições.</string>
-    <string name="settings_reset_defaults">Redefinir para os padrões</string>
     <string name="copy_from">Copiar de</string>
-    <string name="macro_protein_format">Proteína: %1$s</string>
-    <string name="macro_carbs_format">Carboidratos: %1$s</string>
-    <string name="macro_fat_format">Gordura: %1$s</string>
     <string name="macro_abbrev_protein">P</string>
     <string name="macro_abbrev_carbs">C</string>
     <string name="macro_abbrev_fat">G</string>
     <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dG</string>
     <string name="nutrient_fiber_format">Fibras: %1$s g</string>
-    <string name="nutrient_sugar_format">Açúcar: %1$s g</string>
-    <string name="nutrient_sat_fat_format">Gord. sat.: %1$s g</string>
     <string name="nutrient_sodium_format">Sódio: %1$s mg</string>
-    <string name="nutrient_potassium_format">Potássio: %1$s mg</string>
-    <string name="nutrient_cholesterol_format">Colesterol: %1$s mg</string>
     <string name="label_date">Data</string>
     <string name="label_time">Horário</string>
     <string name="share_meal">Compartilhar refeição</string>

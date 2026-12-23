@@ -39,10 +39,8 @@ struct ManualEntryView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
-                    Text("Manual Entry")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(spacing: 14) {
+                    AppSectionTitle(String(localized: "Manual Entry"))
 
                     field(label: "Name", text: $name, placeholder: String(localized: "e.g. Homemade salad"), keyboard: .default, focus: .name)
 
@@ -62,27 +60,18 @@ struct ManualEntryView: View {
                         focus: .fiber
                     )
 
-                    // Meal Type — same .menu picker style used by FoodResultView /
-                    // EditFoodEntryView so manual logging assigns to a specific meal
-                    // (defaults to whatever currentMeal returns for the time of day).
+                    // Defaults to whatever currentMeal returns for the time of day.
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Meal")
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
-                        HStack {
-                            Text("Meal Type")
-                            Spacer()
-                            Picker("Meal Type", selection: Binding(get: { mealType }, set: { mealTypeOverride = $0 })) {
-                                ForEach(MealType.allCases, id: \.self) { meal in
-                                    Label(meal.displayName, systemImage: meal.icon).tag(meal)
-                                }
-                            }
-                            .pickerStyle(.menu)
-                            .tint(AppColors.calorie)
-                            .labelsHidden()
-                        }
-                        .padding(10)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(Color(.quaternarySystemFill)))
+                        FoodMealTypeRow(mealType: Binding(get: { mealType }, set: { mealTypeOverride = $0 }))
+                            .padding(.horizontal, 14)
+                            .frame(minHeight: 46)
+                            .background(
+                                Color.primary.opacity(0.06),
+                                in: RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous)
+                            )
                     }
 
                     Button {
@@ -101,20 +90,18 @@ struct ManualEntryView: View {
                         onSave(entry)
                     } label: {
                         Text("Save")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(AppColors.calorie)
-                    .controlSize(.large)
+                    .buttonStyle(AppPrimaryButtonStyle())
                     .disabled(!canSave || submissionGate.isSubmitting)
                     .accessibilityIdentifier("manual.save")
 
-                    Button("Cancel") { onCancel() }
-                        .foregroundStyle(.secondary)
+                    FoodCancelButton(action: onCancel)
+                        .padding(.top, -6)
                 }
                 .padding(20)
+                .fontDesign(.rounded)
             }
+            .background(AppColors.appBackground)
             .scrollDismissesKeyboard(.interactively)
             .scrollBounceBehavior(.basedOnSize)
             .toolbar(.hidden, for: .navigationBar)
@@ -127,8 +114,9 @@ struct ManualEntryView: View {
                 }
             }
         }
-        .frame(width: 340)
+        .frame(minWidth: 0, idealWidth: 340, maxWidth: 340)
         .frame(maxHeight: 460)
+        .background(AppColors.appBackground.ignoresSafeArea())
         .presentationBackgroundInteraction(.disabled)
         .interactiveDismissDisabled()
     }
@@ -137,7 +125,7 @@ struct ManualEntryView: View {
     private func field(label: String, text: Binding<String>, placeholder: String, keyboard: UIKeyboardType, focus: Field) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(LocalizedDisplayText.text(label))
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.secondary)
             TextField(placeholder, text: text)
                 .accessibilityIdentifier("manual.\(focus.rawValue)")
@@ -145,8 +133,7 @@ struct ManualEntryView: View {
                 .textFieldStyle(.plain)
                 .autocorrectionDisabled()
                 .focused($focused, equals: focus)
-                .padding(10)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color(.quaternarySystemFill)))
+                .appField()
         }
     }
 
@@ -154,15 +141,14 @@ struct ManualEntryView: View {
     private func numberField(label: String, text: Binding<String>, focus: Field) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(LocalizedDisplayText.text(label))
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.secondary)
             TextField("0", text: text)
                 .accessibilityIdentifier("manual.\(focus.rawValue)")
                 .keyboardType(focus == .calories ? .numberPad : .decimalPad)
                 .textFieldStyle(.plain)
                 .focused($focused, equals: focus)
-                .padding(10)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color(.quaternarySystemFill)))
+                .appField()
         }
     }
 }

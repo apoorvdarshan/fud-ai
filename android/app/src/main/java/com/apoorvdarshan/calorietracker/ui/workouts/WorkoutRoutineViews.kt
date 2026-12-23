@@ -12,13 +12,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -35,7 +36,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -62,13 +62,20 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.TextField
+import androidx.compose.ui.draw.shadow
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppRow
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.WorkoutRestTimer
 import com.apoorvdarshan.calorietracker.models.WorkoutRoutine
 import com.apoorvdarshan.calorietracker.models.WorkoutRoutinePlanner
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.time.Instant
 import kotlinx.coroutines.delay
@@ -93,10 +100,17 @@ internal fun WorkoutRestTimerBar(
     val addDescription = stringResource(R.string.workout_rest_add_15_description)
     val skipDescription = stringResource(R.string.workout_rest_skip_description)
     val clock = WorkoutRestTimer.clockText(timer.remainingSeconds(now))
-    val clockStyle = LocalTextStyle.current.copy(fontSize = 20.sp, fontWeight = FontWeight.Black)
+    val clockStyle = LocalTextStyle.current.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    FudGlassSurface(modifier = modifier.fillMaxWidth(), cornerRadius = 22.dp, padding = 0.dp) {
+    // The one card here with a shadow: it floats over the list.
+    val shape = RoundedCornerShape(AppLayout.CardCorner)
+    Box(
+        modifier
+            .fillMaxWidth()
+            .shadow(8.dp, shape, ambientColor = Color.Black.copy(alpha = 0.2f), spotColor = Color.Black.copy(alpha = 0.2f))
+            .background(MaterialTheme.colorScheme.surface, shape)
+    ) {
         BoxWithConstraints(Modifier.padding(start = 12.dp, end = 10.dp, top = 10.dp, bottom = 10.dp)) {
             // The countdown is what the bar is for, so it always keeps its full width: with long
             // translations or very large text the buttons and the Rest label give way instead.
@@ -132,9 +146,8 @@ internal fun WorkoutRestTimerBar(
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
                             stringResource(R.string.workout_rest_label),
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             // Weighted, so it is measured after the clock and only gets what is left.
@@ -151,9 +164,8 @@ internal fun WorkoutRestTimerBar(
                     }
                     Text(
                         timer.exerciseName,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -206,11 +218,12 @@ private fun WorkoutRestPill(
     ) {
         Text(
             text,
-            color = if (filled) Color.White else AppColors.Calorie,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
+            color = if (filled) AppColors.OnCalorie else AppColors.Calorie,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            // A long translation gets smaller before it is cut off.
+            autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 15.sp, stepSize = 0.5.sp)
         )
     }
 }
@@ -222,11 +235,12 @@ private fun WorkoutRestPill(
 @Composable
 internal fun WorkoutRestSetButton(setNumber: Int, isResting: Boolean, onClick: () -> Unit) {
     val description = stringResource(R.string.workout_rest_start_after_set, setNumber)
-    IconButton(onClick = onClick, modifier = Modifier.size(32.dp).semantics { contentDescription = description }) {
+    // Moved so the icon sits under the card's bin and arrow.
+    IconButton(onClick = onClick, modifier = Modifier.offset(x = 8.dp).size(SetRestWidth, 40.dp).semantics { contentDescription = description }) {
         Icon(
             if (isResting) Icons.Outlined.HourglassTop else Icons.Outlined.HourglassEmpty,
             contentDescription = null,
-            tint = if (isResting) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.48f),
+            tint = if (isResting) AppColors.Calorie else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(18.dp)
         )
     }
@@ -252,14 +266,14 @@ internal fun WorkoutRoutinesSheet(
         containerColor = MaterialTheme.colorScheme.background
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 18.dp),
+            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = AppLayout.SideMargin),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(R.string.workout_routines_title),
-                    fontSize = 21.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = onDismiss) {
@@ -267,41 +281,27 @@ internal fun WorkoutRoutinesSheet(
                 }
             }
             if (routines.isEmpty()) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Outlined.ListAlt,
-                        contentDescription = null,
-                        tint = AppColors.Calorie,
-                        modifier = Modifier.size(34.dp)
-                    )
-                    Text(
-                        stringResource(R.string.workout_routines_empty_title),
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        stringResource(R.string.workout_routines_empty_message),
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                        fontSize = 13.sp
+                AppCard(Modifier.padding(bottom = 24.dp)) {
+                    AppEmptyState(
+                        icon = Icons.AutoMirrored.Outlined.ListAlt,
+                        title = stringResource(R.string.workout_routines_empty_title),
+                        message = stringResource(R.string.workout_routines_empty_message)
                     )
                 }
             } else {
                 Text(
                     stringResource(R.string.workout_routines_footer),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.54f),
-                    fontSize = 12.sp
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp
                 )
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().heightIn(max = 460.dp),
-                    verticalArrangement = Arrangement.spacedBy(9.dp),
                     contentPadding = PaddingValues(bottom = 24.dp)
                 ) {
-                    items(routines, key = { it.id }) { routine ->
+                    itemsIndexed(routines, key = { _, routine -> routine.id }) { index, routine ->
                         WorkoutRoutineRow(
+                            modifier = Modifier.exerciseListCard(index, routines.size, lineInset = 60.dp),
                             routine = routine,
                             onClick = { onApply(routine) },
                             onRename = { renaming = routine },
@@ -358,54 +358,34 @@ private fun WorkoutRoutineRow(
     routine: WorkoutRoutine,
     onClick: () -> Unit,
     onRename: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    FudGlassSurface(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        cornerRadius = 18.dp,
-        padding = 13.dp
+    Row(
+        modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 12.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(Icons.AutoMirrored.Outlined.ListAlt, contentDescription = null, tint = AppColors.Calorie)
-            Column(
-                modifier = Modifier.weight(1f).padding(start = 3.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                Text(
-                    routine.name,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    routine.exerciseSummary,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f),
-                    fontSize = 12.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            IconButton(onClick = onRename, modifier = Modifier.size(40.dp)) {
-                Icon(
-                    Icons.Outlined.Edit,
-                    contentDescription = stringResource(R.string.workout_routine_rename),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                    modifier = Modifier.size(19.dp)
-                )
-            }
-            IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
-                Icon(
-                    Icons.Outlined.DeleteOutline,
-                    contentDescription = stringResource(R.string.action_delete),
-                    tint = MaterialTheme.colorScheme.error.copy(alpha = 0.82f),
-                    modifier = Modifier.size(19.dp)
-                )
-            }
+        AppRow(
+            title = routine.name,
+            subtitle = routine.exerciseSummary,
+            icon = Icons.AutoMirrored.Outlined.ListAlt,
+            modifier = Modifier.weight(1f)
+        )
+        IconButton(onClick = onRename, modifier = Modifier.size(width = 40.dp, height = 48.dp)) {
+            Icon(
+                Icons.Outlined.Edit,
+                contentDescription = stringResource(R.string.workout_routine_rename),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        IconButton(onClick = onDelete, modifier = Modifier.size(width = 40.dp, height = 48.dp)) {
+            Icon(
+                Icons.Outlined.DeleteOutline,
+                contentDescription = stringResource(R.string.action_delete),
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }
@@ -436,10 +416,12 @@ internal fun WorkoutRoutineNameDialog(
                 lineHeight = 21.sp
             )
         }
-        OutlinedTextField(
+        TextField(
             value = name,
             onValueChange = { name = it.take(WorkoutRoutinePlanner.MAX_NAME_LENGTH) },
             label = { Text(stringResource(R.string.workout_routine_name)) },
+            shape = WorkoutFieldShape,
+            colors = workoutFieldColors(),
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,

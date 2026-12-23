@@ -103,7 +103,6 @@
     <string name="hosted_upsell_title">Optional: let us handle the AI keys</string>
     <string name="hosted_upsell_body">Fud AI is free with your own API keys (BYOK) — and always will be. If juggling keys feels confusing, Plus and Pro plans run the AI for you with no keys to manage. Totally optional, nothing changes unless you switch.</string>
     <string name="hosted_upsell_cta">See Plus &amp; Pro plans</string>
-    <string name="hosted_upsell_keep">Keep BYOK (free)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI runs the AI for you, with no API key to set up. Switch to your own key anytime in Settings.</string>

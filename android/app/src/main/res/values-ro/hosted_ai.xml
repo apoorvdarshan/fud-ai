@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">Opțional: lasă-ne pe noi să ne ocupăm de cheile AI</string>
     <string name="hosted_upsell_body">Fud AI este gratuit cu propriile tale chei API (BYOK) — și așa va rămâne mereu. Dacă gestionarea cheilor ți se pare complicată, planurile Plus și Pro rulează AI-ul pentru tine, fără chei de gestionat. Complet opțional, nimic nu se schimbă dacă nu treci la ele.</string>
     <string name="hosted_upsell_cta">Vezi planurile Plus și Pro</string>
-    <string name="hosted_upsell_keep">Păstrează BYOK (gratuit)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI rulează AI-ul pentru tine, fără să configurezi o cheie API. Poți trece oricând la propria cheie din Setări.</string>

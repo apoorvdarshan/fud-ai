@@ -72,7 +72,6 @@
     <string name="action_reset">Reset</string>
     <string name="action_keep_going">Keep Going</string>
     <string name="action_send">Send</string>
-    <string name="action_pin">Pin</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -460,7 +459,6 @@
     <string name="home_sodium_format">Sodium: %1$.1fmg</string>
     <string name="home_potassium_format">Potassium: %1$.1fmg</string>
     <string name="home_cholesterol_format">Cholesterol: %1$.1fmg</string>
-    <string name="home_serving_format">Serving: ~%1$dg</string>
     <string name="home_protein_value">Protein: %1$dg</string>
     <string name="home_carbs_value">Carbs: %1$dg</string>
     <string name="home_fat_value">Fat: %1$dg</string>
@@ -484,9 +482,7 @@
     <string name="error_barcode_title">Couldn\'t use this barcode</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Food Details</string>
     <string name="sheet_serving">Serving</string>
-    <string name="sheet_nutrition">Nutrition</string>
     <string name="sheet_meal">Meal</string>
     <string name="sheet_more_nutrition">More Nutrition</string>
     <string name="sheet_name">Name</string>
@@ -1111,7 +1107,6 @@
     <string name="sheet_gender">Sex</string>
     <string name="sheet_activity_level">Activity level</string>
     <string name="sheet_goal">Goal</string>
-    <string name="sheet_target_weight">Target weight</string>
     <string name="sheet_weight">Weight</string>
     <string name="sheet_birthday">Birthday</string>
     <string name="sheet_appearance">Appearance</string>
@@ -1131,7 +1126,6 @@
     <string name="sheet_selected_a11y">Selected</string>
     <string name="sheet_reset_to_auto">Reset to Auto-balance</string>
 
-    <string name="sheet_macros">Macros</string>
     <string name="sheet_macros_subtitle">Pin up to 2 macros to exact grams. Unpinned ones auto-balance from remaining calories.</string>
     <string name="sheet_macro_pinned">pinned</string>
     <string name="sheet_macro_auto">auto</string>
@@ -1327,25 +1321,16 @@
     <string name="export_format">Format</string>
     <string name="export_action">Export</string>
     <string name="export_diary_explanation">Exports your logged meals, nutrition totals, water intake, and body weight as a file you can save or send to another app.</string>
-    <string name="settings_other_nutrients">Other Nutrients</string>
     <string name="settings_other_nutrient_goals">Other Nutrient Goals</string>
     <string name="settings_other_nutrients_note">Goal updates keep your custom values. Set a nutrient back to its default to let AI adjust it again.</string>
     <string name="settings_amino_acids_note">When on, AI food analyses also estimate the 9 essential amino acids. Values are AI estimates, not measurements.</string>
-    <string name="settings_reset_defaults">Reset to Defaults</string>
     <string name="copy_from">Copy From</string>
-    <string name="macro_protein_format">Protein: %1$s</string>
-    <string name="macro_carbs_format">Carbs: %1$s</string>
-    <string name="macro_fat_format">Fat: %1$s</string>
     <string name="macro_abbrev_protein">P</string>
     <string name="macro_abbrev_carbs">C</string>
     <string name="macro_abbrev_fat">F</string>
     <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dF</string>
     <string name="nutrient_fiber_format">Fiber: %1$sg</string>
-    <string name="nutrient_sugar_format">Sugar: %1$sg</string>
-    <string name="nutrient_sat_fat_format">Sat fat: %1$sg</string>
     <string name="nutrient_sodium_format">Sodium: %1$smg</string>
-    <string name="nutrient_potassium_format">Potassium: %1$smg</string>
-    <string name="nutrient_cholesterol_format">Cholesterol: %1$smg</string>
     <string name="label_date">Date</string>
     <string name="label_time">Time</string>
     <string name="share_meal">Share Meal</string>
@@ -1397,8 +1382,6 @@
         <item quantity="one">Copy %1$d food to %2$s</item>
         <item quantity="other">Copy %1$d foods to %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">First photo saved</string>
-    <string name="home_take_second_shot">Take the second shot</string>
     <string name="edit_reprocess_section">Reprocess with AI</string>
     <string name="edit_reprocess_hint">Add a note to refine this entry — e.g. large bowl, extra olive oil — then tap Reprocess</string>
     <string name="edit_reprocess">Reprocess</string>
@@ -1408,8 +1391,6 @@
     <string name="edit_remove_from_favorites">Remove from Favorites</string>
     <string name="edit_delete_food_log">Delete Food Log</string>
     <string name="edit_reprocessing_failed">Reprocessing failed</string>
-    <string name="section_date_time">Date &amp; Time</string>
-    <string name="section_share">Share</string>
     <string name="placeholder_hour">Hour</string>
     <string name="placeholder_minute">Minute</string>
     <string name="nutrition_label_trans_fat">Trans Fat</string>
@@ -1457,9 +1438,6 @@
     <string name="settings_reset_autobalance">Reset to Auto-balance</string>
     <string name="settings_pace_loss_format">%1$s/week loss</string>
     <string name="settings_pace_gain_format">%1$s/week gain</string>
-    <string name="settings_macro_pin_hint">Pin up to 2 macros to exact grams. Unpinned ones auto-balance from remaining calories.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (pinned)</string>
-    <string name="settings_macro_auto_label_format">%1$s (auto)</string>
     <string name="vm_health_connect_needed">Health Connect Needed</string>
     <string name="vm_not_enough_energy">Not Enough Energy Data</string>
     <string name="vm_adaptive_on_message">Adaptive Goals is on. Fud AI will check once per week after enough food and weight data exists.</string>

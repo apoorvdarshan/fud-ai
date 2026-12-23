@@ -1,4 +1,9 @@
 package com.apoorvdarshan.calorietracker.ui.home
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 
 import android.Manifest
@@ -27,6 +32,7 @@ import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellati
 import java.util.UUID
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
@@ -43,7 +49,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -54,6 +59,7 @@ import androidx.compose.material.icons.filled.DriveFileRenameOutline
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Stop
@@ -61,6 +67,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -100,6 +107,7 @@ import com.apoorvdarshan.calorietracker.debug.SampleDataSeeder
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FastingSession
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.rememberMealSharer
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.FoodLogMethod
@@ -509,7 +517,7 @@ DisposableEffect(lifecycleOwner, vm) {
                         modifier = Modifier
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(20.dp))
+                            .clip(RoundedCornerShape(AppLayout.CardCorner))
                             .background(MaterialTheme.colorScheme.surface)
                             .padding(horizontal = 8.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -538,10 +546,10 @@ DisposableEffect(lifecycleOwner, vm) {
                             },
                             enabled = selectedFoodIds.size >= 2,
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = AppColors.Calorie.copy(alpha = 0.12f),
-                                contentColor = AppColors.Calorie,
-                                disabledContainerColor = AppColors.Calorie.copy(alpha = 0.12f),
-                                disabledContentColor = AppColors.Calorie.copy(alpha = 0.45f)
+                                containerColor = AppColors.Calorie,
+                                contentColor = AppColors.OnCalorie,
+                                disabledContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+                                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         ) {
                             Text(stringResource(R.string.combine_action), fontWeight = FontWeight.SemiBold)
@@ -567,9 +575,9 @@ DisposableEffect(lifecycleOwner, vm) {
             else -> MacroBarStyle.VERTICAL
         }
         val summaryGap = when (barStyle) {
-            MacroBarStyle.HORIZONTAL -> 10.dp
-            MacroBarStyle.COMPACT -> if (roomAboveActions < 560.dp) 12.dp else 18.dp
-            MacroBarStyle.VERTICAL -> 20.dp
+            MacroBarStyle.HORIZONTAL -> 6.dp
+            MacroBarStyle.COMPACT -> 8.dp
+            MacroBarStyle.VERTICAL -> 10.dp
         }
         // Only pad the end of the list. Its viewport stays full height behind the controls.
         val endPadding = navigationInset +
@@ -598,8 +606,10 @@ DisposableEffect(lifecycleOwner, vm) {
             // this top region, not the food log below "View More". Swipe left/right to change day;
             // the horizontal-only detector lets the LazyColumn keep scrolling vertically.
             item {
-                Column(
-                    modifier = Modifier.fillMaxWidth().pointerInput(selectedDate, today) {
+                AppCard(
+                    // The last line, View More, reaches the card's bottom edge.
+                    padding = PaddingValues(start = 14.dp, top = 14.dp, end = 14.dp),
+                    modifier = Modifier.padding(horizontal = AppLayout.SideMargin).padding(top = summaryGap).pointerInput(selectedDate, today) {
                         val threshold = 60.dp.toPx()
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
@@ -619,7 +629,6 @@ DisposableEffect(lifecycleOwner, vm) {
                         }
                     }
                 ) {
-                    Spacer(Modifier.height(summaryGap))
                     val demo = if (BuildConfig.DEBUG && !isPlanned) {
                         remember(ui.date, ui.todayEntries) { SampleDataSeeder.homeActivity(ui.date, ui.todayEntries) }
                     } else null
@@ -641,11 +650,11 @@ DisposableEffect(lifecycleOwner, vm) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodySmall,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp)
+                            modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
                                 .testTag("home.plannedHint")
                         )
                     }
-                    Spacer(Modifier.height(summaryGap.coerceAtMost(18.dp)))
+                    Spacer(Modifier.height(if (barStyle == MacroBarStyle.HORIZONTAL) 10.dp else 14.dp))
                     // Two nutrients a row, each a slanted-segment loading bar.
                     val homeBars = ui.homeTopNutrients.take(4).map { nutrient ->
                         HomeNutrientBar(
@@ -660,32 +669,51 @@ DisposableEffect(lifecycleOwner, vm) {
                             current = ui.waterUnit.displayAmount(ui.waterTodayMl),
                             goal = ui.waterUnit.displayAmount(ui.waterDailyGoalMl),
                             unit = if (ui.waterUnit == WaterUnit.FLUID_OUNCES) " fl oz" else "ml",
+                            color = AppMeaning.Water,
                         ) else null
                     )
                     Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp),
+                        Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(if (barStyle == MacroBarStyle.HORIZONTAL) 8.dp else 12.dp)
                     ) {
                         homeBars.chunked(2).forEach { pair ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                            // The last bar of an odd number takes the whole row.
+                            Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.Bottom) {
                                 pair.forEach { bar ->
-                                    MacroLoadingBar(bar.label, bar.current, bar.goal, bar.unit, Modifier.weight(1f))
+                                    MacroLoadingBar(
+                                        bar.label, bar.current, bar.goal, bar.unit, Modifier.weight(1f),
+                                        color = bar.color, wide = pair.size == 1
+                                    )
                                 }
-                                if (pair.size == 1) Spacer(Modifier.weight(1f))
                             }
                         }
                     }
-                    Box(
+                    HorizontalDivider(
+                        Modifier.padding(top = if (barStyle == MacroBarStyle.HORIZONTAL) 10.dp else 14.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+                    )
+                    Row(
                         Modifier
+                            .testTag("home.viewMore")
                             .fillMaxWidth()
-                            .padding(vertical = if (compactHome) 0.dp else 6.dp),
-                        contentAlignment = Alignment.Center
+                            .clickable(role = Role.Button) { showNutritionDetail = true }
+                            .heightIn(min = 48.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(modifier = Modifier.testTag("home.viewMore").clickable(role = Role.Button) { showNutritionDetail = true }) {
-                            ViewMoreButton()
-                        }
+                        Text(
+                            stringResource(R.string.home_view_more),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            Icons.Filled.ChevronRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
                 }
             }
@@ -705,16 +733,20 @@ DisposableEffect(lifecycleOwner, vm) {
             }
             // Unified diary. Water and fasting remain excluded from nutrition totals and sharing.
             if (diaryMealGroups.isEmpty()) {
-                item { SectionHeader(if (isToday) stringResource(R.string.home_todays_diary) else stringResource(R.string.home_diary)) }
+                item {
+                    AppSectionTitle(
+                        if (isToday) stringResource(R.string.home_todays_diary) else stringResource(R.string.home_diary),
+                        Modifier.padding(start = AppLayout.SideMargin + DiaryRowPadding, top = 22.dp, bottom = 8.dp)
+                    )
+                }
                 item {
                     SectionCardWrapper(isFirst = true, isLast = true) {
-                        Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp)) {
-                            Text(
-                                stringResource(R.string.home_no_diary_entries),
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-                            )
-                        }
+                        AppEmptyState(
+                            Icons.Filled.Restaurant,
+                            stringResource(R.string.home_no_diary_entries),
+                            Modifier.padding(horizontal = DiaryRowPadding, vertical = 6.dp),
+                            color = AppMeaning.Food
+                        )
                     }
                 }
             } else {
@@ -746,8 +778,7 @@ DisposableEffect(lifecycleOwner, vm) {
                         val index = group.items.indexOf(item)
                         val isFirst = index == 0
                         val isLast = index == group.items.lastIndex
-                        val rowShape = sectionCardShape(isFirst, isLast)
-                        SectionCardWrapper(isFirst = isFirst, isLast = isLast, transparent = true) {
+                        SectionCardWrapper(isFirst = isFirst, isLast = isLast) {
                             when (item) {
                                 is HomeDiaryItem.Food -> {
                                     val entry = item.entry
@@ -759,7 +790,6 @@ DisposableEffect(lifecycleOwner, vm) {
                                     SwipeableFoodRow(
                                         entry = entry,
                                         isFavorite = isFav,
-                                        rowShape = rowShape,
                                         selectionMode = selectionMode,
                                         selected = isSelected,
                                         onTap = {
@@ -787,14 +817,12 @@ DisposableEffect(lifecycleOwner, vm) {
                                     SwipeableWaterRow(
                                         entry = item.entry,
                                         unit = ui.waterUnit,
-                                        rowShape = rowShape,
                                         onDelete = { pendingDiaryDeletion = item }
                                     )
                                 }
                                 is HomeDiaryItem.Fasting -> {
                                     SwipeableFastingRow(
                                         session = item.session,
-                                        rowShape = rowShape,
                                         onTap = { editingFast = item.session },
                                         onDelete = { pendingDiaryDeletion = item }
                                     )
@@ -828,7 +856,7 @@ DisposableEffect(lifecycleOwner, vm) {
                                 .size(48.dp).shadow(4.dp, CircleShape).background(AppColors.Calorie)
                                 .clickable { performFoodLogMethod(method) },
                             contentAlignment = Alignment.Center
-                        ) { Icon(method.icon, stringResource(method.titleRes), tint = Color.White) }
+                        ) { Icon(method.icon, stringResource(method.titleRes), tint = AppColors.OnCalorie) }
                     }
                 }
             Box {
@@ -848,7 +876,7 @@ DisposableEffect(lifecycleOwner, vm) {
                 Icon(
                     Icons.Filled.Add,
                     contentDescription = stringResource(R.string.cd_add_food),
-                    tint = Color.White,
+                    tint = AppColors.OnCalorie,
                     modifier = Modifier.size(30.dp)
                 )
             }
@@ -1383,48 +1411,11 @@ DisposableEffect(lifecycleOwner, vm) {
     }
 }
 
-// ── Macro card (iOS port) ────────────────────────────────────────────
-
-// MacroCard moved to ui/components/MacroCard.kt as a verbatim port of
-// HomeComponents.swift's struct MacroCard. Imported above.
-
-
-@Composable
-private fun ViewMoreButton() {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .heightIn(min = 48.dp)
-            .padding(horizontal = 10.dp, vertical = 8.dp)
-    ) {
-        Text(
-            stringResource(R.string.home_view_more),
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
-            color = AppColors.Calorie.copy(alpha = 0.6f)
-        )
-        Spacer(Modifier.width(5.dp))
-        Icon(
-            Icons.Filled.ChevronRight,
-            contentDescription = null,
-            tint = AppColors.Calorie.copy(alpha = 0.6f),
-            modifier = Modifier.size(11.dp)
-        )
-    }
-}
-
-@Composable
-private fun SectionHeader(title: String) {
-    // iOS Section header in .insetGrouped List renders the title in sentence case
-    // (no uppercase transform), bold, ~22sp on the iOS calorie/food page. Match that.
-    Text(
-        title,
-        fontSize = 22.sp,
-        fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.onBackground,
-        modifier = Modifier.padding(start = 24.dp, top = 12.dp, bottom = 8.dp)
-    )
-}
-
 /** A nutrient (or water) as the Home bars show it. */
-private data class HomeNutrientBar(val label: String, val current: Double, val goal: Double, val unit: String)
+private data class HomeNutrientBar(
+    val label: String,
+    val current: Double,
+    val goal: Double,
+    val unit: String,
+    val color: Color = AppColors.Calorie
+)

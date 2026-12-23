@@ -2,9 +2,7 @@ package com.apoorvdarshan.calorietracker.ui.settings
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -18,7 +16,7 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Female
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.LocalDining
+import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Male
 import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.material.icons.outlined.SettingsBrightness
@@ -30,8 +28,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -45,6 +41,7 @@ import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.WeightGoal
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import java.time.Instant
@@ -52,7 +49,7 @@ import java.time.Instant
 internal enum class SettingsSheet {
     MAX_TOKENS, REQUEST_TIMEOUT,
     BIRTHDAY, HEIGHT, WEIGHT, BODY_FAT, GOAL_BODY_FAT, GOAL_WEIGHT,
-    CALORIES, PROTEIN, CARBS, FAT, OPTIONAL_NUTRIENTS,
+    CALORIES, PROTEIN, CARBS, FAT,
     MEAL_TIMES, WATER_GOAL, WATER_QUICK_ADD, FASTING_GOAL
 }
 
@@ -91,14 +88,13 @@ internal fun SettingsSheets(
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val invalidLoseMsg = stringResource(R.string.settings_invalid_goal_lose)
     val invalidGainMsg = stringResource(R.string.settings_invalid_goal_gain)
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = if (isDark) Color(0xF2141416) else Color(0xFFFAF3EE)
+        containerColor = MaterialTheme.colorScheme.background
     ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = AppLayout.SideMargin).padding(bottom = 22.dp)) {
             when (sheet) {
                 SettingsSheet.MAX_TOKENS -> {
                     TextFieldSheet(
@@ -166,7 +162,7 @@ internal fun SettingsSheets(
                 SettingsSheet.GOAL_WEIGHT -> {
                     val kg = ui.profile?.goalWeightKg ?: (ui.profile?.weightKg ?: 70.0)
                     WeightSheet(
-                        titleText = stringResource(R.string.sheet_target_weight),
+                        titleText = stringResource(R.string.settings_goal_weight),
                         current = kg,
                         useMetric = ui.weightMetric,
                         onUnitChange = { metric -> vm.setWeightUnit(if (metric) "kg" else "lbs") },
@@ -284,15 +280,8 @@ internal fun SettingsSheets(
                         { vm.resetMacroLock(AutoBalanceMacro.FAT); onDismiss() }
                     } else null
                 )
-                SettingsSheet.OPTIONAL_NUTRIENTS -> OptionalNutrientGoalsSheet(
-                    goals = ui.optionalNutrientGoals,
-                    onChange = vm::setOptionalNutrientGoals,
-                    onDismiss = onDismiss
-                )
             }
-            Spacer(Modifier.height(14.dp))
         }
-
     }
 }
 
@@ -307,7 +296,7 @@ internal fun activityIcon(a: ActivityLevel): ImageVector = when (a) {
     ActivityLevel.SEDENTARY -> Icons.Outlined.SelfImprovement
     ActivityLevel.LIGHT -> Icons.AutoMirrored.Outlined.DirectionsWalk
     ActivityLevel.MODERATE -> Icons.AutoMirrored.Outlined.DirectionsRun
-    ActivityLevel.ACTIVE -> Icons.Outlined.LocalDining
+    ActivityLevel.ACTIVE -> Icons.Outlined.LocalFireDepartment
     ActivityLevel.VERY_ACTIVE -> Icons.Outlined.FitnessCenter
     ActivityLevel.EXTRA_ACTIVE -> Icons.Outlined.SportsMartialArts
 }

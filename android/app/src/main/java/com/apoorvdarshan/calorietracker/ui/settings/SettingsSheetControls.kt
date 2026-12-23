@@ -1,35 +1,55 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+
+/**
+ * A setting's sheet: its title, the wheel on a card, Save, and under it what else can be done.
+ * The host sheet gives the side margins.
+ */
+@Composable
+internal fun WheelSheet(
+    title: String,
+    canSave: Boolean = true,
+    onSave: () -> Unit,
+    /** Stands above the card, such as the unit switch. */
+    header: @Composable () -> Unit = {},
+    extra: @Composable () -> Unit = {},
+    wheel: @Composable ColumnScope.() -> Unit
+) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)) {
+        AppSectionTitle(title)
+        header()
+        AppCard(padding = PaddingValues(horizontal = 12.dp), content = wheel)
+        SaveButton(enabled = canSave, onClick = onSave)
+        extra()
+    }
+}
 
 @Composable
 internal fun TextFieldSheet(
@@ -40,56 +60,27 @@ internal fun TextFieldSheet(
     onSave: (String) -> Unit
 ) {
     var value by remember { mutableStateOf(initial) }
-    Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(12.dp))
-    FudGlassTextField(
-        value = value,
-        onValueChange = { value = it },
-        placeholder = placeholder,
-        singleLine = true,
-        keyboardOptions = keyboardOptions,
-        modifier = Modifier.fillMaxWidth()
-    )
-    Spacer(Modifier.height(12.dp))
-    FudGlassPrimaryButton(
-        text = stringResource(R.string.action_save),
-        onClick = { onSave(value.trim()) },
-        modifier = Modifier.fillMaxWidth()
-    )
-}
-
-/**
- * Pink-gradient capsule "Save" button matching the iOS picker sheets
- * (`LinearGradient(colors: AppColors.calorieGradient)` over a 14dp rounded
- * rectangle, white semibold label).
- */
-@Composable
-internal fun GradientSaveButton(
-    text: String? = null,
-    enabled: Boolean = true,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
-    val brush = Brush.linearGradient(listOf(AppColors.CalorieStart, AppColors.CalorieEnd))
-    val shape = RoundedCornerShape(14.dp)
-    Box(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(if (enabled) brush else Brush.linearGradient(listOf(AppColors.Calorie.copy(alpha = 0.4f), AppColors.Calorie.copy(alpha = 0.4f))))
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        Color.White.copy(alpha = 0.24f),
-                        Color.White.copy(alpha = 0.04f)
-                    )
-                )
-            )
-            .border(0.7.dp, Color.White.copy(alpha = 0.22f), shape)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(vertical = 14.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text ?: stringResource(R.string.action_save), color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)) {
+        AppSectionTitle(title)
+        FudGlassTextField(
+            value = value,
+            onValueChange = { value = it },
+            placeholder = placeholder,
+            singleLine = true,
+            keyboardOptions = keyboardOptions,
+            modifier = Modifier.fillMaxWidth()
+        )
+        SaveButton { onSave(value.trim()) }
     }
 }
+
+@Composable
+internal fun SaveButton(enabled: Boolean = true, onClick: () -> Unit) =
+    AppPrimaryButton(stringResource(R.string.action_save), onClick, enabled = enabled)
+
+/** A quiet action under the main one, such as clearing the value. */
+@Composable
+internal fun SettingsTextButton(text: String, color: Color = AppColors.Calorie, onClick: () -> Unit) =
+    TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Text(text, color = color, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+    }

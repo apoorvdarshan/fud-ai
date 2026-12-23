@@ -100,30 +100,11 @@ struct WaterLogRow: View {
     let unit: WaterUnit
 
     var body: some View {
-        HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(.ultraThinMaterial)
-                Text("💧")
-                    .font(.system(size: 28))
-            }
-            .frame(width: 56, height: 56)
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Water")
-                    .font(.system(.body, design: .rounded, weight: .semibold))
-                Text(entry.date, format: .dateTime.hour().minute())
-                    .font(.system(.caption, design: .rounded))
-                    .foregroundStyle(.secondary)
-            }
-
-            Spacer(minLength: 12)
-
-            Text(unit.formatted(milliliters: entry.milliliters))
-                .font(.system(.body, design: .rounded, weight: .semibold))
-                .foregroundStyle(AppColors.calorie)
-        }
-        .padding(.vertical, 4)
+        DiaryIconRow(
+            systemImage: "drop.fill", color: AppColors.water, title: Text("Water"),
+            value: unit.formatted(milliliters: entry.milliliters),
+            detail: entry.date.formatted(.dateTime.hour().minute())
+        )
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("water.log.row")
         .accessibilityLabel("Water, \(unit.formatted(milliliters: entry.milliliters)), logged \(entry.date.formatted(date: .omitted, time: .shortened))")
@@ -147,8 +128,11 @@ struct WaterCustomAmountSheet: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 20) {
-                Text("How much water?")
-                    .font(.system(.title3, design: .rounded, weight: .semibold))
+                HStack(spacing: 12) {
+                    AppIconTile("drop.fill", color: AppColors.water)
+                    Text("How much water?")
+                        .font(.system(.title3, design: .rounded, weight: .bold))
+                }
 
                 HStack {
                     TextField("Custom amount", text: $customAmount)
@@ -165,7 +149,7 @@ struct WaterCustomAmountSheet: View {
                 }
                 .padding()
                 .background(AppColors.appCard)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .clipShape(RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
 
                 Button {
                     guard let selectedAmountMl else { return }
@@ -173,12 +157,8 @@ struct WaterCustomAmountSheet: View {
                     dismiss()
                 } label: {
                     Label("Add Water", systemImage: "drop.fill")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .foregroundStyle(.white)
-                        .background(AppColors.calorie, in: RoundedRectangle(cornerRadius: 14))
                 }
+                .buttonStyle(AppPrimaryButtonStyle())
                 .disabled(selectedAmountMl == nil)
 
                 Spacer()
@@ -224,18 +204,24 @@ struct WaterQuickAddSettingsView: View {
             Section {
                 ForEach(texts.indices, id: \.self) { index in
                     HStack {
-                        Image(systemName: "drop.fill")
-                            .foregroundStyle(AppColors.calorie)
-                        TextField(
-                            "Amount \(index + 1)",
-                            text: $texts[index],
-                            prompt: Text(verbatim: WaterQuickAddPresets.editingText(
-                                forMilliliters: WaterQuickAddPresets.defaults[index],
-                                unit: unit
-                            ))
-                        )
-                        .keyboardType(unit == .milliliters ? .numberPad : .decimalPad)
-                        .accessibilityIdentifier("settings.water.quickAdd.\(index)")
+                        Label {
+                            TextField(
+                                "Amount \(index + 1)",
+                                text: $texts[index],
+                                prompt: Text(verbatim: WaterQuickAddPresets.editingText(
+                                    forMilliliters: WaterQuickAddPresets.defaults[index],
+                                    unit: unit
+                                ))
+                            )
+                            .keyboardType(unit == .milliliters ? .numberPad : .decimalPad)
+                            .accessibilityIdentifier("settings.water.quickAdd.\(index)")
+                        } icon: {
+                            Image(systemName: "drop.fill")
+                                .foregroundStyle(AppColors.water)
+                        }
+                        .alignmentGuide(.listRowSeparatorLeading) { _ in
+                            SettingsRowLayout.iconWidth + SettingsRowLayout.iconSpacing
+                        }
                         Text(unit.symbol)
                             .foregroundStyle(.secondary)
                     }
@@ -249,14 +235,20 @@ struct WaterQuickAddSettingsView: View {
                     Text("Shown in the + menu for one-tap water logging.")
                 }
             }
+            .listRowBackground(AppColors.appCard)
 
             Section {
-                Button("Reset", role: .destructive) {
+                Button {
                     presetsRaw = ""
                     load()
+                } label: {
+                    SettingsLabel("Reset", systemImage: "arrow.counterclockwise")
                 }
+                .foregroundStyle(AppColors.calorie)
             }
+            .listRowBackground(AppColors.appCard)
         }
+        .settingsList()
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("Quick Add Amounts")
         .navigationBarTitleDisplayMode(.inline)
@@ -291,7 +283,6 @@ struct WaterQuickAddSettingsView: View {
 }
 
 struct WaterGoalPickerSheet: View {
-    @Environment(\.dismiss) private var dismiss
     let onSave: (Int) -> Void
     let unit: WaterUnit
     @State private var selectedGoalDisplay: Int
@@ -309,51 +300,16 @@ struct WaterGoalPickerSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                Text("Daily Water Goal")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-
-                HStack(spacing: 4) {
-                    Picker(unit.title, selection: $selectedGoalDisplay) {
-                        ForEach(unit == .milliliters ? Array(stride(from: 50, through: 10_000, by: 50)) : Array(2...338), id: \.self) { amount in
-                            Text(amount.formatted())
-                                .tag(amount)
-                                .font(.system(.title2, design: .rounded, weight: .medium))
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(width: 180, height: 190)
-                    .clipped()
-
-                    Text(unit.symbol)
-                        .font(.system(.title3, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-
-                Button {
-                    onSave(unit.milliliters(fromDisplayedValue: Double(selectedGoalDisplay)))
-                    dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .padding(.horizontal, 24)
-
-                Spacer()
-            }
-            .padding(.top, 24)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
+        WheelSheet(title: String(localized: "Daily Water Goal")) {
+            onSave(unit.milliliters(fromDisplayedValue: Double(selectedGoalDisplay)))
+        } wheel: {
+            HStack(spacing: 0) {
+                WheelColumn(
+                    title: Text(unit.title), selection: $selectedGoalDisplay,
+                    values: unit == .milliliters ? Array(stride(from: 50, through: 10_000, by: 50)) : Array(2...338),
+                    width: 120
+                ) { Text($0.formatted()) }
+                WheelUnit(Text(unit.symbol))
             }
         }
         .presentationDetents([.medium])

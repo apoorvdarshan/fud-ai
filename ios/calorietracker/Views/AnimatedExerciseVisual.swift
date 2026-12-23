@@ -17,7 +17,8 @@ struct AnimatedExerciseVisual: View {
     var fallbackSystemImage = "figure.strengthtraining.traditional"
     var fallbackTitle = String(localized: "Exercise")
     @Environment(ProfileStore.self) private var profileStore
-    @State private var animate = false
+
+    private var isThumbnail: Bool { height < 120 }
 
     var body: some View {
         let visualAsset = resolvedVisualAsset
@@ -36,11 +37,10 @@ struct AnimatedExerciseVisual: View {
         }
         .frame(maxWidth: fillsWidth ? .infinity : nil)
         .frame(height: height)
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Color(uiColor: .separator).opacity(0.35), lineWidth: 0.5)
-        )
+        .clipShape(RoundedRectangle(
+            cornerRadius: isThumbnail ? AppLayout.fieldCorner : AppLayout.cardCorner,
+            style: .continuous
+        ))
     }
 
     private var effectiveMaxPixelSize: Int? {
@@ -88,33 +88,22 @@ struct AnimatedExerciseVisual: View {
 
     private var fallbackVisual: some View {
         ZStack {
-            LinearGradient(
-                colors: [
-                    Color.workoutPanel,
-                    Color.workoutCard,
-                    Color.workoutAccent.opacity(animate ? 0.20 : 0.10)
-                ],
-                startPoint: animate ? .topLeading : .bottomLeading,
-                endPoint: animate ? .bottomTrailing : .topTrailing
-            )
-            .animation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true), value: animate)
+            Color.workoutVisual
 
             VStack(spacing: 12) {
                 Image(systemName: muscleGroup?.icon ?? fallbackSystemImage)
-                    .font(.system(size: 36, weight: .semibold))
-                    .symbolEffect(.pulse, options: .repeating, value: animate)
-                Text((muscleGroup?.title ?? fallbackTitle).uppercased())
-                    .font(.caption.weight(.bold))
-                    .tracking(1.2)
-                if let equipment {
-                    Text(equipment.title)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.workoutMutedText)
+                    .font(.system(size: isThumbnail ? height * 0.42 : 36, weight: .semibold))
+                if !isThumbnail {
+                    Text(muscleGroup?.title ?? fallbackTitle)
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    if let equipment {
+                        Text(equipment.title)
+                            .font(.system(.footnote, design: .rounded))
+                    }
                 }
             }
-            .foregroundStyle(Color.workoutCharcoal)
+            .foregroundStyle(.secondary)
         }
-        .onAppear { animate = true }
     }
 }
 
@@ -143,7 +132,7 @@ private struct ExerciseImageView: View {
         ZStack {
             // Opaque in light and dark so transparent PNG cutouts never
             // composite over scrolling content behind a sticky hero.
-            Color.workoutBackground
+            Color.workoutVisual
 
             if let displayedImage {
                 exerciseFrame(displayedImage)

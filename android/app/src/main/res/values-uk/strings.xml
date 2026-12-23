@@ -48,7 +48,6 @@
     <string name="action_reset">Скинути</string>
     <string name="action_keep_going">Рухаємось далі</string>
     <string name="action_send">Надіслати</string>
-    <string name="action_pin">Закріпити</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">ккал</string>
@@ -410,7 +409,6 @@
     <string name="home_sodium_format">Натрій: %1$.1f мг</string>
     <string name="home_potassium_format">Калій: %1$.1f мг</string>
     <string name="home_cholesterol_format">Холестерин: %1$.1f мг</string>
-    <string name="home_serving_format">Порція: ~%1$d г</string>
     <string name="home_protein_value">Білок: %1$d г</string>
     <string name="home_carbs_value">Вуглеводи: %1$d г</string>
     <string name="home_fat_value">Жири: %1$d г</string>
@@ -434,9 +432,7 @@
     <string name="error_barcode_title">Не вдалося використати цей штрихкод</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Деталі страви</string>
     <string name="sheet_serving">Порція</string>
-    <string name="sheet_nutrition">Харчова цінність</string>
     <string name="sheet_meal">Прийом їжі</string>
     <string name="sheet_more_nutrition">Більше про харчування</string>
     <string name="sheet_name">Назва</string>
@@ -500,7 +496,7 @@
 
     <!-- Nutrition detail sheet -->
     <string name="nutrition_details_title">Деталі харчування</string>
-    <string name="nutrition_section_macros">Макронутрієнти</string>
+    <string name="nutrition_section_macros">Макроси</string>
     <string name="nutrition_section_detailed">Детальна інформація про харчування</string>
     <string name="nutrition_label_calories">Калорії</string>
     <string name="nutrition_label_protein">Білок</string>
@@ -1045,7 +1041,6 @@
     <string name="sheet_gender">Стать</string>
     <string name="sheet_activity_level">Рівень активності</string>
     <string name="sheet_goal">Мета</string>
-    <string name="sheet_target_weight">Цільова вага</string>
     <string name="sheet_weight">Вага</string>
     <string name="sheet_birthday">День народження</string>
     <string name="sheet_appearance">Зовнішній вигляд</string>
@@ -1065,7 +1060,6 @@
     <string name="sheet_selected_a11y">Вибрано</string>
     <string name="sheet_reset_to_auto">Скинути до автобалансу</string>
 
-    <string name="sheet_macros">Макроси</string>
     <string name="sheet_macros_subtitle">Закріпіть до 2 макросів у точних грамах. Незакріплені автоматично балансуються із залишку калорій.</string>
     <string name="sheet_macro_pinned">закріплено</string>
     <string name="sheet_macro_auto">авто</string>
@@ -1248,25 +1242,16 @@
     <string name="export_range">Діапазон</string>
     <string name="export_format">Формат</string>
     <string name="export_action">Експортувати</string>
-    <string name="settings_other_nutrients">Інші нутрієнти</string>
     <string name="settings_other_nutrient_goals">Цілі для інших нутрієнтів</string>
     <string name="settings_other_nutrients_note">Під час оновлення цілей ваші значення зберігаються. Поверніть стандартне значення нутрієнта, щоб ШІ знову міг його коригувати.</string>
     <string name="settings_amino_acids_note">Якщо увімкнено, аналіз їжі за допомогою ШІ також оцінює 9 незамінних амінокислот. Значення — це оцінки ШІ, а не вимірювання.</string>
-    <string name="settings_reset_defaults">Скинути до стандартних</string>
     <string name="copy_from">Копіювати з</string>
-    <string name="macro_protein_format">Білок: %1$s</string>
-    <string name="macro_carbs_format">Вуглеводи: %1$s</string>
-    <string name="macro_fat_format">Жири: %1$s</string>
     <string name="macro_abbrev_protein">Б</string>
     <string name="macro_abbrev_carbs">В</string>
     <string name="macro_abbrev_fat">Ж</string>
     <string name="home_meal_macro_summary_format">%1$dБ · %2$dВ · %3$dЖ</string>
     <string name="nutrient_fiber_format">Клітковина: %1$s г</string>
-    <string name="nutrient_sugar_format">Цукор: %1$s г</string>
-    <string name="nutrient_sat_fat_format">Насичені жири: %1$s г</string>
     <string name="nutrient_sodium_format">Натрій: %1$s мг</string>
-    <string name="nutrient_potassium_format">Калій: %1$s мг</string>
-    <string name="nutrient_cholesterol_format">Холестерин: %1$s мг</string>
     <string name="label_date">Дата</string>
     <string name="label_time">Час</string>
     <string name="share_meal">Поділитися стравою</string>
@@ -1317,8 +1302,6 @@
         <item quantity="many">Скопіювати %1$d страв до %2$s</item>
         <item quantity="other">Скопіювати %1$d страв до %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">Перше фото збережено</string>
-    <string name="home_take_second_shot">Зробіть другий знімок</string>
     <string name="edit_reprocess_section">Повторна обробка за допомогою ШІ</string>
     <string name="edit_reprocess_hint">Додайте нотатку для уточнення запису (напр., велика миска, додаткова оливкова олія) і натисніть «Повторно обробити»</string>
     <string name="edit_reprocess">Повторно обробити</string>
@@ -1328,8 +1311,6 @@
     <string name="edit_remove_from_favorites">Видалити з вибраного</string>
     <string name="edit_delete_food_log">Видалити запис про їжу</string>
     <string name="edit_reprocessing_failed">Помилка обробки</string>
-    <string name="section_date_time">Дата і час</string>
-    <string name="section_share">Поділитися</string>
     <string name="placeholder_hour">Година</string>
     <string name="placeholder_minute">Хвилина</string>
     <string name="nutrition_label_trans_fat">Трансжири</string>
@@ -1376,9 +1357,6 @@
     <string name="settings_reset_autobalance">Скинути до автобалансу</string>
     <string name="settings_pace_loss_format">втрата %1$s/тиж.</string>
     <string name="settings_pace_gain_format">набір %1$s/тиж.</string>
-    <string name="settings_macro_pin_hint">Закріпіть до 2 макросів у точних грамах. Незакріплені автоматично балансуються із залишку калорій.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (закріплено)</string>
-    <string name="settings_macro_auto_label_format">%1$s (авто)</string>
     <string name="vm_health_connect_needed">Потрібен Health Connect</string>
     <string name="vm_not_enough_energy">Недостатньо даних про енергію</string>
     <string name="vm_adaptive_on_message">Адаптивні цілі ввімкнено. Fud AI перевірятиме їх раз на тиждень, коли збереться достатньо даних про їжу та вагу.</string>

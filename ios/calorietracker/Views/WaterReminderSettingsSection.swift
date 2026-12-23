@@ -73,7 +73,7 @@ struct WaterReminderSettingsSection: View {
 
     var body: some View {
         Section {
-            SettingsHelpRow(String(localized: "Water Reminder"), systemImage: "drop.fill", help: .waterReminder) { title in
+            SettingsHelpRow(String(localized: "Water Reminder"), systemImage: "drop.fill", color: AppColors.water, help: .waterReminder) { title in
                 Toggle(title, isOn: $isEnabled)
                     .tint(AppColors.calorie)
                     .accessibilityIdentifier("settings.water.reminder.enabled")
@@ -89,7 +89,7 @@ struct WaterReminderSettingsSection: View {
                         Text(verbatim: WaterReminderText.repeatTitle(intervalHours: option)).tag(option)
                     }
                 } label: {
-                    rowLabel(Text("Repeat", tableName: table), icon: "repeat")
+                    SettingsLabel(Text("Repeat", tableName: table), systemImage: "repeat", color: AppColors.water)
                 }
                 .pickerStyle(.menu)
                 .tint(.secondary)
@@ -128,20 +128,10 @@ struct WaterReminderSettingsSection: View {
         } footer: {
             if isEnabled, schedule.repeats {
                 Text(verbatim: WaterReminderText.summary(of: schedule))
-                    .font(.system(.caption, design: .rounded))
                     .accessibilityIdentifier("settings.water.reminder.summary")
             }
         }
         .listRowBackground(AppColors.appCard)
-    }
-
-    private func rowLabel(_ title: Text, icon: String) -> some View {
-        Label {
-            title
-        } icon: {
-            Image(systemName: icon)
-                .foregroundStyle(AppColors.calorie)
-        }
     }
 
     private func timePicker(_ title: Text, icon: String, minuteOfDay: Binding<Int>) -> some View {
@@ -152,7 +142,7 @@ struct WaterReminderSettingsSection: View {
             ),
             displayedComponents: .hourAndMinute
         ) {
-            rowLabel(title, icon: icon)
+            SettingsLabel(title, systemImage: icon, color: AppColors.water)
         }
         .tint(AppColors.calorie)
     }

@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">İsteğe bağlı: Yapay zekâ anahtarlarını biz yönetelim</string>
     <string name="hosted_upsell_body">Fud AI kendi API anahtarlarınızla (BYOK) ücretsizdir ve her zaman öyle kalacak. Anahtarlarla uğraşmak kafa karıştırıcı geliyorsa Plus ve Pro planları, yönetmeniz gereken hiçbir anahtar olmadan yapay zekâyı sizin için çalıştırır. Tamamen isteğe bağlıdır; siz geçiş yapmadıkça hiçbir şey değişmez.</string>
     <string name="hosted_upsell_cta">Plus ve Pro planlarını görün</string>
-    <string name="hosted_upsell_keep">BYOK ile devam et (ücretsiz)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI yapay zekâyı senin için çalıştırır, API anahtarı kurmana gerek yok. İstediğin zaman Ayarlar’dan kendi anahtarına geçebilirsin.</string>

@@ -47,7 +47,6 @@
     <string name="action_reset">रीसेट</string>
     <string name="action_keep_going">जारी रखें</string>
     <string name="action_send">भेजें</string>
-    <string name="action_pin">पिन करें</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -428,7 +427,6 @@
     <string name="home_sodium_format">सोडियम: %1$.1fmg</string>
     <string name="home_potassium_format">पोटैशियम: %1$.1fmg</string>
     <string name="home_cholesterol_format">कोलेस्ट्रॉल: %1$.1fmg</string>
-    <string name="home_serving_format">सर्विंग: ~%1$dg</string>
     <string name="home_protein_value">प्रोटीन: %1$dg</string>
     <string name="home_carbs_value">कार्ब्स: %1$dg</string>
     <string name="home_fat_value">फैट: %1$dg</string>
@@ -452,7 +450,6 @@
     <string name="error_barcode_title">यह बारकोड इस्तेमाल नहीं हो सका</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">भोजन विवरण</string>
     <string name="sheet_serving">सर्विंग</string>
     <string name="recipe_servings_title">रेसिपी में सर्विंग</string>
     <string name="recipe_servings_footer">सभी सामग्री जोड़ने के बाद इसे सेट करें। Fud AI रेसिपी को बाँट देता है ताकि आप 1 सर्विंग लॉग करें, और सहेजे गए भोजन उस सर्विंग का आकार याद रखते हैं।</string>
@@ -469,7 +466,6 @@
     <string name="settings_add_menu_title">+ मेन्यू</string>
     <string name="settings_add_menu_food_section">भोजन जोड़ें मेन्यू</string>
     <string name="settings_add_menu_groups">समूह</string>
-    <string name="sheet_nutrition">पोषण</string>
     <string name="sheet_meal">भोजन</string>
     <string name="sheet_more_nutrition">अधिक पोषण</string>
     <string name="sheet_name">नाम</string>
@@ -955,7 +951,6 @@
     <string name="sheet_gender">लिंग</string>
     <string name="sheet_activity_level">गतिविधि स्तर</string>
     <string name="sheet_goal">लक्ष्य</string>
-    <string name="sheet_target_weight">लक्ष्य वज़न</string>
     <string name="sheet_weight">वज़न</string>
     <string name="sheet_birthday">जन्मदिन</string>
     <string name="sheet_appearance">दिखावट</string>
@@ -972,7 +967,6 @@
     <string name="sheet_selected_a11y">चयनित</string>
     <string name="sheet_reset_to_auto">ऑटो-बैलेंस पर रीसेट करें</string>
 
-    <string name="sheet_macros">मैक्रो</string>
     <string name="sheet_macros_subtitle">सटीक ग्राम पर 2 मैक्रो तक पिन करें। अनपिन किए गए शेष कैलोरी से ऑटो-बैलेंस होते हैं।</string>
     <string name="sheet_macro_pinned">पिन किया गया</string>
     <string name="sheet_macro_auto">ऑटो</string>
@@ -1199,7 +1193,6 @@
     <string name="export_range">अवधि</string>
     <string name="export_format">फ़ॉर्मेट</string>
     <string name="export_action">एक्सपोर्ट करें</string>
-    <string name="settings_other_nutrients">अन्य पोषक तत्व</string>
     <string name="settings_other_nutrient_goals">अन्य पोषक तत्व लक्ष्य</string>
     <string name="settings_fasting_tracking">उपवास ट्रैकिंग</string>
     <string name="settings_walk_run_quick_log">वॉक और रन</string>
@@ -1290,9 +1283,6 @@
     <string name="settings_reset_autobalance">ऑटो-बैलेंस पर रीसेट करें</string>
     <string name="settings_pace_loss_format">%1$s/सप्ताह कमी</string>
     <string name="settings_pace_gain_format">%1$s/सप्ताह बढ़त</string>
-    <string name="settings_macro_pin_hint">सटीक ग्राम पर 2 मैक्रो तक पिन करें। अनपिन किए गए शेष कैलोरी से ऑटो-बैलेंस होते हैं।</string>
-    <string name="settings_macro_pinned_label_format">%1$s (पिन किया गया)</string>
-    <string name="settings_macro_auto_label_format">%1$s (ऑटो)</string>
     <string name="vm_health_connect_needed">Health Connect ज़रूरी है</string>
     <string name="vm_not_enough_energy">पर्याप्त ऊर्जा डेटा नहीं</string>
     <string name="vm_adaptive_on_message">अनुकूली लक्ष्य चालू हैं। पर्याप्त भोजन और वज़न डेटा होने के बाद Fud AI हफ़्ते में एक बार जाँच करेगा।</string>
@@ -1411,8 +1401,6 @@
         <item quantity="one">%1$d खाद्य पदार्थ %2$s में कॉपी करें</item>
         <item quantity="other">%1$d खाद्य पदार्थ %2$s में कॉपी करें</item>
     </plurals>
-    <string name="home_first_photo_saved">पहली फ़ोटो सहेजी गई</string>
-    <string name="home_take_second_shot">दूसरी फ़ोटो लें</string>
     <string name="edit_reprocess_section">AI से फिर से प्रोसेस करें</string>
     <string name="edit_reprocess_hint">इस प्रविष्टि को बेहतर बनाने के लिए नोट जोड़ें — जैसे बड़ा कटोरा, ज़्यादा जैतून का तेल — फिर फिर से प्रोसेस करें पर टैप करें</string>
     <string name="edit_reprocess">फिर से प्रोसेस करें</string>
@@ -1422,8 +1410,6 @@
     <string name="edit_remove_from_favorites">पसंदीदा से हटाएं</string>
     <string name="edit_delete_food_log">फ़ूड लॉग हटाएं</string>
     <string name="edit_reprocessing_failed">फिर से प्रोसेस करना विफल रहा</string>
-    <string name="section_date_time">तारीख और समय</string>
-    <string name="section_share">साझा करें</string>
     <string name="placeholder_hour">घंटा</string>
     <string name="placeholder_minute">मिनट</string>
     <string name="nutrition_label_trans_fat">ट्रांस फैट</string>
@@ -1458,21 +1444,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">लॉग करते समय भोजन की फ़ोटो गैलरी में भी सहेजें</string>
     <string name="settings_other_nutrients_note">लक्ष्य अपडेट होने पर आपकी तय की गई मात्राएँ बनी रहती हैं। AI को फिर से बदलाव करने देने के लिए पोषक तत्व की डिफ़ॉल्ट मात्रा सेट करें।</string>
     <string name="settings_amino_acids_note">चालू होने पर, AI भोजन विश्लेषण 9 आवश्यक अमीनो एसिड का भी अनुमान लगाता है। मान AI अनुमान हैं, माप नहीं।</string>
-    <string name="settings_reset_defaults">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="copy_from">यहाँ से कॉपी करें</string>
-    <string name="macro_protein_format">प्रोटीन: %1$s</string>
-    <string name="macro_carbs_format">कार्ब्स: %1$s</string>
-    <string name="macro_fat_format">फैट: %1$s</string>
     <string name="macro_abbrev_protein">प्रो</string>
     <string name="macro_abbrev_carbs">का</string>
     <string name="macro_abbrev_fat">फै</string>
     <string name="home_meal_macro_summary_format">%1$dप्रो · %2$dका · %3$dफै</string>
     <string name="nutrient_fiber_format">फाइबर: %1$s ग्रा</string>
-    <string name="nutrient_sugar_format">चीनी: %1$s ग्रा</string>
-    <string name="nutrient_sat_fat_format">सैचुरेटेड फैट: %1$s ग्रा</string>
     <string name="nutrient_sodium_format">सोडियम: %1$s मि.ग्रा</string>
-    <string name="nutrient_potassium_format">पोटैशियम: %1$s मि.ग्रा</string>
-    <string name="nutrient_cholesterol_format">कोलेस्ट्रॉल: %1$s मि.ग्रा</string>
     <string name="label_date">दिनांक</string>
     <string name="label_time">समय</string>
     <string name="share_meal">भोजन शेयर करें</string>

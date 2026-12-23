@@ -35,191 +35,188 @@ struct WorkoutLogExerciseCard: View {
     var restingSetID: UUID? = nil
     /// Nil when rest is unavailable (rest timer off, or not today's log).
     var startRest: ((UUID) -> Void)? = nil
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var isCardio: Bool { exercise.isCardio }
     private var muscleNames: String { exercise.primaryMuscles.map(ExerciseLabels.term).joined(separator: ", ") }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Button(action: openDetail) {
-                HStack(alignment: .center, spacing: 12) {
-                    AnimatedExerciseVisual(
-                        exerciseName: exercise.name,
-                        imagePaths: exercise.imagePaths,
-                        height: 64,
-                        fillsWidth: false,
-                        allowsDerivedImageLookup: false,
-                        animatesFrames: false
-                    )
-                    .frame(width: 64, height: 64)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .stroke(Color.workoutHairline.opacity(0.48), lineWidth: 0.7)
-                    }
-                    .clipped()
-                    .layoutPriority(0)
-                    .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 8) {
+            header
 
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(exercise.name)
-                            .font(.system(.headline, design: .rounded, weight: .semibold))
-                            .foregroundStyle(Color.workoutCharcoal)
-                            .lineLimit(2)
-
-                        Text("\(muscleNames) - \(ExerciseLabels.term(exercise.rawEquipment))")
-                            .font(.system(.caption, design: .rounded, weight: .semibold))
-                            .foregroundStyle(Color.workoutMutedText)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.72)
-                    }
+            if !isCardio, let lastTimeSummary {
+                Text("Last time: \(lastTimeSummary)")
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .layoutPriority(1)
+            }
 
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(Color.workoutMutedText.opacity(0.72))
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 4) {
+                    amountControl
+                    HStack(spacing: 0) { actions }
                 }
+            } else {
+                HStack(spacing: 0) {
+                    amountControl
+                    Spacer(minLength: 4)
+                    actions
+                }
+            }
+
+            if !isCardio { setRows }
+        }
+        .appCard()
+    }
+
+    private var header: some View {
+        Button(action: openDetail) {
+            HStack(alignment: .center, spacing: 12) {
+                AnimatedExerciseVisual(
+                    exerciseName: exercise.name,
+                    imagePaths: exercise.imagePaths,
+                    height: 56,
+                    fillsWidth: false,
+                    allowsDerivedImageLookup: false,
+                    animatesFrames: false
+                )
+                .frame(width: 56, height: 56)
+                .clipShape(RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
+                .layoutPriority(0)
+                .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(exercise.name)
+                        .font(.system(.headline, design: .rounded, weight: .semibold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+
+                    Text("\(muscleNames) - \(ExerciseLabels.term(exercise.rawEquipment))")
+                        .font(.system(.footnote, design: .rounded))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                        .minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .layoutPriority(1)
+
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(exercise.name), \(muscleNames), \(ExerciseLabels.term(exercise.rawEquipment))")
+        .accessibilityHint("Opens exercise instructions")
+        .accessibilityActions {
+            if let moveUp { Button("Move up", action: moveUp) }
+            if let moveDown { Button("Move down", action: moveDown) }
+        }
+    }
+
+    @ViewBuilder
+    private var amountControl: some View {
+        if isCardio {
+            // Cardio has no RPE fields, so effort is chosen directly (Moderate by default).
+            effortMenu
+        } else {
+            Stepper(
+                value: Binding(get: { exercise.sets.count }, set: updateSetCount),
+                in: 1...12
+            ) {
+                Text("\(exercise.sets.count)")
+                    .font(.system(.headline, design: .rounded, weight: .bold))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .frame(minWidth: 20, alignment: .leading)
+            }
+            .fixedSize()
+            .accessibilityLabel("Sets")
+            .accessibilityValue("\(exercise.sets.count)")
+            .accessibilityHint("Adjust from one to twelve sets")
+        }
+    }
+
+    @ViewBuilder
+    private var actions: some View {
+        if !isCardio {
+            Button(action: showHistory) {
+                // The word where it fits, else the icon, so the line never wraps.
+                ViewThatFits(in: .horizontal) {
+                    Text("History")
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                        .fixedSize()
+                    actionIcon("clock.arrow.circlepath").frame(width: 44)
+                }
+                .foregroundStyle(Color.workoutAccent)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .trailing)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(exercise.name), \(muscleNames), \(ExerciseLabels.term(exercise.rawEquipment))")
-            .accessibilityHint("Opens exercise instructions")
-            .accessibilityActions {
-                if let moveUp { Button("Move up", action: moveUp) }
-                if let moveDown { Button("Move down", action: moveDown) }
-            }
-
-            if !isCardio {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    if let lastTimeSummary {
-                        Text("Last time: \(lastTimeSummary)")
-                            .font(.system(.caption, design: .rounded, weight: .semibold))
-                            .foregroundStyle(Color.workoutMutedText)
-                            .lineLimit(2)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    } else {
-                        Spacer(minLength: 0)
-                    }
-
-                    Button(action: showHistory) {
-                        Text("History")
-                            .font(.system(.caption, design: .rounded, weight: .heavy))
-                            .foregroundStyle(Color.workoutAccent)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Shows past logged sets for this exercise")
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .center, spacing: 6) {
-                    Image(systemName: isCardio ? "figure.run" : "list.number")
-                        .font(.caption.weight(.heavy))
-                        .foregroundStyle(Color.workoutMutedText)
-
-                    if isCardio {
-                        // Cardio has no RPE fields, so effort is chosen directly (Moderate by default).
-                        effortMenu
-                    }
-
-                    Spacer(minLength: 0)
-
-                    if !isCardio {
-                        Stepper(
-                            value: Binding(get: { exercise.sets.count }, set: updateSetCount),
-                            in: 1...12
-                        ) {
-                            Text("\(exercise.sets.count)")
-                                .font(.caption.weight(.heavy))
-                                .foregroundStyle(Color.workoutCharcoal)
-                                .lineLimit(1)
-                        }
-                        .fixedSize()
-                        .accessibilityLabel("Sets")
-                        .accessibilityValue("\(exercise.sets.count)")
-                        .accessibilityHint("Adjust from one to twelve sets")
-
-                    }
-
-                    HStack(spacing: 0) {
-                        WorkoutExerciseTimerControls(
-                            exerciseID: exercise.id,
-                            exerciseName: exercise.name,
-                            timer: exercise.timer,
-                            action: timerAction
-                        )
-                        Button(action: toggleSaved) {
-                            Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
-                                .font(.system(size: 17, weight: .bold))
-                                .frame(width: 36, height: 36)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                        .foregroundStyle(isSaved ? Color.workoutAccent : Color.workoutMutedText.opacity(0.72))
-                        .accessibilityLabel(isSaved ? "Unsave exercise" : "Save exercise")
-                        .accessibilityHint(isSaved ? "Removes this exercise from Saved" : "Adds this exercise to Saved")
-
-                        Button(role: .destructive, action: removeExercise) {
-                            Image(systemName: "trash")
-                                .font(.system(size: 17, weight: .bold))
-                                .frame(width: 36, height: 36)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                        .foregroundStyle(Color(red: 0.78, green: 0.14, blue: 0.12))
-                        .accessibilityLabel("Remove exercise")
-                        .accessibilityHint("Removes this exercise from the selected day")
-                    }
-                }
-
-                if !isCardio {
-                    VStack(spacing: 0) {
-                        ForEach(Array(exercise.sets.enumerated()), id: \.element.id) { index, set in
-                            WorkoutLogSetRow(
-                                exerciseID: exercise.id,
-                                setIndex: index,
-                                set: set,
-                                rpeScale: rpeScale,
-                                weightUnit: weightUnit,
-                                focusedField: focusedField,
-                                updateWeight: { updateWeight(set.id, $0) },
-                                updateReps: { updateReps(set.id, $0) },
-                                updateRPE: { updateRPE(set.id, $0) },
-                                isResting: restingSetID == set.id,
-                                startRest: startRest.map { start -> () -> Void in { start(set.id) } }
-                            )
-                            .id(set.id)
-
-                            if index < exercise.sets.count - 1 {
-                                Divider()
-                                    .overlay(Color.workoutHairline.opacity(0.5))
-                                    .padding(.leading, 64)
-                            }
-                        }
-                    }
-                }
-
-
-            }
+            .layoutPriority(1)
+            .accessibilityLabel("History")
+            .accessibilityHint("Shows past logged sets for this exercise")
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.workoutPanel, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(Color.workoutHairline.opacity(0.82), lineWidth: 0.8)
+
+        WorkoutExerciseTimerControls(
+            exerciseID: exercise.id,
+            exerciseName: exercise.name,
+            timer: exercise.timer,
+            action: timerAction
+        )
+
+        Button(action: toggleSaved) {
+            actionIcon(isSaved ? "bookmark.fill" : "bookmark")
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
-        .shadow(color: shadowColor, radius: colorScheme == .light ? 0 : 12, x: 0, y: colorScheme == .light ? 0 : 7)
+        .buttonStyle(.plain)
+        .foregroundStyle(isSaved ? Color.workoutAccent : Color.secondary)
+        .accessibilityLabel(isSaved ? "Unsave exercise" : "Save exercise")
+        .accessibilityHint(isSaved ? "Removes this exercise from Saved" : "Adds this exercise to Saved")
+
+        Button(role: .destructive, action: removeExercise) {
+            actionIcon("trash")
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.red)
+        // The icon, not its touch area, lines up with the card's edge.
+        .padding(.trailing, -12)
+        .accessibilityLabel("Remove exercise")
+        .accessibilityHint("Removes this exercise from the selected day")
     }
 
-    private var shadowColor: Color {
-        colorScheme == .light ? .clear : Color.black.opacity(0.22)
+    private func actionIcon(_ systemImage: String) -> some View {
+        Image(systemName: systemImage).font(.system(size: 17, weight: .medium))
+    }
+
+    private var setRows: some View {
+        VStack(spacing: 0) {
+            WorkoutLogSetHeadings(weightUnit: weightUnit, showsRest: startRest != nil)
+
+            ForEach(Array(exercise.sets.enumerated()), id: \.element.id) { index, set in
+                WorkoutLogSetRow(
+                    exerciseID: exercise.id,
+                    setIndex: index,
+                    set: set,
+                    rpeScale: rpeScale,
+                    weightUnit: weightUnit,
+                    focusedField: focusedField,
+                    updateWeight: { updateWeight(set.id, $0) },
+                    updateReps: { updateReps(set.id, $0) },
+                    updateRPE: { updateRPE(set.id, $0) },
+                    isResting: restingSetID == set.id,
+                    startRest: startRest.map { start -> () -> Void in { start(set.id) } }
+                )
+                .id(set.id)
+            }
+        }
+        // The largest size at which "102.5" still fits its field.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     private var effortMenu: some View {
@@ -237,10 +234,10 @@ struct WorkoutLogExerciseCard: View {
                 Image(systemName: "chevron.up.chevron.down")
                     .font(.caption2.weight(.bold))
             }
-            .font(.system(.caption, design: .rounded, weight: .heavy))
+            .font(.system(.subheadline, design: .rounded, weight: .semibold))
             .foregroundStyle(Color.workoutAccent)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
             .background(Color.workoutAccent.opacity(0.12), in: Capsule())
             .frame(minHeight: 44)
             .contentShape(Rectangle())
@@ -266,7 +263,8 @@ struct WorkoutLogReorderRow: View {
         HStack(spacing: 8) {
             HStack(spacing: 12) {
                 Text(position, format: .number)
-                    .font(.system(.title3, design: .rounded, weight: .heavy))
+                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .monospacedDigit()
                     .foregroundStyle(Color.workoutAccent)
                     .frame(minWidth: 26)
 
@@ -279,8 +277,7 @@ struct WorkoutLogReorderRow: View {
                     animatesFrames: false
                 )
                 .frame(width: 48, height: 48)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .clipped()
+                .clipShape(RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
                 .accessibilityHidden(true)
 
                 Text(exercise.name)
@@ -296,23 +293,15 @@ struct WorkoutLogReorderRow: View {
             moveButton(systemImage: "chevron.down", enabled: canMoveDown, action: moveDown)
                 .accessibilityLabel(Text("Move \(exercise.name) down"))
         }
-        .padding(.vertical, 10)
-        .padding(.leading, 14)
-        .padding(.trailing, 10)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.workoutPanel, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(Color.workoutHairline.opacity(0.82), lineWidth: 0.8)
-        }
+        .appCard(padding: 12)
     }
 
     private func moveButton(systemImage: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.system(size: 20, weight: .bold))
+                .font(.system(size: 18, weight: .semibold))
                 .frame(width: 48, height: 48)
-                .background(Color.workoutAccent.opacity(enabled ? 0.14 : 0.05), in: Circle())
+                .background(enabled ? Color.workoutAccent.opacity(0.14) : Color.primary.opacity(0.06), in: Circle())
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -347,7 +336,7 @@ private struct WorkoutExerciseTimerControls: View {
         } label: {
             VStack(spacing: 1) {
                 Image(systemName: isRunning ? "stopwatch.fill" : "stopwatch")
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.system(size: 17, weight: .medium))
                 if hasStarted {
                     TimelineView(.animation(minimumInterval: 1, paused: !isRunning)) { context in
                         Text(durationText(at: context.date))
@@ -362,7 +351,7 @@ private struct WorkoutExerciseTimerControls: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .foregroundStyle(!hasStarted ? Color.workoutMutedText.opacity(0.72) : Color.workoutAccent)
+        .foregroundStyle(hasStarted ? Color.workoutAccent : Color.secondary)
         .accessibilityLabel(hasStarted ? "Timer options for \(exerciseName)" : "Start timer for \(exerciseName)")
         .accessibilityValue(!hasStarted ? "" : "\(durationText(at: .now)), \(stateText)")
         .accessibilityIdentifier("workout.timer.\(exerciseID).primary")
@@ -387,6 +376,45 @@ private struct WorkoutExerciseTimerControls: View {
     }
 }
 
+enum WorkoutLogSetLayout {
+    static let spacing: CGFloat = 8
+    static let nameWidth: CGFloat = 46
+    static let restWidth: CGFloat = 36
+    static var repsTitle: String {
+        String(localized: "workout.set.reps", defaultValue: "Reps", comment: "Placeholder in a very narrow number field; use a short form")
+    }
+}
+
+/// Says once per card what the three number columns are. VoiceOver gets it from the fields.
+struct WorkoutLogSetHeadings: View {
+    let weightUnit: WeightUnit
+    let showsRest: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let stacks = typeSize.isAccessibilitySize
+        HStack(spacing: WorkoutLogSetLayout.spacing) {
+            if !stacks { Color.clear.frame(width: WorkoutLogSetLayout.nameWidth, height: 1) }
+            heading(weightUnit.rawValue)
+            heading(WorkoutLogSetLayout.repsTitle)
+            heading("RPE")
+            if showsRest, !stacks { Color.clear.frame(width: WorkoutLogSetLayout.restWidth, height: 1) }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func heading(_ title: String) -> some View {
+        Text(verbatim: title)
+            .font(.system(.caption, design: .rounded, weight: .medium))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            // Without its full height it would shrink at large text sizes, on some cards only.
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity)
+    }
+}
+
 private struct WorkoutLogSetRow: View {
     let exerciseID: UUID
     let setIndex: Int
@@ -399,50 +427,85 @@ private struct WorkoutLogSetRow: View {
     let updateRPE: (String) -> Void
     var isResting = false
     var startRest: (() -> Void)? = nil
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 8) {
-            Text("Set \(setIndex + 1)")
-                .font(.system(.subheadline, design: .rounded, weight: .bold))
-                .foregroundStyle(Color.workoutMutedText)
-                .lineLimit(1)
-                .minimumScaleFactor(0.82)
-                .frame(width: 46, alignment: .leading)
-
-            WorkoutLogSetValueField(
-                placeholder: weightUnit.rawValue,
-                text: Binding(get: { set.displayWeight(in: weightUnit) }, set: updateWeight),
-                keyboardType: .decimalPad,
-                focus: WorkoutLogSetFocus(exerciseID: exerciseID, setID: set.id, field: .weight),
-                focusedField: focusedField
-            )
-            .frame(maxWidth: .infinity)
-
-            WorkoutLogSetValueField(
-                placeholder: String(localized: "workout.set.reps", defaultValue: "Reps", comment: "Placeholder in a very narrow number field; use a short form"),
-                text: Binding(get: { set.reps }, set: updateReps),
-                keyboardType: .numberPad,
-                focus: WorkoutLogSetFocus(exerciseID: exerciseID, setID: set.id, field: .reps),
-                focusedField: focusedField
-            )
-            .frame(maxWidth: .infinity)
-
-            WorkoutLogSetValueField(
-                placeholder: "RPE",
-                text: Binding(get: { set.rpe }, set: updateRPE),
-                keyboardType: rpeScale.allowsDecimalInput ? .decimalPad : .numberPad,
-                focus: WorkoutLogSetFocus(exerciseID: exerciseID, setID: set.id, field: .rpe),
-                focusedField: focusedField
-            )
-            .frame(maxWidth: .infinity)
-
-            if let startRest {
-                WorkoutRestSetButton(setNumber: setIndex + 1, isResting: isResting, action: startRest)
+        Group {
+            if typeSize.isAccessibilitySize {
+                // Large numbers need the whole width, so the set's name goes above them.
+                VStack(spacing: 0) {
+                    HStack {
+                        name(.subheadline)
+                        Spacer()
+                        restButton
+                    }
+                    HStack(spacing: WorkoutLogSetLayout.spacing) { fields }
+                }
+            } else {
+                HStack(spacing: WorkoutLogSetLayout.spacing) {
+                    // Some languages need a long word for "Set": smaller then, or only the number.
+                    ViewThatFits(in: .horizontal) {
+                        name(.subheadline)
+                        name(.caption2)
+                        Text(setIndex + 1, format: .number)
+                            .font(.system(.subheadline, design: .rounded, weight: .medium))
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(width: WorkoutLogSetLayout.nameWidth, alignment: .leading)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Set \(setIndex + 1)")
+                    fields
+                    restButton
+                }
             }
         }
-        .padding(.vertical, 7)
+        .padding(.vertical, 4)
         .contentShape(Rectangle())
         .accessibilityHint("Opens set weight, reps and RPE input")
+    }
+
+    private func name(_ style: Font.TextStyle) -> some View {
+        Text("Set \(setIndex + 1)")
+            .font(.system(style, design: .rounded, weight: .medium))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+    }
+
+    @ViewBuilder
+    private var restButton: some View {
+        if let startRest {
+            WorkoutRestSetButton(setNumber: setIndex + 1, isResting: isResting, action: startRest)
+        }
+    }
+
+    @ViewBuilder
+    private var fields: some View {
+        WorkoutLogSetValueField(
+            placeholder: weightUnit.rawValue,
+            text: Binding(get: { set.displayWeight(in: weightUnit) }, set: updateWeight),
+            keyboardType: .decimalPad,
+            focus: WorkoutLogSetFocus(exerciseID: exerciseID, setID: set.id, field: .weight),
+            focusedField: focusedField
+        )
+        .frame(maxWidth: .infinity)
+
+        WorkoutLogSetValueField(
+            placeholder: WorkoutLogSetLayout.repsTitle,
+            text: Binding(get: { set.reps }, set: updateReps),
+            keyboardType: .numberPad,
+            focus: WorkoutLogSetFocus(exerciseID: exerciseID, setID: set.id, field: .reps),
+            focusedField: focusedField
+        )
+        .frame(maxWidth: .infinity)
+
+        WorkoutLogSetValueField(
+            placeholder: "RPE",
+            text: Binding(get: { set.rpe }, set: updateRPE),
+            keyboardType: rpeScale.allowsDecimalInput ? .decimalPad : .numberPad,
+            focus: WorkoutLogSetFocus(exerciseID: exerciseID, setID: set.id, field: .rpe),
+            focusedField: focusedField
+        )
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -459,18 +522,13 @@ private struct WorkoutLogSetValueField: View {
         TextField(placeholder, text: $text)
             .keyboardType(keyboardType)
             .textFieldStyle(.plain)
-            .font(.system(.subheadline, design: .rounded, weight: .bold).monospacedDigit())
-            .foregroundStyle(Color.workoutCharcoal)
+            .font(.system(.body, design: .rounded, weight: .semibold).monospacedDigit())
+            .foregroundStyle(.primary)
             .multilineTextAlignment(.center)
             .focused(focusedField, equals: focus)
-            .padding(.horizontal, 10)
-            .frame(height: 36)
-            .background(Color.workoutCard.opacity(0.74), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .stroke(Color.workoutHairline.opacity(0.4), lineWidth: 0.6)
-                    .allowsHitTesting(false)
-            }
+            .padding(.horizontal, 2)
+            .frame(maxWidth: .infinity, minHeight: 40)
+            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
             .contentShape(Rectangle())
             .simultaneousGesture(TapGesture().onEnded { focusedField.wrappedValue = focus })
     }
@@ -478,39 +536,18 @@ private struct WorkoutLogSetValueField: View {
 
 struct WorkoutLogEmptyRoutineRow: View {
     let splitTitle: String
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "plus.circle")
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(Color.workoutAccent)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text("No workouts logged")
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(Color.workoutCharcoal)
-                Text(String.localizedStringWithFormat(
-                    String(localized: String.LocalizationValue("Use + to pick %@ workouts for this day")),
-                    LocalizedDisplayText.text(splitTitle)
-                ))
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.workoutMutedText)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.workoutPanel.opacity(0.94), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(Color.workoutHairline.opacity(0.95), lineWidth: 1)
-        }
-        .shadow(color: shadowColor, radius: colorScheme == .light ? 0 : 10, x: 0, y: colorScheme == .light ? 0 : 5)
+        AppRow(
+            systemImage: "dumbbell.fill",
+            color: AppColors.energyBurn,
+            title: String(localized: "No workouts logged"),
+            subtitle: String.localizedStringWithFormat(
+                String(localized: String.LocalizationValue("Use + to pick %@ workouts for this day")),
+                LocalizedDisplayText.text(splitTitle)
+            )
+        )
+        .appCard(padding: 12)
         .accessibilityElement(children: .combine)
-    }
-
-    private var shadowColor: Color {
-        colorScheme == .light ? .clear : Color.black.opacity(0.16)
     }
 }

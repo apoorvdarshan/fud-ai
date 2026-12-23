@@ -1,38 +1,26 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.platform.testTag
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
@@ -43,12 +31,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -56,51 +40,49 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
-import com.apoorvdarshan.calorietracker.ui.util.gramsText
-import com.apoorvdarshan.calorietracker.services.FoodImageStore
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AminoAcid
 import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
+import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
-import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
-import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
-import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
+import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.ProductInfoField
 import com.apoorvdarshan.calorietracker.models.RecipeServings
-import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.ServingAmountExpression
+import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
-import com.apoorvdarshan.calorietracker.models.totals
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.allergenAnalysis
+import com.apoorvdarshan.calorietracker.models.totals
+import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
+import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.FullScreenImageViewer
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyText
-import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
-import kotlin.math.roundToInt
+import com.apoorvdarshan.calorietracker.ui.util.gramsText
 import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
 import java.time.ZoneId
+import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * First-time review sheet shown after photo / text / voice analysis returns
@@ -145,7 +127,7 @@ fun FoodResultSheet(
     onDismiss: () -> Unit
 ) {
     val thumbnails by produceState<List<Pair<Int, android.graphics.Bitmap>>?>(
-        initialValue = null,
+        initialValue = if (imageBytesList.isEmpty()) emptyList() else null,
         imageBytesList
     ) {
         value = withContext(Dispatchers.IO) {
@@ -264,10 +246,7 @@ fun FoodResultSheet(
             }
         }
     }
-    var mealMenuExpanded by rememberSaveable { mutableStateOf(false) }
     var servingMenuExpanded by rememberSaveable { mutableStateOf(false) }
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val sheetSurface = if (isDark) MaterialTheme.colorScheme.surface else Color(0xFFFAF3EE)
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val dismissKeyboard = {
@@ -485,7 +464,7 @@ fun FoodResultSheet(
         onDismissRequest = { if (!isSubmitting) onDismiss() },
         sheetState = state,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = sheetSurface
+        containerColor = MaterialTheme.colorScheme.background
     ) {
         SheetReviewToolbar(
             title = stringResource(R.string.sheet_review_food),
@@ -515,62 +494,15 @@ fun FoodResultSheet(
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = { dismissKeyboard() })
                 }
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 28.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+                .padding(horizontal = AppLayout.SideMargin),
+            contentPadding = PaddingValues(top = 6.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Swipeable original-photo gallery OR 80sp emoji fallback.
-            item {
-                Box(
-                    Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    val loadedThumbs = thumbnails
-                    if (!loadedThumbs.isNullOrEmpty()) {
-                        LazyRow(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)
-                        ) {
-                            itemsIndexed(loadedThumbs, key = { _, thumb -> thumb.first }) { index, (_, bitmap) ->
-                                Box {
-                                    androidx.compose.foundation.Image(
-                                        bitmap = bitmap.asImageBitmap(),
-                                        contentDescription = stringResource(R.string.cd_view_full_photo),
-                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                        modifier = Modifier
-                                            .size(240.dp)
-                                            .clip(RoundedCornerShape(20.dp))
-                                            .clickable { previewPhotoIndex = index }
-                                    )
-                                    if (loadedThumbs.size > 1) {
-                                        Text(
-                                            "${index + 1}/${loadedThumbs.size}",
-                                            color = Color.White,
-                                            fontSize = 11.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            modifier = Modifier
-                                                .align(Alignment.BottomEnd)
-                                                .padding(10.dp)
-                                                .background(Color.Black.copy(alpha = 0.58f), RoundedCornerShape(50))
-                                                .padding(horizontal = 9.dp, vertical = 5.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    } else if (imageBytesList.isNotEmpty() && thumbnails == null) {
-                        Box(
-                            Modifier.size(240.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            CircularProgressIndicator(
-                                color = AppColors.Calorie,
-                                modifier = Modifier.size(36.dp)
-                            )
-                        }
-                    } else {
-                        Text(analysis.emoji ?: "🍽", fontSize = 80.sp)
-                    }
+            // The emoji stands in when no photo can be read.
+            val hasPhotos = thumbnails?.isEmpty() != true
+            if (hasPhotos) {
+                item {
+                    FoodPhotoStrip(photos = thumbnails, onOpen = { previewPhotoIndex = it })
                 }
             }
 
@@ -578,23 +510,40 @@ fun FoodResultSheet(
                 item { SavedBarcodeLabelNoticeCard() }
             }
 
-            item { SheetSectionHeader(stringResource(R.string.sheet_food_details)) }
             item {
-                SheetPillRow {
-                    Text(stringResource(R.string.sheet_name), fontSize = 17.sp, modifier = Modifier.padding(end = 8.dp))
-                    Spacer(Modifier.weight(1f))
-                    androidx.compose.foundation.text.BasicTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        singleLine = true,
-                        textStyle = androidx.compose.ui.text.TextStyle(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontSize = 17.sp,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.End
-                        ),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Calorie),
-                        modifier = Modifier.weight(2f)
+                FoodSummaryCard(
+                    name = name,
+                    onNameChange = { name = it },
+                    emoji = if (hasPhotos) null else analysis.emoji ?: "🍽",
+                    calories = scaledInt(editableCalories),
+                    protein = scaledMacro(editableProtein),
+                    carbs = scaledMacro(editableCarbs),
+                    fat = scaledMacro(editableFat),
+                    editing = FoodSummaryEditing(
+                        unlocked = nutritionUnlocked,
+                        onToggleLock = {
+                            nutritionUnlocked = !nutritionUnlocked
+                            if (!nutritionUnlocked) dismissKeyboard()
+                        },
+                        onCalories = { editableCalories = energyUnit.kcalAmount(baseDoubleFromText(it)).roundToInt() },
+                        onProtein = { editableProtein = baseDoubleFromText(it) },
+                        onCarbs = { editableCarbs = baseDoubleFromText(it) },
+                        onFat = { editableFat = baseDoubleFromText(it) }
                     )
+                )
+            }
+            // A single food whose values came from USDA (#762). Only on this fresh review and
+            // only while the numbers are still USDA's: a new serving size keeps the line, a
+            // value typed by hand or an added ingredient removes it.
+            analysis.referenceFood?.takeIf {
+                editableIngredients.isEmpty() &&
+                    editableCalories == reviewMacros.calories &&
+                    editableProtein == reviewMacros.protein &&
+                    editableCarbs == reviewMacros.carbs &&
+                    editableFat == reviewMacros.fat
+            }?.let { referenceFood ->
+                item {
+                    UsdaReferenceCaption(stringResource(R.string.usda_reference_single_food_caption, referenceFood))
                 }
             }
 
@@ -606,8 +555,8 @@ fun FoodResultSheet(
                     SheetPillCard {
                         Text(
                             previewEntry().allergenAnalysis(profile.allergenSensitivities).summary(LocalContext.current),
-                            modifier = Modifier.padding(18.dp),
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f)
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                            style = MaterialTheme.typography.bodyLarge
                         )
                     }
                 }
@@ -638,70 +587,6 @@ fun FoodResultSheet(
                     onMenuExpandedChange = { servingMenuExpanded = it },
                     gramUnit = stringResource(R.string.unit_g)
                 )
-            }
-
-            item {
-                SheetSectionHeaderWithLock(
-                    title = stringResource(R.string.sheet_nutrition),
-                    unlocked = nutritionUnlocked,
-                    onToggle = {
-                        nutritionUnlocked = !nutritionUnlocked
-                        if (!nutritionUnlocked) dismissKeyboard()
-                    }
-                )
-            }
-            item {
-                SheetPillCard {
-                    ReviewNutritionValueRow(
-                        label = stringResource(R.string.nutrition_label_calories),
-                        displayValue = "${energyUnit.displayValue(scaledInt(editableCalories))}",
-                        editValue = "${energyUnit.displayValue(scaledInt(editableCalories))}",
-                        unit = energyUnitLabel(),
-                        unlocked = nutritionUnlocked,
-                        onEdit = { editableCalories = energyUnit.kcalAmount(baseDoubleFromText(it)).roundToInt() }
-                    )
-                    SheetHairline()
-                    ReviewNutritionValueRow(
-                        label = stringResource(R.string.nutrition_label_protein),
-                        displayValue = MacroValueFormatter.display(scaledMacro(editableProtein)),
-                        editValue = MacroValueFormatter.string(scaledMacro(editableProtein)),
-                        unit = stringResource(R.string.unit_g),
-                        unlocked = nutritionUnlocked,
-                        onEdit = { editableProtein = baseDoubleFromText(it) }
-                    )
-                    SheetHairline()
-                    ReviewNutritionValueRow(
-                        label = stringResource(R.string.nutrition_label_carbs),
-                        displayValue = MacroValueFormatter.display(scaledMacro(editableCarbs)),
-                        editValue = MacroValueFormatter.string(scaledMacro(editableCarbs)),
-                        unit = stringResource(R.string.unit_g),
-                        unlocked = nutritionUnlocked,
-                        onEdit = { editableCarbs = baseDoubleFromText(it) }
-                    )
-                    SheetHairline()
-                    ReviewNutritionValueRow(
-                        label = stringResource(R.string.nutrition_label_fat),
-                        displayValue = MacroValueFormatter.display(scaledMacro(editableFat)),
-                        editValue = MacroValueFormatter.string(scaledMacro(editableFat)),
-                        unit = stringResource(R.string.unit_g),
-                        unlocked = nutritionUnlocked,
-                        onEdit = { editableFat = baseDoubleFromText(it) }
-                    )
-                }
-            }
-            // A single food whose values came from USDA (#762). Only on this fresh review and
-            // only while the numbers are still USDA's: a new serving size keeps the line, a
-            // value typed by hand or an added ingredient removes it.
-            analysis.referenceFood?.takeIf {
-                editableIngredients.isEmpty() &&
-                    editableCalories == reviewMacros.calories &&
-                    editableProtein == reviewMacros.protein &&
-                    editableCarbs == reviewMacros.carbs &&
-                    editableFat == reviewMacros.fat
-            }?.let { referenceFood ->
-                item {
-                    UsdaReferenceCaption(stringResource(R.string.usda_reference_single_food_caption, referenceFood))
-                }
             }
 
             item { SheetSectionHeader(stringResource(R.string.ingredients_title)) }
@@ -736,101 +621,87 @@ fun FoodResultSheet(
                 )
             }
 
-            // "More Nutrition" — own pill row with chevron-right that flips to
-            // chevron-down when expanded; matches iOS DisclosureGroup.
             item {
-                SheetPillRow(onClick = { moreNutritionExpanded = !moreNutritionExpanded }) {
-                    Text(stringResource(R.string.sheet_more_nutrition), fontSize = 17.sp, modifier = Modifier.weight(1f))
-                    Icon(
-                        if (moreNutritionExpanded) Icons.Filled.KeyboardArrowDown
-                        else Icons.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
-                    )
-                }
-            }
-            if (moreNutritionExpanded) {
-                item {
-                    SheetPillCard {
-                        val gUnit = stringResource(R.string.unit_g)
-                        val mgUnit = stringResource(R.string.unit_mg)
-                        val mcgUnit = stringResource(R.string.unit_mcg)
-                        val micros = listOf(
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_sugar), scaledD(editableSugar), gUnit, { editableSugar = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_added_sugar), scaledD(editableAddedSugar), gUnit, { editableAddedSugar = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_fiber), scaledD(editableFiber), gUnit, { editableFiber = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_saturated_fat), scaledD(editableSaturatedFat), gUnit, { editableSaturatedFat = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_mono_fat), scaledD(editableMonounsaturatedFat), gUnit, { editableMonounsaturatedFat = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_poly_fat), scaledD(editablePolyunsaturatedFat), gUnit, { editablePolyunsaturatedFat = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_cholesterol), scaledD(editableCholesterol), mgUnit, { editableCholesterol = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_caffeine), scaledD(editableCaffeine), mgUnit, { editableCaffeine = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_sodium), scaledD(editableSodium), mgUnit, { editableSodium = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_potassium), scaledD(editablePotassium), mgUnit, { editablePotassium = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_trans_fat), scaledD(editableTransFat), gUnit, { editableTransFat = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_calcium), scaledD(editableCalcium), mgUnit, { editableCalcium = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_iron), scaledD(editableIron), mgUnit, { editableIron = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_magnesium), scaledD(editableMagnesium), mgUnit, { editableMagnesium = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_zinc), scaledD(editableZinc), mgUnit, { editableZinc = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_a), scaledD(editableVitaminA), mcgUnit, { editableVitaminA = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_c), scaledD(editableVitaminC), mgUnit, { editableVitaminC = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_d), scaledD(editableVitaminD), mcgUnit, { editableVitaminD = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_b12), scaledD(editableVitaminB12), mcgUnit, { editableVitaminB12 = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_e), scaledD(editableVitaminE), mgUnit, { editableVitaminE = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_k), scaledD(editableVitaminK), mcgUnit, { editableVitaminK = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_folate), scaledD(editableFolate), mcgUnit, { editableFolate = baseOptionalFromText(it) }),
-                            ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_omega3), scaledD(editableOmega3), gUnit, { editableOmega3 = baseOptionalFromText(it) })
-                        ) + SupplementalNutrient.values().map { nutrient ->
-                            ReviewNutrientEditSpec(
-                                label = stringResource(nutrient.displayNameRes),
-                                value = scaledD(editableSupplementalNutrients[nutrient.storageKey]),
-                                unit = gUnit,
-                                onEdit = { text ->
-                                    val value = baseOptionalFromText(text)
-                                    editableSupplementalNutrients = if (value == null) {
-                                        editableSupplementalNutrients - nutrient.storageKey
-                                    } else {
-                                        editableSupplementalNutrients + (nutrient.storageKey to value)
-                                    }
+                SheetDisclosureCard(
+                    title = stringResource(R.string.sheet_more_nutrition),
+                    expanded = moreNutritionExpanded,
+                    onToggle = { moreNutritionExpanded = !moreNutritionExpanded }
+                ) {
+                    val gUnit = stringResource(R.string.unit_g)
+                    val mgUnit = stringResource(R.string.unit_mg)
+                    val mcgUnit = stringResource(R.string.unit_mcg)
+                    val micros = listOf(
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_sugar), scaledD(editableSugar), gUnit, { editableSugar = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_added_sugar), scaledD(editableAddedSugar), gUnit, { editableAddedSugar = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_fiber), scaledD(editableFiber), gUnit, { editableFiber = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_saturated_fat), scaledD(editableSaturatedFat), gUnit, { editableSaturatedFat = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_mono_fat), scaledD(editableMonounsaturatedFat), gUnit, { editableMonounsaturatedFat = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_poly_fat), scaledD(editablePolyunsaturatedFat), gUnit, { editablePolyunsaturatedFat = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_cholesterol), scaledD(editableCholesterol), mgUnit, { editableCholesterol = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_caffeine), scaledD(editableCaffeine), mgUnit, { editableCaffeine = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_sodium), scaledD(editableSodium), mgUnit, { editableSodium = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_potassium), scaledD(editablePotassium), mgUnit, { editablePotassium = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_trans_fat), scaledD(editableTransFat), gUnit, { editableTransFat = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_calcium), scaledD(editableCalcium), mgUnit, { editableCalcium = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_iron), scaledD(editableIron), mgUnit, { editableIron = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_magnesium), scaledD(editableMagnesium), mgUnit, { editableMagnesium = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_zinc), scaledD(editableZinc), mgUnit, { editableZinc = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_a), scaledD(editableVitaminA), mcgUnit, { editableVitaminA = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_c), scaledD(editableVitaminC), mgUnit, { editableVitaminC = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_d), scaledD(editableVitaminD), mcgUnit, { editableVitaminD = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_b12), scaledD(editableVitaminB12), mcgUnit, { editableVitaminB12 = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_e), scaledD(editableVitaminE), mgUnit, { editableVitaminE = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_k), scaledD(editableVitaminK), mcgUnit, { editableVitaminK = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_folate), scaledD(editableFolate), mcgUnit, { editableFolate = baseOptionalFromText(it) }),
+                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_omega3), scaledD(editableOmega3), gUnit, { editableOmega3 = baseOptionalFromText(it) })
+                    ) + SupplementalNutrient.values().map { nutrient ->
+                        ReviewNutrientEditSpec(
+                            label = stringResource(nutrient.displayNameRes),
+                            value = scaledD(editableSupplementalNutrients[nutrient.storageKey]),
+                            unit = gUnit,
+                            onEdit = { text ->
+                                val value = baseOptionalFromText(text)
+                                editableSupplementalNutrients = if (value == null) {
+                                    editableSupplementalNutrients - nutrient.storageKey
+                                } else {
+                                    editableSupplementalNutrients + (nutrient.storageKey to value)
                                 }
-                            )
-                        }
-                        micros.forEachIndexed { idx, spec ->
-                            if (idx > 0) SheetHairline()
-                            ReviewNutritionValueRow(
-                                label = spec.label,
-                                displayValue = displayD(spec.value),
-                                editValue = editD(spec.value),
-                                unit = spec.unit,
-                                unlocked = nutritionUnlocked,
-                                dim = true,
-                                onEdit = spec.onEdit
-                            )
-                        }
-                        if (aminoAcidsEnabled) {
-                            SheetHairline()
-                            SheetAminoAcidHeader()
-                            AminoAcid.values().forEach { aminoAcid ->
-                                val value = editableSupplementalNutrients[aminoAcid.storageKey]?.let {
-                                    AminoAcidEstimates.roundedSupplementalNutrient(aminoAcid.storageKey, it * scale)
-                                }
-                                SheetHairline()
-                                ReviewNutritionValueRow(
-                                    label = stringResource(aminoAcid.displayNameRes),
-                                    displayValue = value?.let(AminoAcidEstimates::formattedGrams) ?: emDashText,
-                                    editValue = value?.let(AminoAcidEstimates::formattedGrams).orEmpty(),
-                                    unit = gUnit,
-                                    unlocked = nutritionUnlocked,
-                                    dim = true,
-                                    onEdit = { text ->
-                                        val base = baseOptionalFromText(text)
-                                        editableSupplementalNutrients = if (base == null) {
-                                            editableSupplementalNutrients - aminoAcid.storageKey
-                                        } else {
-                                            editableSupplementalNutrients + (aminoAcid.storageKey to base)
-                                        }
-                                    }
-                                )
                             }
+                        )
+                    }
+                    micros.forEachIndexed { idx, spec ->
+                        if (idx > 0) SheetHairline()
+                        SheetNutritionRow(
+                            label = spec.label,
+                            value = if (nutritionUnlocked) editD(spec.value) else displayD(spec.value),
+                            unit = spec.unit,
+                            unlocked = nutritionUnlocked,
+                            onEdit = spec.onEdit
+                        )
+                    }
+                    if (aminoAcidsEnabled) {
+                        SheetHairline()
+                        SheetAminoAcidHeader()
+                        AminoAcid.values().forEach { aminoAcid ->
+                            val value = editableSupplementalNutrients[aminoAcid.storageKey]?.let {
+                                AminoAcidEstimates.roundedSupplementalNutrient(aminoAcid.storageKey, it * scale)
+                            }
+                            SheetHairline()
+                            SheetNutritionRow(
+                                label = stringResource(aminoAcid.displayNameRes),
+                                value = value?.let(AminoAcidEstimates::formattedGrams)
+                                    ?: if (nutritionUnlocked) "" else emDashText,
+                                unit = gUnit,
+                                unlocked = nutritionUnlocked,
+                                onEdit = { text ->
+                                    val base = baseOptionalFromText(text)
+                                    editableSupplementalNutrients = if (base == null) {
+                                        editableSupplementalNutrients - aminoAcid.storageKey
+                                    } else {
+                                        editableSupplementalNutrients + (aminoAcid.storageKey to base)
+                                    }
+                                }
+                            )
                         }
                     }
                 }
@@ -838,58 +709,9 @@ fun FoodResultSheet(
 
             item { SheetSectionHeader(stringResource(R.string.sheet_meal)) }
             item {
-                SheetPillRow(onClick = { mealMenuExpanded = true }) {
-                    Text(stringResource(R.string.sheet_meal_type), fontSize = 17.sp, modifier = Modifier.weight(1f))
-                    // Anchor the DropdownMenu inside the right-side cluster so
-                    // it pops open under the value, not the row's left edge.
-                    Box {
-                        androidx.compose.foundation.layout.Row(
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                sheetMealIcon(mealType),
-                                contentDescription = null,
-                                tint = AppColors.Calorie,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                stringResource(mealType.displayNameRes),
-                                fontSize = 17.sp,
-                                color = AppColors.Calorie,
-                                fontWeight = FontWeight.Medium
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Icon(
-                                Icons.Filled.UnfoldMore,
-                                contentDescription = null,
-                                tint = AppColors.Calorie
-                            )
-                        }
-                        SheetGlassDropdownMenu(
-                            expanded = mealMenuExpanded,
-                            onDismissRequest = { mealMenuExpanded = false },
-                            menuWidth = 184.dp
-                        ) {
-                            for (m in MealType.values()) {
-                                SheetGlassDropdownMenuItem(
-                                    label = stringResource(m.displayNameRes),
-                                    leadingIcon = sheetMealIcon(m),
-                                    selected = m == mealType,
-                                    onClick = {
-                                        manualMealType = m
-                                        mealMenuExpanded = false
-                                    }
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            item { SheetSectionHeader(stringResource(R.string.section_date_time)) }
-            item {
-                SheetDateTimeCard(
+                SheetMealCard(
+                    mealType = mealType,
+                    onMealTypeChange = { manualMealType = it },
                     loggedDate = loggedDate,
                     loggedTime = loggedTime,
                     onEditDate = {
@@ -1003,101 +825,6 @@ private data class ReviewNutrientEditSpec(
     val onEdit: (String) -> Unit
 )
 
-@Composable
-private fun SheetSectionHeaderWithLock(
-    title: String,
-    unlocked: Boolean,
-    onToggle: () -> Unit
-) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(start = 18.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            title,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-            modifier = Modifier.weight(1f)
-        )
-        IconButton(
-            onClick = onToggle,
-            modifier = Modifier.size(32.dp)
-        ) {
-            Icon(
-                if (unlocked) Icons.Filled.LockOpen else Icons.Filled.Lock,
-                contentDescription = stringResource(
-                    if (unlocked) R.string.nutrition_lock_editing
-                    else R.string.nutrition_unlock_editing
-                ),
-                tint = if (unlocked) AppColors.Calorie
-                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
-                modifier = Modifier.size(18.dp)
-            )
-        }
-    }
-}
-
-@Composable
-private fun ReviewNutritionValueRow(
-    label: String,
-    displayValue: String,
-    editValue: String,
-    unit: String,
-    unlocked: Boolean,
-    dim: Boolean = false,
-    onEdit: (String) -> Unit
-) {
-    var draft by rememberSaveable(unlocked) { mutableStateOf(editValue) }
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            label,
-            fontSize = 16.sp,
-            color = if (dim) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                    else MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f)
-        )
-        if (unlocked) {
-            BasicTextField(
-                value = draft,
-                onValueChange = {
-                    draft = it
-                    onEdit(it)
-                },
-                singleLine = true,
-                textStyle = TextStyle(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    textAlign = TextAlign.End
-                ),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Calorie),
-                modifier = Modifier.width(92.dp)
-            )
-        } else {
-            Text(
-                displayValue,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
-        Spacer(Modifier.width(6.dp))
-        Text(
-            unit,
-            fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-            modifier = Modifier.width(36.dp)
-        )
-    }
-}
-
 private data class WhatIfTotals(
     val calories: Int,
     val protein: Double,
@@ -1171,8 +898,8 @@ private fun WhatIfMealImpactDialog(
             ) {
                 Text(
                     stringResource(R.string.what_if_subtitle),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),
-                    lineHeight = 19.sp
+                    color = sheetGrey,
+                    lineHeight = 20.sp
                 )
                 SheetPillCard {
                     WhatIfImpactRow(
@@ -1208,14 +935,15 @@ private fun WhatIfMealImpactDialog(
                     Column(
                         Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 18.dp, vertical = 12.dp),
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
                             stringResource(R.string.what_if_ai_suggestion),
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
+                            fontSize = 17.sp,
+                            lineHeight = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         if (loading) {
                             Row(
@@ -1229,14 +957,14 @@ private fun WhatIfMealImpactDialog(
                                 )
                                 Text(
                                     stringResource(R.string.what_if_loading),
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
+                                    color = sheetGrey
                                 )
                             }
                         } else {
                             Text(
                                 suggestion ?: error ?: stringResource(R.string.what_if_no_suggestion),
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f),
-                                lineHeight = 19.sp
+                                color = MaterialTheme.colorScheme.onSurface,
+                                lineHeight = 21.sp
                             )
                         }
                     }
@@ -1257,27 +985,12 @@ private fun WhatIfImpactRow(
     added: String,
     total: String
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 11.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    SheetRow {
         Column(Modifier.weight(1f)) {
-            Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-            Text(
-                added,
-                fontSize = 13.sp,
-                color = AppColors.Calorie,
-                fontWeight = FontWeight.Medium
-            )
+            Text(label, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
+            Text(total, fontSize = 13.sp, lineHeight = 18.sp, color = sheetGrey)
         }
-        Text(
-            total,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f)
-        )
+        Text(added, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = AppColors.Calorie)
     }
 }
 
@@ -1294,7 +1007,7 @@ private fun SavedBarcodeLabelNoticeCard() {
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.Top
         ) {
             Icon(
@@ -1307,14 +1020,14 @@ private fun SavedBarcodeLabelNoticeCard() {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     stringResource(R.string.barcode_saved_label_title),
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = AppColors.Calorie
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold
                 )
                 Text(
                     stringResource(R.string.barcode_saved_label_footer),
                     fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
+                    lineHeight = 18.sp,
+                    color = sheetGrey
                 )
             }
         }

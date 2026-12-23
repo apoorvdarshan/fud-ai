@@ -26,19 +26,24 @@ struct DeleteFoodRangeView: View {
                     }
                     .disabled(Calendar.current.startOfDay(for: start) > Calendar.current.startOfDay(for: end))
                 }
+                .listRowBackground(AppColors.appCard)
                 if let preview {
                     Section {
                         LabeledContent("Food entries", value: preview.count.formatted())
                         if !preview.isEmpty {
                             Toggle("Also remove matching Apple Health nutrition", isOn: $alsoHealth)
+                                .tint(AppColors.calorie)
                             Button("Delete", role: .destructive) { confirming = true }
                         }
                     } footer: {
                         Text("Only food entries in the preview are deleted. Favorites, water, and other logs are kept.")
                     }
+                    .listRowBackground(AppColors.appCard)
                 }
             }
+            .settingsList()
             .navigationTitle("Delete Food by Date")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .onChange(of: start) { _, _ in preview = nil }
             .onChange(of: end) { _, _ in preview = nil }

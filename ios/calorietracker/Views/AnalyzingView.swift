@@ -25,13 +25,7 @@ struct AnalyzingView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(maxWidth: 220, maxHeight: min(200, geometry.size.height * 0.27))
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
-                            .shadow(radius: 8)
-                    } else {
-                        Image(systemName: "text.magnifyingglass")
-                            .font(.system(size: 52))
-                            .foregroundStyle(AppColors.calorie)
-                            .accessibilityHidden(true)
+                            .clipShape(RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
                     }
 
                     // With reduced motion on, a static icon replaces the spinner: the
@@ -52,7 +46,7 @@ struct AnalyzingView: View {
                         AnalysisProgressView(state: state)
                     } else {
                         Text(message)
-                            .font(.headline)
+                            .font(.system(.headline, design: .rounded, weight: .bold))
                             // The calorie accent is too light for text on the light theme.
                             .foregroundStyle(.primary)
                     }
@@ -62,10 +56,8 @@ struct AnalyzingView: View {
                         .id(progressTracker?.runID)
 
                     if let onCancel {
-                        Button("Cancel", action: onCancel)
-                            .font(.body.weight(.medium))
-                            .foregroundStyle(Color.primary.opacity(0.8))
-                            .padding(.top, 8)
+                        FoodCancelButton(action: onCancel)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
 
                     Spacer(minLength: 18)
@@ -74,6 +66,6 @@ struct AnalyzingView: View {
                 .frame(minHeight: geometry.size.height)
             }
         }
-        .background(.background)
+        .background(AppColors.appBackground)
     }
 }

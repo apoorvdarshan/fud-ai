@@ -1,11 +1,8 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
 import android.text.format.DateUtils
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -18,16 +15,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.components.GlassSegmentedControl
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.time.LocalDate
@@ -61,48 +55,15 @@ internal fun PeriodNavigator(
     end: LocalDate,
     canGoForward: Boolean,
     onPrevious: () -> Unit,
-    onNext: () -> Unit,
-    previousDescription: String = stringResource(R.string.progress_previous_period),
-    nextDescription: String = stringResource(R.string.progress_next_period),
-    /** Inside another card: a tinted fill instead of a second glass surface. */
-    embedded: Boolean = false
+    onNext: () -> Unit
 ) {
     val context = LocalContext.current
     val label = remember(start, end) { formatProgressPeriod(context, start, end) }
-    if (embedded) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(AppColors.Calorie.copy(alpha = 0.055f))
-        ) {
-            PeriodNavigatorRow(label, canGoForward, onPrevious, onNext, previousDescription, nextDescription)
-        }
-    } else {
-        FudGlassSurface(
-            modifier = Modifier.fillMaxWidth(),
-            cornerRadius = 14.dp,
-            padding = 0.dp
-        ) {
-            PeriodNavigatorRow(label, canGoForward, onPrevious, onNext, previousDescription, nextDescription)
-        }
-    }
-}
-
-@Composable
-private fun PeriodNavigatorRow(
-    label: String,
-    canGoForward: Boolean,
-    onPrevious: () -> Unit,
-    onNext: () -> Unit,
-    previousDescription: String,
-    nextDescription: String
-) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onPrevious) {
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                contentDescription = previousDescription,
+                contentDescription = stringResource(R.string.progress_previous_period),
                 tint = AppColors.Calorie
             )
         }
@@ -118,7 +79,7 @@ private fun PeriodNavigatorRow(
         IconButton(onClick = onNext, enabled = canGoForward) {
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = nextDescription,
+                contentDescription = stringResource(R.string.progress_next_period),
                 tint = if (canGoForward) AppColors.Calorie
                 else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
             )

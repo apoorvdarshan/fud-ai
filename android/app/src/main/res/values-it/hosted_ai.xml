@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">Facoltativo: lascia a noi le chiavi IA</string>
     <string name="hosted_upsell_body">Fud AI è gratuito con le tue chiavi API (BYOK) — e lo sarà sempre. Se destreggiarti tra le chiavi ti confonde, i piani Plus e Pro gestiscono l\'IA per te, senza chiavi da amministrare. Del tutto facoltativo: non cambia nulla finché non decidi di passare.</string>
     <string name="hosted_upsell_cta">Vedi i piani Plus e Pro</string>
-    <string name="hosted_upsell_keep">Mantieni BYOK (gratis)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI esegue l’IA per te, senza chiavi API da configurare. Puoi passare alla tua chiave in qualsiasi momento dalle Impostazioni.</string>

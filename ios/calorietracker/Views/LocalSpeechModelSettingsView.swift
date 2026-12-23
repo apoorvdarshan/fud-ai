@@ -9,44 +9,30 @@ struct LocalSpeechModelSettingsView: View {
     private var size: String { ByteCountFormatter.string(fromByteCount: model.downloadBytes, countStyle: .file) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label(model.name, systemImage: "waveform.badge.mic").font(.body.weight(.medium))
-            Text(model == .parakeetV3
-                 ? SpeechProvider.parakeetV3.description : SpeechProvider.qwen3ASR.description)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text(status).font(.caption).foregroundStyle(.secondary)
-            if model.isEligible() {
-                Text("Requires a \(model.minimumRAM) GB RAM device").font(.caption).foregroundStyle(.secondary)
+        OnDeviceModelRow(
+            name: model.name,
+            systemImage: "waveform.badge.mic",
+            status: status,
+            statusImage: manager.isInstalled ? "checkmark.circle.fill" : nil,
+            statusColor: manager.isInstalled ? .green : .secondary,
+            details: details,
+            error: manager.errorMessage,
+            progress: manager.progress,
+            progressLabel: String(localized: "Model download progress")
+        ) {
+            if manager.progress != nil {
+                Button("Cancel", role: .cancel) { manager.cancel() }
+            } else if !manager.isInstalled {
+                Button("Download") { Task { await manager.download() } }
+                    .disabled(!model.isEligible())
             }
-            if let progress = manager.progress {
-                ProgressView(value: progress)
-                    .accessibilityLabel(Text("Model download progress"))
+            if manager.hasFiles, manager.progress == nil {
+                Button("Delete", role: .destructive) { confirmDelete = true }
             }
-            if let error = manager.errorMessage {
-                Text(error).font(.caption).foregroundStyle(.red)
-            }
-            FlashAdaptiveStack {
-                if manager.progress != nil {
-                    Button("Cancel", role: .cancel) { manager.cancel() }.buttonStyle(.bordered)
-                } else if !manager.isInstalled {
-                    Button("Download") { Task { await manager.download() } }
-                        .buttonStyle(.borderedProminent)
-                        .disabled(!model.isEligible())
-                }
-                if manager.hasFiles, manager.progress == nil {
-                    Button("Delete", role: .destructive) { confirmDelete = true }.buttonStyle(.bordered)
-                }
-            }
-            FlashAdaptiveStack(spacing: 12) {
-                Link(model.licenseName, destination: model.licenseURL)
-                Link(destination: model.source) {
-                    Label("Model source", systemImage: "arrow.up.right.square")
-                }
-            }
-            .buttonStyle(FlashModelLinkStyle())
+        } links: {
+            Link(model.licenseName, destination: model.licenseURL)
+            Link("Model source", destination: model.source)
         }
-        .padding(.vertical, 4)
         .onAppear { manager.refresh() }
         .onChange(of: manager.isInstalled) { _, _ in onAvailabilityChange() }
         .confirmationDialog("Delete Model?", isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -62,10 +48,15 @@ struct LocalSpeechModelSettingsView: View {
     }
 
     private var status: String {
-        if !model.isEligible() {
-            return String(localized: "Requires a \(model.minimumRAM) GB RAM device · \(size) download")
-        }
         if manager.isInstalled { return LocalModelStrings.text("common.ready", defaultValue: "Ready") }
-        return String(localized: "\(size) download")
+        if let progress = manager.progress { return "\(Int(progress * 100))%" }
+        return LocalModelStrings.text("common.notDownloaded", defaultValue: "Not downloaded")
+    }
+
+    private var details: [String] {
+        let about = model == .parakeetV3 ? SpeechProvider.parakeetV3.description : SpeechProvider.qwen3ASR.description
+        return [about, manager.isInstalled
+            ? String(localized: "Requires a \(model.minimumRAM) GB RAM device")
+            : String(localized: "Requires a \(model.minimumRAM) GB RAM device · \(size) download")]
     }
 }

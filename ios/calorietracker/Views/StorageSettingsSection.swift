@@ -121,7 +121,13 @@ struct StorageSettingsSection: View {
             usageRow("Saved Photos", systemImage: "photo.on.rectangle", bytes: storage.usage?.photoBytes)
             usageRow("On-Device Models", systemImage: "cpu", bytes: storage.usage?.modelBytes)
             usageRow("Cache", systemImage: "tray.full", bytes: storage.usage?.cacheBytes)
+        } header: {
+            Text("Storage")
+        }
+        .listRowBackground(AppColors.appCard)
+        .task { await storage.refresh() }
 
+        Section {
             Button {
                 showCompressConfirm = true
             } label: {
@@ -163,13 +169,10 @@ struct StorageSettingsSection: View {
             }
             .tint(.primary)
             .disabled(storage.isBusy)
-        } header: {
-            Text("Storage")
         } footer: {
             Text("Compress Photos permanently resizes photos larger than 2048 px. Clear Cache removes thumbnails and downloaded workout images, which are recreated when needed. Delete on-device models from their AI or speech settings.")
         }
         .listRowBackground(AppColors.appCard)
-        .task { await storage.refresh() }
         .alert("Compress Photos?", isPresented: $showCompressConfirm) {
             Button("Compress", role: .destructive) {
                 Task { await storage.compressPhotos() }
@@ -230,6 +233,8 @@ struct StorageSettingsSection: View {
     }
 
     private static func formatted(_ bytes: Int64) -> String {
-        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+        let formatter = ByteCountFormatter()
+        formatter.allowsNonnumericFormatting = false // "0 KB", not "Zero KB"
+        return formatter.string(fromByteCount: bytes)
     }
 }

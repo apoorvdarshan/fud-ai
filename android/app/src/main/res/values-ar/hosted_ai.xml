@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">اختياري: دعنا نتولَّ مفاتيح الذكاء الاصطناعي</string>
     <string name="hosted_upsell_body">Fud AI مجاني مع مفاتيح API الخاصة بك (BYOK) — وسيبقى كذلك دائمًا. إذا كانت إدارة المفاتيح مربكة، فخطتا Plus وPro تشغّلان الذكاء الاصطناعي نيابةً عنك دون أي مفاتيح لإدارتها. الأمر اختياري تمامًا، ولن يتغير شيء ما لم تنتقل.</string>
     <string name="hosted_upsell_cta">عرض خطتي Plus وPro</string>
-    <string name="hosted_upsell_keep">الإبقاء على BYOK (مجاني)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">يشغّل Fud AI الذكاء الاصطناعي عنك دون إعداد مفتاح API. يمكنك الانتقال إلى مفتاحك الخاص في أي وقت من الإعدادات.</string>

@@ -197,18 +197,18 @@ struct WorkoutLogExercisePickerSheet: View {
                             }
                         }
                         .pickerStyle(.segmented)
-                        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 4, trailing: 20))
+                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 4, trailing: 0))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                     }
 
                     filterStrip
-                        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 6, trailing: 20))
+                        .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
 
                     resultsHeader
-                        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 10, trailing: 20))
+                        .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                 }
@@ -229,11 +229,12 @@ struct WorkoutLogExercisePickerSheet: View {
                                 .foregroundStyle(Color.workoutAccent)
                             }
                         }
-                        .listRowBackground(Color.workoutPanel.opacity(0.22))
+                        .listRowBackground(AppColors.appCard)
                     } else {
                         ForEach(displayExercises.prefix(120)) { item in
                             WorkoutLogPickerRow(
                                 item: item,
+                                detail: sortReason(for: item),
                                 isSelected: workoutStore.containsExercise(item.id, on: selectedDate),
                                 isSaved: workoutStore.savedExerciseIDs.contains(item.id),
                                 action: {
@@ -247,9 +248,8 @@ struct WorkoutLogExercisePickerSheet: View {
                                     previewItem = item
                                 }
                             )
-                            .listRowBackground(
-                                Color.workoutPanel.opacity(workoutStore.containsExercise(item.id, on: selectedDate) ? 0.28 : 0.18)
-                            )
+                            .listRowBackground(AppColors.appCard)
+                            .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                             .swipeActions(edge: .leading, allowsFullSwipe: true) {
                                 bookmarkSwipe(for: item)
                             }
@@ -261,7 +261,7 @@ struct WorkoutLogExercisePickerSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .listStyle(.plain)
+            .listStyle(.insetGrouped)
             .contentMargins(.top, 0, for: .scrollContent)
             .background(Color.workoutBackground)
             .scrollDismissesKeyboard(.immediately)
@@ -270,7 +270,7 @@ struct WorkoutLogExercisePickerSheet: View {
                 dismissKeyboard()
             }
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search workouts")
-            .listSectionSpacing(0)
+            .listSectionSpacing(8)
             .navigationTitle("Add \(request.context.displayTitle)")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $previewItem) { item in
@@ -309,8 +309,8 @@ struct WorkoutLogExercisePickerSheet: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done", action: onDone)
-                        .font(.headline.weight(.heavy))
-                        .foregroundStyle(Color.workoutAccent)
+                        .fontWeight(.semibold)
+                        .tint(Color.workoutAccent)
                 }
             }
             .sheet(isPresented: $isCreateExercisePresented) {
@@ -445,75 +445,26 @@ struct WorkoutLogExercisePickerSheet: View {
         .tint(Color.workoutAccent)
     }
 
-    private var resultsHeader: some View {
-        HStack(alignment: .firstTextBaseline) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(displayExercises.count) exercises")
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(Color.workoutCharcoal)
-                    .textCase(nil)
-
-                Text(selectedSort.title)
-                    .font(.caption)
-                    .foregroundStyle(Color.workoutMutedText)
-                    .textCase(nil)
-            }
-
-            Spacer()
-
-            Button(action: resetFilters) {
-                Label("Reset", systemImage: "arrow.counterclockwise")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(hasActiveFilters ? Color.workoutInferno : Color.workoutMutedText)
-                    .lineLimit(1)
-                    .padding(.horizontal, 11)
-                    .frame(height: 34)
-                    .background(
-                        (hasActiveFilters ? Color.workoutInferno : Color.workoutPanel).opacity(hasActiveFilters ? 0.10 : 0.22),
-                        in: Capsule()
-                    )
-                    .overlay {
-                        Capsule()
-                            .stroke(
-                                (hasActiveFilters ? Color.workoutInferno : Color.workoutHairline).opacity(hasActiveFilters ? 0.28 : 0.24),
-                                lineWidth: 0.5
-                            )
-                    }
-            }
-            .disabled(!hasActiveFilters)
-            .buttonStyle(.plain)
-            .workoutPressable()
-
-            Menu {
-                ForEach(ExerciseLibrarySort.allCases) { sort in
-                    menuChoice(sort.title, isSelected: selectedSort == sort) {
-                        selectedSort = sort
-                    }
-                }
-            } label: {
-                Label("Sort", systemImage: "arrow.up.arrow.down")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(selectedSort == .name ? Color.workoutMutedText : Color.workoutAccent)
-                    .lineLimit(1)
-                    .padding(.horizontal, 11)
-                    .frame(height: 34)
-                    .background(Color.workoutPanel.opacity(selectedSort == .name ? 0.30 : 0.46), in: Capsule())
-                    .overlay {
-                        Capsule()
-                            .stroke(
-                                (selectedSort == .name ? Color.workoutHairline : Color.workoutAccent).opacity(0.32),
-                                lineWidth: 0.5
-                            )
-                    }
-            }
-            .buttonStyle(.plain)
-            .workoutPressable()
+    /// Nil when the row already shows what the list is sorted by.
+    private func sortReason(for item: ExerciseLibraryItem) -> String? {
+        switch selectedSort {
+        case .name, .primaryMuscles, .rawEquipment: nil
+        case .level, .secondaryMuscles, .category, .force, .mechanic: item.sortDetail(selectedSort)
         }
+    }
+
+    private var resultsHeader: some View {
+        ExerciseResultsHeader(
+            count: displayExercises.count,
+            selectedSort: $selectedSort,
+            canReset: hasActiveFilters,
+            onReset: resetFilters
+        )
     }
 
     private var filterStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 9) {
+            HStack(spacing: 8) {
                 if !hidesPrimaryFilter {
                     filterMenu(
                         title: String(localized: "Primary"),
@@ -647,7 +598,7 @@ struct WorkoutLogExercisePickerSheet: View {
         @ViewBuilder content: () -> Content
     ) -> some View {
         Menu(content: content) {
-            WorkoutLogFilterPill(
+            ExerciseFilterChip(
                 title: title,
                 value: value,
                 systemImage: systemImage,

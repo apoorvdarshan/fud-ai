@@ -17,8 +17,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -31,6 +33,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -54,18 +58,15 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.CircularProgressIndicator
@@ -77,6 +78,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.key
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -92,8 +94,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.geometry.Offset
@@ -117,16 +117,34 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.data.ExerciseRepository
 import com.apoorvdarshan.calorietracker.data.ExerciseVisual
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppChip
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppRow
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
+import com.apoorvdarshan.calorietracker.ui.components.stacksForLargeText
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.PlannedExercise
 import com.apoorvdarshan.calorietracker.models.importedWorkoutsOn
@@ -141,7 +159,6 @@ import com.apoorvdarshan.calorietracker.models.workoutDiaryBurnCalories
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
 import com.apoorvdarshan.calorietracker.ui.home.OutdoorActivityDurationSheet
 import com.apoorvdarshan.calorietracker.ui.home.OutdoorActivityKind
@@ -286,16 +303,18 @@ internal fun WorkoutDiaryScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item(key = "workout-week-strip") {
-                WorkoutWeekStrip(
-                    selectedDate = state.selectedDate,
-                    workoutCounts = state.workoutCounts,
-                    onSelect = {
-                        dismissKeyboard()
-                        viewModel.selectDate(it)
-                    },
-                    weekStartsOnMonday = weekStartsOnMonday,
-                    modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
-                )
+                OneLineTextSize {
+                    WorkoutWeekStrip(
+                        selectedDate = state.selectedDate,
+                        workoutCounts = state.workoutCounts,
+                        onSelect = {
+                            dismissKeyboard()
+                            viewModel.selectDate(it)
+                        },
+                        weekStartsOnMonday = weekStartsOnMonday,
+                        modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
+                    )
+                }
             }
 
             item(key = "workout-burn") {
@@ -335,29 +354,31 @@ internal fun WorkoutDiaryScreen(
             }
 
             item(key = "workout-day-title") {
-                WorkoutDayHeader(
-                    selectedDate = state.selectedDate,
-                    workoutCount = state.exercises.size,
-                    isReordering = isReordering,
-                    onToggleReorder = if (state.exercises.size > 1) {
-                        {
-                            dismissKeyboard()
-                            reorderDateKey = if (isReordering) null else selectedDateKey
-                        }
-                    } else null,
-                    modifier = Modifier
-                        .workoutDaySwipe(
-                            selectedDate = state.selectedDate,
-                            onMove = {
+                OneLineTextSize {
+                    WorkoutDayHeader(
+                        selectedDate = state.selectedDate,
+                        workoutCount = state.exercises.size,
+                        isReordering = isReordering,
+                        onToggleReorder = if (state.exercises.size > 1) {
+                            {
                                 dismissKeyboard()
-                                viewModel.moveDate(it)
+                                reorderDateKey = if (isReordering) null else selectedDateKey
                             }
-                        )
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null
-                        ) { dismissKeyboard() }
-                )
+                        } else null,
+                        modifier = Modifier
+                            .workoutDaySwipe(
+                                selectedDate = state.selectedDate,
+                                onMove = {
+                                    dismissKeyboard()
+                                    viewModel.moveDate(it)
+                                }
+                            )
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) { dismissKeyboard() }
+                    )
+                }
             }
 
             if (state.exercises.isEmpty()) {
@@ -507,7 +528,7 @@ internal fun WorkoutDiaryScreen(
                         .semantics { contentDescription = addWorkoutLabel },
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Add, contentDescription = null, tint = Color.White, modifier = Modifier.size(30.dp))
+                    Icon(Icons.Filled.Add, contentDescription = null, tint = AppColors.OnCalorie, modifier = Modifier.size(30.dp))
                 }
 
                 SheetGlassDropdownMenu(
@@ -599,13 +620,13 @@ internal fun WorkoutDiaryScreen(
                             onCreateExercise()
                         }
                     )
-                    HorizontalDivider(color = workoutsColors().hairline.copy(alpha = 0.45f))
+                    HorizontalDivider(color = workoutsColors().hairline)
                     SheetGlassDropdownMenuItem(label = stringResource(R.string.workout_text_voice), leadingIcon = Icons.Filled.Mic, onClick = {
                         addMenuExpanded = false
                         workoutStartsWithVoice = true
                         workoutVoiceVisible = true
                     })
-                    SheetGlassDropdownMenuItem(label = stringResource(R.string.workout_text_menu), leadingIcon = Icons.Filled.Add, onClick = {
+                    SheetGlassDropdownMenuItem(label = stringResource(R.string.workout_text_menu), leadingIcon = Icons.Filled.Edit, onClick = {
                         addMenuExpanded = false
                         workoutStartsWithVoice = false
                         workoutTextInputVisible = true
@@ -801,43 +822,38 @@ private fun WorkoutBurnHero(
             )
         }
 
-        FudGlassSurface(
-            modifier = Modifier.fillMaxWidth(),
-            cornerRadius = 26.dp,
-            padding = 10.dp
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                WorkoutMetric(
-                    label = stringResource(R.string.workout_metric_sets),
-                    value = state.performedSetCount.formattedWholeNumber(),
-                    icon = Icons.Filled.Checklist,
-                    active = state.performedSetCount > 0,
-                    modifier = Modifier.weight(1f)
-                )
-                MetricDivider()
-                WorkoutMetric(
-                    label = stringResource(R.string.nav_workouts),
-                    value = state.exercises.size.formattedWholeNumber(),
-                    icon = Icons.Filled.FitnessCenter,
-                    active = state.exercises.isNotEmpty(),
-                    modifier = Modifier.weight(1f)
-                )
-                MetricDivider()
-                WorkoutMetric(
-                    label = stringResource(R.string.workout_text_reps),
-                    value = state.repCount.formattedWholeNumber(),
-                    icon = Icons.Filled.Repeat,
-                    active = state.repCount > 0,
-                    modifier = Modifier.weight(1f)
-                )
-                MetricDivider()
-                WorkoutMetric(
-                    label = stringResource(R.string.workout_metric_burn),
-                    value = displayedBurnCalories?.let { energyText(it) } ?: "-- ${energyUnitLabel()}",
-                    icon = Icons.Filled.LocalFireDepartment,
-                    active = displayedBurnCalories != null,
-                    modifier = Modifier.weight(1f)
-                )
+        OneLineTextSize {
+            AppCard(padding = PaddingValues(12.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    WorkoutMetric(
+                        label = stringResource(R.string.workout_metric_sets),
+                        value = state.performedSetCount.formattedWholeNumber(),
+                        active = state.performedSetCount > 0,
+                        modifier = Modifier.weight(1f)
+                    )
+                    MetricDivider()
+                    WorkoutMetric(
+                        label = stringResource(R.string.nav_workouts),
+                        value = state.exercises.size.formattedWholeNumber(),
+                        active = state.exercises.isNotEmpty(),
+                        modifier = Modifier.weight(1f)
+                    )
+                    MetricDivider()
+                    WorkoutMetric(
+                        label = stringResource(R.string.workout_text_reps),
+                        value = state.repCount.formattedWholeNumber(),
+                        active = state.repCount > 0,
+                        modifier = Modifier.weight(1f)
+                    )
+                    MetricDivider()
+                    WorkoutMetric(
+                        label = stringResource(R.string.workout_metric_burn),
+                        value = displayedBurnCalories?.let { energyText(it) } ?: "-- ${energyUnitLabel()}",
+                        active = displayedBurnCalories != null,
+                        modifier = Modifier.weight(1f),
+                        icon = Icons.Filled.LocalFireDepartment
+                    )
+                }
             }
         }
     }
@@ -898,22 +914,49 @@ private fun WorkoutLogBurnButton(
                 )
             }
             Spacer(Modifier.height(5.dp))
-            Text(
-                text = stringResource(if (isCalculating) R.string.workout_burn_calculating else R.string.workout_burn_calculate),
-                color = Color.White,
-                fontSize = if (isCalculating) 18.sp else 22.sp,
-                fontWeight = FontWeight.Black,
-                maxLines = 1
-            )
-            Text(
-                text = stringResource(R.string.workout_burn_caption),
-                color = Color.White.copy(alpha = 0.9f),
-                fontSize = 9.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 0.4.sp,
-                maxLines = 1
-            )
+            // Larger text sizes are applied by hand, only as far as the words stay on the red.
+            val current = LocalDensity.current
+            val base = Density(current.density, minOf(current.fontScale, 1f))
+            val title = stringResource(if (isCalculating) R.string.workout_burn_calculating else R.string.workout_burn_calculate)
+            val titleSize = if (isCalculating) 18.sp else 22.sp
+            val titleFit = burnTextFit(title, titleSize, TextUnit.Unspecified, room = 104.dp, density = base)
+            val caption = stringResource(R.string.workout_burn_caption)
+            val captionFit = burnTextFit(caption, 9.sp, 0.4.sp, room = 80.dp, density = base)
+            fun growth(size: TextUnit) = with(current) { size.toPx() } / with(base) { size.toPx() }
+            // Only the caption may get smaller than its normal size, for long translations.
+            val titleScale = minOf(growth(titleSize), titleFit.coerceAtLeast(1f))
+            val captionScale = minOf(growth(9.sp), captionFit)
+            CompositionLocalProvider(LocalDensity provides base) {
+                Text(
+                    text = title,
+                    color = Color.White,
+                    fontSize = titleSize * titleScale,
+                    fontWeight = FontWeight.Black,
+                    maxLines = 1
+                )
+                Text(
+                    text = caption,
+                    color = Color.White.copy(alpha = 0.9f),
+                    fontSize = 9.sp * captionScale,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 0.4.sp * captionScale,
+                    maxLines = 1
+                )
+            }
         }
+    }
+}
+
+/** How many times its normal width a text on the button can have within [room]. Below 1 when it is too long. */
+@Composable
+private fun burnTextFit(text: String, size: TextUnit, letterSpacing: TextUnit, room: Dp, density: Density): Float {
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.let {
+        it.copy(fontSize = size, fontWeight = FontWeight.Black, letterSpacing = if (letterSpacing.isSpecified) letterSpacing else it.letterSpacing)
+    }
+    return remember(text, style, room, density) {
+        val width = measurer.measure(text, style, softWrap = false, maxLines = 1, density = density).size.width
+        with(density) { room.toPx() } / width.coerceAtLeast(1)
     }
 }
 
@@ -921,48 +964,42 @@ private fun WorkoutLogBurnButton(
 private fun WorkoutMetric(
     label: String,
     value: String,
-    icon: ImageVector,
     active: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null
 ) {
-    val color = if (active) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
     Column(
-        modifier = modifier.padding(horizontal = 7.dp, vertical = 7.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        modifier = modifier.padding(horizontal = 4.dp).semantics(mergeDescendants = true) {},
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
-            Text(
-                text = label,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1
-            )
-        }
         Text(
             text = value,
-            color = color,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.ExtraBold,
+            color = if (active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            style = LocalTextStyle.current.copy(fontFeatureSettings = "tnum"),
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(
-                minFontSize = 14.sp,
-                maxFontSize = 24.sp,
-                stepSize = 0.5.sp
-            )
+            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 20.sp, stepSize = 0.5.sp)
         )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            if (icon != null) {
+                Icon(icon, contentDescription = null, tint = AppMeaning.EnergyBurn, modifier = Modifier.size(14.dp))
+            }
+            Text(
+                text = label,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp,
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 13.sp, stepSize = 0.5.sp)
+            )
+        }
     }
 }
 
 @Composable
 private fun MetricDivider() {
-    Box(
-        Modifier
-            .width(1.dp)
-            .height(44.dp)
-            .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.46f))
-    )
+    Box(Modifier.width(1.dp).height(32.dp).background(workoutsColors().hairline))
 }
 
 @Composable
@@ -973,57 +1010,38 @@ private fun WorkoutDayHeader(
     onToggleReorder: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(Icons.Filled.FitnessCenter, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(19.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = selectedDateTitle(LocalResources.current, selectedDate),
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f)
-        )
-        Text(
-            text = pluralStringResource(R.plurals.workouts_count, workoutCount, workoutCount),
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold
-        )
-        if (onToggleReorder != null) {
-            Spacer(Modifier.width(10.dp))
-            // A labeled button rather than a hidden long-press drag keeps reordering discoverable.
-            Row(
-                modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .clip(CircleShape)
-                    .background(AppColors.Calorie.copy(alpha = if (isReordering) 1f else 0.13f))
-                    .clickable(role = Role.Button, onClick = onToggleReorder)
-                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.dp)
+    val title = selectedDateTitle(LocalResources.current, selectedDate)
+    BesideOrAbove(
+        narrowest = longestWordWidth(title, LocalTextStyle.current.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold)) + 10.dp,
+        modifier = modifier.heightIn(min = 48.dp),
+        gap = 10.dp,
+        start = {
+            // The number of workouts goes under the day where a long button text leaves no room beside it.
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                itemVerticalAlignment = Alignment.CenterVertically
             ) {
-                val tint = if (isReordering) Color.White else AppColors.Calorie
-                Icon(
-                    if (isReordering) Icons.Filled.Check else Icons.Filled.SwapVert,
-                    contentDescription = null,
-                    tint = tint,
-                    modifier = Modifier.size(16.dp)
-                )
+                AppSectionTitle(title, Modifier.padding(end = 10.dp))
                 Text(
+                    text = pluralStringResource(R.plurals.workouts_count, workoutCount, workoutCount),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp
+                )
+            }
+        },
+        end = {
+            if (onToggleReorder != null) {
+                // A labeled button rather than a hidden long-press drag keeps reordering discoverable.
+                AppChip(
                     text = stringResource(if (isReordering) R.string.action_done else R.string.workout_reorder),
-                    color = tint,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1
+                    selected = isReordering,
+                    onClick = onToggleReorder,
+                    icon = if (isReordering) Icons.Filled.Check else Icons.Filled.SwapVert
                 )
             }
         }
-    }
+    )
 }
 
 /** Compact card used while reordering: large, labeled arrows instead of a drag-only gesture. */
@@ -1039,13 +1057,8 @@ private fun WorkoutReorderCard(
     modifier: Modifier = Modifier
 ) {
     val name = LocalExerciseLabels.current.name(exercise.itemId, exercise.name)
-    FudGlassSurface(
-        modifier = modifier.fillMaxWidth(),
-        cornerRadius = 24.dp,
-        padding = 0.dp
-    ) {
+    AppCard(modifier, padding = PaddingValues(12.dp)) {
         Row(
-            modifier = Modifier.padding(start = 14.dp, top = 10.dp, end = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -1060,23 +1073,20 @@ private fun WorkoutReorderCard(
                     position.toString(),
                     color = AppColors.Calorie,
                     fontSize = 20.sp,
-                    fontWeight = FontWeight.Black,
+                    fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.width(26.dp)
                 )
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f))
-                ) {
-                    AnimatedExerciseImage(visual, Modifier.fillMaxSize(), animatesFrames = false)
-                }
+                AnimatedExerciseImage(
+                    visual,
+                    Modifier.size(48.dp).clip(RoundedCornerShape(AppLayout.FieldCorner)),
+                    animatesFrames = false
+                )
                 Text(
                     name,
                     color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -1109,7 +1119,7 @@ private fun WorkoutMoveButton(
         modifier = Modifier
             .size(48.dp)
             .clip(CircleShape)
-            .background(AppColors.Calorie.copy(alpha = if (enabled) 0.14f else 0.05f))
+            .background(if (enabled) AppColors.Calorie.copy(alpha = 0.14f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center
@@ -1118,7 +1128,7 @@ private fun WorkoutMoveButton(
             icon,
             contentDescription = null,
             tint = if (enabled) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-            modifier = Modifier.size(30.dp)
+            modifier = Modifier.size(26.dp)
         )
     }
 }
@@ -1129,30 +1139,16 @@ private fun WorkoutEmptyState(
     onAdd: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    FudGlassSurface(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onAdd),
-        cornerRadius = 20.dp,
-        padding = 14.dp
+    AppCard(
+        modifier = modifier.clip(RoundedCornerShape(AppLayout.CardCorner)).clickable(onClick = onAdd),
+        padding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(Icons.Filled.Add, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(28.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    stringResource(R.string.workout_day_empty_title),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    stringResource(R.string.workout_day_empty_hint, splitTitle),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium
-                )
-            }
-        }
+        AppRow(
+            title = stringResource(R.string.workout_day_empty_title),
+            subtitle = stringResource(R.string.workout_day_empty_hint, splitTitle),
+            icon = Icons.Filled.FitnessCenter,
+            color = AppMeaning.EnergyBurn
+        )
     }
 }
 
@@ -1228,7 +1224,7 @@ private fun BoxScope.WorkoutExerciseSwipeBackground(offsetPx: Float, isSaved: Bo
         else -> R.string.action_save
     }
 
-    Box(Modifier.matchParentSize().clip(RoundedCornerShape(24.dp))) {
+    Box(Modifier.matchParentSize().clip(RoundedCornerShape(AppLayout.CardCorner))) {
         Box(
             modifier = Modifier
                 .align(if (trailing) Alignment.CenterEnd else Alignment.CenterStart)
@@ -1277,173 +1273,214 @@ private fun WorkoutExerciseCard(
     /** Null when rest is unavailable (rest timer off, or not today's log). */
     onStartRest: ((UUID) -> Unit)? = null
 ) {
-    FudGlassSurface(
-        modifier = modifier.fillMaxWidth(),
-        cornerRadius = 24.dp,
-        padding = 0.dp
-    ) {
-        val labels = LocalExerciseLabels.current
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+    val labels = LocalExerciseLabels.current
+    val grey = MaterialTheme.colorScheme.onSurfaceVariant
+    AppCard(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpen)
+                .semantics { customActions = moveActions },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onOpen)
-                    .semantics { customActions = moveActions },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f))
-                        .border(
-                            0.7.dp,
-                            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f),
-                            RoundedCornerShape(16.dp)
-                        )
-                ) {
-                    AnimatedExerciseImage(visual, Modifier.fillMaxSize())
-                }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text(
-                        labels.name(exercise.itemId, exercise.name),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        labels.muscles(exercise.primaryMuscles, "Unspecified") + " · " + labels.term(exercise.equipment),
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.57f),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+            AnimatedExerciseImage(visual, Modifier.size(56.dp).clip(RoundedCornerShape(AppLayout.FieldCorner)))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    labels.name(exercise.itemId, exercise.name),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 17.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = if (stacksForLargeText) Int.MAX_VALUE else 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    labels.muscles(exercise.primaryMuscles, "Unspecified") + " · " + labels.term(exercise.equipment),
+                    color = grey,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                    maxLines = if (stacksForLargeText) Int.MAX_VALUE else 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = stringResource(R.string.workout_open_instructions),
+                tint = grey,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+
+        if (!exercise.isCardio && !lastTimeSummary.isNullOrBlank()) {
+            Text(
+                stringResource(R.string.workout_last_time, lastTimeSummary),
+                color = grey,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                maxLines = if (stacksForLargeText) Int.MAX_VALUE else 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        WorkoutCardControls(exercise, rpeScale, onSetCount, onEffort, onShowHistory) {
+            WorkoutExerciseTimer(exercise, onTimerAction)
+            IconButton(onClick = onToggleSaved, modifier = Modifier.size(ControlWidth, 48.dp)) {
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = stringResource(R.string.workout_open_instructions),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.34f),
+                    if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                    contentDescription = stringResource(if (isSaved) R.string.workout_unsave_exercise else R.string.workout_save_exercise),
+                    tint = if (isSaved) AppColors.Calorie else grey,
                     modifier = Modifier.size(20.dp)
                 )
             }
-
-            if (!exercise.isCardio) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    if (!lastTimeSummary.isNullOrBlank()) {
-                        Text(
-                            stringResource(R.string.workout_last_time, lastTimeSummary),
-                            modifier = Modifier.weight(1f),
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    } else {
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
-                    Text(
-                        stringResource(R.string.workout_history),
-                        modifier = Modifier.clickable(onClick = onShowHistory),
-                        color = AppColors.Calorie,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+            // The icon, not its touch area, lines up with the card's edge.
+            IconButton(
+                onClick = onRemove,
+                modifier = Modifier
+                    .width(ControlWidth - ControlInset)
+                    .wrapContentWidth(Alignment.Start, unbounded = true)
+                    .size(ControlWidth, 48.dp)
             ) {
-                if (!exercise.isCardio) {
-                    Icon(Icons.Filled.Checklist, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(17.dp))
-                    Spacer(Modifier.weight(1f))
-                    IconButton(
-                        onClick = { onSetCount(exercise.sets.size - 1) },
-                        enabled = exercise.sets.size > 1,
-                        modifier = Modifier.size(34.dp)
-                    ) {
-                        Icon(Icons.Filled.Remove, contentDescription = stringResource(R.string.workout_remove_set), modifier = Modifier.size(18.dp))
-                    }
-                    Text(
-                        pluralStringResource(R.plurals.workout_sets_count, exercise.sets.size, exercise.sets.size),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.width(54.dp)
-                    )
-                    IconButton(
-                        onClick = { onSetCount(exercise.sets.size + 1) },
-                        enabled = exercise.sets.size < 12,
-                        modifier = Modifier.size(34.dp)
-                    ) {
-                        Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.workout_add_blank_set), modifier = Modifier.size(18.dp))
-                    }
-                } else {
-                    // Cardio has no RPE fields, so effort is chosen directly (Moderate by default).
-                    // The weighted box lets a long translation ellipsize instead of squeezing the buttons.
-                    Box(Modifier.weight(1f)) {
-                        WorkoutEffortChip(
-                            effort = WorkoutBurnEstimator.timerIntensity(exercise, rpeScale),
-                            onSelect = onEffort
-                        )
-                    }
-                }
-                WorkoutExerciseTimer(exercise, onTimerAction)
-                IconButton(onClick = onToggleSaved, modifier = Modifier.size(36.dp)) {
-                    Icon(
-                        if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
-                        contentDescription = stringResource(if (isSaved) R.string.workout_unsave_exercise else R.string.workout_save_exercise),
-                        tint = if (isSaved) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.48f),
-                        modifier = Modifier.size(19.dp)
-                    )
-                }
-                IconButton(onClick = onRemove, modifier = Modifier.size(36.dp)) {
-                    Icon(
-                        Icons.Filled.DeleteOutline,
-                        contentDescription = stringResource(R.string.workout_text_remove),
-                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.82f),
-                        modifier = Modifier.size(19.dp)
+                Icon(
+                    Icons.Filled.DeleteOutline,
+                    contentDescription = stringResource(R.string.workout_text_remove),
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+
+        if (!exercise.isCardio) Column {
+            WorkoutSetHeadings(weightUnit, showsRest = onStartRest != null)
+            exercise.sets.forEachIndexed { index, set ->
+                key(editingDate, set.id) {
+                    WorkoutSetRow(
+                        index = index,
+                        set = set,
+                        weightUnit = weightUnit,
+                        rpeScale = set.rpeScale ?: rpeScale,
+                        onWeight = { onWeight(set.id, it) },
+                        onReps = { onReps(set.id, it) },
+                        onRpe = { onRpe(set.id, it) },
+                        isResting = restingSetId == set.id,
+                        onStartRest = onStartRest?.let { start -> { start(set.id) } }
                     )
                 }
             }
+        }
+    }
+}
 
-            if (!exercise.isCardio) Column {
-                exercise.sets.forEachIndexed { index, set ->
-                    key(editingDate, set.id) {
-                        WorkoutSetRow(
-                            index = index,
-                            set = set,
-                            weightUnit = weightUnit,
-                            rpeScale = set.rpeScale ?: rpeScale,
-                            onWeight = { onWeight(set.id, it) },
-                            onReps = { onReps(set.id, it) },
-                            onRpe = { onRpe(set.id, it) },
-                            isResting = restingSetId == set.id,
-                            onStartRest = onStartRest?.let { start -> { start(set.id) } }
-                        )
-                    }
-                    if (index < exercise.sets.lastIndex) {
-                        HorizontalDivider(
-                            modifier = Modifier.padding(start = 54.dp),
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                            thickness = 0.6.dp
-                        )
-                    }
-                }
+private val ControlWidth = 44.dp
+private val ControlInset = 12.dp
+
+/**
+ * How many sets (for cardio, which has no RPE fields, the effort), History and the timer, save and
+ * remove [icons]. History is always whole: it is an icon where its word has no room, and the sets
+ * text shrinks before that icon does.
+ */
+@Composable
+private fun WorkoutCardControls(
+    exercise: PlannedExercise,
+    rpeScale: WorkoutRpeScale,
+    onSetCount: (Int) -> Unit,
+    onEffort: (WorkoutIntensity) -> Unit,
+    onShowHistory: () -> Unit,
+    icons: @Composable () -> Unit
+) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val stacks = stacksForLargeText
+    val history = stringResource(R.string.workout_history)
+    val besideIcons = maxWidth - (ControlWidth * 3 - ControlInset)
+    val amount: @Composable () -> Unit
+    val showsHistoryWord: Boolean
+    if (exercise.isCardio) {
+        amount = { WorkoutEffortChip(effort = WorkoutBurnEstimator.timerIntensity(exercise, rpeScale), onSelect = onEffort) }
+        showsHistoryWord = false
+    } else {
+        val sets = pluralStringResource(R.plurals.workout_sets_count, exercise.sets.size, exercise.sets.size)
+        val setsWidth = semiBoldWidth(sets, 14.sp)
+        val historyWidth = semiBoldWidth(history, 15.sp)
+        val room = if (stacks) maxWidth else besideIcons - 40.dp
+        val fits = setsWidth + 80.dp <= room
+        val button = if (fits) 40.dp else 36.dp
+        amount = { WorkoutSetsControl(exercise.sets.size, sets, button, room - button * 2, onSetCount) }
+        showsHistoryWord = historyWidth <= if (stacks) besideIcons else besideIcons - 80.dp - setsWidth - 8.dp
+    }
+    val historyButton: @Composable RowScope.() -> Unit = {
+        if (exercise.isCardio) Spacer(Modifier.weight(1f))
+        else WorkoutHistoryButton(history, showsHistoryWord, onShowHistory, Modifier.weight(1f))
+    }
+    if (stacks) Column {
+        amount()
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            historyButton()
+            icons()
+        }
+    } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        // The weighted box lets a long translation ellipsize instead of squeezing the buttons.
+        if (exercise.isCardio) Box(Modifier.weight(1f)) { amount() } else {
+            amount()
+            historyButton()
+        }
+        icons()
+    }
+}
+
+@Composable
+private fun semiBoldWidth(text: String, size: TextUnit): Dp {
+    val style = LocalTextStyle.current.copy(fontSize = size, fontWeight = FontWeight.SemiBold)
+    val width = rememberTextMeasurer().measure(text, style, maxLines = 1, softWrap = false).size.width
+    return with(LocalDensity.current) { (width + 1).toDp() }
+}
+
+@Composable
+private fun WorkoutSetsControl(count: Int, text: String, buttonWidth: Dp, textWidth: Dp, onSetCount: (Int) -> Unit) {
+    val smallest = with(LocalDensity.current) { 10.dp.toSp() }
+    Row(
+        Modifier
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(
+            onClick = { onSetCount(count - 1) },
+            enabled = count > 1,
+            modifier = Modifier.size(buttonWidth, 40.dp)
+        ) {
+            Icon(Icons.Filled.Remove, contentDescription = stringResource(R.string.workout_remove_set), modifier = Modifier.size(18.dp))
+        }
+        Text(
+            text,
+            color = MaterialTheme.colorScheme.onSurface,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+            // Two lines only for a text that is too long even at its smallest.
+            maxLines = if (semiBoldWidth(text, smallest) <= textWidth) 1 else 2,
+            lineHeight = 1.2.em,
+            autoSize = TextAutoSize.StepBased(minFontSize = smallest, maxFontSize = 14.sp, stepSize = 0.25.sp),
+            modifier = Modifier.widthIn(max = textWidth)
+        )
+        IconButton(
+            onClick = { onSetCount(count + 1) },
+            enabled = count < 12,
+            modifier = Modifier.size(buttonWidth, 40.dp)
+        ) {
+            Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.workout_add_blank_set), modifier = Modifier.size(18.dp))
+        }
+    }
+}
+
+@Composable
+private fun WorkoutHistoryButton(label: String, showsWord: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    Box(
+        modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = if (stacksForLargeText) Alignment.CenterStart else Alignment.CenterEnd
+    ) {
+        if (showsWord) {
+            Text(label, color = AppColors.Calorie, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        } else {
+            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.History, contentDescription = label, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
             }
         }
     }
@@ -1471,15 +1508,15 @@ private fun WorkoutEffortChip(
                 .clip(CircleShape)
                 .background(AppColors.Calorie.copy(alpha = 0.12f))
                 .clickable(role = Role.DropdownList) { expanded = true }
-                .padding(horizontal = 10.dp, vertical = 6.dp),
+                .padding(start = 12.dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
                 chipLabel,
                 color = AppColors.Calorie,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false)
@@ -1529,19 +1566,19 @@ private fun WorkoutExerciseTimer(
     Box {
         IconButton(
             onClick = { if (timer == null) onAction(ExerciseTimerAction.START) else menuExpanded = true },
-            modifier = Modifier.size(48.dp)
+            modifier = Modifier.size(ControlWidth, 48.dp)
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(
-                    Icons.Filled.Timer,
+                    if (timer?.isRunning == true) Icons.Filled.Timer else Icons.Outlined.Timer,
                     contentDescription = when {
                         timer == null -> stringResource(R.string.workout_timer_start_for, name)
                         timer.isRunning -> stringResource(R.string.workout_timer_options_running, name, time)
                         timer.isSaved -> stringResource(R.string.workout_timer_options_saved, name, time)
                         else -> stringResource(R.string.workout_timer_options_paused, name, time)
                     },
-                    tint = if (timer == null) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.48f) else AppColors.Calorie,
-                    modifier = Modifier.size(19.dp)
+                    tint = if (timer == null) MaterialTheme.colorScheme.onSurfaceVariant else AppColors.Calorie,
+                    modifier = Modifier.size(20.dp)
                 )
                 if (timer != null) Text(time, color = AppColors.Calorie, fontSize = 9.sp, maxLines = 1)
             }
@@ -1585,6 +1622,35 @@ private fun WorkoutExerciseTimer(
     }
 }
 
+internal val SetSpacing = 8.dp
+internal val SetNameWidth = 47.dp
+internal val SetRestWidth = 36.dp
+
+/** Says once per card what the three number columns are. TalkBack gets it from the fields. */
+@Composable
+internal fun WorkoutSetHeadings(weightUnit: WorkoutWeightUnit, showsRest: Boolean) {
+    Row(
+        Modifier.fillMaxWidth().clearAndSetSemantics {},
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SetSpacing)
+    ) {
+        if (!stacksForLargeText) Spacer(Modifier.width(SetNameWidth))
+        listOf(weightUnit.storageValue, stringResource(R.string.workout_text_reps), "RPE").forEach { title ->
+            Text(
+                title,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                lineHeight = 16.sp,
+                fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = 12.sp, stepSize = 0.5.sp),
+                modifier = Modifier.weight(1f)
+            )
+        }
+        if (showsRest && !stacksForLargeText) Spacer(Modifier.width(SetRestWidth))
+    }
+}
+
 @Composable
 internal fun WorkoutSetRow(
     index: Int,
@@ -1598,19 +1664,8 @@ internal fun WorkoutSetRow(
     onStartRest: (() -> Unit)? = null
 ) {
     val focusManager = LocalFocusManager.current
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalAlignment = Alignment.Bottom,
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
-    ) {
-        Text(
-            stringResource(R.string.workout_set_number, index + 1),
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            modifier = Modifier.width(47.dp)
-        )
+    val name = stringResource(R.string.workout_set_number, index + 1)
+    val fields: @Composable RowScope.() -> Unit = {
         WorkoutSetField(
             value = set.displayWeight(weightUnit),
             editingKey = weightUnit,
@@ -1644,10 +1699,56 @@ internal fun WorkoutSetRow(
             imeAction = ImeAction.Done,
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
         )
+    }
+    if (stacksForLargeText) {
+        // Large numbers need the whole width, so the set's name goes above them.
+        Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    name,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.weight(1f)
+                )
+                if (onStartRest != null) {
+                    WorkoutRestSetButton(setNumber = index + 1, isResting = isResting, onClick = onStartRest)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(SetSpacing), content = fields)
+        }
+        return
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SetSpacing)
+    ) {
+        WorkoutSetName(index)
+        fields()
         if (onStartRest != null) {
             WorkoutRestSetButton(setNumber = index + 1, isResting = isResting, onClick = onStartRest)
         }
     }
+}
+
+/** "Set 1" beside the fields. A long word for "Set" gets smaller, then leaves only the number, which is never cut off. */
+@Composable
+internal fun WorkoutSetName(index: Int) {
+    val name = stringResource(R.string.workout_set_number, index + 1)
+    val smallest = with(LocalDensity.current) { 9.dp.toSp() }
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.copy(fontWeight = FontWeight.Medium)
+    val width = measurer.measure(name, style.copy(fontSize = smallest), maxLines = 1, softWrap = false).size.width
+    val fits = with(LocalDensity.current) { width < SetNameWidth.roundToPx() }
+    Text(
+        if (fits) name else "${index + 1}",
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = style,
+        maxLines = 1,
+        autoSize = TextAutoSize.StepBased(minFontSize = smallest, maxFontSize = 15.sp, stepSize = 0.5.sp),
+        modifier = Modifier.width(SetNameWidth).semantics { if (!fits) contentDescription = name }
+    )
 }
 
 @Composable
@@ -1660,21 +1761,23 @@ internal fun WorkoutSetField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     imeAction: ImeAction = ImeAction.Next,
     editingKey: Any = Unit,
+    enabled: Boolean = true,
     sanitize: (String, String) -> String = { proposed, _ -> proposed }
 ) {
     val editor = remember(editingKey) { WorkoutFieldEditor(value) }
     LaunchedEffect(value, editor) { editor.receive(value) }
-    val shape = RoundedCornerShape(11.dp)
     BasicTextField(
         value = editor.value,
         onValueChange = { proposed ->
             editor.edit(proposed, sanitize)?.let(onValueChange)
         },
+        enabled = enabled,
         singleLine = true,
         textStyle = TextStyle(
             color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold,
+            fontFeatureSettings = "tnum",
             textAlign = TextAlign.Center
         ),
         cursorBrush = SolidColor(AppColors.Calorie),
@@ -1685,21 +1788,19 @@ internal fun WorkoutSetField(
         keyboardActions = keyboardActions,
         modifier = modifier
             .onFocusChanged { editor.setFocused(it.isFocused) }
-            .height(39.dp)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.62f))
-            .border(0.6.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), shape)
-            .padding(horizontal = 7.dp),
+            .heightIn(min = 40.dp)
+            .clip(RoundedCornerShape(AppLayout.FieldCorner))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            .padding(horizontal = 6.dp),
         decorationBox = { inner ->
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().heightIn(min = 40.dp), contentAlignment = Alignment.Center) {
                 if (editor.value.text.isEmpty()) {
                     Text(
                         placeholder,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                         textAlign = TextAlign.Center,
-                        maxLines = 1
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = 14.sp, stepSize = 0.5.sp)
                     )
                 }
                 inner()
@@ -1785,7 +1886,7 @@ private fun WorkoutDayTile(
     ) {
         Text(
             date.dayOfWeek.getDisplayName(java.time.format.TextStyle.NARROW, locale),
-            color = if (isSelected) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f),
+            color = if (isSelected) AppColors.Calorie else MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium
         )
@@ -1794,10 +1895,7 @@ private fun WorkoutDayTile(
                 .size(36.dp)
                 .then(
                     when {
-                        isSelected -> Modifier
-                            .shadow(6.dp, CircleShape, ambientColor = AppColors.Calorie.copy(alpha = 0.3f))
-                            .clip(CircleShape)
-                            .background(Brush.linearGradient(listOf(AppColors.CalorieStart, AppColors.CalorieEnd)))
+                        isSelected -> Modifier.background(AppColors.Calorie, CircleShape)
                         isToday -> Modifier.border(1.5.dp, AppColors.Calorie.copy(alpha = 0.35f), CircleShape)
                         else -> Modifier
                     }
@@ -1807,7 +1905,7 @@ private fun WorkoutDayTile(
             Text(
                 date.dayOfMonth.toString(),
                 color = when {
-                    isSelected -> Color.White
+                    isSelected -> AppColors.OnCalorie
                     isToday -> AppColors.Calorie
                     else -> MaterialTheme.colorScheme.onSurface
                 },

@@ -1,5 +1,18 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material.icons.filled.AlternateEmail
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.models.FudAILinks
 import com.apoorvdarshan.calorietracker.models.UpdateAsk
@@ -41,6 +54,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 internal enum class CafePage(val ask: UpdateAsk? = null) {
     Preview, Video, Community(UpdateAsk.FOLLOW), Tips(UpdateAsk.SUPPORT), Rating;
@@ -62,34 +76,112 @@ internal fun ShortcutUpdateDialog(container: AppContainer, step: Int, askedBefor
     val continues = step == 0 && PostUpdatePromptRules.settledShortcutStep(1, askedBefore) == 1
     if (step == 1) MarkAsked(container.prefs, asks)
     var tips by rememberSaveable { mutableStateOf(false) }
-    val links = LocalUriHandler.current
-    Dialog(onDismissRequest = { advance(2) }) {
-        Surface(shape = RoundedCornerShape(24.dp)) {
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(when {
-                    step == 0 -> R.string.settings_home_food_shortcuts
-                    UpdateAsk.FOLLOW in asks -> R.string.about_category_community
-                    else -> R.string.about_category_support
-                }), style = MaterialTheme.typography.titleLarge)
-                if (step == 0) {
-                    Text(stringResource(R.string.shortcut_update_body))
-                    if (continues) TextButton(onClick = { advance(1) }) { Text(stringResource(R.string.action_continue)) }
+    PopupPage(onDismissRequest = { advance(2) }) {
+        if (step == 0) {
+            AppIconTile(Icons.Filled.CameraAlt, size = 56.dp)
+        } else {
+            AppIconTile(if (UpdateAsk.FOLLOW in asks) Icons.Filled.Groups else Icons.Filled.Favorite, size = 56.dp)
+        }
+        PopupTitle(stringResource(when {
+            step == 0 -> R.string.settings_home_food_shortcuts
+            UpdateAsk.FOLLOW in asks -> R.string.about_category_community
+            else -> R.string.about_category_support
+        }))
+        if (step == 0) {
+            Text(
+                stringResource(R.string.shortcut_update_body),
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
+            )
+        } else {
+            if (UpdateAsk.FOLLOW in asks) FollowLinksCard()
+            if (UpdateAsk.SUPPORT in asks) {
+                if (tips) {
+                    TipsCard(container)
                 } else {
-                    if (UpdateAsk.FOLLOW in asks) {
-                        TextButton(onClick = { links.openUri(FudAILinks.X) }) { Text(stringResource(R.string.about_follow_x)) }
-                        TextButton(onClick = { links.openUri(FudAILinks.INSTAGRAM) }) { Text(stringResource(R.string.about_follow_instagram)) }
-                        TextButton(onClick = { links.openUri(FudAILinks.DISCORD) }) { Text(stringResource(R.string.about_join_discord)) }
-                    }
-                    if (UpdateAsk.SUPPORT in asks) {
-                        if (tips) TipJarRows(container.billing) else TextButton(onClick = { tips = true }) { Text(stringResource(R.string.tip_jar_title)) }
-                    }
-                }
-                Button(onClick = { advance(2) }) {
-                    Text(stringResource(if (continues) R.string.post_update_product_hunt_not_now else R.string.action_done))
+                    AppSecondaryButton(stringResource(R.string.tip_jar_title), { tips = true }, icon = Icons.Filled.Favorite)
                 }
             }
         }
+        if (continues) {
+            PopupButtons(
+                stringResource(R.string.action_continue), { advance(1) },
+                stringResource(R.string.post_update_product_hunt_not_now), { advance(2) }
+            )
+        } else {
+            AppPrimaryButton(stringResource(R.string.action_done), { advance(2) })
+        }
+    }
+}
+
+/** A thin edge in dark mode, where a pop-up is as black as the dimmed page behind it. */
+@Composable
+internal fun popupEdge(): BorderStroke? =
+    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f))
+    } else {
+        null
+    }
+
+/** An update pop-up: the app's page colour, everything centred, and scrolling when it doesn't fit. */
+@Composable
+private fun PopupPage(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    Dialog(onDismissRequest = onDismissRequest) {
+        Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.background, border = popupEdge()) {
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                content = content
+            )
+        }
+    }
+}
+
+@Composable
+private fun PopupTitle(text: String) = Text(
+    text,
+    modifier = Modifier.semantics { heading() },
+    fontSize = 22.sp,
+    lineHeight = 28.sp,
+    fontWeight = FontWeight.Bold,
+    textAlign = TextAlign.Center
+)
+
+/** The main button with the plain one close under it. */
+@Composable
+private fun PopupButtons(main: String, onMain: () -> Unit, quiet: String, onQuiet: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        AppPrimaryButton(main, onMain)
+        PopupQuietButton(quiet, onQuiet)
+    }
+}
+
+/** The plain button under a pop-up's main ones. */
+@Composable
+internal fun PopupQuietButton(text: String, onClick: () -> Unit) {
+    TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Text(text, color = AppColors.Calorie, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+/** The tip jar's rows, which bring their own padding. */
+@Composable
+private fun TipsCard(container: AppContainer) = AppCard(padding = PaddingValues(bottom = 4.dp)) {
+    TipJarRows(container.billing)
+}
+
+/** Where to follow Fud AI. */
+@Composable
+private fun FollowLinksCard() {
+    val links = LocalUriHandler.current
+    AppCard(padding = LINK_CARD_PADDING) {
+        LinkRow(Icons.Filled.AlternateEmail, stringResource(R.string.about_follow_x)) { links.openUri(FudAILinks.X) }
+        LinkDivider()
+        LinkRow(Icons.Filled.CameraAlt, stringResource(R.string.about_follow_instagram)) { links.openUri(FudAILinks.INSTAGRAM) }
+        LinkDivider()
+        LinkRow(Icons.Filled.Forum, stringResource(R.string.about_join_discord)) { links.openUri(FudAILinks.DISCORD) }
     }
 }
 
@@ -97,7 +189,6 @@ internal fun ShortcutUpdateDialog(container: AppContainer, step: Int, askedBefor
 internal fun MascotCafeIntro(container: AppContainer, onWatched: () -> Unit, onFinish: () -> Unit) {
     var page by rememberSaveable { mutableStateOf(CafePage.Preview) }
     val askedBefore = rememberAskedBefore(container.prefs)
-    val links = LocalUriHandler.current
     val context = LocalContext.current
     // The preview stays until what was asked before is known (a moment).
     val pages = if (page == CafePage.Preview) null else askedBefore?.let(CafePage::afterVideo)
@@ -111,35 +202,29 @@ internal fun MascotCafeIntro(container: AppContainer, onWatched: () -> Unit, onF
     } else if (pages != null) {
         val next = pages.getOrNull(pages.indexOf(page) + 1)
         MarkAsked(container.prefs, setOfNotNull(page.ask))
-        Dialog(onDismissRequest = onFinish) {
-            Surface(shape = RoundedCornerShape(24.dp)) {
-                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    when (page) {
-                        CafePage.Community -> {
-                            Text(stringResource(R.string.about_category_community), style = MaterialTheme.typography.titleLarge)
-                            TextButton(onClick = { links.openUri(FudAILinks.X) }) { Text(stringResource(R.string.about_follow_x)) }
-                            TextButton(onClick = { links.openUri(FudAILinks.INSTAGRAM) }) { Text(stringResource(R.string.about_follow_instagram)) }
-                            TextButton(onClick = { links.openUri(FudAILinks.DISCORD) }) { Text(stringResource(R.string.about_join_discord)) }
-                        }
-                        CafePage.Tips -> TipJarRows(container.billing)
-                        CafePage.Rating -> Button(onClick = { AndroidUpdateChecker.openPlayStore(context) }) {
-                            Text(stringResource(R.string.about_rate))
-                        }
-                        else -> Unit
-                    }
-                    if (next != null) {
-                        Button(onClick = { page = next }) {
-                            Text(stringResource(R.string.action_continue))
-                        }
-                    }
-                    TextButton(onClick = onFinish) { Text(stringResource(R.string.action_done)) }
+        val done = stringResource(R.string.action_done)
+        PopupPage(onDismissRequest = onFinish) {
+            when (page) {
+                CafePage.Community -> {
+                    AppIconTile(Icons.Filled.Groups, size = 56.dp)
+                    PopupTitle(stringResource(R.string.about_category_community))
+                    FollowLinksCard()
                 }
+                CafePage.Tips -> TipsCard(container)
+                CafePage.Rating -> AppIconTile(Icons.Filled.Star, size = 56.dp)
+                else -> Unit
+            }
+            if (page == CafePage.Rating) {
+                PopupButtons(stringResource(R.string.about_rate), { AndroidUpdateChecker.openPlayStore(context) }, done, onFinish)
+            } else if (next != null) {
+                PopupButtons(stringResource(R.string.action_continue), { page = next }, done, onFinish)
+            } else {
+                PopupQuietButton(done, onFinish)
             }
         }
     } else {
         Dialog(onDismissRequest = onFinish) {
-            Surface(shape = RoundedCornerShape(24.dp)) {
+            Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.background, border = popupEdge()) {
                 Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.fillMaxWidth().clickable(role = Role.Button) { page = CafePage.Video }) {
                         Image(painterResource(R.drawable.mascot_cafe_preview), null,
@@ -151,13 +236,14 @@ internal fun MascotCafeIntro(container: AppContainer, onWatched: () -> Unit, onF
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(Icons.Filled.PlayArrow, null, tint = Color.White)
-                            Text(stringResource(R.string.mascot_cafe_play), color = Color.White)
+                            Text(stringResource(R.string.mascot_cafe_play), color = Color.White, fontWeight = FontWeight.SemiBold)
                         }
                     }
-                    Text(stringResource(R.string.mascot_cafe_invite),
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
-                        style = MaterialTheme.typography.titleLarge)
-                    TextButton(onClick = onFinish) { Text(stringResource(R.string.post_update_product_hunt_not_now)) }
+                    Spacer(Modifier.height(16.dp))
+                    Box(Modifier.padding(horizontal = 16.dp)) { PopupTitle(stringResource(R.string.mascot_cafe_invite)) }
+                    Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        PopupQuietButton(stringResource(R.string.post_update_product_hunt_not_now), onFinish)
+                    }
                 }
             }
         }

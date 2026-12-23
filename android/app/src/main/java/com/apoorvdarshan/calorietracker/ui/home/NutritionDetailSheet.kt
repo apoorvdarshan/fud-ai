@@ -1,14 +1,13 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,18 +18,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Science
-import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -44,13 +41,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
@@ -58,32 +59,26 @@ import com.apoorvdarshan.calorietracker.models.AminoAcid
 import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
-import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WaterUnit
-import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
-import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
-import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
+import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
+import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
+import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
+import com.apoorvdarshan.calorietracker.ui.components.homeNumber
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
 
-/**
- * Verbatim port of struct NutritionDetailView in
- * ios/calorietracker/ContentView.swift (line ~720).
- *
- * Two sections:
- *   Macros: Calories / Protein / Carbs / Fat — each row shows icon +
- *     label + value + unit + '/ goal'.
- *   Detailed Nutrition: Sugar / Added Sugar / Fiber / Saturated Fat /
- *     Mono Unsat. Fat / Poly Unsat. Fat / Cholesterol / Sodium /
- *     Potassium — same icon+label+value+unit pattern, no goal column.
- *
- * Computes the per-day sum from the entries list passed in.
- */
+/** The day's nutrients in full, opened from View More on Home. Mirrors iOS `NutritionDetailView`. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NutritionDetailSheet(
@@ -133,24 +128,27 @@ fun NutritionDetailSheet(
     val folate = entries.sumOf { it.folate ?: 0.0 }
     val omega3 = entries.sumOf { it.omega3 ?: 0.0 }
     val aminoAcidTotals = AminoAcidEstimates.dailyTotals(entries)
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val sheetSurface = if (isDark) MaterialTheme.colorScheme.surface else Color(0xFFFAF3EE)
 
-    fun fmt(v: Double): String = if (v == 0.0) "—" else String.format("%.1f", v)
+    fun fmt(v: Double): String = if (v == 0.0) "—" else homeNumber(v)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = sheetSurface
+        containerColor = MaterialTheme.colorScheme.background
     ) {
         LazyColumn(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = AppLayout.SideMargin).padding(bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             item {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.nutrition_details_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        stringResource(R.string.nutrition_details_title),
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(start = 14.dp) // In line with the section titles.
+                    )
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_done), color = AppColors.Calorie) }
                 }
@@ -172,12 +170,13 @@ fun NutritionDetailSheet(
                 item {
                     Card {
                         DetailRow(
-                            Icons.Filled.WaterDrop,
                             stringResource(R.string.water),
                             waterUnit.displayValue(waterCurrentMl),
                             waterUnit.symbol,
                             goal = waterUnit.displayValue(waterGoalMl),
-                            progress = fraction(waterCurrentMl.toDouble(), waterGoalMl)
+                            progress = fraction(waterCurrentMl.toDouble(), waterGoalMl),
+                            icon = Icons.Filled.WaterDrop,
+                            color = AppMeaning.Water
                         )
                     }
                 }
@@ -185,7 +184,8 @@ fun NutritionDetailSheet(
                     Text(
                         stringResource(R.string.home_nutrients_water_fixed),
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        lineHeight = 16.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 14.dp)
                     )
                 }
@@ -194,72 +194,71 @@ fun NutritionDetailSheet(
             item { SectionHeader(stringResource(R.string.nutrition_section_macros)) }
             item {
                 Card {
-                    DetailRow(Icons.Filled.LocalFireDepartment, stringResource(R.string.nutrition_label_calories), "${LocalEnergyUnit.current.displayValue(calories)}", energyUnitLabel(), goal = "${LocalEnergyUnit.current.displayValue(profile?.effectiveCalories ?: 2000)}", progress = fraction(calories.toDouble(), profile?.effectiveCalories ?: 2000))
+                    DetailRow(stringResource(R.string.nutrition_label_calories), LocalEnergyUnit.current.displayValue(calories).formattedWholeNumber(), energyUnitLabel(), goal = LocalEnergyUnit.current.displayValue(profile?.effectiveCalories ?: 2000).formattedWholeNumber(), progress = fraction(calories.toDouble(), profile?.effectiveCalories ?: 2000))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_protein), MacroValueFormatter.display(protein), stringResource(R.string.unit_g), goal = "${profile?.effectiveProtein ?: 150}", labelGlyph = "P", progress = fraction(protein, profile?.effectiveProtein ?: 150))
+                    DetailRow(stringResource(R.string.nutrition_label_protein), homeNumber(protein), stringResource(R.string.unit_g), goal = (profile?.effectiveProtein ?: 150).formattedWholeNumber(), progress = fraction(protein, profile?.effectiveProtein ?: 150))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_carbs), MacroValueFormatter.display(carbs), stringResource(R.string.unit_g), goal = "${profile?.effectiveCarbs ?: 220}", labelGlyph = "C", progress = fraction(carbs, profile?.effectiveCarbs ?: 220))
+                    DetailRow(stringResource(R.string.nutrition_label_carbs), homeNumber(carbs), stringResource(R.string.unit_g), goal = (profile?.effectiveCarbs ?: 220).formattedWholeNumber(), progress = fraction(carbs, profile?.effectiveCarbs ?: 220))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_fat), MacroValueFormatter.display(fat), stringResource(R.string.unit_g), goal = "${profile?.effectiveFat ?: 70}", labelGlyph = "F", progress = fraction(fat, profile?.effectiveFat ?: 70))
+                    DetailRow(stringResource(R.string.nutrition_label_fat), homeNumber(fat), stringResource(R.string.unit_g), goal = (profile?.effectiveFat ?: 70).formattedWholeNumber(), progress = fraction(fat, profile?.effectiveFat ?: 70))
                 }
             }
 
             item { SectionHeader(stringResource(R.string.nutrition_section_detailed)) }
             item {
                 Card {
-                    DetailRow(null, stringResource(R.string.nutrition_label_sugar), fmt(sugar), stringResource(R.string.unit_g), goal = "${optionalGoals.sugar}", labelGlyph = "S", progress = fraction(sugar, optionalGoals.sugar))
+                    DetailRow(stringResource(R.string.nutrition_label_sugar), fmt(sugar), stringResource(R.string.unit_g), goal = optionalGoals.sugar.formattedWholeNumber(), progress = fraction(sugar, optionalGoals.sugar))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_added_sugar), fmt(addedSugar), stringResource(R.string.unit_g), goal = "${optionalGoals.addedSugar}", labelGlyph = "+", progress = fraction(addedSugar, optionalGoals.addedSugar))
+                    DetailRow(stringResource(R.string.nutrition_label_added_sugar), fmt(addedSugar), stringResource(R.string.unit_g), goal = optionalGoals.addedSugar.formattedWholeNumber(), progress = fraction(addedSugar, optionalGoals.addedSugar))
                     Hairline()
-                    DetailRow(Icons.Filled.Spa, stringResource(R.string.nutrition_label_fiber), fmt(fiber), stringResource(R.string.unit_g), goal = "${optionalGoals.fiber}", progress = fraction(fiber, optionalGoals.fiber))
+                    DetailRow(stringResource(R.string.nutrition_label_fiber), fmt(fiber), stringResource(R.string.unit_g), goal = optionalGoals.fiber.formattedWholeNumber(), progress = fraction(fiber, optionalGoals.fiber))
                     Hairline()
-                    DetailRow(Icons.Filled.WaterDrop, stringResource(R.string.nutrition_label_saturated_fat), fmt(satFat), stringResource(R.string.unit_g), goal = "${optionalGoals.saturatedFat}", progress = fraction(satFat, optionalGoals.saturatedFat))
+                    DetailRow(stringResource(R.string.nutrition_label_saturated_fat), fmt(satFat), stringResource(R.string.unit_g), goal = optionalGoals.saturatedFat.formattedWholeNumber(), progress = fraction(satFat, optionalGoals.saturatedFat))
                     Hairline()
-                    DetailRow(Icons.Filled.WaterDrop, stringResource(R.string.nutrition_label_mono_fat), fmt(monoFat), stringResource(R.string.unit_g))
+                    DetailRow(stringResource(R.string.nutrition_label_mono_fat), fmt(monoFat), stringResource(R.string.unit_g))
                     Hairline()
-                    DetailRow(Icons.Filled.WaterDrop, stringResource(R.string.nutrition_label_poly_fat), fmt(polyFat), stringResource(R.string.unit_g))
+                    DetailRow(stringResource(R.string.nutrition_label_poly_fat), fmt(polyFat), stringResource(R.string.unit_g))
                     Hairline()
-                    DetailRow(Icons.Filled.Favorite, stringResource(R.string.nutrition_label_cholesterol), fmt(cholesterol), stringResource(R.string.unit_mg), goal = "${optionalGoals.cholesterol}", progress = fraction(cholesterol, optionalGoals.cholesterol))
+                    DetailRow(stringResource(R.string.nutrition_label_cholesterol), fmt(cholesterol), stringResource(R.string.unit_mg), goal = optionalGoals.cholesterol.formattedWholeNumber(), progress = fraction(cholesterol, optionalGoals.cholesterol))
                     Hairline()
-                    DetailRow(Icons.Filled.Bolt, stringResource(R.string.nutrition_label_caffeine), fmt(caffeine), stringResource(R.string.unit_mg), goal = "${optionalGoals.caffeine}", progress = fraction(caffeine, optionalGoals.caffeine))
+                    DetailRow(stringResource(R.string.nutrition_label_caffeine), fmt(caffeine), stringResource(R.string.unit_mg), goal = optionalGoals.caffeine.formattedWholeNumber(), progress = fraction(caffeine, optionalGoals.caffeine))
                     Hairline()
-                    DetailRow(Icons.Filled.Bolt, stringResource(R.string.nutrition_label_sodium), fmt(sodium), stringResource(R.string.unit_mg), goal = "${optionalGoals.sodium}", progress = fraction(sodium, optionalGoals.sodium))
+                    DetailRow(stringResource(R.string.nutrition_label_sodium), fmt(sodium), stringResource(R.string.unit_mg), goal = optionalGoals.sodium.formattedWholeNumber(), progress = fraction(sodium, optionalGoals.sodium))
                     Hairline()
-                    DetailRow(Icons.Filled.Bolt, stringResource(R.string.nutrition_label_potassium), fmt(potassium), stringResource(R.string.unit_mg), goal = "${optionalGoals.potassium}", progress = fraction(potassium, optionalGoals.potassium))
+                    DetailRow(stringResource(R.string.nutrition_label_potassium), fmt(potassium), stringResource(R.string.unit_mg), goal = optionalGoals.potassium.formattedWholeNumber(), progress = fraction(potassium, optionalGoals.potassium))
                     Hairline()
-                    DetailRow(Icons.Filled.WaterDrop, stringResource(R.string.nutrition_label_trans_fat), fmt(transFat), stringResource(R.string.unit_g), goal = "${optionalGoals.transFat}", progress = fraction(transFat, optionalGoals.transFat))
+                    DetailRow(stringResource(R.string.nutrition_label_trans_fat), fmt(transFat), stringResource(R.string.unit_g), goal = optionalGoals.transFat.formattedWholeNumber(), progress = fraction(transFat, optionalGoals.transFat))
                     Hairline()
-                    DetailRow(Icons.Filled.Bolt, stringResource(R.string.nutrition_label_calcium), fmt(calcium), stringResource(R.string.unit_mg), goal = "${optionalGoals.calcium}", progress = fraction(calcium, optionalGoals.calcium))
+                    DetailRow(stringResource(R.string.nutrition_label_calcium), fmt(calcium), stringResource(R.string.unit_mg), goal = optionalGoals.calcium.formattedWholeNumber(), progress = fraction(calcium, optionalGoals.calcium))
                     Hairline()
-                    DetailRow(Icons.Filled.Bolt, stringResource(R.string.nutrition_label_iron), fmt(iron), stringResource(R.string.unit_mg), goal = "${optionalGoals.iron}", progress = fraction(iron, optionalGoals.iron))
+                    DetailRow(stringResource(R.string.nutrition_label_iron), fmt(iron), stringResource(R.string.unit_mg), goal = optionalGoals.iron.formattedWholeNumber(), progress = fraction(iron, optionalGoals.iron))
                     Hairline()
-                    DetailRow(Icons.Filled.Bolt, stringResource(R.string.nutrition_label_magnesium), fmt(magnesium), stringResource(R.string.unit_mg), goal = "${optionalGoals.magnesium}", progress = fraction(magnesium, optionalGoals.magnesium))
+                    DetailRow(stringResource(R.string.nutrition_label_magnesium), fmt(magnesium), stringResource(R.string.unit_mg), goal = optionalGoals.magnesium.formattedWholeNumber(), progress = fraction(magnesium, optionalGoals.magnesium))
                     Hairline()
-                    DetailRow(Icons.Filled.Bolt, stringResource(R.string.nutrition_label_zinc), fmt(zinc), stringResource(R.string.unit_mg), goal = "${optionalGoals.zinc}", progress = fraction(zinc, optionalGoals.zinc))
+                    DetailRow(stringResource(R.string.nutrition_label_zinc), fmt(zinc), stringResource(R.string.unit_mg), goal = optionalGoals.zinc.formattedWholeNumber(), progress = fraction(zinc, optionalGoals.zinc))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_vitamin_a), fmt(vitaminA), stringResource(R.string.unit_mcg), goal = "${optionalGoals.vitaminA}", labelGlyph = "A", progress = fraction(vitaminA, optionalGoals.vitaminA))
+                    DetailRow(stringResource(R.string.nutrition_label_vitamin_a), fmt(vitaminA), stringResource(R.string.unit_mcg), goal = optionalGoals.vitaminA.formattedWholeNumber(), progress = fraction(vitaminA, optionalGoals.vitaminA))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_vitamin_c), fmt(vitaminC), stringResource(R.string.unit_mg), goal = "${optionalGoals.vitaminC}", labelGlyph = "C", progress = fraction(vitaminC, optionalGoals.vitaminC))
+                    DetailRow(stringResource(R.string.nutrition_label_vitamin_c), fmt(vitaminC), stringResource(R.string.unit_mg), goal = optionalGoals.vitaminC.formattedWholeNumber(), progress = fraction(vitaminC, optionalGoals.vitaminC))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_vitamin_d), fmt(vitaminD), stringResource(R.string.unit_mcg), goal = "${optionalGoals.vitaminD}", labelGlyph = "D", progress = fraction(vitaminD, optionalGoals.vitaminD))
+                    DetailRow(stringResource(R.string.nutrition_label_vitamin_d), fmt(vitaminD), stringResource(R.string.unit_mcg), goal = optionalGoals.vitaminD.formattedWholeNumber(), progress = fraction(vitaminD, optionalGoals.vitaminD))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_vitamin_b12), fmt(vitaminB12), stringResource(R.string.unit_mcg), goal = "${optionalGoals.vitaminB12}", labelGlyph = "B", progress = fraction(vitaminB12, optionalGoals.vitaminB12))
+                    DetailRow(stringResource(R.string.nutrition_label_vitamin_b12), fmt(vitaminB12), stringResource(R.string.unit_mcg), goal = optionalGoals.vitaminB12.formattedWholeNumber(), progress = fraction(vitaminB12, optionalGoals.vitaminB12))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_vitamin_e), fmt(vitaminE), stringResource(R.string.unit_mg), goal = "${optionalGoals.vitaminE}", labelGlyph = "E", progress = fraction(vitaminE, optionalGoals.vitaminE))
+                    DetailRow(stringResource(R.string.nutrition_label_vitamin_e), fmt(vitaminE), stringResource(R.string.unit_mg), goal = optionalGoals.vitaminE.formattedWholeNumber(), progress = fraction(vitaminE, optionalGoals.vitaminE))
                     Hairline()
-                    DetailRow(null, stringResource(R.string.nutrition_label_vitamin_k), fmt(vitaminK), stringResource(R.string.unit_mcg), goal = "${optionalGoals.vitaminK}", labelGlyph = "K", progress = fraction(vitaminK, optionalGoals.vitaminK))
+                    DetailRow(stringResource(R.string.nutrition_label_vitamin_k), fmt(vitaminK), stringResource(R.string.unit_mcg), goal = optionalGoals.vitaminK.formattedWholeNumber(), progress = fraction(vitaminK, optionalGoals.vitaminK))
                     Hairline()
-                    DetailRow(Icons.Filled.Spa, stringResource(R.string.nutrition_label_folate), fmt(folate), stringResource(R.string.unit_mcg), goal = "${optionalGoals.folate}", progress = fraction(folate, optionalGoals.folate))
+                    DetailRow(stringResource(R.string.nutrition_label_folate), fmt(folate), stringResource(R.string.unit_mcg), goal = optionalGoals.folate.formattedWholeNumber(), progress = fraction(folate, optionalGoals.folate))
                     Hairline()
-                    DetailRow(Icons.Filled.WaterDrop, stringResource(R.string.nutrition_label_omega3), fmt(omega3), stringResource(R.string.unit_g), goal = "${optionalGoals.omega3}", progress = fraction(omega3, optionalGoals.omega3))
+                    DetailRow(stringResource(R.string.nutrition_label_omega3), fmt(omega3), stringResource(R.string.unit_g), goal = optionalGoals.omega3.formattedWholeNumber(), progress = fraction(omega3, optionalGoals.omega3))
                     SupplementalNutrient.values().forEach { nutrient ->
                         Hairline()
                         DetailRow(
-                            Icons.Filled.Bolt,
                             stringResource(nutrient.displayNameRes),
                             fmt(supplementalNutrients[nutrient] ?: 0.0),
                             stringResource(R.string.unit_g),
-                            goal = "${optionalGoals.valueFor(nutrient.optionalNutrient)}",
+                            goal = optionalGoals.valueFor(nutrient.optionalNutrient).formattedWholeNumber(),
                             progress = fraction(supplementalNutrients[nutrient] ?: 0.0, optionalGoals.valueFor(nutrient.optionalNutrient))
                         )
                     }
@@ -285,7 +284,8 @@ fun NutritionDetailSheet(
                     Text(
                         stringResource(R.string.nutrition_amino_acids_note),
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        lineHeight = 16.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 14.dp)
                     )
                 }
@@ -304,27 +304,10 @@ fun NutritionDetailSheet(
 }
 
 @Composable
-private fun Card(content: @Composable () -> Unit) {
-    FudGlassSurface(
-        modifier = Modifier.fillMaxWidth(),
-        cornerRadius = 20.dp,
-        padding = 0.dp
-    ) {
-        Column { content() }
-    }
-}
+private fun Card(content: @Composable ColumnScope.() -> Unit) = AppCard(padding = PaddingValues(0.dp), content = content)
 
 @Composable
-private fun SectionHeader(title: String) {
-    Text(
-        title.uppercase(),
-        fontSize = 12.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-        letterSpacing = 0.sp,
-        modifier = Modifier.padding(start = 14.dp, top = 6.dp, bottom = 4.dp)
-    )
-}
+private fun SectionHeader(title: String) = AppSectionTitle(title, Modifier.padding(start = 14.dp, top = 12.dp))
 
 @Composable
 private fun HomeCardsRow(
@@ -332,31 +315,26 @@ private fun HomeCardsRow(
     waterTrackingEnabled: Boolean,
     onClick: () -> Unit
 ) {
+    val names = selected.take(4).map { stringResource(it.displayNameRes) } +
+        listOfNotNull(if (waterTrackingEnabled) stringResource(R.string.water) else null)
     Row(
         Modifier
             .fillMaxWidth()
             .testTag("nutrition.homeCards")
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 14.dp),
+            .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Icon(Icons.Filled.Spa, null, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
+        AppIconTile(Icons.Filled.GridView)
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.home_nutrient_cards), fontSize = 17.sp)
-            val nutrientNames = selected
-                .take(4)
-                .map { stringResource(it.displayNameRes) }
-            val displayedNames = if (waterTrackingEnabled) {
-                nutrientNames + stringResource(R.string.water)
-            } else {
-                nutrientNames
-            }
+            Text(stringResource(R.string.home_nutrient_cards), fontSize = 17.sp, fontWeight = FontWeight.Medium)
             Text(
-                displayedNames.joinToString(", "),
+                names.joinToString(", "),
                 modifier = Modifier.testTag("nutrition.homeCards.summary"),
                 fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                lineHeight = 18.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Icon(
@@ -398,7 +376,7 @@ private fun HomeTopNutrientPickerDialog(
                 else R.string.home_nutrients_pick_four
             ),
             fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         LazyColumn(
             Modifier
@@ -408,20 +386,18 @@ private fun HomeTopNutrientPickerDialog(
         ) {
             if (waterTrackingEnabled) {
                 item(key = "fixed-water") {
-                    val shape = RoundedCornerShape(16.dp)
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clip(shape)
-                            .background(AppColors.Calorie.copy(alpha = 0.11f))
-                            .border(0.7.dp, AppColors.Calorie.copy(alpha = 0.22f), shape)
+                            .clip(RoundedCornerShape(AppLayout.FieldCorner))
+                            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             Icons.Filled.WaterDrop,
                             contentDescription = null,
-                            tint = AppColors.Calorie,
+                            tint = AppMeaning.Water,
                             modifier = Modifier.size(28.dp)
                         )
                         Spacer(Modifier.width(14.dp))
@@ -430,7 +406,8 @@ private fun HomeTopNutrientPickerDialog(
                             Text(
                                 stringResource(R.string.home_nutrients_water_fixed_short),
                                 fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                                lineHeight = 16.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         Icon(
@@ -444,35 +421,13 @@ private fun HomeTopNutrientPickerDialog(
             }
             items(HomeTopNutrient.values().toList(), key = { it.name }) { nutrient ->
                 val checked = nutrient in draft
-                val shape = RoundedCornerShape(16.dp)
-                val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(shape)
+                        .clip(RoundedCornerShape(AppLayout.FieldCorner))
                         .background(
-                            if (checked) AppColors.Calorie.copy(alpha = 0.11f)
-                            else if (isDark) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.36f)
-                            else Color(0xFFEDE3DD).copy(alpha = 0.76f)
-                        )
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(
-                                    Color.White.copy(alpha = if (isDark) 0.08f else 0.18f),
-                                    Color.White.copy(alpha = if (isDark) 0.02f else 0.04f),
-                                    AppColors.Calorie.copy(alpha = if (checked) 0.065f else if (isDark) 0.025f else 0.050f)
-                                )
-                            )
-                        )
-                        .border(
-                            0.7.dp,
-                            Brush.linearGradient(
-                                listOf(
-                                    Color.White.copy(alpha = if (isDark) 0.16f else 0.46f),
-                                    AppColors.Calorie.copy(alpha = if (checked) 0.22f else if (isDark) 0.08f else 0.16f)
-                                )
-                            ),
-                            shape
+                            if (checked) AppColors.Calorie.copy(alpha = 0.1f)
+                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
                         )
                         .testTag("nutrition.picker.${nutrient.name}")
                         .toggleable(value = checked, role = Role.Checkbox) { toggle(nutrient) }
@@ -484,19 +439,7 @@ private fun HomeTopNutrientPickerDialog(
                             .size(28.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(
-                                if (checked) Brush.linearGradient(listOf(AppColors.CalorieStart, AppColors.CalorieEnd))
-                                else Brush.linearGradient(
-                                    listOf(
-                                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.32f)
-                                    )
-                                )
-                            )
-                            .border(
-                                1.dp,
-                                if (checked) AppColors.Calorie.copy(alpha = 0.40f)
-                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.24f),
-                                RoundedCornerShape(8.dp)
+                                if (checked) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
                             ),
                         contentAlignment = Alignment.Center
                     ) {
@@ -504,7 +447,7 @@ private fun HomeTopNutrientPickerDialog(
                             Icon(
                                 Icons.Filled.Check,
                                 contentDescription = null,
-                                tint = Color.White,
+                                tint = AppColors.OnCalorie,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -515,7 +458,7 @@ private fun HomeTopNutrientPickerDialog(
                         Text(
                             stringResource(nutrient.unitRes),
                             fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -535,84 +478,58 @@ private fun HomeTopNutrientPickerDialog(
     }
 }
 
-/**
- * Row layout: icon (24dp pink, optional) + label (17sp) + value (17sp pink semibold)
- * + unit (13sp secondary) + optional '/ goal' (12sp tertiary).
- *
- * iOS uses LinearGradient on the SF Symbol; Compose uses a flat tint
- * since Material icons aren't text-paintable.
- */
+/** A nutrient, how much of it, and a bar toward its goal. The amount moves below a long name. */
 @Composable
 private fun DetailRow(
-    icon: ImageVector?,
     label: String,
     value: String,
     unit: String,
     goal: String? = null,
-    labelGlyph: String? = null,
     /** How far toward the goal, 0–1 or more; shows a slanted bar under the row. */
-    progress: Float? = null
+    progress: Float? = null,
+    icon: ImageVector? = null,
+    color: Color = AppColors.Calorie
 ) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp)) {
-        DetailRowLine(icon, label, value, unit, goal, labelGlyph)
-        progress?.let {
-            SlantedSegmentBar(
-                it, AppColors.CalorieGradientColors,
-                Modifier.padding(start = if (icon != null || labelGlyph != null) 32.dp else 0.dp, top = 8.dp),
-                height = 6.dp, count = 20, gap = 2.dp
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) AppIconTile(icon, color = color)
+        Column(Modifier.weight(1f)) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(label, fontSize = 17.sp, modifier = Modifier.alignByBaseline().padding(end = 12.dp))
+                Amount(value, if (goal != null) "/ $goal $unit" else unit, Modifier.alignByBaseline())
+            }
+            if (progress != null) SlantedSegmentBar(
+                progress, listOf(color), Modifier.padding(top = 7.dp),
+                height = 6.dp, count = 20, gap = 2.dp, track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
             )
         }
     }
+}
+
+@Composable
+private fun Amount(value: String, rest: String, modifier: Modifier = Modifier) {
+    val restStyle = SpanStyle(
+        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.Normal
+    )
+    Text(
+        buildAnnotatedString {
+            // Nothing logged: a quiet dash.
+            if (value == "—") withStyle(restStyle.copy(fontSize = 17.sp)) { append(value) } else append(value)
+            withStyle(restStyle) { append(" $rest") }
+        },
+        modifier = modifier,
+        fontSize = 17.sp,
+        fontWeight = FontWeight.Bold,
+        maxLines = 1
+    )
 }
 
 /** Nil without a goal, so the row shows no bar. */
 private fun fraction(value: Double, goal: Number): Float? =
     goal.toDouble().takeIf { it > 0 }?.let { (value / it).toFloat() }
-
-@Composable
-private fun DetailRowLine(
-    icon: ImageVector?,
-    label: String,
-    value: String,
-    unit: String,
-    goal: String?,
-    labelGlyph: String?
-) {
-    Row(
-        Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        if (icon != null) {
-            Icon(icon, null, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
-        } else if (labelGlyph != null) {
-            Box(
-                Modifier
-                    .size(20.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(AppColors.Calorie),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(labelGlyph, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White)
-            }
-        } else {
-            Spacer(Modifier.width(20.dp))
-        }
-        Text(label, fontSize = 17.sp, modifier = Modifier.weight(1f))
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(value, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Calorie)
-            Text(unit, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-        }
-        goal?.let {
-            Text(
-                "/ $it",
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
-                modifier = Modifier.padding(start = 6.dp)
-            )
-        }
-    }
-}
 
 /** Daily amino acid estimate with its WHO/FAO/UNU reference (#491), never shown as a goal. */
 @Composable
@@ -623,7 +540,6 @@ private fun AminoAcidDetailRow(label: String, grams: Double?, referenceGrams: Do
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Icon(Icons.Filled.Science, null, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
         Column(Modifier.weight(1f)) {
             Text(label, fontSize = 17.sp)
             if (referenceGrams != null) {
@@ -633,29 +549,17 @@ private fun AminoAcidDetailRow(label: String, grams: Double?, referenceGrams: Do
                         "${AminoAcidEstimates.formattedGrams(referenceGrams)} $gramUnit"
                     ),
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(
-                grams?.let(AminoAcidEstimates::formattedGrams) ?: stringResource(R.string.nutrition_em_dash),
-                fontSize = 17.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = AppColors.Calorie
-            )
-            Text(gramUnit, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-        }
+        Amount(grams?.let(AminoAcidEstimates::formattedGrams) ?: stringResource(R.string.nutrition_em_dash), gramUnit)
     }
 }
 
 @Composable
-private fun Hairline() {
-    Box(
-        Modifier
-            .padding(start = 14.dp)
-            .fillMaxWidth()
-            .height(0.5.dp)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
-    )
-}
+private fun Hairline() = HorizontalDivider(
+    Modifier.padding(start = 14.dp),
+    thickness = 0.5.dp,
+    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+)

@@ -4,22 +4,22 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -29,19 +29,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppCardHeader
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
@@ -318,11 +320,13 @@ private val calcSections = listOf(
 
 /**
  * Explains every calculation Fud AI makes, with the formula and links to the sources. The texts are shared with
- * iOS CalculationMethodsView. Styled to match the rest of Android Settings (glass cards, back row, 28sp title).
- * Reachable from Settings → Goals & Nutrition → Calculation Methods.
+ * iOS CalculationMethodsView. Reachable from Settings → Goals & Nutrition → Calculation Methods and from
+ * onboarding's plan page.
  */
 @Composable
 fun CalculationMethodsScreen(
+    /** The page the back button returns to. */
+    backTitle: String = stringResource(R.string.nav_settings),
     onBack: () -> Unit
 ) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
@@ -330,163 +334,111 @@ fun CalculationMethodsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(horizontal = 16.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                .padding(horizontal = AppLayout.SideMargin),
+            contentPadding = PaddingValues(
                 top = 14.dp,
                 bottom = BottomNavScrollPadding
             ),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+            verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)
         ) {
             item {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .clickable { onBack() }
-                            .padding(horizontal = 2.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null,
-                            tint = AppColors.Calorie,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.nav_settings), color = AppColors.Calorie, fontWeight = FontWeight.SemiBold)
-                    }
-                }
+                SettingsDetailHeader(backTitle, stringResource(R.string.settings_calc_methods), onBack)
             }
-
             item {
-                Text(
-                    stringResource(R.string.settings_calc_methods),
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-                Spacer(Modifier.height(8.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        stringResource(R.string.calc_intro_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    CalcIntroText(R.string.calc_intro_body)
-                    CalcIntroText(R.string.calc_intro_when)
-                    Text(
-                        stringResource(R.string.calc_sent_title),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                    CalcIntroText(R.string.calc_sent_body)
-                }
+                CalcNoteCard(R.string.calc_intro_title, Icons.Outlined.Calculate, R.string.calc_intro_body, R.string.calc_intro_when)
             }
+            item { CalcNoteCard(R.string.calc_sent_title, Icons.Outlined.AutoAwesome, R.string.calc_sent_body) }
 
-            items(calcSections) { section ->
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            stringResource(section.title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
+            calcSections.forEach { section ->
+                item {
+                    Column(
+                        Modifier.padding(top = AppLayout.SectionSpacing - AppLayout.CardSpacing),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        AppSectionTitle(stringResource(section.title))
                         if (section.note != null) {
                             Text(
                                 stringResource(section.note),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.62f)
+                                fontSize = 13.sp,
+                                lineHeight = 18.sp,
+                                color = settingsGrey
                             )
                         }
                     }
-                    section.methods.forEach { CalcMethodCard(it) }
                 }
+                items(section.methods) { CalcMethodCard(it) }
             }
 
             item {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(Color(0xFFFF9800).copy(alpha = 0.09f))
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.settings_not_medical_title),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        stringResource(R.string.settings_not_medical_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
-                    )
-                }
+                CalcNoteCard(
+                    R.string.settings_not_medical_title, Icons.Outlined.WarningAmber, R.string.settings_not_medical_body,
+                    color = AppMeaning.Warning,
+                    modifier = Modifier.padding(top = AppLayout.SectionSpacing - AppLayout.CardSpacing)
+                )
             }
         }
     }
 }
 
 @Composable
-private fun CalcIntroText(@StringRes text: Int) {
-    Text(
-        stringResource(text),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.62f)
-    )
+private fun CalcNoteCard(
+    @StringRes title: Int,
+    icon: ImageVector,
+    @StringRes vararg lines: Int,
+    modifier: Modifier = Modifier,
+    color: Color = AppColors.Calorie
+) {
+    AppCard(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            AppIconTile(icon, color = color)
+            AppCardHeader(stringResource(title))
+        }
+        lines.forEach { CalcLine(it) }
+    }
 }
 
 @Composable
+private fun CalcLine(@StringRes text: Int) {
+    Text(
+        stringResource(text),
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
+        fontWeight = FontWeight.Normal,
+        color = MaterialTheme.colorScheme.onSurface
+    )
+}
+
+private val OperatorGap = Regex("([+−×=÷]) ")
+
+@Composable
 private fun CalcMethodCard(method: CalcMethod) {
-    FudGlassSurface(
-        modifier = Modifier.fillMaxWidth(),
-        cornerRadius = 18.dp,
-        padding = 14.dp
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    AppCard(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        AppCardHeader(stringResource(method.name))
+        method.body.forEach { CalcLine(it) }
+        if (method.formula.isNotEmpty()) {
             Text(
-                stringResource(method.name),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
+                // Ties each operator to what follows, so a long formula breaks before an operator, not inside a sum.
+                method.formula.map { stringResource(it) }.joinToString("\n").replace(OperatorGap, "$1\u00A0"),
+                fontFamily = FontFamily.Monospace,
+                fontSize = 13.sp,
+                lineHeight = 19.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(AppLayout.FieldCorner))
+                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                    .padding(horizontal = 14.dp, vertical = 12.dp)
             )
-            method.body.forEach { line ->
-                Text(
-                    stringResource(line),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
-                )
-            }
-            if (method.formula.isNotEmpty()) {
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-                        .padding(10.dp)
-                ) {
-                    Text(
-                        method.formula.map { stringResource(it) }.joinToString("\n"),
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
-                    )
-                }
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    stringResource(R.string.section_source).uppercase(LocalConfiguration.current.locales[0]),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
-                )
-                method.sources.forEach { CalcSourceRow(it) }
-            }
+        }
+        Column {
+            Text(
+                stringResource(R.string.section_source),
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = settingsGrey
+            )
+            method.sources.forEach { CalcSourceRow(it) }
         }
     }
 }
@@ -494,19 +446,29 @@ private fun CalcMethodCard(method: CalcMethod) {
 @Composable
 private fun CalcSourceRow(source: CalcSource) {
     val uriHandler = LocalUriHandler.current
-    Text(
-        buildAnnotatedString {
-            append(source.text)
-            if (source.url != null) withStyle(SpanStyle(color = AppColors.Calorie)) { append(" ↗") }
-        },
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-        modifier = if (source.url == null) Modifier else Modifier
+    Row(
+        if (source.url == null) Modifier.padding(vertical = 6.dp) else Modifier
+            .fillMaxWidth()
             .clip(RoundedCornerShape(6.dp))
             .clickable(
                 onClickLabel = stringResource(R.string.calculation_open_source_link),
                 role = Role.Button
             ) { uriHandler.openUri(source.url) }
-            .padding(vertical = 4.dp)
-    )
+            .heightIn(min = 48.dp)
+            .padding(vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            source.text,
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+            fontWeight = FontWeight.Normal,
+            color = settingsGrey,
+            modifier = Modifier.weight(1f)
+        )
+        if (source.url != null) {
+            Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(16.dp))
+        }
+    }
 }

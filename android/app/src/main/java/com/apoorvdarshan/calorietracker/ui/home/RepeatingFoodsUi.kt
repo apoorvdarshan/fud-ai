@@ -1,10 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
-import androidx.compose.ui.platform.LocalConfiguration
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,8 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -60,8 +56,13 @@ import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.RepeatingFood
 import com.apoorvdarshan.calorietracker.models.RepeatingFoodRules
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
+import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.UnitToggle
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -121,22 +122,7 @@ fun RepeatFoodActionRow(container: AppContainer, current: () -> FoodEntry) {
     val weekStartsOnMonday by container.prefs.weekStartsOnMonday.collectAsState(initial = true)
     val context = LocalContext.current
     val zone = remember { ZoneId.systemDefault() }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable { editing = current() }
-            .padding(horizontal = 18.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(Icons.Filled.Repeat, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(12.dp))
-        Text(
-            stringResource(R.string.repeating_action_repeat),
-            fontSize = 17.sp,
-            fontWeight = FontWeight.Medium,
-            color = AppColors.Calorie
-        )
-    }
+    SheetActionRow(stringResource(R.string.repeating_action_repeat), Icons.Filled.Repeat) { editing = current() }
     editing?.let { food ->
         val savedMessage = stringResource(R.string.repeating_saved)
         RepeatFoodEditorDialog(
@@ -163,7 +149,7 @@ fun RepeatsCaption(modifier: Modifier = Modifier) {
             stringResource(R.string.repeating_caption),
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -190,7 +176,7 @@ fun RepeatFoodEditorDialog(
     val canSave = everyDay || chosen.isNotEmpty()
 
     FudGlassDialog(onDismissRequest = onDismiss) {
-        Text(stringResource(R.string.repeating_editor_title), fontSize = 21.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.repeating_editor_title), fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             EditorLabel(stringResource(R.string.repeating_days))
             UnitToggle(
@@ -221,7 +207,7 @@ fun RepeatFoodEditorDialog(
                         ) {
                             Text(
                                 day.getDisplayName(TextStyle.NARROW, locale),
-                                color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+                                color = if (selected) AppColors.OnCalorie else MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 14.sp
                             )
@@ -232,7 +218,7 @@ fun RepeatFoodEditorDialog(
                     Text(
                         stringResource(R.string.repeating_pick_days),
                         fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -290,7 +276,7 @@ private fun EditorLabel(text: String) {
         text,
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+        color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }
 
@@ -299,8 +285,8 @@ private fun EditorValueRow(label: String, value: String, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f))
+            .clip(RoundedCornerShape(AppLayout.FieldCorner))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -317,12 +303,11 @@ private fun EditorValueRow(label: String, value: String, onClick: () -> Unit) {
 fun RepeatingFoodsEntryRow(container: AppContainer) {
     val foods by container.repeatingFoods.foods.collectAsState(initial = emptyList())
     var open by remember { mutableStateOf(false) }
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (isDark) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f) else Color(0xFFF0E1DB))
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
+            .background(MaterialTheme.colorScheme.surface)
             .clickable { open = true }
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -334,7 +319,7 @@ fun RepeatingFoodsEntryRow(container: AppContainer) {
             Text(
                 foods.size.toString(),
                 fontSize = 15.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.width(4.dp))
         }
@@ -355,12 +340,11 @@ fun RepeatingFoodsSheet(container: AppContainer, onDismiss: () -> Unit) {
     val weekStartsOnMonday by container.prefs.weekStartsOnMonday.collectAsState(initial = true)
     var editing by remember { mutableStateOf<RepeatingFood?>(null) }
     val repository = container.repeatingFoods
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = if (isDark) MaterialTheme.colorScheme.surface else Color(0xFFFAF3EE)
+        containerColor = MaterialTheme.colorScheme.background
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
             Text(
@@ -376,12 +360,12 @@ fun RepeatingFoodsSheet(container: AppContainer, onDismiss: () -> Unit) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Icon(Icons.Filled.Repeat, contentDescription = null, tint = AppColors.Calorie.copy(alpha = 0.4f), modifier = Modifier.size(32.dp))
+                    AppIconTile(Icons.Filled.Repeat, color = AppMeaning.Food, size = 56.dp)
                     Text(
                         stringResource(R.string.repeating_empty),
                         fontSize = 14.sp,
                         textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             } else {
@@ -432,16 +416,13 @@ private fun RepeatingFoodRow(
     onStop: () -> Unit
 ) {
     var menu by remember { mutableStateOf(false) }
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val shape = RoundedCornerShape(18.dp)
     val switchLabel = stringResource(R.string.repeating_switch_label, food.food.name)
     val moreLabel = stringResource(R.string.repeating_more_actions, food.food.name)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (isDark) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.50f) else Color(0xFFF0E1DB))
-            .border(0.6.dp, AppColors.Calorie.copy(alpha = if (isDark) 0.06f else 0.18f), shape)
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
+            .background(MaterialTheme.colorScheme.surface)
             .padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -457,7 +438,7 @@ private fun RepeatingFoodRow(
                     else -> schedule
                 },
                 fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (!food.paused && pendingSkip != null) {
                 Text(

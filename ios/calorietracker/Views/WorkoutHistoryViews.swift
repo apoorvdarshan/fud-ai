@@ -1,52 +1,5 @@
 import SwiftUI
 
-/// Compact link beside Weight History and Body Fat History on Progress.
-struct WorkoutHistoryLink: View {
-    let sessions: [StrengthWorkoutSession]
-    let onTap: () -> Void
-
-    private var burnRecordCount: Int {
-        sessions.filter { $0.caloriesBurned != nil }.count
-    }
-
-    var body: some View {
-        Button(action: onTap) {
-            HStack(spacing: 12) {
-                Image(systemName: "flame.fill")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 28, height: 28)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Workout History")
-                        .font(.system(.body, design: .rounded, weight: .medium))
-                        .foregroundStyle(.primary)
-                    Text(ProgressHistoryCountText.localized(burnRecordCount))
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-
-                Spacer()
-
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(.vertical, 12)
-            .padding(.horizontal, 14)
-            .background(AppColors.appCard)
-            .overlay {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(AppColors.calorie.opacity(0.09), lineWidth: 0.75)
-            }
-            .compositingGroup()
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint("Opens workout calorie history")
-    }
-}
-
 /// Full workout-calorie history, intentionally mirroring Weight and Body Fat History.
 struct WorkoutHistoryView: View {
     let sessions: [StrengthWorkoutSession]
@@ -61,26 +14,13 @@ struct WorkoutHistoryView: View {
         NavigationStack {
             List {
                 ForEach(visibleSessions) { session in
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(energyUnit.format(kcal: session.caloriesBurned ?? 0))
-                                .font(.system(.body, design: .rounded, weight: .medium))
-                            Text(workoutHistoryFormatter.string(from: session.calendarDiaryDate))
-                                .font(.system(.caption, design: .rounded))
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            pendingDeletion = session
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                    }
+                    ProgressHistoryRow(
+                        title: energyUnit.format(kcal: session.caloriesBurned ?? 0),
+                        detail: workoutHistoryFormatter.string(from: session.calendarDiaryDate)
+                    ) { pendingDeletion = session }
                 }
             }
-            .listStyle(.insetGrouped)
+            .progressHistoryList()
             .navigationTitle("Workout History")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -133,32 +73,17 @@ struct ImportedHealthWorkoutDaySection: View {
     var body: some View {
         if !workouts.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 8) {
-                    Image(systemName: "applewatch")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(AppColors.calorie)
-                    Text("Apple Health")
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    Spacer()
-                    Text("Imported")
-                        .font(.system(.caption2, design: .rounded, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(Color.primary.opacity(0.06), in: Capsule())
+                HStack(spacing: 12) {
+                    AppIconTile("applewatch", color: AppColors.energyBurn)
+                    AppCardHeader(title: String(localized: "Apple Health"))
+                    AppStatusTag(text: String(localized: "Imported"), color: .secondary)
                 }
 
                 ForEach(workouts) { workout in
                     ImportedHealthWorkoutRow(workout: workout)
                 }
             }
-            .padding(14)
-            .background(AppColors.appCard)
-            .overlay {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(AppColors.calorie.opacity(0.09), lineWidth: 0.75)
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .appCard()
         }
     }
 }
@@ -191,54 +116,11 @@ struct ImportedHealthWorkoutRow: View {
                 .foregroundStyle(.secondary)
             if let sourceSummary = workout.sourceSummary {
                 Text(sourceSummary)
-                    .font(.system(.caption2, design: .rounded))
-                    .foregroundStyle(.tertiary)
+                    .font(.system(.caption, design: .rounded))
+                    .foregroundStyle(.secondary)
             }
         }
         .accessibilityElement(children: .combine)
-    }
-}
-
-/// Compact link beside calculated workout burn history on Progress.
-struct ImportedHealthWorkoutHistoryLink: View {
-    let workouts: [ImportedHealthWorkout]
-    let onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            HStack(spacing: 12) {
-                Image(systemName: "applewatch")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 28, height: 28)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Apple Health Workouts")
-                        .font(.system(.body, design: .rounded, weight: .medium))
-                        .foregroundStyle(.primary)
-                    Text(ProgressHistoryCountText.localized(workouts.count))
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-
-                Spacer()
-
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(.vertical, 12)
-            .padding(.horizontal, 14)
-            .background(AppColors.appCard)
-            .overlay {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(AppColors.calorie.opacity(0.09), lineWidth: 0.75)
-            }
-            .compositingGroup()
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint("Opens imported Apple Health workout history")
     }
 }
 
@@ -258,9 +140,10 @@ struct ImportedHealthWorkoutHistoryView: View {
                             .font(.system(.caption, design: .rounded))
                             .foregroundStyle(.secondary)
                     }
+                    .listRowBackground(AppColors.appCard)
                 }
             }
-            .listStyle(.insetGrouped)
+            .progressHistoryList()
             .navigationTitle("Apple Health Workouts")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

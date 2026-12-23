@@ -46,9 +46,10 @@ struct AboutAppHeaderSection: View {
                 Text("Fud AI")
                     .font(.system(.title2, design: .rounded, weight: .bold))
 
-                Text("Version \(AppUpdateChecker.currentVersionDisplay)")
-                    .font(.system(.footnote, design: .rounded))
-                    .foregroundStyle(.secondary)
+                AppStatusTag(
+                    text: String(localized: "Version \(AppUpdateChecker.currentVersionDisplay)"),
+                    color: AppColors.calorie
+                )
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
@@ -65,8 +66,8 @@ struct AboutFooterSection: View {
                     .font(.system(.footnote, design: .rounded, weight: .medium))
                     .foregroundStyle(.secondary)
                 Text("with care, for everyone")
-                    .font(.system(.caption2, design: .rounded))
-                    .foregroundStyle(.tertiary)
+                    .font(.system(.caption, design: .rounded))
+                    .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)
@@ -77,6 +78,7 @@ struct AboutFooterSection: View {
 
 struct AboutSettingsSections: View {
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
     private let category: AboutSettingsCategory
     @Binding private var updateState: AppUpdateState
     private let refreshUpdateState: () async -> Void
@@ -103,248 +105,51 @@ struct AboutSettingsSections: View {
     }
 
     var body: some View {
-        Group {
+        Section {
             switch category {
             case .appUpdates:
-                Section {
                 updateRow
-
-                    Link(destination: URL(string: "https://github.com/apoorvdarshan/fud-ai")!) {
-                        Label {
-                            Text("Open Source (MIT)")
-                        } icon: {
-                            Image(systemName: "chevron.left.forwardslash.chevron.right")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                    .tint(.primary)
-                }
-                .listRowBackground(AppColors.appCard)
+                link("Open Source (MIT)", "chevron.left.forwardslash.chevron.right", "https://github.com/apoorvdarshan/fud-ai")
 
             case .support:
-                Section {
-                Button {
-                    requestNativeReview()
-                } label: {
-                    Label {
-                        Text("Rate the App")
-                    } icon: {
-                        Image(systemName: "star.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Button {
-                    showShareSheet = true
-                } label: {
-                    Label {
-                        Text("Share the App")
-                    } icon: {
-                        Image(systemName: "square.and.arrow.up.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: URL(string: "https://github.com/apoorvdarshan/fud-ai")!) {
-                    Label {
-                        Text("Star on GitHub")
-                    } icon: {
-                        Image(systemName: "star.circle.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: FudAILinks.productHunt) {
-                    Label {
-                        Text("Vote on Product Hunt")
-                    } icon: {
-                        Image(systemName: "hand.thumbsup.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-                }
-                .listRowBackground(AppColors.appCard)
+                button("Rate the App", "star.fill") { requestNativeReview() }
+                button("Share the App", "square.and.arrow.up.fill") { showShareSheet = true }
+                link("Star on GitHub", "star.circle.fill", "https://github.com/apoorvdarshan/fud-ai")
+                link("Vote on Product Hunt", "hand.thumbsup.fill", FudAILinks.productHunt.absoluteString)
 
             case .helpFeedback:
-                Section {
-                Button {
-                    githubFormURL = Self.bugReportURL
-                } label: {
-                    Label {
-                        Text("Report an Issue on GitHub")
-                    } icon: {
-                        Image(systemName: "exclamationmark.bubble.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: FudAILinks.discord) {
-                    Label {
-                        Text("Report an Issue on Discord")
-                    } icon: {
-                        Image(systemName: "bubble.left.and.bubble.right.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Button {
-                    githubFormURL = Self.featureRequestURL
-                } label: {
-                    Label {
-                        Text("Request a Feature on GitHub")
-                    } icon: {
-                        Image(systemName: "lightbulb.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: FudAILinks.discord) {
-                    Label {
-                        Text("Request a Feature on Discord")
-                    } icon: {
-                        Image(systemName: "bubble.left.and.bubble.right.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: URL(string: "mailto:apoorv@fud-ai.app")!) {
-                    Label {
-                        Text("Contact Us")
-                    } icon: {
-                        Image(systemName: "envelope.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-                }
-                .listRowBackground(AppColors.appCard)
+                button("Report an Issue on GitHub", "exclamationmark.bubble.fill", showsChevron: true) { githubFormURL = Self.bugReportURL }
+                link("Report an Issue on Discord", "bubble.left.and.bubble.right.fill", FudAILinks.discord.absoluteString)
+                button("Request a Feature on GitHub", "lightbulb.fill", showsChevron: true) { githubFormURL = Self.featureRequestURL }
+                link("Request a Feature on Discord", "bubble.left.and.bubble.right.fill", FudAILinks.discord.absoluteString)
+                link("Contact Us", "envelope.fill", "mailto:apoorv@fud-ai.app")
 
             case .community:
-                Section {
-                Link(destination: FudAILinks.discord) {
-                    Label {
-                        Text("Join Discord")
-                    } icon: {
-                        Image(systemName: "bubble.left.and.bubble.right.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: FudAILinks.x) {
-                    Label {
-                        Text("Follow on X")
-                    } icon: {
-                        Image(systemName: "at")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: URL(string: "https://www.linkedin.com/company/fud-ai-app")!) {
-                    Label {
-                        Text("Follow on LinkedIn")
-                    } icon: {
-                        Image(systemName: "briefcase.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: FudAILinks.instagram) {
-                    Label {
-                        Text("Follow on Instagram")
-                    } icon: {
-                        Image(systemName: "camera.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-                }
-                .listRowBackground(AppColors.appCard)
+                link("Join Discord", "bubble.left.and.bubble.right.fill", FudAILinks.discord.absoluteString)
+                link("Follow on X", "at", FudAILinks.x.absoluteString)
+                link("Follow on LinkedIn", "briefcase.fill", "https://www.linkedin.com/company/fud-ai-app")
+                link("Follow on Instagram", "camera.fill", FudAILinks.instagram.absoluteString)
 
             case .legal:
-                Section {
-                Link(destination: URL(string: "https://fud-ai.app/privacy.html")!) {
-                    Label {
-                        Text("Privacy Policy")
-                    } icon: {
-                        Image(systemName: "lock.shield.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: URL(string: "https://fud-ai.app/terms.html")!) {
-                    Label {
-                        Text("Terms of Service")
-                    } icon: {
-                        Image(systemName: "doc.text.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Link(destination: URL(string: "https://udyamregistration.gov.in/")!) {
-                    Label {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Udyam Registered")
-                            Text("UDYAM-DL-06-0225072 · Micro enterprise")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    } icon: {
-                        Image(systemName: "building.2.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
-                .tint(.primary)
-
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("D-U-N-S Number", tableName: "Duns")
-                        Text(verbatim: "311099925")
-                            .font(.subheadline.monospacedDigit())
-                            .textSelection(.enabled)
-                        let date = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 10, day: 28))
-                        if let date {
-                            let issued = date.formatted(.dateTime.day().month(.wide).year().locale(locale))
-                            Text("Dun & Bradstreet", tableName: "Duns")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            Text("Issued \(issued)", tableName: "Duns")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                } icon: {
-                    Image(systemName: "number.square.fill")
-                        .foregroundStyle(AppColors.calorie)
-                }
-                .accessibilityIdentifier("about.legal.duns")
-
+                link("Privacy Policy", "lock.shield.fill", "https://fud-ai.app/privacy.html")
+                link("Terms of Service", "doc.text.fill", "https://fud-ai.app/terms.html")
+                link(
+                    "Udyam Registered", "building.2.fill", "https://udyamregistration.gov.in/",
+                    detail: "UDYAM-DL-06-0225072 · Micro enterprise"
+                )
+                dunsRow
                 Link(destination: URL(string: "https://credentials.acefitness.org/d23fcb24-899b-4588-be1b-93298a039289")!) {
-                    Label {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("ACE Certified")
-                            Text("Personal Trainer · NCCA-accredited")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        Label {
+                            name("ACE Certified", detail: "Personal Trainer · NCCA-accredited")
+                        } icon: {
+                            Image("ACECPTMark")
+                                .resizable()
+                                .scaledToFit()
+                                .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
                         }
-                    } icon: {
-                        Image("ACECPTMark")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 28, height: 28)
-                            .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                        Spacer(minLength: 0)
+                        SettingsChevron()
                     }
                 }
                 .tint(.primary)
@@ -352,35 +157,21 @@ struct AboutSettingsSections: View {
                 NavigationLink {
                     LiteRTLMNoticesView()
                 } label: {
-                    Label {
-                        Text(LocalModelStrings.text(
-                            "notices.legalRow",
-                            defaultValue: "LiteRT-LM Third-Party Notices"
-                        ))
-                    } icon: {
-                        Image(systemName: "doc.text.magnifyingglass")
-                            .foregroundStyle(AppColors.calorie)
-                    }
+                    noticesLabel(LocalModelStrings.text("notices.legalRow", defaultValue: "LiteRT-LM Third-Party Notices"))
                 }
-                .tint(.primary)
-
                 NavigationLink {
                     WhisperBaseNoticesView()
                 } label: {
-                    Label("Whisper Base · MIT", systemImage: "doc.text.magnifyingglass")
+                    noticesLabel("Whisper Base · MIT")
                 }
-                .tint(.primary)
-
                 NavigationLink {
                     SherpaONNXNoticesView()
                 } label: {
-                    Label(SherpaONNXNoticesView.title, systemImage: "doc.text.magnifyingglass")
+                    noticesLabel(SherpaONNXNoticesView.title)
                 }
-                .tint(.primary)
-                }
-                .listRowBackground(AppColors.appCard)
             }
         }
+        .listRowBackground(AppColors.appCard)
         .sheet(isPresented: $showShareSheet) {
             ActivityShareSheet(activityItems: [shareMessage, fudAIAppStoreURL])
         }
@@ -395,20 +186,103 @@ struct AboutSettingsSections: View {
         }
     }
 
+    // MARK: Rows
+
+    private func name(_ title: LocalizedStringKey, detail: LocalizedStringKey? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+            if let detail {
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func label(_ title: LocalizedStringKey, _ systemImage: String, detail: LocalizedStringKey? = nil) -> some View {
+        Label {
+            name(title, detail: detail)
+        } icon: {
+            Image(systemName: systemImage)
+                .foregroundStyle(AppColors.calorie)
+        }
+    }
+
+    private func noticesLabel(_ title: String) -> some View {
+        Label {
+            Text(title)
+        } icon: {
+            Image(systemName: "doc.text.magnifyingglass")
+                .foregroundStyle(AppColors.calorie)
+        }
+    }
+
+    private func button(
+        _ title: LocalizedStringKey, _ systemImage: String, showsChevron: Bool = false, action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                label(title, systemImage)
+                if showsChevron {
+                    Spacer(minLength: 0)
+                    SettingsChevron()
+                }
+            }
+        }
+        .tint(.primary)
+    }
+
+    /// A row that leaves the app.
+    private func link(
+        _ title: LocalizedStringKey, _ systemImage: String, _ url: String, detail: LocalizedStringKey? = nil
+    ) -> some View {
+        Link(destination: URL(string: url)!) {
+            HStack(spacing: 8) {
+                label(title, systemImage, detail: detail)
+                Spacer(minLength: 0)
+                SettingsChevron()
+            }
+        }
+        .tint(.primary)
+    }
+
+    private var dunsRow: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 12))
+        return Label {
+            VStack(alignment: .leading, spacing: 2) {
+                layout {
+                    Text("D-U-N-S Number", tableName: "Duns")
+                    if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    Text(verbatim: "311099925")
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                }
+                Group {
+                    Text("Dun & Bradstreet", tableName: "Duns")
+                    if let date = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 10, day: 28)) {
+                        let issued = date.formatted(.dateTime.day().month(.wide).year().locale(locale))
+                        Text("Issued \(issued)", tableName: "Duns")
+                    }
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            }
+        } icon: {
+            Image(systemName: "number.square.fill")
+                .foregroundStyle(AppColors.calorie)
+        }
+        .accessibilityIdentifier("about.legal.duns")
+    }
+
     @ViewBuilder
     private var updateRow: some View {
         switch updateState {
         case .checking:
             HStack {
-                Label {
-                    Text("Checking for Updates")
-                } icon: {
-                    Image(systemName: "arrow.triangle.2.circlepath.circle.fill")
-                        .foregroundStyle(AppColors.calorie)
-                }
-
+                label("Checking for Updates", "arrow.triangle.2.circlepath.circle.fill")
                 Spacer()
-
                 ProgressView()
                     .tint(AppColors.calorie)
             }
@@ -419,29 +293,24 @@ struct AboutSettingsSections: View {
             } label: {
                 HStack(spacing: 12) {
                     Label {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Update Available")
-                            Text("Current \(current) -> Latest \(latest)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
+                        name("Update Available", detail: "Current \(current) -> Latest \(latest)")
                     } icon: {
-                        ZStack(alignment: .topTrailing) {
-                            Image(systemName: "arrow.down.circle.fill")
-                                .foregroundStyle(AppColors.calorie)
-
-                            Circle()
-                                .fill(AppColors.calorie)
-                                .frame(width: 8, height: 8)
-                                .offset(x: 3, y: -3)
-                        }
+                        Image(systemName: "arrow.down.circle.fill")
+                            .foregroundStyle(AppColors.calorie)
+                            .overlay(alignment: .topTrailing) {
+                                Circle()
+                                    .fill(AppColors.calorie)
+                                    .frame(width: 8, height: 8)
+                                    .offset(x: 3, y: -3)
+                            }
                     }
-
-                    Spacer()
-
+                    Spacer(minLength: 0)
                     Text("Update")
-                        .fontWeight(.semibold)
-                        .foregroundStyle(AppColors.calorie)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(AppColors.onCalorie)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 7)
+                        .background(AppColors.calorie, in: Capsule())
                 }
             }
             .tint(.primary)
@@ -449,47 +318,23 @@ struct AboutSettingsSections: View {
 
         case .failed:
             Button {
-                Task {
-                    await refreshUpdateState()
-                }
+                Task { await refreshUpdateState() }
             } label: {
-                HStack {
-                    Label {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Check for Updates")
-                            Text("Version \(AppUpdateChecker.currentVersionDisplay)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    } icon: {
-                        Image(systemName: "arrow.triangle.2.circlepath.circle.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-
-                    Spacer()
-                }
+                label(
+                    "Check for Updates", "arrow.triangle.2.circlepath.circle.fill",
+                    detail: "Version \(AppUpdateChecker.currentVersionDisplay)"
+                )
             }
             .tint(.primary)
 
         case .idle, .upToDate:
             Button {
-                Task {
-                    await refreshUpdateState()
-                }
+                Task { await refreshUpdateState() }
             } label: {
-                HStack {
-                    Label {
-                        Text("App Version")
-                    } icon: {
-                        Image(systemName: "checkmark.seal.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-
-                    Spacer()
-
-                    Text(AppUpdateChecker.currentVersionDisplay)
-                        .foregroundStyle(.secondary)
-                }
+                SettingsValueRow(
+                    title: String(localized: "App Version"), systemImage: "checkmark.seal.fill",
+                    value: AppUpdateChecker.currentVersionDisplay
+                )
             }
             .tint(.primary)
         }

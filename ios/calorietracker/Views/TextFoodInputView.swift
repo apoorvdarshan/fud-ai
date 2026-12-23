@@ -21,14 +21,11 @@ struct TextFoodInputView: View {
     private let timer = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 12) {
             ZStack(alignment: .topLeading) {
                 if foodDescription.isEmpty {
                     Text(placeholders[placeholderIndex])
-                        .foregroundStyle(.tertiary)
-                        .font(.body)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 10)
+                        .foregroundStyle(.secondary)
                         .transition(.asymmetric(
                             insertion: .move(edge: .bottom).combined(with: .opacity),
                             removal: .move(edge: .top).combined(with: .opacity)
@@ -38,40 +35,21 @@ struct TextFoodInputView: View {
                 }
 
                 TextField("", text: draft ?? $temporaryText, axis: .vertical)
-                    .font(.body)
                     .lineLimit(2...5)
                     .textFieldStyle(.plain)
                     .autocorrectionDisabled()
                     .focused($isFocused)
                     .accessibilityIdentifier("food.description")
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 10)
             }
-            .padding(12)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(.quaternarySystemFill))
-            )
+            .appField()
 
-            Button {
-                onSubmit(foodDescription)
-            } label: {
-                Text("Analyze")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(AppColors.calorie)
-            .controlSize(.large)
-            .disabled(foodDescription.trimmingCharacters(in: .whitespaces).isEmpty)
+            Button("Analyze") { onSubmit(foodDescription) }
+                .buttonStyle(AppPrimaryButtonStyle())
+                .disabled(foodDescription.trimmingCharacters(in: .whitespaces).isEmpty)
 
-            Button("Cancel") {
-                onCancel()
-            }
-            .foregroundStyle(.secondary)
+            FoodCancelButton(action: onCancel)
         }
-        .padding(20)
-        .frame(width: 320)
+        .foodPopover(width: 320)
         .onAppear { isFocused = true }
         .onReceive(timer) { _ in
             guard foodDescription.isEmpty else { return }

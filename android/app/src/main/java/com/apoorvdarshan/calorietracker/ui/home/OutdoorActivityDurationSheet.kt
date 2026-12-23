@@ -15,13 +15,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -38,11 +33,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextField
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.OutdoorActivitySettings
 import com.apoorvdarshan.calorietracker.models.WorkoutIntensity
+import com.apoorvdarshan.calorietracker.ui.workouts.WorkoutFieldShape
 import com.apoorvdarshan.calorietracker.ui.workouts.labelRes
-import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.workouts.workoutFieldColors
 
 enum class OutdoorActivityKind {
     WALKING,
@@ -81,14 +83,15 @@ fun OutdoorActivityDurationSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        containerColor = MaterialTheme.colorScheme.background
     ) {
         Column(
             Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+                .padding(horizontal = AppLayout.SideMargin, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
@@ -99,7 +102,7 @@ fun OutdoorActivityDurationSheet(
             }
 
             // Chosen before the duration because the presets log immediately.
-            Text(stringResource(R.string.workout_effort), fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+            AppSectionTitle(stringResource(R.string.workout_effort))
             GlassSegmentedControl(
                 options = WorkoutIntensity.entries,
                 selected = intensity,
@@ -108,7 +111,7 @@ fun OutdoorActivityDurationSheet(
                 enabled = !isSubmitting
             )
 
-            Text(stringResource(R.string.outdoor_activity_how_long), fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+            AppSectionTitle(stringResource(R.string.outdoor_activity_how_long))
 
             OutdoorActivitySettings.durationPresets.chunked(2).forEach { rowPresets ->
                 Row(
@@ -116,14 +119,12 @@ fun OutdoorActivityDurationSheet(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     rowPresets.forEach { minutes ->
-                        OutlinedButton(
+                        AppSecondaryButton(
+                            stringResource(R.string.outdoor_activity_minutes, minutes),
                             onClick = { submit(minutes) },
-                            enabled = !isSubmitting,
                             modifier = Modifier.weight(1f),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.Calorie)
-                        ) {
-                            Text(stringResource(R.string.outdoor_activity_minutes, minutes), fontWeight = FontWeight.SemiBold)
-                        }
+                            enabled = !isSubmitting
+                        )
                     }
                     if (rowPresets.size == 1) {
                         Spacer(Modifier.weight(1f))
@@ -131,31 +132,26 @@ fun OutdoorActivityDurationSheet(
                 }
             }
 
-            OutlinedTextField(
+            TextField(
                 value = customMinutes,
                 onValueChange = { value ->
                     customMinutes = value.filter { it.isDigit() }.take(3)
                 },
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.outdoor_activity_custom_minutes)) },
+                shape = WorkoutFieldShape,
+                colors = workoutFieldColors(),
                 suffix = { Text(stringResource(R.string.outdoor_activity_min_suffix)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
 
-            Button(
+            AppPrimaryButton(
+                stringResource(R.string.outdoor_activity_log, title),
                 onClick = { parsedMinutes?.let(::submit) },
                 enabled = parsedMinutes != null && !isSubmitting,
-                modifier = Modifier.fillMaxWidth().height(54.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.Calorie)
-            ) {
-                Icon(icon, contentDescription = null)
-                Text(
-                    stringResource(R.string.outdoor_activity_log, title),
-                    modifier = Modifier.padding(start = 8.dp),
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
+                icon = icon
+            )
             Spacer(Modifier.height(16.dp))
         }
     }

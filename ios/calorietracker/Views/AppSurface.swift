@@ -81,6 +81,8 @@ struct AppSectionTitle: View {
     var body: some View {
         Text(title)
             .font(.system(.title3, design: .rounded, weight: .bold))
+            // Color.primary, because a list or form header dims the plain .primary.
+            .foregroundStyle(Color.primary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
     }
@@ -204,6 +206,28 @@ struct AppChip: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// A short state such as "Ready" or "Saved": a coloured mark and plain text on a tint of that colour.
+struct AppStatusTag: View {
+    let text: String
+    var systemImage: String?
+    var color: Color = .green
+
+    var body: some View {
+        HStack(spacing: 5) {
+            if let systemImage {
+                Image(systemName: systemImage)
+                    .foregroundStyle(color)
+                    .accessibilityHidden(true)
+            }
+            Text(text).foregroundStyle(Color.primary)
+        }
+        .font(.system(.footnote, design: .rounded, weight: .semibold))
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(color.opacity(0.14), in: Capsule())
     }
 }
 

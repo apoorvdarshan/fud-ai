@@ -47,7 +47,6 @@
     <string name="action_reset">Réinitialiser</string>
     <string name="action_keep_going">Continuer</string>
     <string name="action_send">Envoyer</string>
-    <string name="action_pin">Épingler</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -429,7 +428,6 @@
     <string name="home_sodium_format">Sodium : %1$.1f mg</string>
     <string name="home_potassium_format">Potassium : %1$.1f mg</string>
     <string name="home_cholesterol_format">Cholestérol : %1$.1f mg</string>
-    <string name="home_serving_format">Portion : ~%1$d g</string>
     <string name="home_protein_value">Protéines : %1$d g</string>
     <string name="home_carbs_value">Glucides : %1$d g</string>
     <string name="home_fat_value">Lipides : %1$d g</string>
@@ -453,7 +451,6 @@
     <string name="error_barcode_title">Impossible d’utiliser ce code-barres</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Détails de l\'aliment</string>
     <string name="sheet_serving">Portion</string>
     <string name="recipe_servings_title">Portions de la recette</string>
     <string name="recipe_servings_footer">Réglez-le après avoir ajouté tous les ingrédients. Fud AI divise la recette pour que vous enregistriez 1 portion, et les Repas enregistrés conservent cette taille de portion.</string>
@@ -470,7 +467,6 @@
     <string name="settings_add_menu_title">Menu +</string>
     <string name="settings_add_menu_food_section">Menu d’ajout d’aliments</string>
     <string name="settings_add_menu_groups">Groupes</string>
-    <string name="sheet_nutrition">Nutrition</string>
     <string name="sheet_meal">Repas</string>
     <string name="sheet_more_nutrition">Plus de nutrition</string>
     <string name="sheet_name">Nom</string>
@@ -956,7 +952,6 @@
     <string name="sheet_gender">Sexe</string>
     <string name="sheet_activity_level">Niveau d\'activité</string>
     <string name="sheet_goal">Objectif</string>
-    <string name="sheet_target_weight">Poids cible</string>
     <string name="sheet_weight">Poids</string>
     <string name="sheet_birthday">Date de naissance</string>
     <string name="sheet_appearance">Apparence</string>
@@ -973,7 +968,6 @@
     <string name="sheet_selected_a11y">Sélectionné</string>
     <string name="sheet_reset_to_auto">Rétablir l\'équilibrage auto</string>
 
-    <string name="sheet_macros">Macros</string>
     <string name="sheet_macros_subtitle">Épinglez jusqu\'à 2 macros à des grammes exacts. Les autres s\'équilibrent automatiquement à partir des calories restantes.</string>
     <string name="sheet_macro_pinned">épinglé</string>
     <string name="sheet_macro_auto">auto</string>
@@ -1201,7 +1195,6 @@
     <string name="export_range">Période</string>
     <string name="export_format">Format</string>
     <string name="export_action">Exporter</string>
-    <string name="settings_other_nutrients">Autres nutriments</string>
     <string name="settings_other_nutrient_goals">Autres objectifs nutritionnels</string>
     <string name="settings_fasting_tracking">Suivi du jeûne</string>
     <string name="settings_walk_run_quick_log">Marche et course</string>
@@ -1292,9 +1285,6 @@
     <string name="settings_reset_autobalance">Rétablir l\'équilibrage auto</string>
     <string name="settings_pace_loss_format">Perte de %1$s/semaine</string>
     <string name="settings_pace_gain_format">Prise de %1$s/semaine</string>
-    <string name="settings_macro_pin_hint">Épinglez jusqu\'à 2 macros à des grammes exacts. Les autres s\'équilibrent automatiquement à partir des calories restantes.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (épinglé)</string>
-    <string name="settings_macro_auto_label_format">%1$s (auto)</string>
     <string name="vm_health_connect_needed">Health Connect requis</string>
     <string name="vm_not_enough_energy">Données énergétiques insuffisantes</string>
     <string name="vm_adaptive_on_message">Les objectifs adaptatifs sont activés. Fud AI vérifiera une fois par semaine dès qu’il y aura assez de données d’alimentation et de poids.</string>
@@ -1415,8 +1405,6 @@
         <item quantity="many">Copier %1$d aliments vers %2$s</item>
         <item quantity="other">Copier %1$d aliments vers %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">Première photo enregistrée</string>
-    <string name="home_take_second_shot">Prenez la deuxième photo</string>
     <string name="edit_reprocess_section">Retraiter avec l’IA</string>
     <string name="edit_reprocess_hint">Ajoutez une note pour affiner cette entrée — p. ex. grand bol, huile d’olive en plus — puis touchez Retraiter</string>
     <string name="edit_reprocess">Retraiter</string>
@@ -1426,8 +1414,6 @@
     <string name="edit_remove_from_favorites">Retirer des favoris</string>
     <string name="edit_delete_food_log">Supprimer l’entrée alimentaire</string>
     <string name="edit_reprocessing_failed">Échec du retraitement</string>
-    <string name="section_date_time">Date et heure</string>
-    <string name="section_share">Partager</string>
     <string name="placeholder_hour">Heure</string>
     <string name="placeholder_minute">Minute</string>
     <string name="nutrition_label_trans_fat">Acides gras trans</string>
@@ -1462,21 +1448,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">Enregistrer aussi les photos de repas dans votre galerie lors de la saisie</string>
     <string name="settings_other_nutrients_note">Vos valeurs personnalisées sont conservées lors des mises à jour. Rétablissez la valeur par défaut d’un nutriment pour permettre à l’IA de l’ajuster à nouveau.</string>
     <string name="settings_amino_acids_note">Si activé, les analyses d’aliments par l’IA estiment aussi les 9 acides aminés essentiels. Les valeurs sont des estimations de l’IA, pas des mesures.</string>
-    <string name="settings_reset_defaults">Rétablir les valeurs par défaut</string>
     <string name="copy_from">Copier depuis</string>
-    <string name="macro_protein_format">Protéines : %1$s</string>
-    <string name="macro_carbs_format">Glucides : %1$s</string>
-    <string name="macro_fat_format">Lipides : %1$s</string>
     <string name="macro_abbrev_protein">P</string>
     <string name="macro_abbrev_carbs">G</string>
     <string name="macro_abbrev_fat">L</string>
     <string name="home_meal_macro_summary_format">%1$dP · %2$dG · %3$dL</string>
     <string name="nutrient_fiber_format">Fibres : %1$s g</string>
-    <string name="nutrient_sugar_format">Sucre : %1$s g</string>
-    <string name="nutrient_sat_fat_format">AG saturés : %1$s g</string>
     <string name="nutrient_sodium_format">Sodium : %1$s mg</string>
-    <string name="nutrient_potassium_format">Potassium : %1$s mg</string>
-    <string name="nutrient_cholesterol_format">Cholestérol : %1$s mg</string>
     <string name="label_date">Date</string>
     <string name="label_time">Heure</string>
     <string name="share_meal">Partager le repas</string>

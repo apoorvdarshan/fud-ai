@@ -79,6 +79,8 @@ private struct BundledNoticesView: View {
                 )
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(AppColors.appBackground)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .task { await loadNotices() }

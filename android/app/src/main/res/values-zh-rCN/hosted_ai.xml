@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">可选：让我们来处理 AI 密钥</string>
     <string name="hosted_upsell_body">使用你自己的 API 密钥（BYOK），Fud AI 免费 — 而且永远免费。如果管理密钥让你感到困惑，Plus 和 Pro 方案会替你运行 AI，无需管理任何密钥。完全可选，除非你主动切换，否则一切不变。</string>
     <string name="hosted_upsell_cta">查看 Plus 和 Pro 方案</string>
-    <string name="hosted_upsell_keep">继续使用 BYOK（免费）</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI 为你运行 AI，无需设置 API 密钥。你可以随时在设置中切换为自己的密钥。</string>

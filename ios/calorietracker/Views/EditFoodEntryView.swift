@@ -10,6 +10,7 @@ struct EditFoodEntryView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(\.dismiss) private var dismiss
 
+    @State private var showsMoreNutrition = false
     // Base values (the entry's nutrition at its logged serving size)
     @State private var baseCalories: Int
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
@@ -324,91 +325,31 @@ struct EditFoodEntryView: View {
                     let photos = visiblePhotos
                     if !photos.isEmpty {
                         Section {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                LazyHStack(spacing: 12) {
-                                    ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
-                                        Group {
-                                            if let image = photo.data.flatMap(UIImage.init(data:)) {
-                                                Image(uiImage: image)
-                                                    .resizable()
-                                                    .scaledToFill()
-                                            } else {
-                                                Image(systemName: "photo")
-                                                    .font(.largeTitle)
-                                                    .foregroundStyle(.secondary)
-                                            }
-                                        }
-                                        .frame(width: 220, height: 200)
-                                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                        .onTapGesture {
-                                            let previewItems = photos.compactMap { photo -> (FoodEntryPhoto.ID, UIImage)? in
-                                                guard let image = photo.data.flatMap(UIImage.init(data:)) else { return nil }
-                                                return (photo.id, image)
-                                            }
-                                            guard !previewItems.isEmpty else { return }
-                                            let initialIndex = previewItems.firstIndex(where: { $0.0 == photo.id }) ?? 0
-                                            imagePreview = FullScreenImagePreview(
-                                                images: previewItems.map(\.1),
-                                                initialIndex: initialIndex
-                                            )
-                                        }
-                                        .accessibilityAddTraits(.isButton)
-                                        .accessibilityLabel("View full photo")
-                                        .overlay(alignment: .topTrailing) {
-                                            Button {
-                                                removedPhotoIDs.insert(photo.id)
-                                            } label: {
-                                                Image(systemName: "xmark")
-                                                    .font(.system(size: 14, weight: .bold))
-                                                    .foregroundStyle(.white)
-                                                    .frame(width: 32, height: 32)
-                                                    .background(.black.opacity(0.6), in: Circle())
-                                                    .frame(width: 44, height: 44)
-                                                    .contentShape(Rectangle())
-                                            }
-                                            .buttonStyle(.plain)
-                                            .accessibilityLabel("Remove photo")
-                                            .padding(4)
-                                        }
-                                        .overlay(alignment: .bottomTrailing) {
-                                            if photos.count > 1 {
-                                                Text("\(index + 1)/\(photos.count)")
-                                                    .font(.caption2.weight(.semibold))
-                                                    .padding(.horizontal, 8)
-                                                    .padding(.vertical, 5)
-                                                    .background(.ultraThinMaterial, in: Capsule())
-                                                    .padding(8)
-                                            }
-                                        }
-                                    }
+                            FoodPhotoStrip(
+                                ids: photos.map(\.id),
+                                image: { index in
+                                    photos.indices.contains(index) ? photos[index].data.flatMap(UIImage.init(data:)) : nil
+                                },
+                                onOpen: { openPreview(of: photos, at: $0) },
+                                onRemove: { index in
+                                    guard photos.indices.contains(index) else { return }
+                                    removedPhotoIDs.insert(photos[index].id)
                                 }
-                                .scrollTargetLayout()
-                            }
-                            .scrollTargetBehavior(.viewAligned)
-                            .listRowBackground(Color.clear)
-                        }
-                    } else if let emoji = emoji {
-                        Section {
-                            HStack {
-                                Spacer()
-                                Text(emoji)
-                                    .font(.system(size: 80))
-                                Spacer()
-                            }
-                            .listRowBackground(Color.clear)
+                            )
                         }
                     }
 
-                    Section("Food Details") {
-                        HStack {
-                            Text("Name")
-                            Spacer()
-                            TextField("Food name", text: $name)
-                                .accessibilityIdentifier("food.editor.name")
-                                .multilineTextAlignment(.trailing)
-                        }
+                    Section {
+                        FoodSummaryCard(
+                            name: $name,
+                            emoji: photos.isEmpty ? emoji : nil,
+                            calories: scaledCalories,
+                            protein: scaledProtein,
+                            carbs: scaledCarbs,
+                            fat: scaledFat
+                        )
                     }
+                    .listRowBackground(AppColors.appCard)
 
                     // Allergen safety stays near the top for configured sensitivities;
                     // the longer product details sit at the end of the form (#426).
@@ -419,33 +360,29 @@ struct EditFoodEntryView: View {
                                     for: profileStore.profile.configuredAllergenSensitivities
                                 ).summary
                             )
-                            .foregroundStyle(.secondary)
                             Text("Check the package label and follow your clinician's advice.")
-                                .font(.caption)
+                                .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
+                        .listRowBackground(AppColors.appCard)
                     }
 
                     Section("Serving") {
-                        HStack {
-                            Text("Quantity")
-                            Spacer()
-                            ServingUnitEditor(
-                                quantityText: $servingSizeText,
-                                servingSizeGrams: $servingSizeGrams,
-                                selectedUnitID: $selectedServingUnitID,
-                                unitOptions: servingUnitOptions,
-                                allowsGramUnit: servingSizeIsKnown,
-                                focusRequest: quantityFocusRequest,
-                                onEditingChanged: { editing in
-                                    isQuantityEditing = editing
-                                },
-                                onClear: {
-                                    servingSizeText = ""
-                                    quantityFocusRequest += 1
-                                }
-                            )
-                        }
+                        ServingUnitEditor(
+                            quantityText: $servingSizeText,
+                            servingSizeGrams: $servingSizeGrams,
+                            selectedUnitID: $selectedServingUnitID,
+                            unitOptions: servingUnitOptions,
+                            allowsGramUnit: servingSizeIsKnown,
+                            focusRequest: quantityFocusRequest,
+                            onEditingChanged: { editing in
+                                isQuantityEditing = editing
+                            },
+                            onClear: {
+                                servingSizeText = ""
+                                quantityFocusRequest += 1
+                            }
+                        )
                         .id(ScrollTarget.quantity)
                         if servingSizeIsKnown && !selectedServingOption.isGramUnit {
                             HStack {
@@ -456,13 +393,7 @@ struct EditFoodEntryView: View {
                             }
                         }
                     }
-
-                    Section("Nutrition") {
-                        NutritionDisplayRow(label: "Calories", value: "\(energyUnit.displayValue(kcal: scaledCalories))", unit: energyUnit.symbol)
-                        NutritionDisplayRow(label: "Protein", value: MacroValueFormatter.string(scaledProtein), unit: "g")
-                        NutritionDisplayRow(label: "Carbs", value: MacroValueFormatter.string(scaledCarbs), unit: "g")
-                        NutritionDisplayRow(label: "Fat", value: MacroValueFormatter.string(scaledFat), unit: "g")
-                    }
+                    .listRowBackground(AppColors.appCard)
 
                     MealIngredientsSection(
                         ingredients: scaledIngredients,
@@ -484,9 +415,10 @@ struct EditFoodEntryView: View {
                         ),
                         recipeServings: recipeServingsBinding
                     )
+                    .listRowBackground(AppColors.appCard)
 
                     Section {
-                        DisclosureGroup("More Nutrition") {
+                        SettingsDisclosure(isExpanded: $showsMoreNutrition) {
                             OptionalNutritionDisplayRow(label: "Sugar", value: scaledSugar, unit: "g")
                             OptionalNutritionDisplayRow(label: "Added Sugar", value: scaledAddedSugar, unit: "g")
                             OptionalNutritionDisplayRow(label: "Fiber", value: scaledFiber, unit: "g")
@@ -528,47 +460,43 @@ struct EditFoodEntryView: View {
                                     )
                                 }
                             }
+                        } title: {
+                            Text("More Nutrition")
                         }
-                        .tint(AppColors.calorie)
                     }
+                    .listRowBackground(AppColors.appCard)
 
                     Section("Reprocess with AI") {
                         ZStack(alignment: .topLeading) {
                             if customNote.isEmpty {
                                 Text("Add a note to refine this entry — e.g. “large bowl, extra olive oil” — then tap Reprocess.")
-                                    .foregroundStyle(.tertiary)
+                                    .foregroundStyle(.secondary)
                                     .padding(.top, 8)
-                                    .padding(.leading, 5)
                                     .allowsHitTesting(false)
                             }
                             TextEditor(text: $customNote)
+                                .scrollContentBackground(.hidden)
+                                .padding(.horizontal, -5)
                                 .frame(minHeight: 80)
                         }
+                        .font(.subheadline)
 
                         if let errorMsg = reprocessingError {
                             Text(errorMsg)
-                                .font(.caption)
+                                .font(.footnote)
                                 .foregroundStyle(.red)
                         }
                     }
+                    .listRowBackground(AppColors.appCard)
 
                     Section("Meal") {
-                        Picker("Meal Type", selection: $mealType) {
-                            ForEach(MealType.allCases, id: \.self) { meal in
-                                Label(meal.displayName, systemImage: meal.icon)
-                                    .tag(meal)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(AppColors.calorie)
-                    }
-
-                    Section("Date & Time") {
+                        FoodMealTypeRow(mealType: $mealType)
                         DatePicker("Date", selection: $loggedAt, in: MealPlanning.selectableDates(including: entry.timestamp), displayedComponents: .date)
                             .tint(AppColors.calorie)
                         DatePicker("Time", selection: $loggedAt, displayedComponents: .hourAndMinute)
                             .tint(AppColors.calorie)
                     }
+                    .listRowBackground(AppColors.appCard)
 
                     if let productMetadata = entry.productMetadata,
                        productMetadata.hasDisplayDetails {
@@ -576,9 +504,10 @@ struct EditFoodEntryView: View {
                             metadata: productMetadata,
                             allergenSensitivities: profileStore.profile.configuredAllergenSensitivities
                         )
+                        .listRowBackground(AppColors.appCard)
                     }
 
-                    Section("Actions") {
+                    Section {
                         Button {
                             withAnimation(.snappy) {
                                 foodStore.toggleFavorite(entry)
@@ -589,33 +518,34 @@ struct EditFoodEntryView: View {
                                 systemImage: foodStore.isFavorite(entry) ? "heart.slash.fill" : "heart.fill"
                             )
                         }
-                        .tint(AppColors.calorie)
 
                         RepeatFoodActionRow(entry: entry) { editedEntry.removingPhotos(withIDs: removedPhotoIDs) }
 
+                        // Share this meal as it's shown, unsaved serving and note edits included (issue #107)
+                        Button {
+                            MealShare.presentShareSheet(for: [sharedEntry])
+                        } label: {
+                            Label("Share Meal", systemImage: "square.and.arrow.up")
+                        }
+                    } header: {
+                        Text("Actions")
+                    } footer: {
+                        Text("Send this meal to a friend — they can add it to their Fud AI in one tap.")
+                    }
+                    .labelStyle(FoodActionLabelStyle())
+                    .listRowBackground(AppColors.appCard)
+
+                    Section {
                         Button(role: .destructive) {
                             isDeleteConfirmationPresented = true
                         } label: {
                             Label("Delete Food Log", systemImage: "trash.fill")
                         }
+                        .labelStyle(FoodActionLabelStyle(color: .red, textColor: .red))
                     }
-
-                    // Share this meal as it's shown, unsaved serving and note edits included (issue #107)
-                    Section {
-                        Button {
-                            MealShare.presentShareSheet(for: [sharedEntry])
-                        } label: {
-                            Label("Share Meal", systemImage: "square.and.arrow.up")
-                                .font(.system(.body, design: .rounded, weight: .medium))
-                        }
-                        .tint(AppColors.calorie)
-                    } footer: {
-                        Text("Send this meal to a friend — they can add it to their Fud AI in one tap.")
-                    }
-
+                    .listRowBackground(AppColors.appCard)
                 }
-                .scrollContentBackground(.hidden)
-                .background(AppColors.appBackground)
+                .settingsList()
                 .background(KeyboardDismissTapInstaller())
                 .safeAreaInset(edge: .bottom) {
                     if isQuantityEditing {
@@ -630,6 +560,7 @@ struct EditFoodEntryView: View {
                 .overlay {
                     if isReprocessing { AnalyzingView(image: nil) }
                 }
+                .contentMargins(.top, 8, for: .scrollContent)
                 .navigationTitle("Edit Food")
                 .navigationBarTitleDisplayMode(.inline)
                 .alert("Delete Food Log?", isPresented: $isDeleteConfirmationPresented) {
@@ -645,17 +576,14 @@ struct EditFoodEntryView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Cancel") { dismiss() }
                     }
+                    FoodBarTitle(title: String(localized: "Edit Food"))
                     ToolbarItem(placement: .confirmationAction) {
                         if isReprocessing {
                             ProgressView()
                         } else if noteChanged {
-                            Button("Reprocess", action: reprocess)
-                                .font(.system(.body, design: .rounded, weight: .semibold))
-                                .tint(AppColors.calorie)
+                            FoodMainActionButton("Reprocess", action: reprocess)
                         } else {
-                            Button("Save", action: saveChanges)
-                                .font(.system(.body, design: .rounded, weight: .semibold))
-                                .tint(AppColors.calorie)
+                            FoodMainActionButton("Save", action: saveChanges)
                         }
                     }
                 }
@@ -684,6 +612,17 @@ struct EditFoodEntryView: View {
                 .fullScreenImagePreview($imagePreview)
             }
         }
+    }
+
+    private func openPreview(of photos: [FoodEntryPhoto], at index: Int) {
+        let items = photos.compactMap { photo in
+            photo.data.flatMap(UIImage.init(data:)).map { (id: photo.id, image: $0) }
+        }
+        guard !items.isEmpty, photos.indices.contains(index) else { return }
+        imagePreview = FullScreenImagePreview(
+            images: items.map(\.image),
+            initialIndex: items.firstIndex { $0.id == photos[index].id } ?? 0
+        )
     }
 
     private func scrollQuantityIntoView(_ proxy: ScrollViewProxy) {

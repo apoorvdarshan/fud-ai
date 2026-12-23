@@ -1,40 +1,34 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.ImportedHealthWorkout
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
+import com.apoorvdarshan.calorietracker.ui.components.AppCardHeader
+import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -52,16 +46,12 @@ import kotlin.math.roundToInt
 internal fun WorkoutProgressSection(entries: List<WorkoutSession>) {
     val dailyBurns = remember(entries) { preferredDailyWorkoutBurns(entries) }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text(
-            stringResource(R.string.progress_workout_section),
-            fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold
-        )
+        AppCardHeader(stringResource(R.string.progress_workout_section))
         if (dailyBurns.isEmpty()) {
-            ProgressEmptyText(stringResource(R.string.progress_workout_no_range))
+            AppEmptyState(Icons.Filled.LocalFireDepartment, stringResource(R.string.progress_workout_no_range), color = AppMeaning.EnergyBurn)
         } else {
             val total = dailyBurns.sumOf(Pair<LocalDate, Int>::second)
-            ProgressStatRow(
+            StatColumns(
                 listOf(
                     stringResource(R.string.progress_workout_stat_total) to energyText(total),
                     stringResource(R.string.progress_workout_stat_average) to
@@ -110,16 +100,12 @@ internal fun ImportedWorkoutProgressSection(
 ) {
     val days = remember(workouts, start, end) { importedWorkoutDays(workouts, start, end) }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text(
-            stringResource(R.string.health_workouts_title),
-            fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold
-        )
+        AppCardHeader(stringResource(R.string.health_workouts_title))
         if (days.isEmpty()) {
-            ProgressEmptyText(stringResource(R.string.health_workouts_no_range))
+            AppEmptyState(Icons.Filled.Watch, stringResource(R.string.health_workouts_no_range), color = AppMeaning.EnergyBurn)
         } else {
             val summary = remember(days) { importedWorkoutSummary(days) }
-            ProgressStatRow(
+            StatColumns(
                 listOf(
                     stringResource(R.string.health_workouts_stat_sessions) to summary.sessions.toString(),
                     stringResource(R.string.progress_workout_stat_total) to energyText(summary.totalCalories),
@@ -137,11 +123,10 @@ internal fun ImportedWorkoutProgressSection(
                     dateFormatter.format(days.first().date),
                     dateFormatter.format(days.last().date),
                     summary.sessions
-                ),
-                dateFormatter = dateFormatter
+                )
             )
         }
-        ProgressFootnote(stringResource(R.string.health_workouts_footnote))
+        ProgressNote(stringResource(R.string.health_workouts_footnote))
     }
 }
 
@@ -183,11 +168,7 @@ internal fun StepsProgressSection(
 ) {
     val numberFormat = remember { NumberFormat.getIntegerInstance(Locale.getDefault()) }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text(
-            stringResource(R.string.progress_metric_steps),
-            fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold
-        )
+        AppCardHeader(stringResource(R.string.progress_metric_steps))
         when {
             days == null -> Box(
                 Modifier.fillMaxWidth().padding(vertical = 24.dp),
@@ -199,10 +180,12 @@ internal fun StepsProgressSection(
                     color = AppColors.Calorie
                 )
             }
-            days.isEmpty() -> ProgressEmptyText(stringResource(R.string.progress_steps_no_range))
+            days.isEmpty() -> AppEmptyState(
+                Icons.AutoMirrored.Filled.DirectionsWalk, stringResource(R.string.progress_steps_no_range), color = AppMeaning.EnergyBurn
+            )
             else -> {
                 val summary = remember(days) { stepsSummary(days) }
-                ProgressStatRow(
+                StatColumns(
                     listOf(
                         stringResource(R.string.progress_steps_stat_total) to numberFormat.format(summary.total),
                         stringResource(R.string.progress_steps_stat_average) to numberFormat.format(summary.average),
@@ -227,14 +210,13 @@ internal fun StepsProgressSection(
                         dateFormatter.format(bars.last().first),
                         numberFormat.format(summary.total),
                         numberFormat.format(summary.best?.second ?: 0)
-                    ),
-                    dateFormatter = dateFormatter
+                    )
                 )
-                if (weekly) ProgressFootnote(stringResource(R.string.progress_steps_weekly_note))
+                if (weekly) ProgressNote(stringResource(R.string.progress_steps_weekly_note))
             }
         }
-        if (historyMayBeMissing) ProgressFootnote(stringResource(R.string.progress_steps_history_note))
-        ProgressFootnote(stringResource(R.string.progress_steps_footnote))
+        if (historyMayBeMissing) ProgressNote(stringResource(R.string.progress_steps_history_note))
+        ProgressNote(stringResource(R.string.progress_steps_footnote))
     }
 }
 
@@ -289,91 +271,9 @@ internal fun stepChartBars(
 internal fun stepsHistoryMayBeMissing(start: LocalDate, today: LocalDate, hasHistoryAccess: Boolean): Boolean =
     !hasHistoryAccess && start < today.minusDays(30)
 
-@Composable
-private fun ProgressFootnote(text: String) {
-    Text(
-        text,
-        fontSize = 11.sp,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-    )
-}
-
 private val preferredWorkoutBurnComparator =
     compareBy<WorkoutSession> { it.healthSyncVersion ?: 0 }
         .thenBy(WorkoutSession::completedAt)
-
-@Composable
-private fun ProgressEmptyText(text: String) {
-    Box(
-        Modifier.fillMaxWidth().padding(vertical = 24.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text,
-            fontSize = 15.sp,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-        )
-    }
-}
-
-@Composable
-private fun ProgressStatRow(items: List<Pair<String, String>>) {
-    val useTwoRows = shouldUseTwoRowProgressStats(LocalDensity.current.fontScale)
-    val rows = if (useTwoRows) items.chunked(2) else listOf(items)
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        rows.forEach { rowItems ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                rowItems.forEach { (label, value) ->
-                    ProgressStatItem(
-                        label = label,
-                        value = value,
-                        allowLabelWrap = useTwoRows,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                repeat((if (useTwoRows) 2 else items.size) - rowItems.size) {
-                    Spacer(Modifier.weight(1f))
-                }
-            }
-        }
-    }
-}
-
-internal fun shouldUseTwoRowProgressStats(fontScale: Float): Boolean = fontScale >= 1.2f
-
-@Composable
-private fun ProgressStatItem(
-    label: String,
-    value: String,
-    allowLabelWrap: Boolean,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier.clip(RoundedCornerShape(10.dp))
-            .background(AppColors.Calorie.copy(alpha = 0.055f))
-            .padding(horizontal = 4.dp, vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        Text(
-            value,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            label,
-            maxLines = if (allowLabelWrap) 2 else 1,
-            overflow = TextOverflow.Ellipsis,
-            fontSize = 10.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-            textAlign = TextAlign.Center
-        )
-    }
-}
 
 @Composable
 private fun WorkoutBurnChart(values: List<Pair<LocalDate, Int>>) {
@@ -391,52 +291,36 @@ private fun WorkoutBurnChart(values: List<Pair<LocalDate, Int>>) {
             dateFormatter.format(values.last().first),
             values.sumOf(Pair<LocalDate, Int>::second),
             values.last().second
-        ),
-        dateFormatter = dateFormatter
+        )
     )
 }
 
-/** Gradient bar per dated value with first/last date labels; shared by the workout
- *  burn and steps cards. */
+/** One bar per dated value, laid out like the calorie bars; shared by the workout burn, Health
+ *  Connect workouts and steps cards. */
 @Composable
-private fun DailyBarChart(
-    values: List<Pair<LocalDate, Int>>,
-    contentDescription: String,
-    dateFormatter: DateTimeFormatter
-) {
-    val maxValue = values.maxOf(Pair<LocalDate, Int>::second).coerceAtLeast(1).toFloat()
+private fun DailyBarChart(values: List<Pair<LocalDate, Int>>, contentDescription: String) {
+    val ticks = remember(values) {
+        val step = niceAxisTicks(0.0, values.maxOf { it.second }.coerceAtLeast(1).toDouble(), count = 5, coverBounds = true)
+        // Sessions are counted whole: no half in between.
+        if (step.last() < 4) step.filter { it == Math.floor(it) } else step
+    }
     val grid = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.09f)
-    val secondary = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Canvas(
-            Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(10.dp))
-                .background(AppColors.Calorie.copy(alpha = 0.025f))
-                .semantics { this.contentDescription = contentDescription }
-        ) {
-            repeat(5) { index ->
-                val y = size.height * index / 4f
+    val color = AppMeaning.EnergyBurn
+    val axisWidth = chartAxisWidth(44.dp)
+    ProgressPlot(
+        ticks, axisWidth,
+        dates = { BarDateLabels(values.map { it.first }, Modifier.padding(end = axisWidth)) }
+    ) {
+        Canvas(Modifier.fillMaxSize().semantics { this.contentDescription = contentDescription }) {
+            ticks.forEach { tick ->
+                val y = size.height - (tick / ticks.last()).toFloat() * size.height
                 drawLine(grid, Offset(0f, y), Offset(size.width, y), strokeWidth = 1f)
             }
-            val slots = values.size.coerceAtLeast(1)
-            val slotWidth = size.width / slots
-            val barWidth = (slotWidth * 0.58f).coerceAtMost(48.dp.toPx()).coerceAtLeast(3f)
-            values.forEachIndexed { index, (_, calories) ->
-                val height = size.height * calories / maxValue
-                val left = slotWidth * index + (slotWidth - barWidth) / 2f
-                drawRoundRect(
-                    brush = Brush.verticalGradient(listOf(AppColors.CalorieEnd, AppColors.CalorieStart)),
-                    topLeft = Offset(left, size.height - height),
-                    size = Size(barWidth, height),
-                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f)
-                )
-            }
-        }
-        Row(Modifier.fillMaxWidth()) {
-            Text(dateFormatter.format(values.first().first), fontSize = 11.sp, color = secondary)
-            Spacer(Modifier.weight(1f))
-            if (values.size > 1) {
-                Text(dateFormatter.format(values.last().first), fontSize = 11.sp, color = secondary)
-            }
+            val (startX, barWidth, gap) = calorieBarGeometry(size.width, values.size, MaxBarWidth.toPx())
+            drawBars(
+                values.map { it.second / ticks.last() }, centre = { startX + it * (barWidth + gap) + barWidth / 2f },
+                slot = barWidth + gap, color = color
+            )
         }
     }
 }

@@ -49,7 +49,7 @@ struct VoiceInputView: View {
             HStack(spacing: 6) {
                 SpeechProviderBrandIcon(provider: provider, size: 12)
                 Text(provider.displayName)
-                    .font(.system(.caption2, design: .rounded, weight: .medium))
+                    .font(.system(.footnote, design: .rounded, weight: .semibold))
             }
             .foregroundStyle(AppColors.calorie)
             .padding(.horizontal, 10)
@@ -60,10 +60,7 @@ struct VoiceInputView: View {
             ZStack(alignment: .topLeading) {
                 if transcription.isEmpty && !isTranscribing {
                     Text(isRecording ? "Listening…" : "Tap the mic to start")
-                        .foregroundStyle(.tertiary)
-                        .font(.body)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 10)
+                        .foregroundStyle(.secondary)
                         .allowsHitTesting(false)
                 }
 
@@ -74,22 +71,13 @@ struct VoiceInputView: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 10)
                 }
 
                 Text(transcription)
-                    .font(.body)
                     .frame(maxWidth: .infinity, alignment: .topLeading)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 10)
             }
-            .padding(12)
-            .frame(minHeight: 100, alignment: .topLeading)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(.quaternarySystemFill))
-            )
+            .frame(minHeight: 76, alignment: .topLeading)
+            .appField()
 
             // Mic button
             Button {
@@ -100,8 +88,8 @@ struct VoiceInputView: View {
                 }
             } label: {
                 Image(systemName: isRecording ? "mic.fill" : "mic")
-                    .font(.system(size: 28))
-                    .foregroundStyle(.white)
+                    .font(.system(size: 28, weight: .medium))
+                    .foregroundStyle(isRecording ? .white : AppColors.onCalorie)
                     .frame(width: 72, height: 72)
                     .background(
                         Circle()
@@ -124,14 +112,14 @@ struct VoiceInputView: View {
 
             if let error = permissionError {
                 Text(error)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
             }
 
             if let notice = remoteNotice {
                 Text(notice)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -146,22 +134,17 @@ struct VoiceInputView: View {
                 onSubmit(transcription)
             } label: {
                 Text(analyzeButtonLabel)
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(AppColors.calorie)
-            .controlSize(.large)
+            .buttonStyle(AppPrimaryButtonStyle())
             .disabled(analyzeButtonDisabled)
 
-            Button("Cancel") {
+            FoodCancelButton {
                 stopRecording()
                 onCancel()
             }
-            .foregroundStyle(.secondary)
+            .padding(.top, -8)
         }
-        .padding(20)
-        .frame(width: 320)
+        .foodPopover(width: 320)
         .onAppear { startRecording() }
         .onDisappear { stopRecording() }
     }

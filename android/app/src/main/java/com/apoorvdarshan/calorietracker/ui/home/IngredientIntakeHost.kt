@@ -332,12 +332,7 @@ private fun IngredientTextDialog(onDismiss: () -> Unit, onSubmit: (String) -> Un
             onClick = { if (input.isNotBlank()) onSubmit(input.trim()) },
             enabled = input.isNotBlank()
         )
-        TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                stringResource(R.string.action_cancel),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-            )
-        }
+        SheetCancelButton(onDismiss, Modifier.fillMaxWidth())
     }
 }
 

@@ -47,7 +47,6 @@
     <string name="action_reset">リセット</string>
     <string name="action_keep_going">続ける</string>
     <string name="action_send">送信</string>
-    <string name="action_pin">固定</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -427,7 +426,6 @@
     <string name="home_sodium_format">ナトリウム: %1$.1fmg</string>
     <string name="home_potassium_format">カリウム: %1$.1fmg</string>
     <string name="home_cholesterol_format">コレステロール: %1$.1fmg</string>
-    <string name="home_serving_format">1食分: 約%1$dg</string>
     <string name="home_protein_value">タンパク質: %1$dg</string>
     <string name="home_carbs_value">炭水化物: %1$dg</string>
     <string name="home_fat_value">脂質: %1$dg</string>
@@ -451,7 +449,6 @@
     <string name="error_barcode_title">このバーコードは使用できませんでした</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">食事の詳細</string>
     <string name="sheet_serving">分量</string>
     <string name="recipe_servings_title">レシピの人数分</string>
     <string name="recipe_servings_footer">すべての材料を追加してから設定してください。Fud AIがレシピを分けるので1人分だけを記録でき、保存した食事にもその分量が残ります。</string>
@@ -468,7 +465,6 @@
     <string name="settings_add_menu_title">＋メニュー</string>
     <string name="settings_add_menu_food_section">食事追加メニュー</string>
     <string name="settings_add_menu_groups">グループ</string>
-    <string name="sheet_nutrition">栄養</string>
     <string name="sheet_meal">食事</string>
     <string name="sheet_more_nutrition">その他の栄養</string>
     <string name="sheet_name">名前</string>
@@ -949,7 +945,6 @@
     <string name="sheet_gender">性別</string>
     <string name="sheet_activity_level">活動レベル</string>
     <string name="sheet_goal">目標</string>
-    <string name="sheet_target_weight">目標体重</string>
     <string name="sheet_weight">体重</string>
     <string name="sheet_birthday">誕生日</string>
     <string name="sheet_appearance">外観</string>
@@ -966,7 +961,6 @@
     <string name="sheet_selected_a11y">選択中</string>
     <string name="sheet_reset_to_auto">自動バランスにリセット</string>
 
-    <string name="sheet_macros">マクロ</string>
     <string name="sheet_macros_subtitle">最大2つのマクロを正確なグラム数に固定できます。固定されていないものは残りのカロリーから自動でバランス調整されます。</string>
     <string name="sheet_macro_pinned">固定</string>
     <string name="sheet_macro_auto">自動</string>
@@ -1192,7 +1186,6 @@
     <string name="export_range">期間</string>
     <string name="export_format">フォーマット</string>
     <string name="export_action">書き出す</string>
-    <string name="settings_other_nutrients">その他の栄養素</string>
     <string name="settings_other_nutrient_goals">その他の栄養素の目標</string>
     <string name="settings_fasting_tracking">断食の記録</string>
     <string name="settings_walk_run_quick_log">ウォーキングとランニング</string>
@@ -1283,9 +1276,6 @@
     <string name="settings_reset_autobalance">自動バランスにリセット</string>
     <string name="settings_pace_loss_format">週%1$s減</string>
     <string name="settings_pace_gain_format">週%1$s増</string>
-    <string name="settings_macro_pin_hint">最大2つのマクロを正確なグラム数に固定できます。固定されていないものは残りのカロリーから自動でバランス調整されます。</string>
-    <string name="settings_macro_pinned_label_format">%1$s（固定）</string>
-    <string name="settings_macro_auto_label_format">%1$s（自動）</string>
     <string name="vm_health_connect_needed">Health Connectが必要です</string>
     <string name="vm_not_enough_energy">エネルギーデータが不足しています</string>
     <string name="vm_adaptive_on_message">適応型目標がオンです。食事と体重のデータが十分にたまると、Fud AIが週に1回確認します。</string>
@@ -1402,8 +1392,6 @@
     <plurals name="copy_foods_to">
         <item quantity="other">%1$d件の食品を%2$sにコピー</item>
     </plurals>
-    <string name="home_first_photo_saved">1枚目の写真を保存しました</string>
-    <string name="home_take_second_shot">2枚目を撮影</string>
     <string name="edit_reprocess_section">AIで再処理</string>
     <string name="edit_reprocess_hint">メモを追加してこの記録を調整し（例：大盛り、オリーブオイル多め）、「再処理」をタップします</string>
     <string name="edit_reprocess">再処理</string>
@@ -1413,8 +1401,6 @@
     <string name="edit_remove_from_favorites">お気に入りから削除</string>
     <string name="edit_delete_food_log">食事記録を削除</string>
     <string name="edit_reprocessing_failed">再処理に失敗しました</string>
-    <string name="section_date_time">日付と時刻</string>
-    <string name="section_share">共有</string>
     <string name="placeholder_hour">時</string>
     <string name="placeholder_minute">分</string>
     <string name="nutrition_label_trans_fat">トランス脂肪</string>
@@ -1449,21 +1435,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">記録時に食事写真をギャラリーにも保存</string>
     <string name="settings_other_nutrients_note">目標を更新しても手動で設定した値は維持されます。栄養素を初期値に戻すと、AIが再び調整できるようになります。</string>
     <string name="settings_amino_acids_note">オンにすると、AIによる食品分析で9種類の必須アミノ酸も推定します。値はAIによる推定で、測定値ではありません。</string>
-    <string name="settings_reset_defaults">デフォルトに戻す</string>
     <string name="copy_from">コピー元</string>
-    <string name="macro_protein_format">タンパク質：%1$s</string>
-    <string name="macro_carbs_format">炭水化物：%1$s</string>
-    <string name="macro_fat_format">脂質：%1$s</string>
     <string name="macro_abbrev_protein">P</string>
     <string name="macro_abbrev_carbs">C</string>
     <string name="macro_abbrev_fat">F</string>
     <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dF</string>
     <string name="nutrient_fiber_format">食物繊維：%1$sg</string>
-    <string name="nutrient_sugar_format">糖類：%1$sg</string>
-    <string name="nutrient_sat_fat_format">飽和脂肪：%1$sg</string>
     <string name="nutrient_sodium_format">ナトリウム：%1$smg</string>
-    <string name="nutrient_potassium_format">カリウム：%1$smg</string>
-    <string name="nutrient_cholesterol_format">コレステロール：%1$smg</string>
     <string name="label_date">日付</string>
     <string name="label_time">時刻</string>
     <string name="share_meal">食事を共有</string>

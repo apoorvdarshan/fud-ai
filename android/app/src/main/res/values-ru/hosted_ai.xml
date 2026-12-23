@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">По желанию: доверь ключи ИИ нам</string>
     <string name="hosted_upsell_body">Fud AI бесплатен с твоими собственными ключами API (BYOK) — и так будет всегда. Если возиться с ключами сложно, тарифы Plus и Pro запускают ИИ за тебя, и никакими ключами управлять не нужно. Это полностью необязательно: ничего не изменится, пока ты сам не переключишься.</string>
     <string name="hosted_upsell_cta">Тарифы Plus и Pro</string>
-    <string name="hosted_upsell_keep">Оставить BYOK (бесплатно)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI запускает ИИ за вас, настраивать ключ API не нужно. В любой момент можно переключиться на свой ключ в Настройках.</string>

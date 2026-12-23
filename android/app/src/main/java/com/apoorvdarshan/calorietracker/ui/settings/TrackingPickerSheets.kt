@@ -1,17 +1,13 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -22,18 +18,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.MealSchedule
+import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.WaterQuickAddPresets
 import com.apoorvdarshan.calorietracker.models.WaterUnit
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.components.NumericWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.WheelPicker
-import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.home.sheetMealIcon
 import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -55,48 +54,24 @@ internal fun MealTimesSheet(current: MealSchedule, onSave: (MealSchedule) -> Uni
 
     val selectedBoundary = editing
     if (selectedBoundary == null) {
-        Text(
-            stringResource(R.string.settings_meal_times),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            stringResource(R.string.settings_meal_times_description),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
-        )
-        Spacer(Modifier.height(16.dp))
-        FudGlassSurface(
-            modifier = Modifier.fillMaxWidth(),
-            cornerRadius = 18.dp,
-            padding = 0.dp
-        ) {
-            Column {
-                MealBoundary.values().forEachIndexed { index, boundary ->
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)) {
+            AppSectionTitle(stringResource(R.string.settings_meal_times))
+            Text(stringResource(R.string.settings_meal_times_description), fontSize = 15.sp, lineHeight = 20.sp, color = settingsGrey)
+            SectionCard {
+                MealBoundary.entries.forEachIndexed { index, boundary ->
+                    if (index > 0) SettingsDivider()
                     SettingRow(
                         label = stringResource(boundary.labelRes()),
-                        value = formattedTime(boundary.valueIn(schedule))
+                        value = formattedTime(boundary.valueIn(schedule)),
+                        icon = sheetMealIcon(boundary.meal()),
+                        color = AppMeaning.Food
                     ) { editing = boundary }
-                    if (index != MealBoundary.values().lastIndex) HorizontalDivider()
                 }
             }
+            SettingsFootnote(stringResource(R.string.settings_meal_times_help))
+            SaveButton { onSave(schedule) }
+            SettingsTextButton(stringResource(R.string.settings_restore_default_times)) { schedule = MealSchedule.Default }
         }
-        Spacer(Modifier.height(10.dp))
-        Text(
-            stringResource(R.string.settings_meal_times_help),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
-        )
-        Spacer(Modifier.height(16.dp))
-        GradientSaveButton { onSave(schedule) }
-        FudGlassTextButton(
-            text = stringResource(R.string.settings_restore_default_times),
-            onClick = { schedule = MealSchedule.Default },
-            modifier = Modifier.fillMaxWidth(),
-            color = AppColors.Calorie
-        )
-        Spacer(Modifier.height(8.dp))
     } else {
         val allowed = selectedBoundary.allowedRange(schedule)
         var selectedMinutes by remember(selectedBoundary, schedule) {
@@ -109,30 +84,21 @@ internal fun MealTimesSheet(current: MealSchedule, onSave: (MealSchedule) -> Uni
                 .sorted()
         }
         val label = stringResource(selectedBoundary.labelRes())
-        Text(
-            stringResource(R.string.settings_meal_time_edit_format, label),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(16.dp))
-        WheelPicker(
-            items = options,
-            selected = selectedMinutes,
-            onSelect = { selectedMinutes = it },
-            label = { formattedTime(it) }
-        )
-        Spacer(Modifier.height(16.dp))
-        GradientSaveButton {
-            schedule = selectedBoundary.updatedSchedule(schedule, selectedMinutes)
-            editing = null
+        WheelSheet(
+            title = stringResource(R.string.settings_meal_time_edit_format, label),
+            onSave = {
+                schedule = selectedBoundary.updatedSchedule(schedule, selectedMinutes)
+                editing = null
+            },
+            extra = { SettingsTextButton(stringResource(R.string.action_cancel), settingsGrey) { editing = null } }
+        ) {
+            WheelPicker(
+                items = options,
+                selected = selectedMinutes,
+                onSelect = { selectedMinutes = it },
+                label = { formattedTime(it) }
+            )
         }
-        FudGlassTextButton(
-            text = stringResource(R.string.action_cancel),
-            onClick = { editing = null },
-            modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
-        )
-        Spacer(Modifier.height(8.dp))
     }
 }
 
@@ -141,6 +107,13 @@ private fun MealBoundary.labelRes(): Int = when (this) {
     MealBoundary.LUNCH -> R.string.settings_lunch_starts
     MealBoundary.DINNER -> R.string.settings_dinner_starts
     MealBoundary.SNACK -> R.string.settings_late_snack_starts
+}
+
+private fun MealBoundary.meal(): MealType = when (this) {
+    MealBoundary.BREAKFAST -> MealType.BREAKFAST
+    MealBoundary.LUNCH -> MealType.LUNCH
+    MealBoundary.DINNER -> MealType.DINNER
+    MealBoundary.SNACK -> MealType.SNACK
 }
 
 private fun MealBoundary.valueIn(schedule: MealSchedule): Int = when (this) {
@@ -172,26 +145,25 @@ internal fun WaterGoalSheet(current: Int, unit: WaterUnit, onSave: (Int) -> Unit
         (current / WaterUnit.MILLILITERS_PER_FLUID_OUNCE).roundToInt().coerceIn(2, 338)
     }
     var goal by remember(current) { mutableIntStateOf(initialGoal) }
-    Text(stringResource(R.string.settings_water_goal), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(20.dp))
-    NumericWheelPicker(
-        value = goal,
-        onValueChange = { goal = it },
-        min = if (unit == WaterUnit.MILLILITERS) 50 else 2,
-        max = if (unit == WaterUnit.MILLILITERS) 10_000 else 338,
-        unit = unit.symbol,
-        step = if (unit == WaterUnit.MILLILITERS) 50 else 1
-    )
-    Spacer(Modifier.height(8.dp))
-    Text(
-        if (unit == WaterUnit.MILLILITERS) stringResource(R.string.settings_water_goal_wheel_help)
-        else stringResource(R.string.settings_water_goal_wheel_help_fl_oz),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-    )
-    Spacer(Modifier.height(16.dp))
-    GradientSaveButton { onSave(unit.toMilliliters(goal.toDouble())) }
-    Spacer(Modifier.height(8.dp))
+    WheelSheet(
+        title = stringResource(R.string.settings_water_goal),
+        onSave = { onSave(unit.toMilliliters(goal.toDouble())) },
+        extra = {
+            SettingsFootnote(
+                if (unit == WaterUnit.MILLILITERS) stringResource(R.string.settings_water_goal_wheel_help)
+                else stringResource(R.string.settings_water_goal_wheel_help_fl_oz)
+            )
+        }
+    ) {
+        NumericWheelPicker(
+            value = goal,
+            onValueChange = { goal = it },
+            min = if (unit == WaterUnit.MILLILITERS) 50 else 2,
+            max = if (unit == WaterUnit.MILLILITERS) 10_000 else 338,
+            unit = unit.symbol,
+            step = if (unit == WaterUnit.MILLILITERS) 50 else 1
+        )
+    }
 }
 
 @Composable
@@ -207,74 +179,54 @@ internal fun WaterQuickAddSheet(current: List<Int>, unit: WaterUnit, onSave: (Li
     }
     val maxAmount = unit.format(WaterQuickAddPresets.ValidRange.last)
 
-    Text(stringResource(R.string.settings_water_quick_add), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(12.dp))
-    texts.forEachIndexed { index, text ->
-        val invalid = resolved[index] == null
-        OutlinedTextField(
-            value = text,
-            onValueChange = { value ->
-                texts = texts.toMutableList().also { it[index] = WaterQuickAddPresets.filteredInput(value, unit) }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 4.dp)
-                .testTag("settings.water.quickAdd.$index"),
-            label = { Text(stringResource(R.string.settings_water_quick_add_amount, index + 1)) },
-            suffix = { Text(unit.symbol) },
-            isError = invalid,
-            supportingText = if (invalid) {
-                { Text(stringResource(R.string.settings_water_quick_add_invalid, maxAmount)) }
-            } else null,
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = if (unit == WaterUnit.MILLILITERS) KeyboardType.Number else KeyboardType.Decimal
-            )
-        )
-    }
-    Spacer(Modifier.height(4.dp))
-    Text(
-        stringResource(R.string.settings_water_quick_add_footer),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-    )
-    Spacer(Modifier.height(16.dp))
-    GradientSaveButton(enabled = resolved.all { it != null }) {
-        onSave(resolved.filterNotNull())
-    }
-    TextButton(
-        onClick = {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)) {
+        AppSectionTitle(stringResource(R.string.settings_water_quick_add))
+        AppCard(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            texts.forEachIndexed { index, text ->
+                val invalid = resolved[index] == null
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { value ->
+                        texts = texts.toMutableList().also { it[index] = WaterQuickAddPresets.filteredInput(value, unit) }
+                    },
+                    modifier = Modifier.fillMaxWidth().testTag("settings.water.quickAdd.$index"),
+                    label = { Text(stringResource(R.string.settings_water_quick_add_amount, index + 1)) },
+                    suffix = { Text(unit.symbol) },
+                    isError = invalid,
+                    supportingText = if (invalid) {
+                        { Text(stringResource(R.string.settings_water_quick_add_invalid, maxAmount)) }
+                    } else null,
+                    singleLine = true,
+                    shape = RoundedCornerShape(AppLayout.FieldCorner),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = if (unit == WaterUnit.MILLILITERS) KeyboardType.Number else KeyboardType.Decimal
+                    )
+                )
+            }
+        }
+        SettingsFootnote(stringResource(R.string.settings_water_quick_add_footer))
+        SaveButton(enabled = resolved.all { it != null }) { onSave(resolved.filterNotNull()) }
+        SettingsTextButton(stringResource(R.string.action_reset)) {
             val defaults = WaterQuickAddPresets.Defaults
             val defaultTexts = defaults.map { WaterQuickAddPresets.editingText(it, unit) }
             original = defaults
             baseline = defaultTexts
             texts = defaultTexts
-        },
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Text(stringResource(R.string.action_reset), color = MaterialTheme.colorScheme.error)
+        }
     }
-    Spacer(Modifier.height(8.dp))
 }
 
 @Composable
 internal fun FastingGoalSheet(currentMinutes: Int, onSave: (Int) -> Unit) {
     var hours by remember(currentMinutes) { mutableIntStateOf((currentMinutes / 60).coerceIn(1, 168)) }
-    Text(
-        stringResource(R.string.settings_fasting_goal),
-        style = MaterialTheme.typography.titleLarge,
-        fontWeight = FontWeight.Bold
-    )
-    Spacer(Modifier.height(20.dp))
-    NumericWheelPicker(
-        value = hours,
-        onValueChange = { hours = it },
-        min = 1,
-        max = 168,
-        unit = stringResource(R.string.fasting_hours),
-        step = 1
-    )
-    Spacer(Modifier.height(16.dp))
-    GradientSaveButton { onSave(hours * 60) }
-    Spacer(Modifier.height(8.dp))
+    WheelSheet(title = stringResource(R.string.settings_fasting_goal), onSave = { onSave(hours * 60) }) {
+        NumericWheelPicker(
+            value = hours,
+            onValueChange = { hours = it },
+            min = 1,
+            max = 168,
+            unit = stringResource(R.string.fasting_hours),
+            step = 1
+        )
+    }
 }

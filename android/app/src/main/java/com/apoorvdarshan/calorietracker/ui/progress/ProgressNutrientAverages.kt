@@ -2,8 +2,8 @@ package com.apoorvdarshan.calorietracker.ui.progress
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -13,7 +13,11 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
@@ -21,7 +25,9 @@ import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
+import com.apoorvdarshan.calorietracker.ui.components.AppCardHeader
 import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
+import com.apoorvdarshan.calorietracker.ui.components.homeNumber
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.valueWithUnit
 import java.time.LocalDate
@@ -33,7 +39,7 @@ internal fun MacroAveragesSection(
     proteinGoal: Int, carbsGoal: Int, fatGoal: Int
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.progress_macro_averages), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        AppCardHeader(stringResource(R.string.progress_macro_averages))
         MacroProgressRow(stringResource(R.string.macro_protein), avgProtein, proteinGoal, stringResource(R.string.unit_g))
         MacroProgressRow(stringResource(R.string.macro_carbs), avgCarbs, carbsGoal, stringResource(R.string.unit_g))
         MacroProgressRow(stringResource(R.string.macro_fat), avgFat, fatGoal, stringResource(R.string.unit_g))
@@ -130,7 +136,7 @@ internal fun ProgressNutritionLoadingCard() {
             stringResource(R.string.progress_loading_nutrition),
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+            color = progressGrey
         )
     }
 }
@@ -146,7 +152,7 @@ internal data class NutrientAverageItem(
 @Composable
 internal fun NutrientAveragesSection(items: List<NutrientAverageItem>) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.progress_nutrient_averages), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        AppCardHeader(stringResource(R.string.progress_nutrient_averages))
         items.forEach { item ->
             key(item.key) {
                 MacroProgressRow(
@@ -163,21 +169,31 @@ internal fun NutrientAveragesSection(items: List<NutrientAverageItem>) {
 @Composable
 private fun MacroProgressRow(label: String, current: Double, goal: Int, unit: String) {
     val progress = if (goal > 0) (current.toFloat() / goal).coerceIn(0f, 1f) else 0f
-    val valueText = if (goal > 0) {
-        "${valueWithUnit(MacroValueFormatter.display(current), unit)} / ${valueWithUnit(goal.toString(), unit)}"
-    } else {
-        valueWithUnit(MacroValueFormatter.display(current), unit)
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            Spacer(Modifier.weight(1f))
+    val amount = valueWithUnit(MacroValueFormatter.display(current), unit)
+    val grey = progressGrey
+    Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // A long name moves what's over below it, so neither is cut.
+            FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(label, fontSize = 15.sp, lineHeight = 20.sp, modifier = Modifier.alignByBaseline())
+                // How far past the goal, in Home's words.
+                if (goal > 0 && current - goal >= 0.05) Text(
+                    stringResource(R.string.home_macro_over_format, valueWithUnit(homeNumber(current - goal), unit)),
+                    fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.alignByBaseline()
+                )
+            }
             Text(
-                valueText,
+                buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(amount) }
+                    if (goal > 0) withStyle(SpanStyle(color = grey)) { append(" / ${valueWithUnit(goal.toString(), unit)}") }
+                },
                 fontSize = 15.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                lineHeight = 20.sp
             )
         }
-        SlantedSegmentBar(progress, AppColors.CalorieGradientColors, height = 8.dp, count = 16)
+        SlantedSegmentBar(
+            progress, listOf(AppColors.Calorie), height = 6.dp, count = 20,
+            track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+        )
     }
 }

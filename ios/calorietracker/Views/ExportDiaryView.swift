@@ -34,6 +34,7 @@ struct ExportDiaryView: View {
                             .tint(AppColors.calorie)
                     }
                 }
+                .listRowBackground(AppColors.appCard)
 
                 Section("Format") {
                     Picker("Format", selection: $format) {
@@ -41,23 +42,23 @@ struct ExportDiaryView: View {
                     }
                     .pickerStyle(.segmented)
                 }
+                .listRowBackground(AppColors.appCard)
 
                 Section {
                     Button {
                         exportNow()
                     } label: {
                         Label("Export", systemImage: "square.and.arrow.up")
-                            .frame(maxWidth: .infinity)
-                            .font(.system(.body, design: .rounded, weight: .semibold))
+                            .labelStyle(.titleAndIcon)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(AppColors.calorie)
+                    .buttonStyle(AppPrimaryButtonStyle())
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                 } footer: {
                     Text("Exports your logged meals, nutrition totals, water intake, and body weight as a file you can save or send to another app.")
                 }
             }
+            .settingsList()
             .navigationTitle("Export Food Diary")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

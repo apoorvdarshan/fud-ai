@@ -1,41 +1,35 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import com.apoorvdarshan.calorietracker.FudAIApp
-import com.apoorvdarshan.calorietracker.ui.util.gramsText
-import com.apoorvdarshan.calorietracker.services.FoodImageStore
-import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
-import com.apoorvdarshan.calorietracker.ui.components.energyText
-import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
-import com.apoorvdarshan.calorietracker.ui.components.rememberFoodThumbnail
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,24 +41,38 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.apoorvdarshan.calorietracker.FudAIApp
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
-import kotlin.math.roundToInt
 import com.apoorvdarshan.calorietracker.models.IngredientPortion
+import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.RecipeServings
 import com.apoorvdarshan.calorietracker.models.referenceFoodKeptFrom
+import com.apoorvdarshan.calorietracker.services.FoodImageStore
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
+import com.apoorvdarshan.calorietracker.ui.components.energyText
+import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
+import com.apoorvdarshan.calorietracker.ui.components.rememberFoodThumbnail
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.util.gramsText
+import kotlin.math.roundToInt
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -93,57 +101,61 @@ internal fun MealIngredientsCard(
             if (ingredients.isEmpty()) {
                 Text(
                     stringResource(R.string.ingredients_empty),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
+                    color = sheetGrey,
+                    fontSize = 15.sp,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
                 )
             } else {
+                // The picture column is there only when at least one ingredient has a picture.
+                val showsPictures = ingredients.any { it.imageFilename != null || it.emoji != null }
                 ingredients.forEachIndexed { index, ingredient ->
                     if (index > 0) SheetHairline()
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onEdit(index) }
-                            .padding(horizontal = 18.dp, vertical = 12.dp),
-                        verticalArrangement = Arrangement.spacedBy(5.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            val thumbnail = rememberFoodThumbnail(store, ingredient.imageFilename)
-                            if (thumbnail != null) {
-                                Image(thumbnail.asImageBitmap(), contentDescription = null,
-                                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)),
-                                    contentScale = ContentScale.Crop)
-                            } else {
-                                Text(ingredient.emoji ?: "🍽️", fontSize = 26.sp)
-                            }
-                            Spacer(Modifier.width(10.dp))
-                            Text(
-                                ingredient.name,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.weight(1f)
-                            )
-                            if (ingredient.referenceFood != null) {
-                                UsdaReferenceMark()
-                                Spacer(Modifier.width(6.dp))
-                            }
-                            Text(
-                                "${gramsText(ingredient.grams)} · ${energyText(ingredient.calories)}",
-                                fontSize = 13.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Icon(
-                                Icons.Filled.KeyboardArrowRight,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
-                            )
+                    SheetRow(onClick = { onEdit(index) }) {
+                        if (showsPictures) {
+                            IngredientPicture(ingredient, store)
+                            Spacer(Modifier.width(12.dp))
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            IngredientMacro(stringResource(R.string.macro_abbrev_protein), ingredient.protein, AppColors.Protein)
-                            IngredientMacro(stringResource(R.string.macro_abbrev_carbs), ingredient.carbs, AppColors.Carbs)
-                            IngredientMacro(stringResource(R.string.macro_abbrev_fat), ingredient.fat, AppColors.Fat)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text(
+                                    ingredient.name,
+                                    fontSize = 16.sp,
+                                    lineHeight = 21.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    modifier = Modifier.weight(1f).alignByBaseline()
+                                )
+                                Text(
+                                    energyText(ingredient.calories),
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.alignByBaseline()
+                                )
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    listOf(
+                                        gramsText(ingredient.grams),
+                                        "${stringResource(R.string.macro_abbrev_protein)} ${gramsText(ingredient.protein)}",
+                                        "${stringResource(R.string.macro_abbrev_carbs)} ${gramsText(ingredient.carbs)}",
+                                        "${stringResource(R.string.macro_abbrev_fat)} ${gramsText(ingredient.fat)}"
+                                    ).joinToString(" · "),
+                                    fontSize = 13.sp,
+                                    lineHeight = 18.sp,
+                                    color = sheetGrey,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                if (ingredient.referenceFood != null) UsdaReferenceMark()
+                            }
                         }
+                        Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
+                            modifier = Modifier.padding(start = 6.dp).size(20.dp)
+                        )
                     }
                 }
             }
@@ -164,22 +176,38 @@ internal fun MealIngredientsCard(
     }
 }
 
+@Composable
+private fun IngredientPicture(ingredient: MealIngredient, store: FoodImageStore) {
+    val photo = rememberFoodThumbnail(store, ingredient.imageFilename)
+    Box(Modifier.size(40.dp).clip(SheetFieldShape).background(sheetFill), contentAlignment = Alignment.Center) {
+        when {
+            photo != null -> Image(
+                photo.asImageBitmap(),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop
+            )
+            ingredient.emoji != null -> Text(ingredient.emoji, fontSize = 22.sp)
+            else -> Icon(Icons.Filled.Restaurant, contentDescription = null, tint = sheetGrey, modifier = Modifier.size(20.dp))
+        }
+    }
+}
+
 /** The quiet "USDA" mark on an ingredient whose calories and macros come from USDA values (#762). */
 @Composable
 private fun UsdaReferenceMark() {
     val description = stringResource(R.string.usda_reference_mark_description)
-    val tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
     Text(
         stringResource(R.string.usda_reference_mark),
-        fontSize = 9.sp,
-        lineHeight = 11.sp,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
         fontWeight = FontWeight.SemiBold,
-        color = tint,
+        color = sheetGrey,
         maxLines = 1,
         softWrap = false,
         modifier = Modifier
-            .border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(4.dp))
-            .padding(horizontal = 4.dp, vertical = 1.dp)
+            .background(sheetFill, CircleShape)
+            .padding(horizontal = 7.dp, vertical = 2.dp)
             .semantics { contentDescription = description }
     )
 }
@@ -189,10 +217,10 @@ private fun UsdaReferenceMark() {
 internal fun UsdaReferenceCaption(text: String) {
     Text(
         text,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-        modifier = Modifier.padding(horizontal = 18.dp)
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+        color = sheetGrey,
+        modifier = Modifier.padding(horizontal = 4.dp)
     )
 }
 
@@ -201,7 +229,7 @@ internal fun RecipeServingsRow(servings: Int, onChange: (Int) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 10.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -234,8 +262,9 @@ internal fun RecipeServingsRow(servings: Int, onChange: (Int) -> Unit) {
         }
         Text(
             stringResource(R.string.recipe_servings_footer),
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+            color = sheetGrey
         )
     }
 }
@@ -262,31 +291,16 @@ private fun RecipeServingsStepButton(
 
 @Composable
 internal fun MealIngredientsAddRow(onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 13.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    SheetRow(onClick = onClick) {
         Icon(Icons.Filled.AddCircle, contentDescription = null, tint = AppColors.Calorie)
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(12.dp))
         Text(
             stringResource(R.string.ingredients_add),
+            fontSize = 16.sp,
             color = AppColors.Calorie,
             fontWeight = FontWeight.SemiBold
         )
     }
-}
-
-@Composable
-private fun IngredientMacro(label: String, value: Double, color: androidx.compose.ui.graphics.Color) {
-    Text(
-        "$label ${gramsText(value)}",
-        color = color,
-        fontSize = 12.sp,
-        fontWeight = FontWeight.SemiBold
-    )
 }
 
 internal val IngredientPortionSaver = listSaver<IngredientPortion, Double>(
@@ -355,12 +369,17 @@ internal fun MealIngredientEditorDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.sheet_name)) }, singleLine = true)
-                IngredientNumberField(stringResource(R.string.ingredients_weight), grams, ::changeWeight, stringResource(R.string.unit_g))
-                IngredientNumberField(stringResource(R.string.nutrition_label_calories), calories, { calories = it; rebaseNutrition() }, energyUnitLabel())
-                IngredientNumberField(stringResource(R.string.nutrition_label_protein), protein, { protein = it; rebaseNutrition() }, stringResource(R.string.unit_g))
-                IngredientNumberField(stringResource(R.string.nutrition_label_carbs), carbs, { carbs = it; rebaseNutrition() }, stringResource(R.string.unit_g))
-                IngredientNumberField(stringResource(R.string.nutrition_label_fat), fat, { fat = it; rebaseNutrition() }, stringResource(R.string.unit_g))
+                IngredientField(stringResource(R.string.sheet_name), name, { name = it })
+                IngredientField(stringResource(R.string.ingredients_weight), grams, ::changeWeight, stringResource(R.string.unit_g))
+                IngredientField(stringResource(R.string.nutrition_label_calories), calories, { calories = it; rebaseNutrition() }, energyUnitLabel())
+                IngredientField(stringResource(R.string.nutrition_label_protein), protein, { protein = it; rebaseNutrition() }, stringResource(R.string.unit_g))
+                IngredientField(stringResource(R.string.nutrition_label_carbs), carbs, { carbs = it; rebaseNutrition() }, stringResource(R.string.unit_g))
+                IngredientField(stringResource(R.string.nutrition_label_fat), fat, { fat = it; rebaseNutrition() }, stringResource(R.string.unit_g))
+                if (onDelete != null) {
+                    TextButton(onClick = { onDelete(); onDismiss() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Text(stringResource(R.string.ingredients_remove), fontSize = 16.sp, color = MaterialTheme.colorScheme.error)
+                    }
+                }
             }
         },
         confirmButton = {
@@ -370,29 +389,42 @@ internal fun MealIngredientEditorDialog(
             }) { Text(stringResource(R.string.action_save)) }
         },
         dismissButton = {
-            if (onDelete != null) {
-                TextButton(onClick = { onDelete(); onDismiss() }) {
-                    Text(stringResource(R.string.ingredients_remove), color = MaterialTheme.colorScheme.error)
-                }
-            }
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
 }
 
+/** One line of the editor. The label is part of the field, so a tap anywhere on it starts typing. */
 @Composable
-private fun IngredientNumberField(
+private fun IngredientField(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
-    suffix: String
-) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        label = { Text(label) },
-        suffix = { Text(suffix) },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-        singleLine = true
-    )
-}
+    /** The unit of a number; the name has none. */
+    unit: String? = null
+) = BasicTextField(
+    value = value,
+    onValueChange = onValueChange,
+    singleLine = true,
+    textStyle = TextStyle(
+        color = MaterialTheme.colorScheme.onSurface,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.SemiBold,
+        textAlign = TextAlign.End
+    ),
+    keyboardOptions = if (unit == null) KeyboardOptions.Default else KeyboardOptions(keyboardType = KeyboardType.Decimal),
+    cursorBrush = SolidColor(AppColors.Calorie),
+    modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
+    decorationBox = { field ->
+        Row(
+            Modifier.clip(SheetFieldShape).background(sheetFill).heightIn(min = 50.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(label, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(end = 12.dp))
+            Box(Modifier.weight(1f), propagateMinConstraints = true) { field() }
+            if (unit != null) {
+                Text(unit, fontSize = 14.sp, color = sheetGrey, modifier = Modifier.padding(start = 6.dp).widthIn(min = 30.dp))
+            }
+        }
+    }
+)

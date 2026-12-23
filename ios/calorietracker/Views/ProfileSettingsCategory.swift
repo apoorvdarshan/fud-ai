@@ -65,22 +65,33 @@ enum ProfileSettingsCategory: String, CaseIterable, Identifiable, Hashable {
 
     var systemImage: String {
         switch self {
-        case .personalInfo: "person.crop.circle"
+        case .personalInfo: "person.fill"
         case .goalsNutrition: "target"
-        case .trackingNotifications: "bell"
-        case .aiAccess: "key.horizontal"
+        case .trackingNotifications: "bell.fill"
+        case .aiAccess: "key.horizontal.fill"
         case .aiProviders: "sparkles"
         case .speechToText: "waveform"
-        case .voiceAssistant: "waveform.circle"
+        case .voiceAssistant: "person.wave.2.fill"
         case .appPreferences: "slider.horizontal.3"
-        case .workout: "dumbbell"
-        case .healthData: "heart"
-        case .dataManagement: "externaldrive"
-        case .appUpdates: "arrow.triangle.2.circlepath.circle.fill"
+        case .workout: "dumbbell.fill"
+        case .healthData: "heart.fill"
+        case .dataManagement: "externaldrive.fill"
+        case .appUpdates: "arrow.triangle.2.circlepath"
         case .support: "heart.fill"
         case .helpFeedback: "exclamationmark.bubble.fill"
-        case .community: "person.3.fill"
+        case .community: "person.2.fill"
         case .legal: "lock.shield.fill"
+        }
+    }
+
+    /// What the page is about, in the colours the rest of the app uses for it.
+    var color: Color {
+        switch self {
+        case .personalInfo, .healthData: AppColors.body
+        case .trackingNotifications: AppColors.food
+        case .workout: AppColors.energyBurn
+        case .goalsNutrition, .aiAccess, .aiProviders, .speechToText, .voiceAssistant, .support: AppColors.calorie
+        case .appPreferences, .dataManagement, .appUpdates, .helpFeedback, .community, .legal: .secondary
         }
     }
 
@@ -101,13 +112,10 @@ struct ProfileSettingsCategoryRow: View {
 
     var body: some View {
         NavigationLink(value: category) {
-            Label {
+            HStack(spacing: 12) {
+                AppIconTile(category.systemImage, color: category.color, size: 32)
                 Text(category.title)
-                    .font(.system(.body, design: .rounded, weight: .medium))
-            } icon: {
-                Image(systemName: category.systemImage)
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 24)
+                    .fontWeight(.medium)
             }
         }
         .accessibilityIdentifier("settings.category.\(category.rawValue)")

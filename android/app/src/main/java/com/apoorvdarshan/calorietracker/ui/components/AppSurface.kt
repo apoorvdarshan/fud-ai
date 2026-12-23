@@ -274,6 +274,33 @@ fun AppChip(
     }
 }
 
+/** A short state such as "Ready" or "Saved": a coloured mark and plain text on a tint of that colour. */
+@Composable
+fun AppStatusTag(
+    text: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    color: Color = AppMeaning.Food
+) {
+    Row(
+        modifier
+            .clip(CircleShape)
+            .background(color.copy(alpha = 0.14f))
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) Icon(icon, contentDescription = null, modifier = Modifier.size(15.dp), tint = color)
+        Text(
+            text,
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
 // -- Buttons ----------------------------------------------------------------------------
 
 /** The one main button of a screen. */

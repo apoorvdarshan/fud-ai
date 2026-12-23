@@ -501,9 +501,8 @@ private fun FudCameraModeSwitcher(mode: FudCameraMode, enabled: Boolean, onSelec
 private fun BarcodeModeHint() {
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
             .background(Color.Black.copy(alpha = 0.58f))
-            .border(1.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(24.dp))
             .padding(horizontal = 22.dp, vertical = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -518,7 +517,7 @@ private fun BarcodeModeHint() {
             stringResource(R.string.fud_camera_barcode_hint),
             color = Color.White,
             fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
     }
@@ -529,16 +528,15 @@ private fun BarcodeTip(modifier: Modifier, onDismiss: () -> Unit) {
     Column(
         modifier = modifier
             .widthIn(max = 420.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
             .background(Color.Black.copy(alpha = 0.78f))
-            .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(20.dp))
             .padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 6.dp)
     ) {
         Text(
             stringResource(R.string.fud_camera_tip_title),
             color = Color.White,
             fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(6.dp))
         listOf(R.string.fud_camera_tip_switch, R.string.fud_camera_tip_auto_detect).forEach { line ->

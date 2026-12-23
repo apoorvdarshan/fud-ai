@@ -82,6 +82,7 @@ struct IngredientAddMenuButton: View {
         } label: {
             Label("Add Ingredient", systemImage: "plus.circle.fill")
                 .font(.system(.body, design: .rounded, weight: .semibold))
+                .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
         }
@@ -103,7 +104,9 @@ struct IngredientAddMenuButton: View {
                 Form {
                     TextField("Describe the food", text: $textDraft, axis: .vertical)
                         .lineLimit(3...6)
+                        .listRowBackground(AppColors.appCard)
                 }
+                .settingsList()
                 .navigationTitle("Add Ingredient")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -111,7 +114,7 @@ struct IngredientAddMenuButton: View {
                         Button("Cancel") { showText = false }
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Analyze") {
+                        FoodMainActionButton("Analyze") {
                             let text = textDraft.trimmingCharacters(in: .whitespacesAndNewlines)
                             showText = false
                             runAnalysis {

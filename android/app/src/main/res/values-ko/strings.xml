@@ -47,7 +47,6 @@
     <string name="action_reset">초기화</string>
     <string name="action_keep_going">계속하기</string>
     <string name="action_send">보내기</string>
-    <string name="action_pin">고정</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -427,7 +426,6 @@
     <string name="home_sodium_format">나트륨: %1$.1fmg</string>
     <string name="home_potassium_format">칼륨: %1$.1fmg</string>
     <string name="home_cholesterol_format">콜레스테롤: %1$.1fmg</string>
-    <string name="home_serving_format">1회 제공량: ~%1$dg</string>
     <string name="home_protein_value">단백질: %1$dg</string>
     <string name="home_carbs_value">탄수화물: %1$dg</string>
     <string name="home_fat_value">지방: %1$dg</string>
@@ -451,7 +449,6 @@
     <string name="error_barcode_title">이 바코드를 사용할 수 없습니다</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">음식 상세</string>
     <string name="sheet_serving">1회 제공량</string>
     <string name="recipe_servings_title">레시피 인분 수</string>
     <string name="recipe_servings_footer">모든 재료를 추가한 뒤 설정하세요. Fud AI가 레시피를 나눠 1인분을 기록하고, 저장된 식사에도 그 1인분 크기가 유지됩니다.</string>
@@ -468,7 +465,6 @@
     <string name="settings_add_menu_title">+ 메뉴</string>
     <string name="settings_add_menu_food_section">음식 추가 메뉴</string>
     <string name="settings_add_menu_groups">그룹</string>
-    <string name="sheet_nutrition">영양</string>
     <string name="sheet_meal">식사</string>
     <string name="sheet_more_nutrition">추가 영양 정보</string>
     <string name="sheet_name">이름</string>
@@ -949,7 +945,6 @@
     <string name="sheet_gender">성별</string>
     <string name="sheet_activity_level">활동 수준</string>
     <string name="sheet_goal">목표</string>
-    <string name="sheet_target_weight">목표 체중</string>
     <string name="sheet_weight">체중</string>
     <string name="sheet_birthday">생일</string>
     <string name="sheet_appearance">화면 모드</string>
@@ -966,7 +961,6 @@
     <string name="sheet_selected_a11y">선택됨</string>
     <string name="sheet_reset_to_auto">자동 균형으로 재설정</string>
 
-    <string name="sheet_macros">매크로</string>
     <string name="sheet_macros_subtitle">최대 2개의 매크로를 정확한 그램으로 고정하세요. 고정되지 않은 항목은 남은 칼로리에서 자동으로 균형이 맞춰집니다.</string>
     <string name="sheet_macro_pinned">고정됨</string>
     <string name="sheet_macro_auto">자동</string>
@@ -1192,7 +1186,6 @@
     <string name="export_range">범위</string>
     <string name="export_format">형식</string>
     <string name="export_action">내보내기</string>
-    <string name="settings_other_nutrients">기타 영양소</string>
     <string name="settings_other_nutrient_goals">기타 영양소 목표</string>
     <string name="settings_fasting_tracking">단식 추적</string>
     <string name="settings_walk_run_quick_log">걷기 및 달리기</string>
@@ -1283,9 +1276,6 @@
     <string name="settings_reset_autobalance">자동 균형으로 재설정</string>
     <string name="settings_pace_loss_format">주당 %1$s 감량</string>
     <string name="settings_pace_gain_format">주당 %1$s 증량</string>
-    <string name="settings_macro_pin_hint">최대 2개의 매크로를 정확한 그램으로 고정하세요. 고정되지 않은 항목은 남은 칼로리에서 자동으로 균형이 맞춰집니다.</string>
-    <string name="settings_macro_pinned_label_format">%1$s(고정됨)</string>
-    <string name="settings_macro_auto_label_format">%1$s(자동)</string>
     <string name="vm_health_connect_needed">Health Connect 필요</string>
     <string name="vm_not_enough_energy">에너지 데이터 부족</string>
     <string name="vm_adaptive_on_message">적응형 목표가 켜져 있습니다. 음식과 체중 데이터가 충분히 쌓이면 Fud AI가 매주 한 번 확인합니다.</string>
@@ -1402,8 +1392,6 @@
     <plurals name="copy_foods_to">
         <item quantity="other">음식 %1$d개를 %2$s(으)로 복사</item>
     </plurals>
-    <string name="home_first_photo_saved">첫 번째 사진 저장됨</string>
-    <string name="home_take_second_shot">두 번째 사진을 찍으세요</string>
     <string name="edit_reprocess_section">AI로 다시 처리</string>
     <string name="edit_reprocess_hint">메모를 추가해 이 항목을 다듬은 다음(예: 큰 그릇, 올리브유 추가) 다시 처리를 탭하세요</string>
     <string name="edit_reprocess">다시 처리</string>
@@ -1413,8 +1401,6 @@
     <string name="edit_remove_from_favorites">즐겨찾기에서 제거</string>
     <string name="edit_delete_food_log">식사 기록 삭제</string>
     <string name="edit_reprocessing_failed">다시 처리하지 못했습니다</string>
-    <string name="section_date_time">날짜 및 시간</string>
-    <string name="section_share">공유</string>
     <string name="placeholder_hour">시</string>
     <string name="placeholder_minute">분</string>
     <string name="nutrition_label_trans_fat">트랜스지방</string>
@@ -1449,21 +1435,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">기록할 때 식사 사진을 갤러리에도 저장</string>
     <string name="settings_other_nutrients_note">목표를 업데이트해도 직접 설정한 값은 유지됩니다. 영양소를 기본값으로 되돌리면 AI가 다시 조정할 수 있습니다.</string>
     <string name="settings_amino_acids_note">켜면 AI 음식 분석에서 9가지 필수 아미노산도 추정합니다. 값은 측정치가 아닌 AI 추정치입니다.</string>
-    <string name="settings_reset_defaults">기본값으로 재설정</string>
     <string name="copy_from">복사할 날짜</string>
-    <string name="macro_protein_format">단백질: %1$s</string>
-    <string name="macro_carbs_format">탄수화물: %1$s</string>
-    <string name="macro_fat_format">지방: %1$s</string>
     <string name="macro_abbrev_protein">단</string>
     <string name="macro_abbrev_carbs">탄</string>
     <string name="macro_abbrev_fat">지</string>
     <string name="home_meal_macro_summary_format">단%1$d · 탄%2$d · 지%3$d</string>
     <string name="nutrient_fiber_format">식이섬유: %1$sg</string>
-    <string name="nutrient_sugar_format">당류: %1$sg</string>
-    <string name="nutrient_sat_fat_format">포화지방: %1$sg</string>
     <string name="nutrient_sodium_format">나트륨: %1$smg</string>
-    <string name="nutrient_potassium_format">칼륨: %1$smg</string>
-    <string name="nutrient_cholesterol_format">콜레스테롤: %1$smg</string>
     <string name="label_date">날짜</string>
     <string name="label_time">시간</string>
     <string name="share_meal">식사 공유</string>

@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
@@ -29,7 +31,7 @@ import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 internal fun SettingHelpButton(
     title: String,
     help: String,
-    tint: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+    tint: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
 ) {
     var open by remember { mutableStateOf(false) }
     IconButton(onClick = { open = true }, modifier = Modifier.size(HelpButtonSize)) {
@@ -58,13 +60,25 @@ internal fun SettingHelpDialog(title: String, help: String, onDismiss: () -> Uni
 
 /** A row's name, followed by its "i" when it has one. */
 @Composable
-internal fun SettingLabel(label: String, @StringRes help: Int?, modifier: Modifier = Modifier) {
+internal fun SettingLabel(
+    label: String,
+    @StringRes help: Int?,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified
+) {
+    val plain = MaterialTheme.typography.bodyLarge
+    // Compound words, as in German, can be too long for a line; they get a hyphen where they wrap.
+    val style = if (label.split(' ').any { it.length > 16 }) {
+        plain.copy(hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph)
+    } else {
+        plain
+    }
     if (help == null) {
-        Text(label, modifier = modifier, style = MaterialTheme.typography.bodyLarge)
+        Text(label, modifier = modifier, style = style, color = color)
         return
     }
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Text(label, modifier = Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyLarge)
+        Text(label, Modifier.weight(1f, fill = false), style = style, color = color)
         SettingHelpButton(label, stringResource(help))
     }
 }

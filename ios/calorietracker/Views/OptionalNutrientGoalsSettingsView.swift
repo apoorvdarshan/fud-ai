@@ -16,28 +16,26 @@ struct OptionalNutrientGoalsSettingsView: View {
                         editingNutrient = nutrient
                     } label: {
                         HStack(spacing: 12) {
-                            Image(systemName: nutrient.iconName)
-                                .foregroundStyle(AppColors.calorie)
-                                .frame(width: 22)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(nutrient.displayName)
-                                    .foregroundStyle(.primary)
-                                Text(nutrient.localizedGoalStyle)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                            Label {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(nutrient.displayName)
+                                    Text(nutrient.localizedGoalStyle)
+                                        .font(.footnote)
+                                        .foregroundStyle(.secondary)
+                                }
+                            } icon: {
+                                Image(systemName: nutrient.outlineIconName)
+                                    .foregroundStyle(AppColors.calorie)
                             }
-                            Spacer()
+                            Spacer(minLength: 0)
                             Text("\(goals.goal(for: nutrient)) \(nutrient.unit)")
                                 .foregroundStyle(.secondary)
-                            Image(systemName: "chevron.right")
-                                .font(.caption)
-                                .foregroundStyle(.tertiary)
+                            SettingsChevron()
                         }
+                        .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
                 }
-            } header: {
-                Text("Other Nutrients")
             } footer: {
                 Text("Goal updates keep your custom values. Set a nutrient back to its default to let AI adjust it again.")
             }
@@ -45,12 +43,7 @@ struct OptionalNutrientGoalsSettingsView: View {
 
             Section {
                 Toggle(isOn: $aminoAcidsEnabled) {
-                    HStack(spacing: 12) {
-                        Image(systemName: "atom")
-                            .foregroundStyle(AppColors.calorie)
-                            .frame(width: 22)
-                        Text("Amino acids")
-                    }
+                    SettingsLabel("Amino acids", systemImage: "atom")
                 }
                 .tint(AppColors.calorie)
             } footer: {
@@ -58,8 +51,7 @@ struct OptionalNutrientGoalsSettingsView: View {
             }
             .listRowBackground(AppColors.appCard)
         }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
+        .settingsList()
         .navigationTitle("Other Nutrients")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {

@@ -1,15 +1,11 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -17,15 +13,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.DirectionsRun
+import androidx.compose.material.icons.filled.MonitorWeight
+import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -41,13 +36,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,6 +49,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.platform.testTag
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppCardHeader
+import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppRow
+import com.apoorvdarshan.calorietracker.ui.components.AppStatusTag
 import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
@@ -75,11 +75,11 @@ import com.apoorvdarshan.calorietracker.services.insights.HealthInsightsInputs
 import com.apoorvdarshan.calorietracker.services.insights.HealthInsightsWindow
 import com.apoorvdarshan.calorietracker.services.insights.WaterReason
 import com.apoorvdarshan.calorietracker.services.insights.WeightReason
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
@@ -195,15 +195,9 @@ internal fun HealthAgeCard(snapshot: HealthAgeSnapshot) {
     val locale = LocalConfiguration.current.locales[0]
     val estimate = snapshot.estimate
     val age = snapshot.input.ageYears
-    val secondary = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     var showSheet by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.testTag("progress.healthAge"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            stringResource(R.string.health_insights_age_title),
-            fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.semantics { heading() }
-        )
+        AppCardHeader(stringResource(R.string.health_insights_age_title))
         val comparison = when (HealthInsightsFormat.comparison(estimate, age)) {
             HealthAgeComparison.YOUNGER -> stringResource(R.string.health_insights_younger)
             HealthAgeComparison.OLDER -> stringResource(R.string.health_insights_older)
@@ -211,44 +205,41 @@ internal fun HealthAgeCard(snapshot: HealthAgeSnapshot) {
         }
         val headline = HealthInsightsFormat.wholeNumber(estimate.wholeYears, locale)
         val yourAge = stringResource(R.string.health_insights_your_age, age)
-        Column(
-            Modifier.fillMaxWidth().clearAndSetSemantics {
-                contentDescription = "$headline, $yourAge, $comparison"
-            },
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+        Row(
+            Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$headline, $yourAge, $comparison" },
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.Bottom) {
-                // The theme color for every result: "older" is a plain number, not an alarm.
-                Text(headline, fontSize = 40.sp, fontWeight = FontWeight.Bold, color = AppColors.Calorie)
-                Spacer(Modifier.width(12.dp))
-                Text(yourAge, fontSize = 15.sp, color = secondary, modifier = Modifier.padding(bottom = 8.dp))
+            // The theme color for every result: "older" is a plain number, not an alarm.
+            HeadlineNumber(headline)
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(yourAge, fontSize = 15.sp, lineHeight = 20.sp, color = progressGrey)
+                Text(comparison, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold)
             }
-            Text(comparison, fontSize = 15.sp, fontWeight = FontWeight.Medium)
         }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val weight = HealthInsightsFormat.weightReason(snapshot)
+        val activity = HealthInsightsFormat.activityReason(snapshot)
+        val diet = HealthInsightsFormat.dietReason(snapshot)
+        val water = HealthInsightsFormat.waterReason(snapshot)
+        Column {
             HealthAgeFactorRow(
-                stringResource(R.string.health_insights_factor_weight),
-                estimate.weightYears,
-                weightReasonText(HealthInsightsFormat.weightReason(snapshot), locale)
+                stringResource(R.string.health_insights_factor_weight), Icons.Filled.MonitorWeight, AppMeaning.Body,
+                estimate.weightYears, weightReasonText(weight, locale)
             )
             HealthAgeFactorRow(
-                stringResource(R.string.health_insights_factor_activity),
-                estimate.activityYears,
-                activityReasonText(HealthInsightsFormat.activityReason(snapshot), locale)
+                stringResource(R.string.health_insights_factor_activity), Icons.AutoMirrored.Filled.DirectionsRun, AppMeaning.EnergyBurn,
+                estimate.activityYears, activityReasonText(activity, locale)
             )
             HealthAgeFactorRow(
-                stringResource(R.string.health_insights_factor_diet),
-                estimate.dietYears,
-                dietReasonText(HealthInsightsFormat.dietReason(snapshot))
+                stringResource(R.string.health_insights_factor_diet), Icons.Filled.Restaurant, AppMeaning.Food,
+                estimate.dietYears, dietReasonText(diet), known = diet is DietReason.Score
             )
             HealthAgeFactorRow(
-                stringResource(R.string.health_insights_factor_water),
-                estimate.waterYears,
-                waterReasonText(HealthInsightsFormat.waterReason(snapshot))
+                stringResource(R.string.health_insights_factor_water), Icons.Filled.WaterDrop, AppMeaning.Water,
+                estimate.waterYears, waterReasonText(water), known = water is WaterReason.Percent
             )
         }
         estimate.sinceStartYears?.let { since ->
-            HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
             Column(
                 Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                 verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -256,13 +247,14 @@ internal fun HealthAgeCard(snapshot: HealthAgeSnapshot) {
                 Text(
                     stringResource(R.string.health_insights_since_start, ltr(HealthInsightsFormat.signedYears(since, locale))),
                     fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium
+                    lineHeight = 20.sp,
+                    fontWeight = FontWeight.SemiBold
                 )
-                Text(stringResource(R.string.health_insights_since_start_caption), fontSize = 13.sp, color = secondary)
+                ProgressNote(stringResource(R.string.health_insights_since_start_caption))
             }
         }
+        ProgressNote(stringResource(R.string.health_insights_age_footer))
         HowCalculatedButton { showSheet = true }
-        InsightsFootnote(stringResource(R.string.health_insights_age_footer))
     }
     if (showSheet) {
         HowCalculatedSheet(
@@ -280,24 +272,30 @@ internal fun HealthAgeCard(snapshot: HealthAgeSnapshot) {
     }
 }
 
+/** The one big number of a Health card. */
 @Composable
-private fun HealthAgeFactorRow(label: String, years: Double, reason: String) {
+private fun HeadlineNumber(text: String) = Text(
+    text,
+    style = MaterialTheme.typography.displayLarge,
+    fontSize = 48.sp,
+    lineHeight = 52.sp,
+    fontWeight = FontWeight.Bold,
+    color = AppColors.Calorie
+)
+
+/** A quiet dash while there is nothing to go on: 0.0 would read as a result. */
+@Composable
+private fun HealthAgeFactorRow(
+    label: String, icon: ImageVector, color: Color, years: Double, reason: String, known: Boolean = true
+) {
     val locale = LocalConfiguration.current.locales[0]
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(AppColors.Calorie.copy(alpha = 0.055f))
-            .padding(horizontal = 12.dp, vertical = 10.dp)
-            .semantics(mergeDescendants = true) {},
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(label, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            Text(reason, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-        }
-        Spacer(Modifier.width(12.dp))
-        Text(ltr(HealthInsightsFormat.signedYears(years, locale)), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+    AppRow(label, Modifier.semantics(mergeDescendants = true) {}, icon, color, subtitle = reason) {
+        Text(
+            if (known) ltr(HealthInsightsFormat.signedYears(years, locale)) else "–",
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (known) MaterialTheme.colorScheme.onSurface else progressGrey
+        )
     }
 }
 
@@ -353,22 +351,14 @@ internal fun DietQualityGrade.labelRes(): Int = when (this) {
 @Composable
 internal fun DietQualityCard(result: DietQualityPeriodResult, current: Boolean = true) {
     val locale = LocalConfiguration.current.locales[0]
-    val secondary = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     var showSheet by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.testTag("progress.dietQuality"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            stringResource(R.string.health_insights_diet_title),
-            fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.semantics { heading() }
-        )
+        AppCardHeader(stringResource(R.string.health_insights_diet_title))
         val rounded = result.rounded
         val grade = result.grade
         Column(Modifier.alpha(if (current) 1f else 0.45f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (rounded == null || grade == null) {
-                Box(Modifier.fillMaxWidth().padding(vertical = 16.dp), contentAlignment = Alignment.Center) {
-                    Text(stringResource(R.string.health_insights_diet_not_enough), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
-                }
+                AppEmptyState(Icons.Filled.Restaurant, stringResource(R.string.health_insights_diet_not_enough), color = AppMeaning.Food)
             } else {
                 val score = HealthInsightsFormat.wholeNumber(rounded, locale)
                 val outOf = stringResource(R.string.health_insights_out_of_100)
@@ -378,16 +368,17 @@ internal fun DietQualityCard(result: DietQualityPeriodResult, current: Boolean =
                     Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$score $outOf, $gradeText, $days" },
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text(score, fontSize = 40.sp, fontWeight = FontWeight.Bold, color = AppColors.Calorie)
-                        Spacer(Modifier.width(8.dp))
-                        Text(outOf, fontSize = 15.sp, color = secondary, modifier = Modifier.padding(bottom = 8.dp))
-                        Spacer(Modifier.weight(1f))
-                        Text(gradeText, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        HeadlineNumber(score)
+                        Text(
+                            outOf, fontSize = 15.sp, color = progressGrey,
+                            modifier = Modifier.weight(1f).padding(start = 8.dp, end = 8.dp)
+                        )
+                        AppStatusTag(gradeText, color = AppColors.Calorie)
                     }
-                    Text(days, fontSize = 13.sp, color = secondary)
+                    ProgressNote(days)
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     for ((component, value) in result.components) {
                         key(component) { DietComponentBar(stringResource(component.labelRes()), value) }
                     }
@@ -395,14 +386,15 @@ internal fun DietQualityCard(result: DietQualityPeriodResult, current: Boolean =
                 result.lowest?.let {
                     Text(
                         stringResource(R.string.health_insights_furthest, stringResource(it.labelRes())),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium
+                        fontSize = 15.sp,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }
         }
+        ProgressNote(stringResource(R.string.health_insights_diet_footer))
         HowCalculatedButton { showSheet = true }
-        InsightsFootnote(stringResource(R.string.health_insights_diet_footer))
     }
     if (showSheet) {
         HowCalculatedSheet(
@@ -422,12 +414,19 @@ internal fun DietQualityCard(result: DietQualityPeriodResult, current: Boolean =
 private fun DietComponentBar(label: String, value: Double) {
     val percent = (value.coerceIn(0.0, 1.0) * 100).roundToInt()
     val description = stringResource(R.string.health_insights_component_a11y, label, percent)
+    val percentText = NumberFormat.getPercentInstance(LocalConfiguration.current.locales[0]).format(percent / 100.0)
     Column(
         Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description },
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-        SlantedSegmentBar(value.coerceIn(0.0, 1.0).toFloat(), AppColors.CalorieGradientColors, height = 8.dp, count = 16)
+        Row {
+            Text(label, fontSize = 15.sp, lineHeight = 20.sp, modifier = Modifier.weight(1f))
+            Text(percentText, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold)
+        }
+        SlantedSegmentBar(
+            value.coerceIn(0.0, 1.0).toFloat(), listOf(AppColors.Calorie), height = 6.dp, count = 20,
+            track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+        )
     }
 }
 
@@ -440,60 +439,33 @@ private fun ltr(text: String): String = "\u2066$text\u2069"
 private fun HowCalculatedButton(onClick: () -> Unit) {
     Row(
         Modifier
+            .reaching(9.dp)
             .clip(RoundedCornerShape(8.dp))
             .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 48.dp)
-            .padding(vertical = 4.dp),
+            .padding(vertical = 9.dp)
+            .heightIn(min = 30.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Info, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(16.dp))
+        Icon(Icons.Outlined.Info, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
         Text(
             stringResource(R.string.health_insights_how_calculated),
             fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
+            fontWeight = FontWeight.SemiBold,
             color = AppColors.Calorie
         )
     }
 }
 
 @Composable
-private fun InsightsFootnote(text: String) {
-    Text(text, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
 private fun HowCalculatedSheet(paragraphs: List<String>, onDismiss: () -> Unit) {
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val sheetSurface = if (isDark) MaterialTheme.colorScheme.surface else Color(0xFFFAF3EE)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = state,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = sheetSurface
-    ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.health_insights_how_calculated),
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f).semantics { heading() }
-                )
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_done), color = AppColors.Calorie) }
+    ProgressSheet(stringResource(R.string.health_insights_how_calculated), onDismiss) {
+        Column(Modifier.heightIn(max = 620.dp).verticalScroll(rememberScrollState())) {
+            AppCard(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                // The last one is what the numbers can't say.
+                paragraphs.dropLast(1).forEach { Text(it, fontSize = 16.sp, lineHeight = 23.sp) }
+                Text(paragraphs.last(), fontSize = 16.sp, lineHeight = 23.sp, color = progressGrey)
             }
-            Spacer(Modifier.height(12.dp))
-            FudGlassSurface(modifier = Modifier.fillMaxWidth(), cornerRadius = 22.dp, padding = 16.dp) {
-                Column(
-                    Modifier.heightIn(max = 560.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    paragraphs.forEach { Text(it, fontSize = 15.sp) }
-                }
-            }
-            Spacer(Modifier.height(16.dp))
         }
     }
 }

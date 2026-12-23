@@ -1,17 +1,18 @@
 package com.apoorvdarshan.calorietracker.ui.voice
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -31,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -38,7 +40,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,14 +55,18 @@ import com.apoorvdarshan.calorietracker.services.voice.LiveProvider
 import com.apoorvdarshan.calorietracker.services.voice.VoiceCard
 import com.apoorvdarshan.calorietracker.services.voice.VoiceChange
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingKey
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
-private val CardShape = RoundedCornerShape(22.dp)
-private val CardBackground = Color(0xFF16171C).copy(alpha = 0.94f)
+/** Dark on the assistant's own page and over the app, a step lighter than both. */
+internal val VoiceCardBackground = Color(0xFF26272C)
 private val CardText = Color.White
 private val CardMuted = Color.White.copy(alpha = 0.62f)
 private val Destructive = Color(0xFFFF453A)
@@ -93,70 +101,93 @@ private fun CardFrame(testTag: String, content: @Composable () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(CardShape)
-            .background(CardBackground)
-            .border(1.dp, Color.White.copy(alpha = 0.10f), CardShape)
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
+            .background(VoiceCardBackground)
             .testTag(testTag)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(14.dp)
     ) { content() }
 }
 
 @Composable
-private fun CardButton(text: String, filled: Boolean, color: Color = AppColors.Calorie, enabled: Boolean = true, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
-    Text(
-        text,
-        color = when {
-            !enabled -> CardMuted
-            filled -> Color.White
-            else -> color
-        },
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 15.sp,
-        modifier = Modifier
-            .clip(shape)
-            .background(if (filled && enabled) color else Color.White.copy(alpha = 0.08f))
-            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 9.dp)
-    )
+private fun CardButton(
+    text: String,
+    filled: Boolean,
+    modifier: Modifier = Modifier,
+    color: Color = AppColors.Calorie,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(AppLayout.FieldCorner))
+            .background(if (filled) color else Color.White.copy(alpha = 0.1f))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text,
+            color = if (filled && color == AppColors.Calorie) AppColors.OnCalorie else Color.White,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 15.sp,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+/** The card's tile, a small grey line that says what the card is, and what it is about. */
+@Composable
+private fun CardTitle(
+    icon: ImageVector,
+    color: Color,
+    label: String,
+    title: String,
+    maxLines: Int = Int.MAX_VALUE,
+    trailing: @Composable () -> Unit = {}
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        AppIconTile(icon, color = color)
+        Column(Modifier.weight(1f)) {
+            Text(label, color = CardMuted, fontSize = 13.sp, lineHeight = 18.sp)
+            Text(
+                title,
+                color = CardText,
+                fontSize = 17.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = maxLines,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        trailing()
+    }
 }
 
 @Composable
 private fun DraftCardView(card: VoiceCard.Draft, actions: CardActions, compact: Boolean) {
     CardFrame("voiceAssistantDraftCard") {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                if (card.isWorkout) Icons.Filled.FitnessCenter else Icons.Filled.Restaurant,
-                contentDescription = null,
-                tint = AppColors.Calorie,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(if (card.isWorkout) R.string.voice_card_workout_draft else R.string.voice_card_draft),
-                color = CardMuted,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-            Spacer(Modifier.weight(1f))
-            Icon(
-                Icons.Filled.Close,
-                contentDescription = stringResource(R.string.voice_card_dismiss),
-                tint = CardMuted,
-                modifier = Modifier
-                    .size(20.dp)
-                    .clickable { actions.dismiss(card.id) }
-            )
+        CardTitle(
+            icon = if (card.isWorkout) Icons.Filled.FitnessCenter else Icons.Filled.Restaurant,
+            color = if (card.isWorkout) AppMeaning.EnergyBurn else AppMeaning.Food,
+            label = stringResource(if (card.isWorkout) R.string.voice_card_workout_draft else R.string.voice_card_draft),
+            title = card.title,
+            maxLines = 1
+        ) {
+            Box(
+                Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .clickable(role = Role.Button) { actions.dismiss(card.id) },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    Icons.Filled.Close,
+                    contentDescription = stringResource(R.string.voice_card_dismiss),
+                    tint = CardMuted,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
         }
-        Spacer(Modifier.height(4.dp))
-        Text(
-            card.title,
-            color = CardText,
-            fontSize = 17.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
         if (!compact) {
             card.items.take(MAX_DRAFT_ROWS).forEach { DraftRow(it) }
             if (card.items.size > MAX_DRAFT_ROWS) {
@@ -174,17 +205,17 @@ private fun DraftCardView(card: VoiceCard.Draft, actions: CardActions, compact: 
                     grams(totals.fatG)
                 ),
                 color = CardText,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold
             )
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (card.logged) {
-                Icon(Icons.Filled.TaskAlt, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(18.dp))
-                Text(stringResource(R.string.voice_card_logged), color = AppColors.Calorie, fontWeight = FontWeight.SemiBold)
+                Icon(Icons.Filled.TaskAlt, contentDescription = null, tint = AppMeaning.Food, modifier = Modifier.size(18.dp))
+                Text(stringResource(R.string.voice_card_logged), color = AppMeaning.Food, fontWeight = FontWeight.SemiBold)
             } else {
-                CardButton(stringResource(R.string.voice_card_log), filled = true) { actions.log(card.id) }
+                CardButton(stringResource(R.string.voice_card_log), filled = true, Modifier.weight(1f)) { actions.log(card.id) }
             }
         }
     }
@@ -194,10 +225,10 @@ private fun DraftCardView(card: VoiceCard.Draft, actions: CardActions, compact: 
 private fun DraftRow(item: DraftItem) {
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(item.name, color = CardText, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.name, color = CardText, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val detail = item.detail ?: item.serving
             if (!detail.isNullOrBlank()) {
-                Text(detail, color = CardMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(detail, color = CardMuted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         item.calories?.let {
@@ -213,30 +244,19 @@ private fun DraftRow(item: DraftItem) {
 @Composable
 private fun ConfirmationCardView(card: VoiceCard.Confirmation, actions: CardActions, units: CardUnits) {
     CardFrame("voiceAssistantConfirmationCard") {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                if (card.destructive) Icons.Filled.WarningAmber else Icons.Filled.Check,
-                contentDescription = null,
-                tint = if (card.destructive) Destructive else AppColors.Calorie,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(if (card.destructive) R.string.voice_card_delete_title else R.string.voice_card_confirm_title),
-                color = CardMuted,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
-        Spacer(Modifier.height(4.dp))
-        Text(changeText(card.change, units), color = CardText, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(10.dp))
+        CardTitle(
+            icon = if (card.destructive) Icons.Filled.WarningAmber else Icons.Filled.Check,
+            color = if (card.destructive) Destructive else AppColors.Calorie,
+            label = stringResource(if (card.destructive) R.string.voice_card_delete_title else R.string.voice_card_confirm_title),
+            title = changeText(card.change, units)
+        )
+        Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            CardButton(stringResource(R.string.action_cancel), filled = false, color = CardText) { actions.cancel(card.id) }
+            CardButton(stringResource(R.string.action_cancel), filled = false, Modifier.weight(1f)) { actions.cancel(card.id) }
             if (card.destructive) {
-                CardButton(stringResource(R.string.action_delete), filled = true, color = Destructive) { actions.confirm(card.id) }
+                CardButton(stringResource(R.string.action_delete), filled = true, Modifier.weight(1f), Destructive) { actions.confirm(card.id) }
             } else {
-                CardButton(stringResource(R.string.voice_card_confirm), filled = true) { actions.confirm(card.id) }
+                CardButton(stringResource(R.string.voice_card_confirm), filled = true, Modifier.weight(1f)) { actions.confirm(card.id) }
             }
         }
     }
@@ -253,24 +273,16 @@ private fun UndoCardView(card: VoiceCard.Undo, actions: CardActions, units: Card
         }
     }
     CardFrame("voiceAssistantUndoCard") {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.TaskAlt, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.voice_card_saved), color = CardMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                Text(
-                    changeText(card.change, units),
-                    color = CardText,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Spacer(Modifier.width(8.dp))
+        CardTitle(
+            icon = Icons.Filled.TaskAlt,
+            color = AppMeaning.Food,
+            label = stringResource(R.string.voice_card_saved),
+            title = changeText(card.change, units),
+            maxLines = 2
+        ) {
             CardButton(stringResource(R.string.voice_card_undo), filled = false) { actions.undo(card.id) }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(10.dp))
         LinearProgressIndicator(
             progress = { remaining },
             modifier = Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)),

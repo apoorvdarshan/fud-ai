@@ -9,15 +9,15 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material.icons.outlined.TrackChanges
 import androidx.compose.material.icons.outlined.Warning
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.BodyMeasurement
+import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.UserProfile
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -38,27 +38,27 @@ internal fun PersonalInfoSettings(
                 optionLabel = { stringResource(it.displayNameRes) }, optionIcon = ::genderIcon) { gender ->
                 vm.updateProfile { it.copy(gender = gender) }
             }
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(stringResource(R.string.settings_birthday), birthdayDisplay(p), icon = Icons.Outlined.Cake) { onSheet(SettingsSheet.BIRTHDAY) }
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_height),
                 if (ui.heightMetric) stringResource(R.string.height_cm_format, p.heightCm.toInt())
                 else feetInchesLabel(p.heightCm.toInt()),
                 icon = Icons.Outlined.Height
             ) { onSheet(SettingsSheet.HEIGHT) }
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_weight),
                 if (ui.weightMetric) String.format(Locale.US, "%.1f kg", p.weightKg)
                 else String.format(Locale.US, "%.1f lbs", p.weightKg * 2.20462),
-                icon = Icons.Outlined.MonitorWeight
+                icon = Icons.Outlined.MonitorWeight, color = AppMeaning.Body
             ) { onSheet(SettingsSheet.WEIGHT) }
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_body_fat),
                 p.bodyFatPercentage?.let { bodyFatPercentLabel(it) } ?: stringResource(R.string.settings_not_set),
-                icon = Icons.Outlined.Percent, help = R.string.settings_help_body_fat
+                icon = Icons.Outlined.Percent, color = AppMeaning.Body, help = R.string.settings_help_body_fat
             ) { onSheet(SettingsSheet.BODY_FAT) }
 
             // Goal Body Fat only renders when the user actually has a body
@@ -66,11 +66,11 @@ internal fun PersonalInfoSettings(
             // never opted in. Katch-McArdle also respects the persisted
             // useBodyFatInBMR preference; false falls back to Mifflin-St Jeor.
             if (p.bodyFatPercentage != null) {
-                HorizontalDivider()
+                SettingsDivider()
                 SettingRow(
                     stringResource(R.string.settings_goal_body_fat),
                     p.goalBodyFatPercentage?.let { bodyFatPercentLabel(it) } ?: stringResource(R.string.settings_not_set),
-                    icon = Icons.Outlined.TrackChanges, help = R.string.settings_help_goal_body_fat
+                    icon = Icons.Outlined.TrackChanges, color = AppMeaning.Body, help = R.string.settings_help_goal_body_fat
                 ) { onSheet(SettingsSheet.GOAL_BODY_FAT) }
             }
         }
@@ -83,15 +83,15 @@ internal fun PersonalInfoSettings(
                     if (ui.heightMetric) stringResource(R.string.settings_waist_cm_format, waist)
                     else stringResource(R.string.settings_waist_in_format, waist / 2.54)
                 } ?: stringResource(R.string.settings_not_set),
-                icon = Icons.Outlined.Straighten
+                icon = Icons.Outlined.Straighten, color = AppMeaning.Body
             ) { nav.navigate(FudAIRoutes.BODY_MEASUREMENTS) }
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_allergen_sensitivities),
                 p.allergenSensitivities.joinToString(", ").ifBlank {
                     stringResource(R.string.settings_not_set)
                 },
-                icon = Icons.Outlined.Warning, wrapValue = true
+                icon = Icons.Outlined.Warning, color = AppMeaning.Warning, wrapValue = true
             ) { nav.navigate(FudAIRoutes.ALLERGEN_SENSITIVITIES) }
         }
     }

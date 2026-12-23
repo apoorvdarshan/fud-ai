@@ -125,45 +125,57 @@ struct AIProviderSettingsSections: View {
     var body: some View {
         if access == AIMode.hosted.rawValue {
             Section {
-                Label("Hosted AI is active. These choices apply when you use your own key.", systemImage: "cloud")
-                    .font(.subheadline)
-                Button("AI Access") {
-                    VoiceAssistantNavigator.shared.show(.settings, settingsSection: .aiAccess)
+                Label {
+                    Text("Hosted AI is active. These choices apply when you use your own key.")
+                        .font(.subheadline)
+                } icon: {
+                    Image(systemName: "cloud.fill")
+                        .foregroundStyle(AppColors.calorie)
                 }
+                Button {
+                    VoiceAssistantNavigator.shared.show(.settings, settingsSection: .aiAccess)
+                } label: {
+                    HStack {
+                        SettingsLabel("AI Access", systemImage: "sparkles")
+                        Spacer()
+                        SettingsChevron()
+                    }
+                }
+                .tint(.primary)
             }.listRowBackground(AppColors.appCard)
         }
-        routes(.photo, .photoBackup, icon: "photo")
-        routes(.text, .textBackup, icon: "text.bubble")
+        routes(.photo, .photoBackup)
+        routes(.text, .textBackup)
         Section {
-            DisclosureGroup(isExpanded: $keys) {
+            SettingsDisclosure(isExpanded: $keys) {
                 ProviderKeys(revision: revision) { revision += 1 }
-            } label: {
-                Label("API Keys", systemImage: "key")
+            } title: {
+                SettingsLabel("API Keys", systemImage: "key.fill")
             }
             .id(SettingsTarget.keys)
-            DisclosureGroup(isExpanded: $downloads) {
+            SettingsDisclosure(isExpanded: $downloads) {
                 Gemma4ModelSettingsView { revision += 1 }
                 Gemma4ModelSettingsView(modelManager: .e4b) { revision += 1 }
-            } label: {
-                Label("On-Device Models", systemImage: "arrow.down.circle")
+            } title: {
+                SettingsLabel("On-Device Models", systemImage: "arrow.down.circle")
             }
             .id(SettingsTarget.downloads)
+            ModelOptions(target: target)
         }
         .listRowBackground(AppColors.appCard)
-        ModelOptions(target: target)
     }
 
-    private func routes(_ primary: ModelSlot, _ backup: ModelSlot, icon: String) -> some View {
+    private func routes(_ primary: ModelSlot, _ backup: ModelSlot) -> some View {
         Section {
-            AISettingsSubsectionHeader(title: primary.group, systemImage: icon,
-                                       help: primary.photoInput ? .photoModels : .textModels)
-                .id(primary == .text ? SettingsTarget.text : .top)
             ModelControls(slot: primary, revision: revision) { revision += 1 }
             ModelControls(slot: backup, revision: revision) { revision += 1 }
+        } header: {
+            SettingsHelpHeader(title: primary.group, help: primary.photoInput ? .photoModels : .textModels)
         } footer: {
             if primary == .text { Text("Typed food, Coach, voice transcripts and Adaptive Goals") }
         }
         .listRowBackground(AppColors.appCard)
+        .id(primary == .text ? SettingsTarget.text : .top)
     }
 
 }
@@ -222,21 +234,11 @@ private struct ModelControls: View {
                 .accessibilityIdentifier("\(identifier).option.\(provider.rawValue)")
             }
         } label: {
-            LabeledContent {
-                HStack(spacing: 5) {
-                    if let selected { Text(selected.provider.displayName) }
-                    else { Text(slot.emptyTitle) }
-                    Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.medium))
-                }
-                .foregroundStyle(.secondary)
-            } label: {
-                Label { Text(slot.title) } icon: {
-                    if let selected { AIProviderBrandIcon(provider: selected.provider) }
-                    else {
-                        Image(systemName: slot.backup ? "arrow.triangle.branch" : "link")
-                            .foregroundStyle(AppColors.calorie)
-                    }
-                }
+            SettingsRow(title: Text(slot.title)) {
+                if let selected { AIProviderBrandIcon(provider: selected.provider) }
+                else { SettingsIcon(systemImage: slot.backup ? "arrow.triangle.branch" : "link") }
+            } trailing: {
+                SettingsMenuValue(text: selected.map { Text(verbatim: $0.provider.displayName) } ?? Text(slot.emptyTitle))
             }
         }
         .tint(.secondary)
@@ -251,34 +253,43 @@ private struct ModelControls: View {
     @ViewBuilder private func modelRow(_ selected: ModelChoice) -> some View {
         let provider = selected.provider
         let models = slot.models(for: provider)
-        let label = Label { Text("Model") } icon: { Image(systemName: "brain").foregroundStyle(AppColors.calorie) }
         if provider.supportsCustomModelName {
-            HStack {
-                label
-                TextField("Model", text: Binding(get: { selected.model }, set: { pending = ModelChoice(provider, $0) }))
-                    .textInputAutocapitalization(.never).autocorrectionDisabled().multilineTextAlignment(.trailing)
-                if !models.isEmpty {
-                    Menu {
-                        ForEach(models, id: \.self) { model in
-                            Button(model) { select(ModelChoice(provider, model)) }
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    SettingsLabel("Model", systemImage: "brain")
+                    Spacer()
+                    if !models.isEmpty {
+                        Menu {
+                            ForEach(models, id: \.self) { model in
+                                Button(model) { select(ModelChoice(provider, model)) }
+                            }
+                        } label: {
+                            Image(systemName: "list.bullet")
+                                .foregroundStyle(AppColors.calorie)
+                                .frame(width: 44, height: 32)
+                                .contentShape(Rectangle())
                         }
-                    } label: { Image(systemName: "list.bullet.circle").foregroundStyle(AppColors.calorie) }
-                    .accessibilityLabel("Model")
+                        .accessibilityLabel("Model")
+                    }
                 }
+                TextField("Model", text: Binding(get: { selected.model }, set: { pending = ModelChoice(provider, $0) }))
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .appField()
             }
+            .padding(.vertical, 6)
         } else {
-            Picker(selection: Binding(get: { selected.model }, set: { select(ModelChoice(provider, $0)) })) {
+            SettingsMenu(
+                title: "Model", systemImage: "brain", value: selected.model,
+                selection: Binding(get: { selected.model }, set: { select(ModelChoice(provider, $0)) })
+            ) {
                 ForEach(models, id: \.self) { model in
                     Text(verbatim: model).tag(model)
                         .accessibilityIdentifier("\(identifier).preset.\(model)")
                 }
-            } label: { label }
-            .pickerStyle(.menu)
-            .tint(.secondary)
+            }
             .accessibilityIdentifier("\(identifier).model")
-            .accessibilityValue(Text(verbatim: selected.model))
         }
-        if selected.retiring { Text("Ends 2027-01-28").font(.footnote).foregroundStyle(.orange) }
+        if selected.retiring { SettingsNotice(text: Text("Ends 2027-01-28")) }
     }
 
     @ViewBuilder private func configuration(_ selected: ModelChoice) -> some View {
@@ -288,24 +299,33 @@ private struct ModelControls: View {
         let endpoint = url.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         let missing = provider.requiresAPIKey && Settings.apiKey(for: provider) == nil
         if provider.usesConfigurableRequestTimeout {
-            HStack {
-                Label("Server URL", systemImage: "link").layoutPriority(1)
+            VStack(alignment: .leading, spacing: 8) {
+                SettingsLabel("Server URL", systemImage: "link")
                 TextField("Server URL", text: Binding(get: { url }, set: { server = $0 }))
                     .textFieldStyle(.plain).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .multilineTextAlignment(.trailing)
+                    .appField()
             }
+            .padding(.vertical, 6)
         }
         if missing {
-            HStack {
-                Label("API Key", systemImage: "key.fill").layoutPriority(1)
-                Spacer()
-                SecureField("Missing API key", text: $key)
+            VStack(alignment: .leading, spacing: 8) {
+                SettingsRow(title: Text("API Key")) {
+                    SettingsIcon(systemImage: "key.fill")
+                } trailing: {
+                    AppStatusTag(
+                        text: String(localized: "Missing API key"), systemImage: "exclamationmark.triangle.fill",
+                        color: AppColors.warning
+                    )
+                }
+                SecureField(provider.apiKeyPlaceholder, text: $key)
+                    .accessibilityLabel("API Key")
                     .textFieldStyle(.plain).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .multilineTextAlignment(.trailing)
+                    .appField()
             }
+            .padding(.vertical, 6)
         }
         if let problem = issue(draft, endpoint: endpoint) {
-            Text(problem).foregroundStyle(.orange).font(.footnote)
+            SettingsNotice(text: Text(problem))
             if provider.localGemmaVariant != nil && !draft.available {
                 Gemma4ModelSettingsView(modelManager: .manager(for: provider), onAvailabilityChange: changed)
             }
@@ -319,9 +339,10 @@ private struct ModelControls: View {
                 Spacer()
                 Button("Save") { save(draft, endpoint: endpoint) }
                     .disabled(issue(draft, endpoint: endpoint) != nil || (missing && key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
-            }.buttonStyle(.borderless).tint(AppColors.calorie)
+                    .buttonStyle(SettingsPillButtonStyle())
+            }.buttonStyle(.borderless).tint(.secondary)
         }
-        if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
+        if failed { SettingsNotice(text: Text("Couldn't save this change. Try again."), color: .red) }
     }
 
     private func issue(_ draft: ModelChoice, endpoint: String) -> LocalizedStringKey? {
@@ -386,21 +407,30 @@ private struct ConnectionTest: View {
     @State private var probe: Task<Void, Never>?
 
     var body: some View {
-        let status: LocalizedStringKey = connected.map { $0 ? "Connected" : "Connection failed" } ?? "Ready"
-        HStack {
-            Label {
-                Text(status)
-            } icon: { Image(systemName: connected == false ? "exclamationmark.circle" : "checkmark.circle").foregroundStyle(AppColors.calorie) }
-            Spacer()
-            if testing { ProgressView() }
-            else {
-                Button("Test Connection") { confirm = true }
-                    .buttonStyle(.borderless).tint(AppColors.calorie)
-                    .alert("Test Connection", isPresented: $confirm) {
-                        Button("Cancel", role: .cancel) {}
-                        Button("Test Connection", action: test)
-                    } message: { Text("Sends a sample request to this model. Provider charges may apply.") }
+        let failed = connected == false
+        let status = failed ? String(localized: "Connection failed")
+            : connected == true ? String(localized: "Connected") : String(localized: "Ready")
+        Label {
+            FlashAdaptiveStack {
+                AppStatusTag(
+                    text: status, systemImage: failed ? "exclamationmark.circle.fill" : "checkmark.circle.fill",
+                    color: failed ? .red : .green
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if testing { ProgressView() }
+                else {
+                    Button("Test Connection") { confirm = true }
+                        .buttonStyle(.borderless).tint(AppColors.calorie)
+                        .fontWeight(.semibold)
+                        .frame(minHeight: 44)
+                        .alert("Test Connection", isPresented: $confirm) {
+                            Button("Cancel", role: .cancel) {}
+                            Button("Test Connection", action: test)
+                        } message: { Text("Sends a sample request to this model. Provider charges may apply.") }
+                }
             }
+        } icon: {
+            Color.clear.frame(width: 1, height: 1)
         }
         .font(.subheadline)
         .onDisappear { probe?.cancel() }
@@ -426,11 +456,13 @@ private struct ProviderKeys: View {
     let changed: () -> Void
     @State private var provider = Settings.selectedProvider.requiresAPIKey ? Settings.selectedProvider : .gemini
     var body: some View {
-        Picker("Provider", selection: $provider) {
+        SettingsMenu(title: "Provider", value: provider.displayName, selection: $provider) {
+            AIProviderBrandIcon(provider: provider)
+        } options: {
             ForEach(AIProvider.allCases.filter(\.requiresAPIKey)) { option in
                 ProviderOption(provider: option).tag(option)
             }
-        }.pickerStyle(.menu).tint(.secondary)
+        }
         KeyEditor(provider: provider, saved: Settings.apiKey(for: provider) != nil, finish: changed).id(provider)
     }
 }
@@ -443,21 +475,30 @@ private struct KeyEditor: View {
     @State private var failed = false
     @State private var confirm = false
     var body: some View {
-        HStack {
+        VStack(alignment: .leading, spacing: 8) {
             SecureField(saved ? "••••••••" : provider.apiKeyPlaceholder, text: $key)
                 .accessibilityLabel("API Key")
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
-            Button("Save") { write(key.trimmingCharacters(in: .whitespacesAndNewlines)) }
-                .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            if saved {
-                Button("Delete", role: .destructive) { confirm = true }
-                    .confirmationDialog("Delete", isPresented: $confirm) {
-                        Button("Delete", role: .destructive) { write(nil) }
-                    } message: { Text("All models from this provider share one API key.") }
+                .appField()
+            HStack {
+                if saved {
+                    AppStatusTag(text: String(localized: "Saved"), systemImage: "checkmark.circle.fill")
+                }
+                Spacer()
+                if saved {
+                    Button("Delete", role: .destructive) { confirm = true }
+                        .confirmationDialog("Delete", isPresented: $confirm) {
+                            Button("Delete", role: .destructive) { write(nil) }
+                        } message: { Text("All models from this provider share one API key.") }
+                }
+                Button("Save") { write(key.trimmingCharacters(in: .whitespacesAndNewlines)) }
+                    .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
-        }.buttonStyle(.borderless)
-        if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
-        Text("All models from this provider share one API key.").font(.footnote).foregroundStyle(.secondary)
+            .buttonStyle(SettingsPillButtonStyle())
+            if failed { SettingsNotice(text: Text("Couldn't save this change. Try again."), color: .red) }
+            Text("All models from this provider share one API key.").font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 6)
     }
     private func write(_ value: String?) {
         failed = !Settings.setAPIKey(value, for: provider)
@@ -482,75 +523,106 @@ private struct ModelOptions: View {
     @FocusState private var customInstructionsFocused: Bool
 
     var body: some View {
-        Section {
-            DisclosureGroup(isExpanded: $advanced) {
-                SettingsHelpRow(String(localized: "Request Timeout"), help: .requestTimeout, readsNameAloud: true) { _ in
-                    requestTimeoutInput
-                    Text("sec")
-                }
-                SettingsHelpRow(String(localized: "Gemini request timeout"), help: .geminiTimeout) { title in
-                    Picker(title, selection: $geminiTimeoutSeconds) {
-                        Text("System default").tag(0)
-                        ForEach([120, 180, 300, 600], id: \.self) { seconds in
-                            Text(verbatim: Duration.seconds(seconds).formatted(.units(allowed: [.minutes]))).tag(seconds)
-                        }
-                    }
-                }
-                Picker("OpenRouter Reasoning Effort", selection: $openRouterReasoningEffort) {
-                    ForEach(OpenRouterReasoningEffort.allCases) { effort in
-                        Text(effort.title).tag(effort)
-                    }
-                }
-                Text("Applies to all OpenRouter requests. Supported levels vary by model. Higher effort may take longer and cost more. Auto keeps the model default; incomplete responses retry with Low.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                SettingsHelpRow(
-                    String(localized: "Max Response Tokens"), systemImage: "text.append", help: .maxTokens, readsNameAloud: true
-                ) { _ in
-                    maxResponseTokensInput
-                }
-            } label: {
-                Label("Advanced Settings", systemImage: "slider.horizontal.3")
+        SettingsDisclosure(isExpanded: $advanced) {
+            SettingsHelpRow(
+                String(localized: "Request Timeout"), systemImage: "timer", help: .requestTimeout, readsNameAloud: true
+            ) { _ in
+                requestTimeoutInput
+                Text("sec")
             }
-            .id(SettingsTarget.advanced)
+            geminiTimeoutRow
+            SettingsMenu(
+                title: "OpenRouter Reasoning Effort", value: openRouterReasoningEffort.title,
+                selection: $openRouterReasoningEffort
+            ) {
+                AIProviderBrandIcon(provider: .openrouter)
+            } options: {
+                ForEach(OpenRouterReasoningEffort.allCases) { effort in
+                    Text(effort.title).tag(effort)
+                }
+            }
+            .listRowSeparator(.hidden, edges: .bottom)
+            Text("Applies to all OpenRouter requests. Supported levels vary by model. Higher effort may take longer and cost more. Auto keeps the model default; incomplete responses retry with Low.")
+                .settingsDetail()
+            SettingsHelpRow(
+                String(localized: "Max Response Tokens"), systemImage: "text.append", help: .maxTokens, readsNameAloud: true
+            ) { _ in
+                maxResponseTokensInput
+            }
+        } title: {
+            SettingsLabel("Advanced Settings", systemImage: "slider.horizontal.3")
         }
-        .listRowBackground(AppColors.appCard)
-        Section {
-            DisclosureGroup(isExpanded: $instructions) {
-                TextField(
-                    "I live in Germany, assume European portion sizes. I'm on a bodybuilding cut.",
-                    text: $customAIInstructions,
-                    axis: .vertical
-                )
-                .lineLimit(3...6)
-                .autocorrectionDisabled(false)
-                .focused($customInstructionsFocused)
+        .id(SettingsTarget.advanced)
+        SettingsDisclosure(isExpanded: $instructions) {
+            TextField(
+                "I live in Germany, assume European portion sizes. I'm on a bodybuilding cut.",
+                text: $customAIInstructions,
+                axis: .vertical
+            )
+            .lineLimit(3...6)
+            .autocorrectionDisabled(false)
+            .focused($customInstructionsFocused)
+            .appField()
+            .padding(.vertical, 6)
+            .listRowSeparator(.hidden, edges: .bottom)
 
-                Button {
-                    AIProviderSettings.userContext = customAIInstructions
-                    let canonical = AIProviderSettings.userContext
-                    customAIInstructions = canonical
-                    savedAIInstructions = canonical
-                    customInstructionsFocused = false
-                } label: {
-                    HStack {
-                        Spacer()
-                        Label("Save", systemImage: "checkmark.circle.fill")
-                            .font(.system(.body, design: .rounded, weight: .semibold))
-                            .foregroundStyle(customAIInstructions == savedAIInstructions ? .secondary : AppColors.calorie)
-                        Spacer()
+            Button {
+                AIProviderSettings.userContext = customAIInstructions
+                let canonical = AIProviderSettings.userContext
+                customAIInstructions = canonical
+                savedAIInstructions = canonical
+                customInstructionsFocused = false
+            } label: {
+                Label("Save", systemImage: "checkmark.circle.fill")
+                    .labelStyle(.titleAndIcon)
+            }
+            .buttonStyle(AppSecondaryButtonStyle())
+            .padding(.vertical, 4)
+            .disabled(customAIInstructions == savedAIInstructions)
+            .listRowSeparator(.hidden)
+            Text("Optional context sent with every AI request — region, diet, athletic goals, anything you'd otherwise repeat each time. Leave empty to disable.")
+                .font(.footnote).foregroundStyle(.secondary)
+        } title: {
+            SettingsLabel("Custom AI Instructions", systemImage: "text.alignleft")
+        }
+        .id(SettingsTarget.instructions)
+    }
+
+    /// The name and value don't fit beside each other, so the value has its own line, as in the row below.
+    private var geminiTimeoutRow: some View {
+        let title = String(localized: "Gemini request timeout")
+        let value = Text(verbatim: geminiTimeoutName(geminiTimeoutSeconds))
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                SettingsLabel(Text(verbatim: title), systemImage: "clock")
+                    .accessibilityHidden(true)
+                SettingsHelpButton(title: title, help: .geminiTimeout)
+            }
+            Menu {
+                Picker(title, selection: $geminiTimeoutSeconds) {
+                    ForEach([0, 120, 180, 300, 600], id: \.self) { seconds in
+                        Text(verbatim: geminiTimeoutName(seconds)).tag(seconds)
                     }
                 }
-                .disabled(customAIInstructions == savedAIInstructions)
-                Text("Optional context sent with every AI request — region, diet, athletic goals, anything you'd otherwise repeat each time. Leave empty to disable.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                .pickerStyle(.inline)
+                .labelsHidden()
             } label: {
-                Label("Custom AI Instructions", systemImage: "text.alignleft")
+                SettingsMenuValue(text: value)
+                    .font(.body)
+                    .contentShape(Rectangle().inset(by: -10))
             }
-            .id(SettingsTarget.instructions)
+            .tint(.secondary)
+            .accessibilityLabel(Text(verbatim: title))
+            .accessibilityValue(value)
+            .settingsDetail()
         }
-        .listRowBackground(AppColors.appCard)
     }
+
+    private func geminiTimeoutName(_ seconds: Int) -> String {
+        seconds == 0 ? String(localized: "System default")
+            : Duration.seconds(seconds).formatted(.units(allowed: [.minutes]))
+    }
+
     private var requestTimeoutInput: some View {
         EndEditingDecimalTextField(
             text: $requestTimeoutSecondsText,

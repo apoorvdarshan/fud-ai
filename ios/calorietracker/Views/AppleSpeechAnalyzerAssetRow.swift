@@ -10,7 +10,12 @@ struct AppleSpeechAnalyzerAssetRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             if installedLanguage == language {
-                Label("Apple speech language is ready", systemImage: "checkmark.circle")
+                Label {
+                    Text("Apple speech language is ready")
+                } icon: {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                }
             } else {
                 Button {
                     let requested = language
@@ -35,7 +40,7 @@ struct AppleSpeechAnalyzerAssetRow: View {
                 ProgressView("Downloading Apple speech language…")
             }
             if let message {
-                Text(message).font(.caption).foregroundStyle(.secondary)
+                Text(message).settingsDetail()
             }
         }
         .task(id: language) {

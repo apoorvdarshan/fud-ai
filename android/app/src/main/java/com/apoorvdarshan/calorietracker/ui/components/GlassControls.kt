@@ -23,6 +23,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -229,7 +230,8 @@ fun <T> GlassSegmentedControl(
                     )
                 }
             }
-            .selectableGroup()
+            .selectableGroup(),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         options.forEach { option ->
             val isSelected = option == selected
@@ -251,7 +253,10 @@ fun <T> GlassSegmentedControl(
                 } else {
                     Text(
                         label(option),
-                        fontSize = 13.sp,
+                        // A long word gets smaller before it is cut.
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = minOf(with(LocalDensity.current) { 10.dp.toSp() }.value, 13f).sp, maxFontSize = 13.sp, stepSize = 0.5.sp
+                        ),
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

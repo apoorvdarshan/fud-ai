@@ -84,7 +84,8 @@ class CompactFlashLayoutTest {
         val bounds = compose.onNodeWithTag("dialog.bounds").getUnclippedBoundsInRoot()
         val cancel = compose.onNodeWithText(dismiss).assertIsDisplayed().getUnclippedBoundsInRoot()
         val save = compose.onNodeWithText(primary).assertIsDisplayed().getUnclippedBoundsInRoot()
-        assertTrue(cancel.bottom <= save.top)
+        // Stacked, the main action is on top, as on iPhone.
+        assertTrue(save.bottom <= cancel.top)
         for (action in listOf(cancel, save)) {
             assertTrue(action.bottom - action.top >= 47.dp)
             assertTrue(action.left >= bounds.left && action.right <= bounds.right)

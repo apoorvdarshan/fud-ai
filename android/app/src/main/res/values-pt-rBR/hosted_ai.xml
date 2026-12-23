@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">Opcional: deixe as chaves de IA com a gente</string>
     <string name="hosted_upsell_body">O Fud AI é grátis com suas próprias chaves de API (BYOK) — e sempre será. Se lidar com chaves parece confuso, os planos Plus e Pro rodam a IA para você, sem chaves para gerenciar. Totalmente opcional: nada muda a menos que você troque.</string>
     <string name="hosted_upsell_cta">Ver planos Plus e Pro</string>
-    <string name="hosted_upsell_keep">Manter BYOK (grátis)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">O Fud AI executa a IA para você, sem configurar chave de API. Você pode mudar para sua própria chave quando quiser em Ajustes.</string>

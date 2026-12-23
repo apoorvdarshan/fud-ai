@@ -7,14 +7,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -28,6 +27,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -38,9 +38,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.mediumDateFormatter
 import java.time.Instant
@@ -86,43 +86,27 @@ internal fun CustomRangeBar(range: CustomProgressRange, onEdit: () -> Unit) {
     val context = LocalContext.current
     val label = remember(range) { formatProgressPeriod(context, range.start, range.end) }
     val description = stringResource(R.string.progress_range_custom)
-    FudGlassSurface(
-        modifier = Modifier.fillMaxWidth(),
-        cornerRadius = 14.dp,
-        padding = 0.dp
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(AppLayout.FieldCorner))
+            .clickable(role = Role.Button, onClick = onEdit)
+            // Read as "Custom range, <dates>": the dates alone do not say what they are.
+            .semantics { contentDescription = description }
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
     ) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clickable(role = Role.Button, onClick = onEdit)
-                // Read as "Custom range, <dates>": the dates alone do not say what they are.
-                .semantics { contentDescription = description }
-                .heightIn(min = 48.dp)
-                .padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Icon(
-                Icons.Filled.DateRange,
-                contentDescription = null,
-                tint = AppColors.Calorie,
-                modifier = Modifier.size(20.dp)
-            )
-            Text(
-                label,
-                modifier = Modifier.weight(1f),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Icon(
-                Icons.Filled.Edit,
-                contentDescription = null,
-                tint = AppColors.Calorie,
-                modifier = Modifier.size(18.dp)
-            )
-        }
+        Text(
+            label,
+            modifier = Modifier.weight(1f, fill = false),
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Icon(Icons.Filled.Edit, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -148,13 +132,9 @@ internal fun CustomRangeDialog(
 
     FudGlassDialog(onDismissRequest = onDismiss) {
         Text(stringResource(R.string.progress_range_custom), fontSize = 21.sp, fontWeight = FontWeight.Bold)
-        CustomRangeDateRow(stringResource(R.string.export_from), start.format(dayFormatter)) { pickingStart = true }
-        CustomRangeDateRow(stringResource(R.string.export_to), end.format(dayFormatter)) { pickingStart = false }
-        Text(
-            stringResource(R.string.progress_range_custom_note),
-            fontSize = 13.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
-        )
+        ProgressDateRow(stringResource(R.string.export_from), start.format(dayFormatter)) { pickingStart = true }
+        ProgressDateRow(stringResource(R.string.export_to), end.format(dayFormatter)) { pickingStart = false }
+        ProgressNote(stringResource(R.string.progress_range_custom_note))
         FudGlassDialogActions(
             primaryText = stringResource(R.string.action_done),
             onPrimary = { onConfirm(CustomProgressRange(start, end)) },
@@ -177,20 +157,6 @@ internal fun CustomRangeDialog(
                 onDismiss = { pickingStart = null }
             )
         }
-    }
-}
-
-@Composable
-private fun CustomRangeDateRow(label: String, value: String, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(label, fontSize = 17.sp, modifier = Modifier.weight(1f))
-        Text(value, fontSize = 17.sp, color = AppColors.Calorie, fontWeight = FontWeight.Medium)
     }
 }
 

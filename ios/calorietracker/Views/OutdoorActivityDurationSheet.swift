@@ -45,36 +45,28 @@ struct OutdoorActivityDurationSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
+                // Tight enough for the half-height sheet to show the Log button too.
+                VStack(alignment: .leading, spacing: 16) {
                     // Chosen before the duration because the presets log immediately.
-                    Text("Effort")
-                        .font(.system(.title3, design: .rounded, weight: .semibold))
-
-                    Picker("Effort", selection: $intensity) {
-                        ForEach(StrengthWorkoutIntensity.allCases) { option in
-                            Text(option.localizedTitle).tag(option)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .disabled(isSubmitting)
-
-                    Text("How long?")
-                        .font(.system(.title3, design: .rounded, weight: .semibold))
-
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                        ForEach(OutdoorActivitySettings.durationPresets, id: \.self) { minutes in
-                            Button {
-                                submit(minutes)
-                            } label: {
-                                Text("\(minutes) min")
-                                    .font(.system(.headline, design: .rounded, weight: .semibold))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 14)
-                                    .foregroundStyle(AppColors.calorie)
-                                    .background(AppColors.calorie.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+                    VStack(alignment: .leading, spacing: 8) {
+                        AppSectionTitle(String(localized: "Effort"))
+                        Picker("Effort", selection: $intensity) {
+                            ForEach(StrengthWorkoutIntensity.allCases) { option in
+                                Text(option.localizedTitle).tag(option)
                             }
-                            .buttonStyle(.plain)
-                            .disabled(isSubmitting)
+                        }
+                        .pickerStyle(.segmented)
+                        .disabled(isSubmitting)
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        AppSectionTitle(String(localized: "How long?"))
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible())], spacing: 8) {
+                            ForEach(OutdoorActivitySettings.durationPresets, id: \.self) { minutes in
+                                Button("\(minutes) min") { submit(minutes) }
+                                    .buttonStyle(AppSecondaryButtonStyle())
+                                    .disabled(isSubmitting)
+                            }
                         }
                     }
 
@@ -88,24 +80,20 @@ struct OutdoorActivityDurationSheet: View {
                         Text("min")
                             .foregroundStyle(.secondary)
                     }
-                    .padding()
-                    .background(AppColors.appCard)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .font(.system(.body, design: .rounded))
+                    .appCard()
 
                     Button {
                         guard let selectedMinutes else { return }
                         submit(selectedMinutes)
                     } label: {
                         Label("Log \(activity.title)", systemImage: activity.systemImage)
-                            .font(.system(.headline, design: .rounded, weight: .semibold))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .foregroundStyle(.white)
-                            .background(AppColors.calorie, in: RoundedRectangle(cornerRadius: 14))
                     }
+                    .buttonStyle(AppPrimaryButtonStyle(isBusy: isSubmitting))
                     .disabled(selectedMinutes == nil || isSubmitting)
                 }
-                .padding(20)
+                .padding(.horizontal, AppLayout.sideMargin)
+                .padding(.vertical, 8)
             }
             .background(AppColors.appBackground)
             .navigationTitle(activity.title)

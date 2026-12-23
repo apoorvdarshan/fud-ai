@@ -21,6 +21,15 @@ private struct SettingsKeyboardDismissalModifier: ViewModifier {
     }
 }
 
+/// A settings page is compared by what it shows, except the update pages, which follow their parent.
+/// Without that, the stack can rebuild a page while it opens one of its links, which gives the link a new
+/// destination and makes the stack rebuild the page again, and Settings hangs.
+extension ProfileView: Equatable {
+    static func == (lhs: ProfileView, rhs: ProfileView) -> Bool {
+        lhs.settingsCategory == rhs.settingsCategory && lhs.target == rhs.target
+    }
+}
+
 struct ProfileView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(ChatStore.self) private var chatStore
@@ -182,6 +191,16 @@ struct ProfileView: View {
             : String(localized: "\(value) lbs/wk", comment: "Weight change per week, short.")
     }
 
+    private func weeklyChangeLabel(_ kilograms: Double) -> String {
+        let change = weeklyChangeDisplay(kilograms)
+        return switch kilograms {
+        case 0.25: String(localized: "Slow (\(change))")
+        case 0.5: String(localized: "Moderate (\(change))")
+        case 1.0: String(localized: "Fast (\(change))")
+        default: change
+        }
+    }
+
     var body: some View {
         Group {
             if let settingsCategory {
@@ -251,8 +270,13 @@ struct ProfileView: View {
             } else if category == .voiceAssistant {
                 VoiceAssistantSettingsView(target: target).readableWidth().background(AppColors.appBackground)
             } else {
-                ProfileView(updateState: $updateState, unreadUpdate: unreadUpdate,
-                            refreshUpdateState: refreshUpdateState, settingsCategory: category, target: target)
+                let page = ProfileView(updateState: $updateState, unreadUpdate: unreadUpdate,
+                                       refreshUpdateState: refreshUpdateState, settingsCategory: category, target: target)
+                if category.aboutCategory == nil {
+                    page.equatable()
+                } else {
+                    page
+                }
             }
         }
     }
@@ -269,20 +293,10 @@ struct ProfileView: View {
                 // Section 1: Personal Info
                 if settingsCategory == .personalInfo {
                 Section {
-                    Picker(selection: profileBinding.gender) {
-                        Text("Male").tag(Gender.male)
-                        Text("Female").tag(Gender.female)
-                        if profile.gender == .other { Text("Not set").tag(Gender.other) }
-                    } label: {
-                        Label {
-                            Text("Sex")
-                        } icon: {
-                            Image(systemName: profile.gender.icon)
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .tint(.secondary)
+                    SettingsMenuRow(
+                        title: String(localized: "Sex"), systemImage: profile.gender.icon, selection: profileBinding.gender,
+                        options: profile.gender == .other ? Gender.allCases : Gender.choices, label: \.displayName
+                    )
                     .onChange(of: profile.gender) { _, _ in saveProfile() }
 
                     ProfileInfoRow(icon: "birthday.cake", label: "Birthday", value: birthdayDisplay) {
@@ -293,7 +307,7 @@ struct ProfileView: View {
                         activeSheet = .editHeight
                     }
 
-                    ProfileInfoRow(icon: "scalemass", label: "Weight", value: weightDisplay) {
+                    ProfileInfoRow(icon: "scalemass", label: "Weight", value: weightDisplay, color: AppColors.body) {
                         activeSheet = .editWeight
                     }
 
@@ -301,6 +315,7 @@ struct ProfileView: View {
                         icon: "percent",
                         label: "Body Fat",
                         value: profile.bodyFatPercentage?.formatted(.percent.precision(.fractionLength(0...1))) ?? String(localized: "Not set"),
+                        color: AppColors.body,
                         help: .bodyFat
                     ) {
                         activeSheet = .editBodyFat
@@ -315,6 +330,7 @@ struct ProfileView: View {
                             icon: "target",
                             label: "Goal Body Fat",
                             value: profile.goalBodyFatPercentage?.formatted(.percent.precision(.fractionLength(0...1))) ?? String(localized: "Not set"),
+                            color: AppColors.body,
                             help: .goalBodyFat
                         ) {
                             activeSheet = .editGoalBodyFat
@@ -329,34 +345,19 @@ struct ProfileView: View {
                     NavigationLink {
                         BodyMeasurementsDetailView(gender: profile.gender, heightCm: profile.heightCm)
                     } label: {
-                        Label {
-                            HStack {
-                                Text("Body Measurements")
-                                Spacer()
-                                Text(bodyMeasurementsRowValue)
-                                    .foregroundStyle(.secondary)
-                            }
-                        } icon: {
-                            Image(systemName: "ruler")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "Body Measurements"), systemImage: "ruler", color: AppColors.body,
+                            value: bodyMeasurementsRowValue
+                        )
                     }
                     let allergenSummary = profile.configuredAllergenSensitivities.joined(separator: ", ")
                     NavigationLink {
                         allergenSettings
                     } label: {
-                        Label {
-                            HStack {
-                                Text("Allergen sensitivities")
-                                Spacer()
-                                Text(allergenSummary.isEmpty ? String(localized: "Not set") : allergenSummary)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
-                        } icon: {
-                            Image(systemName: "exclamationmark.triangle")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "Allergen sensitivities"), systemImage: "exclamationmark.triangle", color: AppColors.warning,
+                            value: allergenSummary.isEmpty ? String(localized: "Not set") : allergenSummary
+                        )
                     }
                 }
                 .listRowBackground(AppColors.appCard)
@@ -366,20 +367,10 @@ struct ProfileView: View {
                 // separate card below so this section stays easy to scan.
                 if settingsCategory == .goalsNutrition {
                 Section {
-                    Picker(selection: profileBinding.goal) {
-                        ForEach(WeightGoal.allCases, id: \.self) { goal in
-                            Text(goal.displayName).tag(goal)
-                        }
-                    } label: {
-                        Label {
-                            Text("Weight Goal")
-                        } icon: {
-                            Image(systemName: profile.goal.icon)
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .tint(.secondary)
+                    SettingsMenuRow(
+                        title: String(localized: "Weight Goal"), systemImage: profile.goal.icon,
+                        selection: profileBinding.goal, options: WeightGoal.allCases, label: \.displayName
+                    )
                     .onChange(of: profile.goal) { _, newValue in
                         if newValue == .maintain {
                             profile.weeklyChangeKg = nil
@@ -402,30 +393,22 @@ struct ProfileView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
-                        SettingsHelpRow(
-                            String(localized: "Activity Level"), systemImage: profile.activityLevel.icon, help: .activityLevel
-                        ) { title in
-                            Picker(title, selection: profileBinding.activityLevel) {
-                                ForEach(ActivityLevel.allCases, id: \.self) { level in
-                                    Text(level.displayName).tag(level)
-                                }
-                            }
-                            .pickerStyle(.menu)
-                            .tint(.secondary)
-                        }
+                        SettingsMenuRow(
+                            title: String(localized: "Activity Level"), systemImage: profile.activityLevel.icon,
+                            color: AppColors.energyBurn, selection: profileBinding.activityLevel,
+                            options: ActivityLevel.allCases, label: { $0.displayName }, help: .activityLevel
+                        )
 
-                        Group {
+                        VStack(alignment: .leading, spacing: 2) {
                             Text(profile.activityLevel.subtitle)
                             Text("Count all your exercise, not just steps.")
                         }
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.secondary)
-                        .padding(.leading, 34)
+                        .settingsDetail()
                     }
                     .onChange(of: profile.activityLevel) { _, _ in saveProfile() }
 
                     SettingsHelpRow(
-                        String(localized: "I work out outside Fud AI"), systemImage: "figure.pool.swim", help: .trainsOutsideApp
+                        String(localized: "I work out outside Fud AI"), systemImage: "figure.pool.swim", color: AppColors.energyBurn, help: .trainsOutsideApp
                     ) { title in
                         Toggle(title, isOn: Binding(
                             get: { profile.trainsOutsideApp },
@@ -436,25 +419,20 @@ struct ProfileView: View {
                     }
 
                     if profile.goal != .maintain {
-                        SettingsHelpRow(
-                            String(localized: "Weekly Change"), systemImage: "gauge.with.dots.needle.33percent", help: .weeklyChange
-                        ) { title in
-                            Picker(title, selection: Binding(
+                        SettingsMenuRow(
+                            title: String(localized: "Weekly Change"), systemImage: "gauge.with.dots.needle.33percent", color: AppColors.body,
+                            selection: Binding(
                                 get: { profile.weeklyChangeKg ?? 0.5 },
                                 set: { profile.weeklyChangeKg = $0; saveProfile() }
-                            )) {
-                                Text("Slow (\(weeklyChangeDisplay(0.25)))").tag(0.25)
-                                Text("Moderate (\(weeklyChangeDisplay(0.5)))").tag(0.5)
-                                Text("Fast (\(weeklyChangeDisplay(1.0)))").tag(1.0)
-                            }
-                            .pickerStyle(.menu)
-                            .tint(.secondary)
-                        }
+                            ),
+                            options: [0.25, 0.5, 1.0], label: { weeklyChangeLabel($0) }, shortLabel: { weeklyChangeDisplay($0) }, help: .weeklyChange
+                        )
 
                         ProfileInfoRow(
                             icon: "flag.checkered",
                             label: "Goal Weight",
                             value: goalWeightDisplay,
+                            color: AppColors.body,
                             help: .goalWeight
                         ) {
                             activeSheet = .editGoalWeight
@@ -476,7 +454,7 @@ struct ProfileView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 2) {
-                        SettingsHelpRow(String(localized: "Energy Burn"), systemImage: "flame", help: .energyBurn) { title in
+                        SettingsHelpRow(String(localized: "Energy Burn"), systemImage: "flame", color: AppColors.energyBurn, help: .energyBurn) { title in
                             Toggle(title, isOn: $energyBurnEnabled)
                                 .tint(AppColors.calorie)
                                 .disabled(isRecalculatingGoals)
@@ -486,9 +464,7 @@ struct ProfileView: View {
                         }
                         if !healthKitEnabled {
                             Text("Needs Apple Health")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .padding(.leading, 34)
+                                .settingsDetail()
                         }
                     }
 
@@ -515,17 +491,10 @@ struct ProfileView: View {
                     NavigationLink {
                         OptionalNutrientGoalsSettingsView(profile: profile)
                     } label: {
-                        Label {
-                            HStack {
-                                Text("Other Nutrients")
-                                Spacer()
-                                Text("Sugar, Fiber, Sodium")
-                                    .foregroundStyle(.secondary)
-                            }
-                        } icon: {
-                            Image(systemName: "list.bullet.clipboard")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "Other Nutrients"), systemImage: "list.bullet.clipboard",
+                            value: String(localized: "Sugar, Fiber, Sodium")
+                        )
                     }
 
                     Button {
@@ -541,7 +510,7 @@ struct ProfileView: View {
                                     // Soft nudge: a goal input changed since the last recalc. A CTA
                                     // on the row's right edge, not a wrapped line below it.
                                     Text("Tap to update")
-                                        .font(.caption)
+                                        .font(.footnote.weight(.semibold))
                                         .foregroundStyle(AppColors.calorie)
                                 }
                             }
@@ -560,12 +529,7 @@ struct ProfileView: View {
                     Button {
                         showCalculationMethods = true
                     } label: {
-                        Label {
-                            Text("Calculation Methods")
-                        } icon: {
-                            Image(systemName: "book")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsLabel("Calculation Methods", systemImage: "book")
                     }
                     .tint(.primary)
                 } header: {
@@ -585,41 +549,25 @@ struct ProfileView: View {
                             .accessibilityIdentifier("settings.haptics")
                     }
                     FudCameraSettingsRows()
-                    Picker(selection: $appearanceMode) {
-                        Text("System").tag("system")
-                        Text("Light").tag("light")
-                        Text("Dark").tag("dark")
-                        Text("Dark gray").tag("darkGray")
-                    } label: {
-                        Label {
-                            Text("Appearance")
-                        } icon: {
-                            Image(systemName: "circle.lefthalf.filled")
-                                .foregroundStyle(AppColors.calorie)
+                    SettingsMenuRow(
+                        title: String(localized: "Appearance"), systemImage: "circle.lefthalf.filled",
+                        selection: $appearanceMode, options: ["system", "light", "dark", "darkGray"]
+                    ) { mode in
+                        switch mode {
+                        case "light": String(localized: "Light")
+                        case "dark": String(localized: "Dark")
+                        case "darkGray": String(localized: "Dark gray")
+                        default: String(localized: "System")
                         }
                     }
-                    .pickerStyle(.menu)
-                    .tint(.secondary)
 
-                    Picker(selection: $appThemeColorRaw) {
-                        ForEach(AppThemeColor.allCases) { themeColor in
-                            Label {
-                                Text(themeColor.displayName)
-                            } icon: {
-                                Image(uiImage: themeColor.menuSwatchImage)
-                            }
-                            .tag(themeColor.rawValue)
-                        }
-                    } label: {
-                        Label {
-                            Text("Theme Color")
-                        } icon: {
-                            Image(systemName: "paintpalette.fill")
-                                .foregroundStyle(AppColors.calorie)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .tint(.secondary)
+                    SettingsMenuRow(
+                        title: String(localized: "Theme Color"), systemImage: "paintpalette.fill",
+                        selection: Binding(
+                            get: { AppThemeColor.color(for: appThemeColorRaw) }, set: { appThemeColorRaw = $0.rawValue }
+                        ),
+                        options: AppThemeColor.allCases, label: { $0.displayName }, image: { $0.menuSwatchImage }
+                    )
                 }
                 .listRowBackground(AppColors.appCard)
                 Section {
@@ -630,47 +578,30 @@ struct ProfileView: View {
 
                     VStack(alignment: .leading, spacing: 2) {
                         HStack {
-                            Label {
-                                Text("Save to Photos")
-                            } icon: {
-                                Image(systemName: "square.and.arrow.down")
-                                    .foregroundStyle(AppColors.calorie)
-                            }
+                            SettingsLabel("Save to Photos", systemImage: "square.and.arrow.down")
                             Spacer()
                             Toggle("Save to Photos", isOn: $saveMealPhotosToGallery)
                                 .labelsHidden()
                                 .tint(AppColors.calorie)
                         }
                         Text("Also save meal photos to your gallery when logging")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .padding(.leading, 32)
+                            .settingsDetail()
                     }
 
                 }
                 .listRowBackground(AppColors.appCard)
                 .id(SettingsTarget.logging)
                 Section {
-                    SettingsHelpRow(String(localized: "Week Starts On"), systemImage: "calendar", help: .weekStart) { title in
-                        Picker(title, selection: $weekStartsOnMonday) {
-                            Text("Sunday").tag(false)
-                            Text("Monday").tag(true)
-                        }
-                        .pickerStyle(.menu)
-                        .tint(.secondary)
-                    }
+                    SettingsMenuRow(
+                        title: String(localized: "Week Starts On"), systemImage: "calendar", selection: $weekStartsOnMonday,
+                        options: [false, true],
+                        label: { $0 ? String(localized: "Monday") : String(localized: "Sunday") }, help: .weekStart
+                    )
 
-                    SettingsHelpRow(String(localized: "Energy Unit"), systemImage: "flame", help: .energyUnit) { title in
-                        Picker(title, selection: $energyUnit) {
-                            ForEach(EnergyUnit.allCases) { unit in
-                                Text(unit.title).tag(unit)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(.secondary)
-                        .accessibilityIdentifier("settings.energyUnit")
-                        .accessibilityValue(Text(energyUnit.title))
-                    }
+                    SettingsMenuRow(
+                        title: String(localized: "Energy Unit"), systemImage: "flame", selection: $energyUnit,
+                        options: EnergyUnit.allCases, label: { $0.title }, help: .energyUnit, identifier: "settings.energyUnit"
+                    )
                     .onChange(of: energyUnit) { _, _ in
                         // Widgets, the Watch and the scheduled daily summary render
                         // calorie text ahead of time, so refresh them in the new unit.
@@ -685,28 +616,16 @@ struct ProfileView: View {
                     HealthInsightsSettingsRows()
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Picker(selection: Binding(
-                            get: { mealShareLinkStyle ?? .defaultStyle },
-                            set: { mealShareLinkStyle = $0 }
-                        )) {
-                            ForEach(MealShareLinkStyle.allCases) { style in
-                                Text(style.title).tag(style)
-                            }
-                        } label: {
-                            Label {
-                                Text("Share Links")
-                            } icon: {
-                                Image(systemName: "link")
-                                    .foregroundStyle(AppColors.calorie)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(.secondary)
-                        .accessibilityIdentifier("settings.mealShareLinkStyle")
+                        SettingsMenuRow(
+                            title: String(localized: "Share Links"), systemImage: "link",
+                            selection: Binding(
+                                get: { mealShareLinkStyle ?? .defaultStyle },
+                                set: { mealShareLinkStyle = $0 }
+                            ),
+                            options: MealShareLinkStyle.allCases, label: { $0.title }, identifier: "settings.mealShareLinkStyle"
+                        )
                         Text((mealShareLinkStyle ?? .defaultStyle).detail)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .padding(.leading, 32)
+                            .settingsDetail()
                     }
 
                 }
@@ -716,69 +635,37 @@ struct ProfileView: View {
                     NavigationLink {
                         QuickActionsSettingsView()
                     } label: {
-                        Label {
-                            HStack {
-                                Text("Quick Actions")
-                                Spacer()
-                                Text("Customize")
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
-                        } icon: {
-                            Image(systemName: "bolt.fill")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "Quick Actions"), systemImage: "bolt.fill",
+                            value: String(localized: "Customize")
+                        )
                     }
 
                     NavigationLink {
                         AddMenuSettingsView()
                     } label: {
-                        Label {
-                            HStack {
-                                Text("+ Menu")
-                                Spacer()
-                                Text("Customize")
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
-                        } icon: {
-                            Image(systemName: "plus.circle.fill")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "+ Menu"), systemImage: "plus.circle.fill",
+                            value: String(localized: "Customize")
+                        )
                     }
 
                     NavigationLink {
                         ProductInfoSettingsView()
                     } label: {
-                        Label {
-                            HStack {
-                                Text("Product Information")
-                                Spacer()
-                                Text("Customize")
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
-                        } icon: {
-                            Image(systemName: "barcode")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "Product Information"), systemImage: "barcode",
+                            value: String(localized: "Customize")
+                        )
                     }
 
                     NavigationLink {
                         TabBarSettingsView()
                     } label: {
-                        Label {
-                            HStack {
-                                Text("Tab Bar")
-                                Spacer()
-                                Text("Customize")
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
-                        } icon: {
-                            Image(systemName: "dock.rectangle")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "Tab Bar"), systemImage: "dock.rectangle",
+                            value: String(localized: "Customize")
+                        )
                     }
                     .accessibilityIdentifier("settings.tabBar")
 
@@ -793,27 +680,22 @@ struct ProfileView: View {
                     if WrappedSeason.isInSeason(.now, calendar: .current) {
                         WrappedSettingsToggle()
                     }
-
+                }
+                .listRowBackground(AppColors.appCard)
+                Section {
                     NavigationLink {
                         MealTimeSettingsView()
                     } label: {
-                        Label {
-                            HStack {
-                                Text("Meal Times")
-                                Spacer()
-                                Text("Customize")
-                                    .foregroundStyle(.secondary)
-                            }
-                        } icon: {
-                            Image(systemName: "clock")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "Meal Times"), systemImage: "clock", color: AppColors.food,
+                            value: String(localized: "Customize")
+                        )
                     }
 
                 }
                 .listRowBackground(AppColors.appCard)
                 Section {
-                    SettingsHelpRow(String(localized: "Water Tracking"), systemImage: "drop.fill", help: .waterTracking) { title in
+                    SettingsHelpRow(String(localized: "Water Tracking"), systemImage: "drop.fill", color: AppColors.water, help: .waterTracking) { title in
                         Toggle(title, isOn: $waterTrackingEnabled)
                             .accessibilityIdentifier("settings.water.enabled")
                             .tint(AppColors.calorie)
@@ -833,38 +715,18 @@ struct ProfileView: View {
                         Button {
                             showWaterGoalPicker = true
                         } label: {
-                            HStack {
-                                Label {
-                                    Text("Daily Water Goal")
-                                } icon: {
-                                    Image(systemName: "target")
-                                        .foregroundStyle(AppColors.calorie)
-                                }
-                                .foregroundStyle(.primary)
-                                Spacer()
-                                Text(waterUnit.formatted(milliliters: waterDailyGoal))
-                                    .foregroundStyle(.secondary)
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(.tertiary)
-                            }
+                            SettingsValueRow(
+                                title: String(localized: "Daily Water Goal"), systemImage: "target", color: AppColors.water,
+                                value: waterUnit.formatted(milliliters: waterDailyGoal), showsChevron: true
+                            )
                         }
                         .buttonStyle(.plain)
 
-                        Picker(selection: $waterUnitRaw) {
-                            ForEach(WaterUnit.allCases) { unit in
-                                Text("\(unit.title) (\(unit.symbol))").tag(unit.rawValue)
-                            }
-                        } label: {
-                            Label {
-                                Text("Water Unit")
-                            } icon: {
-                                Image(systemName: "ruler")
-                                    .foregroundStyle(AppColors.calorie)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(.secondary)
+                        SettingsMenuRow(
+                            title: String(localized: "Water Unit"), systemImage: "ruler", color: AppColors.water,
+                            selection: Binding(get: { waterUnit }, set: { waterUnitRaw = $0.rawValue }),
+                            options: WaterUnit.allCases, label: { "\($0.title) (\($0.symbol))" }
+                        )
                         .onChange(of: waterUnitRaw) { _, _ in
                             WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
                         }
@@ -872,21 +734,10 @@ struct ProfileView: View {
                         NavigationLink {
                             WaterQuickAddSettingsView(unit: waterUnit)
                         } label: {
-                            Label {
-                                HStack {
-                                    Text("Quick Add Amounts")
-                                    Spacer()
-                                    Text(WaterQuickAddPresets.summary(
-                                        WaterQuickAddPresets.decode(waterQuickAddPresetsRaw),
-                                        unit: waterUnit
-                                    ))
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                                }
-                            } icon: {
-                                Image(systemName: "drop.circle")
-                                    .foregroundStyle(AppColors.calorie)
-                            }
+                            SettingsValueRow(
+                                title: String(localized: "Quick Add Amounts"), systemImage: "drop.circle", color: AppColors.water,
+                                value: WaterQuickAddPresets.summary(WaterQuickAddPresets.decode(waterQuickAddPresetsRaw), unit: waterUnit)
+                            )
                         }
                         .accessibilityIdentifier("settings.water.quickAdd")
                     }
@@ -894,7 +745,7 @@ struct ProfileView: View {
                 .listRowBackground(AppColors.appCard)
                 .id(SettingsTarget.water)
                 Section {
-                    SettingsHelpRow(String(localized: "Fasting Tracking"), systemImage: "timer", help: .fastingTracking) { title in
+                    SettingsHelpRow(String(localized: "Fasting Tracking"), systemImage: "timer", color: AppColors.fasting, help: .fastingTracking) { title in
                         Toggle(title, isOn: $fastingTrackingEnabled)
                             .tint(AppColors.calorie)
                             .onChange(of: fastingTrackingEnabled) { _, isEnabled in
@@ -912,21 +763,10 @@ struct ProfileView: View {
                         Button {
                             showFastingGoalPicker = true
                         } label: {
-                            HStack {
-                                Label {
-                                    Text("Default Fasting Goal")
-                                } icon: {
-                                    Image(systemName: "target")
-                                        .foregroundStyle(AppColors.calorie)
-                                }
-                                .foregroundStyle(.primary)
-                                Spacer()
-                                Text(FastingDurationFormatter.goal(minutes: fastingDefaultGoalMinutes))
-                                    .foregroundStyle(.secondary)
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(.tertiary)
-                            }
+                            SettingsValueRow(
+                                title: String(localized: "Default Fasting Goal"), systemImage: "target", color: AppColors.fasting,
+                                value: FastingDurationFormatter.goal(minutes: fastingDefaultGoalMinutes), showsChevron: true
+                            )
                         }
                         .buttonStyle(.plain)
                     }
@@ -961,7 +801,7 @@ struct ProfileView: View {
                             Text("Apple Health")
                         } icon: {
                             Image(systemName: "heart.fill")
-                                .foregroundStyle(.pink)
+                                .foregroundStyle(AppColors.body)
                         }
                         Spacer()
                         Toggle("", isOn: $healthKitEnabled)
@@ -983,7 +823,7 @@ struct ProfileView: View {
                                 Text("Write Water to Apple Health")
                             } icon: {
                                 Image(systemName: "drop.fill")
-                                    .foregroundStyle(.blue)
+                                    .foregroundStyle(AppColors.water)
                             }
                         }
                         .onChange(of: waterHealthSyncEnabled) { _, enabled in
@@ -1003,19 +843,19 @@ struct ProfileView: View {
                 CloudBackupSettingsSection()
 
                 Section {
-                    // Export Food Diary
+                    // No button style on these rows: the list then reacts to a tap anywhere on them, not only on the name.
                     HStack(spacing: 8) {
                         Button {
                             showExportDiary = true
                         } label: {
                             Label {
                                 Text("Export Food Diary")
+                                    .foregroundStyle(Color.primary)
                             } icon: {
                                 Image(systemName: "square.and.arrow.up")
                                     .foregroundStyle(AppColors.calorie)
                             }
                         }
-                        .buttonStyle(.plain)
                         SettingsHelpButton(title: String(localized: "Export Food Diary"), help: .exportDiary)
                     }
 
@@ -1025,12 +865,12 @@ struct ProfileView: View {
                         } label: {
                             Label {
                                 Text("Import Food Diary")
+                                    .foregroundStyle(Color.primary)
                             } icon: {
                                 Image(systemName: "square.and.arrow.down")
                                     .foregroundStyle(AppColors.calorie)
                             }
                         }
-                        .buttonStyle(.plain)
                         SettingsHelpButton(title: String(localized: "Import Food Diary"), help: .importDiary)
                     }
 
@@ -1048,27 +888,15 @@ struct ProfileView: View {
                     Button(role: .destructive) {
                         showClearFoodLogConfirmation = true
                     } label: {
-                        Label {
-                            Text("Clear Food Log")
-                        } icon: {
-                            Image(systemName: "fork.knife")
-                        }
-                        .foregroundStyle(.orange)
+                        Label("Clear Food Log", systemImage: "fork.knife")
                     }
-                    .buttonStyle(.plain)
 
                     // Delete All Data — always visible
                     Button(role: .destructive) {
                         showDeleteConfirmation = true
                     } label: {
-                        Label {
-                            Text("Delete All Data")
-                        } icon: {
-                            Image(systemName: "trash")
-                        }
-                        .foregroundStyle(.red)
+                        Label("Delete All Data", systemImage: "trash")
                     }
-                    .buttonStyle(.plain)
                 }
                 .listRowBackground(AppColors.appCard)
 
@@ -1096,9 +924,8 @@ struct ProfileView: View {
                     )
                 }
             }
-            .scrollContentBackground(.hidden)
+            .settingsList()
             .modifier(SettingsKeyboardDismissalModifier())
-            .background(AppColors.appBackground)
             .sheet(isPresented: $showExportDiary) {
                 ExportDiaryView()
             }
@@ -1111,44 +938,17 @@ struct ProfileView: View {
             .sheet(item: $activeSheet) { sheet in
                 switch sheet {
                 case .editBirthday:
-                    NavigationStack {
-                        VStack(spacing: 20) {
-                            Text("Birthday")
-                                .font(.system(.title2, design: .rounded, weight: .bold))
-
-                            DatePicker(
-                                "Birthday",
-                                selection: profileBinding.birthday,
-                                in: ...Date.now,
-                                displayedComponents: .date
-                            )
-                            .datePickerStyle(.wheel)
-                            .labelsHidden()
-
-                            Button {
-                                saveProfile()
-                                activeSheet = nil
-                            } label: {
-                                Text("Save")
-                                    .font(.system(.headline, design: .rounded, weight: .semibold))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 14)
-                                    .background(
-                                        LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                                    )
-                                    .foregroundStyle(.white)
-                                    .clipShape(RoundedRectangle(cornerRadius: 14))
-                            }
-                            .padding(.horizontal, 24)
-
-                            Spacer()
-                        }
-                        .padding(.top, 24)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button("Cancel") { activeSheet = nil }
-                            }
-                        }
+                    WheelSheet(title: String(localized: "Birthday")) {
+                        saveProfile()
+                    } wheel: {
+                        DatePicker(
+                            "Birthday",
+                            selection: profileBinding.birthday,
+                            in: ...Date.now,
+                            displayedComponents: .date
+                        )
+                        .datePickerStyle(.wheel)
+                        .labelsHidden()
                     }
                     .presentationDetents([.medium])
 
@@ -1200,6 +1000,7 @@ struct ProfileView: View {
 
                 case .editGoalWeight:
                     WeightPickerSheet(
+                        title: LocalizedDisplayText.text("Goal Weight"),
                         currentWeightKg: profile.goalWeightKg ?? profile.weightKg
                     ) { newGoalWeight in
                         // Validate against current goal direction.
@@ -1389,19 +1190,14 @@ struct ProfileView: View {
                 activeSheet = sheet
             }
         } label: {
-            HStack(spacing: 12) {
-                Image(systemName: icon)
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 22)
-                Text(LocalizedDisplayText.text(label))
-                    .foregroundStyle(.primary)
-                Spacer()
-                Text(valueText)
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                SettingsValueRow(title: LocalizedDisplayText.text(label), systemImage: icon, value: valueText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: locked ? "lock.fill" : "lock.open")
                     .font(.footnote)
                     .foregroundStyle(locked ? AppColors.calorie : .secondary)
                     .opacity(adaptiveGoalsEnabled ? 0.3 : 1)
+                    .frame(width: 18)
                     .accessibilityLabel(locked ? "Locked" : "Unlocked")
             }
         }

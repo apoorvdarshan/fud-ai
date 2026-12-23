@@ -1,6 +1,16 @@
 package com.apoorvdarshan.calorietracker.ui.coach
 
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
 import com.apoorvdarshan.calorietracker.ui.components.GlassTint
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.ScrollEdge
 import com.apoorvdarshan.calorietracker.ui.components.glassBackdrop
 import com.apoorvdarshan.calorietracker.ui.components.liquidGlass
@@ -15,14 +25,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -70,17 +75,13 @@ import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -106,7 +107,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
@@ -159,8 +159,8 @@ import kotlinx.coroutines.withContext
  * Layout (top to bottom):
  *   - TopAppBar with "Coach" title + reset icon (disabled when empty)
  *   - empty state OR message list (weight 1f)
- *   - horizontal scrolling promptChips (always visible)
- *   - capsule input bar with gradient send button
+ *   - horizontal scrolling promptChips (with a conversation)
+ *   - the message bar
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -257,8 +257,7 @@ fun CoachScreen(container: AppContainer) {
         topBar = {
             Box {
             ScrollEdge(backdrop, Modifier.matchParentSize())
-            // iOS Coach: centered "Coach" title, with a small circular dark
-            // chip on the right wrapping a counterclockwise arrow reset icon.
+            // iOS Coach: centered "Coach" title, with the round reset button on the right.
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.coach_title), fontWeight = FontWeight.SemiBold) },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.Transparent),
@@ -358,7 +357,6 @@ fun CoachScreen(container: AppContainer) {
                 )
             }
 
-            // input bar — capsule with gradient send button
             InputBar(
                 value = input,
                 onValueChange = { input = it },
@@ -419,71 +417,38 @@ private fun EmptyState(
         modifier = modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 32.dp)
-            .padding(top = topInset + 54.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Top
+            .padding(horizontal = AppLayout.SideMargin)
+            .padding(top = topInset + 48.dp, bottom = AppLayout.SectionSpacing),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(
-            Modifier
-                .size(92.dp)
-                .shadow(
-                    elevation = 14.dp,
-                    shape = CircleShape,
-                    ambientColor = AppColors.Calorie.copy(alpha = 0.18f),
-                    spotColor = AppColors.Calorie.copy(alpha = 0.18f)
-                )
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
-                .border(
-                    0.8.dp,
-                    Brush.linearGradient(
-                        listOf(Color.White.copy(alpha = 0.35f), Color.White.copy(alpha = 0.05f))
-                    ),
-                    CircleShape
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                Icons.Filled.Forum,
-                contentDescription = null,
-                modifier = Modifier.size(38.dp),
-                tint = AppColors.Calorie
-            )
-        }
-        Spacer(Modifier.height(18.dp))
+        AppIconTile(Icons.Filled.Forum, size = 56.dp)
+        Spacer(Modifier.height(14.dp))
         Text(
             stringResource(R.string.coach_empty_title),
             fontSize = 22.sp,
-            fontWeight = FontWeight.SemiBold
+            lineHeight = 28.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         Text(
             stringResource(R.string.coach_empty_subtitle),
             fontSize = 15.sp,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.65f),
             textAlign = TextAlign.Center,
             lineHeight = 21.sp,
-            modifier = Modifier.padding(horizontal = 8.dp)
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
-        Spacer(Modifier.height(26.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            prompts.take(4).chunked(2).forEach { rowPrompts ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.Top
-                ) {
-                    rowPrompts.forEach { prompt ->
-                        EmptyPromptCard(
-                            text = prompt.label,
-                            enabled = enabled,
-                            onTap = { onPromptTap(prompt.resourceId) },
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    if (rowPrompts.size == 1) Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(AppLayout.SectionSpacing))
+        AppCard(padding = PaddingValues(vertical = 4.dp)) {
+            prompts.take(4).forEachIndexed { index, prompt ->
+                if (index > 0) {
+                    HorizontalDivider(
+                        Modifier.padding(horizontal = AppLayout.CardPadding),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+                    )
                 }
+                EmptyPromptRow(prompt.label, enabled) { onPromptTap(prompt.resourceId) }
             }
         }
     }
@@ -492,43 +457,25 @@ private fun EmptyState(
 private data class ResolvedPrompt(val resourceId: Int, val label: String)
 
 @Composable
-private fun EmptyPromptCard(
-    text: String,
-    enabled: Boolean,
-    onTap: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        onClick = onTap,
-        enabled = enabled,
-        modifier = modifier.heightIn(min = 70.dp),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
-        border = BorderStroke(0.6.dp, AppColors.Calorie.copy(alpha = 0.18f))
+private fun EmptyPromptRow(text: String, enabled: Boolean, onTap: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled, role = Role.Button, onClick = onTap)
+            .heightIn(min = 52.dp)
+            .padding(horizontal = AppLayout.CardPadding, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier
-                .background(AppColors.Calorie.copy(alpha = 0.045f))
-                .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
-            verticalAlignment = Alignment.Top
-        ) {
-            Icon(
-                Icons.Filled.NorthEast,
-                contentDescription = null,
-                tint = AppColors.Calorie,
-                modifier = Modifier.size(13.dp)
-            )
-            Text(
-                text,
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
-                lineHeight = 18.sp,
-                maxLines = 3
-            )
-        }
+        Text(
+            text,
+            modifier = Modifier.weight(1f),
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 17.sp,
+            lineHeight = 22.sp,
+            fontWeight = FontWeight.Medium
+        )
+        Icon(Icons.Filled.NorthEast, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -550,7 +497,7 @@ private fun MessageList(
         modifier = modifier.fillMaxWidth().testTag("coach.messages"),
         reverseLayout = true,
         contentPadding = PaddingValues(top = topInset + 8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.Bottom)
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Bottom)
     ) {
         // Keep the viewport attached to the bottom when content arrives there,
         // without interrupting someone reading older messages.
@@ -568,16 +515,12 @@ private fun MessageList(
                     Spacer(Modifier.width(8.dp))
                     Box(
                         Modifier
-                            .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp))
-                            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
-                            .border(
-                                0.5.dp,
-                                Color.White.copy(alpha = 0.15f),
-                                RoundedCornerShape(topStart = 8.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp)
-                            )
-                            .padding(horizontal = 14.dp, vertical = 12.dp)
+                            .clip(bubbleShape(isUser = false))
+                            .background(MaterialTheme.colorScheme.surface)
+                            .heightIn(min = 44.dp)
+                            .padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.Center
                     ) { TypingIndicator() }
-                    Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -586,23 +529,27 @@ private fun MessageList(
             item("error") {
                 Row(
                     Modifier
+                        .padding(horizontal = AppLayout.SideMargin)
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.88f))
-                        .background(Color(0xFFD32F2F).copy(alpha = 0.06f))
-                        .border(0.6.dp, Color(0xFFD32F2F).copy(alpha = 0.25f), RoundedCornerShape(14.dp))
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        .clip(RoundedCornerShape(AppLayout.CardCorner))
+                        .background(MaterialTheme.colorScheme.surface)
+                        .padding(14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         Icons.Filled.Warning,
                         contentDescription = null,
-                        tint = Color(0xFFD32F2F),
-                        modifier = Modifier.size(15.dp)
+                        tint = Color(0xFFFF3B30),
+                        modifier = Modifier.size(18.dp)
                     )
-                    Text(error, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Color(0xFFD32F2F))
+                    Text(
+                        error,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
                 }
             }
         }
@@ -646,15 +593,13 @@ private fun TypingIndicator() {
                 label = "typingAlpha"
             )
             // iOS uses `.opacity(phase == i ? 1 : 0.3)` which dims the *whole* dot.
-            // Use Modifier.alpha so the gradient fades uniformly instead of getting
-            // a white overlay (the previous attempt actually brightened inactive dots).
             Box(
                 Modifier
                     .size(7.dp)
                     .scale(scale)
                     .alpha(alpha)
                     .clip(CircleShape)
-                    .background(AppColors.CalorieGradient)
+                    .background(AppColors.Calorie)
             )
         }
     }
@@ -690,12 +635,12 @@ private fun MessageBubble(
                     )
                 }
             }
-            Spacer(Modifier.width(48.dp))
+            Spacer(Modifier.width(20.dp))
         } else if (!isUser) {
             AssistantBadge()
             Spacer(Modifier.width(8.dp))
-            Bubble(content = msg.content, isUser = false)
-            Spacer(Modifier.width(48.dp))
+            Bubble(content = msg.content, isUser = false, modifier = Modifier.weight(1f, fill = false))
+            Spacer(Modifier.width(20.dp))
         } else {
             Spacer(Modifier.width(48.dp))
             Bubble(content = msg.content, isUser = true, attachmentImageBase64 = msg.attachmentImageBase64)
@@ -703,26 +648,8 @@ private fun MessageBubble(
     }
 }
 
-/** 26dp glassy disc with gradient sparkles icon. Verbatim port of `assistantBadge`. */
 @Composable
-private fun AssistantBadge() {
-    Box(
-        Modifier
-            .padding(top = 8.dp)
-            .size(28.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
-            .border(0.5.dp, Color.White.copy(alpha = 0.18f), CircleShape),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.Filled.AutoAwesome,
-            contentDescription = null,
-            modifier = Modifier.size(11.dp),
-            tint = AppColors.Calorie
-        )
-    }
-}
+private fun AssistantBadge() = AppIconTile(Icons.Filled.AutoAwesome, Modifier.padding(top = 8.dp), size = 28.dp)
 
 /**
  * A workout change Coach proposed. Nothing is saved until the user taps Add; once resolved the
@@ -735,37 +662,30 @@ private fun ProposalCard(
     onAdd: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val shape = RoundedCornerShape(16.dp)
     val onSurface = MaterialTheme.colorScheme.onSurface
     val isCustom = proposal.kind == CoachExerciseProposal.Kind.CUSTOM_EXERCISE
-    Column(
-        modifier = Modifier
-            .widthIn(max = 320.dp)
-            .fillMaxWidth()
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.88f))
-            .background(AppColors.Calorie.copy(alpha = 0.045f))
-            .border(0.6.dp, AppColors.Calorie.copy(alpha = 0.18f), shape)
-            .padding(14.dp),
+    AppCard(
+        modifier = Modifier.widthIn(max = BUBBLE_MAX_WIDTH),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppIconTile(
                 if (isCustom) Icons.Filled.FitnessCenter else Icons.Filled.EventAvailable,
-                contentDescription = null,
-                tint = AppColors.Calorie,
-                modifier = Modifier.size(14.dp)
+                color = AppMeaning.EnergyBurn
             )
-            Text(
-                stringResource(if (isCustom) R.string.coach_proposal_custom_title else R.string.coach_proposal_add_title),
-                color = AppColors.Calorie,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    stringResource(if (isCustom) R.string.coach_proposal_custom_title else R.string.coach_proposal_add_title),
+                    color = onSurface.copy(alpha = 0.65f),
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp
+                )
+                Text(proposal.name, color = onSurface, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold)
+            }
         }
-        Text(proposal.name, color = onSurface, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-        proposalDetails(proposal).forEach { line ->
-            Text(line, color = onSurface.copy(alpha = 0.65f), fontSize = 13.sp, lineHeight = 18.sp)
+        val details = proposalDetails(proposal)
+        if (details.isNotEmpty()) {
+            Text(details.joinToString(" · "), color = onSurface.copy(alpha = 0.65f), fontSize = 13.sp, lineHeight = 18.sp)
         }
         if (proposal.instructions.isNotEmpty()) {
             Text(
@@ -777,7 +697,7 @@ private fun ProposalCard(
                 overflow = TextOverflow.Ellipsis
             )
         }
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(2.dp))
         when (proposal.status) {
             CoachExerciseProposal.Status.PENDING -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 // TalkBack hears which exercise each card's button acts on, not just "Add".
@@ -786,42 +706,39 @@ private fun ProposalCard(
                     proposal.name
                 )
                 val dismissDescription = stringResource(R.string.coach_proposal_dismiss_description, proposal.name)
-                Button(
-                    onClick = onAdd,
-                    enabled = !busy,
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.Calorie, contentColor = Color.White),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 44.dp)
-                        .semantics { contentDescription = addDescription }
-                ) { Text(stringResource(R.string.coach_proposal_add), fontWeight = FontWeight.SemiBold) }
-                OutlinedButton(
-                    onClick = onDismiss,
-                    enabled = !busy,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 44.dp)
-                        .semantics { contentDescription = dismissDescription }
-                ) { Text(stringResource(R.string.coach_proposal_dismiss), fontWeight = FontWeight.SemiBold) }
+                AppPrimaryButton(
+                    stringResource(R.string.coach_proposal_add),
+                    onAdd,
+                    Modifier.weight(1f).semantics { contentDescription = addDescription },
+                    enabled = !busy
+                )
+                AppSecondaryButton(
+                    stringResource(R.string.coach_proposal_dismiss),
+                    onDismiss,
+                    Modifier.weight(1f).semantics { contentDescription = dismissDescription },
+                    enabled = !busy
+                )
             }
             CoachExerciseProposal.Status.ADDED -> ProposalOutcome(
                 icon = Icons.Filled.CheckCircle,
                 text = stringResource(R.string.coach_proposal_added),
-                color = Color(0xFF34C759)
+                tint = AppMeaning.Food,
+                color = onSurface
             )
             CoachExerciseProposal.Status.DISMISSED -> ProposalOutcome(
                 icon = Icons.Filled.Close,
                 text = stringResource(R.string.coach_proposal_dismissed),
-                color = onSurface.copy(alpha = 0.6f)
+                tint = onSurface.copy(alpha = 0.65f),
+                color = onSurface.copy(alpha = 0.65f)
             )
         }
     }
 }
 
 @Composable
-private fun ProposalOutcome(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, color: Color) {
+private fun ProposalOutcome(icon: ImageVector, text: String, tint: Color, color: Color) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
         Text(text, color = color, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
     }
 }
@@ -855,60 +772,29 @@ private fun proposalDetails(proposal: CoachExerciseProposal): List<String> {
     return lines
 }
 
-@Composable
-private fun Bubble(content: String, isUser: Boolean, attachmentImageBase64: String? = null) {
-    val shape = RoundedCornerShape(
-        topStart = if (isUser) 20.dp else 8.dp,
-        topEnd = if (isUser) 8.dp else 20.dp,
-        bottomEnd = 20.dp,
-        bottomStart = 20.dp
-    )
-    val borderBrush = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (isUser) 0.45f else 0.22f),
-            Color.White.copy(alpha = if (isUser) 0.05f else 0.04f)
-        )
-    )
-    val shadowElevation = if (isUser) 9.dp else 5.dp
-    val shadowColor = if (isUser) AppColors.Calorie.copy(alpha = 0.18f) else Color.Black.copy(alpha = 0.08f)
+/** 18 corners like a card, with a tight one next to whoever is speaking. */
+private fun bubbleShape(isUser: Boolean) = RoundedCornerShape(
+    topStart = if (isUser) AppLayout.CardCorner else 6.dp,
+    topEnd = if (isUser) 6.dp else AppLayout.CardCorner,
+    bottomEnd = AppLayout.CardCorner,
+    bottomStart = AppLayout.CardCorner
+)
 
+private val BUBBLE_MAX_WIDTH = 480.dp
+
+@Composable
+private fun Bubble(
+    content: String,
+    isUser: Boolean,
+    modifier: Modifier = Modifier,
+    attachmentImageBase64: String? = null
+) {
     Box(
-        modifier = Modifier
-            .widthIn(max = 320.dp)
-            .shadow(
-                elevation = shadowElevation,
-                shape = shape,
-                ambientColor = shadowColor,
-                spotColor = shadowColor
-            )
-            .clip(shape)
-            .then(
-                if (isUser) {
-                    Modifier.background(AppColors.CalorieGradient)
-                } else {
-                    Modifier
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
-                        .background(AppColors.Calorie.copy(alpha = 0.035f))
-                }
-            )
-            .border(0.7.dp, borderBrush, shape)
+        modifier
+            .widthIn(max = BUBBLE_MAX_WIDTH)
+            .clip(bubbleShape(isUser))
+            .background(if (isUser) AppColors.Calorie else MaterialTheme.colorScheme.surface)
     ) {
-        if (isUser) {
-            // Top white highlight — fakes SwiftUI .blendMode(.plusLighter).
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(28.dp)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                Color.White.copy(alpha = 0.35f),
-                                Color.Transparent
-                            )
-                        )
-                    )
-            )
-        }
         Column(Modifier.padding(horizontal = 16.dp, vertical = 11.dp)) {
             attachmentImageBase64?.let { encoded ->
                 val bitmap by produceState<Bitmap?>(initialValue = null, encoded) {
@@ -927,7 +813,7 @@ private fun Bubble(content: String, isUser: Boolean, attachmentImageBase64: Stri
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(150.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(AppLayout.FieldCorner))
                     )
                     Spacer(Modifier.height(8.dp))
                 }
@@ -937,7 +823,7 @@ private fun Bubble(content: String, isUser: Boolean, attachmentImageBase64: Stri
                 Text(
                     content,
                     fontSize = 17.sp,
-                    color = Color.White,
+                    color = AppColors.OnCalorie,
                     lineHeight = 22.sp,
                     style = TextStyle(fontWeight = FontWeight.Normal)
                 )
@@ -949,79 +835,48 @@ private fun Bubble(content: String, isUser: Boolean, attachmentImageBase64: Stri
     }
 }
 
-/**
- * Horizontal scrolling chips. Verbatim port of `promptChips`.
- *   ScrollView(.horizontal) HStack spacing 8
- *     Capsule (ultraThinMaterial + Calorie 0.10 fill + Calorie 0.35->0.10 stroke)
- *     padding 14h × 9v, footnote rounded medium, calorie text
- */
+/** Suggestions beside the conversation, in one row that scrolls. */
 @Composable
 private fun PromptChipRow(chips: List<ResolvedPrompt>, enabled: Boolean, onTap: (Int) -> Unit) {
     if (chips.isEmpty()) return
     LazyRow(
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+        contentPadding = PaddingValues(horizontal = AppLayout.SideMargin),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        item(key = "prompt-sparkle") {
-            Box(
-                modifier = Modifier.width(32.dp).height(44.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(AppColors.Calorie.copy(alpha = 0.08f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.Filled.AutoAwesome,
-                        contentDescription = null,
-                        tint = AppColors.Calorie,
-                        modifier = Modifier.size(13.dp)
-                    )
-                }
-            }
-        }
         items(chips) { chip -> PromptChip(chip, enabled, onTap) }
     }
 }
 
+/** Looks like an [com.apoorvdarshan.calorietracker.ui.components.AppChip], but it is a button, not a choice. */
 @Composable
 private fun PromptChip(prompt: ResolvedPrompt, enabled: Boolean, onTap: (Int) -> Unit) {
-    val shape = RoundedCornerShape(20.dp)
-    val strokeBrush = Brush.linearGradient(
-        listOf(
-            AppColors.Calorie.copy(alpha = 0.35f),
-            AppColors.Calorie.copy(alpha = 0.10f)
-        )
-    )
     Box(
         Modifier
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
-            .background(AppColors.Calorie.copy(alpha = 0.10f))
-            .border(0.6.dp, strokeBrush, shape)
-            .clickable(enabled = enabled) { onTap(prompt.resourceId) }
-            .heightIn(min = 44.dp)
-            .padding(horizontal = 14.dp),
+            .heightIn(min = 48.dp)
+            .clip(CircleShape)
+            .clickable(enabled = enabled, role = Role.Button) { onTap(prompt.resourceId) },
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            prompt.label,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Medium,
-            color = AppColors.Calorie
-        )
+        Box(
+            Modifier
+                .heightIn(min = 40.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .padding(horizontal = 14.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                prompt.label,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.5f)
+            )
+        }
     }
 }
 
-/**
- * Capsule input bar. Verbatim port of `inputBar`.
- *   capsule containing TextField + 34dp gradient send button
- *   ultraThinMaterial fill + glassy stroke + drop shadow
- *   send: arrow.up icon, 16sp bold, white-on-gradient when canSend, gray otherwise
- */
+/** One card-coloured bar: photo and camera, the message, then the microphone or Send. */
 @Composable
 private fun InputBar(
     value: String,
@@ -1037,11 +892,12 @@ private fun InputBar(
     val canSend = !sending && (value.trim().isNotEmpty() || attachedImageBytes != null)
     Column(
         modifier = Modifier
-            .padding(horizontal = 12.dp)
+            .padding(horizontal = AppLayout.SideMargin)
             .padding(top = 4.dp, bottom = 10.dp)
             .fillMaxWidth()
-            .liquidGlass(null, 24.dp, GlassTint.control())
-            .padding(start = 4.dp, end = 5.dp, top = 4.dp, bottom = 4.dp),
+            .clip(RoundedCornerShape(26.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .padding(horizontal = 4.dp, vertical = 2.dp),
     ) {
         attachedImageBytes?.let { bytes ->
             val previewBitmap by produceState<Bitmap?>(initialValue = null, bytes) {
@@ -1052,9 +908,9 @@ private fun InputBar(
             previewBitmap?.let { attachmentBitmap ->
                 Box(
                     modifier = Modifier
-                        .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 4.dp)
+                        .padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 4.dp)
                         .size(width = 88.dp, height = 70.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(AppLayout.FieldCorner))
                 ) {
                     Image(
                         bitmap = attachmentBitmap.asImageBitmap(),
@@ -1079,7 +935,7 @@ private fun InputBar(
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             if (voice.phase != VoicePhase.Idle) {
                 // Recording: the media pill + text field are replaced by the live
@@ -1106,12 +962,12 @@ private fun InputBar(
                     maxLines = 5,
                     modifier = Modifier.weight(1f).testTag("coach.input"),
                     decorationBox = { innerTextField ->
-                        Box(Modifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 8.dp)) {
+                        Box(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)) {
                             if (value.isEmpty()) {
                                 Text(
                                     stringResource(R.string.coach_input_placeholder),
                                     fontSize = 17.sp,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
+                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                                 )
                             }
                             innerTextField()
@@ -1141,17 +997,14 @@ private fun CoachMediaActions(
     onPickImage: () -> Unit,
     onCaptureImage: () -> Unit
 ) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        CoachMediaActionButton(
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        CoachRoundButton(
             icon = Icons.Filled.PhotoLibrary,
             contentDescription = stringResource(R.string.cd_add_image),
             enabled = enabled,
             onClick = onPickImage
         )
-        CoachMediaActionButton(
+        CoachRoundButton(
             icon = Icons.Filled.CameraAlt,
             contentDescription = stringResource(R.string.cd_open_camera),
             enabled = enabled,
@@ -1160,81 +1013,45 @@ private fun CoachMediaActions(
     }
 }
 
+/** The round controls of the message bar: 40 dp in a 48 dp target. */
 @Composable
-private fun CoachMediaActionButton(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+internal fun CoachRoundButton(
+    icon: ImageVector,
     contentDescription: String,
-    enabled: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    tint: Color = AppColors.Calorie,
+    fill: Color = AppColors.Calorie.copy(alpha = 0.14f)
 ) {
+    val onSurface = MaterialTheme.colorScheme.onSurface
     Box(
-        modifier = Modifier
-            .size(40.dp)
+        Modifier
+            .size(48.dp)
             .clip(CircleShape)
-            .background(
-                if (enabled) AppColors.Calorie.copy(alpha = 0.11f)
-                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
-            )
-            .border(
-                0.7.dp,
-                Brush.linearGradient(
-                    listOf(
-                        Color.White.copy(alpha = if (enabled) 0.18f else 0.08f),
-                        AppColors.Calorie.copy(alpha = if (enabled) 0.2f else 0.06f)
-                    )
-                ),
-                CircleShape
-            )
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(4.dp)
+            .clip(CircleShape)
+            .background(if (enabled) fill else onSurface.copy(alpha = 0.06f)),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             icon,
             contentDescription = contentDescription,
-            tint = if (enabled) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.32f),
+            tint = if (enabled) tint else onSurface.copy(alpha = 0.38f),
             modifier = Modifier.size(18.dp)
         )
     }
 }
 
 @Composable
-private fun SendButton(canSend: Boolean, onClick: () -> Unit) {
-    val size: Dp = 40.dp
-    val shape = CircleShape
-    Box(
-        Modifier
-            .size(size)
-            .then(
-                if (canSend) {
-                    Modifier.shadow(
-                        elevation = 8.dp,
-                        shape = shape,
-                        ambientColor = AppColors.Calorie.copy(alpha = 0.35f),
-                        spotColor = AppColors.Calorie.copy(alpha = 0.35f)
-                    )
-                } else Modifier
-            )
-            .clip(shape)
-            .then(
-                if (canSend) Modifier.background(AppColors.CalorieGradient)
-                else Modifier.background(Color.Gray.copy(alpha = 0.35f))
-            )
-            .border(
-                0.6.dp,
-                Color.White.copy(alpha = if (canSend) 0.25f else 0.10f),
-                shape
-            )
-            .clickable(enabled = canSend, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.Filled.ArrowUpward,
-            contentDescription = stringResource(R.string.coach_send_a11y),
-            tint = Color.White,
-            modifier = Modifier.size(16.dp)
-        )
-    }
-}
+private fun SendButton(canSend: Boolean, onClick: () -> Unit) = CoachRoundButton(
+    icon = Icons.Filled.ArrowUpward,
+    contentDescription = stringResource(R.string.coach_send_a11y),
+    enabled = canSend,
+    onClick = onClick,
+    tint = AppColors.OnCalorie,
+    fill = AppColors.Calorie
+)
 
 private suspend fun resizedJpeg(bytes: ByteArray, maxDimension: Int, quality: Int): ByteArray? =
     withContext(Dispatchers.Default) {
@@ -1250,7 +1067,7 @@ private const val COACH_COMPOSER_PREVIEW_MAX_DIMENSION = 280
 
 // ── Markdown rendering for Coach replies ────────────────────────────────
 // Lightweight renderer for the formatting the Coach actually emits: #/##/### headings,
-// "- / * / 1." lists, ``` code fences ```, `inline code`, **bold**, *italic*, [links](url).
+// "- / * / • / 1." lists, ``` code fences ```, `inline code`, **bold**, *italic*, [links](url).
 // Block layout here; inline styling via AnnotatedString. No third-party dependency.
 
 private sealed class MdBlock {
@@ -1260,6 +1077,8 @@ private sealed class MdBlock {
     data class Code(val text: String) : MdBlock()
     data class Paragraph(val text: String) : MdBlock()
 }
+
+private val BULLETS = listOf("- ", "* ", "+ ", "• ")
 
 private fun parseMarkdownBlocks(raw: String): List<MdBlock> {
     val blocks = mutableListOf<MdBlock>()
@@ -1283,7 +1102,7 @@ private fun parseMarkdownBlocks(raw: String): List<MdBlock> {
                 blocks.add(MdBlock.Heading(level, trimmed.trimStart('#').trim()))
                 i++
             }
-            trimmed.startsWith("- ") || trimmed.startsWith("* ") || trimmed.startsWith("+ ") -> {
+            BULLETS.any(trimmed::startsWith) -> {
                 blocks.add(MdBlock.Bullet(trimmed.drop(2).trim())); i++
             }
             numberedItem(trimmed) != null -> {
@@ -1361,9 +1180,9 @@ private fun inlineMarkdown(text: String, linkColor: Color, codeBg: Color): Annot
 @Composable
 private fun MarkdownText(content: String, color: Color) {
     val linkColor = AppColors.Calorie
-    val codeBg = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
+    val codeBg = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
     val blocks = remember(content) { parseMarkdownBlocks(content) }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         blocks.forEach { block ->
             when (block) {
                 is MdBlock.Heading -> Text(
@@ -1374,7 +1193,7 @@ private fun MarkdownText(content: String, color: Color) {
                     lineHeight = 24.sp
                 )
                 is MdBlock.Bullet -> Row {
-                    Text("•", color = color, fontSize = 17.sp, lineHeight = 22.sp)
+                    Text("•", color = color.copy(alpha = 0.6f), fontSize = 17.sp, fontWeight = FontWeight.Bold, lineHeight = 22.sp)
                     Spacer(Modifier.width(8.dp))
                     Text(inlineMarkdown(block.text, linkColor, codeBg), color = color, fontSize = 17.sp, lineHeight = 22.sp)
                 }
@@ -1384,7 +1203,7 @@ private fun MarkdownText(content: String, color: Color) {
                     Text(inlineMarkdown(block.text, linkColor, codeBg), color = color, fontSize = 17.sp, lineHeight = 22.sp)
                 }
                 is MdBlock.Code -> Box(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(codeBg).padding(10.dp)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(AppLayout.FieldCorner)).background(codeBg).padding(10.dp)
                 ) {
                     Text(block.text, color = color, fontFamily = FontFamily.Monospace, fontSize = 14.sp, lineHeight = 20.sp)
                 }

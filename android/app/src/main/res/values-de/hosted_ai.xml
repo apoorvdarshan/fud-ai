@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">Optional: Wir kümmern uns um die KI-Schlüssel</string>
     <string name="hosted_upsell_body">Fud AI ist mit deinen eigenen API-Schlüsseln (BYOK) kostenlos — und bleibt es auch. Wenn dir das Jonglieren mit Schlüsseln zu kompliziert ist, betreiben die Plus- und Pro-Pläne die KI für dich, ganz ohne Schlüssel. Völlig optional — nichts ändert sich, solange du nicht wechselst.</string>
     <string name="hosted_upsell_cta">Plus- &amp; Pro-Pläne ansehen</string>
-    <string name="hosted_upsell_keep">BYOK behalten (kostenlos)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI führt die KI für dich aus, ohne dass du einen API-Schlüssel einrichten musst. In den Einstellungen kannst du jederzeit zu deinem eigenen Schlüssel wechseln.</string>

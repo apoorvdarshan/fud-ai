@@ -150,19 +150,20 @@ struct SettingsHub: View {
                             Button {
                                 open(match.category, match.target)
                             } label: {
-                                HStack {
-                                    Label {
-                                        VStack(alignment: .leading, spacing: 3) {
-                                            if !match.label.isEmpty { Text(verbatim: match.label) }
+                                HStack(spacing: 12) {
+                                    AppIconTile(match.category.systemImage, color: match.category.color, size: 32)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        if match.label.isEmpty {
+                                            Text(match.category.title).fontWeight(.medium)
+                                        } else {
+                                            Text(verbatim: match.label).fontWeight(.medium)
                                             Text(match.category.title)
-                                                .font(match.label.isEmpty ? .body : .subheadline)
-                                                .foregroundStyle(match.label.isEmpty ? .primary : .secondary)
+                                                .font(.footnote)
+                                                .foregroundStyle(.secondary)
                                         }
-                                    } icon: {
-                                        Image(systemName: match.category.systemImage).foregroundStyle(AppColors.calorie)
                                     }
                                     Spacer()
-                                    Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)
+                                    SettingsChevron()
                                 }
                                 .contentShape(.rect)
                             }
@@ -173,10 +174,8 @@ struct SettingsHub: View {
                 }
             }
         }
-        .contentMargins(.top, 12, for: .scrollContent)
+        .settingsList()
         .scrollDismissesKeyboard(.immediately)
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(AppColors.appBackground, for: .navigationBar)

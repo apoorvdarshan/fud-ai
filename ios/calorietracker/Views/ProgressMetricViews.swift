@@ -33,6 +33,13 @@ enum ProgressMetric: String, CaseIterable, Identifiable, Equatable {
         }
     }
 
+    var color: Color {
+        switch self {
+        case .weight, .bodyFat: AppColors.body
+        case .workouts, .steps: AppColors.energyBurn
+        }
+    }
+
     static func available(
         bodyFatAvailable: Bool,
         workoutBurnAvailable: Bool,
@@ -68,25 +75,16 @@ struct ProgressOverviewModeSelector: View {
                             .minimumScaleFactor(0.6)
                     }
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    .foregroundStyle(selection == mode ? Color.white : Color.secondary)
+                    .foregroundStyle(selection == mode ? AppColors.onCalorie : Color.secondary)
                     .padding(.horizontal, 6)
                     .frame(maxWidth: .infinity, minHeight: 44)
-                    .background {
-                        if selection == mode {
-                            Capsule().fill(
-                                LinearGradient(
-                                    colors: AppColors.calorieGradient,
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                        } else {
-                            Capsule().fill(Color.clear)
-                        }
-                    }
+                    .background(selection == mode ? AppColors.calorie : .clear, in: Capsule())
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .accessibilityShowsLargeContentViewer {
+                    Label(mode.title, systemImage: mode.icon)
+                }
                 .accessibilityLabel(mode.title)
                 .accessibilityIdentifier("progress.mode.\(mode.rawValue)")
                 .accessibilityAddTraits(selection == mode ? .isSelected : [])
@@ -94,9 +92,8 @@ struct ProgressOverviewModeSelector: View {
         }
         .padding(4)
         .background(AppColors.appCard, in: Capsule())
-        .overlay {
-            Capsule().stroke(AppColors.calorie.opacity(0.12), lineWidth: 0.75)
-        }
+        // Larger text would leave one letter of each word; holding one shows it large instead.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(WeeklyChallengeL10n.text("Progress view"))
     }
@@ -107,14 +104,27 @@ struct ProgressMetricSelector: View {
     @Binding var selection: ProgressMetric
 
     var body: some View {
-        Picker("Progress metric", selection: $selection) {
-            ForEach(metrics) { metric in
-                Text(metric.title).tag(metric)
+        // One choice is no choice: only Weight means there is nothing to switch.
+        Group {
+            if metrics.count > 1 {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 8) {
+                        ForEach(metrics) { metric in
+                            AppChip(
+                                title: metric.title,
+                                systemImage: metric.icon,
+                                color: metric.color,
+                                isSelected: selection == metric
+                            ) { selection = metric }
+                        }
+                    }
+                    .padding(.horizontal, AppLayout.sideMargin)
+                }
+                .scrollIndicators(.hidden)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Progress metric")
             }
         }
-        .pickerStyle(.segmented)
-        .tint(AppColors.calorie)
-        .accessibilityLabel("Progress metric")
         .onChange(of: metrics) { _, available in
             if !available.contains(selection), let first = available.first {
                 selection = first
@@ -179,7 +189,6 @@ struct WorkoutBurnChartSection: View {
     let sessions: [StrengthWorkoutSession]
     let dateRange: ClosedRange<Date>
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
     private var days: [WorkoutBurnDay] {
@@ -192,83 +201,37 @@ struct WorkoutBurnChartSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Calculated Workout Burn", systemImage: "flame.fill")
-                .font(.system(.headline, design: .rounded, weight: .semibold))
+            AppCardHeader(title: String(localized: "Calculated Workout Burn"))
 
             if days.isEmpty {
-                ProgressMetricEmptyState("No calculated workout burn in this range")
+                AppEmptyState(
+                    systemImage: "flame.fill",
+                    color: AppColors.energyBurn,
+                    title: String(localized: "No calculated workout burn in this range")
+                )
             } else {
-                workoutStatBadges
+                StatColumns([
+                    ("Total", energyUnit.format(kcal: total)),
+                    ("Average", energyUnit.format(kcal: average)),
+                    ("Latest", energyUnit.format(kcal: latest)),
+                    ("Days", days.count.formatted())
+                ])
 
                 Chart(days) { day in
                     BarMark(
                         x: .value("Date", day.date, unit: .day),
-                        y: .value("Calculated calories burned", energyUnit.displayValue(kcal: day.calories))
+                        y: .value("Calculated calories burned", energyUnit.displayValue(kcal: day.calories)),
+                        width: .ratio(0.62)
                     )
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: AppColors.calorieGradient,
-                            startPoint: .bottom,
-                            endPoint: .top
-                        )
-                    )
-                    .clipShape(.rect(cornerRadius: 4))
+                    .foregroundStyle(AppColors.energyBurn)
+                    .cornerRadius(4)
                 }
-                .chartXAxis {
-                    AxisMarks(values: .automatic(desiredCount: 5)) { _ in
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6, dash: [3, 4]))
-                            .foregroundStyle(Color.primary.opacity(0.11))
-                        AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                            .foregroundStyle(Color.secondary)
-                    }
-                }
-                .chartYAxis {
-                    AxisMarks(position: .trailing, values: .automatic(desiredCount: 5)) {
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6))
-                            .foregroundStyle(Color.primary.opacity(0.10))
-                        AxisValueLabel()
-                            .foregroundStyle(Color.secondary)
-                    }
-                }
-                .chartPlotStyle { plotArea in
-                    plotArea.background(
-                        AppColors.calorie.opacity(0.025),
-                        in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    )
-                }
-                .frame(height: 190)
+                .progressChartAxes(dates: days.map(\.date))
             }
 
-            Text("Only workout burns calculated in Fud AI are shown. Workouts without a burn estimate are not included.")
-                .font(.system(.caption2, design: .rounded))
-                .foregroundStyle(.secondary)
+            ProgressCardNote("Only workout burns calculated in Fud AI are shown. Workouts without a burn estimate are not included.")
         }
-        .padding()
-        .progressMetricCardStyle()
-    }
-
-    @ViewBuilder
-    private var workoutStatBadges: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            LazyVGrid(
-                columns: [GridItem(.flexible()), GridItem(.flexible())],
-                spacing: 8
-            ) {
-                workoutStatBadgeContent
-            }
-        } else {
-            HStack(spacing: 8) {
-                workoutStatBadgeContent
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var workoutStatBadgeContent: some View {
-        StatBadge(label: "Total", value: energyUnit.format(kcal: total))
-        StatBadge(label: "Average", value: energyUnit.format(kcal: average))
-        StatBadge(label: "Latest", value: energyUnit.format(kcal: latest))
-        StatBadge(label: "Days", value: days.count.formatted())
+        .appCard()
     }
 }
 
@@ -305,7 +268,6 @@ struct ImportedHealthWorkoutChartSection: View {
     let workouts: [ImportedHealthWorkout]
     let dateRange: ClosedRange<Date>
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
     private var days: [ImportedHealthWorkoutDay] {
@@ -323,83 +285,37 @@ struct ImportedHealthWorkoutChartSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Apple Health Workouts", systemImage: "applewatch")
-                .font(.system(.headline, design: .rounded, weight: .semibold))
+            AppCardHeader(title: String(localized: "Apple Health Workouts"))
 
             if days.isEmpty {
-                ProgressMetricEmptyState("No Apple Health workouts in this range")
+                AppEmptyState(
+                    systemImage: "applewatch",
+                    color: AppColors.energyBurn,
+                    title: String(localized: "No Apple Health workouts in this range")
+                )
             } else {
-                workoutStatBadges
+                StatColumns([
+                    ("Sessions", totalSessions.formatted()),
+                    ("Calories", energyUnit.format(kcal: totalCalories)),
+                    ("Average", energyUnit.format(kcal: averageCalories)),
+                    ("Days", days.count.formatted())
+                ])
 
                 Chart(days) { day in
                     BarMark(
                         x: .value("Date", day.date, unit: .day),
-                        y: .value("Sessions", day.sessionCount)
+                        y: .value("Sessions", day.sessionCount),
+                        width: .ratio(0.62)
                     )
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [AppColors.calorie.opacity(0.55), AppColors.calorie],
-                            startPoint: .bottom,
-                            endPoint: .top
-                        )
-                    )
-                    .clipShape(.rect(cornerRadius: 4))
+                    .foregroundStyle(AppColors.energyBurn)
+                    .cornerRadius(4)
                 }
-                .chartXAxis {
-                    AxisMarks(values: .automatic(desiredCount: 5)) { _ in
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6, dash: [3, 4]))
-                            .foregroundStyle(Color.primary.opacity(0.11))
-                        AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                            .foregroundStyle(Color.secondary)
-                    }
-                }
-                .chartYAxis {
-                    AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) {
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6))
-                            .foregroundStyle(Color.primary.opacity(0.10))
-                        AxisValueLabel()
-                            .foregroundStyle(Color.secondary)
-                    }
-                }
-                .chartPlotStyle { plotArea in
-                    plotArea.background(
-                        AppColors.calorie.opacity(0.025),
-                        in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    )
-                }
-                .frame(height: 190)
+                .progressChartAxes(dates: days.map(\.date))
             }
 
-            Text("Imported from Apple Health and Apple Watch. Read-only here — edit or delete them in the Health app. These sessions do not affect Energy Burn goals.")
-                .font(.system(.caption2, design: .rounded))
-                .foregroundStyle(.secondary)
+            ProgressCardNote("Imported from Apple Health and Apple Watch. Read-only here — edit or delete them in the Health app. These sessions do not affect Energy Burn goals.")
         }
-        .padding()
-        .progressMetricCardStyle()
-    }
-
-    @ViewBuilder
-    private var workoutStatBadges: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            LazyVGrid(
-                columns: [GridItem(.flexible()), GridItem(.flexible())],
-                spacing: 8
-            ) {
-                workoutStatBadgeContent
-            }
-        } else {
-            HStack(spacing: 8) {
-                workoutStatBadgeContent
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var workoutStatBadgeContent: some View {
-        StatBadge(label: "Sessions", value: totalSessions.formatted())
-        StatBadge(label: "Calories", value: energyUnit.format(kcal: totalCalories))
-        StatBadge(label: "Average", value: energyUnit.format(kcal: averageCalories))
-        StatBadge(label: "Days", value: days.count.formatted())
+        .appCard()
     }
 }
 
@@ -451,8 +367,6 @@ struct StepsChartSection: View {
     let days: [StepDay]?
     let dateRange: ClosedRange<Date>
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     private var showsWeeklyBars: Bool {
         let span = Calendar.current.dateComponents([.day], from: dateRange.lowerBound, to: dateRange.upperBound).day ?? 0
         return span + 1 > StepsAggregation.dailyBarLimit
@@ -460,19 +374,25 @@ struct StepsChartSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Steps", systemImage: "figure.walk")
-                .font(.system(.headline, design: .rounded, weight: .semibold))
+            AppCardHeader(title: String(localized: "Steps"))
 
             if let days {
                 if days.isEmpty {
-                    ProgressMetricEmptyState("No step data in this range")
+                    AppEmptyState(
+                        systemImage: "figure.walk",
+                        color: AppColors.energyBurn,
+                        title: String(localized: "No step data in this range")
+                    )
                 } else {
-                    stepStatBadges(StepsAggregation.summary(days))
+                    let summary = StepsAggregation.summary(days)
+                    StatColumns([
+                        ("Total", summary.total.formatted()),
+                        ("Average", summary.average.formatted()),
+                        ("Best Day", (summary.best?.steps ?? 0).formatted())
+                    ])
                     stepsChart(StepsAggregation.chartBars(days, weekly: showsWeeklyBars))
                     if showsWeeklyBars {
-                        Text("Bars show the average daily steps for each week.")
-                            .font(.system(.caption2, design: .rounded))
-                            .foregroundStyle(.secondary)
+                        ProgressCardNote("Bars show the average daily steps for each week.")
                     }
                 }
             } else {
@@ -481,104 +401,35 @@ struct StepsChartSection: View {
                     .frame(maxWidth: .infinity, minHeight: 80)
             }
 
-            Text("Daily step totals from Apple Health.")
-                .font(.system(.caption2, design: .rounded))
-                .foregroundStyle(.secondary)
+            ProgressCardNote("Daily step totals from Apple Health.")
         }
-        .padding()
-        .progressMetricCardStyle()
+        .appCard()
     }
 
     private func stepsChart(_ bars: [StepDay]) -> some View {
         Chart(bars) { bar in
             BarMark(
                 x: .value("Date", bar.date, unit: showsWeeklyBars ? .weekOfYear : .day),
-                y: .value("Steps", bar.steps)
+                y: .value("Steps", bar.steps),
+                width: .ratio(0.62)
             )
-            .foregroundStyle(
-                LinearGradient(
-                    colors: AppColors.calorieGradient,
-                    startPoint: .bottom,
-                    endPoint: .top
-                )
-            )
-            .clipShape(.rect(cornerRadius: 4))
+            .foregroundStyle(AppColors.energyBurn)
+            .cornerRadius(4)
         }
-        .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: 5)) { _ in
-                AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6, dash: [3, 4]))
-                    .foregroundStyle(Color.primary.opacity(0.11))
-                AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                    .foregroundStyle(Color.secondary)
-            }
-        }
-        .chartYAxis {
-            AxisMarks(position: .trailing, values: .automatic(desiredCount: 5)) {
-                AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6))
-                    .foregroundStyle(Color.primary.opacity(0.10))
-                AxisValueLabel()
-                    .foregroundStyle(Color.secondary)
-            }
-        }
-        .chartPlotStyle { plotArea in
-            plotArea.background(
-                AppColors.calorie.opacity(0.025),
-                in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-            )
-        }
-        .frame(height: 190)
-    }
-
-    @ViewBuilder
-    private func stepStatBadges(_ summary: StepsAggregation.Summary) -> some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(spacing: 8) {
-                stepStatBadgeContent(summary)
-            }
-        } else {
-            HStack(spacing: 8) {
-                stepStatBadgeContent(summary)
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func stepStatBadgeContent(_ summary: StepsAggregation.Summary) -> some View {
-        StatBadge(label: "Total", value: summary.total.formatted())
-        StatBadge(label: "Average", value: summary.average.formatted())
-        StatBadge(label: "Best Day", value: (summary.best?.steps ?? 0).formatted())
+        .progressChartAxes(dates: bars.map(\.date))
     }
 }
 
-struct ProgressMetricEmptyState: View {
-    let message: LocalizedStringKey
+/// The grey line that says what a card's numbers cover.
+struct ProgressCardNote: View {
+    let text: LocalizedStringKey
 
-    init(_ message: LocalizedStringKey) {
-        self.message = message
-    }
+    init(_ text: LocalizedStringKey) { self.text = text }
 
     var body: some View {
-        Text(message)
-            .font(.system(.subheadline, design: .rounded))
+        Text(text)
+            .font(.system(.footnote, design: .rounded))
             .foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, minHeight: 80)
-    }
-}
-
-private struct ProgressMetricCardStyle: ViewModifier {
-    func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
-        content
-            .background(AppColors.appCard)
-            .overlay { shape.stroke(AppColors.calorie.opacity(0.09), lineWidth: 0.75) }
-            .compositingGroup()
-            .clipShape(shape)
-    }
-}
-
-private extension View {
-    func progressMetricCardStyle() -> some View {
-        modifier(ProgressMetricCardStyle())
+            .fixedSize(horizontal: false, vertical: true)
     }
 }

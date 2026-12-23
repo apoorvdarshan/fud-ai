@@ -150,6 +150,9 @@ struct RecentsView: View {
             }
             .scrollContentBackground(.hidden)
             .background(AppColors.appBackground)
+            .headerProminence(.increased)
+            .listSectionSpacing(AppLayout.cardSpacing)
+            .contentMargins(.top, 8, for: .scrollContent)
             .navigationTitle(mode.title)
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search saved foods"))
@@ -180,55 +183,55 @@ struct RecentsView: View {
     }
 
     private func emptySection(icon: String, message: String) -> some View {
-        Section {
-            VStack(spacing: 12) {
-                Image(systemName: icon)
-                    .font(.system(size: 32))
-                    .foregroundStyle(AppColors.calorie.opacity(0.4))
-                Text(message)
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 24)
-            .listRowBackground(AppColors.appCard)
+        // The favourites text says what to do on its second line.
+        let lines = message.split(separator: "\n", maxSplits: 1).map(String.init)
+        return Section {
+            AppEmptyState(systemImage: icon, title: lines[0], message: lines.count > 1 ? lines[1] : nil)
+                .listRowBackground(AppColors.appCard)
         }
     }
 }
 
 // MARK: - Saved Meal Row
 
+/// Home's food row, with a plus instead of the time.
 private struct SavedMealRow: View {
     let entry: FoodEntry
     let isFavorite: Bool
     var subtitle: String? = nil
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Side by side, or one below the other at the accessibility text sizes.
+    private func line(_ spacing: CGFloat) -> AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: spacing))
+    }
 
     var body: some View {
-        HStack(spacing: 12) {
-            // Thumbnail
+        HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: DiaryRowLayout.spacing) {
             if !entry.thumbnailPhotoCandidates.isEmpty {
                 FoodEntryThumbnailView(
                     photos: entry.thumbnailPhotoCandidates,
                     additionalCount: entry.listThumbnailAdditionalPhotoCount,
+                    size: DiaryRowLayout.iconColumn,
                     showsAdditionalBadge: false
                 )
             } else if let emoji = entry.emoji {
                 Text(emoji)
-                    .font(.system(size: 28))
-                    .frame(width: 56, height: 56)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .font(.system(size: 27))
+                    .frame(width: DiaryRowLayout.iconColumn, height: DiaryRowLayout.iconColumn)
+                    .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             } else {
                 Image(systemName: "fork.knife")
-                    .font(.title3)
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 56, height: 56)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(AppColors.food)
+                    .frame(width: DiaryRowLayout.iconColumn, height: DiaryRowLayout.iconColumn)
+                    .background(AppColors.food.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
 
-            // Info
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
                     Text(entry.name)
                         .font(.system(.body, design: .rounded, weight: .medium))
@@ -240,24 +243,23 @@ private struct SavedMealRow: View {
                     }
                 }
 
-                HStack(spacing: 6) {
+                line(6).callAsFunction {
                     Text(energyUnit.format(kcal: entry.calories))
                         .font(.system(.subheadline, design: .rounded, weight: .semibold))
                         .foregroundStyle(AppColors.calorie)
 
                     if let subtitle {
-                        Text("·")
-                            .foregroundStyle(.tertiary)
+                        if !typeSize.isAccessibilitySize { Text("·").foregroundStyle(.tertiary) }
                         Text(subtitle)
                             .font(.system(.caption, design: .rounded))
                             .foregroundStyle(.secondary)
                     }
                 }
 
-                HStack(spacing: 8) {
-                    MacroTag(label: String(localized: "P", comment: "Abbreviation for protein."), value: entry.protein)
-                    MacroTag(label: String(localized: "C", comment: "Abbreviation for carbs."), value: entry.carbs)
-                    MacroTag(label: String(localized: "F", comment: "Abbreviation for fat."), value: entry.fat)
+                line(10).callAsFunction {
+                    MacroAmount(label: String(localized: "P", comment: "Abbreviation for protein."), value: entry.protein)
+                    MacroAmount(label: String(localized: "C", comment: "Abbreviation for carbs."), value: entry.carbs)
+                    MacroAmount(label: String(localized: "F", comment: "Abbreviation for fat."), value: entry.fat)
                 }
             }
 
@@ -265,25 +267,9 @@ private struct SavedMealRow: View {
 
             // Log button
             Image(systemName: "plus.circle.fill")
-                .font(.title3)
+                .font(.title2)
                 .foregroundStyle(AppColors.calorie)
         }
-        .padding(.vertical, 4)
-    }
-}
-
-// MARK: - Macro Tag
-
-private struct MacroTag: View {
-    let label: String
-    let value: Double
-
-    var body: some View {
-        Text("\(label) \(MacroValueFormatter.withUnit(value))")
-            .font(.system(.caption2, design: .rounded, weight: .medium))
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(AppColors.calorie.opacity(0.08), in: Capsule())
+        .alignmentGuide(.listRowSeparatorLeading) { _ in DiaryRowLayout.textStart }
     }
 }

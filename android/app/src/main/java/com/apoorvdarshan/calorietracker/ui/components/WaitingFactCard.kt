@@ -5,7 +5,6 @@ import android.icu.text.NumberFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,7 +29,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.R
@@ -59,14 +57,13 @@ internal fun WaitingFactCard(modifier: Modifier = Modifier) {
         withContext(Dispatchers.IO) { WaitingFactFeed.prepare(context.applicationContext, language) }
     }
     val accent = AppColors.Calorie
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(AppLayout.CardCorner)
 
     Column(
         modifier = modifier
             .widthIn(max = 360.dp)
             .fillMaxWidth()
             .background(accent.copy(alpha = 0.09f), shape)
-            .border(1.dp, accent.copy(alpha = 0.24f), shape)
             .padding(horizontal = 18.dp, vertical = 14.dp)
             .testTag("analysis.waitingFact")
             .semantics(mergeDescendants = true) {},
@@ -89,7 +86,6 @@ internal fun WaitingFactCard(modifier: Modifier = Modifier) {
             Text(
                 stringResource(facts[fact.index]),
                 style = MaterialTheme.typography.bodyLarge,
-                fontFamily = FontFamily.Serif,
                 color = MaterialTheme.colorScheme.onSurface
             )
         } else {
@@ -112,15 +108,15 @@ private fun MeasurementText(entry: WaitingFactCatalog.Measurement, locale: Local
     }
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
-            entry.food, style = MaterialTheme.typography.bodyLarge, fontFamily = FontFamily.Serif,
-            fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface
+            entry.food, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
         )
         preparationLabel(entry.preparation)?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Text(
             stringResource(R.string.waiting_fact_measure_per_100g, stringResource(entry.nutrient.label), formatted),
-            style = MaterialTheme.typography.bodyLarge, fontFamily = FontFamily.Serif,
+            style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface
         )
     }

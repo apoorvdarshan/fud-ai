@@ -1,31 +1,23 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.DirectionsRun
-import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.outlined.Calculate
-import androidx.compose.material.icons.outlined.DataUsage
-import androidx.compose.material.icons.outlined.Equalizer
+import androidx.compose.material.icons.outlined.EggAlt
+import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.Grain
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.Pool
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.TrackChanges
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,13 +26,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.ActivityLevel
@@ -50,7 +42,7 @@ import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightDisplayFormatter
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
-import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactCard
 import com.apoorvdarshan.calorietracker.ui.components.energyText
@@ -72,7 +64,7 @@ internal fun GoalSettings(
     SectionCard {
         ui.profile?.let { p ->
             SettingChoiceRow(stringResource(R.string.settings_weight_goal), p.goal, WeightGoal.entries,
-                Icons.Outlined.Equalizer, optionLabel = { stringResource(it.displayNameRes) }, optionIcon = ::goalIcon) { goal ->
+                goalIcon(p.goal), optionLabel = { stringResource(it.displayNameRes) }, optionIcon = ::goalIcon) { goal ->
                 vm.updateProfile { profile ->
                     if (goal == WeightGoal.MAINTAIN) {
                         profile.copy(goal = goal, weeklyChangeKg = null, goalWeightKg = null)
@@ -84,48 +76,58 @@ internal fun GoalSettings(
                     }
                 }
             }
-            HorizontalDivider()
+            SettingsDivider()
             SettingChoiceRow(stringResource(R.string.settings_activity_level), p.activityLevel, ActivityLevel.entries,
                 Icons.AutoMirrored.Outlined.DirectionsRun, optionLabel = { stringResource(it.displayNameRes) },
                 subtitle = { stringResource(it.subtitleRes) }, optionIcon = ::activityIcon,
-                help = R.string.settings_help_activity_level) { level ->
+                help = R.string.settings_help_activity_level, color = AppMeaning.EnergyBurn) { level ->
                 vm.updateProfile { it.copy(activityLevel = level) }
             }
-            Text(
-                stringResource(R.string.settings_activity_count_all),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                modifier = Modifier.padding(start = 52.dp, end = 16.dp, bottom = 10.dp)
-            )
-            HorizontalDivider()
-            TrainsOutsideAppRow(p.trainsOutsideApp) { on -> vm.updateProfile { it.copy(trainsOutsideApp = on) } }
+            SettingNote(stringResource(R.string.settings_activity_count_all))
+            SettingsDivider()
+            ToggleRow(
+                stringResource(R.string.settings_trains_outside_app),
+                p.trainsOutsideApp,
+                icon = Icons.Outlined.Pool,
+                color = AppMeaning.EnergyBurn,
+                switchModifier = Modifier.testTag("settings.trainsOutsideApp"),
+                help = R.string.settings_help_trains_outside_app
+            ) { on -> vm.updateProfile { it.copy(trainsOutsideApp = on) } }
             if (p.goal != WeightGoal.MAINTAIN) {
-                HorizontalDivider()
+                SettingsDivider()
                 WeeklyChangeRow(p.weeklyChangeKg ?: 0.5, p.goal, ui.weightMetric) { kg ->
                     vm.updateProfile { it.copy(weeklyChangeKg = kg) }
                 }
-                HorizontalDivider()
+                SettingsDivider()
                 SettingRow(
                     stringResource(R.string.settings_goal_weight),
                     p.goalWeightKg?.let {
                         if (ui.weightMetric) String.format(Locale.US, "%.1f kg", it)
                         else String.format(Locale.US, "%.1f lbs", it * 2.20462)
                     } ?: stringResource(R.string.settings_not_set),
-                    icon = Icons.AutoMirrored.Outlined.TrendingUp,
+                    icon = Icons.Outlined.Flag,
+                    color = AppMeaning.Body,
                     help = R.string.settings_help_goal_weight
                 ) { onSheet(SettingsSheet.GOAL_WEIGHT) }
             }
-            HorizontalDivider()
-            AdaptiveGoalsRow(
-                checked = ui.adaptiveGoalsEnabled,
-                applying = ui.applyingAdaptiveGoals,
+            SettingsDivider()
+            ToggleRow(
+                stringResource(R.string.settings_adaptive_goals),
+                ui.adaptiveGoalsEnabled,
+                icon = Icons.Outlined.TrackChanges,
+                help = R.string.settings_help_adaptive_goals,
+                busy = ui.applyingAdaptiveGoals,
                 onChange = vm::setAdaptiveGoalsEnabled
             )
-            HorizontalDivider()
-            EnergyBurnGoalsRow(
-                checked = ui.healthEnergyGoalsEnabled,
-                applying = ui.recalculatingGoals,
-                needsHealthConnect = !ui.healthConnectEnabled,
+            SettingsDivider()
+            ToggleRow(
+                stringResource(R.string.settings_energy_goals),
+                ui.healthEnergyGoalsEnabled,
+                icon = Icons.Outlined.LocalFireDepartment,
+                color = AppMeaning.EnergyBurn,
+                subtitle = if (ui.healthConnectEnabled) null else stringResource(R.string.settings_needs_health_connect),
+                help = R.string.settings_help_energy_burn,
+                busy = ui.recalculatingGoals,
                 onChange = onHealthEnergyGoalsToggle
             )
         }
@@ -152,85 +154,73 @@ internal fun GoalSettings(
                 lockEnabled = lockEnabled,
                 onClick = { openGoal(SettingsSheet.CALORIES) }
             )
-            HorizontalDivider()
+            SettingsDivider()
             MaintenanceEstimateRow(
                 MaintenanceBreakdown(p.planMaintenance ?: learnedMaintenance?.calories ?: p.maintenanceBreakdown.maintenanceCalories, p.effectiveCalories),
                 learnedMargin = learnedMaintenance?.margin?.takeIf { p.planMaintenance == null },
                 fromLogs = if (p.planMaintenance == null) learnedMaintenance != null else p.planMaintenanceFromLogs,
                 help = maintenanceHelp(p, learnedMaintenance)
             )
-            HorizontalDivider()
+            SettingsDivider()
             CalorieRangeSettings(vm.container.prefs)
-            HorizontalDivider()
+            SettingsDivider()
             LockableGoalRow(
                 label = stringResource(R.string.macro_protein),
                 value = stringResource(R.string.grams_value_format, p.effectiveProtein),
-                icon = Icons.Outlined.DataUsage,
+                icon = Icons.Outlined.EggAlt,
                 locked = p.isMacroLocked(AutoBalanceMacro.PROTEIN),
                 lockEnabled = lockEnabled,
                 onClick = { openGoal(SettingsSheet.PROTEIN) }
             )
-            HorizontalDivider()
+            SettingsDivider()
             LockableGoalRow(
                 label = stringResource(R.string.macro_carbs),
                 value = stringResource(R.string.grams_value_format, p.effectiveCarbs),
-                icon = Icons.Outlined.DataUsage,
+                icon = Icons.Outlined.Grain,
                 locked = p.isMacroLocked(AutoBalanceMacro.CARBS),
                 lockEnabled = lockEnabled,
                 onClick = { openGoal(SettingsSheet.CARBS) }
             )
-            HorizontalDivider()
+            SettingsDivider()
             LockableGoalRow(
                 label = stringResource(R.string.macro_fat),
                 value = stringResource(R.string.grams_value_format, p.effectiveFat),
-                icon = Icons.Outlined.DataUsage,
+                icon = Icons.Outlined.WaterDrop,
                 locked = p.isMacroLocked(AutoBalanceMacro.FAT),
                 lockEnabled = lockEnabled,
                 onClick = { openGoal(SettingsSheet.FAT) }
             )
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_other_nutrient_goals),
                 optionalNutrientSummary(ui.optionalNutrientGoals),
-                icon = Icons.Outlined.DataUsage
+                icon = Icons.Outlined.Spa
             ) { nav.navigate(FudAIRoutes.OPTIONAL_NUTRIENT_GOALS) }
-            HorizontalDivider()
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clickable(enabled = !ui.recalculatingGoals) { vm.recalculateGoals() }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                FudIconBubble(icon = Icons.Outlined.Refresh, size = 22.dp, iconSize = 14.dp)
-                Spacer(Modifier.width(14.dp))
-                Text(
-                    stringResource(R.string.settings_recalculate_goals),
-                    color = if (ui.recalculatingGoals) {
-                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f)
-                    } else {
-                        AppColors.Calorie
-                    },
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Medium
-                )
-                Spacer(Modifier.weight(1f))
-                if (ui.recalculatingGoals) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                } else if (ui.goalsNeedRecalc) {
-                    // Soft nudge: a goal input changed since the last recalc. A CTA on the
-                    // row's right edge, not a wrapped line below it.
-                    Text(
-                        stringResource(R.string.settings_tap_to_update),
-                        color = AppColors.Calorie,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
+            SettingsDivider()
+            SettingRow(
+                stringResource(R.string.settings_recalculate_goals),
+                "",
+                icon = Icons.Outlined.Refresh,
+                busy = ui.recalculatingGoals,
+                showArrow = false,
+                // Soft nudge: a goal input changed since the last recalc. A CTA on the
+                // row's right edge, not a wrapped line below it.
+                trailing = if (!ui.goalsNeedRecalc) null else {
+                    {
+                        Text(
+                            stringResource(R.string.settings_tap_to_update),
+                            color = AppColors.Calorie,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                },
+                onClick = vm::recalculateGoals
+            )
             if (ui.recalculatingGoals) {
                 WaitingFactCard(Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             }
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_calc_methods),
                 "",
@@ -246,7 +236,7 @@ private fun WeeklyChangeRow(current: Double, goal: WeightGoal, useMetric: Boolea
     val pace = if (goal == WeightGoal.LOSE) R.string.settings_pace_loss_format else R.string.settings_pace_gain_format
     InlinePicker(stringResource(R.string.settings_weekly_change),
         WeightDisplayFormatter.weeklyChange(kilograms = current, useMetric = useMetric),
-        { FudIconBubble(Icons.Outlined.Speed, size = 22.dp, iconSize = 14.dp) },
+        { Icon(Icons.Outlined.Speed, null, Modifier.size(22.dp), tint = AppMeaning.Body) },
         help = R.string.settings_help_weekly_change) { close ->
         for ((kg, title) in listOf(0.25 to R.string.onboarding_pace_slow,
             0.5 to R.string.onboarding_pace_recommended, 1.0 to R.string.onboarding_pace_fast)) {
@@ -261,7 +251,7 @@ private fun WeeklyChangeRow(current: Double, goal: WeightGoal, useMetric: Boolea
 
 /**
  * A goal row (calories or a macro). Tapping the row opens the value picker. The lock glyph is a
- * READ-ONLY indicator (Filled.Lock pink when locked, Outlined.LockOpen gray when not) — saving a
+ * READ-ONLY indicator (Filled.Lock in the theme colour when locked, Outlined.LockOpen gray when not) — saving a
  * value locks it; the picker's "Reset to Auto-balance" releases it. Dimmed while Adaptive is on.
  */
 @Composable
@@ -273,26 +263,7 @@ private fun LockableGoalRow(
     lockEnabled: Boolean,
     onClick: () -> Unit
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 13.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FudIconBubble(icon = icon, size = 22.dp, iconSize = 14.dp)
-        Spacer(Modifier.width(14.dp))
-        Text(
-            label,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge
-        )
-        Text(
-            value,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-        )
-        Spacer(Modifier.width(10.dp))
+    SettingRow(label, value, icon = icon, onClick = onClick, trailing = {
         Icon(
             if (locked) Icons.Filled.Lock else Icons.Outlined.LockOpen,
             contentDescription = stringResource(
@@ -305,7 +276,7 @@ private fun LockableGoalRow(
             },
             modifier = Modifier.size(18.dp)
         )
-    }
+    })
 }
 
 /**
@@ -337,54 +308,33 @@ private fun MaintenanceEstimateRow(
         )
         MaintenanceBreakdown.Balance.MAINTENANCE -> stringResource(R.string.settings_maintenance_close)
     }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable { open = true }
-            .padding(horizontal = 16.dp, vertical = 11.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FudIconBubble(icon = Icons.Outlined.Speed, size = 22.dp, iconSize = 14.dp)
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyLarge)
-                // The whole row opens the text, so this is only the sign that it does.
-                Icon(
-                    Icons.Outlined.Info,
-                    contentDescription = stringResource(R.string.settings_help_about, title),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                    modifier = Modifier.padding(horizontal = 9.dp).size(18.dp)
-                )
-            }
-            Text(
-                balanceText,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
-            )
-            if (learnedMargin != null) {
-                Text(
-                    stringResource(R.string.settings_maintenance_learned_format, energyText(learnedMargin)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                    modifier = Modifier.testTag("settings.maintenance.learned")
-                )
-            } else if (fromLogs != null) {
-                Text(
-                    stringResource(if (fromLogs) R.string.settings_maintenance_from_logs else R.string.settings_maintenance_starting),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                    modifier = Modifier.testTag(if (fromLogs) "settings.maintenance.fromLogs" else "settings.maintenance.starting")
-                )
-            }
-        }
-        Text(
-            energyText(breakdown.maintenanceCalories),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-            modifier = Modifier.padding(start = 12.dp)
-        )
+    val logsLine = when {
+        learnedMargin != null ->
+            stringResource(R.string.settings_maintenance_learned_format, energyText(learnedMargin)) to "settings.maintenance.learned"
+        fromLogs == true -> stringResource(R.string.settings_maintenance_from_logs) to "settings.maintenance.fromLogs"
+        fromLogs == false -> stringResource(R.string.settings_maintenance_starting) to "settings.maintenance.starting"
+        else -> null
     }
+    SettingRow(
+        title,
+        energyText(breakdown.maintenanceCalories),
+        icon = Icons.Outlined.Speed,
+        subtitle = balanceText,
+        below = {
+            logsLine?.let { (text, tag) ->
+                Text(text, Modifier.testTag(tag), fontSize = 13.sp, lineHeight = 18.sp, color = settingsGrey)
+            }
+        },
+        // The whole row opens the text, so this is only the sign that it does.
+        trailing = {
+            Icon(
+                Icons.Outlined.Info,
+                contentDescription = stringResource(R.string.settings_help_about, title),
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                modifier = Modifier.size(18.dp)
+            )
+        }
+    ) { open = true }
 }
 
 /** Where the maintenance figure comes from right now, and how often it moves. */
@@ -400,84 +350,4 @@ private fun maintenanceHelp(profile: UserProfile, learned: EmpiricalMaintenance?
         else -> return stringResource(R.string.settings_estimated_maintenance_info)
     }
     return source + "\n\n" + stringResource(R.string.settings_help_maintenance_timing)
-}
-
-@Composable
-private fun TrainsOutsideAppRow(checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FudIconBubble(icon = Icons.Outlined.Pool, size = 22.dp, iconSize = 14.dp)
-        Spacer(Modifier.width(14.dp))
-        SettingLabel(
-            stringResource(R.string.settings_trains_outside_app),
-            R.string.settings_help_trains_outside_app,
-            Modifier.weight(1f)
-        )
-        GlassSwitch(checked = checked, onCheckedChange = onChange, modifier = Modifier.testTag("settings.trainsOutsideApp"))
-    }
-}
-
-@Composable
-private fun EnergyBurnGoalsRow(
-    checked: Boolean,
-    applying: Boolean,
-    needsHealthConnect: Boolean,
-    onChange: (Boolean) -> Unit
-) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FudIconBubble(icon = Icons.Outlined.LocalFireDepartment, size = 22.dp, iconSize = 14.dp)
-        Spacer(Modifier.width(14.dp))
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            SettingLabel(stringResource(R.string.settings_energy_goals), R.string.settings_help_energy_burn)
-            if (needsHealthConnect) {
-                Text(
-                    stringResource(R.string.settings_needs_health_connect),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-                )
-            }
-        }
-        if (applying) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(22.dp),
-                strokeWidth = 2.dp,
-                color = AppColors.Calorie
-            )
-            Spacer(Modifier.width(14.dp))
-        }
-        GlassSwitch(checked = checked, onCheckedChange = onChange, enabled = !applying)
-    }
-}
-
-@Composable
-private fun AdaptiveGoalsRow(
-    checked: Boolean,
-    applying: Boolean,
-    onChange: (Boolean) -> Unit
-) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FudIconBubble(icon = Icons.Outlined.TrackChanges, size = 22.dp, iconSize = 14.dp)
-        Spacer(Modifier.width(14.dp))
-        SettingLabel(stringResource(R.string.settings_adaptive_goals), R.string.settings_help_adaptive_goals, Modifier.weight(1f))
-        if (applying) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(22.dp),
-                strokeWidth = 2.dp,
-                color = AppColors.Calorie
-            )
-            Spacer(Modifier.width(14.dp))
-        }
-        GlassSwitch(checked = checked, onCheckedChange = onChange, enabled = !applying)
-    }
 }

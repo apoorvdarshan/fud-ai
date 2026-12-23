@@ -2,7 +2,6 @@ package com.apoorvdarshan.calorietracker.ui.home
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -11,9 +10,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,8 +21,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
@@ -31,7 +30,9 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.outlined.Circle
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -47,15 +48,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -68,7 +70,10 @@ import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.models.formatFastingDuration
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.FullScreenImageViewer
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.components.foodPhotoViewerInitialIndex
@@ -89,12 +94,74 @@ import kotlinx.coroutines.withContext
 // The card already has 16 dp outside and 14 dp inside. Leave 8 dp before the floating buttons.
 private val diaryActionClearance = 58.dp
 
+/** Water and fasts in the diary: an icon the size of a photo, a name, and the amount where a food shows its calories. */
 @Composable
-private fun ActiveFastingRow(
-    session: FastingSession,
-    rowShape: RoundedCornerShape,
-    onClick: () -> Unit
+private fun DiaryIconRow(
+    icon: ImageVector,
+    color: Color,
+    title: String,
+    value: String,
+    detail: String?,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    extra: @Composable ColumnScope.() -> Unit = {}
 ) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surface)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = DiaryRowPadding, vertical = 9.dp)
+            .padding(end = diaryActionClearance),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DiaryRowSpacing)
+    ) {
+        Box(
+            Modifier
+                .size(DiaryIconColumn)
+                .clip(RoundedCornerShape(AppLayout.FieldCorner))
+                .background(color.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center
+        ) { Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(26.dp)) }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    value,
+                    modifier = Modifier.alignByBaseline(),
+                    fontSize = 14.sp,
+                    lineHeight = 17.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                if (detail != null) Text(
+                    "· $detail",
+                    modifier = Modifier.alignByBaseline(),
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            extra()
+        }
+        if (onClick != null) Icon(
+            Icons.Filled.ChevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
+
+@Composable
+private fun rememberClockFormatter(): DateTimeFormatter {
+    val context = LocalContext.current
+    return remember(context) {
+        DateTimeFormatter.ofPattern(clockTimePattern(context), Locale.getDefault()).withZone(ZoneId.systemDefault())
+    }
+}
+
+@Composable
+private fun ActiveFastingRow(session: FastingSession, onClick: () -> Unit) {
     var now by remember(session.id) { mutableStateOf(Instant.now()) }
     LaunchedEffect(session.id) {
         while (true) {
@@ -103,123 +170,40 @@ private fun ActiveFastingRow(
         }
     }
     val elapsed = session.durationSeconds(now)
-    val progress = (elapsed.toFloat() / (session.goalMinutes * 60f)).coerceIn(0f, 1f)
-    val context = LocalContext.current
-    val timeFormatter = remember(context) {
-        DateTimeFormatter.ofPattern(clockTimePattern(context), Locale.getDefault())
-            .withZone(ZoneId.systemDefault())
-    }
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(rowShape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.86f))
-            .border(
-                0.7.dp,
-                Brush.linearGradient(
-                    listOf(Color.White.copy(alpha = 0.14f), Color.White.copy(alpha = 0.035f))
-                ),
-                rowShape
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp)
-            .padding(end = diaryActionClearance)
+    DiaryIconRow(
+        icon = Icons.Outlined.Timer,
+        color = AppMeaning.Fasting,
+        title = stringResource(R.string.fasting_in_progress),
+        value = formatFastingDuration(elapsed),
+        detail = stringResource(R.string.fasting_goal_format, formatFastingDuration(session.goalMinutes.toLong() * 60)),
+        onClick = onClick
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            FastingEmojiTile()
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.fasting_in_progress), fontWeight = FontWeight.SemiBold)
-                Text(
-                    stringResource(R.string.fasting_started_format, timeFormatter.format(session.startedAt)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
-                )
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    formatFastingDuration(elapsed),
-                    color = AppColors.Calorie,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    stringResource(R.string.fasting_goal_format, formatFastingDuration(session.goalMinutes.toLong() * 60)),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
-                )
-            }
-            Spacer(Modifier.width(8.dp))
-            Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f))
-        }
-        Spacer(Modifier.height(9.dp))
-        SlantedSegmentBar(progress, AppColors.CalorieGradientColors, height = 7.dp, count = 16)
-    }
-}
-
-@Composable
-private fun CompletedFastingRow(
-    session: FastingSession,
-    rowShape: RoundedCornerShape,
-    onClick: () -> Unit
-) {
-    val context = LocalContext.current
-    val timeFormatter = remember(context) {
-        DateTimeFormatter.ofPattern(clockTimePattern(context), Locale.getDefault())
-            .withZone(ZoneId.systemDefault())
-    }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(rowShape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.86f))
-            .border(
-                0.7.dp,
-                Brush.linearGradient(
-                    listOf(Color.White.copy(alpha = 0.14f), Color.White.copy(alpha = 0.035f))
-                ),
-                rowShape
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp)
-            .padding(end = diaryActionClearance),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FastingEmojiTile()
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                stringResource(R.string.fasting_completed_format, formatFastingDuration(session.durationSeconds())),
-                fontWeight = FontWeight.SemiBold
-            )
-            session.endedAt?.let { endedAt ->
-                Text(
-                    "${timeFormatter.format(session.startedAt)} – ${timeFormatter.format(endedAt)}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
-                )
-            }
-        }
-        Text(
-            stringResource(R.string.fasting_goal_format, formatFastingDuration(session.goalMinutes.toLong() * 60)),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
+        SlantedSegmentBar(
+            (elapsed.toFloat() / (session.goalMinutes * 60f)).coerceIn(0f, 1f),
+            listOf(AppMeaning.Fasting),
+            Modifier.padding(vertical = 4.dp),
+            height = 6.dp, count = 16, track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
         )
-        Spacer(Modifier.width(8.dp))
-        Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f))
+        Text(
+            stringResource(R.string.fasting_started_format, rememberClockFormatter().format(session.startedAt)),
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
 @Composable
-private fun FastingEmojiTile() {
-    Box(
-        Modifier
-            .size(56.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = "⏳", fontSize = 28.sp)
-    }
+private fun CompletedFastingRow(session: FastingSession, onClick: () -> Unit) {
+    val clock = rememberClockFormatter()
+    DiaryIconRow(
+        icon = Icons.Outlined.Timer,
+        color = AppMeaning.Fasting,
+        title = stringResource(R.string.fasting_completed_format, formatFastingDuration(session.durationSeconds())),
+        value = stringResource(R.string.fasting_goal_format, formatFastingDuration(session.goalMinutes.toLong() * 60)),
+        detail = session.endedAt?.let { "${clock.format(session.startedAt)} – ${clock.format(it)}" },
+        onClick = onClick
+    )
 }
 
 /**
@@ -239,7 +223,6 @@ private fun FastingEmojiTile() {
 internal fun SwipeableFoodRow(
     entry: FoodEntry,
     isFavorite: Boolean,
-    rowShape: RoundedCornerShape,
     selectionMode: Boolean = false,
     selected: Boolean = false,
     onTap: () -> Unit,
@@ -295,7 +278,6 @@ internal fun SwipeableFoodRow(
                 FoodRow(
                     entry = entry,
                     isFavorite = isFavorite,
-                    rowShape = rowShape,
                     compactMetadata = !selectionMode,
                     selectionMode = selectionMode,
                     selected = selected
@@ -309,7 +291,6 @@ internal fun SwipeableFoodRow(
 internal fun SwipeableWaterRow(
     entry: WaterEntry,
     unit: WaterUnit,
-    rowShape: RoundedCornerShape,
     onDelete: () -> Unit
 ) {
     val density = LocalDensity.current
@@ -337,7 +318,7 @@ internal fun SwipeableWaterRow(
                         )
                     }
             ) {
-                WaterLogRow(entry = entry, unit = unit, rowShape = rowShape)
+                WaterLogRow(entry = entry, unit = unit)
             }
         }
     }
@@ -346,12 +327,11 @@ internal fun SwipeableWaterRow(
 @Composable
 internal fun SwipeableFastingRow(
     session: FastingSession,
-    rowShape: RoundedCornerShape,
     onTap: () -> Unit,
     onDelete: () -> Unit
 ) {
     if (session.isActive) {
-        ActiveFastingRow(session = session, rowShape = rowShape, onClick = onTap)
+        ActiveFastingRow(session = session, onClick = onTap)
         return
     }
 
@@ -380,7 +360,7 @@ internal fun SwipeableFastingRow(
                         )
                     }
             ) {
-                CompletedFastingRow(session = session, rowShape = rowShape, onClick = onTap)
+                CompletedFastingRow(session = session, onClick = onTap)
             }
         }
     }
@@ -430,98 +410,35 @@ private fun BoxScope.SwipeBackground(offsetPx: Float, isFavorite: Boolean) {
             contentAlignment = Alignment.Center
         ) {
             if (widthPx > 24f) {
-                Icon(icon, contentDescription = label, tint = Color.White)
+                Icon(icon, contentDescription = label, tint = if (offsetPx < 0f) Color.White else AppColors.OnCalorie)
             }
         }
     }
 }
 
 @Composable
-private fun WaterLogRow(
-    entry: WaterEntry,
-    unit: WaterUnit,
-    rowShape: RoundedCornerShape
-) {
-    val ctx = LocalContext.current
-    val time = remember(entry.date, ctx) {
-        DateTimeFormatter
-            .ofPattern(clockTimePattern(ctx), Locale.getDefault())
-            .withZone(ZoneId.systemDefault())
-            .format(entry.date)
-    }
-
-    Row(
-        Modifier
-            .testTag("diary.water.${entry.id}")
-            .fillMaxWidth()
-            .clip(rowShape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.86f))
-            .background(AppColors.Calorie.copy(alpha = 0.025f))
-            .border(
-                0.7.dp,
-                Brush.linearGradient(
-                    listOf(
-                        Color.White.copy(alpha = 0.14f),
-                        Color.White.copy(alpha = 0.035f),
-                        AppColors.Calorie.copy(alpha = 0.07f)
-                    )
-                ),
-                rowShape
-            )
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Box(
-            Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "💧",
-                fontSize = 28.sp
-            )
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                stringResource(R.string.water),
-                fontSize = 17.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                time,
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f)
-            )
-        }
-        Text(
-            unit.format(entry.milliliters),
-            modifier = Modifier.padding(end = diaryActionClearance),
-            fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = AppColors.Calorie
-        )
-    }
+private fun WaterLogRow(entry: WaterEntry, unit: WaterUnit) {
+    val clock = rememberClockFormatter()
+    DiaryIconRow(
+        icon = Icons.Filled.WaterDrop,
+        color = AppMeaning.Water,
+        title = stringResource(R.string.water),
+        value = unit.format(entry.milliliters),
+        detail = remember(entry.date, clock) { clock.format(entry.date) },
+        modifier = Modifier.testTag("diary.water.${entry.id}")
+    )
 }
-
-private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
 
 @Composable
 internal fun FoodRow(
     entry: FoodEntry,
     isFavorite: Boolean = false,
-    rowShape: RoundedCornerShape = RoundedCornerShape(22.dp),
     compactMetadata: Boolean = false,
     selectionMode: Boolean = false,
     selected: Boolean = false
 ) {
     val ctx = LocalContext.current
-    val timeFmt = remember(ctx) {
-        DateTimeFormatter.ofPattern(clockTimePattern(ctx), Locale.getDefault()).withZone(ZoneId.systemDefault())
-    }
+    val timeFmt = rememberClockFormatter()
     val container = (ctx.applicationContext as com.apoorvdarshan.calorietracker.FudAIApp).container
     val scope = rememberCoroutineScope()
     val hasPhotos = entry.allImageFilenames.isNotEmpty()
@@ -530,50 +447,36 @@ internal fun FoodRow(
     var previewPhotos by remember { mutableStateOf<Pair<List<android.graphics.Bitmap>, Int>?>(null) }
     var isLoadingPreview by remember { mutableStateOf(false) }
     val time = timeFmt.format(entry.timestamp).lowercase()
-    val largeText = compactMetadata && LocalDensity.current.fontScale > 1.15f
+    val density = LocalDensity.current
     Row(
         Modifier
             .testTag("diary.food.${entry.id}")
             .fillMaxWidth()
-            .clip(rowShape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.86f))
-            .background(
-                if (selected) AppColors.Calorie.copy(alpha = 0.12f)
-                else AppColors.Calorie.copy(alpha = 0.025f)
-            )
-            .border(
-                0.7.dp,
-                Brush.linearGradient(
-                    listOf(
-                        Color.White.copy(alpha = 0.14f),
-                        Color.White.copy(alpha = 0.035f),
-                        AppColors.Calorie.copy(alpha = 0.07f)
-                    )
-                ),
-                rowShape
-            )
-            .padding(horizontal = if (largeText) 10.dp else 14.dp, vertical = if (compactMetadata) 9.dp else 12.dp)
+            .background(MaterialTheme.colorScheme.surface)
+            .then(if (selected) Modifier.background(AppColors.Calorie.copy(alpha = 0.1f)) else Modifier)
+            .padding(horizontal = DiaryRowPadding, vertical = 9.dp)
             .padding(end = if (compactMetadata) diaryActionClearance else 0.dp),
-        verticalAlignment = if (compactMetadata) Alignment.CenterVertically else Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(if (largeText) 8.dp else 12.dp)
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DiaryRowSpacing)
     ) {
         if (selectionMode) {
             Icon(
                 imageVector = if (selected) Icons.Filled.CheckCircle else Icons.Outlined.Circle,
                 contentDescription = null,
                 tint = if (selected) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
-                modifier = Modifier
-                    .padding(top = 28.dp)
-                    .size(26.dp)
+                modifier = Modifier.size(26.dp)
             )
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Box(
                 Modifier
-                    .size(if (largeText) 48.dp else if (compactMetadata) 56.dp else 76.dp)
+                    .size(DiaryIconColumn)
                     .testTag("diary.food.${entry.id}.thumbnail")
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                    .clip(RoundedCornerShape(AppLayout.FieldCorner))
+                    .background(
+                        if (bitmap == null && entry.emoji == null) AppMeaning.Food.copy(alpha = 0.14f)
+                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)
+                    )
                     .then(
                         if (hasPhotos && !selectionMode) {
                             Modifier.clickable {
@@ -605,14 +508,14 @@ internal fun FoodRow(
                         bitmap = bitmap.asImageBitmap(),
                         contentDescription = stringResource(R.string.cd_view_full_photo),
                         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp))
+                        modifier = Modifier.fillMaxSize()
                     )
-                    entry.emoji != null -> Text(entry.emoji ?: "", fontSize = if (largeText) 28.sp else 36.sp)
+                    entry.emoji != null -> Text(entry.emoji ?: "", fontSize = with(density) { 28.dp.toSp() })
                     else -> Icon(
                         Icons.Filled.Restaurant,
                         contentDescription = null,
-                        tint = AppColors.Calorie,
-                        modifier = Modifier.size(28.dp)
+                        tint = AppMeaning.Food,
+                        modifier = Modifier.size(26.dp)
                     )
                 }
                 if (entry.allImageFilenames.size > 1) {
@@ -629,17 +532,21 @@ internal fun FoodRow(
                     )
                 }
             }
+            // Never wider than the photo, so every row's text starts at the same place.
             if (compactMetadata) Text(
                 time,
-                fontSize = 12.sp,
-                lineHeight = 16.sp,
+                modifier = Modifier.width(DiaryIconColumn),
+                autoSize = TextAutoSize.StepBased(with(density) { 8.dp.toSp() }, 12.sp, 0.5.sp),
+                lineHeight = with(density) { minOf(16.sp.toDp(), 20.dp).toSp() },
+                textAlign = TextAlign.Center,
+                maxLines = 1,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
         Column(
-            Modifier.weight(1f).padding(top = if (compactMetadata) 0.dp else 2.dp),
-            verticalArrangement = Arrangement.spacedBy(if (compactMetadata) 4.dp else 6.dp)
+            Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             // Home puts the time under the thumbnail to keep serving details near the leading edge.
             Row(
@@ -670,11 +577,11 @@ internal fun FoodRow(
                 if (!compactMetadata) Text(
                     time,
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(if (largeText) 3.dp else 5.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(
                     energyText(entry.calories),
                     modifier = Modifier.alignByBaseline(),
@@ -692,15 +599,14 @@ internal fun FoodRow(
                     modifier = Modifier.alignByBaseline(),
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            // Macro pills (P / C / F) — tinted dark capsules with gray text.
-            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                MacroChip(stringResource(R.string.macro_abbrev_protein), entry.protein)
-                MacroChip(stringResource(R.string.macro_abbrev_carbs), entry.carbs)
-                MacroChip(stringResource(R.string.macro_abbrev_fat), entry.fat)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MacroAmount(stringResource(R.string.macro_abbrev_protein), entry.protein)
+                MacroAmount(stringResource(R.string.macro_abbrev_carbs), entry.carbs)
+                MacroAmount(stringResource(R.string.macro_abbrev_fat), entry.fat)
             }
         }
     }
@@ -730,19 +636,9 @@ internal fun FoodRow(
 }
 
 @Composable
-private fun MacroChip(label: String, value: Double) {
-    Box(
-        Modifier
-            .clip(CircleShape)
-            .background(AppColors.Calorie.copy(alpha = 0.10f))
-            .padding(horizontal = 4.dp, vertical = 2.dp)
-    ) {
-        Text(
-            "$label ${gramsText(value)}",
-            fontSize = 11.sp,
-            lineHeight = 14.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-        )
-    }
-}
+internal fun MacroAmount(label: String, value: Double) = Text(
+    "$label ${gramsText(value)}",
+    fontSize = 12.sp,
+    lineHeight = 16.sp,
+    color = MaterialTheme.colorScheme.onSurfaceVariant
+)

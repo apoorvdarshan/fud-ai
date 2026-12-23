@@ -16,58 +16,36 @@ struct WhisperBaseModelSettingsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            FlashAdaptiveStack {
-                Label(localized("whisper.name", "Whisper Base"), systemImage: "waveform.badge.mic")
-                    .labelStyle(.titleAndIcon)
-                    .font(.body.weight(.medium))
-                Text(statusLabel)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(statusColor)
-            }
-
-            Text(statusDescription)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
-            if let progress = modelManager.downloadProgress {
-                ProgressView(value: progress)
-                    .tint(AppColors.calorie)
-                    .accessibilityLabel(localized("whisper.downloadProgress", "Whisper Base download progress"))
-                    .accessibilityValue(Text(progress, format: .percent))
-            }
-
-            FlashAdaptiveStack {
-                if isDownloading {
-                    Button(localized("common.cancel", "Cancel"), role: .cancel) {
-                        modelManager.cancelDownload()
-                    }
-                    .buttonStyle(.bordered)
-                } else {
-                    Button(downloadButtonTitle) {
-                        Task { await modelManager.download() }
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(AppColors.calorie)
-                    .disabled(modelManager.state.isBusy || modelManager.isDownloaded)
+        OnDeviceModelRow(
+            name: localized("whisper.name", "Whisper Base"),
+            systemImage: "waveform.badge.mic",
+            status: statusLabel,
+            statusImage: statusImage,
+            statusColor: statusColor,
+            details: failure == nil ? [statusDescription] : [],
+            error: failure,
+            progress: modelManager.downloadProgress,
+            progressLabel: localized("whisper.downloadProgress", "Whisper Base download progress")
+        ) {
+            if isDownloading {
+                Button(localized("common.cancel", "Cancel"), role: .cancel) {
+                    modelManager.cancelDownload()
                 }
-
-                if modelManager.hasStoredData {
-                    Button(localized("common.delete", "Delete"), role: .destructive) {
-                        showDeleteConfirmation = true
-                    }
-                    .buttonStyle(.bordered)
-                    .disabled(modelManager.state.isBusy)
+            } else if !modelManager.isDownloaded {
+                Button(localized("common.download", "Download")) {
+                    Task { await modelManager.download() }
                 }
+                .disabled(modelManager.state.isBusy)
             }
-
-            FlashAdaptiveStack(spacing: 12) {
-                attributionLinks
+            if modelManager.hasStoredData {
+                Button(localized("common.delete", "Delete"), role: .destructive) {
+                    showDeleteConfirmation = true
+                }
+                .disabled(modelManager.state.isBusy)
             }
-            .buttonStyle(FlashModelLinkStyle())
+        } links: {
+            attributionLinks
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 4)
         .onAppear { modelManager.refresh() }
         .onChange(of: modelManager.isDownloaded) { _, _ in
             onAvailabilityChange()
@@ -86,6 +64,19 @@ struct WhisperBaseModelSettingsView: View {
                 "whisper.deleteMessage",
                 "The downloaded model will be removed from this iPhone. You can download it again later."
             ))
+        }
+    }
+
+    private var failure: String? {
+        guard case .failed(let message) = modelManager.state else { return nil }
+        return message
+    }
+
+    private var statusImage: String? {
+        switch statusColor {
+        case .green: "checkmark.circle.fill"
+        case .red: "exclamationmark.circle.fill"
+        default: nil
         }
     }
 
@@ -144,12 +135,6 @@ struct WhisperBaseModelSettingsView: View {
         }
     }
 
-    private var downloadButtonTitle: String {
-        modelManager.isDownloaded
-            ? localized("common.downloaded", "Downloaded")
-            : localized("common.download", "Download")
-    }
-
     private var isDownloading: Bool {
         if case .downloading = modelManager.state { return true }
         return false
@@ -157,15 +142,11 @@ struct WhisperBaseModelSettingsView: View {
 
     @ViewBuilder
     private var attributionLinks: some View {
-        Link(destination: WhisperBaseModelManager.modelSourceURL) {
-            Label(
-                localized("gemma.modelSource", "Model Source"),
-                systemImage: "shippingbox"
-            )
-            .labelStyle(.titleAndIcon)
+        FlashAdaptiveStack(spacing: 16) {
+            Link(localized("gemma.modelSource", "Model Source"), destination: WhisperBaseModelManager.modelSourceURL)
+                .accessibilityIdentifier("settings.localModel.whisper.source")
+            Link("Whisper Base · MIT", destination: WhisperBaseModelManager.modelLicenseURL)
         }
-        .accessibilityIdentifier("settings.localModel.whisper.source")
-        Link("Whisper Base · MIT", destination: WhisperBaseModelManager.modelLicenseURL)
         Link("WhisperKit 1.1.0 · MIT", destination: WhisperBaseModelManager.whisperKitLicenseURL)
     }
 

@@ -131,11 +131,17 @@ class AppFlowsTest {
         compose.onNode(details).assertDoesNotExist()
         diary.performScrollToIndex(0)
         waitFor(todayLabel)
+        // Meals can be planned ahead, so today isn't the last day.
         diary.performScrollToNode(hasTestTag("home.viewMore"))
         viewMore.performTouchInput { swipeLeft() }
         compose.onNode(details).assertDoesNotExist()
         diary.performScrollToIndex(0)
-        compose.onNode(todayLabel).assertIsDisplayed()
+        waitFor(hasTestTag("home.week.day") and isSelected())
+        diary.performScrollToNode(hasTestTag("home.viewMore"))
+        viewMore.performTouchInput { swipeRight() }
+        compose.onNode(details).assertDoesNotExist()
+        diary.performScrollToIndex(0)
+        waitFor(todayLabel)
         diary.performScrollToNode(hasTestTag("home.viewMore"))
         viewMore.performTouchInput { click(center) }
         waitFor(details)
@@ -749,9 +755,8 @@ class AppFlowsTest {
             .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         assertTrue("The final meal card can scroll completely above Log Food", cardBounds.bottom <= addBounds.top)
         val titleBounds = compose.onNodeWithTag("home.mealHeader.${saved.mealType.name}.title").fetchSemanticsNode().boundsInRoot
-        val iconBounds = compose.onNodeWithTag("home.mealHeader.${saved.mealType.name}.icon").fetchSemanticsNode().boundsInRoot
         val totalsBounds = compose.onNodeWithTag("home.mealHeader.${saved.mealType.name}.totals").fetchSemanticsNode().boundsInRoot
-        assertEquals("Meal totals align with the leading edge of the header", iconBounds.left, totalsBounds.left, 1f)
+        assertEquals("Meal totals start under the meal's name", titleBounds.left, totalsBounds.left, 1f)
         assertTrue("Meal totals sit below the title", totalsBounds.top >= titleBounds.bottom)
         assertTrue("Meal totals stay clear of the pinned dock", totalsBounds.bottom <= addBounds.top)
 

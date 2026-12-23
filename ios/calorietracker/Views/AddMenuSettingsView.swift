@@ -23,8 +23,12 @@ struct AddMenuSettingsView: View {
                             Text(method.title).tag(Optional(method))
                         }
                     }
+                    .pickerStyle(.menu)
+                    .tint(.secondary)
                 }
             }
+            .listRowBackground(AppColors.appCard)
+
             Section {
                 Stepper(
                     value: Binding(
@@ -33,18 +37,14 @@ struct AddMenuSettingsView: View {
                     ),
                     in: 0...3
                 ) {
-                    Label {
-                        Text("Groups")
-                    } icon: {
-                        Image(systemName: "square.stack.3d.up.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
+                    SettingsLabel("Groups", systemImage: "square.stack.3d.up.fill")
                 }
             } header: {
                 Text("Food Add Menu")
             } footer: {
                 Text("Customize the Home + button food menu. Water and fasting stay separate when enabled. This does not change app-icon Quick Actions.")
             }
+            .listRowBackground(AppColors.appCard)
 
             if !config.groups.isEmpty {
                 groupOrderSection
@@ -58,7 +58,7 @@ struct AddMenuSettingsView: View {
             if !hiddenMethods.isEmpty {
                 Section {
                     ForEach(hiddenMethods) { method in
-                        Label(method.title, systemImage: method.systemImageName)
+                        SettingsLabel(Text(method.title), systemImage: method.systemImageName, color: .secondary)
                             .foregroundStyle(.secondary)
                     }
                 } header: {
@@ -66,6 +66,7 @@ struct AddMenuSettingsView: View {
                 } footer: {
                     Text("These logging methods are not shown on the Home + menu.")
                 }
+                .listRowBackground(AppColors.appCard)
             }
 
             Section {
@@ -74,7 +75,9 @@ struct AddMenuSettingsView: View {
                     config = .iOSDefault
                 }
             }
+            .listRowBackground(AppColors.appCard)
         }
+        .settingsList()
         .environment(\.editMode, $editMode)
         .navigationTitle("+ Menu")
         .navigationBarTitleDisplayMode(.inline)
@@ -96,7 +99,7 @@ struct AddMenuSettingsView: View {
     private var groupOrderSection: some View {
         Section {
             ForEach(config.groups) { group in
-                Label(group.name, systemImage: addMenuGroupIcon(for: group))
+                SettingsLabel(Text(group.name), systemImage: addMenuGroupIcon(for: group))
             }
             .onMove { from, to in
                 config.groups.move(fromOffsets: from, toOffset: to)
@@ -104,12 +107,13 @@ struct AddMenuSettingsView: View {
         } header: {
             Text("Group Order")
         }
+        .listRowBackground(AppColors.appCard)
     }
 
     private var standaloneMethodsSection: some View {
         Section {
             ForEach(config.flatMethods) { method in
-                Label(method.title, systemImage: method.systemImageName)
+                SettingsLabel(Text(method.title), systemImage: method.systemImageName)
             }
             .onMove { from, to in
                 config.flatMethods.move(fromOffsets: from, toOffset: to)
@@ -130,6 +134,7 @@ struct AddMenuSettingsView: View {
         } footer: {
             Text("These methods appear directly under +, outside any group.")
         }
+        .listRowBackground(AppColors.appCard)
     }
 
     @ViewBuilder
@@ -138,7 +143,7 @@ struct AddMenuSettingsView: View {
             TextField("Group Name", text: group.name)
 
             ForEach(group.wrappedValue.methods) { method in
-                Label(method.title, systemImage: method.systemImageName)
+                SettingsLabel(Text(method.title), systemImage: method.systemImageName)
             }
             .onMove { from, to in
                 group.methods.wrappedValue.move(fromOffsets: from, toOffset: to)
@@ -157,6 +162,7 @@ struct AddMenuSettingsView: View {
         } header: {
             Text(group.name.wrappedValue)
         }
+        .listRowBackground(AppColors.appCard)
     }
 
     private var hiddenMethods: [FoodLogMethod] {
@@ -221,9 +227,12 @@ private struct MethodAssignmentSheet: View {
                 Button {
                     onSelect(method)
                 } label: {
-                    Label(method.title, systemImage: method.systemImageName)
+                    SettingsLabel(Text(method.title), systemImage: method.systemImageName)
                 }
+                .tint(.primary)
+                .listRowBackground(AppColors.appCard)
             }
+            .settingsList()
             .navigationTitle("Add Method")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

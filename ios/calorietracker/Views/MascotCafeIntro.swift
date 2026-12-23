@@ -47,31 +47,34 @@ struct MascotCafeInvite: View {
                     List { TipJarSettingsSection() }
                 } else {
                     ScrollView {
-                        VStack(spacing: 16) {
-                            Image(systemName: page == .community ? "person.3.fill" : "star.fill")
-                                .font(.largeTitle).foregroundStyle(AppColors.calorie).accessibilityHidden(true)
+                        VStack(spacing: 18) {
+                            AppIconTile(page == .community ? "person.3.fill" : "star.fill", size: 56)
                             if page == .community {
-                                Text("Community").font(.title2.bold())
-                                Link(destination: FudAILinks.x) { Label("Follow on X", systemImage: "at") }
-                                Link(destination: FudAILinks.instagram) { Label("Follow on Instagram", systemImage: "camera") }
-                                Link(destination: FudAILinks.discord) { Label("Join Discord", systemImage: "bubble.left.and.bubble.right") }
+                                Text("Community")
+                                    .font(.system(.title2, design: .rounded, weight: .bold))
+                                    .accessibilityAddTraits(.isHeader)
+                                FollowLinksCard()
                             } else {
                                 Button("Rate the App") { AppRating.rate(openURL: openURL) }
-                                    .buttonStyle(.borderedProminent)
+                                    .buttonStyle(AppPrimaryButtonStyle())
                             }
                         }
-                        .padding(24)
+                        .padding(.horizontal, AppLayout.sideMargin)
+                        .padding(.vertical, 24)
                     }
                 }
-                if page == .rating {
+                VStack(spacing: 4) {
+                    if page != .rating {
+                        Button("Continue") { showNextPage(after: page) }
+                            .buttonStyle(AppPrimaryButtonStyle())
+                    }
                     Button("Done", action: finish)
-                } else {
-                    Button("Continue") { showNextPage(after: page) }
-                        .buttonStyle(.borderedProminent)
-                    Button("Done", action: finish)
+                        .buttonStyle(PopupQuietButtonStyle())
                 }
+                .padding(.horizontal, AppLayout.sideMargin)
             }
-            .padding(.vertical, 16)
+            .padding(.vertical, 12)
+            .background(AppColors.appBackground.ignoresSafeArea())
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         } else {
@@ -85,26 +88,73 @@ struct MascotCafeInvite: View {
                             Label {
                                 Text("Play video", tableName: "MascotCafe")
                             } icon: { Image(systemName: "play.fill") }
-                                .font(.headline)
+                                .font(.system(.headline, design: .rounded))
                                 .padding(.horizontal, 14).padding(.vertical, 9)
                                 .foregroundStyle(.white)
                                 .background(.black.opacity(0.8), in: Capsule())
                                 .padding(12)
                         }
-                        .clipShape(RoundedRectangle(cornerRadius: 20))
+                        .clipShape(RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("Play video", tableName: "MascotCafe"))
-                Text("Meet the voice mascots", tableName: "MascotCafe").font(.title3.bold())
+                Text("Meet the voice mascots", tableName: "MascotCafe")
+                    .font(.system(.title2, design: .rounded, weight: .bold))
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
                 Button("Not now", action: finish)
+                    .buttonStyle(PopupQuietButtonStyle())
               }
               .frame(maxWidth: 390)
-              .padding(18)
+              .padding(AppLayout.sideMargin)
+              .padding(.top, 8)
               .frame(maxWidth: .infinity)
             }
-            .presentationDetents([.height(385), .large])
+            .background(AppColors.appBackground.ignoresSafeArea())
+            .presentationDetents([.height(355), .large])
             .presentationDragIndicator(.visible)
         }
+    }
+}
+
+/// Where to follow Fud AI, as the pop-ups that ask for it show it.
+struct FollowLinksCard: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            row(String(localized: "Follow on X"), systemImage: "at", url: FudAILinks.x)
+            Divider().padding(.leading, 48)
+            row(String(localized: "Follow on Instagram"), systemImage: "camera.fill", url: FudAILinks.instagram)
+            Divider().padding(.leading, 48)
+            row(String(localized: "Join Discord"), systemImage: "bubble.left.and.bubble.right.fill", url: FudAILinks.discord)
+        }
+        .padding(.vertical, 4)
+        .padding(.horizontal, AppLayout.cardPadding)
+        .appCard(padding: 0)
+    }
+
+    private func row(_ title: String, systemImage: String, url: URL) -> some View {
+        Link(destination: url) {
+            AppRow(systemImage: systemImage, title: title) {
+                Image(systemName: "arrow.up.right")
+                    .font(.system(.footnote, weight: .semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// The plain button under a pop-up's main one.
+struct PopupQuietButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(.body, design: .rounded, weight: .semibold))
+            .foregroundStyle(AppColors.calorie)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
 

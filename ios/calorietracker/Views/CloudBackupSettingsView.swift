@@ -16,26 +16,27 @@ struct CloudBackupSettingsSection: View {
                     else { backup.enabled = false }
                 }
             )) {
-                Label("iCloud Backup", systemImage: "icloud")
+                SettingsLabel("iCloud Backup", systemImage: "icloud.fill")
             }
+            .tint(AppColors.calorie)
             .accessibilityIdentifier("settings.cloudBackup.toggle")
             .disabled(backup.busy)
 
             if let last = backup.lastAt {
-                (Text("Last backup: ") + Text(shortDate(last)))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                AppStatusTag(text: String(localized: "Last backup: ") + shortDate(last), systemImage: "checkmark.circle.fill")
                     .accessibilityIdentifier("settings.cloudBackup.lastBackup")
             }
 
             if backup.enabled {
-                Button("Back up now") { Task { await run { try await backup.backupNow() } } }
+                Button { Task { await run { try await backup.backupNow() } } } label: { SettingsLabel("Back up now", systemImage: "arrow.clockwise") }
+                    .tint(.primary)
                     .accessibilityIdentifier("settings.cloudBackup.backupNow")
                     .disabled(backup.busy)
-                Button("Restore now") { Task { await run { try await backup.restoreNow() } } }
+                Button { Task { await run { try await backup.restoreNow() } } } label: { SettingsLabel("Restore now", systemImage: "icloud.and.arrow.down") }
+                    .tint(.primary)
                     .accessibilityIdentifier("settings.cloudBackup.restoreNow")
                     .disabled(backup.busy)
-                Button("Delete cloud backup", role: .destructive) { showDeleteConfirm = true }
+                Button(role: .destructive) { showDeleteConfirm = true } label: { SettingsLabel("Delete cloud backup", systemImage: "trash", color: .red) }
                     .accessibilityIdentifier("settings.cloudBackup.delete")
                     .disabled(backup.busy)
             }

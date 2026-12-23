@@ -51,7 +51,6 @@ struct BodyMeasurementsDetailView: View {
     @State private var showHistory = false
 
     private var latest: BodyMeasurement? { store.latestEntry }
-    private var unit: String { useMetric ? "cm" : "in" }
 
     private func displayValue(_ site: BodyMeasurement.Site) -> String {
         guard let cm = latest?.value(for: site) else { return String(localized: "Not set") }
@@ -65,24 +64,14 @@ struct BodyMeasurementsDetailView: View {
                     Button {
                         editingSite = site
                     } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "ruler")
-                                .foregroundStyle(AppColors.calorie)
-                                .frame(width: 22)
-                            Text(site.label)
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Text(displayValue(site))
-                                .foregroundStyle(.secondary)
-                            Image(systemName: "chevron.right")
-                                .font(.caption)
-                                .foregroundStyle(.tertiary)
-                        }
+                        SettingsValueRow(
+                            title: site.label,
+                            value: displayValue(site),
+                            showsChevron: true
+                        )
                     }
                     .buttonStyle(.plain)
                 }
-            } header: {
-                Text("Measurements")
             } footer: {
                 Text("Optional. Fud AI turns these into waist-to-hip, waist-to-height, body-fat %, and frame size, and reads them when it recalculates your goals and in Coach.")
             }
@@ -97,8 +86,8 @@ struct BodyMeasurementsDetailView: View {
                                 Text(chip.label)
                                 Spacer()
                                 Text(chip.value)
-                                    .foregroundStyle(AppColors.calorie)
                                     .fontWeight(.semibold)
+                                    .monospacedDigit()
                             }
                         }
                     }
@@ -111,24 +100,20 @@ struct BodyMeasurementsDetailView: View {
                     Button {
                         showHistory = true
                     } label: {
-                        HStack {
-                            Text("Measurement History")
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Text("\(store.entries.count)")
-                                .foregroundStyle(.secondary)
-                            Image(systemName: "chevron.right")
-                                .font(.caption)
-                                .foregroundStyle(.tertiary)
-                        }
+                        SettingsValueRow(
+                            title: String(localized: "Measurement History"),
+                            systemImage: "list.bullet",
+                            color: AppColors.body,
+                            value: "\(store.entries.count)",
+                            showsChevron: true
+                        )
                     }
                     .buttonStyle(.plain)
                 }
                 .listRowBackground(AppColors.appCard)
             }
         }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
+        .settingsList()
         .navigationTitle("Body Measurements")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $editingSite) { site in
@@ -199,34 +184,31 @@ private struct MeasurementEditSheet: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            Picker("Unit", selection: unitSelection) {
-                Text("cm").tag("cm")
-                Text("in").tag("ftin")
-            }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 24)
-            .padding(.top, 20)
-
-            NutritionPickerSheet(
-                label: site.label,
-                unit: lengthUnit(useMetric: useMetric),
-                currentValue: displayValue,
-                range: useMetric ? 10...250 : 4...100,
-                step: 1,
-                onSave: { value in onSave(useMetric ? Double(value) : Double(value) * 2.54) },
-                onResetToAuto: hasCurrent ? onClear : nil,
-                resetLabel: String(localized: "Clear", table: "BodyMeasurements"),
-                onValueChange: { displayValue = $0 }
+        NutritionPickerSheet(
+            label: site.label,
+            unit: lengthUnit(useMetric: useMetric),
+            currentValue: displayValue,
+            range: useMetric ? 10...250 : 4...100,
+            step: 1,
+            onSave: { value in onSave(useMetric ? Double(value) : Double(value) * 2.54) },
+            onResetToAuto: hasCurrent ? onClear : nil,
+            resetLabel: String(localized: "Clear", table: "BodyMeasurements"),
+            onValueChange: { displayValue = $0 },
+            header: AnyView(
+                Picker("Unit", selection: unitSelection) {
+                    Text("cm").tag("cm")
+                    Text("in").tag("ftin")
+                }
+                .pickerStyle(.segmented)
             )
-            // Re-key so a unit flip rebuilds the wheel seeded with the value
-            // converted above (its selection state is set once, in init).
-            .id(heightUnitRaw)
-        }
+        )
+        // Re-key so a unit flip rebuilds the wheel seeded with the value
+        // converted above (its selection state is set once, in init).
+        .id(heightUnitRaw)
     }
 }
 
-/// Full history with swipe-to-delete, mirroring AllWeightHistoryView.
+/// Full history, mirroring AllWeightHistoryView.
 struct AllBodyMeasurementsHistoryView: View {
     let entries: [BodyMeasurement]
     let gender: Gender
@@ -242,23 +224,13 @@ struct AllBodyMeasurementsHistoryView: View {
         NavigationStack {
             List {
                 ForEach(visibleEntries) { entry in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(weightHistoryFormatter.string(from: entry.date))
-                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        Text(summary(entry))
-                            .font(.system(.caption, design: .rounded))
-                            .foregroundStyle(.secondary)
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            pendingDeletion = entry
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                    }
+                    ProgressHistoryRow(
+                        title: weightHistoryFormatter.string(from: entry.date),
+                        detail: summary(entry)
+                    ) { pendingDeletion = entry }
                 }
             }
-            .listStyle(.insetGrouped)
+            .progressHistoryList()
             .navigationTitle("Measurement History")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

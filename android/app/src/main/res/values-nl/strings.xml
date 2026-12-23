@@ -47,7 +47,6 @@
     <string name="action_reset">Resetten</string>
     <string name="action_keep_going">Ga door</string>
     <string name="action_send">Verstuur</string>
-    <string name="action_pin">Vastzetten</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -428,7 +427,6 @@
     <string name="home_sodium_format">Natrium: %1$.1fmg</string>
     <string name="home_potassium_format">Kalium: %1$.1fmg</string>
     <string name="home_cholesterol_format">Cholesterol: %1$.1fmg</string>
-    <string name="home_serving_format">Portie: ~%1$dg</string>
     <string name="home_protein_value">Eiwit: %1$dg</string>
     <string name="home_carbs_value">Koolhydraten: %1$dg</string>
     <string name="home_fat_value">Vet: %1$dg</string>
@@ -452,7 +450,6 @@
     <string name="error_barcode_title">Deze barcode kon niet worden gebruikt</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Voedingsdetails</string>
     <string name="sheet_serving">Portie</string>
     <string name="recipe_servings_title">Porties in recept</string>
     <string name="recipe_servings_footer">Stel dit in nadat je alle ingrediënten hebt toegevoegd. Fud AI verdeelt het recept zodat je 1 portie logt, en Opgeslagen maaltijden onthouden die portiegrootte.</string>
@@ -469,7 +466,6 @@
     <string name="settings_add_menu_title">+-menu</string>
     <string name="settings_add_menu_food_section">Menu Voeding toevoegen</string>
     <string name="settings_add_menu_groups">Groepen</string>
-    <string name="sheet_nutrition">Voeding</string>
     <string name="sheet_meal">Maaltijd</string>
     <string name="sheet_more_nutrition">Meer voeding</string>
     <string name="sheet_name">Naam</string>
@@ -955,7 +951,6 @@
     <string name="sheet_gender">Geslacht</string>
     <string name="sheet_activity_level">Activiteitsniveau</string>
     <string name="sheet_goal">Doel</string>
-    <string name="sheet_target_weight">Streefgewicht</string>
     <string name="sheet_weight">Gewicht</string>
     <string name="sheet_birthday">Geboortedatum</string>
     <string name="sheet_appearance">Weergave</string>
@@ -972,7 +967,6 @@
     <string name="sheet_selected_a11y">Geselecteerd</string>
     <string name="sheet_reset_to_auto">Terug naar auto-balans</string>
 
-    <string name="sheet_macros">Macro\'s</string>
     <string name="sheet_macros_subtitle">Zet maximaal 2 macro\'s vast op exacte grammen. Niet-vastgezette worden automatisch berekend uit de resterende calorieën.</string>
     <string name="sheet_macro_pinned">vastgezet</string>
     <string name="sheet_macro_auto">auto</string>
@@ -1199,7 +1193,6 @@
     <string name="export_range">Bereik</string>
     <string name="export_format">Indeling</string>
     <string name="export_action">Exporteren</string>
-    <string name="settings_other_nutrients">Overige voedingsstoffen</string>
     <string name="settings_other_nutrient_goals">Overige voedingsdoelen</string>
     <string name="settings_fasting_tracking">Vasten bijhouden</string>
     <string name="settings_walk_run_quick_log">Wandelen en hardlopen</string>
@@ -1290,9 +1283,6 @@
     <string name="settings_reset_autobalance">Terug naar auto-balans</string>
     <string name="settings_pace_loss_format">%1$s/week afvallen</string>
     <string name="settings_pace_gain_format">%1$s/week aankomen</string>
-    <string name="settings_macro_pin_hint">Zet maximaal 2 macro\'s vast op exacte grammen. Niet-vastgezette worden automatisch berekend uit de resterende calorieën.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (vastgezet)</string>
-    <string name="settings_macro_auto_label_format">%1$s (auto)</string>
     <string name="vm_health_connect_needed">Health Connect vereist</string>
     <string name="vm_not_enough_energy">Onvoldoende energiegegevens</string>
     <string name="vm_adaptive_on_message">Adaptieve doelen staan aan. Fud AI controleert eenmaal per week zodra er genoeg voedings- en gewichtsgegevens zijn.</string>
@@ -1411,8 +1401,6 @@
         <item quantity="one">%1$d voedingsmiddel kopiëren naar %2$s</item>
         <item quantity="other">%1$d voedingsmiddelen kopiëren naar %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">Eerste foto bewaard</string>
-    <string name="home_take_second_shot">Maak de tweede foto</string>
     <string name="edit_reprocess_section">Opnieuw verwerken met AI</string>
     <string name="edit_reprocess_hint">Voeg een notitie toe om dit item te verfijnen — bijv. grote kom, extra olijfolie — en tik dan op Opnieuw verwerken</string>
     <string name="edit_reprocess">Opnieuw verwerken</string>
@@ -1422,8 +1410,6 @@
     <string name="edit_remove_from_favorites">Verwijderen uit favorieten</string>
     <string name="edit_delete_food_log">Item uit logboek verwijderen</string>
     <string name="edit_reprocessing_failed">Opnieuw verwerken mislukt</string>
-    <string name="section_date_time">Datum en tijd</string>
-    <string name="section_share">Deel</string>
     <string name="placeholder_hour">Uur</string>
     <string name="placeholder_minute">Minuut</string>
     <string name="nutrition_label_trans_fat">Transvet</string>
@@ -1458,21 +1444,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">Sla maaltijdfoto\u2019s ook op in je galerij bij het loggen</string>
     <string name="settings_other_nutrients_note">Je eigen waarden blijven behouden als doelen worden bijgewerkt. Zet een voedingsstof terug op de standaardwaarde om AI deze weer te laten aanpassen.</string>
     <string name="settings_amino_acids_note">Als dit aan staat, schatten AI-voedselanalyses ook de 9 essentiële aminozuren. De waarden zijn AI-schattingen, geen metingen.</string>
-    <string name="settings_reset_defaults">Standaardwaarden herstellen</string>
     <string name="copy_from">Kopiëren van</string>
-    <string name="macro_protein_format">Eiwit: %1$s</string>
-    <string name="macro_carbs_format">Koolhydraten: %1$s</string>
-    <string name="macro_fat_format">Vet: %1$s</string>
     <string name="macro_abbrev_protein">E</string>
     <string name="macro_abbrev_carbs">K</string>
     <string name="macro_abbrev_fat">V</string>
     <string name="home_meal_macro_summary_format">%1$dE · %2$dK · %3$dV</string>
     <string name="nutrient_fiber_format">Vezels: %1$s g</string>
-    <string name="nutrient_sugar_format">Suiker: %1$s g</string>
-    <string name="nutrient_sat_fat_format">Verz. vet: %1$s g</string>
     <string name="nutrient_sodium_format">Natrium: %1$s mg</string>
-    <string name="nutrient_potassium_format">Kalium: %1$s mg</string>
-    <string name="nutrient_cholesterol_format">Cholesterol: %1$s mg</string>
     <string name="label_date">Datum</string>
     <string name="label_time">Tijd</string>
     <string name="share_meal">Maaltijd delen</string>

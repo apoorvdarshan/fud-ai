@@ -39,26 +39,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EventRepeat
-import androidx.compose.material.icons.filled.FilterAltOff
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.GpsFixed
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tag
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -95,7 +90,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppRow
+import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.data.ExerciseRepository
 import com.apoorvdarshan.calorietracker.data.ExerciseSort
@@ -103,7 +113,6 @@ import com.apoorvdarshan.calorietracker.data.ExerciseVisual
 import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.UserExercise
 import com.apoorvdarshan.calorietracker.models.WorkoutSplitGroup
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.time.LocalDate
@@ -362,8 +371,8 @@ internal fun WorkoutPickerSheet(
             )
 
             Column(
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = Modifier.padding(top = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 if (!request.isSavedContext) {
                     PickerSourceControl(
@@ -372,20 +381,23 @@ internal fun WorkoutPickerSheet(
                             focus.clearFocus()
                             source = it
                             onSourceChange(it)
-                        }
+                        },
+                        modifier = Modifier.padding(horizontal = AppLayout.SideMargin).padding(bottom = 8.dp)
                     )
                 }
 
                 SearchPill(
                     value = filter.search,
-                    onValueChange = { value -> updateFilter { it.copy(search = value) } }
+                    onValueChange = { value -> updateFilter { it.copy(search = value) } },
+                    modifier = Modifier.padding(horizontal = AppLayout.SideMargin)
                 )
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(9.dp),
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = AppLayout.SideMargin),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (!hidePrimaryFilter) {
@@ -451,18 +463,19 @@ internal fun WorkoutPickerSheet(
                 }
             }
 
-            ResultsHeader(
-                count = items.size,
-                sortTitle = stringResource(filter.sort.titleRes),
-                canReset = hasActiveFilters,
-                onReset = {
-                    focus.clearFocus()
-                    updateFilter { WorkoutPickerFilterState() }
-                },
-                selectedSort = filter.sort,
-                onSort = { selected -> updateFilter { it.copy(sort = selected) } },
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
-            )
+            OneLineTextSize {
+                ResultsHeader(
+                    count = items.size,
+                    canReset = hasActiveFilters,
+                    onReset = {
+                        focus.clearFocus()
+                        updateFilter { WorkoutPickerFilterState() }
+                    },
+                    selectedSort = filter.sort,
+                    onSort = { selected -> updateFilter { it.copy(sort = selected) } },
+                    modifier = Modifier.padding(horizontal = AppLayout.SideMargin)
+                )
+            }
 
             Box(
                 modifier = Modifier
@@ -477,7 +490,7 @@ internal fun WorkoutPickerSheet(
                     state = listState,
                     userScrollEnabled = false,
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 28.dp)
+                    contentPadding = PaddingValues(start = AppLayout.SideMargin, end = AppLayout.SideMargin, bottom = 28.dp)
                 ) {
                     if (items.isEmpty()) {
                         item(key = "empty-picker") {
@@ -488,9 +501,12 @@ internal fun WorkoutPickerSheet(
                             )
                         }
                     } else {
-                        items(items.take(120), key = { it.id }) { item ->
+                        val shown = items.take(120)
+                        itemsIndexed(shown, key = { _, item -> item.id }) { index, item ->
                             val isSaved = item.id in savedExerciseIds
+                            val isSelected = item.id in selectedExerciseIds
                             SwipeablePickerBookmarkRow(
+                                modifier = Modifier.exerciseListCard(index, shown.size),
                                 itemId = item.id,
                                 isSaved = isSaved,
                                 onToggleSaved = { onToggleSaved(item.id) }
@@ -498,58 +514,34 @@ internal fun WorkoutPickerSheet(
                                 ExerciseRow(
                                     item = item,
                                     visual = repository.visualFor(item, visualGender),
+                                    detail = labels.sortDetail(item, filter.sort),
                                     onClick = { onToggleExercise(item) },
                                     trailingContent = {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(2.dp)
-                                        ) {
-                                            IconButton(onClick = { onToggleSaved(item.id) }, modifier = Modifier.size(36.dp)) {
-                                                Icon(
-                                                    if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
-                                                    contentDescription = stringResource(if (isSaved) R.string.workout_unsave_exercise else R.string.workout_save_exercise),
-                                                    tint = if (isSaved) AppColors.Calorie else workoutsColors().mutedText,
-                                                    modifier = Modifier.size(20.dp)
-                                                )
-                                            }
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(34.dp)
-                                                    .clip(CircleShape)
-                                                    .background(
-                                                        if (item.id in selectedExerciseIds) AppColors.Calorie
-                                                        else workoutsColors().panel.copy(alpha = 0.52f)
-                                                    )
-                                                    .clickable { onToggleExercise(item) },
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                Icon(
-                                                    if (item.id in selectedExerciseIds) Icons.Filled.Check else Icons.Filled.AddCircle,
-                                                    contentDescription = stringResource(if (item.id in selectedExerciseIds) R.string.workout_remove_from_day else R.string.workout_add_to_day),
-                                                    tint = if (item.id in selectedExerciseIds) Color.White else workoutsColors().mutedText,
-                                                    modifier = Modifier.size(if (item.id in selectedExerciseIds) 18.dp else 23.dp)
-                                                )
-                                            }
-                                            IconButton(
-                                                onClick = { previewItem = item },
-                                                modifier = Modifier.size(36.dp)
-                                            ) {
-                                                Icon(
-                                                    Icons.Filled.Info,
-                                                    contentDescription = stringResource(R.string.workout_preview_exercise, labels.name(item.id, item.name)),
-                                                    tint = workoutsColors().accent,
-                                                    modifier = Modifier.size(20.dp)
-                                                )
-                                            }
+                                        // The last icon, not its touch area, lines up with the card's edge.
+                                        Row(Modifier.offset(x = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            PickerRowButton(
+                                                icon = if (isSelected) Icons.Filled.CheckCircle else Icons.Outlined.AddCircleOutline,
+                                                description = stringResource(if (isSelected) R.string.workout_remove_from_day else R.string.workout_add_to_day),
+                                                active = isSelected,
+                                                iconSize = 24.dp,
+                                                onClick = { onToggleExercise(item) }
+                                            )
+                                            PickerRowButton(
+                                                icon = if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                                                description = stringResource(if (isSaved) R.string.workout_unsave_exercise else R.string.workout_save_exercise),
+                                                active = isSaved,
+                                                onClick = { onToggleSaved(item.id) }
+                                            )
+                                            PickerRowButton(
+                                                icon = Icons.Outlined.Info,
+                                                description = stringResource(R.string.workout_preview_exercise, labels.name(item.id, item.name)),
+                                                active = false,
+                                                onClick = { previewItem = item }
+                                            )
                                         }
                                     }
                                 )
                             }
-                            HorizontalDivider(
-                                color = workoutsColors().hairline.copy(alpha = 0.28f),
-                                thickness = 0.5.dp,
-                                modifier = Modifier.padding(start = 144.dp, end = 20.dp)
-                            )
                         }
                     }
                 }
@@ -583,39 +575,39 @@ private fun ExercisePickerPreview(
             modifier = Modifier.fillMaxSize()
         )
 
-        FudGlassSurface(
-            modifier = Modifier
+        // Adding is the main action; once it is added, taking it off again is the quiet one.
+        val label = stringResource(if (isSelected) R.string.workout_remove_from_day else R.string.workout_add_exercise)
+        Box(
+            Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 18.dp),
-            cornerRadius = 30.dp,
-            padding = 6.dp
+                .background(colors.background)
+                .padding(horizontal = AppLayout.SideMargin, vertical = 12.dp)
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(CircleShape)
-                    .background(if (isSelected) colors.panel else AppColors.Calorie)
-                    .clickable { onToggle() }
-                    .padding(horizontal = 20.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Icon(
-                    if (isSelected) Icons.Filled.Check else Icons.Filled.AddCircle,
-                    contentDescription = null,
-                    tint = if (isSelected) colors.accent else androidx.compose.ui.graphics.Color.White,
-                    modifier = Modifier.size(21.dp)
-                )
-                Spacer(Modifier.size(8.dp))
-                Text(
-                    stringResource(if (isSelected) R.string.workout_remove_from_day else R.string.workout_add_exercise),
-                    color = if (isSelected) colors.charcoal else androidx.compose.ui.graphics.Color.White,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
+            if (isSelected) {
+                AppSecondaryButton(label, onToggle, icon = Icons.Filled.CheckCircle)
+            } else {
+                AppPrimaryButton(label, onToggle, icon = Icons.Filled.AddCircle)
             }
         }
+    }
+}
+
+@Composable
+private fun PickerRowButton(
+    icon: ImageVector,
+    description: String,
+    active: Boolean,
+    onClick: () -> Unit,
+    iconSize: Dp = 20.dp
+) {
+    IconButton(onClick = onClick, modifier = Modifier.size(width = 38.dp, height = 48.dp)) {
+        Icon(
+            icon,
+            contentDescription = description,
+            tint = if (active) AppColors.Calorie else workoutsColors().mutedText,
+            modifier = Modifier.size(iconSize)
+        )
     }
 }
 
@@ -627,8 +619,14 @@ private fun PickerHeader(
     onCreate: (() -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
+    val creates = showCreate && onCreate != null
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 16.dp, end = 12.dp),
+        // The create icon has 12 dp of touch space around it, so its edge lines up with the fields below.
+        modifier = Modifier.fillMaxWidth().padding(
+            start = if (creates) AppLayout.SideMargin - 12.dp else AppLayout.SideMargin,
+            top = 16.dp,
+            end = AppLayout.SideMargin
+        ),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (showCreate && onCreate != null) {
@@ -640,16 +638,15 @@ private fun PickerHeader(
             Text(
                 title,
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.ExtraBold,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 pluralStringResource(R.plurals.exercises_count, count, count),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f),
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp
             )
         }
         FudGlassTextButton(text = stringResource(R.string.action_done), onClick = onDismiss)
@@ -662,7 +659,13 @@ private fun PickerSourceControl(
     onSelect: (WorkoutPickerSource) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    FudGlassSurface(modifier = modifier.fillMaxWidth(), cornerRadius = 18.dp, padding = 4.dp) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(AppLayout.ButtonCorner))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
+            .padding(3.dp)
+    ) {
         // Equal-height segments: a label that wraps to two lines grows all three together.
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
             listOf(
@@ -675,10 +678,11 @@ private fun PickerSourceControl(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (selected) AppColors.Calorie.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
-                        .clickable { onSelect(option) }
-                        .padding(vertical = 10.dp, horizontal = 4.dp),
+                        .heightIn(min = 42.dp)
+                        .clip(RoundedCornerShape(13.dp))
+                        .background(if (selected) MaterialTheme.colorScheme.surface else Color.Transparent)
+                        .selectable(selected = selected, role = Role.Tab) { onSelect(option) }
+                        .padding(vertical = 8.dp, horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
@@ -689,7 +693,7 @@ private fun PickerSourceControl(
                             WorkoutPickerSource.MINE -> Icons.Filled.Person
                         },
                         contentDescription = null,
-                        tint = if (selected) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.48f),
+                        tint = if (selected) AppColors.Calorie else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(17.dp)
                     )
                     Spacer(Modifier.width(6.dp))
@@ -697,10 +701,10 @@ private fun PickerSourceControl(
                     // ("Verilənlər bazası", "Base de données") wrap instead of truncating.
                     Text(
                         label,
-                        color = if (selected) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f),
-                        fontSize = 13.sp,
-                        lineHeight = 15.sp,
-                        fontWeight = FontWeight.Bold,
+                        color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 14.sp,
+                        lineHeight = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -716,13 +720,14 @@ private fun SwipeablePickerBookmarkRow(
     itemId: String,
     isSaved: Boolean,
     onToggleSaved: () -> Unit,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     val density = LocalDensity.current
     val saveTriggerPx = with(density) { 120.dp.toPx() }
     var offsetPx by remember(itemId) { mutableFloatStateOf(0f) }
 
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
         val maxSwipePx = with(density) { maxWidth.toPx() * 0.58f }
         Box(Modifier.fillMaxWidth()) {
             PickerSwipeBackground(offsetPx = offsetPx, isSaved = isSaved)
@@ -730,7 +735,7 @@ private fun SwipeablePickerBookmarkRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .offset { IntOffset(offsetPx.roundToInt(), 0) }
-                    .background(workoutsColors().background)
+                    .background(MaterialTheme.colorScheme.surface)
                     .pointerInput(itemId, isSaved, maxSwipePx) {
                         detectHorizontalDragGestures(
                             onHorizontalDrag = { change, dragAmount ->
@@ -801,47 +806,30 @@ private fun PickerEmptyState(
     onCreateExercise: (() -> Unit)? = null
 ) {
     val noCustomExercises = source == WorkoutPickerSource.MINE && !hasUserExercises
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 54.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(9.dp)
-    ) {
-        Icon(
-            when (source) {
+    AppCard {
+        AppEmptyState(
+            icon = when (source) {
                 WorkoutPickerSource.SAVED -> Icons.Filled.BookmarkBorder
                 WorkoutPickerSource.MINE -> Icons.Filled.Person
                 WorkoutPickerSource.DATASET -> Icons.Filled.FitnessCenter
             },
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
-            modifier = Modifier.size(38.dp)
-        )
-        Text(
-            stringResource(
+            title = stringResource(
                 when {
                     source == WorkoutPickerSource.SAVED -> R.string.workout_saved_empty_title
                     noCustomExercises -> R.string.workout_mine_empty_title
                     else -> R.string.workout_no_matches_title
                 }
             ),
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            stringResource(
+            message = stringResource(
                 when {
                     source == WorkoutPickerSource.SAVED -> R.string.workout_saved_empty_subtitle
                     noCustomExercises -> R.string.workout_mine_empty_subtitle
                     else -> R.string.workout_no_matches_subtitle
                 }
             ),
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f),
-            fontSize = 13.sp
+            actionText = stringResource(R.string.workout_create_exercise).takeIf { source != WorkoutPickerSource.SAVED },
+            onAction = onCreateExercise
         )
-        if (source != WorkoutPickerSource.SAVED && onCreateExercise != null) {
-            FudGlassTextButton(text = stringResource(R.string.workout_create_exercise), onClick = onCreateExercise)
-        }
     }
 }
 
@@ -861,24 +849,23 @@ internal fun WorkoutCopySheet(
         containerColor = MaterialTheme.colorScheme.background
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 18.dp),
+            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = AppLayout.SideMargin),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.workout_copy_from_day), fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(stringResource(R.string.workout_copy_from_day), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Text(
                         stringResource(R.string.workout_copy_target, selectedDateTitle(LocalResources.current, targetDate)),
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.54f),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 13.sp
                     )
                 }
                 IconButton(onClick = onDismiss) {
                     Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.workout_copy_close))
                 }
             }
-            Text(stringResource(R.string.workout_copy_what), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.workout_copy_what), fontSize = 17.sp, fontWeight = FontWeight.Bold)
             val withDetailsLabel = stringResource(R.string.workout_copy_with_details)
             val withoutDetailsLabel = stringResource(R.string.workout_copy_without_details)
             GlassSegmentedControl(
@@ -892,26 +879,28 @@ internal fun WorkoutCopySheet(
                     if (includeSetDetails) R.string.workout_copy_with_details_hint
                     else R.string.workout_copy_without_details_hint
                 ),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.54f),
-                fontSize = 12.sp
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp,
+                lineHeight = 18.sp
             )
             if (days.isEmpty()) {
                 Text(
                     stringResource(R.string.workout_copy_empty),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 38.dp),
-                    fontSize = 14.sp
+                    textAlign = TextAlign.Center,
+                    fontSize = 15.sp
                 )
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().heightIn(max = 460.dp),
-                    verticalArrangement = Arrangement.spacedBy(9.dp),
                     contentPadding = PaddingValues(bottom = 24.dp)
                 ) {
-                    items(days, key = { it.date }) { day ->
+                    itemsIndexed(days, key = { _, day -> day.date }) { index, day ->
                         WorkoutCopyDayRow(
                             day = day,
-                            onClick = { onCopy(day.date, includeSetDetails) }
+                            onClick = { onCopy(day.date, includeSetDetails) },
+                            modifier = Modifier.exerciseListCard(index, days.size, lineInset = 60.dp)
                         )
                     }
                 }
@@ -923,7 +912,8 @@ internal fun WorkoutCopySheet(
 @Composable
 private fun WorkoutCopyDayRow(
     day: WorkoutCopyDayUi,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val previewNames = day.exerciseNames.take(3).joinToString()
@@ -932,37 +922,17 @@ private fun WorkoutCopyDayRow(
     } else {
         previewNames
     }
-    FudGlassSurface(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        cornerRadius = 18.dp,
-        padding = 13.dp
+    AppRow(
+        title = day.date.format(shortWeekdayMonthDayFormatter(locale)),
+        subtitle = subtitle,
+        icon = Icons.Filled.EventRepeat,
+        modifier = modifier.clickable(onClick = onClick).padding(horizontal = 12.dp)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(11.dp)
-        ) {
-            Icon(Icons.Filled.EventRepeat, contentDescription = null, tint = AppColors.Calorie)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    day.date.format(shortWeekdayMonthDayFormatter(locale)),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    subtitle,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f),
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Text(
-                "${day.exerciseNames.size}",
-                color = AppColors.Calorie,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.ExtraBold
-            )
-        }
+        Text(
+            day.exerciseNames.size.formattedWholeNumber(),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.SemiBold
+        )
     }
 }

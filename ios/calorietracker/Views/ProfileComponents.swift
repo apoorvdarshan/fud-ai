@@ -1,65 +1,290 @@
 import SwiftUI
 
-// MARK: - Profile Header Section
+// MARK: - Settings Rows
 
-struct ProfileHeaderSection: View {
-    let profile: UserProfile
+// Every settings page is a List with `settingsList()`: rows at least 52 high, with a small icon in
+// the colour of its meaning, the name, and the value or switch at the right edge.
 
-    var body: some View {
-        VStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: AppColors.calorieGradient,
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(width: 80, height: 80)
-                    .shadow(color: AppColors.calorie.opacity(0.3), radius: 8, y: 4)
+enum SettingsRowLayout {
+    static let iconWidth: CGFloat = 26
+    static let iconSpacing: CGFloat = 12
+}
 
-                Text(profile.initials)
-                    .font(.system(size: 32, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
-            }
-
-            Text(profile.displayName)
-                .font(.system(.title2, design: .rounded, weight: .bold))
-
-            Text("\(profile.effectiveCalories) kcal / day")
-                .font(.system(.subheadline, design: .rounded, weight: .medium))
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
+/// A setting's icon in one fixed column, then its name, so names and dividers line up.
+struct SettingsLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        SettingsLabelBody(configuration: configuration)
     }
 }
 
-// MARK: - Profile Info Row
+private struct SettingsLabelBody: View {
+    let configuration: LabelStyleConfiguration
+    @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
 
+    var body: some View {
+        HStack(spacing: SettingsRowLayout.iconSpacing) {
+            configuration.icon
+                .frame(width: SettingsRowLayout.iconWidth * min(scale, 1.4))
+                .accessibilityHidden(true)
+            configuration.title
+        }
+    }
+}
+
+/// Puts a grey line under a setting's name, starting where the name starts.
+private struct SettingsDetailModifier: ViewModifier {
+    @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
+
+    func body(content: Content) -> some View {
+        content
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.leading, SettingsRowLayout.iconWidth * min(scale, 1.4) + SettingsRowLayout.iconSpacing)
+    }
+}
+
+extension View {
+    /// The look of every settings `List` or `Form`. Its sections still set `listRowBackground`.
+    func settingsList() -> some View {
+        labelStyle(SettingsLabelStyle())
+            .fontDesign(.rounded)
+            .headerProminence(.increased)
+            .environment(\.defaultMinListRowHeight, 52)
+            .listSectionSpacing(AppLayout.cardSpacing)
+            .contentMargins(.top, 12, for: .scrollContent)
+            .scrollContentBackground(.hidden)
+            .background(AppColors.appBackground)
+    }
+
+    /// The grey line that says what the setting above it means.
+    func settingsDetail() -> some View {
+        modifier(SettingsDetailModifier())
+    }
+}
+
+/// A setting's name with its icon in the colour of its meaning.
+struct SettingsLabel: View {
+    let title: Text
+    let systemImage: String
+    var color: Color = AppColors.calorie
+
+    init(_ title: LocalizedStringKey, systemImage: String, color: Color = AppColors.calorie) {
+        self.init(Text(title), systemImage: systemImage, color: color)
+    }
+
+    init(_ title: Text, systemImage: String, color: Color = AppColors.calorie) {
+        self.title = title
+        self.systemImage = systemImage
+        self.color = color
+    }
+
+    var body: some View {
+        Label {
+            title
+        } icon: {
+            Image(systemName: systemImage)
+                .foregroundStyle(color)
+        }
+        // Set here too: a list gives the label of a switch, menu or picker its own style.
+        .labelStyle(SettingsLabelStyle())
+    }
+}
+
+/// The arrow of a row that opens a sheet, like the one a NavigationLink draws itself. It points down on
+/// a row that has opened more rows under it.
+struct SettingsChevron: View {
+    var isOpen = false
+
+    var body: some View {
+        Image(systemName: isOpen ? "chevron.down" : "chevron.forward")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.tertiary)
+            .accessibilityHidden(true)
+    }
+}
+
+/// A setting's name with its value at the right edge, or under the name when the text is large.
+struct SettingsValueRow: View {
+    let title: String
+    var systemImage: String?
+    var color: Color = AppColors.calorie
+    var value: String?
+    var showsChevron = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let systemImage {
+                Label {
+                    text
+                } icon: {
+                    Image(systemName: systemImage)
+                        .foregroundStyle(color)
+                }
+            } else {
+                text
+            }
+            if showsChevron {
+                if value == nil || typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                SettingsChevron()
+            }
+        }
+        .contentShape(.rect)
+    }
+
+    private var text: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            Text(title)
+            if let value {
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                Text(value)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(0.65)
+            }
+        }
+    }
+}
+
+/// A setting picked from a menu that opens from the whole row, or from everything right of the "i". A long
+/// value gets smaller, where a menu `Picker` would wrap it or drop it under the name.
+struct SettingsMenuRow<Option: Hashable>: View {
+    let title: String
+    let systemImage: String
+    var color: Color = AppColors.calorie
+    @Binding var selection: Option
+    let options: [Option]
+    let label: (Option) -> String
+    /// What the row shows when the menu's own label is too long for it.
+    var shortLabel: ((Option) -> String)? = nil
+    /// A picture in front of the option, in the menu and on the row.
+    var image: ((Option) -> UIImage)? = nil
+    var help: SettingsHelp? = nil
+    var identifier: String? = nil
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var isLarge: Bool { typeSize.isAccessibilitySize }
+
+    var body: some View {
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 8))
+        Group {
+            if let help {
+                layout {
+                    HStack(spacing: 8) {
+                        name.accessibilityHidden(true)
+                        SettingsHelpButton(title: title, help: help)
+                    }
+                    .layoutPriority(1)
+                    menu { value }
+                }
+            } else {
+                menu {
+                    layout {
+                        name.layoutPriority(1)
+                        value
+                    }
+                }
+            }
+        }
+        // As tall as a row with a switch, so a grey line under either starts at the same place.
+        .frame(minHeight: isLarge ? nil : 26)
+    }
+
+    private var name: some View {
+        SettingsLabel(Text(title), systemImage: systemImage, color: color)
+            .foregroundStyle(Color.primary)
+            .multilineTextAlignment(.leading)
+    }
+
+    private var value: some View {
+        HStack(spacing: 5) {
+            HStack(spacing: 0) {
+                if let image { Image(uiImage: image(selection)) }
+                Text((shortLabel ?? label)(selection))
+                    .multilineTextAlignment(.trailing)
+                    .lineLimit(isLarge ? nil : 1)
+                    .minimumScaleFactor(isLarge ? 1 : 0.7)
+            }
+            Image(systemName: "chevron.up.chevron.down")
+                .font(.footnote)
+        }
+        // Not `.secondary`, which would be a pale version of the menu's tint.
+        .foregroundStyle(Color.secondary)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+
+    private func menu(@ViewBuilder content: () -> some View) -> some View {
+        Menu {
+            Picker(title, selection: $selection) {
+                ForEach(options, id: \.self) { option in
+                    Group {
+                        if let image {
+                            Label { Text(label(option)) } icon: { Image(uiImage: image(option)) }
+                        } else {
+                            Text(label(option))
+                        }
+                    }
+                    .tag(option)
+                }
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+        } label: {
+            content()
+                .frame(minHeight: 48)
+                .contentShape(.rect)
+        }
+        // Easy to hit without making the row taller than the others.
+        .padding(.vertical, isLarge ? 0 : -11)
+        .accessibilityLabel(title)
+        .accessibilityValue(label(selection))
+        .accessibilityIdentifier(identifier ?? "")
+    }
+}
+
+/// A row that shows a value and opens its editor.
 struct ProfileInfoRow: View {
     let icon: String
     let label: String
     let value: String
+    var color: Color = AppColors.calorie
     var help: SettingsHelp? = nil
     var action: (() -> Void)? = nil
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         if let help {
             // The "i" sits between two halves of the row, since a button can't hold another one.
-            HStack(spacing: 8) {
-                Button {
-                    action?()
-                } label: {
-                    name.contentShape(.rect)
+            let isLarge = typeSize.isAccessibilitySize
+            let layout = isLarge
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 8))
+            layout {
+                HStack(spacing: 8) {
+                    Button {
+                        action?()
+                    } label: {
+                        SettingsValueRow(title: LocalizedDisplayText.text(label), systemImage: icon, color: color)
+                    }
+                    .accessibilityHidden(true)
+                    SettingsHelpButton(title: LocalizedDisplayText.text(label), help: help)
                 }
-                .accessibilityHidden(true)
-                SettingsHelpButton(title: LocalizedDisplayText.text(label), help: help)
+                .layoutPriority(1)
                 Button {
                     action?()
                 } label: {
-                    valueHalf.contentShape(.rect)
+                    HStack(spacing: 8) {
+                        Spacer(minLength: 0)
+                        Text(value)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(isLarge ? nil : 1)
+                            .minimumScaleFactor(isLarge ? 1 : 0.75)
+                        if action != nil { SettingsChevron() }
+                    }
+                    .contentShape(.rect)
                 }
                 .accessibilityLabel(LocalizedDisplayText.text(label))
                 .accessibilityValue(value)
@@ -70,43 +295,126 @@ struct ProfileInfoRow: View {
             Button {
                 action?()
             } label: {
-                HStack {
-                    name
-                    valueHalf
-                }
+                SettingsValueRow(
+                    title: LocalizedDisplayText.text(label), systemImage: icon, color: color,
+                    value: value, showsChevron: action != nil
+                )
             }
             .buttonStyle(.plain)
             .disabled(action == nil)
         }
     }
+}
 
-    private var name: some View {
-        Label {
-            Text(LocalizedDisplayText.text(label))
-        } icon: {
-            Image(systemName: icon)
-                .foregroundStyle(AppColors.calorie)
-        }
-    }
+// MARK: - Picker Sheets
 
-    private var valueHalf: some View {
-        HStack {
-            Spacer()
-            Text(value)
-                .foregroundStyle(.secondary)
-            if action != nil {
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
+/// A small sheet that sets one value: Cancel and the title in the bar, the wheel on a card, Save,
+/// and quieter actions under it.
+struct WheelSheet<Header: View, Wheel: View, Extra: View>: View {
+    let title: String
+    var canSave = true
+    let onSave: () -> Void
+    /// Stands above the card, such as the unit switch.
+    @ViewBuilder var header: Header
+    @ViewBuilder var wheel: Wheel
+    @ViewBuilder var extra: Extra
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: AppLayout.cardSpacing) {
+                header
+                wheel
+                    .frame(maxWidth: .infinity)
+                    .appCard(padding: 0)
+                Button("Save") {
+                    onSave()
+                    dismiss()
+                }
+                .buttonStyle(AppPrimaryButtonStyle())
+                .disabled(!canSave)
+                extra
+                    .font(.system(.subheadline, design: .rounded, weight: .medium))
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, AppLayout.sideMargin)
+            .padding(.top, 8)
+            .background(AppColors.appBackground)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
             }
         }
+    }
+}
+
+extension WheelSheet where Header == EmptyView, Extra == EmptyView {
+    init(title: String, onSave: @escaping () -> Void, @ViewBuilder wheel: () -> Wheel) {
+        self.init(title: title, onSave: onSave, header: {}, wheel: wheel, extra: {})
+    }
+}
+
+extension WheelSheet where Header == EmptyView {
+    init(
+        title: String, onSave: @escaping () -> Void,
+        @ViewBuilder wheel: () -> Wheel, @ViewBuilder extra: () -> Extra
+    ) {
+        self.init(title: title, onSave: onSave, header: {}, wheel: wheel, extra: extra)
+    }
+}
+
+extension WheelSheet where Extra == EmptyView {
+    init(
+        title: String, onSave: @escaping () -> Void,
+        @ViewBuilder header: () -> Header, @ViewBuilder wheel: () -> Wheel
+    ) {
+        self.init(title: title, onSave: onSave, header: header, wheel: wheel, extra: {})
+    }
+}
+
+/// One wheel of whole numbers.
+struct WheelColumn: View {
+    let title: Text
+    @Binding var selection: Int
+    let values: [Int]
+    var width: CGFloat = 100
+    var label: (Int) -> Text = { Text("\($0)") }
+
+    var body: some View {
+        Picker(selection: $selection) {
+            ForEach(values, id: \.self) { value in
+                label(value).tag(value)
+                    .font(.system(.title2, design: .rounded, weight: .semibold))
+            }
+        } label: {
+            title
+        }
+        .pickerStyle(.wheel)
+        .frame(width: width)
+        .clipped()
+    }
+}
+
+/// The unit beside a wheel.
+struct WheelUnit: View {
+    let text: Text
+
+    init(_ text: Text) { self.text = text }
+
+    var body: some View {
+        text
+            .font(.system(.title3, design: .rounded))
+            .foregroundStyle(.secondary)
+            .padding(.leading, 4)
     }
 }
 
 // MARK: - Height Picker Sheet
 
 struct HeightPickerSheet: View {
-    @Environment(\.dismiss) private var dismiss
     @AppStorage("heightUnit") private var heightUnitRaw = "ftin"
     let currentHeightCm: Double
     let onSave: (Double) -> Void
@@ -128,107 +436,36 @@ struct HeightPickerSheet: View {
     private var useMetric: Bool { heightUnitRaw == "cm" }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                Text("Height")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-
-                Picker("Unit", selection: $heightUnitRaw) {
-                    Text("cm").tag("cm")
-                    Text("ft / in").tag("ftin")
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 24)
-                .onChange(of: heightUnitRaw) { _, newValue in
-                    // Convert the currently selected value so toggling mid-edit keeps it,
-                    // clamped into the destination wheel's rows (100...250 cm / 3'0"...8'11")
-                    // so the selection never lands on a tag the wheel doesn't offer.
-                    if newValue == "cm" {
-                        cm = min(250, max(100, Int((Double(feet) * 30.48 + Double(inches) * 2.54).rounded())))
-                    } else {
-                        let totalInches = min(107, max(36, Int((Double(cm) / 2.54).rounded())))
-                        feet = totalInches / 12
-                        inches = totalInches % 12
-                    }
-                }
-
-                if useMetric {
-                    HStack(spacing: 0) {
-                        Picker("cm", selection: $cm) {
-                            ForEach(100...250, id: \.self) { n in
-                                Text("\(n)").tag(n)
-                                    .font(.system(.title2, design: .rounded, weight: .medium))
-                            }
-                        }
-                        .pickerStyle(.wheel)
-                        .frame(width: 100)
-                        .clipped()
-
-                        Text("cm")
-                            .font(.system(.title3, design: .rounded))
-                            .foregroundStyle(.secondary)
-                            .padding(.leading, 4)
-                    }
-                } else {
-                    HStack(spacing: 0) {
-                        Picker("Feet", selection: $feet) {
-                            ForEach(3...8, id: \.self) { n in
-                                Text("\(n)").tag(n)
-                                    .font(.system(.title2, design: .rounded, weight: .medium))
-                            }
-                        }
-                        .pickerStyle(.wheel)
-                        .frame(width: 80)
-                        .clipped()
-
-                        Text("ft")
-                            .font(.system(.title3, design: .rounded))
-                            .foregroundStyle(.secondary)
-
-                        Picker("Inches", selection: $inches) {
-                            ForEach(0...11, id: \.self) { n in
-                                Text("\(n)").tag(n)
-                                    .font(.system(.title2, design: .rounded, weight: .medium))
-                            }
-                        }
-                        .pickerStyle(.wheel)
-                        .frame(width: 80)
-                        .clipped()
-
-                        Text("in")
-                            .font(.system(.title3, design: .rounded))
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                Button {
-                    let heightCm: Double
-                    if useMetric {
-                        heightCm = Double(cm)
-                    } else {
-                        heightCm = Double(feet) * 30.48 + Double(inches) * 2.54
-                    }
-                    onSave(heightCm)
-                    dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .padding(.horizontal, 24)
-
-                Spacer()
+        WheelSheet(title: String(localized: "Height")) {
+            onSave(useMetric ? Double(cm) : Double(feet) * 30.48 + Double(inches) * 2.54)
+        } header: {
+            Picker("Unit", selection: $heightUnitRaw) {
+                Text("cm").tag("cm")
+                Text("ft / in").tag("ftin")
             }
-            .padding(.top, 24)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+            .pickerStyle(.segmented)
+            .onChange(of: heightUnitRaw) { _, newValue in
+                // Convert the currently selected value so toggling mid-edit keeps it,
+                // clamped into the destination wheel's rows (100...250 cm / 3'0"...8'11")
+                // so the selection never lands on a tag the wheel doesn't offer.
+                if newValue == "cm" {
+                    cm = min(250, max(100, Int((Double(feet) * 30.48 + Double(inches) * 2.54).rounded())))
+                } else {
+                    let totalInches = min(107, max(36, Int((Double(cm) / 2.54).rounded())))
+                    feet = totalInches / 12
+                    inches = totalInches % 12
+                }
+            }
+        } wheel: {
+            HStack(spacing: 0) {
+                if useMetric {
+                    WheelColumn(title: Text("cm"), selection: $cm, values: Array(100...250))
+                    WheelUnit(Text("cm"))
+                } else {
+                    WheelColumn(title: Text("Feet"), selection: $feet, values: Array(3...8), width: 80)
+                    WheelUnit(Text("ft"))
+                    WheelColumn(title: Text("Inches"), selection: $inches, values: Array(0...11), width: 80)
+                    WheelUnit(Text("in"))
                 }
             }
         }
@@ -239,15 +476,16 @@ struct HeightPickerSheet: View {
 // MARK: - Weight Picker Sheet
 
 struct WeightPickerSheet: View {
-    @Environment(\.dismiss) private var dismiss
     @AppStorage("weightUnit") private var weightUnitRaw = "lbs"
+    let title: String
     let currentWeightKg: Double
     let onSave: (Double) -> Void
 
     @State private var wholeNumber: Int
     @State private var decimal: Int
 
-    init(currentWeightKg: Double, onSave: @escaping (Double) -> Void) {
+    init(title: String = LocalizedDisplayText.text("Weight"), currentWeightKg: Double, onSave: @escaping (Double) -> Void) {
+        self.title = title
         self.currentWeightKg = currentWeightKg
         self.onSave = onSave
         // Respect the stored preference at the time the sheet is created.
@@ -260,186 +498,97 @@ struct WeightPickerSheet: View {
     }
 
     private var useMetric: Bool { weightUnitRaw == "kg" }
-    private var label: String { useMetric ? "kg" : "lbs" }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                Text(LocalizedDisplayText.text("Weight"))
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-
-                Picker("Unit", selection: $weightUnitRaw) {
-                    Text("kg").tag("kg")
-                    Text("lbs").tag("lbs")
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 24)
-                .onChange(of: weightUnitRaw) { _, newValue in
-                    // Convert the currently selected value so toggling mid-edit keeps it,
-                    // clamped into the destination wheel's rows (30...300 kg / 50...500 lbs)
-                    // so the selection never lands on a tag the wheel doesn't offer.
-                    let value = Double(wholeNumber) + Double(decimal) / 10.0
-                    let converted = newValue == "kg" ? value / 2.20462 : value * 2.20462
-                    let bounds = newValue == "kg" ? 30.0...300.0 : 50.0...500.0
-                    let clamped = min(bounds.upperBound, max(bounds.lowerBound, converted))
-                    let whole = Int(clamped)
-                    wholeNumber = whole
-                    decimal = min(9, max(0, Int((clamped - Double(whole)) * 10 + 0.5)))
-                }
-
-                HStack(spacing: 0) {
-                    Picker("Whole", selection: $wholeNumber) {
-                        ForEach(useMetric ? 30...300 : 50...500, id: \.self) { num in
-                            Text("\(num)").tag(num)
-                                .font(.system(.title2, design: .rounded, weight: .medium))
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(width: 100)
-                    .clipped()
-
-                    Text(".")
-                        .font(.system(size: 36, weight: .bold, design: .rounded))
-                        .offset(y: -1)
-
-                    Picker("Decimal", selection: $decimal) {
-                        ForEach(0...9, id: \.self) { num in
-                            Text("\(num)").tag(num)
-                                .font(.system(.title2, design: .rounded, weight: .medium))
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(width: 70)
-                    .clipped()
-
-                    Text(label)
-                        .font(.system(.title3, design: .rounded))
-                        .foregroundStyle(.secondary)
-                        .padding(.leading, 4)
-                }
-
-                Button {
-                    let value = Double(wholeNumber) + Double(decimal) / 10.0
-                    let weightKg = useMetric ? value : value / 2.20462
-                    onSave(weightKg)
-                    dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .padding(.horizontal, 24)
-
-                Spacer()
+        WheelSheet(title: title) {
+            let value = Double(wholeNumber) + Double(decimal) / 10.0
+            onSave(useMetric ? value : value / 2.20462)
+        } header: {
+            Picker("Unit", selection: $weightUnitRaw) {
+                Text("kg").tag("kg")
+                Text("lbs").tag("lbs")
             }
-            .padding(.top, 24)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
+            .pickerStyle(.segmented)
+            .onChange(of: weightUnitRaw) { _, newValue in
+                // Convert the currently selected value so toggling mid-edit keeps it,
+                // clamped into the destination wheel's rows (30...300 kg / 50...500 lbs)
+                // so the selection never lands on a tag the wheel doesn't offer.
+                let value = Double(wholeNumber) + Double(decimal) / 10.0
+                let converted = newValue == "kg" ? value / 2.20462 : value * 2.20462
+                let bounds = newValue == "kg" ? 30.0...300.0 : 50.0...500.0
+                let clamped = min(bounds.upperBound, max(bounds.lowerBound, converted))
+                let whole = Int(clamped)
+                wholeNumber = whole
+                decimal = min(9, max(0, Int((clamped - Double(whole)) * 10 + 0.5)))
+            }
+        } wheel: {
+            HStack(spacing: 0) {
+                WheelColumn(title: Text("Whole"), selection: $wholeNumber, values: Array(useMetric ? 30...300 : 50...500))
+                Text(".")
+                    .font(.system(size: 36, weight: .bold, design: .rounded))
+                    .offset(y: -1)
+                WheelColumn(title: Text("Decimal"), selection: $decimal, values: Array(0...9), width: 70)
+                WheelUnit(Text(verbatim: useMetric ? "kg" : "lbs"))
             }
         }
         .presentationDetents([.medium])
     }
 }
 
-// MARK: - Body Fat Picker Sheet
+// MARK: - Body Fat Picker Sheets
+
+private struct BodyFatWheelRow: View {
+    @Binding var percentage: Int
+
+    var body: some View {
+        HStack(spacing: 0) {
+            WheelColumn(
+                title: Text("Percentage"), selection: $percentage, values: Array(BodyFatWheel.values),
+                label: { Text(verbatim: BodyFatWheel.label(for: $0)) }
+            )
+            WheelUnit(Text("%"))
+        }
+    }
+}
 
 struct BodyFatPickerSheet: View {
     @Environment(\.dismiss) private var dismiss
-    let currentPercentage: Double?
     let onSave: (Double?) -> Void
 
     @State private var percentage: Int
 
     init(currentPercentage: Double?, onSave: @escaping (Double?) -> Void) {
-        self.currentPercentage = currentPercentage
         self.onSave = onSave
         _percentage = State(initialValue: BodyFatWheel.selection(for: currentPercentage ?? 0.2))
     }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                Text("Body Fat %")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-
-                HStack(spacing: 0) {
-                    Picker("Percentage", selection: $percentage) {
-                        ForEach(BodyFatWheel.values, id: \.self) { n in
-                            Text(verbatim: BodyFatWheel.label(for: n)).tag(n)
-                                .font(.system(.title2, design: .rounded, weight: .medium))
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(width: 100)
-                    .clipped()
-
-                    Text("%")
-                        .font(.system(.title3, design: .rounded))
-                        .foregroundStyle(.secondary)
-                        .padding(.leading, 4)
-                }
-
-                Button {
-                    onSave(BodyFatWheel.fraction(for: percentage))
-                    dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .padding(.horizontal, 24)
-
-                Button {
-                    onSave(nil)
-                    dismiss()
-                } label: {
-                    Text("Remove Body Fat %")
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
-                        .foregroundStyle(.red)
-                }
-
-                Spacer()
+        WheelSheet(title: String(localized: "Body Fat %")) {
+            onSave(BodyFatWheel.fraction(for: percentage))
+        } wheel: {
+            BodyFatWheelRow(percentage: $percentage)
+        } extra: {
+            Button("Remove Body Fat %") {
+                onSave(nil)
+                dismiss()
             }
-            .padding(.top, 24)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
-            }
+            .foregroundStyle(.red)
         }
         .presentationDetents([.medium])
     }
 }
-
-// MARK: - Goal Body Fat Picker Sheet
 
 /// Same wheel + Save UX as BodyFatPickerSheet but the title and the destructive
 /// button text are framed as a "goal" — which is a separate, optional, display-
 /// only number that lives alongside `bodyFatPercentage` on UserProfile.
 struct GoalBodyFatPickerSheet: View {
     @Environment(\.dismiss) private var dismiss
-    let currentGoal: Double?
     let currentBodyFat: Double?
     let onSave: (Double?) -> Void
 
     @State private var percentage: Int
 
     init(currentGoal: Double?, currentBodyFat: Double?, onSave: @escaping (Double?) -> Void) {
-        self.currentGoal = currentGoal
         self.currentBodyFat = currentBodyFat
         self.onSave = onSave
         // Seed from the existing goal, falling back to the user's current
@@ -449,212 +598,24 @@ struct GoalBodyFatPickerSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 16) {
-                Text("Body Fat Goal")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-
-                if let bf = currentBodyFat {
-                    Text("Currently \(Int(bf * 100))%")
-                        .font(.system(.subheadline, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-
-                HStack(spacing: 0) {
-                    Picker("Percentage", selection: $percentage) {
-                        ForEach(BodyFatWheel.values, id: \.self) { n in
-                            Text(verbatim: BodyFatWheel.label(for: n)).tag(n)
-                                .font(.system(.title2, design: .rounded, weight: .medium))
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(width: 100)
-                    .clipped()
-
-                    Text("%")
-                        .font(.system(.title3, design: .rounded))
-                        .foregroundStyle(.secondary)
-                        .padding(.leading, 4)
-                }
-
-                Button {
-                    onSave(BodyFatWheel.fraction(for: percentage))
-                    dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .padding(.horizontal, 24)
-
-                Button {
-                    onSave(nil)
-                    dismiss()
-                } label: {
-                    Text("Remove Goal")
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
-                        .foregroundStyle(.red)
-                }
-
-                Spacer()
+        WheelSheet(title: String(localized: "Body Fat Goal")) {
+            onSave(BodyFatWheel.fraction(for: percentage))
+        } header: {
+            if let bf = currentBodyFat {
+                Text("Currently \(Int(bf * 100))%")
+                    .font(.system(.subheadline, design: .rounded))
+                    .foregroundStyle(.secondary)
             }
-            .padding(.top, 24)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
+        } wheel: {
+            BodyFatWheelRow(percentage: $percentage)
+        } extra: {
+            Button("Remove Goal") {
+                onSave(nil)
+                dismiss()
             }
+            .foregroundStyle(.red)
         }
         .presentationDetents([.medium])
-    }
-}
-
-// MARK: - Activity Level Selection View
-
-struct ActivityLevelSelectionView: View {
-    @Binding var selected: ActivityLevel
-    let onSave: () -> Void
-
-    var body: some View {
-        List {
-            ForEach(ActivityLevel.allCases, id: \.self) { level in
-                Button {
-                    selected = level
-                    onSave()
-                } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: level.icon)
-                            .font(.title2)
-                            .foregroundStyle(AppColors.calorie)
-                            .frame(width: 32)
-
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(level.displayName)
-                                .font(.system(.body, design: .rounded, weight: .medium))
-                                .foregroundStyle(.primary)
-                            Text(level.subtitle)
-                                .font(.system(.caption, design: .rounded))
-                                .foregroundStyle(.secondary)
-                        }
-
-                        Spacer()
-
-                        if level == selected {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(AppColors.calorie)
-                                .fontWeight(.semibold)
-                        }
-                    }
-                }
-                .listRowBackground(AppColors.appCard)
-            }
-        }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
-        .navigationTitle("Activity Level")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-// MARK: - Weight Goal Selection View
-
-struct WeightGoalSelectionView: View {
-    @Binding var selected: WeightGoal
-    let onSave: () -> Void
-
-    var body: some View {
-        List {
-            ForEach(WeightGoal.allCases, id: \.self) { goal in
-                Button {
-                    selected = goal
-                    onSave()
-                } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: goal.icon)
-                            .font(.title2)
-                            .foregroundStyle(AppColors.calorie)
-                            .frame(width: 32)
-
-                        Text(goal.displayName)
-                            .font(.system(.body, design: .rounded, weight: .medium))
-                            .foregroundStyle(.primary)
-
-                        Spacer()
-
-                        if goal == selected {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(AppColors.calorie)
-                                .fontWeight(.semibold)
-                        }
-                    }
-                }
-                .listRowBackground(AppColors.appCard)
-            }
-        }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
-        .navigationTitle("Weight Goal")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-// MARK: - Goal Speed Selection View
-
-struct GoalSpeedSelectionView: View {
-    @Binding var selected: Double?
-    let goal: WeightGoal
-    let onSave: () -> Void
-    @AppStorage("weightUnit") private var weightUnitRaw = "lbs"
-
-    private var options: [(label: String, subtitle: String, value: Double)] {
-        let unit = goal == .lose ? "loss" : "gain"
-        let useMetric = weightUnitRaw == "kg"
-        return [
-            ("Slow", "\(WeightDisplayFormatter.weeklyChange(kilograms: 0.25, useMetric: useMetric)) \(unit)", 0.25),
-            ("Recommended", "\(WeightDisplayFormatter.weeklyChange(kilograms: 0.5, useMetric: useMetric)) \(unit)", 0.5),
-            ("Fast", "\(WeightDisplayFormatter.weeklyChange(kilograms: 1.0, useMetric: useMetric)) \(unit)", 1.0),
-        ]
-    }
-
-    var body: some View {
-        List {
-            ForEach(options, id: \.value) { option in
-                Button {
-                    selected = option.value
-                    onSave()
-                } label: {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(option.label)
-                                .font(.system(.body, design: .rounded, weight: .medium))
-                                .foregroundStyle(.primary)
-                            Text(option.subtitle)
-                                .font(.system(.caption, design: .rounded))
-                                .foregroundStyle(.secondary)
-                        }
-
-                        Spacer()
-
-                        if selected == option.value {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(AppColors.calorie)
-                                .fontWeight(.semibold)
-                        }
-                    }
-                }
-                .listRowBackground(AppColors.appCard)
-            }
-        }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
-        .navigationTitle("Weekly Change")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -705,19 +666,20 @@ struct MealTimeSettingsView: View {
             .listRowBackground(AppColors.appCard)
 
             Section {
-                Button("Restore Default Times") {
+                Button {
                     let defaults = MealSchedule.defaults
                     breakfastStartMinutes = defaults.breakfastStartMinutes
                     lunchStartMinutes = defaults.lunchStartMinutes
                     dinnerStartMinutes = defaults.dinnerStartMinutes
                     snackStartMinutes = defaults.snackStartMinutes
+                } label: {
+                    SettingsLabel("Restore Default Times", systemImage: "arrow.counterclockwise")
                 }
                 .foregroundStyle(AppColors.calorie)
             }
             .listRowBackground(AppColors.appCard)
         }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
+        .settingsList()
         .navigationTitle("Meal Times")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: repairInvalidScheduleIfNeeded)
@@ -735,12 +697,7 @@ struct MealTimeSettingsView: View {
             in: dateRange(allowedMinutes),
             displayedComponents: .hourAndMinute
         ) {
-            Label {
-                Text(title)
-            } icon: {
-                Image(systemName: icon)
-                    .foregroundStyle(AppColors.calorie)
-            }
+            SettingsLabel(Text(title), systemImage: icon, color: AppColors.food)
         }
         .tint(AppColors.calorie)
     }
@@ -789,96 +746,6 @@ struct MealTimeSettingsView: View {
     }
 }
 
-// MARK: - Nutrition Override Row
-
-struct NutritionOverrideRow: View {
-    let label: String
-    let icon: String
-    let color: Color
-    let computedValue: Int
-    @Binding var customValue: Int?
-
-    @State private var isCustom: Bool = false
-    @State private var stepperValue: Int = 0
-
-    var body: some View {
-        VStack(spacing: 8) {
-            Toggle(isOn: $isCustom) {
-                Label(LocalizedDisplayText.text(label), systemImage: icon)
-            }
-            .onChange(of: isCustom) { _, newValue in
-                if newValue {
-                    stepperValue = customValue ?? computedValue
-                    customValue = stepperValue
-                } else {
-                    customValue = nil
-                }
-            }
-
-            if isCustom {
-                Stepper(
-                    "\(stepperValue)\(label == "Calories" ? " kcal" : "g")",
-                    value: $stepperValue,
-                    in: label == "Calories" ? 800...6000 : 0...500,
-                    step: label == "Calories" ? 50 : 5
-                )
-                .onChange(of: stepperValue) { _, newValue in
-                    customValue = newValue
-                }
-            }
-        }
-        .onAppear {
-            isCustom = customValue != nil
-            stepperValue = customValue ?? computedValue
-        }
-    }
-}
-
-// MARK: - Nutrition Summary Row
-
-struct NutritionSummaryRow: View {
-    let profile: UserProfile
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text("BMR")
-                    .font(.system(.subheadline, design: .rounded, weight: .medium))
-                Spacer()
-                Text("\(Int(profile.bmr)) kcal")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
-            }
-            HStack {
-                Text("TDEE")
-                    .font(.system(.subheadline, design: .rounded, weight: .medium))
-                Spacer()
-                Text("\(Int(profile.tdee)) kcal")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
-            }
-            if profile.goal != .maintain {
-                HStack {
-                    Text("Adjustment")
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
-                    Spacer()
-                    Text("\(profile.calorieAdjustment > 0 ? "+" : "")\(profile.calorieAdjustment) kcal")
-                        .font(.system(.subheadline, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-            }
-            HStack {
-                Text("Daily Target")
-                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                Spacer()
-                Text("\(profile.effectiveCalories) kcal")
-                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
-            }
-        }
-    }
-}
-
 // MARK: - Nutrition Picker Sheet
 
 struct NutritionPickerSheet: View {
@@ -900,6 +767,8 @@ struct NutritionPickerSheet: View {
     /// Optional live wheel-selection reporter, for hosts that need the current
     /// value before Save (e.g. to convert it when a unit switcher flips).
     var onValueChange: ((Int) -> Void)? = nil
+    /// Stands above the wheel, such as a unit switch.
+    var header: AnyView?
 
     @State private var selectedValue: Int
     @State private var isEnteringCustomValue: Bool
@@ -918,7 +787,8 @@ struct NutritionPickerSheet: View {
         onSave: @escaping (Int) -> Void,
         onResetToAuto: (() -> Void)? = nil,
         resetLabel: String = String(localized: "Reset to Auto-balance"),
-        onValueChange: ((Int) -> Void)? = nil
+        onValueChange: ((Int) -> Void)? = nil,
+        header: AnyView? = nil
     ) {
         self.label = label
         self.unit = unit
@@ -932,6 +802,7 @@ struct NutritionPickerSheet: View {
         self.onResetToAuto = onResetToAuto
         self.resetLabel = resetLabel
         self.onValueChange = onValueChange
+        self.header = header
         // Snap to nearest step and clamp into range so the wheel opens at the current value.
         let snapped = (currentValue / step) * step
         let clamped = min(max(snapped, range.lowerBound), range.upperBound)
@@ -954,133 +825,95 @@ struct NutritionPickerSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                Text(LocalizedDisplayText.text(label))
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-
-                if isEnteringCustomValue {
-                    VStack(spacing: 10) {
-                        HStack(spacing: 10) {
-                            EndEditingDecimalTextField(
-                                text: Binding(
-                                    get: { customValueText },
-                                    set: { newValue in
-                                        customValueText = String(newValue.filter(\.isNumber).prefix(7))
-                                    }
-                                ),
-                                focusRequest: customFocusRequest,
-                                onEditingChanged: { _ in },
-                                keyboardType: .numberPad,
-                                placeholder: "0",
-                                accessibilityLabel: String(localized: "Custom \(LocalizedDisplayText.text(label)) goal", comment: "Field for typing your own daily goal. The value is a nutrient, such as Fiber.")
-                            )
-                            .frame(height: 28)
-
-                            Text(unit)
-                                .font(.system(.title3, design: .rounded))
-                                .foregroundStyle(.secondary)
-                        }
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 14)
-                        .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16))
-
-                        if let customValue, let detail = customValueDetail?(customValue) {
-                            Text(detail)
-                                .font(.system(.subheadline, design: .rounded, weight: .medium))
-                                .foregroundStyle(.secondary)
-                        }
-
-                        if let customValue, let upperLimit = guidanceUpperLimit, customValue > upperLimit {
-                            Text("Above the general adult upper intake level. Use only if recommended by a healthcare professional.")
-                                .font(.system(.caption, design: .rounded, weight: .medium))
-                                .foregroundStyle(.orange)
-                                .multilineTextAlignment(.center)
-                                .padding(.horizontal, 24)
-                        } else if customValue == nil {
-                            Text("Enter a whole number from 0 to 999,999.")
-                                .font(.system(.caption, design: .rounded))
-                                .foregroundStyle(.secondary)
-                        }
+        WheelSheet(title: LocalizedDisplayText.text(label), canSave: valueToSave != nil) {
+            if let valueToSave { onSave(valueToSave) }
+        } header: {
+            header
+        } wheel: {
+            if isEnteringCustomValue {
+                customValueField
+            } else {
+                HStack(spacing: 0) {
+                    WheelColumn(
+                        title: Text(LocalizedDisplayText.text(label)), selection: $selectedValue,
+                        values: Array(stride(from: range.lowerBound, through: range.upperBound, by: step)), width: 120
+                    )
+                    .onChange(of: selectedValue) { _, newValue in
+                        onValueChange?(newValue)
                     }
-                    .padding(.horizontal, 24)
-                } else {
-                    HStack(spacing: 0) {
-                        Picker(LocalizedDisplayText.text(label), selection: $selectedValue) {
-                            ForEach(Array(stride(from: range.lowerBound, through: range.upperBound, by: step)), id: \.self) { value in
-                                Text("\(value)").tag(value)
-                                    .font(.system(.title2, design: .rounded, weight: .medium))
-                            }
-                        }
-                        .pickerStyle(.wheel)
-                        .frame(width: 120)
-                        .clipped()
-                        .onChange(of: selectedValue) { _, newValue in
-                            onValueChange?(newValue)
-                        }
-
-                        Text(unit)
-                            .font(.system(.title3, design: .rounded))
-                            .foregroundStyle(.secondary)
-                            .padding(.leading, 4)
-                    }
+                    WheelUnit(Text(verbatim: unit))
                 }
-
-                if allowsCustomValue {
-                    Button(isEnteringCustomValue ? "Use preset wheel" : "Custom amount") {
-                        withAnimation(.easeInOut(duration: 0.2)) {
-                            isEnteringCustomValue.toggle()
-                            if isEnteringCustomValue {
-                                customValueText = String(selectedValue)
-                                customFocusRequest += 1
-                            }
-                        }
-                    }
-                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
-                }
-
-                Button {
-                    guard let valueToSave else { return }
-                    onSave(valueToSave)
-                    dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .padding(.horizontal, 24)
-                .disabled(valueToSave == nil)
-                .opacity(valueToSave == nil ? 0.45 : 1)
-
-                if let resetAction = onResetToAuto {
-                    Button {
-                        resetAction()
-                        dismiss()
-                    } label: {
-                        Text(resetLabel)
-                            .font(.system(.subheadline, design: .rounded, weight: .medium))
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.top, 4)
-                }
-
-                Spacer()
             }
-            .padding(.top, 24)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+        } extra: {
+            if allowsCustomValue {
+                Button(isEnteringCustomValue ? "Use preset wheel" : "Custom amount") {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        isEnteringCustomValue.toggle()
+                        if isEnteringCustomValue {
+                            customValueText = String(selectedValue)
+                            customFocusRequest += 1
+                        }
+                    }
                 }
+                .foregroundStyle(AppColors.calorie)
+                .frame(minHeight: 32)
+            }
+            if let resetAction = onResetToAuto {
+                Button(resetLabel) {
+                    resetAction()
+                    dismiss()
+                }
+                .foregroundStyle(.secondary)
+                .frame(minHeight: 32)
             }
         }
         .presentationDetents([.medium, .large])
+    }
+
+    private var customValueField: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                EndEditingDecimalTextField(
+                    text: Binding(
+                        get: { customValueText },
+                        set: { newValue in
+                            customValueText = String(newValue.filter(\.isNumber).prefix(7))
+                        }
+                    ),
+                    focusRequest: customFocusRequest,
+                    onEditingChanged: { _ in },
+                    keyboardType: .numberPad,
+                    placeholder: "0",
+                    accessibilityLabel: String(localized: "Custom \(LocalizedDisplayText.text(label)) goal", comment: "Field for typing your own daily goal. The value is a nutrient, such as Fiber.")
+                )
+                .frame(height: 28)
+
+                Text(unit)
+                    .font(.system(.title3, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+            .appField()
+
+            Group {
+                if let customValue, let detail = customValueDetail?(customValue) {
+                    Text(detail)
+                }
+
+                if let customValue, let upperLimit = guidanceUpperLimit, customValue > upperLimit {
+                    Label {
+                        Text("Above the general adult upper intake level. Use only if recommended by a healthcare professional.")
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(AppColors.warning)
+                    }
+                } else if customValue == nil {
+                    Text("Enter a whole number from 0 to 999,999.")
+                }
+            }
+            .font(.system(.footnote, design: .rounded))
+            .foregroundStyle(.secondary)
+        }
+        .padding(AppLayout.cardPadding)
     }
 }
 
@@ -1168,7 +1001,7 @@ struct NotificationSettingsSections: View {
                     }
                 } label: {
                     Text("Notifications are disabled in system settings. Tap to open Settings.")
-                        .font(.system(.caption, design: .rounded))
+                        .multilineTextAlignment(.leading)
                         .foregroundStyle(AppColors.calorie)
                 }
             }
@@ -1181,6 +1014,7 @@ struct NotificationSettingsSections: View {
                 NotificationTimeRow(
                     label: "Breakfast",
                     icon: "sunrise.fill",
+                    color: AppColors.food,
                     isEnabled: $breakfastEnabled,
                     hour: $breakfastHour,
                     minute: $breakfastMinute
@@ -1192,6 +1026,7 @@ struct NotificationSettingsSections: View {
                 NotificationTimeRow(
                     label: "Lunch",
                     icon: "sun.max.fill",
+                    color: AppColors.food,
                     isEnabled: $lunchEnabled,
                     hour: $lunchHour,
                     minute: $lunchMinute
@@ -1203,6 +1038,7 @@ struct NotificationSettingsSections: View {
                 NotificationTimeRow(
                     label: "Dinner",
                     icon: "moon.fill",
+                    color: AppColors.food,
                     isEnabled: $dinnerEnabled,
                     hour: $dinnerHour,
                     minute: $dinnerMinute
@@ -1227,12 +1063,7 @@ struct NotificationSettingsSections: View {
             if fastingTrackingEnabled {
                 Section {
                     Toggle(isOn: $fastingGoalNotificationEnabled) {
-                        Label {
-                            Text("Goal Reached")
-                        } icon: {
-                            Image(systemName: "timer")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsLabel("Goal Reached", systemImage: "timer", color: AppColors.fasting)
                     }
                     .tint(AppColors.calorie)
                     .onChange(of: fastingGoalNotificationEnabled) { _, _ in
@@ -1242,7 +1073,6 @@ struct NotificationSettingsSections: View {
                     Text("Fasting")
                 } footer: {
                     Text("Notifies you once when the active fast reaches its goal. The timer continues until you end it.")
-                        .font(.system(.caption, design: .rounded))
                 }
                 .listRowBackground(AppColors.appCard)
             }
@@ -1270,6 +1100,7 @@ struct NotificationSettingsSections: View {
                 NotificationTimeRow(
                     label: "Log Weight",
                     icon: "scalemass.fill",
+                    color: AppColors.body,
                     isEnabled: $weightLogEnabled,
                     hour: $weightLogHour,
                     minute: $weightLogMinute,
@@ -1279,6 +1110,7 @@ struct NotificationSettingsSections: View {
                 NotificationTimeRow(
                     label: "Log Body Fat",
                     icon: "percent",
+                    color: AppColors.body,
                     isEnabled: $bodyFatLogEnabled,
                     hour: $bodyFatLogHour,
                     minute: $bodyFatLogMinute,
@@ -1292,19 +1124,13 @@ struct NotificationSettingsSections: View {
             // App Updates
             Section {
                 Toggle(isOn: $appUpdatesEnabled) {
-                    Label {
-                        Text("App Updates")
-                    } icon: {
-                        Image(systemName: "arrow.down.circle.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
+                    SettingsLabel("App Updates", systemImage: "arrow.down.circle.fill")
                 }
                 .tint(AppColors.calorie)
             } header: {
                 Text("App")
             } footer: {
                 Text("Get notified when a new version is available. Tap the notification to open the App Store.")
-                    .font(.system(.caption, design: .rounded))
             }
             .listRowBackground(AppColors.appCard)
         }
@@ -1340,6 +1166,7 @@ struct NotificationSettingsSections: View {
 struct NotificationTimeRow: View {
     let label: String
     let icon: String
+    var color: Color = AppColors.calorie
     @Binding var isEnabled: Bool
     @Binding var hour: Int
     @Binding var minute: Int
@@ -1361,18 +1188,13 @@ struct NotificationTimeRow: View {
     var body: some View {
         VStack(spacing: 8) {
             if let help {
-                SettingsHelpRow(LocalizedDisplayText.text(label), systemImage: icon, help: help) { title in
+                SettingsHelpRow(LocalizedDisplayText.text(label), systemImage: icon, color: color, help: help) { title in
                     Toggle(title, isOn: $isEnabled)
                         .tint(AppColors.calorie)
                 }
             } else {
                 Toggle(isOn: $isEnabled) {
-                    Label {
-                        Text(LocalizedDisplayText.text(label))
-                    } icon: {
-                        Image(systemName: icon)
-                            .foregroundStyle(AppColors.calorie)
-                    }
+                    SettingsLabel(Text(LocalizedDisplayText.text(label)), systemImage: icon, color: color)
                 }
                 .tint(AppColors.calorie)
             }
@@ -1388,35 +1210,5 @@ struct NotificationTimeRow: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
-    }
-}
-
-// MARK: - Coming Soon Row
-
-struct ComingSoonRow: View {
-    let icon: String
-    let label: String
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack {
-                Label {
-                    Text(LocalizedDisplayText.text(label))
-                } icon: {
-                    Image(systemName: icon)
-                        .foregroundStyle(AppColors.calorie)
-                }
-                Spacer()
-                Text("Coming Soon")
-                    .font(.system(.caption, design: .rounded, weight: .medium))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(AppColors.calorie.opacity(0.12))
-                    .foregroundStyle(AppColors.calorie)
-                    .clipShape(Capsule())
-            }
-        }
-        .buttonStyle(.plain)
     }
 }

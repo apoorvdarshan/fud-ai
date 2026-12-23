@@ -34,9 +34,9 @@ class DiaryFoodRowLayoutTest {
         val row = compose.onNodeWithTag("diary.food.${entry.id}").getUnclippedBoundsInRoot()
         val thumbnail = compose.onNodeWithTag("diary.food.${entry.id}.thumbnail").getUnclippedBoundsInRoot()
         val macros = macroBounds()
-        assertEquals(76f, (thumbnail.right - thumbnail.left).value, 1f)
-        assertTrue("The card contains the full classic thumbnail", row.bottom >= thumbnail.bottom)
-        assertTrue("All three macro chips fit on one line", macros.all { it.top == macros.first().top })
+        assertEquals(52f, (thumbnail.right - thumbnail.left).value, 1f)
+        assertTrue("The card contains the full thumbnail", row.bottom >= thumbnail.bottom)
+        assertTrue("All three macros fit on one line", macros.all { it.top == macros.first().top })
         assertTrue(macros.all { it.left >= thumbnail.right && it.right <= row.right })
     }
 

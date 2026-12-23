@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">İstəyə bağlı: AI açarlarını bizə həvalə edin</string>
     <string name="hosted_upsell_body">Fud AI öz API açarlarınızla (BYOK) pulsuzdur — və həmişə belə qalacaq. Açarlarla uğraşmaq çaşdırıcı gəlirsə, Plus və Pro planları AI-ni sizin üçün işlədir, heç bir açarı idarə etməli olmursunuz. Tamamilə istəyə bağlıdır, keçid etməsəniz heç nə dəyişmir.</string>
     <string name="hosted_upsell_cta">Plus və Pro planlarına bax</string>
-    <string name="hosted_upsell_keep">BYOK ilə qal (pulsuz)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI süni intellekti sizin yerinizə işlədir, API açarı qurmağa ehtiyac yoxdur. İstənilən vaxt Parametrlərdə öz açarınıza keçə bilərsiniz.</string>

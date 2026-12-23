@@ -43,16 +43,10 @@ struct CopyFromDaySheet: View {
 
                 if sourceEntries.isEmpty {
                     Section {
-                        VStack(spacing: 12) {
-                            Image(systemName: "calendar.badge.exclamationmark")
-                                .font(.system(size: 32))
-                                .foregroundStyle(AppColors.calorie.opacity(0.45))
-                            Text("No foods logged on this day")
-                                .font(.system(.subheadline, design: .rounded))
-                                .foregroundStyle(.secondary)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 24)
+                        AppEmptyState(
+                            systemImage: "calendar.badge.exclamationmark", color: AppColors.food,
+                            title: String(localized: "No foods logged on this day")
+                        )
                     }
                     .listRowBackground(AppColors.appCard)
                 } else {
@@ -88,7 +82,7 @@ struct CopyFromDaySheet: View {
                                 .buttonStyle(.plain)
                             }
                         } header: {
-                            Label(group.meal.displayName, systemImage: group.meal.icon)
+                            MealTitle(meal: group.meal)
                         }
                         .listRowBackground(AppColors.appCard)
                     }

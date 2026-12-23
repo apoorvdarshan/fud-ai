@@ -14,7 +14,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -90,6 +89,11 @@ import com.apoorvdarshan.calorietracker.services.voice.VoiceNotice
 import com.apoorvdarshan.calorietracker.services.voice.VoicePhase
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.services.voice.VoiceUiState
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
+import com.apoorvdarshan.calorietracker.ui.components.PopupQuietButton
 import com.apoorvdarshan.calorietracker.ui.hosted.findActivity
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
@@ -316,7 +320,7 @@ private fun TopBar(ui: VoiceUiState, controller: VoiceAssistantController) {
         if (ui.phase != VoicePhase.IDLE) {
             IconButton(
                 onClick = controller::collapse,
-                modifier = Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.08f))
+                modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f))
             ) {
                 Icon(Icons.Filled.CloseFullscreen, contentDescription = stringResource(R.string.voice_minimize), tint = Color.White)
             }
@@ -325,9 +329,9 @@ private fun TopBar(ui: VoiceUiState, controller: VoiceAssistantController) {
         IconButton(
             onClick = controller::close,
             modifier = Modifier
-                .size(42.dp)
+                .size(48.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.08f))
+                .background(Color.White.copy(alpha = 0.1f))
                 .testTag("voiceAssistantClose")
         ) {
             Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.voice_close), tint = Color.White)
@@ -345,8 +349,8 @@ private fun StatusChip(ui: VoiceUiState) {
 private fun Chip(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String) {
     Row(
         Modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(Color.White.copy(alpha = 0.08f))
+            .clip(CircleShape)
+            .background(Color.White.copy(alpha = 0.1f))
             .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -419,17 +423,18 @@ private fun EndButton(onClick: () -> Unit) {
     val label = stringResource(R.string.voice_end)
     Row(
         Modifier
-            .clip(RoundedCornerShape(28.dp))
+            .heightIn(min = 54.dp)
+            .clip(RoundedCornerShape(AppLayout.ButtonCorner))
             .background(EndRed)
             .clickable(onClick = onClick)
             .semantics { contentDescription = label }
             .testTag("voiceAssistantEnd")
-            .padding(horizontal = 24.dp, vertical = 13.dp),
+            .padding(horizontal = 28.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(Icons.Filled.CallEnd, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
-        Text(label, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        Text(label, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
     }
 }
 
@@ -480,8 +485,8 @@ private fun CompactOverlay(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(Color(0xFF16171C).copy(alpha = 0.92f))
+                        .clip(RoundedCornerShape(AppLayout.CardCorner))
+                        .background(VoiceCardBackground)
                         .clickable(onClick = controller::expand)
                         .padding(horizontal = 14.dp, vertical = 10.dp)
                         .semantics { liveRegion = LiveRegionMode.Polite }
@@ -491,9 +496,9 @@ private fun CompactOverlay(
                 IconButton(
                     onClick = controller::close,
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF16171C).copy(alpha = 0.92f))
+                        .background(VoiceCardBackground)
                         .testTag("voiceAssistantCompactEnd")
                 ) {
                     Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.voice_end), tint = Color.White)
@@ -610,42 +615,33 @@ private fun NoticeView(notice: VoiceNotice, actions: NoticeActions, mascot: Voic
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(26.dp))
-            .background(Color(0xFF16171C))
-            .border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(26.dp))
-            .padding(22.dp)
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
+            .background(VoiceCardBackground)
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp)
             .testTag("voiceAssistantNotice"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(Modifier.size(84.dp)) {
             if (notice == VoiceNotice.MicrophoneDenied || notice == VoiceNotice.MicrophoneUnavailable) {
-                Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.06f), CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.MicOff, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(34.dp))
-                }
+                AppIconTile(Icons.Filled.MicOff, Modifier.align(Alignment.Center), size = 56.dp)
             } else {
                 VoiceMascot(mode = OrbMode.IDLE, profile = mascot, modifier = Modifier.fillMaxSize())
             }
         }
         Spacer(Modifier.height(14.dp))
-        Text(title, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(title, color = Color.White, fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
         Text(body, color = Muted, fontSize = 15.sp, lineHeight = 21.sp, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(18.dp))
-        buttons.forEach { button ->
-            Text(
-                button.label,
-                color = if (button.primary) Color.White else AppColors.Calorie,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 6.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(if (button.primary) AppColors.Calorie else Color.White.copy(alpha = 0.06f))
-                    .clickable(onClick = button.onClick)
-                    .padding(vertical = 13.dp)
-            )
+        Spacer(Modifier.height(20.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            buttons.forEach { button ->
+                when {
+                    button.primary -> AppPrimaryButton(button.label, button.onClick)
+                    button === close -> PopupQuietButton(button.label, button.onClick)
+                    else -> AppSecondaryButton(button.label, button.onClick)
+                }
+            }
         }
     }
 }

@@ -5,6 +5,7 @@ import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -26,6 +27,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -130,7 +132,7 @@ fun AnimatedExerciseImage(
         delay(frameRetryDelayMillis(retryAttempt))
         retryAttempt++
     }
-    Box(modifier.background(colors.background)) {
+    Box(modifier.background(colors.visual)) {
         if (frameUnavailable) {
             ExerciseImagePlaceholder(Modifier.fillMaxSize(), colors, fallbackLabel)
         }
@@ -155,19 +157,18 @@ private fun ExerciseImagePlaceholder(
     colors: WorkoutsColors,
     fallbackLabel: String?
 ) {
-    Box(
-        modifier.background(colors.panel),
-        contentAlignment = Alignment.Center
-    ) {
+    BoxWithConstraints(modifier.background(colors.visual), contentAlignment = Alignment.Center) {
+        val iconSize = minOf(36.dp, maxHeight * 0.42f)
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(Icons.Filled.FitnessCenter, null, tint = colors.charcoal, modifier = Modifier.size(36.dp))
+            Icon(Icons.Filled.FitnessCenter, null, tint = colors.mutedText, modifier = Modifier.size(iconSize))
             if (!fallbackLabel.isNullOrBlank()) {
                 Text(
-                    fallbackLabel.uppercase(),
-                    color = colors.charcoal,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.2.sp
+                    fallbackLabel,
+                    color = colors.mutedText,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    // The page's title already says the name.
+                    modifier = Modifier.clearAndSetSemantics {}
                 )
             }
         }

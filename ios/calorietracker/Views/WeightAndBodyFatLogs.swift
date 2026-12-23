@@ -43,9 +43,6 @@ struct LogWeightSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                Text("Log Weight")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-
                 Picker("Unit", selection: $weightUnitRaw) {
                     Text("kg").tag("kg")
                     Text("lbs").tag("lbs")
@@ -101,25 +98,18 @@ struct LogWeightSheet: View {
                     .tint(AppColors.calorie)
                     .padding(.horizontal, 24)
 
-                Button {
+                Button("Save") {
                     onSave(selectedKg, VoiceAssistantParsing.logDate(day: day, time: nil, defaultDay: day))
                     dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
+                .buttonStyle(AppPrimaryButtonStyle())
                 .padding(.horizontal, 24)
 
                 Spacer()
             }
-            .padding(.top, 24)
+            .padding(.top, 12)
+            .navigationTitle("Log Weight")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -127,40 +117,6 @@ struct LogWeightSheet: View {
             }
         }
         .presentationDetents([.medium])
-    }
-}
-
-// MARK: - Weight History Link (tap to open full list)
-
-struct WeightHistoryLink: View {
-    let totalCount: Int
-    let onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            HStack(spacing: 12) {
-                Image(systemName: "list.bullet.rectangle")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 28, height: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Weight History")
-                        .font(.system(.body, design: .rounded, weight: .medium))
-                        .foregroundStyle(.primary)
-                    Text(ProgressHistoryCountText.localized(totalCount))
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(.vertical, 12)
-            .padding(.horizontal, 14)
-            .progressCardStyle(cornerRadius: 18)
-        }
-        .buttonStyle(.plain)
     }
 }
 
@@ -180,38 +136,13 @@ struct AllWeightHistoryView: View {
         NavigationStack {
             List {
                 ForEach(visibleEntries) { entry in
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(displayWeight(entry.weightKg, useMetric: useMetric))
-                                .font(.system(.body, design: .rounded, weight: .medium))
-                            Text(weightHistoryFormatter.string(from: entry.date))
-                                .font(.system(.caption, design: .rounded))
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        // Visible delete — swipe-only deletion read as "can't delete" (#518).
-                        Button {
-                            pendingDeletion = entry
-                        } label: {
-                            Image(systemName: "trash")
-                                .font(.system(size: 15, weight: .medium))
-                                .foregroundStyle(.secondary)
-                                .frame(width: 32, height: 32)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel(Text("Delete"))
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            pendingDeletion = entry
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                    }
+                    ProgressHistoryRow(
+                        title: displayWeight(entry.weightKg, useMetric: useMetric),
+                        detail: weightHistoryFormatter.string(from: entry.date)
+                    ) { pendingDeletion = entry }
                 }
             }
-            .listStyle(.insetGrouped)
+            .progressHistoryList()
             .navigationTitle("Weight History")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -241,6 +172,54 @@ struct AllWeightHistoryView: View {
     }
 }
 
+extension View {
+    /// The history sheets' list: cards on the app background.
+    func progressHistoryList() -> some View {
+        listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(AppColors.appBackground)
+            .contentMargins(.top, 8, for: .scrollContent)
+    }
+}
+
+/// One logged value: the number, its day under it, and Delete, also behind a swipe.
+struct ProgressHistoryRow: View {
+    let title: String
+    let detail: String
+    let onDelete: () -> Void
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title)
+                    .font(.system(.body, design: .rounded, weight: .bold))
+                    .monospacedDigit()
+                Text(detail)
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            // Visible delete — swipe-only deletion read as "can't delete" (#518).
+            Button(action: onDelete) {
+                Image(systemName: "trash")
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(Color.secondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text("Delete"))
+        }
+        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 6))
+        .listRowBackground(AppColors.appCard)
+        .swipeActions(edge: .trailing) {
+            Button(role: .destructive, action: onDelete) {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+    }
+}
+
 let weightHistoryFormatter: DateFormatter = {
     let f = DateFormatter()
     f.dateStyle = .medium
@@ -256,39 +235,7 @@ private func displayWeight(_ kg: Double, useMetric: Bool) -> String {
     return String(format: "%.1f lb", lbs)
 }
 
-// MARK: - Body Fat History (link + full list, mirroring Weight History)
-
-struct BodyFatHistoryLink: View {
-    let totalCount: Int
-    let onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            HStack(spacing: 12) {
-                Image(systemName: "list.bullet.rectangle")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 28, height: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Body Fat History")
-                        .font(.system(.body, design: .rounded, weight: .medium))
-                        .foregroundStyle(.primary)
-                    Text(ProgressHistoryCountText.localized(totalCount))
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(.vertical, 12)
-            .padding(.horizontal, 14)
-            .progressCardStyle(cornerRadius: 18)
-        }
-        .buttonStyle(.plain)
-    }
-}
+// MARK: - Body Fat History (mirroring Weight History)
 
 struct AllBodyFatHistoryView: View {
     let entries: [BodyFatEntry]
@@ -303,26 +250,13 @@ struct AllBodyFatHistoryView: View {
         NavigationStack {
             List {
                 ForEach(visibleEntries) { entry in
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(displayBodyFat(entry.bodyFatFraction))
-                                .font(.system(.body, design: .rounded, weight: .medium))
-                            Text(weightHistoryFormatter.string(from: entry.date))
-                                .font(.system(.caption, design: .rounded))
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            pendingDeletion = entry
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                    }
+                    ProgressHistoryRow(
+                        title: displayBodyFat(entry.bodyFatFraction),
+                        detail: weightHistoryFormatter.string(from: entry.date)
+                    ) { pendingDeletion = entry }
                 }
             }
-            .listStyle(.insetGrouped)
+            .progressHistoryList()
             .navigationTitle("Body Fat History")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -375,9 +309,6 @@ struct LogBodyFatSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
-                Text("Log Body Fat")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-
                 HStack(spacing: 0) {
                     Picker("Percentage", selection: $percentage) {
                         ForEach(BodyFatWheel.values, id: \.self) { n in
@@ -395,25 +326,18 @@ struct LogBodyFatSheet: View {
                         .padding(.leading, 4)
                 }
 
-                Button {
+                Button("Save") {
                     onSave(BodyFatWheel.fraction(for: percentage))
                     dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
+                .buttonStyle(AppPrimaryButtonStyle())
                 .padding(.horizontal, 24)
 
                 Spacer()
             }
-            .padding(.top, 24)
+            .padding(.top, 12)
+            .navigationTitle("Log Body Fat")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

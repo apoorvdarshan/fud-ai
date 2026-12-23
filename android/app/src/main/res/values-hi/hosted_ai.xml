@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">वैकल्पिक: AI कुंजियाँ हमें संभालने दें</string>
     <string name="hosted_upsell_body">Fud AI आपकी अपनी API कुंजियों (BYOK) के साथ मुफ़्त है — और हमेशा रहेगा। अगर कुंजियाँ संभालना उलझन भरा लगता है, तो Plus और Pro प्लान आपके लिए AI चलाते हैं, कोई कुंजी संभालने की ज़रूरत नहीं। पूरी तरह वैकल्पिक — जब तक आप स्विच नहीं करते, कुछ नहीं बदलता।</string>
     <string name="hosted_upsell_cta">Plus और Pro प्लान देखें</string>
-    <string name="hosted_upsell_keep">BYOK रखें (मुफ़्त)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI आपके लिए AI चलाता है, कोई API key सेट करने की ज़रूरत नहीं। सेटिंग्स में कभी भी अपनी key पर स्विच करें।</string>

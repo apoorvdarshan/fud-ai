@@ -33,7 +33,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import java.time.LocalDate
@@ -46,7 +48,8 @@ internal fun DiaryDateHeader(date: LocalDate, today: LocalDate, onPick: (LocalDa
     val planned = FoodPlanning.isPlanned(date, today)
     var showCalendar by rememberSaveable { mutableStateOf(false) }
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        // The date starts where the text in the cards below it starts.
+        Modifier.fillMaxWidth().padding(start = 16.dp + DiaryRowPadding, end = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -61,7 +64,9 @@ internal fun DiaryDateHeader(date: LocalDate, today: LocalDate, onPick: (LocalDa
             Text(
                 if (date == today) stringResource(R.string.widget_today) else date.format(dateFormatter),
                 color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.titleMedium,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f, fill = false).testTag("home.dateHeading").semantics { heading() }
             )
             if (planned) {
@@ -82,7 +87,7 @@ internal fun DiaryDateHeader(date: LocalDate, today: LocalDate, onPick: (LocalDa
             modifier = Modifier.testTag("home.calendar").size(48.dp)
         ) {
             Icon(Icons.Filled.CalendarToday, stringResource(R.string.label_date), tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp))
+                modifier = Modifier.size(20.dp))
         }
     }
     if (showCalendar) {

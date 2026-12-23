@@ -47,7 +47,6 @@
     <string name="action_reset">Resetează</string>
     <string name="action_keep_going">Continuă</string>
     <string name="action_send">Trimite</string>
-    <string name="action_pin">Fixează</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -430,7 +429,6 @@
     <string name="home_sodium_format">Sodiu: %1$.1fmg</string>
     <string name="home_potassium_format">Potasiu: %1$.1fmg</string>
     <string name="home_cholesterol_format">Colesterol: %1$.1fmg</string>
-    <string name="home_serving_format">Porție: ~%1$dg</string>
     <string name="home_protein_value">Proteine: %1$dg</string>
     <string name="home_carbs_value">Carbohidrați: %1$dg</string>
     <string name="home_fat_value">Grăsimi: %1$dg</string>
@@ -454,7 +452,6 @@
     <string name="error_barcode_title">Acest cod de bare nu a putut fi folosit</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Detalii aliment</string>
     <string name="sheet_serving">Porție</string>
     <string name="recipe_servings_title">Porții în rețetă</string>
     <string name="recipe_servings_footer">Setează asta după ce adaugi toate ingredientele. Fud AI împarte rețeta ca să înregistrezi 1 porție, iar Mesele salvate păstrează această mărime a porției.</string>
@@ -471,7 +468,6 @@
     <string name="settings_add_menu_title">Meniul +</string>
     <string name="settings_add_menu_food_section">Meniul de adăugare a alimentelor</string>
     <string name="settings_add_menu_groups">Grupuri</string>
-    <string name="sheet_nutrition">Nutriție</string>
     <string name="sheet_meal">Masă</string>
     <string name="sheet_more_nutrition">Mai multe informații nutriționale</string>
     <string name="sheet_name">Nume</string>
@@ -963,7 +959,6 @@
     <string name="sheet_gender">Sex</string>
     <string name="sheet_activity_level">Nivel de activitate</string>
     <string name="sheet_goal">Obiectiv</string>
-    <string name="sheet_target_weight">Greutate țintă</string>
     <string name="sheet_weight">Greutate</string>
     <string name="sheet_birthday">Data nașterii</string>
     <string name="sheet_appearance">Aspect</string>
@@ -980,7 +975,6 @@
     <string name="sheet_selected_a11y">Selectat</string>
     <string name="sheet_reset_to_auto">Resetează la echilibrare automată</string>
 
-    <string name="sheet_macros">Macronutrienți</string>
     <string name="sheet_macros_subtitle">Fixează până la 2 macronutrienți la grame exacte. Cei nefixați se echilibrează automat din caloriile rămase.</string>
     <string name="sheet_macro_pinned">fixat</string>
     <string name="sheet_macro_auto">auto</string>
@@ -1209,7 +1203,6 @@
     <string name="export_range">Interval</string>
     <string name="export_format">Format</string>
     <string name="export_action">Exportă</string>
-    <string name="settings_other_nutrients">Alți nutrienți</string>
     <string name="settings_other_nutrient_goals">Alte obiective nutriționale</string>
     <string name="settings_fasting_tracking">Urmărirea postului</string>
     <string name="settings_walk_run_quick_log">Mers și alergare</string>
@@ -1300,9 +1293,6 @@
     <string name="settings_reset_autobalance">Resetează la echilibrare automată</string>
     <string name="settings_pace_loss_format">Scădere de %1$s/săptămână</string>
     <string name="settings_pace_gain_format">Creștere de %1$s/săptămână</string>
-    <string name="settings_macro_pin_hint">Fixează până la 2 macronutrienți la grame exacte. Cei nefixați se echilibrează automat din caloriile rămase.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (fixat)</string>
-    <string name="settings_macro_auto_label_format">%1$s (auto)</string>
     <string name="vm_health_connect_needed">Este necesar Health Connect</string>
     <string name="vm_not_enough_energy">Date de energie insuficiente</string>
     <string name="vm_adaptive_on_message">Obiectivele adaptive sunt activate. Fud AI va verifica o dată pe săptămână după ce există suficiente date despre mâncare și greutate.</string>
@@ -1423,8 +1413,6 @@
         <item quantity="few">Copiază %1$d alimente în %2$s</item>
         <item quantity="other">Copiază %1$d de alimente în %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">Prima fotografie a fost salvată</string>
-    <string name="home_take_second_shot">Fă a doua fotografie</string>
     <string name="edit_reprocess_section">Reprocesează cu AI</string>
     <string name="edit_reprocess_hint">Adaugă o notă pentru a rafina această intrare — de ex. castron mare, ulei de măsline în plus — apoi atinge Reprocesează</string>
     <string name="edit_reprocess">Reprocesează</string>
@@ -1434,8 +1422,6 @@
     <string name="edit_remove_from_favorites">Elimină din favorite</string>
     <string name="edit_delete_food_log">Șterge înregistrarea din jurnal</string>
     <string name="edit_reprocessing_failed">Reprocesarea a eșuat</string>
-    <string name="section_date_time">Data și ora</string>
-    <string name="section_share">Distribuie</string>
     <string name="placeholder_hour">Oră</string>
     <string name="placeholder_minute">Minut</string>
     <string name="nutrition_label_trans_fat">Grăsimi trans</string>
@@ -1470,21 +1456,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">Salvează și fotografiile meselor în galerie la înregistrare</string>
     <string name="settings_other_nutrients_note">Actualizarea obiectivelor păstrează valorile personalizate. Restabilește valoarea implicită a unui nutrient pentru ca IA să o poată ajusta din nou.</string>
     <string name="settings_amino_acids_note">Când este activat, analizele alimentelor cu AI estimează și cei 9 aminoacizi esențiali. Valorile sunt estimări AI, nu măsurători.</string>
-    <string name="settings_reset_defaults">Resetează la valorile implicite</string>
     <string name="copy_from">Copiază din</string>
-    <string name="macro_protein_format">Proteine: %1$s</string>
-    <string name="macro_carbs_format">Carbohidrați: %1$s</string>
-    <string name="macro_fat_format">Grăsimi: %1$s</string>
     <string name="macro_abbrev_protein">P</string>
     <string name="macro_abbrev_carbs">C</string>
     <string name="macro_abbrev_fat">G</string>
     <string name="home_meal_macro_summary_format">%1$dP · %2$dC · %3$dG</string>
     <string name="nutrient_fiber_format">Fibre: %1$s g</string>
-    <string name="nutrient_sugar_format">Zahăr: %1$s g</string>
-    <string name="nutrient_sat_fat_format">Grăsimi sat.: %1$s g</string>
     <string name="nutrient_sodium_format">Sodiu: %1$s mg</string>
-    <string name="nutrient_potassium_format">Potasiu: %1$s mg</string>
-    <string name="nutrient_cholesterol_format">Colesterol: %1$s mg</string>
     <string name="label_date">Data</string>
     <string name="label_time">Ora</string>
     <string name="share_meal">Partajează masa</string>

@@ -20,12 +20,7 @@ struct WorkoutLoggingSettingsSection: View {
     @ViewBuilder private var sections: some View {
         Section {
             HStack {
-                Label {
-                    Text("Walk & Run")
-                } icon: {
-                    Image(systemName: "figure.walk")
-                        .foregroundStyle(AppColors.calorie)
-                }
+                SettingsLabel("Walk & Run", systemImage: "figure.walk", color: AppColors.energyBurn)
                 Spacer()
                 Toggle("Walk & Run", isOn: $walkRunQuickLogEnabled)
                     .labelsHidden()
@@ -36,25 +31,24 @@ struct WorkoutLoggingSettingsSection: View {
         }
         .listRowBackground(AppColors.appCard)
         Section {
-            WorkoutSplitPickerRow(
-                title: String(localized: "Training Split"),
-                systemImage: "square.grid.2x2.fill",
-                selection: $draft.split
+            SettingsMenuRow(
+                title: String(localized: "Training Split"), systemImage: "square.grid.2x2.fill", color: AppColors.energyBurn,
+                selection: $draft.split, options: StrengthWorkoutSplit.selectableCases, label: \.localizedTitle, help: .trainingSplit
             )
 
-            WorkoutRPEScalePickerRow(
-                title: String(localized: "RPE Scale"),
-                systemImage: "gauge.with.dots.needle.50percent",
-                selection: $draft.rpeScale
+            SettingsMenuRow(
+                title: String(localized: "RPE Scale"), systemImage: "gauge.with.dots.needle.50percent", color: AppColors.energyBurn,
+                selection: $draft.rpeScale, options: StrengthWorkoutRPEScale.allCases, label: \.localizedTitle
             )
-
+        } footer: {
             rpeScaleGuide
         }
         .listRowBackground(AppColors.appCard)
         Section {
-            WorkoutPreferenceMenuRow(
+            SettingsMenuRow(
                 title: String(localized: "Rest Timer"),
                 systemImage: "hourglass",
+                color: AppColors.energyBurn,
                 selection: Binding(
                     get: { draft.restSeconds },
                     set: { draft.restTimerSeconds = $0 }
@@ -62,13 +56,8 @@ struct WorkoutLoggingSettingsSection: View {
                 options: WorkoutRestTimerSetting.options,
                 label: WorkoutRestTimerSetting.label(for:)
             )
-
+        } footer: {
             Text("Counts down after you log a set today. With notifications on, Fud AI alerts you when rest ends in the background.")
-                .font(.system(.footnote, design: .rounded))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, 32)
-                .padding(.vertical, 4)
         }
         .listRowBackground(AppColors.appCard)
     }
@@ -85,12 +74,6 @@ struct WorkoutLoggingSettingsSection: View {
             Text("**CR10 0–10:** General effort from rest to maximum.")
             Text("**Borg 6–20:** Endurance effort linked to breathing and heart rate.")
         }
-        .font(.system(.footnote, design: .rounded))
-        .foregroundStyle(.secondary)
-        .lineSpacing(1)
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(.leading, 32)
-        .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
             "RPE scale guide. Strength 1 to 10 measures lifting effort by reps left. CR10 0 to 10 measures general effort from rest to maximum. Borg 6 to 20 measures endurance effort using breathing and heart rate."

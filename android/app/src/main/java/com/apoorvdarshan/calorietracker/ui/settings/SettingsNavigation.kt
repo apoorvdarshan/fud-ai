@@ -3,12 +3,17 @@ package com.apoorvdarshan.calorietracker.ui.settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -24,14 +29,15 @@ import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material.icons.outlined.TrackChanges
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.WorkspacePremium
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -42,7 +48,10 @@ import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.about.AboutFooter
 import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsCategory
-import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 internal enum class SettingsCategory(
@@ -86,6 +95,16 @@ internal enum class SettingsCategory(
         AboutSettingsCategory.LEGAL.icon,
         AboutSettingsCategory.LEGAL
     );
+
+    /** What the page is about, in the colours the rest of the app uses for it. */
+    val color: Color
+        @Composable get() = when (this) {
+            PERSONAL_INFO, HEALTH_DATA -> AppMeaning.Body
+            TRACKING_NOTIFICATIONS -> AppMeaning.Food
+            WORKOUT -> AppMeaning.EnergyBurn
+            GOALS_NUTRITION, AI_ACCESS, AI_PROVIDERS, SPEECH_TO_TEXT, VOICE_ASSISTANT, SUPPORT -> AppColors.Calorie
+            APP_PREFERENCES, DATA_MANAGEMENT, APP_UPDATES, HELP_FEEDBACK, COMMUNITY, LEGAL -> settingsGrey
+        }
 
     /** Whether the page shows values from [SettingsViewModel]'s stored-settings snapshot. */
     val readsSettingsSnapshot: Boolean
@@ -144,7 +163,7 @@ internal fun SettingsCategoryHub(
     modifier: Modifier = Modifier,
     onSelect: (SettingsCategory, SettingsTarget) -> Unit
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(18.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)) {
         if (query.isBlank()) {
             SectionCard { SettingsCategoryRows(SettingsCategory.preferenceEntries, onSelect) }
             SectionCard { SettingsCategoryRows(SettingsCategory.appInfoEntries, onSelect, hasUnreadUpdate) }
@@ -177,22 +196,17 @@ private fun SettingsCategoryRows(
                 .testTag(tag)
                 .fillMaxWidth()
                 .clickable { onSelect(category, target) }
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .heightIn(min = 52.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            FudIconBubble(
-                icon = category.icon,
-                size = 28.dp,
-                iconSize = 17.dp,
-                tint = AppColors.Calorie
-            )
-            Spacer(Modifier.width(14.dp))
+            AppIconTile(category.icon, color = category.color, size = 32.dp)
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 val title = stringResource(category.titleRes)
                 val label = match?.label.orEmpty()
                 Text(label.ifEmpty { title }, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                if (label.isNotEmpty()) Text(title, style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (label.isNotEmpty()) Text(title, fontSize = 13.sp, lineHeight = 18.sp, color = settingsGrey)
             }
             if (hasUnreadUpdate && category == SettingsCategory.APP_UPDATES) {
                 androidx.compose.foundation.Canvas(Modifier.size(8.dp), contentDescription = stringResource(R.string.about_update_available)) {
@@ -203,11 +217,11 @@ private fun SettingsCategoryRows(
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f),
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                 modifier = Modifier.size(20.dp)
             )
         }
-        if (index != categories.lastIndex) HorizontalDivider()
+        if (index != categories.lastIndex) SettingsDivider(inset = 60.dp)
     }
 }
 
@@ -221,13 +235,14 @@ internal fun SettingsCategoryHeader(category: SettingsCategory, onBack: () -> Un
 }
 
 @Composable
-private fun SettingsDetailHeader(backLabel: String, title: String, onBack: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+internal fun SettingsDetailHeader(backLabel: String, title: String, onBack: () -> Unit) {
+    Column {
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(16.dp))
                 .clickable(onClick = onBack)
-                .padding(horizontal = 2.dp, vertical = 8.dp),
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -249,5 +264,20 @@ private fun SettingsDetailHeader(backLabel: String, title: String, onBack: () ->
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
+    }
+}
+
+/** A page opened from one of the settings pages: the way back, its title, then [content]. */
+@Composable
+internal fun SettingsSubPage(title: String, onBack: () -> Unit, content: LazyListScope.() -> Unit) {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = AppLayout.SideMargin),
+            contentPadding = PaddingValues(top = 14.dp, bottom = BottomNavScrollPadding),
+            verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)
+        ) {
+            item { SettingsDetailHeader(stringResource(R.string.nav_settings), title, onBack) }
+            content()
+        }
     }
 }

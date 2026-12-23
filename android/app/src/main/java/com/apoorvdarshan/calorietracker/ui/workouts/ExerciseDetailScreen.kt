@@ -8,7 +8,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -31,7 +30,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.FormatListNumbered
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.filled.GpsFixed
@@ -55,13 +53,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -72,7 +69,12 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabsIntent
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppCardHeader
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppRow
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.data.ExerciseVisual
@@ -125,8 +127,8 @@ fun ExerciseDetailScreen(
                 Text(
                     stringResource(R.string.workout_exercise_edit_action),
                     color = colors.accent,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
                         .clip(CircleShape)
@@ -148,7 +150,7 @@ fun ExerciseDetailScreen(
                     InstructionSection(
                         exerciseName = LocalExerciseLabels.current.name(item.id, item.name),
                         instructions = item.instructions,
-                        modifier = Modifier.padding(horizontal = FlashSpacing.PageInset, vertical = FlashSpacing.SectionGap)
+                        modifier = Modifier.padding(horizontal = AppLayout.SideMargin).padding(top = AppLayout.CardSpacing)
                     )
                 }
                 item(key = "pad") { Spacer(Modifier.size(40.dp)) }
@@ -174,15 +176,14 @@ private fun Hero(
     onReport: (() -> Unit)?
 ) {
     val colors = workoutsColors()
-    // Opaque screen background so transparent PNG cutouts don't let
-    // instructions show through when this pinned hero covers the scroll.
+    // Opaque, so the instructions scrolling behind this pinned picture don't show beside it.
     Box(
         Modifier
             .fillMaxWidth()
             .height(height)
-            .clip(RoundedCornerShape(20.dp))
             .background(colors.background)
-            .border(0.5.dp, colors.hairline.copy(alpha = 0.35f), RoundedCornerShape(20.dp))
+            .padding(horizontal = AppLayout.SideMargin)
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
     ) {
         AnimatedExerciseImage(visual, Modifier.fillMaxSize(), fallbackLabel = item.name)
 
@@ -204,7 +205,7 @@ private fun Hero(
             MetricGrid(
                 item,
                 Modifier.verticalScroll(rememberScrollState())
-                    .padding(start = FlashSpacing.PageInset, top = 8.dp, end = 68.dp, bottom = 8.dp)
+                    .padding(start = 12.dp, top = 12.dp, end = 68.dp, bottom = 12.dp)
             )
         }
 
@@ -217,8 +218,7 @@ private fun Hero(
                 .padding(8.dp)
                 .size(FlashSpacing.MinTouchTarget)
                 .clip(CircleShape)
-                .background(colors.background.copy(alpha = 0.78f))
-                .border(0.7.dp, colors.hairline.copy(alpha = 0.42f), CircleShape)
+                .background(colors.panel)
                 .clickable { onToggle() }
                 .padding(14.dp)
         )
@@ -227,8 +227,7 @@ private fun Hero(
                 onClick = onReport,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp)
                     .size(FlashSpacing.MinTouchTarget)
-                    .background(colors.background.copy(alpha = 0.88f), CircleShape)
-                    .border(0.7.dp, colors.hairline.copy(alpha = 0.55f), CircleShape)
+                    .background(colors.panel, CircleShape)
                     .testTag("workouts.exercise.reportImage")
             ) {
                 Icon(Icons.Outlined.Flag, stringResource(R.string.workout_image_report), tint = colors.accent)
@@ -328,28 +327,22 @@ private fun MetricGrid(item: ExerciseItem, modifier: Modifier = Modifier) {
 @Composable
 private fun MetricCard(title: String, value: String, icon: ImageVector, valueMaxLines: Int, valueSize: androidx.compose.ui.unit.TextUnit, modifier: Modifier = Modifier) {
     val colors = workoutsColors()
-    val dark = colors.isDark
-    val labelColor = if (dark) colors.accent else colors.secondaryAccent
-    val fill = if (dark) colors.background.copy(alpha = 0.55f) else colors.background.copy(alpha = 0.92f)
-    val stroke = if (dark) colors.hairline.copy(alpha = 0.32f) else colors.hairline.copy(alpha = 0.45f)
     Column(
         modifier
-            .shadow(6.dp, RoundedCornerShape(16.dp), clip = false)
-            .clip(RoundedCornerShape(16.dp))
-            .background(fill)
-            .border(0.6.dp, stroke, RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(AppLayout.FieldCorner))
+            .background(colors.panel)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Icon(icon, null, tint = labelColor, modifier = Modifier.size(11.dp))
-            Text(title, color = labelColor, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            Icon(icon, null, tint = colors.mutedText, modifier = Modifier.size(12.dp))
+            Text(title, color = colors.mutedText, fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 1)
         }
         Text(
             value,
             color = colors.charcoal,
             fontSize = valueSize,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             maxLines = valueMaxLines,
             overflow = TextOverflow.Ellipsis
         )
@@ -364,83 +357,48 @@ private fun InstructionSection(
 ) {
     val colors = workoutsColors()
     val context = LocalContext.current
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(FlashSpacing.SectionGap)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(
-                Modifier.size(30.dp).clip(RoundedCornerShape(10.dp)).background(colors.accent.copy(alpha = 0.12f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Filled.FormatListNumbered, null, tint = colors.accent, modifier = Modifier.size(18.dp))
-            }
-            Text(stringResource(R.string.instructions), color = colors.charcoal, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.weight(1f))
-            Box(
-                Modifier.clip(CircleShape).background(colors.secondaryAccent.copy(alpha = 0.12f)).padding(horizontal = 9.dp, vertical = 4.dp)
-            ) {
-                Text("${instructions.size}", color = colors.secondaryAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            }
-        }
-
-        Row(
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)) {
+        AppCard(
             Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
-                .background(colors.panel.copy(alpha = 0.16f))
-                .border(0.5.dp, colors.hairline.copy(alpha = 0.20f), RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(AppLayout.CardCorner))
                 .clickable {
                     val query = URLEncoder.encode("$exerciseName exercise", StandardCharsets.UTF_8.toString())
                     val uri = Uri.parse("https://www.youtube.com/results?search_query=$query")
                     context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-                }
-                .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                },
+            padding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
         ) {
-            Box(
-                Modifier.size(30.dp).clip(RoundedCornerShape(10.dp)).background(colors.accent.copy(alpha = 0.12f)),
-                contentAlignment = Alignment.Center
+            AppRow(
+                title = stringResource(R.string.watch_on_youtube),
+                subtitle = stringResource(R.string.watch_on_youtube_hint),
+                icon = Icons.Filled.PlayCircle
             ) {
-                Icon(Icons.Filled.PlayCircle, null, tint = colors.accent, modifier = Modifier.size(18.dp))
+                Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = colors.mutedText, modifier = Modifier.size(16.dp))
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    stringResource(R.string.watch_on_youtube),
-                    color = colors.charcoal,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    stringResource(R.string.watch_on_youtube_hint),
-                    color = colors.mutedText,
-                    fontSize = 12.sp
-                )
-            }
-            Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = colors.mutedText, modifier = Modifier.size(16.dp))
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        AppCard(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            AppCardHeader(
+                title = stringResource(R.string.instructions),
+                value = instructions.size.formattedWholeNumber(),
+                tint = colors.mutedText
+            )
             instructions.forEachIndexed { index, instruction ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(colors.panel.copy(alpha = 0.16f))
-                        .border(0.5.dp, colors.hairline.copy(alpha = 0.20f), RoundedCornerShape(18.dp))
-                        .padding(14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(13.dp)
-                ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(
-                        Modifier.size(27.dp).shadow(6.dp, CircleShape, clip = false).clip(CircleShape).background(colors.accent),
+                        // Grows with the text, so the number always fits.
+                        Modifier.size(with(LocalDensity.current) { maxOf(28.dp, 28.sp.toDp()) })
+                            .clip(CircleShape).background(colors.accent.copy(alpha = 0.14f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("${index + 1}", color = colors.onAccent, fontSize = 15.sp, fontWeight = FontWeight.Black)
+                        Text("${index + 1}", color = colors.accent, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     }
                     Text(
                         instruction,
-                        color = colors.charcoal.copy(alpha = 0.86f),
+                        color = colors.charcoal,
                         fontSize = 16.sp,
-                        lineHeight = 22.sp,
-                        modifier = Modifier.weight(1f)
+                        lineHeight = 23.sp,
+                        modifier = Modifier.weight(1f).padding(top = 2.dp)
                     )
                 }
             }

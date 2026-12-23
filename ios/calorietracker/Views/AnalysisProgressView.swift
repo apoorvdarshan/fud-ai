@@ -24,14 +24,14 @@ struct AnalysisProgressView: View {
     private func content(elapsedSeconds: Int) -> some View {
         VStack(spacing: 6) {
             Text(stageLabel)
-                .font(.headline)
+                .font(.system(.headline, design: .rounded, weight: .bold))
                 // The calorie accent is only about 3.5:1 on white. Use the primary text
                 // color for the stage and keep the accent for the spinner and icons.
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.center)
 
             Text(elapsedLabel(elapsedSeconds))
-                .font(.subheadline)
+                .font(.system(.subheadline, design: .rounded))
                 // Secondary is below AA in the light theme; 80 % primary stays readable
                 // in both light and dark mode.
                 .foregroundStyle(Color.primary.opacity(0.8))
@@ -39,7 +39,7 @@ struct AnalysisProgressView: View {
 
             if let estimate = estimateLabel(elapsedSeconds: elapsedSeconds) {
                 Text(estimate)
-                    .font(.caption)
+                    .font(.system(.footnote, design: .rounded))
                     .foregroundStyle(Color.primary.opacity(0.7))
             }
         }

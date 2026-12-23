@@ -18,6 +18,7 @@ struct CumulativeBalanceSection: View {
     @State private var maintenanceByDay: [Date: Int] = [:]
     /// The day under the finger while it is dragged across the chart.
     @State private var inspectedDay: Date?
+    @ScaledMetric(relativeTo: .subheadline) private var widerDateGap: CGFloat = 28
 
     private var balance: CumulativeEnergyBalance {
         CumulativeEnergyBalance.build(
@@ -49,48 +50,54 @@ struct CumulativeBalanceSection: View {
             let inspected = balance.points.first { $0.date == inspectedDay }
 
             VStack(alignment: .leading, spacing: 12) {
-                // The card is always laid out for the period's total. An inspected day is
-                // drawn over it, so its date cannot wrap the text and move the chart
-                // under the finger.
-                header(for: latest, showsDate: false)
-                    .opacity(inspected == nil ? 1 : 0)
-                    .accessibilityHidden(inspected != nil)
-                    .overlay(alignment: .topLeading) {
-                        if let inspected {
-                            header(for: inspected, showsDate: true)
-                        }
-                    }
+                // Laid out for the period and its highest and lowest day too, with a date
+                // and room for a wider one, so no day under the finger can change the
+                // height and move the chart.
+                let reserved = [
+                    latest,
+                    balance.points.min { $0.total < $1.total } ?? latest,
+                    balance.points.max { $0.total < $1.total } ?? latest
+                ]
+                ZStack(alignment: .topLeading) {
+                    ForEach(reserved.indices, id: \.self) { header(for: reserved[$0], showsDate: true, gap: widerDateGap).hidden() }
+                    header(for: inspected ?? latest, showsDate: inspected != nil)
+                }
                 Chart {
                     ForEach(balance.points, id: \.date) { point in
-                        AreaMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
+                        AreaMark(x: .value("Day", point.date, unit: .day), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
                             .foregroundStyle(AppColors.calorie.opacity(0.12))
-                        LineMark(x: .value("Day", point.date), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
+                            .interpolationMethod(.monotone)
+                        LineMark(x: .value("Day", point.date, unit: .day), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
                             .foregroundStyle(AppColors.calorie)
                             .interpolationMethod(.monotone)
+                        if balance.points.count <= 14 {
+                            PointMark(x: .value("Day", point.date, unit: .day), y: .value("Total", energyUnit.displayValue(kcal: point.total)))
+                                .foregroundStyle(AppColors.calorie)
+                                .symbolSize(38)
+                        }
                     }
 
                     if let inspected {
-                        RuleMark(x: .value("Selected date", inspected.date))
+                        RuleMark(x: .value("Selected date", inspected.date.middleOfDay))
                             .foregroundStyle(AppColors.calorie.opacity(0.6))
                             .lineStyle(StrokeStyle(lineWidth: 1.25, dash: [3, 3]))
 
                         PointMark(
-                            x: .value("Selected date", inspected.date),
+                            x: .value("Selected date", inspected.date.middleOfDay),
                             y: .value("Total", energyUnit.displayValue(kcal: inspected.total))
                         )
                         .foregroundStyle(.primary)
                         .symbolSize(115)
 
                         PointMark(
-                            x: .value("Selected date", inspected.date),
+                            x: .value("Selected date", inspected.date.middleOfDay),
                             y: .value("Total", energyUnit.displayValue(kcal: inspected.total))
                         )
                         .foregroundStyle(AppColors.calorie)
                         .symbolSize(52)
                     }
                 }
-                .chartYAxis { AxisMarks(position: .trailing) }
-                .frame(height: 140)
+                .progressChartAxes(dates: balance.points.map(\.date))
                 .chartOverlay { proxy in
                     GeometryReader { geometry in
                         let plotFrame = proxy.plotFrame.map { geometry[$0] }
@@ -115,17 +122,16 @@ struct CumulativeBalanceSection: View {
                 .accessibilityIdentifier("progress.cumulativeBalance.chart")
                 if let remaining = balance.remainingToGoal {
                     Text("\(energyUnit.format(kcal: remaining)) more to reach your goal weight")
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
                 }
                 Text("Average maintenance on days with food logged: \(energyUnit.format(kcal: balance.maintenance)).")
-                    .font(.caption)
+                    .font(.system(.footnote, design: .rounded))
                     .foregroundStyle(.secondary)
             }
             // Until each day has its own maintenance the figures would use a stand-in, so
             // the card keeps its place but shows none of them.
             .redacted(reason: hasEveryDaysMaintenance ? [] : .placeholder)
-            .padding()
-            .progressCardStyle()
+            .appCard()
             .accessibilityIdentifier("progress.cumulativeBalance")
             .task(id: maintenanceKey) {
                 guard let foodStore, let weightStore else { return }
@@ -154,41 +160,41 @@ struct CumulativeBalanceSection: View {
         return "\(inputs)-\(profile.tdee)-\(profile.planMaintenance ?? 0)-\(historyData.hashValue)-\(dailyCalories.map(\.date).hashValue)"
     }
 
-    /// The card's headline for a running total: the period's, or the total up to the
-    /// day being inspected, which also carries that day's date.
-    private func header(for point: CumulativeEnergyBalance.Point, showsDate: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(point.total >= 0 ? "Total Deficit" : "Total Surplus")
-                    .font(.system(.headline, design: .rounded, weight: .semibold))
-                Spacer()
-                Text(energyUnit.format(kcal: abs(point.total)))
-                    .font(.system(.headline, design: .rounded, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
-                    .monospacedDigit()
-            }
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                // Beside a date the line shrinks before it would lose its end.
-                Text("About \(weight(abs(point.equivalentKg))) of body fat")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(showsDate ? 1 : nil)
-                    .minimumScaleFactor(showsDate ? 0.7 : 1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if showsDate {
-                    Text(point.date.formatted(date: .abbreviated, time: .omitted))
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .layoutPriority(1)
+    /// The card's headline for a running total and what it amounts to in body fat. A day
+    /// being inspected has its date beside that or, without `gap` to spare, under it.
+    private func header(for point: CumulativeEnergyBalance.Point, showsDate: Bool, gap: CGFloat = 8) -> some View {
+        let bodyFat = Text("About \(weight(abs(point.equivalentKg))) of body fat")
+            .font(.system(.subheadline, design: .rounded))
+            .foregroundStyle(.secondary)
+        let date = Text(point.date.formatted(date: .abbreviated, time: .omitted))
+            .font(.system(.subheadline, design: .rounded, weight: .medium))
+            .monospacedDigit()
+        return VStack(alignment: .leading, spacing: 4) {
+            AppCardHeader(
+                title: point.total >= 0 ? String(localized: "Total Deficit") : String(localized: "Total Surplus"),
+                value: energyUnit.format(kcal: abs(point.total))
+            )
+            if showsDate {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 0) {
+                        bodyFat.lineLimit(1)
+                        Spacer(minLength: gap)
+                        date.lineLimit(1)
+                    }
+                    VStack(alignment: .leading, spacing: 0) {
+                        bodyFat
+                        date.lineLimit(1).minimumScaleFactor(0.5)
+                    }
                 }
+            } else {
+                bodyFat
             }
         }
     }
 
     private func inspectDay(at plotX: CGFloat, proxy: ChartProxy, in balance: CumulativeEnergyBalance) {
         guard let date: Date = proxy.value(atX: plotX),
-              let nearest = balance.point(nearest: date),
+              let nearest = balance.point(nearest: date.addingTimeInterval(-12 * 3600)),
               nearest.date != inspectedDay else { return }
 
         inspectedDay = nearest.date
@@ -212,20 +218,14 @@ struct CalorieChartSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Calories")
-                    .font(.system(.headline, design: .rounded, weight: .semibold))
-                Spacer()
-                if !dailyCalories.isEmpty {
-                    let avg = dailyCalories.reduce(0) { $0 + $1.calories } / max(dailyCalories.count, 1)
-                    Text("Avg: \(energyUnit.format(kcal: avg))")
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
-                        .foregroundStyle(.secondary)
-                }
-            }
+            let average = dailyCalories.reduce(0) { $0 + $1.calories } / max(dailyCalories.count, 1)
+            AppCardHeader(
+                title: String(localized: "Calories"),
+                value: dailyCalories.isEmpty ? nil : String(localized: "Avg: \(energyUnit.format(kcal: average))")
+            )
 
             if dailyCalories.isEmpty {
-                emptyState(String(localized: "No food logged yet"))
+                AppEmptyState(systemImage: "fork.knife", color: AppColors.food, title: String(localized: "No food logged yet"))
             } else {
                 let selected = selectedItem
 
@@ -233,48 +233,25 @@ struct CalorieChartSection: View {
                     ForEach(dailyCalories, id: \.date) { item in
                         BarMark(
                             x: .value("Date", item.date, unit: .day),
-                            y: .value("Calories", energyUnit.displayValue(kcal: item.calories))
+                            y: .value("Calories", energyUnit.displayValue(kcal: item.calories)),
+                            width: .ratio(0.62)
                         )
-                        .foregroundStyle(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .bottom, endPoint: .top)
-                        )
+                        .foregroundStyle(AppColors.calorie)
                         .opacity(selected == nil || selected?.date == item.date ? 1 : 0.4)
                         .cornerRadius(4)
                     }
 
                     RuleMark(y: .value("Goal", energyUnit.displayValue(kcal: calorieGoal)))
-                        .foregroundStyle(AppColors.calorie.opacity(0.6))
+                        .foregroundStyle(.green)
                         .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
 
                     if let selected {
-                        RuleMark(x: .value("Selected date", Self.barCenter(for: selected.date)))
+                        RuleMark(x: .value("Selected date", selected.date.middleOfDay))
                             .foregroundStyle(AppColors.calorie.opacity(0.6))
                             .lineStyle(StrokeStyle(lineWidth: 1.25, dash: [3, 3]))
                     }
                 }
-                .chartXAxis {
-                    AxisMarks(values: .stride(by: .day, count: calorieXStride)) { _ in
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6, dash: [3, 4]))
-                            .foregroundStyle(Color.primary.opacity(0.11))
-                        AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                            .foregroundStyle(Color.secondary)
-                    }
-                }
-                .chartYAxis {
-                    AxisMarks(position: .trailing, values: .automatic(desiredCount: 5)) {
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.6))
-                            .foregroundStyle(Color.primary.opacity(0.10))
-                        AxisValueLabel()
-                            .foregroundStyle(Color.secondary)
-                    }
-                }
-                .chartPlotStyle { plotArea in
-                    plotArea.background(
-                        AppColors.calorie.opacity(0.025),
-                        in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    )
-                }
-                .frame(height: 190)
+                .progressChartAxes(dates: dailyCalories.map(\.date))
                 .chartOverlay { proxy in
                     GeometryReader { geometry in
                         let plotFrame = proxy.plotFrame.map { geometry[$0] }
@@ -317,8 +294,8 @@ struct CalorieChartSection: View {
 
                             if let selected,
                                let plotFrame,
-                               let barX = proxy.position(forX: Self.barCenter(for: selected.date)) {
-                                calorieInspectorLabel(for: selected)
+                               let barX = proxy.position(forX: selected.date.middleOfDay) {
+                                ProgressChartBubble(date: selected.date, value: energyUnit.format(kcal: selected.calories))
                                     .fixedSize()
                                     .position(
                                         x: min(max(plotFrame.minX + barX, plotFrame.minX + 56), plotFrame.maxX - 56),
@@ -335,8 +312,7 @@ struct CalorieChartSection: View {
                 }
             }
         }
-        .padding()
-        .progressCardStyle()
+        .appCard()
     }
 
     /// Whether a drag's first movement is clearly sideways (well over its
@@ -346,45 +322,11 @@ struct CalorieChartSection: View {
         abs(translation.width) > abs(translation.height) * 1.5
     }
 
-    /// Bars are binned by day, so their visual centre is midday.
-    private static func barCenter(for day: Date) -> Date {
-        Calendar.current.date(byAdding: .hour, value: 12, to: day) ?? day
-    }
-
     private func nearestDay(at plotX: CGFloat, proxy: ChartProxy) -> Date? {
         guard let date: Date = proxy.value(atX: plotX) else { return nil }
         return dailyCalories.min {
-            abs(Self.barCenter(for: $0.date).timeIntervalSince(date))
-                < abs(Self.barCenter(for: $1.date).timeIntervalSince(date))
+            abs($0.date.middleOfDay.timeIntervalSince(date))
+                < abs($1.date.middleOfDay.timeIntervalSince(date))
         }?.date
-    }
-
-    @ViewBuilder
-    private func calorieInspectorLabel(for item: (date: Date, calories: Int)) -> some View {
-        VStack(spacing: 1) {
-            Text(item.date.formatted(date: .abbreviated, time: .omitted))
-                .font(.system(.caption2, design: .rounded, weight: .medium))
-                .foregroundStyle(.secondary)
-            Text(energyUnit.format(kcal: item.calories))
-                .font(.system(.subheadline, design: .rounded, weight: .bold))
-                .foregroundStyle(.primary)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppColors.calorie.opacity(0.22), lineWidth: 0.75)
-        }
-        .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
-    }
-
-    private var calorieXStride: Int {
-        let count = dailyCalories.count
-        if count <= 7 { return 1 }
-        if count <= 30 { return 5 }
-        if count <= 90 { return 14 }
-        if count <= 180 { return 30 }
-        return 60
     }
 }

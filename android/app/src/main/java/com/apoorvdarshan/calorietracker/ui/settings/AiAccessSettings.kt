@@ -2,25 +2,23 @@ package com.apoorvdarshan.calorietracker.ui.settings
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.AddShoppingCart
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.WorkspacePremium
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,13 +28,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
@@ -44,6 +43,9 @@ import com.apoorvdarshan.calorietracker.services.hosted.HostedAiConstants
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPlan
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.services.hosted.RestoreOutcome
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppStatusTag
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -89,75 +91,76 @@ internal fun AiAccessSettings(container: AppContainer) {
     val noneText = stringResource(R.string.hosted_restore_none)
     val failedText = stringResource(R.string.hosted_restore_failed)
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionCard(title = stringResource(R.string.hosted_mode_title)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)) {
+        SectionCard(title = stringResource(R.string.hosted_mode_title), footer = stringResource(R.string.hosted_mode_footer)) {
             ModeOption(stringResource(R.string.hosted_mode_byok), mode == AiAccessMode.BYOK) { selectMode(AiAccessMode.BYOK) }
-            HorizontalDivider()
+            SettingsDivider(AppLayout.CardPadding)
             ModeOption(stringResource(R.string.hosted_mode_hosted), mode == AiAccessMode.HOSTED) { selectMode(AiAccessMode.HOSTED) }
         }
-        Footer(stringResource(R.string.hosted_mode_footer))
 
         if (mode == AiAccessMode.HOSTED) {
             val plan = entitlement.plan
             val today = container.hostedQuota.snapshotFor(plan)
-            SectionCard {
-                InfoRow(stringResource(R.string.hosted_plan_label), planLabel(plan))
+            SectionCard(footer = stringResource(R.string.hosted_usage_footer)) {
+                SettingRow(
+                    stringResource(R.string.hosted_plan_label), "", Icons.Outlined.WorkspacePremium,
+                    trailing = { AppStatusTag(planLabel(plan), color = AppColors.Calorie) }, onClick = null
+                )
                 if (!entitlement.isEntitled) {
-                    HorizontalDivider()
-                    InfoRow(stringResource(R.string.hosted_free_scans_left_label), freeScansLeft.toString())
+                    SettingsDivider()
+                    NumberRow(stringResource(R.string.hosted_free_scans_left_label), freeScansLeft.toString(), Icons.Outlined.CameraAlt)
                 }
                 entitlement.trialEndsAt?.let { end ->
-                    InfoRow(stringResource(R.string.hosted_trial_ends), java.text.DateFormat.getDateTimeInstance().format(end))
+                    SettingsDivider()
+                    SettingRow(
+                        stringResource(R.string.hosted_trial_ends), java.text.DateFormat.getDateTimeInstance().format(end),
+                        Icons.Outlined.Event, wrapValue = true, onClick = null
+                    )
                 }
                 // The daily allowance and the credits are a plan's; credits are spent only
                 // while one is active.
                 if (entitlement.isEntitled) {
-                    HorizontalDivider()
-                    InfoRow(
+                    SettingsDivider()
+                    NumberRow(
                         stringResource(R.string.hosted_today_label),
-                        stringResource(R.string.hosted_today_value, today.dailyUsed, today.dailyLimit)
+                        stringResource(R.string.hosted_today_value, today.dailyUsed, today.dailyLimit),
+                        Icons.Outlined.BarChart
                     )
-                    HorizontalDivider()
-                    InfoRow(stringResource(R.string.hosted_credits_label), (snapshot?.creditBank ?: 0).toString())
+                    SettingsDivider()
+                    NumberRow(stringResource(R.string.hosted_credits_label), (snapshot?.creditBank ?: 0).toString(), Icons.Outlined.Bolt)
                 }
             }
-            Footer(stringResource(R.string.hosted_usage_footer))
         }
 
+        val plans = stringResource(if (entitlement.isEntitled) R.string.hosted_change_plan else R.string.hosted_view_plans)
+        val showPlans = { router.show(HostedPrompt.Paywall) }
+        if (mode == AiAccessMode.HOSTED) AppPrimaryButton(plans, showPlans)
         SectionCard {
-            SettingRow(
-                stringResource(if (entitlement.isEntitled) R.string.hosted_change_plan else R.string.hosted_view_plans),
-                "",
-                icon = Icons.Outlined.WorkspacePremium
-            ) { router.show(HostedPrompt.Paywall) }
+            if (mode != AiAccessMode.HOSTED) {
+                SettingRow(plans, "", icon = Icons.Outlined.WorkspacePremium, onClick = showPlans)
+                SettingsDivider()
+            }
             if (entitlement.isEntitled) {
-                HorizontalDivider()
                 SettingRow(stringResource(R.string.hosted_buy_credits), "", icon = Icons.Outlined.AddShoppingCart) {
                     router.show(HostedPrompt.Credits)
                 }
-                HorizontalDivider()
+                SettingsDivider()
                 SettingRow(stringResource(R.string.hosted_manage_subscription), "", icon = Icons.Outlined.ManageAccounts) {
                     val url = entitlement.managementUrl
                         ?: HostedAiConstants.manageSubscriptionsUrl(entitlement.subscriptionId)
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
                 }
+                SettingsDivider()
             }
-            HorizontalDivider()
-            if (restoring) {
-                Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.Center) {
-                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AppColors.Calorie)
-                }
-            } else {
-                SettingRow(stringResource(R.string.hosted_restore), "", icon = Icons.Outlined.Restore) {
-                    restoring = true
-                    scope.launch {
-                        restoreMessage = when (billing.restore()) {
-                            RestoreOutcome.Restored -> restoredText
-                            RestoreOutcome.NothingToRestore -> noneText
-                            RestoreOutcome.Failed -> failedText
-                        }
-                        restoring = false
+            SettingsActionRow(stringResource(R.string.hosted_restore), Icons.Outlined.Restore, busy = restoring) {
+                restoring = true
+                scope.launch {
+                    restoreMessage = when (billing.restore()) {
+                        RestoreOutcome.Restored -> restoredText
+                        RestoreOutcome.NothingToRestore -> noneText
+                        RestoreOutcome.Failed -> failedText
                     }
+                    restoring = false
                 }
             }
         }
@@ -182,41 +185,24 @@ private fun planLabel(plan: HostedPlan): String = stringResource(
 )
 
 @Composable
-private fun ModeOption(label: String, selected: Boolean, onSelect: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.RadioButton, onClick = onSelect)
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        RadioButton(
-            selected = selected,
-            onClick = null,
-            colors = RadioButtonDefaults.colors(selectedColor = AppColors.Calorie)
+private fun ModeOption(label: String, selected: Boolean, onSelect: () -> Unit) = SettingRowFrame(
+    label, Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
+) {
+    if (selected) Icon(Icons.Filled.Check, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(22.dp))
+}
+
+/** A count that matters, bold at the row's right edge. */
+@Composable
+private fun NumberRow(label: String, value: String, icon: ImageVector) = SettingRow(
+    label, "", icon,
+    trailing = {
+        Text(
+            value,
+            style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface
         )
-        Spacer(Modifier.width(8.dp))
-        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 10.dp))
-    }
-}
-
-@Composable
-private fun InfoRow(label: String, value: String) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 13.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
-    }
-}
-
-@Composable
-private fun Footer(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-        modifier = Modifier.padding(horizontal = 8.dp)
-    )
-}
+    },
+    onClick = null
+)

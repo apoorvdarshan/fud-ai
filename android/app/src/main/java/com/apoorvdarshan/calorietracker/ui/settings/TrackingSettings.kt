@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.ui.settings
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.material.icons.outlined.BatteryAlert
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.LocalDining
@@ -14,19 +15,20 @@ import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.TrackChanges
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.WaterQuickAddPresets
 import com.apoorvdarshan.calorietracker.models.WaterUnit
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 
 @Composable
 internal fun TrackingSettings(
@@ -42,7 +44,8 @@ internal fun TrackingSettings(
         SettingRow(
             stringResource(R.string.settings_meal_times),
             stringResource(R.string.settings_meal_times_customize),
-            icon = Icons.Outlined.Schedule
+            icon = Icons.Outlined.Schedule,
+            color = AppMeaning.Food
         ) { onSheet(SettingsSheet.MEAL_TIMES) }
     }
     SectionCard(target = SettingsTarget.WATER) {
@@ -50,27 +53,30 @@ internal fun TrackingSettings(
             stringResource(R.string.settings_water_tracking),
             ui.waterTrackingEnabled,
             icon = Icons.Filled.WaterDrop,
+            color = AppMeaning.Water,
             switchModifier = Modifier.testTag("settings.water.enabled"),
             help = R.string.settings_help_water_tracking,
             onChange = vm::setWaterTrackingEnabled
         )
         if (ui.waterTrackingEnabled) {
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_water_goal),
                 ui.waterUnit.format(ui.waterDailyGoalMl),
-                icon = Icons.Filled.WaterDrop
+                icon = Icons.Outlined.TrackChanges,
+                color = AppMeaning.Water
             ) { onSheet(SettingsSheet.WATER_GOAL) }
-            HorizontalDivider()
+            SettingsDivider()
             SettingChoiceRow(stringResource(R.string.settings_water_unit), ui.waterUnit, WaterUnit.entries,
                 Icons.Outlined.Straighten, optionLabel = {
                     stringResource(if (it == WaterUnit.MILLILITERS) R.string.settings_water_unit_ml else R.string.settings_water_unit_fl_oz)
-                }, onSelect = vm::setWaterUnit)
-            HorizontalDivider()
+                }, color = AppMeaning.Water, onSelect = vm::setWaterUnit)
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_water_quick_add),
                 WaterQuickAddPresets.summary(ui.waterQuickAddPresetsMl, ui.waterUnit),
-                icon = Icons.Filled.WaterDrop
+                icon = Icons.Outlined.AddCircleOutline,
+                color = AppMeaning.Water
             ) { onSheet(SettingsSheet.WATER_QUICK_ADD) }
         }
     }
@@ -79,19 +85,21 @@ internal fun TrackingSettings(
             stringResource(R.string.settings_fasting_tracking),
             ui.fastingTrackingEnabled,
             icon = Icons.Outlined.Timer,
+            color = AppMeaning.Fasting,
             help = R.string.settings_help_fasting_tracking,
             onChange = vm::setFastingTrackingEnabled
         )
         if (ui.fastingTrackingEnabled) {
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_fasting_goal),
                 stringResource(R.string.settings_fasting_goal_value, ui.fastingDefaultGoalMinutes / 60),
-                icon = Icons.Outlined.TrackChanges
+                icon = Icons.Outlined.TrackChanges,
+                color = AppMeaning.Fasting
             ) { onSheet(SettingsSheet.FASTING_GOAL) }
         }
-        com.apoorvdarshan.calorietracker.ui.wrapped.WrappedSettingsRow(container)
     }
+    com.apoorvdarshan.calorietracker.ui.wrapped.WrappedSettingsRow(container)
     SectionCard(target = SettingsTarget.NOTIFICATIONS) {
         ToggleRow(
             stringResource(R.string.settings_notifications),
@@ -102,17 +110,18 @@ internal fun TrackingSettings(
             onChange = onNotificationsToggle
         )
         if (ui.notificationsEnabled) {
-            HorizontalDivider()
+            SettingsDivider()
             NotificationTypeRows(
                 ui = ui,
                 vm = vm,
                 onDailySummaryChange = onDailySummaryToggle
             )
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(
                 stringResource(R.string.settings_battery_opt),
                 stringResource(R.string.settings_battery_opt_value),
                 icon = Icons.Outlined.BatteryAlert,
+                color = AppMeaning.Warning,
                 help = R.string.settings_help_battery
             ) { openBatteryOptimizationSettings() }
         }
@@ -127,18 +136,20 @@ private fun NotificationTypeRows(
 ) {
     Text(
         stringResource(R.string.settings_notification_types),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+        fontSize = 13.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = settingsGrey,
+        modifier = Modifier.padding(start = AppLayout.CardPadding, end = AppLayout.CardPadding, top = 10.dp)
     )
     ToggleRow(
         stringResource(R.string.settings_notif_food_reminders),
         ui.streakReminderEnabled,
         icon = Icons.Outlined.LocalDining,
+        color = AppMeaning.Food,
         help = R.string.settings_help_food_reminders,
         onChange = vm::setStreakReminderEnabled
     )
-    HorizontalDivider()
+    SettingsDivider()
     ToggleRow(
         stringResource(R.string.settings_notif_daily_summary),
         ui.dailySummaryEnabled,
@@ -146,44 +157,48 @@ private fun NotificationTypeRows(
         help = R.string.settings_help_daily_summary,
         onChange = onDailySummaryChange
     )
-    HorizontalDivider()
+    SettingsDivider()
     ToggleRow(
         stringResource(R.string.settings_notif_weight_reminder),
         ui.weightReminderEnabled,
         icon = Icons.Outlined.MonitorWeight,
+        color = AppMeaning.Body,
         help = R.string.settings_help_weight_reminder,
         onChange = vm::setWeightReminderEnabled
     )
-    HorizontalDivider()
+    SettingsDivider()
     ToggleRow(
         stringResource(R.string.settings_notif_body_fat_reminder),
         ui.bodyFatReminderEnabled,
         icon = Icons.Outlined.Percent,
+        color = AppMeaning.Body,
         help = R.string.settings_help_body_fat_reminder,
         onChange = vm::setBodyFatReminderEnabled
     )
     if (ui.waterTrackingEnabled) {
-        HorizontalDivider()
+        SettingsDivider()
         ToggleRow(
             stringResource(R.string.settings_notif_water_reminder),
             ui.waterReminderEnabled,
             icon = Icons.Filled.WaterDrop,
+            color = AppMeaning.Water,
             help = R.string.settings_help_water_reminder,
             onChange = vm::setWaterReminderEnabled
         )
         if (ui.waterReminderEnabled) WaterReminderRepeatRows(vm)
     }
     if (ui.fastingTrackingEnabled) {
-        HorizontalDivider()
+        SettingsDivider()
         ToggleRow(
             stringResource(R.string.settings_notif_fasting_goal),
             ui.fastingGoalNotificationEnabled,
             icon = Icons.Outlined.Timer,
+            color = AppMeaning.Fasting,
             help = R.string.settings_help_fasting_goal,
             onChange = vm::setFastingGoalNotificationEnabled
         )
     }
-    HorizontalDivider()
+    SettingsDivider()
     ToggleRow(
         stringResource(R.string.settings_notif_goal_alerts),
         ui.goalReachedNotificationsEnabled,
@@ -191,7 +206,7 @@ private fun NotificationTypeRows(
         help = R.string.settings_help_goal_alerts,
         onChange = vm::setGoalReachedNotificationsEnabled
     )
-    HorizontalDivider()
+    SettingsDivider()
     ToggleRow(
         stringResource(R.string.settings_notif_app_updates),
         ui.appUpdateNotificationsEnabled,
@@ -208,11 +223,6 @@ private fun NotificationTypeRows(
         !ui.goalReachedNotificationsEnabled &&
         !ui.appUpdateNotificationsEnabled
     if (noneSelected) {
-        Text(
-            stringResource(R.string.settings_notif_none_selected),
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
-        )
+        SettingNote(stringResource(R.string.settings_notif_none_selected), Modifier.padding(top = 8.dp))
     }
 }

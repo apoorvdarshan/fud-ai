@@ -226,7 +226,7 @@ final class BarcodeScannerViewController: UIViewController, AVCaptureMetadataOut
         let closeButton = UIButton(type: .system)
         closeButton.setTitle(String(localized: "Cancel"), for: .normal)
         closeButton.setTitleColor(.white, for: .normal)
-        closeButton.titleLabel?.font = .systemFont(ofSize: 17, weight: .semibold)
+        closeButton.titleLabel?.font = Self.roundedFont(17)
         closeButton.translatesAutoresizingMaskIntoConstraints = false
         closeButton.addTarget(self, action: #selector(cancelTapped), for: .touchUpInside)
         view.addSubview(closeButton)
@@ -234,7 +234,8 @@ final class BarcodeScannerViewController: UIViewController, AVCaptureMetadataOut
         let scanBox = UIView()
         scanBox.layer.borderColor = UIColor.white.withAlphaComponent(0.9).cgColor
         scanBox.layer.borderWidth = 3
-        scanBox.layer.cornerRadius = 22
+        scanBox.layer.cornerRadius = AppLayout.cardCorner
+        scanBox.layer.cornerCurve = .continuous
         scanBox.backgroundColor = UIColor.clear
         scanBox.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(scanBox)
@@ -242,7 +243,7 @@ final class BarcodeScannerViewController: UIViewController, AVCaptureMetadataOut
         let label = UILabel()
         label.text = String(localized: "Point the camera at the barcode")
         label.textColor = .white
-        label.font = .systemFont(ofSize: 18, weight: .semibold)
+        label.font = Self.roundedFont(18)
         label.textAlignment = .center
         label.numberOfLines = 0
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -251,7 +252,7 @@ final class BarcodeScannerViewController: UIViewController, AVCaptureMetadataOut
         let hint = UILabel()
         hint.text = String(localized: "If the product is not found, scan the nutrition label instead.")
         hint.textColor = UIColor.white.withAlphaComponent(0.72)
-        hint.font = .systemFont(ofSize: 14, weight: .medium)
+        hint.font = Self.roundedFont(14, weight: .medium)
         hint.textAlignment = .center
         hint.numberOfLines = 0
         hint.translatesAutoresizingMaskIntoConstraints = false
@@ -277,11 +278,16 @@ final class BarcodeScannerViewController: UIViewController, AVCaptureMetadataOut
         ])
     }
 
+    private static func roundedFont(_ size: CGFloat, weight: UIFont.Weight = .semibold) -> UIFont {
+        let font = UIFont.systemFont(ofSize: size, weight: weight)
+        return font.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? font
+    }
+
     private func showCameraUnavailable(_ message: String) {
         let label = UILabel()
         label.text = message
         label.textColor = .white
-        label.font = .systemFont(ofSize: 18, weight: .semibold)
+        label.font = Self.roundedFont(18)
         label.textAlignment = .center
         label.numberOfLines = 0
         label.translatesAutoresizingMaskIntoConstraints = false

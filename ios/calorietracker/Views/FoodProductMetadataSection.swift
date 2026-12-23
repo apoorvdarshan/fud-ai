@@ -104,7 +104,7 @@ private struct IngredientLabelView: View {
         let label = IngredientLabelParser.parse(text, sensitivities: sensitivities)
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.subheadline.weight(.semibold))
+                .fontWeight(.medium)
                 .accessibilityAddTraits(.isHeader)
             if label.items.isEmpty {
                 if let paragraph = label.paragraph {
@@ -129,7 +129,7 @@ private struct IngredientLabelView: View {
             if item.matchesSensitivity {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppColors.warning)
             } else if bulleted {
                 Text(verbatim: "•")
                     .font(.subheadline)

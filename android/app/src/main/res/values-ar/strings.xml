@@ -47,7 +47,6 @@
     <string name="action_reset">إعادة تعيين</string>
     <string name="action_keep_going">استمر</string>
     <string name="action_send">إرسال</string>
-    <string name="action_pin">تثبيت</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -436,7 +435,6 @@
     <string name="home_sodium_format">الصوديوم: %1$.1fmg</string>
     <string name="home_potassium_format">البوتاسيوم: %1$.1fmg</string>
     <string name="home_cholesterol_format">الكوليسترول: %1$.1fmg</string>
-    <string name="home_serving_format">الحصة: ~%1$dg</string>
     <string name="home_protein_value">البروتين: %1$dg</string>
     <string name="home_carbs_value">الكربوهيدرات: %1$dg</string>
     <string name="home_fat_value">الدهون: %1$dg</string>
@@ -460,7 +458,6 @@
     <string name="error_barcode_title">تعذّر استخدام هذا الباركود</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">تفاصيل الطعام</string>
     <string name="sheet_serving">الحصة</string>
     <string name="recipe_servings_title">عدد حصص الوصفة</string>
     <string name="recipe_servings_footer">اضبط هذا بعد إضافة كل المكونات. يقسّم Fud AI الوصفة لتسجّل حصة واحدة، وتحتفظ الوجبات المحفوظة بحجم تلك الحصة.</string>
@@ -477,7 +474,6 @@
     <string name="settings_add_menu_title">قائمة +</string>
     <string name="settings_add_menu_food_section">قائمة إضافة الطعام</string>
     <string name="settings_add_menu_groups">المجموعات</string>
-    <string name="sheet_nutrition">التغذية</string>
     <string name="sheet_meal">وجبة</string>
     <string name="sheet_more_nutrition">مزيد من التغذية</string>
     <string name="sheet_name">الاسم</string>
@@ -987,7 +983,6 @@
     <string name="sheet_gender">الجنس</string>
     <string name="sheet_activity_level">مستوى النشاط</string>
     <string name="sheet_goal">الهدف</string>
-    <string name="sheet_target_weight">الوزن المستهدف</string>
     <string name="sheet_weight">الوزن</string>
     <string name="sheet_birthday">تاريخ الميلاد</string>
     <string name="sheet_appearance">المظهر</string>
@@ -1004,7 +999,6 @@
     <string name="sheet_selected_a11y">محدد</string>
     <string name="sheet_reset_to_auto">إعادة التعيين إلى الموازنة التلقائية</string>
 
-    <string name="sheet_macros">العناصر الكبرى</string>
     <string name="sheet_macros_subtitle">ثبّت ما يصل إلى 2 من العناصر الكبرى بقيم محددة من الغرامات. وتُوازن غير المثبتة تلقائيًا من السعرات المتبقية.</string>
     <string name="sheet_macro_pinned">مثبّت</string>
     <string name="sheet_macro_auto">تلقائي</string>
@@ -1239,7 +1233,6 @@
     <string name="export_range">النطاق</string>
     <string name="export_format">التنسيق</string>
     <string name="export_action">تصدير</string>
-    <string name="settings_other_nutrients">عناصر غذائية أخرى</string>
     <string name="settings_other_nutrient_goals">أهداف العناصر الغذائية الأخرى</string>
     <string name="settings_fasting_tracking">تتبع الصيام</string>
     <string name="settings_walk_run_quick_log">المشي والجري</string>
@@ -1330,9 +1323,6 @@
     <string name="settings_reset_autobalance">إعادة التعيين إلى الموازنة التلقائية</string>
     <string name="settings_pace_loss_format">خسارة %1$s/أسبوع</string>
     <string name="settings_pace_gain_format">زيادة %1$s/أسبوع</string>
-    <string name="settings_macro_pin_hint">ثبّت ما يصل إلى 2 من العناصر الكبرى بقيم محددة من الغرامات. وتُوازن غير المثبتة تلقائيًا من السعرات المتبقية.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (مثبّت)</string>
-    <string name="settings_macro_auto_label_format">%1$s (تلقائي)</string>
     <string name="vm_health_connect_needed">يلزم Health Connect</string>
     <string name="vm_not_enough_energy">بيانات الطاقة غير كافية</string>
     <string name="vm_adaptive_on_message">الأهداف التكيفية مفعّلة. سيتحقق Fud AI مرة كل أسبوع بعد توفر بيانات كافية عن الطعام والوزن.</string>
@@ -1459,8 +1449,6 @@
         <item quantity="many">نسخ %1$d طعامًا إلى %2$s</item>
         <item quantity="other">نسخ %1$d طعام إلى %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">تم حفظ الصورة الأولى</string>
-    <string name="home_take_second_shot">التقط الصورة الثانية</string>
     <string name="edit_reprocess_section">إعادة المعالجة بالذكاء الاصطناعي</string>
     <string name="edit_reprocess_hint">أضف ملاحظة لتحسين هذا الإدخال — مثل وعاء كبير، زيت زيتون إضافي — ثم اضغط «إعادة المعالجة»</string>
     <string name="edit_reprocess">إعادة المعالجة</string>
@@ -1470,8 +1458,6 @@
     <string name="edit_remove_from_favorites">إزالة من المفضلة</string>
     <string name="edit_delete_food_log">حذف سجل الطعام</string>
     <string name="edit_reprocessing_failed">فشلت إعادة المعالجة</string>
-    <string name="section_date_time">التاريخ والوقت</string>
-    <string name="section_share">المشاركة</string>
     <string name="placeholder_hour">الساعة</string>
     <string name="placeholder_minute">الدقيقة</string>
     <string name="nutrition_label_trans_fat">الدهون المتحولة</string>
@@ -1506,21 +1492,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">احفظ أيضًا صور الوجبات في المعرض عند التسجيل</string>
     <string name="settings_other_nutrients_note">تبقى قيمك المخصصة عند تحديث الأهداف. أعد العنصر الغذائي إلى قيمته الافتراضية ليتمكن الذكاء الاصطناعي من تعديله مجددًا.</string>
     <string name="settings_amino_acids_note">عند التفعيل، تقدّر تحليلات الطعام بالذكاء الاصطناعي أيضًا الأحماض الأمينية الأساسية التسعة. القيم تقديرات بالذكاء الاصطناعي وليست قياسات.</string>
-    <string name="settings_reset_defaults">إعادة التعيين إلى الإعدادات الافتراضية</string>
     <string name="copy_from">النسخ من</string>
-    <string name="macro_protein_format">البروتين: %1$s</string>
-    <string name="macro_carbs_format">الكربوهيدرات: %1$s</string>
-    <string name="macro_fat_format">الدهون: %1$s</string>
     <string name="macro_abbrev_protein">ب</string>
     <string name="macro_abbrev_carbs">ك</string>
     <string name="macro_abbrev_fat">د</string>
     <string name="home_meal_macro_summary_format">%1$dب · %2$dك · %3$dد</string>
     <string name="nutrient_fiber_format">الألياف: %1$s غ</string>
-    <string name="nutrient_sugar_format">السكر: %1$s غ</string>
-    <string name="nutrient_sat_fat_format">الدهون المشبعة: %1$s غ</string>
     <string name="nutrient_sodium_format">الصوديوم: %1$s ملغ</string>
-    <string name="nutrient_potassium_format">البوتاسيوم: %1$s ملغ</string>
-    <string name="nutrient_cholesterol_format">الكوليسترول: %1$s ملغ</string>
     <string name="label_date">التاريخ</string>
     <string name="label_time">الوقت</string>
     <string name="share_meal">مشاركة الوجبة</string>

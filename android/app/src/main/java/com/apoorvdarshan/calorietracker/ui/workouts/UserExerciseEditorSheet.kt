@@ -13,7 +13,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,7 +32,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.FitnessCenter
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -41,11 +39,9 @@ import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -72,6 +68,16 @@ import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import coil.compose.AsyncImage
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.TextField
+import androidx.compose.ui.semantics.Role
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.ExerciseRepository
 import com.apoorvdarshan.calorietracker.data.WorkoutRepository
@@ -343,7 +349,7 @@ fun UserExerciseEditorSheet(
                 .fillMaxWidth()
                 .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 8.dp),
+                .padding(horizontal = AppLayout.SideMargin, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
@@ -357,9 +363,8 @@ fun UserExerciseEditorSheet(
                 Modifier
                     .fillMaxWidth()
                     .height(160.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.panel.copy(alpha = 0.35f))
-                    .border(0.5.dp, colors.hairline.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(AppLayout.CardCorner))
+                    .background(colors.panel)
                     .clickable(enabled = !isPhotoLoading && !isFillingWithAi) {
                         photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     },
@@ -373,9 +378,9 @@ fun UserExerciseEditorSheet(
                         modifier = Modifier.matchParentSize()
                     )
                 } else {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Filled.FitnessCenter, null, tint = colors.charcoal, modifier = Modifier.size(32.dp))
-                        Text(stringResource(R.string.workout_exercise_add_photo), color = colors.mutedText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        AppIconTile(Icons.Filled.FitnessCenter, size = 48.dp)
+                        Text(stringResource(R.string.workout_exercise_add_photo), color = colors.charcoal, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -425,7 +430,7 @@ fun UserExerciseEditorSheet(
                         Text(
                             message,
                             color = MaterialTheme.colorScheme.error,
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             modifier = Modifier
                                 .padding(horizontal = 12.dp)
                                 .semantics { liveRegion = LiveRegionMode.Polite }
@@ -434,7 +439,7 @@ fun UserExerciseEditorSheet(
                     Text(
                         stringResource(R.string.workout_exercise_ai_fill_hint),
                         color = colors.mutedText,
-                        fontSize = 12.sp,
+                        fontSize = 13.sp,
                         modifier = Modifier.padding(horizontal = 12.dp)
                     )
                     if (isFillingWithAi) {
@@ -447,19 +452,23 @@ fun UserExerciseEditorSheet(
             // reply never overwrites an edit made in the meantime.
             val fieldsEnabled = !isFillingWithAi
 
-            OutlinedTextField(
+            TextField(
                 value = name,
                 onValueChange = { name = it },
                 label = { Text(stringResource(R.string.label_name)) },
+                shape = WorkoutFieldShape,
+                colors = workoutFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
                 enabled = fieldsEnabled,
                 singleLine = true
             )
 
-            OutlinedTextField(
+            TextField(
                 value = instructions,
                 onValueChange = { instructions = it },
                 label = { Text(stringResource(R.string.instructions)) },
+                shape = WorkoutFieldShape,
+                colors = workoutFieldColors(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp),
                 enabled = fieldsEnabled,
                 minLines = 4
@@ -479,8 +488,9 @@ fun UserExerciseEditorSheet(
             }
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
-                Button(
+                AppSecondaryButton(stringResource(R.string.action_cancel), onClick = onDismiss, modifier = Modifier.weight(1f))
+                AppPrimaryButton(
+                    text = stringResource(R.string.action_save),
                     onClick = {
                         scope.launch {
                             val draft = UserExerciseDraft(
@@ -504,15 +514,14 @@ fun UserExerciseEditorSheet(
                     // Waits for a running AI fill, so its suggestions are never dropped.
                     enabled = name.trim().isNotEmpty() && !isPhotoLoading && !isFillingWithAi,
                     modifier = Modifier.weight(1f)
-                ) { Text(stringResource(R.string.action_save)) }
+                )
             }
 
             if (existingItemId != null && UserExercise.isUserExercise(existingItemId)) {
-                HorizontalDivider(color = colors.hairline.copy(alpha = 0.35f))
                 TextButton(
                     onClick = { showDeleteConfirmation = true },
                     modifier = Modifier.fillMaxWidth()
-                ) { Text(stringResource(R.string.workout_exercise_delete), color = colors.accent) }
+                ) { Text(stringResource(R.string.workout_exercise_delete), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.SemiBold) }
             }
 
             Spacer(Modifier.size(12.dp))
@@ -531,12 +540,14 @@ private fun DropdownField(
     val labels = LocalExerciseLabels.current
     var expanded by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = expanded && enabled, onExpandedChange = { expanded = it && enabled }) {
-        OutlinedTextField(
+        TextField(
             value = labels.term(value),
             onValueChange = {},
             readOnly = true,
             enabled = enabled,
             label = { Text(label) },
+            shape = WorkoutFieldShape,
+            colors = workoutFieldColors(),
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded && enabled) },
             modifier = Modifier
                 .menuAnchor(type = ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = enabled)
@@ -570,24 +581,26 @@ private fun MuscleMultiSelect(
 ) {
     Column(
         Modifier.alpha(if (enabled) 1f else 0.38f),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(label, color = workoutsColors().mutedText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-        options.take(24).forEach { muscle ->
-            val isSelected = selected.contains(muscle)
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .clickable(enabled = enabled) {
-                        onChange(if (isSelected) selected - muscle else selected + muscle)
-                    }
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(LocalExerciseLabels.current.term(muscle), color = workoutsColors().charcoal, fontSize = 14.sp)
-                if (isSelected) Text("✓", color = workoutsColors().accent, fontWeight = FontWeight.Bold)
+        Text(label, color = workoutsColors().charcoal, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        AppCard(padding = PaddingValues(vertical = 4.dp)) {
+            options.take(24).forEach { muscle ->
+                val isSelected = selected.contains(muscle)
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .toggleable(value = isSelected, enabled = enabled, role = Role.Checkbox) {
+                            onChange(if (isSelected) selected - muscle else selected + muscle)
+                        }
+                        .heightIn(min = 44.dp)
+                        .padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(LocalExerciseLabels.current.term(muscle), color = workoutsColors().charcoal, fontSize = 16.sp)
+                    if (isSelected) Icon(Icons.Filled.Check, null, tint = workoutsColors().accent, modifier = Modifier.size(20.dp))
+                }
             }
         }
     }

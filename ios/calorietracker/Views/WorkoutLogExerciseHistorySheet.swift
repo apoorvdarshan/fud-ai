@@ -18,36 +18,34 @@ struct WorkoutLogExerciseHistorySheet: View {
         NavigationStack {
             List {
                 if history.isEmpty {
-                    ContentUnavailableView("No lift history yet", systemImage: "clock.arrow.circlepath")
-                        .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
+                    AppEmptyState(systemImage: "clock.arrow.circlepath", title: String(localized: "No lift history yet"))
+                        .listRowBackground(AppColors.appCard)
                 } else {
                     ForEach(history) { day in
-                        VStack(alignment: .leading, spacing: 6) {
+                        VStack(alignment: .leading, spacing: 2) {
                             Text(dayTitle(for: day.dateKey))
-                                .font(.headline.weight(.semibold))
-                                .foregroundStyle(Color.workoutCharcoal)
+                                .font(.system(.body, design: .rounded, weight: .semibold))
                             Text(StrengthExerciseLiftHistory.formatSummary(day.sets, displayUnit: weightUnit))
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Color.workoutMutedText)
+                                .font(.system(.subheadline, design: .rounded))
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
-                        .padding(.vertical, 4)
-                        .listRowBackground(Color.workoutPanel.opacity(0.24))
-                        .listRowSeparatorTint(Color.workoutHairline.opacity(0.28))
+                        .padding(.vertical, 2)
+                        .listRowBackground(AppColors.appCard)
                     }
                 }
             }
             .scrollContentBackground(.hidden)
-            .listStyle(.plain)
+            .listStyle(.insetGrouped)
             .background(Color.workoutBackground)
             .navigationTitle(request.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done", action: onClose)
-                        .font(.headline.weight(.heavy))
-                        .foregroundStyle(Color.workoutAccent)
+                        .fontWeight(.semibold)
+                        .tint(Color.workoutAccent)
                 }
             }
         }

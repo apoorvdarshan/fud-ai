@@ -87,31 +87,16 @@ struct ProgressPeriodNavigator: View {
     let canGoForward: Bool
     let onPrevious: () -> Void
     let onNext: () -> Void
-    var previousLabel: LocalizedStringKey = "Previous period"
-    var nextLabel: LocalizedStringKey = "Next period"
-    /// Inside another card: a tinted fill instead of a second card frame.
-    var isEmbedded = false
 
     var body: some View {
-        if isEmbedded {
-            arrows.background(
-                AppColors.calorie.opacity(0.055),
-                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
-            )
-        } else {
-            arrows.progressCardStyle(cornerRadius: 14)
-        }
-    }
-
-    private var arrows: some View {
         HStack(spacing: 4) {
             Button(action: onPrevious) {
                 Image(systemName: "chevron.backward")
                     .font(.system(.subheadline, weight: .semibold))
-                    .frame(width: 44, height: 36)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
-            .accessibilityLabel(Text(previousLabel))
+            .accessibilityLabel("Previous period")
 
             Text(label)
                 .font(.system(.subheadline, design: .rounded, weight: .semibold))
@@ -123,14 +108,13 @@ struct ProgressPeriodNavigator: View {
             Button(action: onNext) {
                 Image(systemName: "chevron.forward")
                     .font(.system(.subheadline, weight: .semibold))
-                    .frame(width: 44, height: 36)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .disabled(!canGoForward)
-            .accessibilityLabel(Text(nextLabel))
+            .accessibilityLabel("Next period")
         }
         .tint(AppColors.calorie)
-        .padding(.horizontal, 4)
     }
 }
 
@@ -203,13 +187,12 @@ struct ProgressCustomRangeBar: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 Text("Edit")
-                    .font(.system(.subheadline, design: .rounded, weight: .medium))
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
                     .foregroundStyle(AppColors.calorie)
             }
-            .padding(.horizontal, 14)
-            .frame(minHeight: 36)
+            .padding(.horizontal, 4)
+            .frame(minHeight: 44)
             .contentShape(Rectangle())
-            .progressCardStyle(cornerRadius: 14)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("Custom Range", comment: "Progress: the range whose start and end dates the user picks."))

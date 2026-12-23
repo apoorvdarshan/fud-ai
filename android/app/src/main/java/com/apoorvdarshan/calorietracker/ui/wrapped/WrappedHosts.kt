@@ -207,15 +207,16 @@ fun WrappedSettingsRow(container: AppContainer) {
     val hidden by container.prefs.wrapped2026Hidden.collectAsState(initial = false)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    androidx.compose.material3.HorizontalDivider()
-    com.apoorvdarshan.calorietracker.ui.settings.ToggleRow(
-        stringResource(R.string.wrapped_setting_title),
-        checked = !hidden,
-        icon = Icons.Outlined.Celebration,
-        subtitle = stringResource(R.string.wrapped_setting_subtitle),
-        switchModifier = Modifier.testTag("settings.wrapped.enabled"),
-        onChange = { on -> scope.launch { WrappedNotifications.setHidden(context.applicationContext, container, hidden = !on) } }
-    )
+    com.apoorvdarshan.calorietracker.ui.settings.SectionCard {
+        com.apoorvdarshan.calorietracker.ui.settings.ToggleRow(
+            stringResource(R.string.wrapped_setting_title),
+            checked = !hidden,
+            icon = Icons.Outlined.Celebration,
+            subtitle = stringResource(R.string.wrapped_setting_subtitle),
+            switchModifier = Modifier.testTag("settings.wrapped.enabled"),
+            onChange = { on -> scope.launch { WrappedNotifications.setHidden(context.applicationContext, container, hidden = !on) } }
+        )
+    }
 }
 
 /** Debug builds: the stories and pop-ups on demand (see [WrappedDebug]); nothing is saved. */

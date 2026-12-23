@@ -602,12 +602,7 @@ struct WrappedSettingsToggle: View {
 
     var body: some View {
         Toggle(isOn: Binding(get: { !hidden }, set: { WrappedNotification.setHidden(!$0) })) {
-            Label {
-                Text("Fud AI Wrapped", tableName: WrappedText.table)
-            } icon: {
-                Image(systemName: "sparkles")
-                    .foregroundStyle(AppColors.calorie)
-            }
+            SettingsLabel(Text("Fud AI Wrapped", tableName: WrappedText.table), systemImage: "sparkles")
         }
         .tint(AppColors.calorie)
         .accessibilityIdentifier("settings.wrapped.enabled")

@@ -1,30 +1,37 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
-import com.apoorvdarshan.calorietracker.data.nutritionImportCandidates
 import com.apoorvdarshan.calorietracker.data.healthNutritionDateRange
+import com.apoorvdarshan.calorietracker.data.nutritionImportCandidates
 import com.apoorvdarshan.calorietracker.services.health.ExternalNutrition
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
+import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /** Explicit foreground import, independent of the one-shot app-owned restore. */
 @Composable
@@ -116,19 +123,26 @@ internal fun HealthNutritionImportDialog(container: AppContainer, onDismiss: () 
                     Text(stringResource(R.string.health_import_description))
                     OutlinedTextField(fromText, {
                         fromText = it; records = null; selectedSource = null; message = null; rangeSummary = null
-                    }, label = { Text(stringResource(R.string.health_import_from)) }, singleLine = true, enabled = !busy)
+                    }, label = { Text(stringResource(R.string.health_import_from)) }, singleLine = true, enabled = !busy,
+                        shape = RoundedCornerShape(AppLayout.FieldCorner))
                     OutlinedTextField(toText, {
                         toText = it; records = null; selectedSource = null; message = null; rangeSummary = null
-                    }, label = { Text(stringResource(R.string.health_import_to)) }, singleLine = true, enabled = !busy)
-                    Text(stringResource(R.string.health_import_history_hint), style = MaterialTheme.typography.bodySmall)
+                    }, label = { Text(stringResource(R.string.health_import_to)) }, singleLine = true, enabled = !busy,
+                        shape = RoundedCornerShape(AppLayout.FieldCorner))
+                    Text(stringResource(R.string.health_import_history_hint), fontSize = 13.sp, lineHeight = 18.sp)
                     TextButton(enabled = !busy && container.health.isAvailable(), onClick = {
                         runCatching { permissionLauncher.launch(container.health.nutritionImportPermissions) }
                             .onFailure { message = resources.getString(R.string.health_import_access_needed) }
                     }) { Text(stringResource(R.string.health_import_grant)) }
                     TextButton(enabled = !busy, onClick = ::preview) { Text(stringResource(R.string.health_import_preview)) }
                     records?.map { it.originPackage }?.distinct()?.sorted()?.forEach { source ->
-                        Row {
-                            RadioButton(selected = selectedSource == source, enabled = !busy, onClick = { selectedSource = source })
+                        Row(
+                            Modifier.selectable(selectedSource == source, enabled = !busy, role = Role.RadioButton) { selectedSource = source }
+                                .heightIn(min = 48.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(selected = selectedSource == source, enabled = !busy, onClick = null)
                             // Package IDs remain unambiguous even when Android hides an app label.
                             Column(Modifier.weight(1f)) {
                                 val label = remember(source) {
@@ -137,7 +151,7 @@ internal fun HealthNutritionImportDialog(container: AppContainer, onDismiss: () 
                                     }.getOrDefault(source)
                                 }
                                 Text(label)
-                                if (label != source) Text(source, style = MaterialTheme.typography.bodySmall)
+                                if (label != source) Text(source, fontSize = 13.sp, lineHeight = 18.sp)
                             }
                         }
                     }
@@ -151,13 +165,13 @@ internal fun HealthNutritionImportDialog(container: AppContainer, onDismiss: () 
                             )
                         )
                         selected.take(5).forEach { record ->
-                            Text("${record.time.atZone(ZoneId.systemDefault()).toLocalDate()} · ${record.name?.takeIf { it.isNotBlank() } ?: resources.getString(R.string.health_import_unnamed)}", style = MaterialTheme.typography.bodySmall)
+                            Text("${record.time.atZone(ZoneId.systemDefault()).toLocalDate()} · ${record.name?.takeIf { it.isNotBlank() } ?: resources.getString(R.string.health_import_unnamed)}", fontSize = 13.sp, lineHeight = 18.sp)
                         }
-                        Text(stringResource(R.string.health_import_local_only), style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.health_import_local_only), fontSize = 13.sp, lineHeight = 18.sp)
                     }
                 }
-                if (busy) CircularProgressIndicator()
-                rangeSummary?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                if (busy) CircularProgressIndicator(Modifier.size(24.dp), color = AppColors.Calorie, strokeWidth = 2.5.dp)
+                rangeSummary?.let { Text(it, fontSize = 13.sp, lineHeight = 18.sp) }
                 message?.let { Text(it) }
             }
         },

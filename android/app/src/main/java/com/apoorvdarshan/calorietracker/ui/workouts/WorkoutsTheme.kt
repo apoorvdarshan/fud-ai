@@ -2,7 +2,15 @@ package com.apoorvdarshan.calorietracker.ui.workouts
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.TextFieldDefaults
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 /**
@@ -14,6 +22,8 @@ import com.apoorvdarshan.calorietracker.ui.theme.AppColors
  */
 data class WorkoutsColors(
     val background: Color,
+    /** Behind an exercise picture. The figures wear black, so dark mode needs a lighter grey. */
+    val visual: Color,
     val charcoal: Color,
     val card: Color,
     val panel: Color,
@@ -37,14 +47,43 @@ fun workoutsColors(): WorkoutsColors {
 
     return WorkoutsColors(
         background = bg,
+        visual = if (isDark) Color(0xFF5C5C5C) else bg,
         charcoal = if (isDark) AppColors.OnDark else AppColors.OnLight,
         card = scheme.surface,
-        panel = if (isDark) Color(0xFF2A2A2E) else Color(0xFFEFE7DF),
-        hairline = scheme.outline,
+        panel = scheme.surface,
+        hairline = scheme.onSurface.copy(alpha = 0.12f),
         accent = AppColors.Calorie,
         secondaryAccent = AppColors.CalorieEnd,
-        onAccent = Color.White,
-        mutedText = if (isDark) AppColors.MutedDark else AppColors.MutedLight,
+        onAccent = AppColors.OnCalorie,
+        mutedText = scheme.onSurfaceVariant,
         isDark = isDark
     )
 }
+
+/** For things that share one line: their text stops growing here instead of being cut off. */
+@Composable
+internal fun OneLineTextSize(content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, minOf(density.fontScale, 1.3f)),
+        content = content
+    )
+}
+
+/** A Material text field with the app's flat, neutral fill instead of an outline or a line below. */
+@Composable
+internal fun workoutFieldColors(): TextFieldColors {
+    val fill = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
+    return TextFieldDefaults.colors(
+        focusedContainerColor = fill,
+        unfocusedContainerColor = fill,
+        disabledContainerColor = fill,
+        focusedIndicatorColor = Color.Transparent,
+        unfocusedIndicatorColor = Color.Transparent,
+        disabledIndicatorColor = Color.Transparent,
+        focusedLabelColor = AppColors.Calorie,
+        cursorColor = AppColors.Calorie
+    )
+}
+
+internal val WorkoutFieldShape = RoundedCornerShape(AppLayout.FieldCorner)

@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.ui.home
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -14,8 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +38,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FastingSession
+import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -59,10 +63,13 @@ internal fun FastingGoalDialog(
 ) {
     var hours by remember(initialMinutes) { mutableIntStateOf((initialMinutes / 60).coerceIn(1, 168)) }
     FudGlassDialog(onDismissRequest = onDismiss) {
-        Text(title, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            AppIconTile(Icons.Outlined.Timer, color = AppMeaning.Fasting)
+            Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        }
         Text(
             stringResource(R.string.fasting_choose_goal),
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.64f)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Row(
             Modifier.fillMaxWidth(),
@@ -106,7 +113,7 @@ internal fun FastingSessionDialog(
     FudGlassDialog(onDismissRequest = onDismiss) {
         Text(
             stringResource(if (session.isActive) R.string.fasting_active else R.string.fasting_edit),
-            fontSize = 21.sp,
+            fontSize = 20.sp,
             fontWeight = FontWeight.Bold
         )
         FastingEditorRow(
@@ -135,17 +142,11 @@ internal fun FastingSessionDialog(
         }
 
         if (session.isActive) {
-            Button(
-                onClick = {
-                    onEndNow(session.copy(startedAt = startedAt, goalMinutes = goalHours * 60))
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.Calorie),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(Icons.Filled.Stop, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.fasting_end))
-            }
+            AppSecondaryButton(
+                stringResource(R.string.fasting_end),
+                onClick = { onEndNow(session.copy(startedAt = startedAt, goalMinutes = goalHours * 60)) },
+                icon = Icons.Filled.Stop
+            )
         }
         TextButton(onClick = onDelete, modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Filled.Delete, contentDescription = null, tint = Color(0xFFFF453A))
@@ -175,12 +176,17 @@ internal fun FastingSessionDialog(
 @Composable
 private fun FastingEditorRow(label: String, value: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(12.dp),
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(AppLayout.FieldCorner))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(label, fontWeight = FontWeight.Medium)
         Spacer(Modifier.weight(1f))
-        Text(value, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f))
+        Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.width(6.dp))
         Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f))
     }

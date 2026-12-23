@@ -16,20 +16,16 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudUpload
@@ -42,13 +38,18 @@ import androidx.compose.material.icons.outlined.IosShare
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.MonitorWeight
+import androidx.compose.material.icons.outlined.Backup
+import androidx.compose.material.icons.outlined.CloudDownload
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.EventBusy
+import androidx.compose.material.icons.outlined.Restaurant
+import androidx.compose.material.icons.outlined.SwitchAccount
+import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -63,7 +64,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
@@ -94,7 +94,9 @@ import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsCategory
 import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsRows
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
-import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppStatusTag
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.scale.bluetoothScaleSummary
@@ -103,6 +105,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.filled.CheckCircle
 
 private enum class HealthConnectPermissionAction {
     SYNC, ENERGY_GOALS, DAILY_SUMMARY, HYDRATION
@@ -630,12 +634,13 @@ fun SettingsScreen(
             if (selectedCategory == SettingsCategory.HEALTH_DATA) {
             SectionCard {
                 ToggleRow(stringResource(R.string.settings_health_connect), ui.healthConnectEnabled, icon = Icons.Outlined.Favorite,
+                    color = AppMeaning.Body,
                     help = R.string.settings_help_health_connect, onChange = ::onHealthConnectToggle)
-                HorizontalDivider()
+                SettingsDivider()
                 // Available before the main connection: a user who only wants water
                 // sharing must not first have to grant an unrelated permission.
                 ToggleRow(
-                    stringResource(R.string.settings_health_water_sync), hydrationSync, icon = Icons.Outlined.Favorite,
+                    stringResource(R.string.settings_health_water_sync), hydrationSync, icon = Icons.Outlined.WaterDrop, color = AppMeaning.Water,
                     onChange = { enabled ->
                         if (enabled) {
                             // The row is reachable before the main connection, so check
@@ -654,19 +659,21 @@ fun SettingsScreen(
                         }
                     }
                 )
-                Text(stringResource(R.string.settings_health_water_sync_note), modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
-                HorizontalDivider()
+                SettingNote(stringResource(R.string.settings_health_water_sync_note))
+                SettingsDivider()
                 SettingRow(
                     stringResource(R.string.health_import_title),
                     stringResource(R.string.health_import_action),
-                    icon = Icons.Outlined.Favorite
+                    icon = Icons.Outlined.Restaurant,
+                    color = AppMeaning.Food
                 ) { showNutritionImport = true }
                 if (ui.healthConnectEnabled && !ui.workoutHealthWriteGranted) {
-                    HorizontalDivider()
+                    SettingsDivider()
                     SettingRow(
                         stringResource(R.string.settings_workout_health_access),
-                        stringResource(R.string.settings_grant_permission),
+                        "", subtitle = stringResource(R.string.settings_grant_permission),
                         icon = Icons.Outlined.LocalFireDepartment,
+                        color = AppMeaning.EnergyBurn,
                         help = R.string.settings_help_burn_sync
                     ) {
                         pendingHealthPermissionAction = HealthConnectPermissionAction.SYNC
@@ -676,11 +683,12 @@ fun SettingsScreen(
                 // Optional Exercise read imports other apps' workouts (Garmin Connect, Strava, …)
                 // into Workouts and Progress. Everything else works without it.
                 if (ui.healthConnectEnabled && ui.healthExerciseAccessMissing) {
-                    HorizontalDivider()
+                    SettingsDivider()
                     SettingRow(
                         stringResource(R.string.settings_health_exercise_access),
-                        stringResource(R.string.settings_grant_permission),
+                        "", subtitle = stringResource(R.string.settings_grant_permission),
                         icon = Icons.Outlined.FitnessCenter,
+                        color = AppMeaning.EnergyBurn,
                         help = R.string.settings_help_other_workouts
                     ) {
                         pendingHealthPermissionAction = HealthConnectPermissionAction.SYNC
@@ -690,18 +698,19 @@ fun SettingsScreen(
                 // Users who connected before history access was requested only see weigh-ins
                 // from 30 days before their first grant; granting it re-runs the import.
                 if (ui.healthConnectEnabled && ui.healthHistoryAccessMissing) {
-                    HorizontalDivider()
+                    SettingsDivider()
                     SettingRow(
                         stringResource(R.string.settings_health_history_access),
-                        stringResource(R.string.settings_grant_permission),
+                        "", subtitle = stringResource(R.string.settings_grant_permission),
                         icon = Icons.Outlined.MonitorWeight,
+                        color = AppMeaning.Body,
                         help = R.string.settings_help_older_weighins
                     ) {
                         pendingHealthPermissionAction = HealthConnectPermissionAction.SYNC
                         healthConnectLauncher.launch(container.health.connectPermissions)
                     }
                 }
-                HorizontalDivider()
+                SettingsDivider()
                 SettingRow(
                     stringResource(R.string.settings_manage_health_access),
                     stringResource(R.string.settings_permissions),
@@ -710,26 +719,19 @@ fun SettingsScreen(
                 )
             }
             // Reads the weight straight from a Bluetooth scale; no Health Connect involved.
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val bluetoothScale by container.bluetoothScale.state.collectAsState()
-                SectionCard {
-                    SettingRow(
-                        stringResource(R.string.bluetooth_scale_title),
-                        bluetoothScaleSummary(bluetoothScale),
-                        icon = Icons.Outlined.MonitorWeight
-                    ) { nav.navigate(FudAIRoutes.BLUETOOTH_SCALE) { launchSingleTop = true } }
-                }
-                Text(
-                    stringResource(R.string.bluetooth_scale_summary),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.58f),
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
+            val bluetoothScale by container.bluetoothScale.state.collectAsState()
+            SectionCard(footer = stringResource(R.string.bluetooth_scale_summary)) {
+                SettingRow(
+                    stringResource(R.string.bluetooth_scale_title),
+                    bluetoothScaleSummary(bluetoothScale),
+                    icon = Icons.Outlined.MonitorWeight,
+                    color = AppMeaning.Body
+                ) { nav.navigate(FudAIRoutes.BLUETOOTH_SCALE) { launchSingleTop = true } }
             }
             }
 
             if (selectedCategory == SettingsCategory.DATA_MANAGEMENT) {
-            SectionCard {
+            SectionCard(footer = stringResource(R.string.cloud_backup_footer)) {
                 ToggleRow(
                     label = stringResource(R.string.cloud_backup_title),
                     checked = cloudBackup.enabled,
@@ -741,192 +743,84 @@ fun SettingsScreen(
                         }
                     }
                 )
-                if (cloudBackup.accountEmail != null) {
-                    Text(
-                        stringResource(R.string.cloud_backup_signed_in, cloudBackup.accountEmail!!),
-                        modifier = Modifier.padding(start = 52.dp, end = 16.dp, bottom = 8.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
-                    )
-                }
+                cloudBackup.accountEmail?.let { SettingNote(stringResource(R.string.cloud_backup_signed_in, it)) }
                 cloudBackup.lastAt?.let { last ->
-                    Text(
+                    AppStatusTag(
                         stringResource(R.string.cloud_backup_last, last.take(16).replace('T', ' ')),
-                        modifier = Modifier.padding(start = 52.dp, end = 16.dp, bottom = 8.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
+                        Modifier.padding(start = SettingsTextInset, end = AppLayout.CardPadding, bottom = 12.dp),
+                        icon = Icons.Filled.CheckCircle
                     )
                 }
-                Text(
-                    stringResource(R.string.cloud_backup_footer),
-                    modifier = Modifier.padding(start = 52.dp, end = 16.dp, bottom = 12.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f)
-                )
+                if (cloudBackup.enabled) {
+                    SettingsDivider()
+                    SettingsActionRow(
+                        stringResource(R.string.cloud_backup_now), Icons.Outlined.Backup, enabled = !cloudBackup.busy
+                    ) {
+                        settingsScope.launch {
+                            container.cloudBackup.backupNow()
+                                .onFailure { cloudBackupError = cloudBackupFailure(it) }
+                        }
+                    }
+                    SettingsDivider()
+                    SettingsActionRow(
+                        stringResource(R.string.cloud_backup_restore_now), Icons.Outlined.CloudDownload, enabled = !cloudBackup.busy
+                    ) {
+                        settingsScope.launch {
+                            container.cloudBackup.restoreNow()
+                                .onFailure { cloudBackupError = cloudBackupFailure(it) }
+                        }
+                    }
+                    SettingsDivider()
+                    SettingsActionRow(
+                        stringResource(R.string.cloud_backup_delete), Icons.Outlined.Delete,
+                        destructive = true, enabled = !cloudBackup.busy
+                    ) { showCloudDeleteConfirm = true }
+                }
                 if (cloudBackup.enabled || cloudBackup.accountEmail != null) {
-                    HorizontalDivider()
-                    if (cloudBackup.enabled) {
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .clickable(enabled = !cloudBackup.busy) {
-                                    settingsScope.launch {
-                                        container.cloudBackup.backupNow()
-                                            .onFailure { cloudBackupError = cloudBackupFailure(it) }
-                                    }
-                                }
-                                .padding(horizontal = 16.dp, vertical = 13.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                stringResource(R.string.cloud_backup_now),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-                        HorizontalDivider()
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .clickable(enabled = !cloudBackup.busy) {
-                                    settingsScope.launch {
-                                        container.cloudBackup.restoreNow()
-                                            .onFailure { cloudBackupError = cloudBackupFailure(it) }
-                                    }
-                                }
-                                .padding(horizontal = 16.dp, vertical = 13.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                stringResource(R.string.cloud_backup_restore_now),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-                        HorizontalDivider()
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .clickable(enabled = !cloudBackup.busy) {
-                                    showCloudDeleteConfirm = true
-                                }
-                                .padding(horizontal = 16.dp, vertical = 13.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                stringResource(R.string.cloud_backup_delete),
-                                color = Color(0xFFFF3B30),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-                        HorizontalDivider()
-                    }
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = !cloudBackup.busy) {
-                                settingsScope.launch {
-                                    container.cloudBackup.signOut(activityContext as? Activity)
-                                }
-                            }
-                            .padding(horizontal = 16.dp, vertical = 13.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                    SettingsDivider()
+                    SettingsActionRow(
+                        stringResource(R.string.cloud_backup_sign_out), Icons.AutoMirrored.Outlined.Logout, enabled = !cloudBackup.busy
                     ) {
-                        Text(
-                            stringResource(R.string.cloud_backup_sign_out),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+                        settingsScope.launch {
+                            container.cloudBackup.signOut(activityContext as? Activity)
+                        }
                     }
-                    HorizontalDivider()
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = !cloudBackup.busy) {
-                                settingsScope.launch {
-                                    container.cloudBackup.signOut(activityContext as? Activity)
-                                    startDriveSignIn()
-                                }
-                            }
-                            .padding(horizontal = 16.dp, vertical = 13.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                    SettingsDivider()
+                    SettingsActionRow(
+                        stringResource(R.string.cloud_backup_switch_account), Icons.Outlined.SwitchAccount, enabled = !cloudBackup.busy
                     ) {
-                        Text(
-                            stringResource(R.string.cloud_backup_switch_account),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+                        settingsScope.launch {
+                            container.cloudBackup.signOut(activityContext as? Activity)
+                            startDriveSignIn()
+                        }
                     }
                 }
                 if (cloudBackup.busy) {
-                    Row(
-                        Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                    Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(Modifier.size(20.dp), color = AppColors.Calorie, strokeWidth = 2.dp)
                     }
                 }
             }
             SectionCard(target = SettingsTarget.TRANSFER) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable { showExportSheet = true }
-                        .padding(horizontal = 16.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    FudIconBubble(icon = Icons.Outlined.IosShare, size = 22.dp, iconSize = 14.dp, tint = AppColors.Calorie)
-                    Spacer(Modifier.width(14.dp))
-                    SettingLabel(stringResource(R.string.export_diary_title), R.string.settings_help_export_diary)
-                }
-                HorizontalDivider()
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            importFileLauncher.launch(arrayOf("application/json", "text/plain"))
-                        }
-                        .padding(horizontal = 16.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    FudIconBubble(icon = Icons.Outlined.Download, size = 22.dp, iconSize = 14.dp, tint = AppColors.Calorie)
-                    Spacer(Modifier.width(14.dp))
-                    SettingLabel(stringResource(R.string.import_diary_title), R.string.settings_help_import_diary)
-                }
+                SettingsActionRow(
+                    stringResource(R.string.export_diary_title), Icons.Outlined.IosShare, help = R.string.settings_help_export_diary
+                ) { showExportSheet = true }
+                SettingsDivider()
+                SettingsActionRow(
+                    stringResource(R.string.import_diary_title), Icons.Outlined.Download, help = R.string.settings_help_import_diary
+                ) { importFileLauncher.launch(arrayOf("application/json", "text/plain")) }
             }
             SectionCard(target = SettingsTarget.DELETION) {
-                TextButton(onClick = { showDeleteFoodRange = true }) {
-                    Text(stringResource(R.string.delete_food_by_date))
+                SettingsActionRow(stringResource(R.string.delete_food_by_date), Icons.Outlined.EventBusy, destructive = true) {
+                    showDeleteFoodRange = true
                 }
-                HorizontalDivider()
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable { showClearFoodDialog = true }
-                        .padding(horizontal = 16.dp, vertical = 13.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    val warning = Color(0xFFFF9500)
-                    FudIconBubble(icon = Icons.Outlined.DeleteSweep, size = 22.dp, iconSize = 14.dp, tint = warning)
-                    Spacer(Modifier.width(14.dp))
-                    Text(
-                        stringResource(R.string.settings_clear_food_log),
-                        color = warning,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+                SettingsDivider()
+                SettingsActionRow(stringResource(R.string.settings_clear_food_log), Icons.Outlined.DeleteSweep, destructive = true) {
+                    showClearFoodDialog = true
                 }
-                HorizontalDivider()
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable { showDeleteDialog = true }
-                        .padding(horizontal = 16.dp, vertical = 13.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    val destructive = Color(0xFFFF3B30)
-                    FudIconBubble(icon = Icons.Outlined.DeleteForever, size = 22.dp, iconSize = 14.dp, tint = destructive)
-                    Spacer(Modifier.width(14.dp))
-                    Text(
-                        stringResource(R.string.settings_delete_all_data),
-                        color = destructive,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+                SettingsDivider()
+                SettingsActionRow(stringResource(R.string.settings_delete_all_data), Icons.Outlined.DeleteForever, destructive = true) {
+                    showDeleteDialog = true
                 }
             }
             StorageSettingsCard(container.storageMaintenance)

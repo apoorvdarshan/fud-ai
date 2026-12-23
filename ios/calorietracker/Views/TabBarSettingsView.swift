@@ -11,12 +11,7 @@ struct TabBarSettingsView: View {
             Section {
                 ForEach(HideableTab.allCases) { tab in
                     Toggle(isOn: isShown(tab)) {
-                        Label {
-                            Text(title(for: tab))
-                        } icon: {
-                            Image(systemName: icon(for: tab))
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        SettingsLabel(title(for: tab), systemImage: icon(for: tab))
                     }
                     .tint(AppColors.calorie)
                     .accessibilityIdentifier("settings.tabBar.\(tab.rawValue)")
@@ -26,7 +21,9 @@ struct TabBarSettingsView: View {
             } footer: {
                 Text("Home and Settings are always shown.")
             }
+            .listRowBackground(AppColors.appCard)
         }
+        .settingsList()
         .navigationTitle("Tab Bar")
         .navigationBarTitleDisplayMode(.inline)
     }

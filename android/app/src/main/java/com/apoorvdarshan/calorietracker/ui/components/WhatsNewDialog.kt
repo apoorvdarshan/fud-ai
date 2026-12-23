@@ -12,11 +12,13 @@ import android.view.TextureView
 import androidx.annotation.RawRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -46,10 +48,10 @@ import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Key
-import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -65,12 +67,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -249,15 +253,17 @@ fun WhatsNewDialog(
             dismissOnClickOutside = false
         )
     ) {
-        FudGlassSurface(
-            modifier = Modifier
+        // The page colour, so the cards on it look like the ones in the app.
+        Box(
+            Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.94f)
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 14.dp),
-            cornerRadius = 28.dp,
-            padding = 0.dp
+                .padding(horizontal = 14.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(MaterialTheme.colorScheme.background)
+                .then(popupEdge()?.let { Modifier.border(it, RoundedCornerShape(28.dp)) } ?: Modifier)
         ) {
             Column(Modifier.fillMaxSize()) {
                 HorizontalPager(
@@ -291,23 +297,26 @@ fun WhatsNewDialog(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 18.dp),
+                        .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     if (current > 0) {
-                        SecondaryButton(
+                        AppSecondaryButton(
                             text = stringResource(R.string.whats_new_previous),
                             onClick = { scope.launch { pagerState.animateScrollToPage(current - 1) } },
                             modifier = Modifier.weight(1f)
                         )
                     }
-                    FudGlassPrimaryButton(
-                        text = stringResource(if (isLast) R.string.cd_close else R.string.whats_new_next),
-                        onClick = {
-                            if (isLast) onClose() else scope.launch { pagerState.animateScrollToPage(current + 1) }
-                        },
-                        modifier = Modifier.weight(1f)
-                    )
+                    val nextText = stringResource(if (isLast) R.string.cd_close else R.string.whats_new_next)
+                    val onNext: () -> Unit = {
+                        if (isLast) onClose() else scope.launch { pagerState.animateScrollToPage(current + 1) }
+                    }
+                    // These pages have a main button of their own, so the one below them steps back.
+                    if (pages.getOrNull(current).let { it == WhatsNewPage.ACCESS || it == WhatsNewPage.PLUS_OFFER }) {
+                        AppSecondaryButton(nextText, onNext, Modifier.weight(1f))
+                    } else {
+                        AppPrimaryButton(nextText, onNext, Modifier.weight(1f))
+                    }
                 }
             }
         }
@@ -335,7 +344,7 @@ private fun LiveVoicePage(isCurrent: Boolean, muted: Boolean, onToggleMute: () -
             Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 20.dp),
+                .padding(horizontal = 16.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -343,7 +352,7 @@ private fun LiveVoicePage(isCurrent: Boolean, muted: Boolean, onToggleMute: () -
                 Modifier
                     .height(videoHeight)
                     .aspectRatio(9f / 16f)
-                    .clip(RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(AppLayout.CardCorner))
                     .background(Color.Black)
             ) {
                 LoopingRawVideo(
@@ -357,11 +366,12 @@ private fun LiveVoicePage(isCurrent: Boolean, muted: Boolean, onToggleMute: () -
                 Box(
                     Modifier
                         .align(Alignment.BottomEnd)
-                        .padding(10.dp)
-                        .size(40.dp)
+                        .padding(6.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.5f))
-                        .clickable(onClick = onToggleMute),
+                        .clickable(role = Role.Button, onClick = onToggleMute)
+                        .padding(4.dp)
+                        .background(Color.Black.copy(alpha = 0.5f), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -500,29 +510,26 @@ private fun AccessPage(access: WhatsNewAccess, onPlans: () -> Unit, onAddKey: ()
         Spacer(Modifier.height(4.dp))
         // Only plans that can actually be bought; otherwise the paywall would be empty.
         if (access.canBuyPlans) {
-            FudGlassPrimaryButton(text = "", onClick = onPlans) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.hosted_upsell_cta), color = Color.White, fontWeight = FontWeight.SemiBold)
-            }
+            AppPrimaryButton(stringResource(R.string.hosted_upsell_cta), onPlans, icon = Icons.Filled.AutoAwesome)
         }
         if (access.needsLiveVoiceSetup) {
+            val addKey = stringResource(R.string.voice_action_add_key)
             if (access.canBuyPlans) {
-                SecondaryButton(
-                    text = stringResource(R.string.voice_action_add_key),
-                    onClick = onAddKey,
-                    icon = { Icon(Icons.Filled.Key, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                    modifier = Modifier.fillMaxWidth()
-                )
+                AppSecondaryButton(addKey, onAddKey, icon = Icons.Filled.Key)
             } else {
-                FudGlassPrimaryButton(text = stringResource(R.string.voice_action_add_key), onClick = onAddKey)
+                AppPrimaryButton(addKey, onAddKey, icon = Icons.Filled.Key)
             }
             Row(
                 horizontalArrangement = Arrangement.spacedBy(18.dp),
                 modifier = Modifier.padding(top = 4.dp)
             ) {
                 for (logo in PROVIDER_LOGOS) {
-                    Image(painterResource(logo), contentDescription = null, modifier = Modifier.size(22.dp))
+                    Image(
+                        painterResource(logo),
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface)
+                    )
                 }
             }
         }
@@ -549,16 +556,8 @@ private fun PlusOfferPage(onTryFree: () -> Unit, onPlans: () -> Unit) {
         PageTitle(stringResource(R.string.plus_intro_title))
         PageBody(stringResource(R.string.plus_intro_body))
         Spacer(Modifier.height(4.dp))
-        FudGlassPrimaryButton(text = "", onClick = onTryFree) {
-            Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.plus_intro_try_free), color = Color.White, fontWeight = FontWeight.SemiBold)
-        }
-        SecondaryButton(
-            text = stringResource(R.string.plus_intro_see_plans),
-            onClick = onPlans,
-            modifier = Modifier.fillMaxWidth()
-        )
+        AppPrimaryButton(stringResource(R.string.plus_intro_try_free), onTryFree, icon = Icons.Filled.AutoAwesome)
+        AppSecondaryButton(stringResource(R.string.plus_intro_see_plans), onPlans)
         // Trying it sends scans through Fud AI's service instead of straight to their provider.
         Text(
             stringResource(R.string.onboarding_ai_hosted_notice_analysis_body),
@@ -611,13 +610,13 @@ private fun SupportPage(container: AppContainer) {
         PageTitle(stringResource(R.string.about_category_support))
         PageBody(stringResource(R.string.whats_new_support_body))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SecondaryButton(
+            AppSecondaryButton(
                 text = stringResource(R.string.about_rate),
                 onClick = { AndroidUpdateChecker.openPlayStore(context) },
-                icon = { Icon(Icons.Filled.Star, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(18.dp)) },
+                icon = Icons.Filled.Star,
                 modifier = Modifier.weight(1f)
             )
-            SecondaryButton(
+            AppSecondaryButton(
                 text = stringResource(R.string.about_share),
                 onClick = {
                     context.startActivity(
@@ -630,20 +629,11 @@ private fun SupportPage(container: AppContainer) {
                         )
                     )
                 },
-                icon = { Icon(Icons.Filled.Share, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(18.dp)) },
+                icon = Icons.Filled.Share,
                 modifier = Modifier.weight(1f)
             )
         }
-        Text(
-            stringResource(R.string.tip_jar_title).uppercase(),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 6.dp)
-                .semantics { heading() }
-        )
+        AppSectionTitle(stringResource(R.string.tip_jar_title), Modifier.fillMaxWidth().padding(top = 6.dp))
         for (row in TIP_TIERS.chunked(2)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 for (tier in row) {
@@ -688,10 +678,10 @@ private fun TipButton(
 ) {
     Column(
         modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(vertical = 12.dp),
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
+            .background(MaterialTheme.colorScheme.surface)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -742,76 +732,33 @@ private fun DeveloperPage() {
         )
         PageTitle(stringResource(R.string.post_update_meet_dev_greeting))
         PageBody(stringResource(R.string.post_update_meet_dev_body))
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-        ) {
-            SocialRow(Icons.Filled.AlternateEmail, stringResource(R.string.about_follow_x), FudAILinks.SOCIAL_HANDLE) { open(FudAILinks.X) }
-            Box(
-                Modifier
-                    .padding(start = 52.dp)
-                    .fillMaxWidth()
-                    .height(0.5.dp)
-                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+        AppCard(padding = LINK_CARD_PADDING) {
+            LinkRow(Icons.Filled.AlternateEmail, stringResource(R.string.about_follow_x), subtitle = FudAILinks.SOCIAL_HANDLE) { open(FudAILinks.X) }
+            LinkDivider()
+            LinkRow(Icons.Filled.CameraAlt, stringResource(R.string.about_follow_instagram), subtitle = FudAILinks.SOCIAL_HANDLE) { open(FudAILinks.INSTAGRAM) }
+        }
+        AppCard(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppRow(
+                stringResource(R.string.whats_new_community_title),
+                icon = Icons.Filled.Forum,
+                subtitle = stringResource(R.string.whats_new_community_body)
             )
-            SocialRow(Icons.Filled.CameraAlt, stringResource(R.string.about_follow_instagram), FudAILinks.SOCIAL_HANDLE) { open(FudAILinks.INSTAGRAM) }
+            AppSecondaryButton(stringResource(R.string.about_join_discord), { open(FudAILinks.DISCORD) })
         }
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Forum, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(R.string.whats_new_community_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
-            Text(
-                stringResource(R.string.whats_new_community_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                textAlign = TextAlign.Center
-            )
-            FudGlassPrimaryButton(text = stringResource(R.string.about_join_discord), onClick = { open(FudAILinks.DISCORD) })
-        }
-    }
-}
-
-@Composable
-private fun SocialRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, handle: String, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(icon, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(22.dp))
-        Spacer(Modifier.width(16.dp))
-        Column(Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-            Text(handle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-        }
-        Icon(
-            Icons.Filled.NorthEast,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
-            modifier = Modifier.size(16.dp)
-        )
     }
 }
 
 // -- Shared pieces ---------------------------------------------------------------
+
+/** A card of [LinkRow]s, whose rows bring their own height. */
+internal val LINK_CARD_PADDING = PaddingValues(horizontal = AppLayout.CardPadding, vertical = 4.dp)
+
+/** Between two [LinkRow]s, starting at their titles. */
+@Composable
+internal fun LinkDivider() = HorizontalDivider(
+    Modifier.padding(start = 48.dp),
+    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+)
 
 /** Centres a page vertically and scrolls when it doesn't fit (small phones, large text). */
 @Composable
@@ -822,7 +769,7 @@ private fun PageColumn(content: @Composable () -> Unit) {
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .heightIn(min = maxHeight)
-                .padding(horizontal = 24.dp, vertical = 20.dp),
+                .padding(horizontal = 16.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically)
         ) {
@@ -869,30 +816,5 @@ private fun PageDots(count: Int, current: Int) {
                     )
             )
         }
-    }
-}
-
-@Composable
-private fun SecondaryButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    icon: (@Composable () -> Unit)? = null
-) {
-    Row(
-        modifier
-            .height(50.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
-    ) {
-        if (icon != null) {
-            icon()
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(text, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }

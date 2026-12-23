@@ -49,6 +49,7 @@ struct UserExerciseEditorView: View {
                         aiFillFooter
                     }
                 }
+                .listRowBackground(AppColors.appCard)
 
                 // The fields "Fill with AI" writes are locked while it runs, so its
                 // reply never overwrites an edit made in the meantime.
@@ -66,6 +67,7 @@ struct UserExerciseEditorView: View {
                     }
                     .disabled(isFillingWithAI)
                 }
+                .listRowBackground(AppColors.appCard)
 
                 Section("Muscles & equipment") {
                     musclePicker(title: String(localized: "Primary muscles"), selection: $draft.primaryMuscles, options: catalog.availablePrimaryMuscles)
@@ -86,12 +88,15 @@ struct UserExerciseEditorView: View {
                         ForEach(mechanicOptions, id: \.self) { Text(ExerciseLabels.term($0)).tag($0) }
                     }
                 }
+                .listRowBackground(AppColors.appCard)
 
                 Section("Instructions") {
                     TextEditor(text: $draft.instructions)
                         .frame(minHeight: 120)
+                        .scrollContentBackground(.hidden)
                         .disabled(isFillingWithAI)
                 }
+                .listRowBackground(AppColors.appCard)
 
                 if isEditing {
                     Section {
@@ -99,8 +104,10 @@ struct UserExerciseEditorView: View {
                             showDeleteConfirmation = true
                         }
                     }
+                    .listRowBackground(AppColors.appCard)
                 }
             }
+            .workoutScreen()
             .navigationTitle(isEditing ? "Edit exercise" : "Create exercise")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -160,19 +167,19 @@ struct UserExerciseEditorView: View {
                     .resizable()
                     .scaledToFill()
                     .frame(height: 180)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
             } else {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color.workoutPanel.opacity(0.35))
-                    .frame(height: 180)
+                RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous)
+                    .fill(Color.primary.opacity(0.06))
+                    .frame(height: 140)
                     .overlay {
                         VStack(spacing: 8) {
                             Image(systemName: "figure.strengthtraining.traditional")
                                 .font(.title2.weight(.semibold))
                             Text("Add photo (optional)")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Color.workoutMutedText)
+                                .font(.system(.footnote, design: .rounded))
                         }
+                        .foregroundStyle(.secondary)
                     }
             }
         }
@@ -251,7 +258,9 @@ struct UserExerciseEditorView: View {
                     }
                 }
                 .foregroundStyle(Color.primary)
+                .listRowBackground(AppColors.appCard)
             }
+            .workoutScreen()
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
         }

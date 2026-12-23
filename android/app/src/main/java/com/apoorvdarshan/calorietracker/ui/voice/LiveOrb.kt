@@ -355,6 +355,8 @@ half4 main(float2 position) {
     light = 1.0 - exp(-light * 1.25);
 
     if (clearBackground > 0.5) {
+        // The halo ends before the square it is drawn in, which would show on a light page.
+        light *= 1.0 - smoothstep(0.86, 1.0, length(raw));
         // RuntimeShader expects premultiplied RGB; light already contains its intensity.
         float alpha = clamp(max(light.r, max(light.g, light.b)), 0.0, 1.0);
         return half4(half3(light), half(alpha));

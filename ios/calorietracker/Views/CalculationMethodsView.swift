@@ -17,6 +17,8 @@ struct CalculationMethod: Identifiable {
 
     var name: String { CalculationMethodsText.string("\(id)_name") }
     var bodyLines: [String] { (bodyKeys ?? ["\(id)_body"]).map(CalculationMethodsText.string) }
+    /// Ties each operator to the number after it, so a long formula breaks before an operator, not inside a sum.
+    var wrappingFormula: String { formula.replacing(#/([+−×=÷]) /#) { "\($0.1)\u{00A0}" } }
     var formula: String { (formulaKeys ?? ["\(id)_formula"]).map(CalculationMethodsText.string).joined(separator: "\n") }
 }
 
@@ -158,31 +160,27 @@ struct CalculationMethodsView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: AppLayout.cardSpacing) {
                     intro
+                    sent
 
                     ForEach(CalculationMethodSection.all) { section in
-                        VStack(alignment: .leading, spacing: 12) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(verbatim: section.title)
-                                    .font(.system(.headline, design: .rounded, weight: .bold))
-                                    .accessibilityAddTraits(.isHeader)
-                                if let note = section.note {
-                                    detail(note, font: .footnote)
-                                }
+                        VStack(alignment: .leading, spacing: 4) {
+                            AppSectionTitle(section.title)
+                            if let note = section.note {
+                                detail(note, font: .footnote)
                             }
-                            .padding(.horizontal, 4)
-                            ForEach(section.methods) { card($0) }
                         }
+                        .padding(.top, AppLayout.sectionSpacing - AppLayout.cardSpacing)
+                        ForEach(section.methods) { card($0) }
                     }
 
                     disclaimer
-
-                    Spacer(minLength: 16)
+                        .padding(.top, AppLayout.sectionSpacing - AppLayout.cardSpacing)
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, AppLayout.sideMargin)
                 .padding(.top, 8)
-                .padding(.bottom, 24)
+                .padding(.bottom, 40)
             }
             .background(AppColors.appBackground)
             .navigationTitle("Calculation Methods")
@@ -197,32 +195,42 @@ struct CalculationMethodsView: View {
     }
 
     private var intro: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(verbatim: CalculationMethodsText.string("intro_title"))
-                .font(.system(.title3, design: .rounded, weight: .bold))
-                .accessibilityAddTraits(.isHeader)
-            detail(CalculationMethodsText.string("intro_body"), font: .subheadline)
-            detail(CalculationMethodsText.string("intro_when"), font: .subheadline)
-            Text(verbatim: CalculationMethodsText.string("sent_title"))
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                .padding(.top, 4)
-            detail(CalculationMethodsText.string("sent_body"), font: .subheadline)
+        VStack(alignment: .leading, spacing: 10) {
+            heading(CalculationMethodsText.string("intro_title"), systemImage: "function")
+            line(CalculationMethodsText.string("intro_body"))
+            line(CalculationMethodsText.string("intro_when"))
         }
-        .padding(.top, 4)
+        .appCard()
+    }
+
+    private var sent: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            heading(CalculationMethodsText.string("sent_title"), systemImage: "sparkles")
+            line(CalculationMethodsText.string("sent_body"))
+        }
+        .appCard()
     }
 
     private var disclaimer: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Not medical advice")
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
-            Text("Fud AI is an estimation tool, not a clinical instrument. Predictive equations carry inherent error (typically ±10% for BMR). Consult a registered dietitian, physician, or sports medicine professional before significant diet changes — especially if you have a medical condition, are pregnant or breastfeeding, are under 18, or are managing an eating disorder.")
-                .font(.system(.footnote, design: .rounded))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 10) {
+            heading(String(localized: "Not medical advice"), systemImage: "exclamationmark.triangle.fill", color: AppColors.warning)
+            line(String(localized: "Fud AI is an estimation tool, not a clinical instrument. Predictive equations carry inherent error (typically ±10% for BMR). Consult a registered dietitian, physician, or sports medicine professional before significant diet changes — especially if you have a medical condition, are pregnant or breastfeeding, are under 18, or are managing an eating disorder."))
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+        .appCard()
+    }
+
+    private func heading(_ title: String, systemImage: String, color: Color = AppColors.calorie) -> some View {
+        HStack(spacing: 12) {
+            AppIconTile(systemImage, color: color)
+            AppCardHeader(title: title)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    private func line(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(.system(.subheadline, design: .rounded))
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func detail(_ text: String, font: Font.TextStyle) -> some View {
@@ -234,48 +242,47 @@ struct CalculationMethodsView: View {
 
     private func card(_ method: CalculationMethod) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(verbatim: method.name)
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+            AppCardHeader(title: method.name)
 
-            ForEach(method.bodyLines, id: \.self) { detail($0, font: .footnote) }
+            ForEach(method.bodyLines, id: \.self) { line($0) }
 
             if !method.formula.isEmpty {
-                Text(verbatim: method.formula)
-                    .font(.system(.caption, design: .monospaced))
-                    .foregroundStyle(.primary.opacity(0.85))
-                    .padding(10)
+                Text(verbatim: method.wrappingFormula)
+                    .font(.system(.footnote, design: .monospaced))
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                    .appField()
             }
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 0) {
                 Text("Source")
-                    .font(.system(.caption2, design: .rounded, weight: .semibold))
-                    .foregroundStyle(.tertiary)
-                    .textCase(.uppercase)
+                    .font(.system(.footnote, design: .rounded, weight: .semibold))
+                    .foregroundStyle(.secondary)
                 ForEach(method.sources) { source in
                     if let url = source.url.flatMap(URL.init(string:)) {
                         Link(destination: url) {
-                            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                                detail(source.text, font: .caption)
+                            HStack(spacing: 12) {
+                                detail(source.text, font: .footnote)
                                     .multilineTextAlignment(.leading)
-                                Image(systemName: "arrow.up.right.square")
-                                    .font(.caption)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                Image(systemName: "arrow.up.right")
+                                    .font(.system(.footnote, weight: .semibold))
                                     .foregroundStyle(AppColors.calorie)
                                     .accessibilityHidden(true)
                             }
+                            .padding(.vertical, 6)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                         }
                         // Gray like the other sources, not the link color.
                         .buttonStyle(.plain)
                     } else {
-                        detail(source.text, font: .caption)
+                        detail(source.text, font: .footnote)
+                            .padding(.vertical, 6)
                     }
                 }
             }
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 12))
+        .appCard()
     }
 }
 

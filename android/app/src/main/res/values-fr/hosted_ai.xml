@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">Facultatif : on gère les clés IA pour toi</string>
     <string name="hosted_upsell_body">Fud AI est gratuit avec tes propres clés API (BYOK) — et le restera toujours. Si jongler avec les clés te semble compliqué, les forfaits Plus et Pro font tourner l’IA pour toi, sans aucune clé à gérer. Entièrement facultatif : rien ne change tant que tu ne bascules pas.</string>
     <string name="hosted_upsell_cta">Voir les forfaits Plus &amp; Pro</string>
-    <string name="hosted_upsell_keep">Garder BYOK (gratuit)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI exécute l’IA pour vous, sans clé API à configurer. Vous pouvez passer à votre propre clé à tout moment dans les Réglages.</string>

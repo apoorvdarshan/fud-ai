@@ -34,18 +34,15 @@ struct NutritionDetailView: View {
                     Button {
                         showHomeNutrientPicker = true
                     } label: {
-                        HStack(spacing: 12) {
-                            Label("Home Nutrient Cards", systemImage: "square.grid.3x1.fill")
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Text(homeTopNutrientNames)
-                                .font(.system(.footnote, design: .rounded))
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
+                        AppRow(
+                            systemImage: "square.grid.2x2.fill",
+                            title: String(localized: "Home Nutrient Cards"), subtitle: homeTopNutrientNames
+                        ) {
                             Image(systemName: "chevron.right")
-                                .font(.caption2)
+                                .font(.caption.weight(.semibold))
                                 .foregroundStyle(.tertiary)
                         }
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("nutrition.homeCards")
@@ -58,6 +55,7 @@ struct NutritionDetailView: View {
                     Section {
                         NutritionDetailRow(
                             icon: "drop.fill",
+                            color: AppColors.water,
                             label: "Water",
                             value: waterUnit.displayValue(forMilliliters: waterStore.total(on: date)),
                             unit: waterUnit.symbol,
@@ -65,28 +63,30 @@ struct NutritionDetailView: View {
                             progress: Self.fraction(Double(waterStore.total(on: date)), of: Double(waterDailyGoal))
                         )
                     } header: {
-                        Text("Water")
+                        NutritionSectionTitle("Water")
                     } footer: {
                         Text("Water is shown after your selected nutrients while Water Tracking is enabled.")
                     }
                     .listRowBackground(AppColors.appCard)
                 }
 
-                Section("Macros") {
-                    NutritionDetailRow(icon: "flame.fill", label: "Calories", value: "\(energyUnit.displayValue(kcal: foodStore.calories(for: date)))", unit: energyUnit.symbol, goal: "\(energyUnit.displayValue(kcal: userProfile.effectiveCalories))", progress: Self.fraction(Double(foodStore.calories(for: date)), of: Double(userProfile.effectiveCalories)))
-                    NutritionDetailRow(icon: "p.circle.fill", label: "Protein", value: MacroValueFormatter.string(foodStore.protein(for: date)), unit: "g", goal: "\(userProfile.effectiveProtein)", progress: Self.fraction(foodStore.protein(for: date), of: Double(userProfile.effectiveProtein)))
-                    NutritionDetailRow(icon: "c.circle.fill", label: "Carbs", value: MacroValueFormatter.string(foodStore.carbs(for: date)), unit: "g", goal: "\(userProfile.effectiveCarbs)", progress: Self.fraction(foodStore.carbs(for: date), of: Double(userProfile.effectiveCarbs)))
-                    NutritionDetailRow(icon: "f.circle.fill", label: "Fat", value: MacroValueFormatter.string(foodStore.fat(for: date)), unit: "g", goal: "\(userProfile.effectiveFat)", progress: Self.fraction(foodStore.fat(for: date), of: Double(userProfile.effectiveFat)))
+                Section {
+                    NutritionDetailRow(label: "Calories", value: energyUnit.number(kcal: foodStore.calories(for: date)), unit: energyUnit.symbol, goal: energyUnit.number(kcal: userProfile.effectiveCalories), progress: Self.fraction(Double(foodStore.calories(for: date)), of: Double(userProfile.effectiveCalories)))
+                    NutritionDetailRow(label: "Protein", value: MacroValueFormatter.grouped(foodStore.protein(for: date)), unit: "g", goal: "\(userProfile.effectiveProtein)", progress: Self.fraction(foodStore.protein(for: date), of: Double(userProfile.effectiveProtein)))
+                    NutritionDetailRow(label: "Carbs", value: MacroValueFormatter.grouped(foodStore.carbs(for: date)), unit: "g", goal: "\(userProfile.effectiveCarbs)", progress: Self.fraction(foodStore.carbs(for: date), of: Double(userProfile.effectiveCarbs)))
+                    NutritionDetailRow(label: "Fat", value: MacroValueFormatter.grouped(foodStore.fat(for: date)), unit: "g", goal: "\(userProfile.effectiveFat)", progress: Self.fraction(foodStore.fat(for: date), of: Double(userProfile.effectiveFat)))
+                } header: {
+                    NutritionSectionTitle("Macros")
                 }
                 .listRowBackground(AppColors.appCard)
 
-                Section("Detailed Nutrition") {
+                Section {
                     optionalNutritionRow(.sugar, value: foodStore.sugar(for: date))
                     optionalNutritionRow(.addedSugar, value: foodStore.addedSugar(for: date))
                     optionalNutritionRow(.fiber, value: foodStore.fiber(for: date))
                     optionalNutritionRow(.saturatedFat, value: foodStore.saturatedFat(for: date))
-                    NutritionDetailRow(icon: "drop", label: "Mono Unsat. Fat", value: formatMicro(foodStore.monounsaturatedFat(for: date)), unit: "g")
-                    NutritionDetailRow(icon: "drop.halffull", label: "Poly Unsat. Fat", value: formatMicro(foodStore.polyunsaturatedFat(for: date)), unit: "g")
+                    NutritionDetailRow(label: "Mono Unsat. Fat", value: formatMicro(foodStore.monounsaturatedFat(for: date)), unit: "g")
+                    NutritionDetailRow(label: "Poly Unsat. Fat", value: formatMicro(foodStore.polyunsaturatedFat(for: date)), unit: "g")
                     optionalNutritionRow(.cholesterol, value: foodStore.cholesterol(for: date))
                     optionalNutritionRow(.caffeine, value: foodStore.caffeine(for: date))
                     optionalNutritionRow(.sodium, value: foodStore.sodium(for: date))
@@ -110,6 +110,8 @@ struct NutritionDetailView: View {
                             value: foodStore.supplementalNutrient(nutrient, for: date)
                         )
                     }
+                } header: {
+                    NutritionSectionTitle("Detailed Nutrition")
                 }
                 .listRowBackground(AppColors.appCard)
 
@@ -151,16 +153,15 @@ struct NutritionDetailView: View {
     }
 
     private func formatMicro(_ value: Double) -> String {
-        value == 0 ? "—" : String(format: "%.1f", value)
+        value == 0 ? "—" : MacroValueFormatter.grouped(value)
     }
 
     private func optionalNutritionRow(_ nutrient: OptionalNutrient, value: Double) -> some View {
         NutritionDetailRow(
-            icon: nutrient.iconName,
             label: nutrient.displayName,
             value: formatMicro(value),
             unit: nutrient.unit,
-            goal: "\(optionalNutrientGoals.goal(for: nutrient))",
+            goal: optionalNutrientGoals.goal(for: nutrient).formatted(),
             progress: Self.fraction(value, of: Double(optionalNutrientGoals.goal(for: nutrient)))
         )
     }
@@ -171,8 +172,24 @@ struct NutritionDetailView: View {
     }
 }
 
+/// The title above a group of nutrients.
+struct NutritionSectionTitle: View {
+    let title: LocalizedStringKey
+
+    init(_ title: LocalizedStringKey) { self.title = title }
+
+    var body: some View {
+        Text(title)
+            .font(.system(.title3, design: .rounded, weight: .bold))
+            // Color.primary, because a list header dims the plain .primary.
+            .foregroundStyle(Color.primary)
+            .textCase(nil)
+    }
+}
+
 struct NutritionDetailRow: View {
     var icon: String? = nil
+    var color: Color = AppColors.calorie
     let label: String
     let value: String
     let unit: String
@@ -181,42 +198,51 @@ struct NutritionDetailRow: View {
     var progress: Double? = nil
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            row
-            if let progress {
-                SlantedProgressBar(progress: progress, colors: AppColors.calorieGradient, height: 6, count: 20, gap: 2, glows: false)
-                    .padding(.leading, icon == nil ? 0 : 36)
+        HStack(spacing: 12) {
+            if let icon { AppIconTile(icon, color: color) }
+            VStack(alignment: .leading, spacing: 7) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        name.lineLimit(1)
+                        Spacer(minLength: 0)
+                        amount
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        name
+                        amount
+                    }
+                }
+                if let progress {
+                    SlantedProgressBar(
+                        progress: progress, colors: [color], height: 6, count: 20, gap: 2,
+                        glows: false, track: Color.primary.opacity(0.1)
+                    )
+                }
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
-    private var row: some View {
-        HStack(spacing: 12) {
-            if let icon {
-                Image(systemName: icon)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(
-                        LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-                    )
-                    .frame(width: 24)
-            }
-            Text(LocalizedDisplayText.text(label))
-                .font(.system(.body, design: .rounded))
-            Spacer()
-            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                Text(value)
-                    .font(.system(.body, design: .rounded, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
-                    .contentTransition(.numericText())
-                Text(unit)
-                    .font(.system(.footnote, design: .rounded))
-                    .foregroundStyle(.secondary)
-            }
-            if let goal {
-                Text("/ \(goal)")
-                    .font(.system(.caption, design: .rounded))
-                    .foregroundStyle(.tertiary)
-            }
+    private var isEmpty: Bool { value == "—" }
+
+    private var name: some View {
+        Text(LocalizedDisplayText.text(label))
+            .font(.system(.body, design: .rounded))
+    }
+
+    private var amount: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
+            Text(value)
+                .font(.system(.body, design: .rounded, weight: isEmpty ? .regular : .bold))
+                .foregroundStyle(isEmpty ? .secondary : .primary)
+                .contentTransition(.numericText())
+            Text(goal.map { "/ \($0) \(unit)" } ?? unit)
+                .font(.system(.footnote, design: .rounded))
+                .foregroundStyle(.secondary)
         }
+        .monospacedDigit()
+        .lineLimit(1)
+        // Only the largest text on a narrow phone needs it.
+        .minimumScaleFactor(0.6)
     }
 }

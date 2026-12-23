@@ -1,17 +1,24 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
@@ -30,11 +37,11 @@ internal fun CalorieRangeSettings(prefs: PreferencesStore) {
     val summary = if (range == (0 to 0)) stringResource(R.string.settings_not_set) else
         (if (range.first == 0) "—" else energyText(range.first)) + " – " +
             (if (range.second == 0) "—" else energyText(range.second))
-    TextButton(onClick = {
+    SettingRow(title, summary, icon = Icons.Outlined.SwapVert, wrapValue = true) {
         lower = range.first.takeIf { it > 0 }?.let { unit.displayValue(it).toString() }.orEmpty()
         upper = range.second.takeIf { it > 0 }?.let { unit.displayValue(it).toString() }.orEmpty()
         editing = true
-    }) { Text("$title: $summary") }
+    }
     if (editing) {
         // kJ display needs six digits: 99,999 kcal reopens as 418,396 kJ.
         val digitLimit = if (unit == EnergyUnit.KJ) 6 else 5
@@ -51,12 +58,12 @@ internal fun CalorieRangeSettings(prefs: PreferencesStore) {
             onDismissRequest = { editing = false },
             title = { Text(title) },
             text = {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(lower, { lower = it }, label = { Text(stringResource(R.string.calorie_floor, unitLabel)) },
-                        singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                        singleLine = true, shape = RoundedCornerShape(AppLayout.FieldCorner), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                     OutlinedTextField(upper, { upper = it }, label = { Text(stringResource(R.string.calorie_ceiling, unitLabel)) },
-                        singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
-                    Text(stringResource(R.string.calorie_range_hint))
+                        singleLine = true, shape = RoundedCornerShape(AppLayout.FieldCorner), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                    Text(stringResource(R.string.calorie_range_hint), fontSize = 13.sp, lineHeight = 18.sp)
                 }
             },
             confirmButton = {

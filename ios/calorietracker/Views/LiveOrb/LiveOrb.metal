@@ -170,6 +170,8 @@ using namespace liveorb;
     light = 1.0 - exp(-light * 1.25);
 
     if (clearBackground > 0.5) {
+        // The halo ends before the square it is drawn in, which would show on a light page.
+        light *= 1.0 - smoothstep(0.86, 1.0, length(raw));
         // colorEffect uses premultiplied RGB: light already contributes its full
         // intensity. Multiplying it by alpha again would dim the filaments.
         float alpha = clamp(max(light.r, max(light.g, light.b)), 0.0, 1.0);

@@ -30,8 +30,11 @@ private struct ProviderBrandIcon: View {
     let assetName: String?
     let fallbackSystemImage: String
     let size: CGFloat
+    @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
 
     var body: some View {
+        // Grows with the text as far as the icon column of the settings rows does.
+        let size = size * min(scale, 1.4)
         Group {
             if let assetName {
                 Image(assetName)

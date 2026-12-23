@@ -171,10 +171,10 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .cholesterol: "heart.fill"
         case .caffeine: "cup.and.saucer.fill"
         case .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb: "figure.strengthtraining.traditional"
-        case .sodium: "circle.grid.2x2.fill"
-        case .potassium: "bolt.fill"
-        case .transFat: "drop.fill"
-        case .calcium: "figure.strengthtraining.traditional"
+        case .sodium: "aqi.medium"
+        case .potassium: "waveform.path.ecg"
+        case .transFat: "drop.triangle.fill"
+        case .calcium: "figure.stand"
         case .iron: "bolt.fill"
         case .magnesium: "sparkles"
         case .zinc: "shield.lefthalf.filled"
@@ -187,6 +187,11 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .folate: "leaf.fill"
         case .omega3: "drop.fill"
         }
+    }
+
+    /// The same symbol as an outline, for the Settings list.
+    var outlineIconName: String {
+        iconName.hasSuffix(".fill") ? String(iconName.dropLast(5)) : iconName
     }
 
     var unit: String {

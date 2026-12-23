@@ -29,13 +29,12 @@ struct WorkoutRoutinesSheet: View {
         NavigationStack {
             List {
                 if workoutStore.routines.isEmpty {
-                    ContentUnavailableView {
-                        Label("No Routines Yet", systemImage: "list.bullet.rectangle.portrait")
-                    } description: {
-                        Text("Log a workout, then choose Save as routine from the + menu.")
-                    }
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
+                    AppEmptyState(
+                        systemImage: "list.bullet.rectangle.portrait",
+                        title: String(localized: "No Routines Yet"),
+                        message: String(localized: "Log a workout, then choose Save as routine from the + menu.")
+                    )
+                    .listRowBackground(AppColors.appCard)
                 } else {
                     Section {
                         ForEach(workoutStore.sortedRoutines) { routine in
@@ -45,8 +44,7 @@ struct WorkoutRoutinesSheet: View {
                                 WorkoutRoutineRow(routine: routine)
                             }
                             .buttonStyle(.plain)
-                            .listRowBackground(Color.workoutPanel.opacity(0.24))
-                            .listRowSeparatorTint(Color.workoutHairline.opacity(0.28))
+                            .listRowBackground(AppColors.appCard)
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                 Button {
                                     pendingDeletion = routine
@@ -77,21 +75,21 @@ struct WorkoutRoutinesSheet: View {
                         }
                     } footer: {
                         Text("Adds the routine's exercises to the selected day. Sets you already logged stay as they are.")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.workoutMutedText)
+                            .font(.system(.footnote, design: .rounded))
+                            .foregroundStyle(.secondary)
                     }
                 }
             }
             .scrollContentBackground(.hidden)
-            .listStyle(.plain)
+            .listStyle(.insetGrouped)
             .background(Color.workoutBackground)
             .navigationTitle("Routines")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done", action: onClose)
-                        .font(.headline.weight(.heavy))
-                        .foregroundStyle(Color.workoutAccent)
+                        .fontWeight(.semibold)
+                        .tint(Color.workoutAccent)
                 }
             }
             .alert("Rename Routine", isPresented: isRenamePresented, presenting: renamingRoutine) { routine in
@@ -125,37 +123,18 @@ private struct WorkoutRoutineRow: View {
     let routine: StrengthWorkoutRoutine
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            Image(systemName: "list.bullet.rectangle.portrait")
-                .font(.headline.weight(.black))
+        AppRow(
+            systemImage: "list.bullet.rectangle.portrait",
+            color: AppColors.energyBurn,
+            title: routine.name,
+            subtitle: routine.exerciseSummary
+        ) {
+            Image(systemName: "plus.circle.fill")
+                .font(.system(size: 22, weight: .medium))
                 .foregroundStyle(Color.workoutAccent)
-                .frame(width: 38, height: 38)
-                .background(Color.workoutCard.opacity(0.60), in: Circle())
-                .overlay {
-                    Circle()
-                        .stroke(Color.workoutHairline.opacity(0.34), lineWidth: 0.7)
-                }
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(routine.name)
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(Color.workoutCharcoal)
-                    .lineLimit(1)
-                Text(routine.exerciseSummary)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.workoutMutedText)
-                    .lineLimit(2)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            Image(systemName: "plus")
-                .font(.caption.weight(.black))
-                .foregroundStyle(Color.workoutOnAccent)
-                .frame(width: 28, height: 28)
-                .background(Color.workoutAccent, in: Circle())
                 .accessibilityHidden(true)
         }
-        .padding(.vertical, 4)
+        .lineLimit(2)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }

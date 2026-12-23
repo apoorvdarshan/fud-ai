@@ -1,50 +1,28 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import android.graphics.Bitmap
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
-import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
-import com.apoorvdarshan.calorietracker.models.UserProfile
-import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
-import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
-import com.apoorvdarshan.calorietracker.models.allergenAnalysis
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.IosShare
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.UnfoldMore
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,15 +31,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
@@ -74,28 +49,27 @@ import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AminoAcid
 import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.FoodEntry
-import com.apoorvdarshan.calorietracker.models.applyingIngredientChanges
-import com.apoorvdarshan.calorietracker.ui.components.rememberMealSharer
-import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
-import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.ProductInfoField
 import com.apoorvdarshan.calorietracker.models.RecipeServingSplit
 import com.apoorvdarshan.calorietracker.models.RecipeServings
-import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.ServingAmountExpression
+import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
+import com.apoorvdarshan.calorietracker.models.UserProfile
+import com.apoorvdarshan.calorietracker.models.allergenAnalysis
+import com.apoorvdarshan.calorietracker.models.applyingIngredientChanges
+import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.FullScreenImageViewer
-import com.apoorvdarshan.calorietracker.ui.theme.AppColors
-import android.graphics.Bitmap
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
+import com.apoorvdarshan.calorietracker.ui.components.rememberMealSharer
 import java.time.ZoneId
-import java.time.ZoneOffset
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Edit page for an existing FoodEntry. Visually identical to [FoodResultSheet]
@@ -187,7 +161,6 @@ fun EditFoodEntrySheet(
     val scale = if (baseServing > 0) servingGrams / baseServing else 1.0
     var mealType by remember(entry) { mutableStateOf(currentBaseEntry.mealType) }
     var moreNutritionExpanded by remember { mutableStateOf(false) }
-    var mealMenuExpanded by remember { mutableStateOf(false) }
     var servingMenuExpanded by remember { mutableStateOf(false) }
     val zone = remember { ZoneId.systemDefault() }
     val initialLoggedAt = remember(entry.id, entry.timestamp) { entry.timestamp.atZone(zone) }
@@ -196,8 +169,6 @@ fun EditFoodEntrySheet(
     var showDatePicker by remember { mutableStateOf(false) }
     var showTimePicker by remember { mutableStateOf(false) }
     var showDeleteConfirmation by remember { mutableStateOf(false) }
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val sheetSurface = if (isDark) MaterialTheme.colorScheme.surface else Color(0xFFFAF3EE)
     val context = LocalContext.current
     val reprocessingFailed = stringResource(R.string.edit_reprocessing_failed)
     val focusManager = LocalFocusManager.current
@@ -358,7 +329,7 @@ fun EditFoodEntrySheet(
         onDismissRequest = onDismiss,
         sheetState = state,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = sheetSurface
+        containerColor = MaterialTheme.colorScheme.background
     ) {
         // While the note differs from what's saved, the primary button becomes
         // "Reprocess"; once reprocessed (or unchanged) it reverts to "Save".
@@ -428,6 +399,22 @@ fun EditFoodEntrySheet(
             emptyList()
         }
 
+        val visibleFilenames = remember(currentBaseEntry.allImageFilenames, removedImageFilenames) {
+            currentBaseEntry.allImageFilenames.filter { it !in removedImageFilenames }
+        }
+        val photos by produceState<List<Pair<String, Bitmap>>?>(
+            initialValue = if (visibleFilenames.isEmpty()) emptyList() else null,
+            visibleFilenames
+        ) {
+            value = withContext(Dispatchers.IO) {
+                visibleFilenames.mapNotNull { filename ->
+                    container.imageStore.loadForViewer(filename, GALLERY_MAX_DIMENSION)
+                        ?.let { filename to it }
+                }
+            }
+        }
+        // The emoji stands in when no photo can be read.
+        val hasPhotos = photos?.isEmpty() != true
         Box(modifier = Modifier.fillMaxWidth()) {
             LazyColumn(
                 modifier = Modifier
@@ -435,26 +422,11 @@ fun EditFoodEntrySheet(
                     .pointerInput(Unit) {
                         detectTapGestures(onTap = { dismissKeyboard() })
                     }
-                    .padding(horizontal = 20.dp)
-                    .padding(bottom = 28.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp)
+                    .padding(horizontal = AppLayout.SideMargin),
+                contentPadding = PaddingValues(top = 6.dp, bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-            // Swipeable originals gallery OR 80sp emoji fallback — centered.
-            item {
-                val visibleFilenames = remember(currentBaseEntry.allImageFilenames, removedImageFilenames) {
-                    currentBaseEntry.allImageFilenames.filter { it !in removedImageFilenames }
-                }
-                val photos by produceState<List<Pair<String, Bitmap>>?>(
-                    initialValue = null,
-                    visibleFilenames
-                ) {
-                    value = withContext(Dispatchers.IO) {
-                        visibleFilenames.mapNotNull { filename ->
-                            container.imageStore.loadForViewer(filename, GALLERY_MAX_DIMENSION)
-                                ?.let { filename to it }
-                        }
-                    }
-                }
+            if (hasPhotos) item {
                 LaunchedEffect(previewPhotoIndex, visibleFilenames) {
                     val index = previewPhotoIndex
                     if (index == null) {
@@ -468,92 +440,25 @@ fun EditFoodEntrySheet(
                         }
                     }
                 }
-                Box(
-                    Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    val loadedPhotos = photos
-                    if (!loadedPhotos.isNullOrEmpty()) {
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            itemsIndexed(loadedPhotos, key = { _, photo -> photo.first }) { index, (filename, bitmap) ->
-                                Box {
-                                    androidx.compose.foundation.Image(
-                                        bitmap = bitmap.asImageBitmap(),
-                                        contentDescription = stringResource(R.string.cd_view_full_photo),
-                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                        modifier = Modifier
-                                            .size(240.dp)
-                                            .clip(RoundedCornerShape(20.dp))
-                                            .clickable { previewPhotoIndex = index }
-                                    )
-                                    IconButton(
-                                        onClick = { removedImageFilenames = removedImageFilenames + filename },
-                                        enabled = !isReprocessing,
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .padding(8.dp)
-                                            .size(34.dp)
-                                            .background(Color.Black.copy(alpha = 0.62f), CircleShape)
-                                    ) {
-                                        Icon(
-                                            Icons.Filled.Close,
-                                            contentDescription = stringResource(R.string.cd_remove_image),
-                                            tint = Color.White
-                                        )
-                                    }
-                                    if (loadedPhotos.size > 1) {
-                                        Text(
-                                            "${index + 1}/${loadedPhotos.size}",
-                                            color = Color.White,
-                                            fontSize = 11.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            modifier = Modifier
-                                                .align(Alignment.BottomEnd)
-                                                .padding(10.dp)
-                                                .background(Color.Black.copy(alpha = 0.58f), RoundedCornerShape(50))
-                                                .padding(horizontal = 9.dp, vertical = 5.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    } else if (visibleFilenames.isNotEmpty() && photos == null) {
-                        Box(
-                            Modifier.size(240.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            CircularProgressIndicator(
-                                color = AppColors.Calorie,
-                                modifier = Modifier.size(36.dp)
-                            )
-                        }
-                    } else {
-                        Text(currentBaseEntry.emoji ?: "🍽", fontSize = 80.sp)
-                    }
-                }
+                FoodPhotoStrip(
+                    photos = photos,
+                    onOpen = { previewPhotoIndex = it },
+                    onRemove = { removedImageFilenames = removedImageFilenames + it },
+                    removeEnabled = !isReprocessing
+                )
             }
 
-            item { SheetSectionHeader(stringResource(R.string.sheet_food_details)) }
             item {
-                SheetPillRow {
-                    Text(stringResource(R.string.sheet_name), fontSize = 17.sp, modifier = Modifier.padding(end = 8.dp))
-                    Spacer(Modifier.weight(1f))
-                    androidx.compose.foundation.text.BasicTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        singleLine = true,
-                        textStyle = androidx.compose.ui.text.TextStyle(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontSize = 17.sp,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.End
-                        ),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.Calorie),
-                        modifier = Modifier.weight(2f)
-                    )
-                }
-            }
-            if (entry.repeatingFoodId != null) {
-                item { RepeatsCaption(Modifier.padding(start = 18.dp)) }
+                FoodSummaryCard(
+                    name = name,
+                    onNameChange = { name = it },
+                    emoji = if (hasPhotos) null else currentBaseEntry.emoji ?: "🍽",
+                    calories = scaledInt(currentBaseEntry.calories),
+                    protein = scaledMacro(currentBaseEntry.protein),
+                    carbs = scaledMacro(currentBaseEntry.carbs),
+                    fat = scaledMacro(currentBaseEntry.fat),
+                    footer = if (entry.repeatingFoodId != null) { { RepeatsCaption() } } else null
+                )
             }
 
             // Allergen safety stays near the top for configured sensitivities;
@@ -564,8 +469,8 @@ fun EditFoodEntrySheet(
                     SheetPillCard {
                         Text(
                             currentBaseEntry.allergenAnalysis(profile.allergenSensitivities).summary(LocalContext.current),
-                            modifier = Modifier.padding(18.dp),
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f)
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                            style = MaterialTheme.typography.bodyLarge
                         )
                     }
                 }
@@ -596,19 +501,6 @@ fun EditFoodEntrySheet(
                     onMenuExpandedChange = { servingMenuExpanded = it },
                     gramUnit = stringResource(R.string.unit_g)
                 )
-            }
-
-            item { SheetSectionHeader(stringResource(R.string.sheet_nutrition)) }
-            item {
-                SheetPillCard {
-                    SheetNutritionRow(stringResource(R.string.nutrition_label_calories), "${LocalEnergyUnit.current.displayValue(scaledInt(currentBaseEntry.calories))}", energyUnitLabel())
-                    SheetHairline()
-                    SheetNutritionRow(stringResource(R.string.nutrition_label_protein), MacroValueFormatter.display(scaledMacro(currentBaseEntry.protein)), stringResource(R.string.unit_g))
-                    SheetHairline()
-                    SheetNutritionRow(stringResource(R.string.nutrition_label_carbs), MacroValueFormatter.display(scaledMacro(currentBaseEntry.carbs)), stringResource(R.string.unit_g))
-                    SheetHairline()
-                    SheetNutritionRow(stringResource(R.string.nutrition_label_fat), MacroValueFormatter.display(scaledMacro(currentBaseEntry.fat)), stringResource(R.string.unit_g))
-                }
             }
 
             item { SheetSectionHeader(stringResource(R.string.ingredients_title)) }
@@ -645,89 +537,26 @@ fun EditFoodEntrySheet(
                 )
             }
 
-            // "More Nutrition" — own pill row with chevron-right that flips to
-            // chevron-down when expanded; matches iOS DisclosureGroup behavior.
             // (gUnit / mgUnit / micros hoisted above the LazyColumn so the
             // composable reads happen in @Composable scope.)
             if (micros.any { it.second != null } || aminoAcidRows.isNotEmpty()) {
                 item {
-                    SheetPillRow(onClick = { moreNutritionExpanded = !moreNutritionExpanded }) {
-                        Text(stringResource(R.string.sheet_more_nutrition), fontSize = 17.sp, modifier = Modifier.weight(1f))
-                        Icon(
-                            if (moreNutritionExpanded) Icons.Filled.KeyboardArrowDown
-                            else Icons.Filled.KeyboardArrowRight,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
-                        )
-                    }
-                }
-                if (moreNutritionExpanded) {
-                    item {
-                        SheetPillCard {
-                            val present = micros.filter { it.second != null }
-                            present.forEachIndexed { idx, (label, value, unit) ->
-                                if (idx > 0) SheetHairline()
-                                SheetNutritionRow(label, String.format("%.1f", value), unit, dim = true)
-                            }
-                            if (aminoAcidRows.isNotEmpty()) {
-                                if (present.isNotEmpty()) SheetHairline()
-                                SheetAminoAcidHeader()
-                                aminoAcidRows.forEach { (label, value) ->
-                                    SheetHairline()
-                                    SheetNutritionRow(label, AminoAcidEstimates.formattedGrams(value), gUnit, dim = true)
-                                }
-                            }
+                    SheetDisclosureCard(
+                        title = stringResource(R.string.sheet_more_nutrition),
+                        expanded = moreNutritionExpanded,
+                        onToggle = { moreNutritionExpanded = !moreNutritionExpanded }
+                    ) {
+                        val present = micros.filter { it.second != null }
+                        present.forEachIndexed { idx, (label, value, unit) ->
+                            if (idx > 0) SheetHairline()
+                            SheetNutritionRow(label, String.format("%.1f", value), unit)
                         }
-                    }
-                }
-            }
-
-            item { SheetSectionHeader(stringResource(R.string.sheet_meal)) }
-            item {
-                SheetPillRow(onClick = { mealMenuExpanded = true }) {
-                    Text(stringResource(R.string.sheet_meal_type), fontSize = 17.sp, modifier = Modifier.weight(1f))
-                    // Wrap only the right cluster in a Box so the DropdownMenu
-                    // anchors on the right side of the row (under the value),
-                    // not at the row's left edge.
-                    Box {
-                        androidx.compose.foundation.layout.Row(
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                sheetMealIcon(mealType),
-                                contentDescription = null,
-                                tint = AppColors.Calorie,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                stringResource(mealType.displayNameRes),
-                                fontSize = 17.sp,
-                                color = AppColors.Calorie,
-                                fontWeight = FontWeight.Medium
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Icon(
-                                Icons.Filled.UnfoldMore,
-                                contentDescription = null,
-                                tint = AppColors.Calorie
-                            )
-                        }
-                        SheetGlassDropdownMenu(
-                            expanded = mealMenuExpanded,
-                            onDismissRequest = { mealMenuExpanded = false },
-                            menuWidth = 184.dp
-                        ) {
-                            for (m in MealType.values()) {
-                                SheetGlassDropdownMenuItem(
-                                    label = stringResource(m.displayNameRes),
-                                    leadingIcon = sheetMealIcon(m),
-                                    selected = m == mealType,
-                                    onClick = {
-                                        mealType = m
-                                        mealMenuExpanded = false
-                                    }
-                                )
+                        if (aminoAcidRows.isNotEmpty()) {
+                            if (present.isNotEmpty()) SheetHairline()
+                            SheetAminoAcidHeader()
+                            aminoAcidRows.forEach { (label, value) ->
+                                SheetHairline()
+                                SheetNutritionRow(label, AminoAcidEstimates.formattedGrams(value), gUnit)
                             }
                         }
                     }
@@ -737,28 +566,29 @@ fun EditFoodEntrySheet(
             item { SheetSectionHeader(stringResource(R.string.edit_reprocess_section)) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
+                    SheetNoteField(
                         value = noteText,
                         onValueChange = { noteText = it },
-                        enabled = !isReprocessing,
-                        placeholder = {
-                            Text(
-                                stringResource(R.string.edit_reprocess_hint),
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
-                            )
-                        },
-                        shape = RoundedCornerShape(20.dp),
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 90.dp)
+                        placeholder = stringResource(R.string.edit_reprocess_hint),
+                        enabled = !isReprocessing
                     )
                     errorText?.let {
-                        Text(it, color = Color.Red, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                        Text(
+                            it,
+                            color = MaterialTheme.colorScheme.error,
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                            modifier = Modifier.padding(horizontal = 4.dp)
+                        )
                     }
                 }
             }
 
-            item { SheetSectionHeader(stringResource(R.string.section_date_time)) }
+            item { SheetSectionHeader(stringResource(R.string.sheet_meal)) }
             item {
-                SheetDateTimeCard(
+                SheetMealCard(
+                    mealType = mealType,
+                    onMealTypeChange = { mealType = it },
                     loggedDate = loggedDate,
                     loggedTime = loggedTime,
                     onEditDate = {
@@ -789,73 +619,25 @@ fun EditFoodEntrySheet(
             item { SheetSectionHeader(stringResource(R.string.edit_section_actions)) }
             item {
                 SheetPillCard {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable(onClick = onToggleFavorite)
-                            .padding(horizontal = 18.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            if (isFavorite) Icons.Filled.FavoriteBorder else Icons.Filled.Favorite,
-                            contentDescription = null,
-                            tint = AppColors.Calorie,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Text(
-                            stringResource(if (isFavorite) R.string.edit_remove_from_favorites else R.string.edit_save_to_favorites),
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = AppColors.Calorie
-                        )
-                    }
+                    SheetActionRow(
+                        stringResource(if (isFavorite) R.string.edit_remove_from_favorites else R.string.edit_save_to_favorites),
+                        if (isFavorite) Icons.Filled.FavoriteBorder else Icons.Filled.Favorite,
+                        onClick = onToggleFavorite
+                    )
                     SheetHairline()
                     RepeatFoodActionRow(container) { buildUpdated() }
                     SheetHairline()
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable { showDeleteConfirmation = true }
-                            .padding(horizontal = 18.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Filled.DeleteOutline,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Text(
-                            stringResource(R.string.edit_delete_food_log),
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.error
-                        )
+                    // Share this meal as it's shown, unsaved serving and note edits included (issue #107)
+                    SheetActionRow(stringResource(R.string.share_meal), Icons.Filled.IosShare) {
+                        shareMeals(listOf(buildUpdated()))
                     }
                 }
             }
-
-            // Share this meal as it's shown, unsaved serving and note edits included (issue #107)
-            item { SheetSectionHeader(stringResource(R.string.section_share)) }
             item {
+                val red = MaterialTheme.colorScheme.error
                 SheetPillCard {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable { shareMeals(listOf(buildUpdated())) }
-                            .padding(horizontal = 18.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Filled.IosShare,
-                            contentDescription = null,
-                            tint = AppColors.Calorie,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Text(stringResource(R.string.share_meal), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    SheetActionRow(stringResource(R.string.edit_delete_food_log), Icons.Filled.DeleteOutline, red, red) {
+                        showDeleteConfirmation = true
                     }
                 }
             }
@@ -897,7 +679,7 @@ fun EditFoodEntrySheet(
             Text(stringResource(R.string.home_delete_food_title), fontSize = 21.sp, fontWeight = FontWeight.Bold)
             Text(
                 stringResource(R.string.home_delete_food_message),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),
+                color = sheetGrey,
                 fontSize = 15.sp,
                 lineHeight = 21.sp
             )

@@ -66,6 +66,7 @@ import com.apoorvdarshan.calorietracker.services.voice.CameraFrame
 import com.apoorvdarshan.calorietracker.services.voice.VoiceAssistantController
 import com.apoorvdarshan.calorietracker.services.voice.VoiceCameraHandle
 import com.apoorvdarshan.calorietracker.services.voice.VoiceCameraMode
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.CameraFocusController
 import com.apoorvdarshan.calorietracker.ui.components.CameraFocusOverlay
 import com.apoorvdarshan.calorietracker.ui.components.captureCameraSelector
@@ -137,9 +138,8 @@ fun VoiceCameraPanel(
 
     Box(
         modifier
-            .clip(RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(AppLayout.CardCorner))
             .background(Color.Black)
-            .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(28.dp))
             .testTag("voiceAssistantCamera")
     ) {
         AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())

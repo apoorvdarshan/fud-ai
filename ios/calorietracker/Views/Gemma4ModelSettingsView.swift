@@ -15,82 +15,50 @@ struct Gemma4ModelSettingsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            FlashAdaptiveStack {
-                Label(modelManager.variant.name, systemImage: "cpu")
-                    .labelStyle(.titleAndIcon)
-                    .font(.body.weight(.medium))
-                Text(statusLabel)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(statusColor)
+        OnDeviceModelRow(
+            name: modelManager.variant.name,
+            systemImage: "cpu",
+            status: statusLabel,
+            statusImage: statusImage,
+            statusColor: statusColor,
+            details: details,
+            error: failure,
+            progress: modelManager.downloadProgress,
+            progressLabel: localized("gemma.downloadProgress", "Gemma 4 download progress")
+        ) {
+            if isDownloading {
+                Button(localized("common.cancel", "Cancel"), role: .cancel) {
+                    modelManager.cancelDownload()
+                }
+            } else if modelManager.state != .ready {
+                Button(downloadButtonTitle) {
+                    Task {
+                        if modelManager.isDownloaded {
+                            await modelManager.prepare()
+                        } else {
+                            await modelManager.download()
+                        }
+                    }
+                }
+                .disabled(!modelManager.isEligible || modelManager.state.isBusy)
             }
-
-            Text(statusDescription)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            if modelManager.isEligible && modelManager.variant == .e4b {
-                Text("Requires a 12 GB RAM device").font(.caption).foregroundStyle(.secondary)
+            if modelManager.hasStoredData {
+                Button(localized("common.delete", "Delete"), role: .destructive) {
+                    showDeleteConfirmation = true
+                }
+                .disabled(modelManager.state.isBusy)
             }
-
-            if let progress = modelManager.downloadProgress {
-                ProgressView(value: progress)
-                    .tint(AppColors.calorie)
-                    .accessibilityLabel(localized("gemma.downloadProgress", "Gemma 4 download progress"))
-                    .accessibilityValue(Text(progress, format: .percent))
-            } else if modelManager.state == .verifying {
+            if modelManager.state == .verifying {
                 ProgressView()
                     .tint(AppColors.calorie)
                     .accessibilityLabel(localized("gemma.verifyingDownload", "Verifying Gemma 4 download"))
             }
-
-            FlashAdaptiveStack {
-                if isDownloading {
-                    Button(localized("common.cancel", "Cancel"), role: .cancel) {
-                        modelManager.cancelDownload()
-                    }
-                    .buttonStyle(.bordered)
-                } else {
-                    Button(downloadButtonTitle) {
-                        Task {
-                            if modelManager.isDownloaded {
-                                await modelManager.prepare()
-                            } else {
-                                await modelManager.download()
-                            }
-                        }
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(AppColors.calorie)
-                    .disabled(
-                        !modelManager.isEligible
-                            || modelManager.state.isBusy
-                            || modelManager.state == .ready
-                    )
-                }
-
-                if modelManager.hasStoredData {
-                    Button(localized("common.delete", "Delete"), role: .destructive) {
-                        showDeleteConfirmation = true
-                    }
-                    .buttonStyle(.bordered)
-                    .disabled(modelManager.state.isBusy)
-                }
-            }
-
-            FlashAdaptiveStack(spacing: 12) {
-                Link("Apache 2.0", destination: Gemma4LocalModelManager.licenseURL)
-
-                Link(destination: modelManager.variant.sourceURL) {
-                    Label(localized("gemma.modelSource", "Model source"), systemImage: "arrow.up.right.square")
-                        .labelStyle(.titleAndIcon)
-                }
+        } links: {
+            Link("Apache 2.0", destination: Gemma4LocalModelManager.licenseURL)
+            Link(localized("gemma.modelSource", "Model source"), destination: modelManager.variant.sourceURL)
                 .accessibilityIdentifier(modelManager.variant == .e2b
                     ? "settings.localModel.gemma.source" : "settings.localModel.gemmaE4B.source")
-            }
-            .buttonStyle(FlashModelLinkStyle())
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 4)
         .onAppear { modelManager.refresh() }
         .onChange(of: modelManager.isSelectable) { _, _ in
             onAvailabilityChange()
@@ -109,6 +77,25 @@ struct Gemma4ModelSettingsView: View {
                 "gemma.deleteMessage",
                 "The downloaded model and its compiled cache will be removed from this iPhone. You can download it again later."
             ))
+        }
+    }
+
+    private var details: [String] {
+        let requirement = modelManager.isEligible && modelManager.variant == .e4b
+            ? String(localized: "Requires a 12 GB RAM device") : nil
+        return [failure == nil ? statusDescription : nil, requirement].compactMap { $0 }
+    }
+
+    private var failure: String? {
+        guard modelManager.isEligible, case .failed(let message) = modelManager.state else { return nil }
+        return message
+    }
+
+    private var statusImage: String? {
+        switch statusColor {
+        case .green: "checkmark.circle.fill"
+        case .red: "exclamationmark.circle.fill"
+        default: nil
         }
     }
 
@@ -209,14 +196,9 @@ struct Gemma4ModelSettingsView: View {
     }
 
     private var downloadButtonTitle: String {
-        switch modelManager.state {
-        case .ready:
-            return localized("common.ready", "Ready")
-        default:
-            return modelManager.isDownloaded
-                ? localized("common.prepare", "Prepare")
-                : localized("common.download", "Download")
-        }
+        modelManager.isDownloaded
+            ? localized("common.prepare", "Prepare")
+            : localized("common.download", "Download")
     }
 
     private var isDownloading: Bool {

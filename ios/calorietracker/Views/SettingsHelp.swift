@@ -126,45 +126,47 @@ struct SettingsHelpButton: View {
 struct SettingsHelpRow<Control: View>: View {
     let title: String
     let systemImage: String?
+    let color: Color
     let help: SettingsHelp
     let readsNameAloud: Bool
     let control: Control
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// Switches and menus take the title as their own label, so the visible name is skipped by VoiceOver.
     /// Pass `readsNameAloud` for a control that doesn't.
     init(
-        _ title: String, systemImage: String? = nil, help: SettingsHelp, readsNameAloud: Bool = false,
+        _ title: String, systemImage: String? = nil, color: Color = AppColors.calorie, help: SettingsHelp,
+        readsNameAloud: Bool = false,
         @ViewBuilder control: (String) -> Control
     ) {
         self.title = title
         self.systemImage = systemImage
+        self.color = color
         self.help = help
         self.readsNameAloud = readsNameAloud
         self.control = control(title)
     }
 
     var body: some View {
-        HStack {
+        let isLarge = typeSize.isAccessibilitySize
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+        layout {
             // The "i" stays outside the label, which would otherwise merge the two for VoiceOver.
             HStack(spacing: 8) {
                 name
                     .accessibilityHidden(!readsNameAloud)
                 SettingsHelpButton(title: title, help: help)
             }
-            Spacer()
+            if !isLarge { Spacer() }
             control
                 .labelsHidden()
+                .frame(maxWidth: isLarge ? .infinity : nil, alignment: .trailing)
         }
     }
 
     @ViewBuilder private var name: some View {
         if let systemImage {
-            Label {
-                Text(title)
-            } icon: {
-                Image(systemName: systemImage)
-                    .foregroundStyle(AppColors.calorie)
-            }
+            SettingsLabel(Text(title), systemImage: systemImage, color: color)
         } else {
             Text(title)
         }
@@ -180,6 +182,7 @@ struct SettingsHelpHeader: View {
         HStack(spacing: 8) {
             Text(title)
             SettingsHelpButton(title: title, help: help)
+                .font(.body)
         }
     }
 }

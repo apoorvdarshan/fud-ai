@@ -7,41 +7,34 @@ struct ActiveFastingRow: View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let elapsed = session.duration(at: context.date)
             let progress = min(1, elapsed / TimeInterval(session.goalMinutes * 60))
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 12) {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 14)
-                            .fill(.ultraThinMaterial)
-                        Text("⏳")
-                            .font(.system(size: 28))
-                    }
-                    .frame(width: 56, height: 56)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Fast in progress")
-                            .font(.system(.body, design: .rounded, weight: .semibold))
-                        Text("Started \(session.startedAt.formatted(date: .omitted, time: .shortened))")
-                            .font(.system(.caption, design: .rounded))
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text(FastingDurationFormatter.compact(seconds: elapsed))
-                            .font(.system(.headline, design: .rounded, weight: .bold))
-                            .foregroundStyle(AppColors.calorie)
-                            .monospacedDigit()
-                        Text("\(FastingDurationFormatter.goal(minutes: session.goalMinutes)) goal")
-                            .font(.system(.caption2, design: .rounded))
-                            .foregroundStyle(.secondary)
-                    }
-                    Image(systemName: "chevron.right")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
+            HStack(spacing: DiaryRowLayout.spacing) {
+                DiaryIconRow(
+                    systemImage: "timer", color: AppColors.fasting, title: Text("Fast in progress"),
+                    value: FastingDurationFormatter.compact(seconds: elapsed),
+                    detail: String(localized: "\(FastingDurationFormatter.goal(minutes: session.goalMinutes)) goal")
+                ) {
+                    SlantedProgressBar(
+                        progress: progress, colors: [AppColors.fasting], height: 6, count: 16,
+                        glows: false, track: Color.primary.opacity(0.1)
+                    )
+                    .padding(.vertical, 4)
+                    Text("Started \(session.startedAt.formatted(date: .omitted, time: .shortened))")
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(.secondary)
                 }
-
-                SlantedProgressBar(progress: progress, colors: AppColors.calorieGradient, height: 7, count: 16)
+                DiaryRowChevron()
             }
-            .padding(.vertical, 4)
         }
+    }
+}
+
+/// At the end of a diary row that opens an editor.
+private struct DiaryRowChevron: View {
+    var body: some View {
+        Image(systemName: "chevron.right")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.tertiary)
+            .accessibilityHidden(true)
     }
 }
 
@@ -49,32 +42,17 @@ struct CompletedFastingRow: View {
     let session: FastingSession
 
     var body: some View {
-        HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(.ultraThinMaterial)
-                Text("⏳")
-                    .font(.system(size: 28))
-            }
-            .frame(width: 56, height: 56)
-            VStack(alignment: .leading, spacing: 3) {
-                Text("\(FastingDurationFormatter.compact(seconds: session.duration())) fast")
-                    .font(.system(.body, design: .rounded, weight: .semibold))
-                if let endedAt = session.endedAt {
-                    Text("\(session.startedAt.formatted(date: .omitted, time: .shortened)) – \(endedAt.formatted(date: .omitted, time: .shortened))")
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.secondary)
+        HStack(spacing: DiaryRowLayout.spacing) {
+            DiaryIconRow(
+                systemImage: "timer", color: AppColors.fasting,
+                title: Text("\(FastingDurationFormatter.compact(seconds: session.duration())) fast"),
+                value: String(localized: "\(FastingDurationFormatter.goal(minutes: session.goalMinutes)) goal"),
+                detail: session.endedAt.map { endedAt in
+                    "\(session.startedAt.formatted(date: .omitted, time: .shortened)) – \(endedAt.formatted(date: .omitted, time: .shortened))"
                 }
-            }
-            Spacer()
-            Text("\(FastingDurationFormatter.goal(minutes: session.goalMinutes)) goal")
-                .font(.system(.caption, design: .rounded, weight: .medium))
-                .foregroundStyle(.secondary)
-            Image(systemName: "chevron.right")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+            )
+            DiaryRowChevron()
         }
-        .padding(.vertical, 2)
     }
 }
 
@@ -93,9 +71,7 @@ struct FastingStartSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 22) {
-                Image(systemName: "timer")
-                    .font(.system(size: 42, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
+                AppIconTile("timer", color: AppColors.fasting, size: 56)
 
                 Text("Choose a fasting goal")
                     .font(.system(.title2, design: .rounded, weight: .bold))
@@ -119,16 +95,9 @@ struct FastingStartSheet: View {
                     dismiss()
                 } label: {
                     Label("Start Fast", systemImage: "play.fill")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .foregroundStyle(.white)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing),
-                            in: RoundedRectangle(cornerRadius: 14)
-                        )
                 }
-                .padding(.horizontal, 24)
+                .buttonStyle(AppPrimaryButtonStyle())
+                .padding(.horizontal, 20)
                 Spacer()
             }
             .padding(.top, 24)
@@ -146,7 +115,6 @@ struct FastingStartSheet: View {
 }
 
 struct FastingGoalPickerSheet: View {
-    @Environment(\.dismiss) private var dismiss
     let onSave: (Int) -> Void
     @State private var selectedHours: Int
 
@@ -156,46 +124,12 @@ struct FastingGoalPickerSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                Text("Default Fasting Goal")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-                HStack(spacing: 4) {
-                    Picker("Hours", selection: $selectedHours) {
-                        ForEach(1...168, id: \.self) { hours in
-                            Text("\(hours)").tag(hours)
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(width: 150, height: 190)
-                    .clipped()
-                    Text("hours")
-                        .font(.system(.title3, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-                Button {
-                    onSave(selectedHours * 60)
-                    dismiss()
-                } label: {
-                    Text("Save")
-                        .font(.system(.headline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .leading, endPoint: .trailing)
-                        )
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .padding(.horizontal, 24)
-                Spacer()
-            }
-            .padding(.top, 24)
-            .background(AppColors.appBackground)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
+        WheelSheet(title: String(localized: "Default Fasting Goal")) {
+            onSave(selectedHours * 60)
+        } wheel: {
+            HStack(spacing: 0) {
+                WheelColumn(title: Text("Hours"), selection: $selectedHours, values: Array(1...168))
+                WheelUnit(Text("hours"))
             }
         }
         .presentationDetents([.medium])

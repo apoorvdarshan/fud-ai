@@ -16,7 +16,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
@@ -38,6 +37,8 @@ import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.MealType
+import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.DateWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
@@ -169,6 +170,7 @@ internal fun CopyFromDaySheet(
                         if (targetDate == LocalDate.now()) stringResource(R.string.copy_foods_note_today)
                         else stringResource(R.string.copy_foods_note_date, targetDate.format(dateFmt)),
                         fontSize = 13.sp,
+                        lineHeight = 18.sp,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                         modifier = Modifier.padding(horizontal = 18.dp)
                     )
@@ -178,23 +180,12 @@ internal fun CopyFromDaySheet(
             if (sourceEntries.isEmpty()) {
                 item {
                     SectionCardWrapper(isFirst = true, isLast = true) {
-                        Column(
-                            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 28.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Icon(
-                                Icons.Filled.CalendarMonth,
-                                contentDescription = null,
-                                tint = AppColors.Calorie.copy(alpha = 0.45f),
-                                modifier = Modifier.size(34.dp)
-                            )
-                            Text(
-                                stringResource(R.string.copy_no_foods_on_day),
-                                fontSize = 15.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                            )
-                        }
+                        AppEmptyState(
+                            Icons.Filled.CalendarMonth,
+                            stringResource(R.string.copy_no_foods_on_day),
+                            Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                            color = AppMeaning.Food
+                        )
                     }
                 }
             } else {
@@ -247,10 +238,9 @@ internal fun CopyFromDaySheet(
                         val index = group.entries.indexOf(entry)
                         val isFirst = index == 0
                         val isLast = index == group.entries.lastIndex
-                        val rowShape = sectionCardShape(isFirst, isLast)
-                        SectionCardWrapper(isFirst = isFirst, isLast = isLast, transparent = true) {
+                        SectionCardWrapper(isFirst = isFirst, isLast = isLast) {
                             Box(Modifier.clickable { onCopy(listOf(entry)) }) {
-                                FoodRow(entry = entry, rowShape = rowShape)
+                                FoodRow(entry = entry)
                             }
                             if (index != group.entries.lastIndex) Divider()
                         }

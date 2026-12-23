@@ -18,6 +18,7 @@ struct ProductInfoSettingsView: View {
             } footer: {
                 Text("Shown at the end of the review and edit screens for barcode-scanned foods. Allergen Check is not affected and always appears when you have allergen sensitivities set.")
             }
+            .listRowBackground(AppColors.appCard)
 
             if isShown {
                 Section {
@@ -30,11 +31,13 @@ struct ProductInfoSettingsView: View {
                 } header: {
                     Text("Details to Show")
                 }
+                .listRowBackground(AppColors.appCard)
             }
 
             referenceFoodsSection
             usdaSection
         }
+        .settingsList()
         .navigationTitle("Product Information")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -49,53 +52,57 @@ struct ProductInfoSettingsView: View {
         } footer: {
             Text("When the AI names a matching generic food, Fud AI replaces its calorie and macro estimate with values from USDA FoodData Central, calculated from the estimated weight. The data is stored in the app, so nothing extra is sent and no key is needed. Portion weights are still estimates.")
         }
+        .listRowBackground(AppColors.appCard)
     }
 
     /// Stored in the Keychain; with no key the app never contacts FoodData Central.
     private var usdaSection: some View {
         Section {
-            HStack {
-                Label {
-                    Text("API Key")
-                } icon: {
-                    Image(systemName: "key.fill")
-                        .foregroundStyle(AppColors.calorie)
-                }
-                Spacer()
-                Group {
-                    if showsUSDAAPIKey {
-                        TextField("Optional", text: $usdaAPIKey)
-                    } else {
-                        SecureField("Optional", text: $usdaAPIKey)
+            VStack(alignment: .leading, spacing: 8) {
+                SettingsLabel("API Key", systemImage: "key.fill")
+                HStack {
+                    Group {
+                        if showsUSDAAPIKey {
+                            TextField("Optional", text: $usdaAPIKey)
+                        } else {
+                            SecureField("Optional", text: $usdaAPIKey)
+                        }
                     }
+                    .textFieldStyle(.plain)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .onChange(of: usdaAPIKey) { _, newValue in
+                        FoodDataCentralSettings.setAPIKey(newValue)
+                    }
+                    Button {
+                        showsUSDAAPIKey.toggle()
+                    } label: {
+                        Image(systemName: showsUSDAAPIKey ? "eye.fill" : "eye.slash.fill")
+                            .foregroundStyle(.secondary)
+                            .frame(width: 44, height: 24)
+                            .contentShape(Rectangle().inset(by: -10))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(showsUSDAAPIKey ? Text("Hide API Key") : Text("Show API Key"))
                 }
-                .textFieldStyle(.plain)
-                .multilineTextAlignment(.trailing)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .onChange(of: usdaAPIKey) { _, newValue in
-                    FoodDataCentralSettings.setAPIKey(newValue)
-                }
-                Button {
-                    showsUSDAAPIKey.toggle()
-                } label: {
-                    Image(systemName: showsUSDAAPIKey ? "eye.fill" : "eye.slash.fill")
-                        .foregroundStyle(.secondary)
-                        .font(.system(size: 14))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(showsUSDAAPIKey ? Text("Hide API Key") : Text("Show API Key"))
+                .appField()
             }
+            .padding(.vertical, 6)
 
             Link(destination: FoodDataCentralSettings.apiKeySignupURL) {
-                Label("Get a Free API Key", systemImage: "arrow.up.right.square")
+                HStack {
+                    SettingsLabel("Get a Free API Key", systemImage: "arrow.up.right.square")
+                    Spacer()
+                    SettingsChevron()
+                }
             }
-            .tint(AppColors.calorie)
+            .tint(.primary)
         } header: {
             Text("USDA FoodData Central")
         } footer: {
             Text("When Open Food Facts and your saved labels have no nutrition for a scanned barcode, Fud AI looks it up in USDA FoodData Central (mostly US products) with your own free key. Only the barcode is sent, and nothing is sent without a key.")
         }
+        .listRowBackground(AppColors.appCard)
     }
 
     private func binding(for field: ProductInfoField) -> Binding<Bool> {

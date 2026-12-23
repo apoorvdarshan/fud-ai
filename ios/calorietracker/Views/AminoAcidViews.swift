@@ -15,7 +15,7 @@ struct AminoAcidDailySection: View {
                 )
             }
         } header: {
-            Text("Amino acids")
+            NutritionSectionTitle("Amino acids")
         } footer: {
             Text("AI estimates from foods analyzed while Amino acids is on. Reference values use the WHO/FAO/UNU 2007 adult requirement for your body weight. They are a reference, not a target.")
         }
@@ -29,12 +29,6 @@ private struct AminoAcidDetailRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "atom")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(
-                    LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-                )
-                .frame(width: 24)
             VStack(alignment: .leading, spacing: 2) {
                 Text(aminoAcid.displayName)
                     .font(.system(.body, design: .rounded))
@@ -47,8 +41,8 @@ private struct AminoAcidDetailRow: View {
             Spacer()
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(grams.map(AminoAcidEstimates.formattedGrams) ?? "—")
-                    .font(.system(.body, design: .rounded, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
+                    .font(.system(.body, design: .rounded, weight: grams == nil ? .regular : .bold))
+                    .foregroundStyle(grams == nil ? .secondary : .primary)
                     .contentTransition(.numericText())
                 Text("g")
                     .font(.system(.footnote, design: .rounded))

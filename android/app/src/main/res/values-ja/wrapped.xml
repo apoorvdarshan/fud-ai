@@ -6,7 +6,7 @@
     <string name="wrapped_previous">前へ</string>
     <string name="wrapped_next">次へ</string>
     <string name="wrapped_save">保存</string>
-    <string name="wrapped_share">シェア</string>
+    <string name="wrapped_share">共有</string>
     <string name="wrapped_close">閉じる</string>
     <string name="wrapped_saved">ギャラリーに保存しました</string>
     <string name="wrapped_save_failed">画像を保存できませんでした</string>

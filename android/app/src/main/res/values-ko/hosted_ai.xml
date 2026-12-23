@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">선택 사항: AI 키 관리는 저희에게 맡기세요</string>
     <string name="hosted_upsell_body">Fud AI는 내 API 키(BYOK)로 무료이며, 앞으로도 계속 무료입니다. 키 관리가 복잡하게 느껴진다면 Plus와 Pro 요금제가 키 관리 없이 AI를 대신 실행해 드립니다. 완전히 선택 사항이며, 전환하지 않으면 아무것도 바뀌지 않습니다.</string>
     <string name="hosted_upsell_cta">Plus &amp; Pro 요금제 보기</string>
-    <string name="hosted_upsell_keep">BYOK 유지 (무료)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI가 AI를 대신 실행하므로 API 키를 설정할 필요가 없습니다. 설정에서 언제든지 내 키로 전환할 수 있습니다.</string>

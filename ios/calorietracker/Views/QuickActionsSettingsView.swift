@@ -16,7 +16,9 @@ struct QuickActionsSettingsView: View {
             } footer: {
                 Text("Hold the Fud AI app icon to use these shortcuts. Each slot opens its selected action directly. On iPhone, Quick Action 1–3 can also be assigned in Shortcuts to the Action Button or Back Tap.")
             }
+            .listRowBackground(AppColors.appCard)
         }
+        .settingsList()
         .navigationTitle("Quick Actions")
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: firstRaw) { _, _ in refreshShortcuts() }
@@ -31,7 +33,7 @@ struct QuickActionsSettingsView: View {
                     .tag(action.rawValue)
             }
         } label: {
-            Label(LocalizedDisplayText.text(title), systemImage: numberIcon(for: title))
+            SettingsLabel(Text(LocalizedDisplayText.text(title)), systemImage: numberIcon(for: title))
         }
         .pickerStyle(.menu)
         .tint(.secondary)

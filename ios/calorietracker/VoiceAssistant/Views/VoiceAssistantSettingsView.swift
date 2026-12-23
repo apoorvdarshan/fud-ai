@@ -63,16 +63,9 @@ struct VoiceAssistantSettingsView: View {
                 NavigationLink {
                     VoiceMascotSettingsView()
                 } label: {
-                    Label {
-                        HStack {
-                            Text("Customize")
-                            Spacer()
-                            Text(verbatim: mascots.profile.name)
-                                .foregroundStyle(.secondary)
-                        }
-                    } icon: {
-                        Image(systemName: "face.smiling").foregroundStyle(AppColors.calorie)
-                    }
+                    SettingsValueRow(
+                        title: String(localized: "Customize"), systemImage: "face.smiling", value: mascots.profile.name
+                    )
                 }
                 .accessibilityIdentifier("settings.voiceAssistant.mascot")
             } header: {
@@ -93,8 +86,7 @@ struct VoiceAssistantSettingsView: View {
             }
             shortcutsSection.id(SettingsTarget.launch)
         }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
+        .settingsList()
         .navigationTitle("Voice Assistant")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $sheet) { sheet in
@@ -127,7 +119,7 @@ struct VoiceAssistantSettingsView: View {
 
     private var providerSection: some View {
         Section {
-            SpeechProviderMenu(title: "Provider", value: choice.localizedName, selection: $choice) {
+            SettingsMenu(title: "Provider", value: choice.localizedName, selection: $choice) {
                 if let keyProvider = choice.fixedProvider?.keyProvider {
                     AIProviderBrandIcon(provider: keyProvider)
                 } else {
@@ -176,40 +168,20 @@ struct VoiceAssistantSettingsView: View {
                     : String(localized: "Uses \(provider.displayName) with your API key"))
             } icon: {
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundStyle(AppColors.calorie)
+                    .foregroundStyle(.green)
             }
-            .foregroundStyle(.secondary)
         case .needsAccess(let reason):
             switch reason {
             case .missingKey(let provider):
-                Label {
-                    Text("No \(provider.displayName) API key saved")
-                } icon: {
-                    Image(systemName: "key.slash")
-                        .foregroundStyle(.orange)
-                }
-                .foregroundStyle(.secondary)
+                SettingsNotice(text: Text("No \(provider.displayName) API key saved"))
                 addKeyLink
             case .needsQwenSetup:
-                Label("Set up Qwen Live", systemImage: "key.slash")
-                    .foregroundStyle(.secondary)
+                SettingsNotice(text: Text("Set up Qwen Live"))
             case .needsSubscription:
-                Label {
-                    Text("Fud AI voice needs a Plus or Pro plan")
-                } icon: {
-                    Image(systemName: "lock.fill")
-                        .foregroundStyle(.orange)
-                }
-                .foregroundStyle(.secondary)
+                SettingsNotice(text: Text("Fud AI voice needs a Plus or Pro plan"))
                 subscribeButton
             case .noProvider:
-                Label {
-                    Text("Subscribe to Plus or Pro, or add a Gemini, OpenAI, xAI or Qwen API key")
-                } icon: {
-                    Image(systemName: "exclamationmark.circle")
-                        .foregroundStyle(.orange)
-                }
-                .foregroundStyle(.secondary)
+                SettingsNotice(text: Text("Subscribe to Plus or Pro, or add a Gemini, OpenAI, xAI or Qwen API key"))
                 subscribeButton
                 addKeyLink
             }
@@ -222,15 +194,28 @@ struct VoiceAssistantSettingsView: View {
         let hasKey = VoiceAssistantSettings.qwenAPIKey?.isEmpty == false
         return VStack(alignment: .leading, spacing: 8) {
             Text("Qwen Live uses a workspace and API key from Alibaba Model Studio’s Singapore region.")
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.secondary)
-            TextField("Qwen Live workspace ID", text: $qwenWorkspace)
+            SettingsRow(title: Text("Qwen Live workspace ID")) {
+                SettingsIcon(systemImage: "person.text.rectangle")
+            } trailing: {}
+            TextField("Qwen Live workspace ID", text: $qwenWorkspace, prompt: Text(verbatim: ""))
+                .accessibilityLabel("Qwen Live workspace ID")
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-            SecureField("Workspace API key", text: $qwenKey)
+                .appField()
+            SettingsRow(title: Text("Workspace API key")) {
+                SettingsIcon(systemImage: "key.fill")
+            } trailing: {}
+            .padding(.top, 8)
+            SecureField("Workspace API key", text: $qwenKey, prompt: Text(verbatim: ""))
+                .accessibilityLabel("Workspace API key")
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-            if hasKey { Text("A workspace key is saved.").font(.caption) }
+                .appField()
+            if hasKey {
+                AppStatusTag(text: String(localized: "A workspace key is saved."), systemImage: "checkmark.circle.fill")
+            }
             Button("Save workspace") {
                 preview.stop()
                 if !key.isEmpty { settings.setQwenAPIKey(key) }
@@ -238,7 +223,7 @@ struct VoiceAssistantSettingsView: View {
                 qwenKey = ""
                 revision += 1
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(SettingsPillButtonStyle())
             .disabled(!QwenRealtimeWire.isValidWorkspace(workspace) ||
                       (key.isEmpty && (!hasKey || workspace != settings.qwenWorkspace)))
             if hasKey || !settings.qwenWorkspace.isEmpty {
@@ -250,9 +235,10 @@ struct VoiceAssistantSettingsView: View {
                     qwenKey = ""
                     revision += 1
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(SettingsPillButtonStyle())
             }
         }
+        .padding(.vertical, 6)
     }
 
     private var addKeyLink: some View {
@@ -285,56 +271,39 @@ struct VoiceAssistantSettingsView: View {
 
     private func modelAndVoiceSection(_ provider: LiveProvider) -> some View {
         Section {
+            let _ = revision // The saved model and voice aren't observed.
             if provider != .hosted {
-                Picker(selection: Binding(
-                    get: { _ = revision; return settings.model(for: provider) },
-                    set: { model in
+                SettingsMenu(
+                    title: "Model", systemImage: "brain", value: settings.model(for: provider),
+                    selection: Binding(get: { settings.model(for: provider) }, set: { model in
                         guard model != settings.model(for: provider) else { return }
                         preview.stop()
                         if assistant.isBusy { assistant.dismiss() }
                         settings.setModel(model, for: provider)
                         revision += 1
-                    }
-                )) {
+                    })
+                ) {
                     ForEach(provider.models, id: \.self) { model in
                         Text(verbatim: model).tag(model)
                     }
-                } label: {
-                    Label {
-                        Text("Model")
-                    } icon: {
-                        Image(systemName: "brain")
-                            .foregroundStyle(AppColors.calorie)
-                    }
                 }
-                .pickerStyle(.menu)
-                .tint(.secondary)
                 .accessibilityIdentifier("settings.voiceAssistant.model")
             }
 
-            Picker(selection: Binding(
-                get: { _ = revision; return settings.voice(for: provider) },
-                set: { voice in
+            SettingsMenu(
+                title: "Speaking Voice", systemImage: "speaker.wave.2", value: voiceName(settings.voice(for: provider)),
+                selection: Binding(get: { settings.voice(for: provider) }, set: { voice in
                     guard voice != settings.voice(for: provider) else { return }
                     preview.stop()
                     if assistant.isBusy { assistant.dismiss() }
                     settings.setVoice(voice, for: provider)
                     revision += 1
-                }
-            )) {
+                })
+            ) {
                 ForEach(provider.voices, id: \.self) { voice in
-                    Text(verbatim: voice.prefix(1).uppercased() + voice.dropFirst()).tag(voice)
-                }
-            } label: {
-                Label {
-                    Text("Speaking Voice")
-                } icon: {
-                    Image(systemName: "speaker.wave.2")
-                        .foregroundStyle(AppColors.calorie)
+                    Text(verbatim: voiceName(voice)).tag(voice)
                 }
             }
-            .pickerStyle(.menu)
-            .tint(.secondary)
             .accessibilityIdentifier("settings.voiceAssistant.voice")
 
             languagePicker
@@ -352,11 +321,13 @@ struct VoiceAssistantSettingsView: View {
                 Label {
                     Text(preview.isRunning ? String(localized: "Stop Preview") : String(localized: "Preview Voice"))
                 } icon: {
-                    Image(systemName: preview.isRunning ? "stop.circle" : "play.circle")
+                    Image(systemName: preview.isRunning ? "stop.fill" : "play.fill")
                 }
+                .labelStyle(.titleAndIcon)
             }
+            .buttonStyle(AppSecondaryButtonStyle())
+            .padding(.vertical, 6)
             .disabled(!preview.isRunning && (route != .ready(provider) || assistant.isBusy))
-            .tint(AppColors.calorie)
             .accessibilityIdentifier("settings.voiceAssistant.preview")
 
             if preview.phase == .preparing {
@@ -365,8 +336,8 @@ struct VoiceAssistantSettingsView: View {
                     .accessibilityIdentifier("settings.voiceAssistant.preview.preparing")
             }
             if let error = preview.errorMessage {
-                Text(error)
-                    .foregroundStyle(.red)
+                SettingsNotice(text: Text(error), color: .red)
+                    .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("settings.voiceAssistant.preview.error")
             }
             if assistant.isBusy {
@@ -388,30 +359,32 @@ struct VoiceAssistantSettingsView: View {
 
     // MARK: Language
 
+    private func voiceName(_ voice: String) -> String { voice.prefix(1).uppercased() + voice.dropFirst() }
+
+    private var languageName: String {
+        switch language {
+        case .app: String(localized: "App Language")
+        case .automatic: String(localized: "Automatic")
+        case .specific(let code): VoiceAssistantLanguage.displayName(for: code)
+        }
+    }
+
     @ViewBuilder private var languagePicker: some View {
-            Picker(selection: $language) {
-                Text("App Language").tag(VoiceAssistantLanguage.app)
-                Text("Automatic").tag(VoiceAssistantLanguage.automatic)
-                ForEach(VoiceAssistantLanguage.choices, id: \.self) { code in
-                    Text(verbatim: VoiceAssistantLanguage.displayName(for: code)).tag(VoiceAssistantLanguage.specific(code))
-                }
-            } label: {
-                Label {
-                    Text("Response Language")
-                } icon: {
-                    Image(systemName: "globe")
-                        .foregroundStyle(AppColors.calorie)
-                }
+        SettingsMenu(title: "Response Language", systemImage: "globe", value: languageName, selection: $language) {
+            Text("App Language").tag(VoiceAssistantLanguage.app)
+            Text("Automatic").tag(VoiceAssistantLanguage.automatic)
+            ForEach(VoiceAssistantLanguage.choices, id: \.self) { code in
+                Text(verbatim: VoiceAssistantLanguage.displayName(for: code)).tag(VoiceAssistantLanguage.specific(code))
             }
-            .pickerStyle(.menu)
-            .tint(.secondary)
-            .onChange(of: language) { _, newValue in
-                preview.stop()
-                settings.language = newValue
-            }
+        }
+        .onChange(of: language) { _, newValue in
+            preview.stop()
+            settings.language = newValue
+        }
         if language == .automatic {
             Text("Automatic answers in the language you speak.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .settingsDetail()
+                .listRowSeparator(.hidden, edges: .top)
         }
     }
 
@@ -420,21 +393,24 @@ struct VoiceAssistantSettingsView: View {
     private var behaviorSection: some View {
         Section {
             if configuredProvider == .gemini || configuredProvider == .hosted {
-                Toggle(isOn: $geminiBargeIn) {
-                    Label {
-                        Text("Interrupt when I speak", tableName: "GeminiVoice")
-                    } icon: {
-                        Image(systemName: "waveform").foregroundStyle(AppColors.calorie)
+                VStack(alignment: .leading, spacing: 4) {
+                    Toggle(isOn: $geminiBargeIn) {
+                        Label {
+                            Text("Interrupt when I speak", tableName: "GeminiVoice")
+                        } icon: {
+                            Image(systemName: "waveform").foregroundStyle(AppColors.calorie)
+                        }
                     }
+                    .tint(AppColors.calorie)
+                    .accessibilityIdentifier("settings.voiceAssistant.geminiBargeIn")
+                    .onChange(of: geminiBargeIn) { _, enabled in
+                        if assistant.isBusy { assistant.dismiss() }
+                        settings.geminiBargeIn = enabled
+                    }
+                    Text("Turn this off if background noise cuts off replies. Wait for the reply to finish before speaking.", tableName: "GeminiVoice")
+                        .settingsDetail()
                 }
-                .tint(AppColors.calorie)
-                .accessibilityIdentifier("settings.voiceAssistant.geminiBargeIn")
-                .onChange(of: geminiBargeIn) { _, enabled in
-                    if assistant.isBusy { assistant.dismiss() }
-                    settings.geminiBargeIn = enabled
-                }
-                Text("Turn this off if background noise cuts off replies. Wait for the reply to finish before speaking.", tableName: "GeminiVoice")
-                    .font(.footnote).foregroundStyle(.secondary)
+                .padding(.vertical, 4)
             }
             toggleRow(
                 title: "Auto-capture Photos",
@@ -467,7 +443,7 @@ struct VoiceAssistantSettingsView: View {
     }
 
     private func toggleRow(title: LocalizedStringKey, detail: LocalizedStringKey, systemImage: String, isOn: Binding<Bool>, identifier: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Label {
                     Text(title)
@@ -482,11 +458,9 @@ struct VoiceAssistantSettingsView: View {
                     .accessibilityIdentifier(identifier)
             }
             Text(detail)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .padding(.leading, 32)
-                .fixedSize(horizontal: false, vertical: true)
+                .settingsDetail()
         }
+        .padding(.vertical, 4)
     }
 
     // MARK: Hosted minutes
@@ -496,6 +470,8 @@ struct VoiceAssistantSettingsView: View {
             if let voiceQuota {
                 LabeledContent {
                     Text("\(voiceQuota.planSecondsLeft / 60) of \(voiceQuota.secondsLimit / 60) min")
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Color.primary)
                 } label: {
                     Label {
                         Text("Plan Minutes Left")
@@ -506,6 +482,8 @@ struct VoiceAssistantSettingsView: View {
                 }
                 LabeledContent {
                     Text("\(voiceQuota.creditBank) (≈ \(voiceQuota.creditSeconds / 60) min)")
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Color.primary)
                 } label: {
                     Label {
                         Text("Credits")

@@ -47,8 +47,6 @@ struct AllergenSensitivitiesDetailView: View {
                         }
                     }
                 }
-            } header: {
-                Text("Sensitivities")
             } footer: {
                 Text("Used for local label checks. Swipe left to delete. Changes save automatically. Results never indicate that a food is safe.")
             }
@@ -68,18 +66,22 @@ struct AllergenSensitivitiesDetailView: View {
             .listRowBackground(AppColors.appCard)
 
             Section {
-                TextField("Type an allergen", text: $value)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.done)
-                    .onSubmit { addCurrentValue() }
+                Label {
+                    TextField("Type an allergen", text: $value)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.done)
+                        .onSubmit { addCurrentValue() }
+                } icon: {
+                    Image(systemName: "plus")
+                        .foregroundStyle(AppColors.calorie)
+                }
             } footer: {
                 Text("Press Return to add.")
             }
             .listRowBackground(AppColors.appCard)
         }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
+        .settingsList()
         .navigationTitle("Allergen sensitivities")
         .navigationBarTitleDisplayMode(.inline)
         .overlay {
@@ -88,7 +90,7 @@ struct AllergenSensitivitiesDetailView: View {
                     Color.black.opacity(0.28).ignoresSafeArea()
                     ProgressView("Reading lab report…")
                         .padding(20)
-                        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
                 }
             }
         }
@@ -319,8 +321,7 @@ private struct LabReportAllergenConfirmationSheet: View {
                 }
                 .listRowBackground(AppColors.appCard)
             }
-            .scrollContentBackground(.hidden)
-            .background(AppColors.appBackground)
+            .settingsList()
             .navigationTitle("Confirm allergens")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

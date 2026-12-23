@@ -12,34 +12,27 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicNone
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -54,22 +47,27 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.apoorvdarshan.calorietracker.services.ai.AiError
-import com.apoorvdarshan.calorietracker.services.speech.SttApiError
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
+import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.services.speech.AudioRecorder
 import com.apoorvdarshan.calorietracker.services.speech.NativeSpeechRecognizer
+import com.apoorvdarshan.calorietracker.services.speech.SttApiError
 import com.apoorvdarshan.calorietracker.services.speech.SttEvent
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -78,7 +76,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 private enum class NativeRecognitionMode {
     OFFLINE_LANGUAGE,
@@ -313,7 +310,7 @@ fun VoiceInputSheet(
         onDismissRequest = ::dismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = MaterialTheme.colorScheme.background
     ) {
         Column(
             Modifier
@@ -333,13 +330,13 @@ fun VoiceInputSheet(
                     Icons.Filled.GraphicEq,
                     contentDescription = null,
                     tint = AppColors.Calorie,
-                    modifier = Modifier.size(13.dp)
+                    modifier = Modifier.size(15.dp)
                 )
                 Spacer(Modifier.size(6.dp))
                 Text(
                     stringResource(provider.displayNameRes),
                     color = AppColors.Calorie,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
                 )
             }
@@ -354,9 +351,9 @@ fun VoiceInputSheet(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = 100.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-                    .padding(horizontal = 14.dp, vertical = 12.dp)
+                    .clip(SheetFieldShape)
+                    .background(sheetFill)
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
             ) {
                 when {
                     phase == VoicePhase.TRANSCRIBING -> {
@@ -370,34 +367,40 @@ fun VoiceInputSheet(
                             Text(
                                 stringResource(R.string.voice_transcribing_format, stringResource(provider.displayNameRes)),
                                 fontSize = 13.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                color = sheetGrey
                             )
                         }
                     }
                     transcript.isNotEmpty() -> {
                         // Editable in REVIEW phase, read-only otherwise (live partial).
                         if (phase == VoicePhase.REVIEWING) {
-                            OutlinedTextField(
+                            BasicTextField(
                                 value = transcript,
                                 onValueChange = { transcript = it },
-                                modifier = Modifier.fillMaxWidth()
+                                textStyle = TextStyle(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontSize = 16.sp,
+                                    lineHeight = 22.sp
+                                ),
+                                cursorBrush = SolidColor(AppColors.Calorie),
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp)
                             )
                         } else {
-                            Text(transcript, fontSize = 16.sp)
+                            Text(transcript, fontSize = 16.sp, lineHeight = 22.sp)
                         }
                     }
                     hasPendingAudio && phase != VoicePhase.RECORDING -> {
                         Text(
                             stringResource(R.string.voice_recording_saved),
                             fontSize = 16.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            color = sheetGrey
                         )
                     }
                     else -> {
                         Text(
                             if (phase == VoicePhase.RECORDING) stringResource(R.string.voice_listening) else stringResource(R.string.voice_tap_to_start),
                             fontSize = 16.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                            color = sheetGrey
                         )
                     }
                 }
@@ -450,11 +453,12 @@ fun VoiceInputSheet(
             val canTranscribe = hasPendingAudio && phase != VoicePhase.RECORDING
             val canAnalyze = (transcript.isNotBlank() || canTranscribe) && phase != VoicePhase.TRANSCRIBING
             Spacer(Modifier.height(20.dp))
-            Button(
+            AppPrimaryButton(
+                text = stringResource(if (canTranscribe) R.string.voice_transcribe else R.string.action_analyze),
                 onClick = {
                     if (canTranscribe) {
                         transcribeRecording()
-                        return@Button
+                        return@AppPrimaryButton
                     }
                     if (provider == SpeechProvider.NATIVE && phase == VoicePhase.RECORDING) {
                         nativeJob?.cancel()
@@ -465,28 +469,16 @@ fun VoiceInputSheet(
                         onSubmit(transcript.trim())
                     }
                 },
-                enabled = canAnalyze,
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.Calorie),
-                shape = RoundedCornerShape(20.dp),
-                modifier = Modifier.fillMaxWidth().height(52.dp)
-            ) {
-                Text(
-                    stringResource(if (canTranscribe) R.string.voice_transcribe else R.string.action_analyze),
-                    color = Color.White,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 16.sp
-                )
-            }
+                enabled = canAnalyze
+            )
 
             error?.let {
                 Spacer(Modifier.height(10.dp))
-                Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall)
             }
 
             Spacer(Modifier.height(4.dp))
-            TextButton(onClick = ::dismiss, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.action_cancel), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
-            }
+            SheetCancelButton(::dismiss, Modifier.fillMaxWidth())
         }
     }
 }
@@ -510,16 +502,12 @@ private fun MicButton(phase: VoicePhase, onToggle: () -> Unit) {
         animationSpec = tween(200),
         label = "micScale"
     )
-    val bgBrush = if (recording)
-        Brush.linearGradient(listOf(Color(0xFFFF3B30), Color(0xFFFF6B60))) // iOS red.fill
-    else
-        Brush.linearGradient(listOf(AppColors.CalorieStart, AppColors.CalorieEnd))
     val interactionSource = remember { MutableInteractionSource() }
     Box(
         Modifier
             .size((80 * scale).dp)
             .clip(CircleShape)
-            .background(bgBrush)
+            .background(if (recording) Color(0xFFFF3B30) else AppColors.Calorie)
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -530,7 +518,7 @@ private fun MicButton(phase: VoicePhase, onToggle: () -> Unit) {
         Icon(
             imageVector = if (recording) Icons.Filled.Mic else Icons.Filled.MicNone,
             contentDescription = if (recording) stringResource(R.string.voice_stop) else stringResource(R.string.voice_record),
-            tint = Color.White,
+            tint = if (recording) Color.White else AppColors.OnCalorie,
             modifier = Modifier.size(32.dp)
         )
     }

@@ -33,8 +33,6 @@ struct ChatView: View {
     @State private var voicePressStart: Date?
     @State private var voicePulse = false
     @FocusState private var isInputFocused: Bool
-    @ScaledMetric(relativeTo: .title2) private var coachHeroSize = 92.0
-    @ScaledMetric(relativeTo: .title2) private var coachHeroIconSize = 38.0
     @ScaledMetric(relativeTo: .body) private var composerControlSize = 40.0
 
     private var userProfile: UserProfile { profileStore.profile }
@@ -143,48 +141,26 @@ struct ChatView: View {
 
     private var emptyState: some View {
         ScrollView {
-            VStack(spacing: 0) {
-                Spacer()
-                    .frame(height: 54)
-                ZStack {
-                    Circle()
-                        .fill(.ultraThinMaterial)
-                        .frame(width: coachHeroSize, height: coachHeroSize)
-                        .overlay(
-                            Circle().stroke(
-                                LinearGradient(
-                                    colors: [Color.white.opacity(0.35), Color.white.opacity(0.05)],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                ),
-                                lineWidth: 0.8
-                            )
-                        )
-                    Image(systemName: "bubble.left.and.bubble.right.fill")
-                        .font(.system(size: coachHeroIconSize, weight: .medium))
-                        .foregroundStyle(
-                            LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-                        )
+            VStack(spacing: AppLayout.sectionSpacing) {
+                VStack(spacing: 14) {
+                    AppIconTile("bubble.left.and.bubble.right.fill", size: 56)
+                    VStack(spacing: 6) {
+                        Text("Ask your Coach")
+                            .font(.system(.title2, design: .rounded, weight: .bold))
+                        Text("Your coach can see your nutrition, goals, and workout diary. Ask about food, progress, recovery, or your training plan.")
+                            .font(.system(.subheadline, design: .rounded))
+                            .foregroundStyle(.secondary)
+                    }
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 16)
+                    .accessibilityElement(children: .combine)
                 }
-                .accessibilityHidden(true)
-                .padding(.bottom, 18)
-                VStack(spacing: 8) {
-                    Text("Ask your Coach")
-                        .font(.system(.title2, design: .rounded, weight: .semibold))
-                    Text("Your coach can see your nutrition, goals, and workout diary. Ask about food, progress, recovery, or your training plan.")
-                        .font(.system(.subheadline, design: .rounded))
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .lineSpacing(2)
-                        .padding(.horizontal, 24)
-                }
-                .accessibilityElement(children: .combine)
 
-                emptyPromptGrid
-                    .padding(.top, 26)
-                Spacer(minLength: 24)
+                emptyPrompts
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, AppLayout.sideMargin)
+            .padding(.top, 48)
+            .padding(.bottom, AppLayout.sectionSpacing)
         }
         .scrollDismissesKeyboard(.interactively)
         .scrollIndicators(.hidden)
@@ -205,42 +181,24 @@ struct ChatView: View {
                     if isSending {
                         HStack(alignment: .top, spacing: 8) {
                             CoachAssistantBadge()
-
                             TypingIndicator()
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 12)
-                                .background(.ultraThinMaterial, in: UnevenRoundedRectangle(
-                                    cornerRadii: .init(topLeading: 8, bottomLeading: 18, bottomTrailing: 18, topTrailing: 18),
-                                    style: .continuous
-                                ))
-                                .overlay(
-                                    UnevenRoundedRectangle(
-                                        cornerRadii: .init(topLeading: 8, bottomLeading: 18, bottomTrailing: 18, topTrailing: 18),
-                                        style: .continuous
-                                    )
-                                        .stroke(Color.white.opacity(0.15), lineWidth: 0.5)
-                                )
-                            Spacer(minLength: 48)
+                                .padding(.horizontal, 16)
+                                .frame(minHeight: 44)
+                                .background(AppColors.appCard, in: CoachBubbleShape.shape(isUser: false))
+                            Spacer(minLength: 0)
                         }
                         .padding(.horizontal)
                         .id("typing")
                     }
                     if let err = errorMessage {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Image(systemName: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.red)
                                 .accessibilityHidden(true)
                             Text(err)
                         }
-                        .font(.system(.caption, design: .rounded, weight: .medium))
-                        .foregroundStyle(.red)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .stroke(Color.red.opacity(0.25), lineWidth: 0.6)
-                        )
+                        .font(.system(.footnote, design: .rounded, weight: .medium))
+                        .appCard(padding: 14)
                         .padding(.horizontal)
                     }
                 }
@@ -311,92 +269,52 @@ struct ChatView: View {
         return values
     }
 
-    private var emptyPromptGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-            ForEach(Array(suggestedPrompts.prefix(4)), id: \.self) { prompt in
+    private var emptyPrompts: some View {
+        let prompts = Array(suggestedPrompts.prefix(4))
+        return VStack(spacing: 0) {
+            ForEach(prompts, id: \.self) { prompt in
                 Button {
                     draft = LocalizedDisplayText.text(prompt)
                     send()
                 } label: {
-                    HStack(alignment: .top, spacing: 9) {
-                        Image(systemName: "arrow.up.right")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(AppColors.calorie)
-                            .padding(.top, 2)
-                            .accessibilityHidden(true)
+                    HStack(spacing: 12) {
                         Text(LocalizedDisplayText.text(prompt))
-                            .font(.system(.footnote, design: .rounded, weight: .medium))
-                            .foregroundStyle(.primary)
+                            .font(.system(.body, design: .rounded, weight: .medium))
                             .multilineTextAlignment(.leading)
-                            .lineLimit(3)
-                        Spacer(minLength: 0)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Image(systemName: "arrow.up.right")
+                            .font(.system(.footnote, weight: .semibold))
+                            .foregroundStyle(AppColors.calorie)
+                            .accessibilityHidden(true)
                     }
-                    .padding(12)
-                    .frame(maxWidth: .infinity, minHeight: 70, alignment: .topLeading)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(AppColors.calorie.opacity(0.045))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .stroke(AppColors.calorie.opacity(0.18), lineWidth: 0.6)
-                    )
+                    .padding(.vertical, 8)
+                    .frame(minHeight: 52)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .disabled(isSending)
+                if prompt != prompts.last { Divider() }
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.vertical, 4)
+        .padding(.horizontal, AppLayout.cardPadding)
+        .appCard(padding: 0)
     }
 
     /// Context-aware suggested prompts — pick a different set based on goal to keep them relevant.
     private var promptChips: some View {
-
-        return ScrollView(.horizontal, showsIndicators: false) {
+        ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 32, height: 44)
-                    .background(AppColors.calorie.opacity(0.08), in: Circle())
-                    .accessibilityHidden(true)
-
                 ForEach(suggestedPrompts, id: \.self) { chip in
-                    Button {
+                    AppChip(title: LocalizedDisplayText.text(chip), isSelected: false) {
                         draft = chip
                         send()
-                    } label: {
-                        Text(LocalizedDisplayText.text(chip))
-                            .font(.system(.footnote, design: .rounded, weight: .medium))
-                            .padding(.horizontal, 14)
-                            .frame(minHeight: 44)
-                            .foregroundStyle(AppColors.calorie)
-                            .background(
-                                Capsule().fill(.ultraThinMaterial)
-                            )
-                            .overlay(
-                                Capsule()
-                                    .fill(AppColors.calorie.opacity(0.10))
-                            )
-                            .overlay(
-                                Capsule()
-                                    .stroke(
-                                        LinearGradient(
-                                            colors: [AppColors.calorie.opacity(0.35), AppColors.calorie.opacity(0.10)],
-                                            startPoint: .topLeading,
-                                            endPoint: .bottomTrailing
-                                        ),
-                                        lineWidth: 0.6
-                                    )
-                            )
                     }
-                    .buttonStyle(.plain)
                     .disabled(isSending)
                 }
             }
-            .padding(.horizontal)
-            .padding(.vertical, 6)
+            .padding(.horizontal, AppLayout.sideMargin)
+            .padding(.top, 4)
         }
     }
 
@@ -419,60 +337,53 @@ struct ChatView: View {
     }
 
     private func attachmentPreview(_ image: UIImage) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 12) {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
-                .frame(width: 62, height: 62)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(Color.white.opacity(0.18), lineWidth: 0.6)
-                )
+                .frame(width: 56, height: 56)
+                .clipShape(RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("Image attached")
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
                 Text("Send with your Coach message")
-                    .font(.system(.caption, design: .rounded))
+                    .font(.system(.footnote, design: .rounded))
                     .foregroundStyle(.secondary)
             }
 
-            Spacer()
+            Spacer(minLength: 0)
 
             Button {
                 attachedImage = nil
             } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(.secondary)
-                    .frame(width: 36, height: 36)
-                    .background(.ultraThinMaterial, in: Circle())
+                    .frame(width: 32, height: 32)
+                    .background(Color.primary.opacity(0.06), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(Text("Remove photo"))
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 9)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(AppColors.calorie.opacity(0.18), lineWidth: 0.7)
-        )
-        .padding(.horizontal, 12)
+        .appCard(padding: 12)
+        .padding(.horizontal, AppLayout.sideMargin)
     }
 
     private var inputBar: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 4) {
             // Left region: attach + text field, or the live recording indicator.
             Group {
                 if voice.phase == .idle {
-                    HStack(spacing: 8) {
+                    HStack(spacing: 4) {
                         attachMenu
                         TextField("Ask Coach…", text: $draft, axis: .vertical)
                             .accessibilityIdentifier("coach.input")
                             .font(.system(.body, design: .rounded))
                             .lineLimit(1...5)
-                            .padding(.horizontal, 8)
+                            .padding(.horizontal, 6)
                             .padding(.vertical, 12)
                             .focused($isInputFocused)
                     }
@@ -485,22 +396,23 @@ struct ChatView: View {
             // Trailing control (kept as the stable last child).
             trailingControl
         }
-        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(.ultraThinMaterial))
-        .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(
-                    LinearGradient(
-                        colors: [Color.white.opacity(0.25), Color.white.opacity(0.05)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 0.8
-                )
-        )
-        .shadow(color: Color.black.opacity(0.18), radius: 14, x: 0, y: 6)
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 4)
+        .padding(.vertical, 2)
+        .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 25, style: .continuous))
+        .padding(.horizontal, AppLayout.sideMargin)
         .padding(.bottom, 10)
         .padding(.top, 4)
+    }
+
+    /// The round controls of the message bar: one size and shape, in a target of at least 44 pt.
+    private func composerIcon(_ systemImage: String, tint: Color, fill: Color) -> some View {
+        Image(systemName: systemImage)
+            .font(.system(size: composerControlSize * 0.4, weight: .bold))
+            .foregroundStyle(tint)
+            .frame(width: composerControlSize, height: composerControlSize)
+            .background(fill, in: Circle())
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Circle())
     }
 
     private var attachMenu: some View {
@@ -508,34 +420,30 @@ struct ChatView: View {
             Button { openCamera() } label: { Label("Camera", systemImage: "camera.fill") }
             Button { showPhotoPicker = true } label: { Label("Photo Library", systemImage: "photo.on.rectangle") }
         } label: {
-            Image(systemName: attachedImage == nil ? "plus.circle.fill" : "photo.fill")
-                .font(.system(size: 24, weight: .semibold))
-                .foregroundStyle(AppColors.calorie)
-                .frame(width: composerControlSize, height: composerControlSize)
+            composerIcon(
+                attachedImage == nil ? "plus" : "photo.fill",
+                tint: AppColors.calorie,
+                fill: AppColors.calorie.opacity(0.14)
+            )
         }
         .disabled(isSending)
-        .padding(.leading, 6)
     }
 
     @ViewBuilder private var trailingControl: some View {
         switch voice.phase {
         case .locked:
-            HStack(spacing: 8) {
+            HStack(spacing: 4) {
                 voiceCancelButton
                 voiceSendButton
             }
-            .padding(.trailing, 5)
         case .transcribing:
             ProgressView()
                 .frame(width: composerControlSize, height: composerControlSize)
-                .padding(.trailing, 5)
         case .idle where canSend:
             sendButton
-                .padding(.trailing, 5)
                 .animation(.easeInOut(duration: 0.15), value: canSend)
         default: // idle-empty or holding — keep the mic mounted through the press
             micButton
-                .padding(.trailing, 5)
         }
     }
 
@@ -543,37 +451,22 @@ struct ChatView: View {
         Button {
             send()
         } label: {
-            Image(systemName: "arrow.up")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: composerControlSize, height: composerControlSize)
-                .background(
-                    canSend
-                        ? AnyShapeStyle(LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing))
-                        : AnyShapeStyle(Color.secondary.opacity(0.35)),
-                    in: Circle()
-                )
-                .overlay(Circle().stroke(Color.white.opacity(canSend ? 0.25 : 0.10), lineWidth: 0.6))
-                .shadow(color: canSend ? AppColors.calorie.opacity(0.35) : .clear, radius: 8, x: 0, y: 4)
+            composerIcon("arrow.up", tint: AppColors.onCalorie, fill: AppColors.calorie)
         }
         .disabled(!canSend)
     }
 
     private var micButton: some View {
         let holding = voice.phase == .holding
-        return Image(systemName: "mic.fill")
-            .font(.system(size: 16, weight: .bold))
-            .foregroundStyle(holding ? .white : AppColors.calorie)
-            .frame(width: composerControlSize, height: composerControlSize)
-            .background(
-                holding ? AnyShapeStyle(Color.red) : AnyShapeStyle(AppColors.calorie.opacity(0.14)),
-                in: Circle()
-            )
-            .scaleEffect(holding ? 1.25 : 1.0)
-            .animation(.easeInOut(duration: 0.15), value: holding)
-            .contentShape(Circle())
-            .gesture(micGesture)
-            .id("coachMic")
+        return composerIcon(
+            "mic.fill",
+            tint: holding ? .white : AppColors.calorie,
+            fill: holding ? .red : AppColors.calorie.opacity(0.14)
+        )
+        .scaleEffect(holding ? 1.25 : 1.0)
+        .animation(.easeInOut(duration: 0.15), value: holding)
+        .gesture(micGesture)
+        .id("coachMic")
     }
 
     private var micGesture: some Gesture {
@@ -603,15 +496,7 @@ struct ChatView: View {
         Button {
             voice.stopAndSend()
         } label: {
-            Image(systemName: "arrow.up")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: composerControlSize, height: composerControlSize)
-                .background(
-                    LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: Circle()
-                )
-                .shadow(color: AppColors.calorie.opacity(0.35), radius: 8, x: 0, y: 4)
+            composerIcon("arrow.up", tint: AppColors.onCalorie, fill: AppColors.calorie)
         }
     }
 
@@ -619,11 +504,7 @@ struct ChatView: View {
         Button {
             voice.cancel()
         } label: {
-            Image(systemName: "trash")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.red)
-                .frame(width: composerControlSize, height: composerControlSize)
-                .background(Color.secondary.opacity(0.14), in: Circle())
+            composerIcon("trash", tint: .red, fill: Color.primary.opacity(0.06))
         }
         .buttonStyle(.plain)
     }
@@ -655,7 +536,7 @@ struct ChatView: View {
                     .lineLimit(1)
             }
         }
-        .padding(.leading, 14)
+        .padding(.leading, 12)
         .padding(.vertical, 12)
     }
 
@@ -791,14 +672,14 @@ struct ChatView: View {
 // MARK: - Supporting views
 
 /// Lightweight Markdown renderer for assistant chat bubbles — handles the formatting the Coach
-/// actually emits: #/##/### headings, "- / * / 1." lists, ``` code fences ```, `inline code`,
+/// actually emits: #/##/### headings, "- / * / • / 1." lists, ``` code fences ```, `inline code`,
 /// **bold**, *italic*, and [links](url). Block layout is done here; inline styling uses
 /// AttributedString's inline-only markdown so no third-party dependency is needed.
 private struct MarkdownMessageText: View {
     let text: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             ForEach(MarkdownMessageBlockCache.blocks(for: text)) { block in
                 switch block.kind {
                 case .heading(let level):
@@ -806,7 +687,7 @@ private struct MarkdownMessageText: View {
                         .font(.system(headingStyle(level), design: .rounded, weight: .bold))
                 case .bullet:
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text("•").font(.system(.body, design: .rounded))
+                        Text("•").font(.system(.body, design: .rounded, weight: .bold)).foregroundStyle(.secondary)
                         Text(inline(block.text)).font(.system(.body, design: .rounded))
                     }
                 case .numbered(let number):
@@ -819,7 +700,7 @@ private struct MarkdownMessageText: View {
                         .font(.system(.callout, design: .monospaced))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(10)
-                        .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
                 case .paragraph:
                     Text(inline(block.text)).font(.system(.body, design: .rounded))
                 }
@@ -876,7 +757,7 @@ private struct MarkdownMessageText: View {
             if let level = headingLevel(trimmed) {
                 let content = String(trimmed.drop(while: { $0 == "#" })).trimmingCharacters(in: .whitespaces)
                 blocks.append(Block(id: "heading-\(blockIndex)", kind: .heading(level), text: content))
-            } else if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") || trimmed.hasPrefix("+ ") {
+            } else if ["- ", "* ", "+ ", "• "].contains(where: trimmed.hasPrefix) {
                 blocks.append(Block(id: "bullet-\(blockIndex)", kind: .bullet, text: String(trimmed.dropFirst(2)).trimmingCharacters(in: .whitespaces)))
             } else if let (number, rest) = numberedItem(trimmed) {
                 blocks.append(Block(id: "numbered-\(blockIndex)", kind: .numbered(number), text: rest))
@@ -923,23 +804,26 @@ private enum MarkdownMessageBlockCache {
     }
 }
 
+/// 18 corners like a card, with a tight one next to whoever is speaking.
+private enum CoachBubbleShape {
+    static func shape(isUser: Bool) -> UnevenRoundedRectangle {
+        let corner = AppLayout.cardCorner
+        return UnevenRoundedRectangle(
+            topLeadingRadius: isUser ? corner : 6,
+            bottomLeadingRadius: corner,
+            bottomTrailingRadius: corner,
+            topTrailingRadius: isUser ? 6 : corner,
+            style: .continuous
+        )
+    }
+}
+
 private struct MessageBubble: View {
     let message: ChatMessage
     var onAddProposal: (CoachExerciseProposal) -> Void = { _ in }
     var onDismissProposal: (CoachExerciseProposal) -> Void = { _ in }
 
     private var isUser: Bool { message.role == .user }
-    private var bubbleShape: UnevenRoundedRectangle {
-        UnevenRoundedRectangle(
-            cornerRadii: .init(
-                topLeading: isUser ? 20 : 8,
-                bottomLeading: 20,
-                bottomTrailing: 20,
-                topTrailing: isUser ? 8 : 20
-            ),
-            style: .continuous
-        )
-    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
@@ -964,11 +848,7 @@ private struct MessageBubble: View {
                 bubble
             }
 
-            if isUser {
-                // no trailing icon
-            } else {
-                Spacer(minLength: 48)
-            }
+            if !isUser { Spacer(minLength: 12) }
         }
         .padding(.horizontal)
     }
@@ -981,11 +861,7 @@ private struct MessageBubble: View {
                     .resizable()
                     .scaledToFill()
                     .frame(width: 196, height: 140)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .stroke(Color.white.opacity(isUser ? 0.25 : 0.12), lineWidth: 0.7)
-                    )
+                    .clipShape(RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
             }
 
             if isUser {
@@ -993,7 +869,7 @@ private struct MessageBubble: View {
                 Text(message.content)
                     .font(.system(.body, design: .rounded))
                     .textSelection(.enabled)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(AppColors.onCalorie)
             } else {
                 // Coach replies often use markdown — render it.
                 MarkdownMessageText(text: message.content)
@@ -1003,54 +879,8 @@ private struct MessageBubble: View {
         }
             .padding(.horizontal, 16)
             .padding(.vertical, 11)
-            .background(bubbleBackground)
-            .overlay(bubbleStroke)
-            .overlay(alignment: .top) {
-                if isUser { bubbleHighlight }
-            }
-            .clipShape(bubbleShape)
-            .shadow(color: isUser ? AppColors.calorie.opacity(0.18) : Color.black.opacity(0.08),
-                    radius: isUser ? 9 : 5, x: 0, y: isUser ? 5 : 3)
+            .background(isUser ? AppColors.calorie : AppColors.appCard, in: CoachBubbleShape.shape(isUser: isUser))
             .fixedSize(horizontal: false, vertical: true)
-    }
-
-    @ViewBuilder
-    private var bubbleBackground: some View {
-        if isUser {
-            LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-        } else {
-            ZStack {
-                bubbleShape
-                    .fill(.ultraThinMaterial)
-                bubbleShape
-                    .fill(AppColors.calorie.opacity(0.035))
-            }
-        }
-    }
-
-    private var bubbleStroke: some View {
-        bubbleShape
-            .stroke(
-                LinearGradient(
-                    colors: isUser
-                        ? [Color.white.opacity(0.45), Color.white.opacity(0.05)]
-                        : [Color.white.opacity(0.22), Color.white.opacity(0.04)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                ),
-                lineWidth: 0.7
-            )
-    }
-
-    /// Glassy top highlight on user bubbles — makes the gradient read as polished glass, not flat paint.
-    private var bubbleHighlight: some View {
-        LinearGradient(
-            colors: [Color.white.opacity(0.35), Color.white.opacity(0)],
-            startPoint: .top,
-            endPoint: .center
-        )
-        .blendMode(.plusLighter)
-        .allowsHitTesting(false)
     }
 }
 
@@ -1060,30 +890,32 @@ private struct CoachProposalCard: View {
     let proposal: CoachExerciseProposal
     let onAdd: () -> Void
     let onDismiss: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
-                Image(systemName: proposal.kind == .customExercise ? "plus.square.on.square" : "calendar.badge.plus")
-                    .accessibilityHidden(true)
-                Group {
-                    if proposal.kind == .customExercise {
-                        Text("New custom exercise", comment: "Title of a Coach chat card proposing a new custom exercise for the user's library.")
-                    } else {
-                        Text("Add to workout", comment: "Title of a Coach chat card proposing to add an exercise to the user's workout diary.")
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                AppIconTile(
+                    proposal.kind == .customExercise ? "plus.square.on.square" : "calendar.badge.plus",
+                    color: AppColors.energyBurn
+                )
+                VStack(alignment: .leading, spacing: 2) {
+                    Group {
+                        if proposal.kind == .customExercise {
+                            Text("New custom exercise", comment: "Title of a Coach chat card proposing a new custom exercise for the user's library.")
+                        } else {
+                            Text("Add to workout", comment: "Title of a Coach chat card proposing to add an exercise to the user's workout diary.")
+                        }
                     }
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    Text(verbatim: proposal.name)
+                        .font(.system(.headline, design: .rounded, weight: .bold))
                 }
-                .font(.system(.caption, design: .rounded, weight: .semibold))
             }
-            .foregroundStyle(AppColors.calorie)
-
-            Text(verbatim: proposal.name)
-                .font(.system(.headline, design: .rounded))
 
             VStack(alignment: .leading, spacing: 3) {
-                ForEach(detailLines, id: \.self) { line in
-                    Text(verbatim: line)
-                }
+                if !details.isEmpty { Text(verbatim: details.joined(separator: " · ")) }
                 if !proposal.instructions.isEmpty {
                     Text(verbatim: proposal.instructions.joined(separator: "\n"))
                         .lineLimit(4)
@@ -1094,48 +926,40 @@ private struct CoachProposalCard: View {
             .foregroundStyle(.secondary)
 
             outcome
-                .padding(.top, 4)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(AppColors.calorie.opacity(0.045))
-        )
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(AppColors.calorie.opacity(0.18), lineWidth: 0.6)
-        )
+        .appCard()
     }
 
     @ViewBuilder private var outcome: some View {
         switch proposal.status {
         case .pending:
-            HStack(spacing: 10) {
+            // Side by side; one above the other when the words get too large for half a card.
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+            layout {
                 Button(action: onAdd) {
-                    Text("Add").frame(maxWidth: .infinity)
+                    Text("Add")
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(AppColors.calorie)
+                .buttonStyle(AppPrimaryButtonStyle())
                 // VoiceOver hears which exercise each card's button acts on; Voice Control still
                 // answers to the visible word.
                 .accessibilityLabel(addAccessibilityLabel)
                 .accessibilityInputLabels([Text("Add"), addAccessibilityLabel])
 
                 Button(action: onDismiss) {
-                    Text(Self.dismissTitle).frame(maxWidth: .infinity)
+                    Text(Self.dismissTitle)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(AppSecondaryButtonStyle())
                 .accessibilityLabel(dismissAccessibilityLabel)
                 .accessibilityInputLabels([Text(Self.dismissTitle), dismissAccessibilityLabel])
             }
-            .controlSize(.large)
-            .font(.system(.subheadline, design: .rounded, weight: .semibold))
         case .added:
-            Label("Added", systemImage: "checkmark.circle.fill")
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                .foregroundStyle(.green)
+            Label {
+                Text("Added")
+            } icon: {
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            }
+            .font(.system(.subheadline, design: .rounded, weight: .semibold))
         case .dismissed:
             Label {
                 Text("Dismissed", comment: "Outcome shown on a Coach chat card after the user dismissed the proposed workout change.")
@@ -1176,7 +1000,7 @@ private struct CoachProposalCard: View {
         )
     }
 
-    private var detailLines: [String] {
+    private var details: [String] {
         var lines: [String] = []
         switch proposal.kind {
         case .customExercise:
@@ -1215,19 +1039,8 @@ private struct CoachProposalCard: View {
 
 private struct CoachAssistantBadge: View {
     var body: some View {
-        ZStack {
-            Circle()
-                .fill(.ultraThinMaterial)
-                .frame(width: 28, height: 28)
-                .overlay(Circle().stroke(Color.white.opacity(0.18), lineWidth: 0.5))
-            Image(systemName: "sparkles")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(
-                    LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-                )
-        }
-        .padding(.top, 8)
-        .accessibilityHidden(true)
+        AppIconTile("sparkles", size: 28)
+            .padding(.top, 8)
     }
 }
 
@@ -1237,17 +1050,16 @@ private struct TypingIndicator: View {
         HStack(spacing: 5) {
             ForEach(0..<3) { i in
                 Circle()
-                    .fill(
-                        LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing)
-                    )
+                    .fill(AppColors.calorie)
                     .frame(width: 7, height: 7)
                     .opacity(phase == i ? 1 : 0.3)
                     .scaleEffect(phase == i ? 1.15 : 1.0)
                     .animation(.easeInOut(duration: 0.35), value: phase)
             }
         }
-        .onAppear {
-            Timer.scheduledTimer(withTimeInterval: 0.35, repeats: true) { _ in
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(350))
                 phase = (phase + 1) % 3
             }
         }

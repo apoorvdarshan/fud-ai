@@ -267,7 +267,7 @@ private struct VoiceAssistantCompactView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Spacer(minLength: 0)
-            VoiceAssistantCardStack(controller: controller, maximumCards: 2)
+            VoiceAssistantCardStack(controller: controller, maximumCards: 2, floats: true)
                 .frame(maxWidth: 360, alignment: .leading)
             HStack(alignment: .bottom, spacing: 10) {
                 Button {
@@ -315,18 +315,19 @@ private struct VoiceAssistantCompactView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(.secondary)
-                    .frame(width: 28, height: 28)
-                    .background(.secondary.opacity(0.15), in: Circle())
+                    .frame(width: 30, height: 30)
+                    .background(Color.primary.opacity(0.08), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
             .accessibilityLabel(Text("End conversation"))
             .accessibilityIdentifier("voiceAssistant.compactEnd")
         }
-        .padding(.leading, 14)
-        .padding(.trailing, 8)
-        .padding(.vertical, 8)
-        .frame(minHeight: 44)
-        .background(.regularMaterial, in: Capsule())
-        .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
+        .padding(.leading, 16)
+        .padding(.trailing, 2)
+        .padding(.vertical, 2)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 }
 
@@ -347,11 +348,13 @@ private struct VoiceAssistantMascotBubble: View {
 private struct VoiceAssistantCardStack: View {
     let controller: VoiceAssistantController
     let maximumCards: Int
+    /// Over the app instead of the assistant's own dark page.
+    var floats = false
 
     var body: some View {
         VStack(spacing: 8) {
             ForEach(controller.cards.cards.suffix(maximumCards)) { card in
-                VoiceAssistantCardView(controller: controller, card: card)
+                VoiceAssistantCardView(controller: controller, card: card, floats: floats)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .voiceAssistantInteractive()
             }
@@ -363,9 +366,11 @@ private struct VoiceAssistantCardStack: View {
 private struct VoiceAssistantCardView: View {
     let controller: VoiceAssistantController
     let card: VoiceAssistantCard
+    let floats: Bool
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous)
         Group {
             switch card.content {
             case .draft(let draft):
@@ -380,8 +385,8 @@ private struct VoiceAssistantCardView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
+        // Glass keeps a floating card apart from the app's own cards behind it.
+        .background(floats ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(AppColors.appCard), in: shape)
     }
 
     private func draftCard(_ draft: VoiceAssistantCard.Draft) -> some View {
@@ -392,29 +397,28 @@ private struct VoiceAssistantCardView: View {
                         .resizable()
                         .scaledToFill()
                         .frame(width: 48, height: 48)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
                         .accessibilityHidden(true)
                 } else {
-                    Image(systemName: draft.isWorkout ? "figure.strengthtraining.traditional" : "fork.knife")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundStyle(AppColors.calorie)
-                        .frame(width: 48, height: 48)
-                        .background(AppColors.calorie.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .accessibilityHidden(true)
+                    AppIconTile(
+                        draft.isWorkout ? "figure.strengthtraining.traditional" : "fork.knife",
+                        color: draft.isWorkout ? AppColors.energyBurn : AppColors.food,
+                        size: 40
+                    )
                 }
                 VStack(alignment: .leading, spacing: 3) {
                     Text(draft.title)
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                        .font(.system(.headline, design: .rounded, weight: .bold))
                         .lineLimit(2)
                     ForEach(Array(draft.lines.prefix(4).enumerated()), id: \.offset) { _, line in
                         Text(line)
-                            .font(.system(.caption, design: .rounded))
+                            .font(.system(.footnote, design: .rounded))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
                     if draft.lines.count > 4 {
                         Text("+\(draft.lines.count - 4) more")
-                            .font(.system(.caption, design: .rounded))
+                            .font(.system(.footnote, design: .rounded))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -424,32 +428,29 @@ private struct VoiceAssistantCardView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     if let calories = draft.calories {
                         Text(draft.isWorkout ? String(localized: "≈ \(energyUnit.format(kcal: calories)) burned") : energyUnit.format(kcal: calories))
-                            .font(.system(.subheadline, design: .rounded, weight: .bold))
+                            .font(.system(.headline, design: .rounded, weight: .bold))
+                            .monospacedDigit()
                             .foregroundStyle(AppColors.calorie)
                     }
                     if let macros = draft.macros {
                         Text(macros)
-                            .font(.system(.caption2, design: .rounded, weight: .medium))
+                            .font(.system(.footnote, design: .rounded))
                             .foregroundStyle(.secondary)
                     }
                 }
                 Spacer()
                 if draft.isLogged {
-                    Label(draft.isWorkout ? String(localized: "Added") : String(localized: "Logged"), systemImage: "checkmark.circle.fill")
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        .foregroundStyle(AppColors.calorie)
-                } else {
-                    Button {
-                        controller.logDraft(draft.draftID)
-                    } label: {
-                        Text(draft.isWorkout ? LocalizedStringKey("Add") : LocalizedStringKey("Log This"))
-                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                            .padding(.horizontal, 18)
-                            .frame(minHeight: 36)
-                            .foregroundStyle(.white)
-                            .background(AppColors.calorie, in: Capsule())
+                    Label {
+                        Text(draft.isWorkout ? String(localized: "Added") : String(localized: "Logged"))
+                    } icon: {
+                        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                     }
-                    .buttonStyle(.plain)
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                } else {
+                    Button(draft.isWorkout ? LocalizedStringKey("Add") : LocalizedStringKey("Log This")) {
+                        controller.logDraft(draft.draftID)
+                    }
+                    .buttonStyle(VoiceCardButtonStyle(isMain: true))
                     .accessibilityIdentifier("voiceAssistant.card.log")
                 }
             }
@@ -469,26 +470,11 @@ private struct VoiceAssistantCardView: View {
                     .foregroundStyle(AppColors.calorie)
             }
             HStack(spacing: 10) {
-                Button {
-                    controller.cancelCard(card.id)
-                } label: {
-                    Text("Cancel")
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        .frame(maxWidth: .infinity, minHeight: 38)
-                        .background(.secondary.opacity(0.15), in: Capsule())
-                }
-                .buttonStyle(.plain)
+                Button("Cancel") { controller.cancelCard(card.id) }
+                    .buttonStyle(VoiceCardButtonStyle(fillsWidth: true))
                 .accessibilityIdentifier("voiceAssistant.card.cancel")
-                Button {
-                    controller.confirmCard(card.id)
-                } label: {
-                    Text("Confirm")
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 38)
-                        .background(AppColors.calorie, in: Capsule())
-                }
-                .buttonStyle(.plain)
+                Button("Confirm") { controller.confirmCard(card.id) }
+                    .buttonStyle(VoiceCardButtonStyle(isMain: true, fillsWidth: true))
                 .accessibilityIdentifier("voiceAssistant.card.confirm")
             }
         }
@@ -500,22 +486,15 @@ private struct VoiceAssistantCardView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundStyle(AppColors.calorie)
+                    .foregroundStyle(.green)
                     .accessibilityHidden(true)
                 Text(undo.text)
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
                     .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                Button {
-                    controller.undoCard(card.id)
-                } label: {
-                    Text("Undo")
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 34)
-                        .background(.secondary.opacity(0.15), in: Capsule())
-                }
-                .buttonStyle(.plain)
+                Button("Undo") { controller.undoCard(card.id) }
+                    .buttonStyle(VoiceCardButtonStyle())
                 .accessibilityIdentifier("voiceAssistant.card.undo")
             }
             ProgressView(timerInterval: Date.now...max(undo.expiresAt, Date.now.addingTimeInterval(0.1)), countsDown: true) {
@@ -533,7 +512,7 @@ private struct VoiceAssistantCardView: View {
     private func noticeCard(_ notice: VoiceAssistantCard.Notice) -> some View {
         HStack(alignment: .center, spacing: 10) {
             Image(systemName: "exclamationmark.circle.fill")
-                .foregroundStyle(AppColors.calorie)
+                .foregroundStyle(AppColors.warning)
                 .accessibilityHidden(true)
             Text(notice.text)
                 .font(.system(.subheadline, design: .rounded, weight: .medium))
@@ -557,11 +536,31 @@ private struct VoiceAssistantCardView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(.secondary)
-                    .frame(width: 28, height: 28)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .padding(-8)
             .accessibilityLabel(Text("Dismiss"))
         }
+    }
+}
+
+/// The buttons on a card, lower than a page's own.
+private struct VoiceCardButtonStyle: ButtonStyle {
+    var isMain = false
+    var fillsWidth = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous)
+        configuration.label
+            .font(.system(.subheadline, design: .rounded, weight: .semibold))
+            .foregroundStyle(isMain ? AppColors.onCalorie : Color.primary)
+            .padding(.horizontal, 18)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: 44)
+            .background(isMain ? AppColors.calorie : Color.primary.opacity(0.08), in: shape)
+            .contentShape(shape)
+            .opacity(configuration.isPressed ? 0.8 : 1)
     }
 }
 
@@ -637,18 +636,19 @@ private struct VoiceAssistantCameraPanel: View {
                             .foregroundStyle(.white)
                             .frame(width: 36, height: 36)
                             .background(.black.opacity(0.45), in: Circle())
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityLabel(Text("Close camera"))
                     .accessibilityIdentifier("voiceAssistant.camera.close")
                 }
                 Spacer()
             }
-            .padding(10)
+            .padding(6)
         }
         .aspectRatio(3 / 4, contentMode: .fit)
         .frame(maxHeight: 460)
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(AppColors.calorie.opacity(0.5), lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
     }
 }
 
@@ -659,6 +659,7 @@ private struct VoiceAssistantPanel<Content: View>: View {
     let controller: VoiceAssistantController
     let mascot: VoiceMascotProfile
     @ViewBuilder let content: Content
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ZStack {
@@ -666,16 +667,34 @@ private struct VoiceAssistantPanel<Content: View>: View {
                 .ignoresSafeArea()
                 .onTapGesture { controller.dismiss() }
                 .accessibilityHidden(true)
-            VStack(spacing: 18) {
-                VoiceMascotView(mode: .idle, profile: mascot)
-                    .frame(width: 96, height: 96)
-                content
+            // Large text scrolls instead of cutting the buttons' words.
+            ViewThatFits(in: .vertical) {
+                card
+                ScrollView { card }
             }
-            .padding(24)
             .frame(maxWidth: 420)
-            .background(AppColors.appBackground, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .background(AppColors.appBackground)
+            // Clipped, so scrolled text ends at the card's edge.
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            // A thin edge in dark mode, where the card is as black as the dimmed page behind it.
+            .overlay {
+                if colorScheme == .dark {
+                    RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.16))
+                }
+            }
             .padding(.horizontal, 20)
+            .padding(.vertical, 8)
         }
+    }
+
+    private var card: some View {
+        VStack(spacing: 18) {
+            VoiceMascotView(mode: .idle, profile: mascot)
+                .frame(width: 96, height: 96)
+            content
+        }
+        .padding([.horizontal, .top], 24)
+        .padding(.bottom, 14)
     }
 }
 
@@ -686,15 +705,26 @@ private struct VoiceAssistantPanelButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            Text(title)
-                .font(.system(.body, design: .rounded, weight: .semibold))
-                .foregroundStyle(prominent ? .white : AppColors.calorie)
-                .frame(maxWidth: .infinity, minHeight: 50)
-                .background(prominent ? AppColors.calorie : AppColors.calorie.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        Group {
+            if prominent {
+                Button(title, action: action).buttonStyle(AppPrimaryButtonStyle())
+            } else {
+                Button(title, action: action).buttonStyle(AppSecondaryButtonStyle())
+            }
         }
-        .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)
+    }
+}
+
+/// "Not Now" or "Close" under a panel's buttons.
+private struct VoiceAssistantPanelDismiss: View {
+    let title: String
+    let controller: VoiceAssistantController
+
+    var body: some View {
+        Button(title) { controller.dismiss() }
+            .buttonStyle(PopupQuietButtonStyle())
+            .padding(.top, -6)
     }
 }
 
@@ -735,13 +765,8 @@ private struct VoiceAssistantAccessContent: View {
                         controller.openAISettings()
                     }
                 }
-                Button(String(localized: "Not Now")) {
-                    controller.dismiss()
-                }
-                .font(.system(.body, design: .rounded, weight: .medium))
-                .foregroundStyle(.secondary)
-                .padding(.top, 2)
-                .accessibilityIdentifier("voiceAssistant.access.notNow")
+                VoiceAssistantPanelDismiss(title: String(localized: "Not Now"), controller: controller)
+                    .accessibilityIdentifier("voiceAssistant.access.notNow")
             }
         }
         .accessibilityElement(children: .contain)
@@ -785,11 +810,7 @@ private struct VoiceAssistantOutOfMinutesContent: View {
                 VoiceAssistantPanelButton(title: String(localized: "Add an API Key"), prominent: false, identifier: "voiceAssistant.minutes.addKey") {
                     controller.openAISettings()
                 }
-                Button(String(localized: "Not Now")) {
-                    controller.dismiss()
-                }
-                .font(.system(.body, design: .rounded, weight: .medium))
-                .foregroundStyle(.secondary)
+                VoiceAssistantPanelDismiss(title: String(localized: "Not Now"), controller: controller)
             }
         }
         .accessibilityElement(children: .contain)
@@ -824,11 +845,7 @@ private struct VoiceAssistantFailureContent: View {
                 case nil:
                     EmptyView()
                 }
-                Button(String(localized: "Close")) {
-                    controller.dismiss()
-                }
-                .font(.system(.body, design: .rounded, weight: .medium))
-                .foregroundStyle(.secondary)
+                VoiceAssistantPanelDismiss(title: String(localized: "Close"), controller: controller)
             }
         }
         .accessibilityElement(children: .contain)

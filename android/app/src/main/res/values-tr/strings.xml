@@ -48,7 +48,6 @@
     <string name="action_reset">Sıfırla</string>
     <string name="action_keep_going">Devam Et</string>
     <string name="action_send">Gönder</string>
-    <string name="action_pin">Sabitle</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -407,7 +406,6 @@
     <string name="home_sodium_format">Sodyum: %1$.1fmg</string>
     <string name="home_potassium_format">Potasyum: %1$.1fmg</string>
     <string name="home_cholesterol_format">Kolesterol: %1$.1fmg</string>
-    <string name="home_serving_format">Porsiyon: ~%1$dg</string>
     <string name="home_protein_value">Protein: %1$dg</string>
     <string name="home_carbs_value">Karbonhidrat: %1$dg</string>
     <string name="home_fat_value">Yağ: %1$dg</string>
@@ -431,9 +429,7 @@
     <string name="error_barcode_title">Bu barkod kullanılamadı</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Yiyecek Detayları</string>
     <string name="sheet_serving">Porsiyon</string>
-    <string name="sheet_nutrition">Beslenme</string>
     <string name="sheet_meal">Öğün</string>
     <string name="sheet_more_nutrition">Daha Fazla Besin Bilgisi</string>
     <string name="sheet_name">Ad</string>
@@ -1029,7 +1025,6 @@
     <string name="sheet_gender">Cinsiyet</string>
     <string name="sheet_activity_level">Aktivite seviyesi</string>
     <string name="sheet_goal">Hedef</string>
-    <string name="sheet_target_weight">Hedef kilo</string>
     <string name="sheet_weight">Kilo</string>
     <string name="sheet_birthday">Doğum Tarihi</string>
     <string name="sheet_appearance">Görünüm</string>
@@ -1049,7 +1044,6 @@
     <string name="sheet_selected_a11y">Seçildi</string>
     <string name="sheet_reset_to_auto">Otomatik Dengeye Sıfırla</string>
 
-    <string name="sheet_macros">Makrolar</string>
     <string name="sheet_macros_subtitle">En fazla 2 makroyu tam grama sabitleyin. Sabitlenmemiş olanlar kalan kalorilerden otomatik dengelenir.</string>
     <string name="sheet_macro_pinned">sabitlendi</string>
     <string name="sheet_macro_auto">otomatik</string>
@@ -1230,25 +1224,16 @@
     <string name="export_range">Aralık</string>
     <string name="export_format">Biçim</string>
     <string name="export_action">Dışa Aktar</string>
-    <string name="settings_other_nutrients">Diğer Besin Öğeleri</string>
     <string name="settings_other_nutrient_goals">Diğer Besin Hedefleri</string>
     <string name="settings_other_nutrients_note">Hedefler güncellenirken özel değerleriniz korunur. Yapay zekânın tekrar ayarlayabilmesi için besin öğesini varsayılan değerine döndürün.</string>
     <string name="settings_amino_acids_note">Açıkken Yapay Zeka yemek analizleri 9 temel amino asidi de tahmin eder. Değerler ölçüm değil, Yapay Zeka tahminidir.</string>
-    <string name="settings_reset_defaults">Varsayılanlara Sıfırla</string>
     <string name="copy_from">Şuradan Kopyala</string>
-    <string name="macro_protein_format">Protein: %1$s</string>
-    <string name="macro_carbs_format">Karbonhidrat: %1$s</string>
-    <string name="macro_fat_format">Yağ: %1$s</string>
     <string name="macro_abbrev_protein">P</string>
     <string name="macro_abbrev_carbs">K</string>
     <string name="macro_abbrev_fat">Y</string>
     <string name="home_meal_macro_summary_format">%1$dP · %2$dK · %3$dY</string>
     <string name="nutrient_fiber_format">Lif: %1$sg</string>
-    <string name="nutrient_sugar_format">Şeker: %1$sg</string>
-    <string name="nutrient_sat_fat_format">Doymuş yağ: %1$sg</string>
     <string name="nutrient_sodium_format">Sodyum: %1$smg</string>
-    <string name="nutrient_potassium_format">Potasyum: %1$smg</string>
-    <string name="nutrient_cholesterol_format">Kolesterol: %1$smg</string>
     <string name="label_date">Tarih</string>
     <string name="label_time">Saat</string>
     <string name="share_meal">Öğünü Paylaş</string>
@@ -1297,8 +1282,6 @@
         <item quantity="one">%1$d yiyeceği %2$s\'e kopyala</item>
         <item quantity="other">%1$d yiyeceği %2$s\'e kopyala</item>
     </plurals>
-    <string name="home_first_photo_saved">İlk fotoğraf kaydedildi</string>
-    <string name="home_take_second_shot">İkinci çekimi yapın</string>
     <string name="edit_reprocess_section">Yapay Zeka ile Yeniden İşle</string>
     <string name="edit_reprocess_hint">Bu kaydı geliştirmek için bir not ekleyin — örn. büyük kase, ekstra zeytinyağı — sonra Yeniden İşle\'ye dokunun</string>
     <string name="edit_reprocess">Yeniden İşle</string>
@@ -1308,8 +1291,6 @@
     <string name="edit_remove_from_favorites">Favorilerden Kaldır</string>
     <string name="edit_delete_food_log">Yiyecek Kaydını Sil</string>
     <string name="edit_reprocessing_failed">Yeniden işleme başarısız oldu</string>
-    <string name="section_date_time">Tarih ve Saat</string>
-    <string name="section_share">Paylaş</string>
     <string name="placeholder_hour">Saat</string>
     <string name="placeholder_minute">Dakika</string>
     <string name="nutrition_label_trans_fat">Trans Yağ</string>
@@ -1356,9 +1337,6 @@
     <string name="settings_reset_autobalance">Otomatik Dengeye Sıfırla</string>
     <string name="settings_pace_loss_format">%1$s/hafta kayıp</string>
     <string name="settings_pace_gain_format">%1$s/hafta kazanç</string>
-    <string name="settings_macro_pin_hint">En fazla 2 makroyu tam grama sabitleyin. Sabitlenmemiş olanlar kalan kalorilerden otomatik dengelenir.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (sabitlendi)</string>
-    <string name="settings_macro_auto_label_format">%1$s (otomatik)</string>
     <string name="vm_health_connect_needed">Health Connect Gerekli</string>
     <string name="vm_not_enough_energy">Yeterli Enerji Verisi Yok</string>
     <string name="vm_adaptive_on_message">Uyarlanabilir Hedefler açık. Fud AI, yeterli yiyecek ve kilo verisi olduğunda haftada bir kez kontrol edecek.</string>

@@ -11,10 +11,32 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material3.TextField
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppRow
+import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
+import com.apoorvdarshan.calorietracker.ui.components.GlassSegmentedControl
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.WorkoutTextException
 import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
+import com.apoorvdarshan.calorietracker.ui.components.stacksForLargeText
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.AppContainer
@@ -112,106 +134,133 @@ internal fun WorkoutTextSheet(
         if (analyzeOnOpen && !started && draft == null) { started = true; analyze() }
     }
 
-    ModalBottomSheet(onDismissRequest = dismiss, sheetState = sheetState) {
+    ModalBottomSheet(
+        onDismissRequest = dismiss,
+        sheetState = sheetState,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        containerColor = MaterialTheme.colorScheme.background
+    ) {
         Column(Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.workout_text_title), style = MaterialTheme.typography.headlineSmall)
+            .padding(horizontal = AppLayout.SideMargin).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppSectionTitle(stringResource(R.string.workout_text_title))
             if (draft == null && (question != null || followUps.isNotEmpty())) {
-                Text(description, style = MaterialTheme.typography.bodyMedium)
+                Text(description, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 followUps.forEach { Text(labels.term(it.answer), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 if (question != null) {
-                    Text(question.orEmpty(), style = MaterialTheme.typography.titleMedium)
+                    Text(question.orEmpty(), fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold)
                     options.chunked(2).forEach { row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             row.forEach { option ->
-                                OutlinedButton(onClick = { answer(option) }, enabled = !busy, modifier = Modifier.weight(1f)) { Text(labels.term(option)) }
+                                AppSecondaryButton(labels.term(option), onClick = { answer(option) }, enabled = !busy, modifier = Modifier.weight(1f))
                             }
                         }
                     }
-                    OutlinedTextField(value = reply, onValueChange = { reply = it.take(500) },
+                    TextField(shape = WorkoutFieldShape, colors = workoutFieldColors(), value = reply, onValueChange = { reply = it.take(500) },
                         label = { Text(stringResource(R.string.workout_text_answer)) }, enabled = !busy, modifier = Modifier.fillMaxWidth())
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { voiceReply = true }, enabled = !busy) { Text(stringResource(R.string.workout_text_voice_reply)) }
-                        Button(onClick = { answer(reply) }, enabled = !busy && reply.isNotBlank()) { Text(stringResource(R.string.action_continue)) }
-                    }
+                    AppPrimaryButton(stringResource(R.string.action_continue), onClick = { answer(reply) }, enabled = !busy && reply.isNotBlank())
+                    AppSecondaryButton(stringResource(R.string.workout_text_voice_reply), onClick = { voiceReply = true }, enabled = !busy, icon = Icons.Filled.Mic)
                 } else {
-                    Button(modifier = Modifier.fillMaxWidth(), onClick = { analyze() }, enabled = !busy) {
-                        Text(stringResource(if (busy) R.string.workout_text_preparing else if (error != null) R.string.workout_text_retry else R.string.workout_text_preview))
-                    }
+                    AppPrimaryButton(
+                        stringResource(if (busy) R.string.workout_text_preparing else if (error != null) R.string.workout_text_retry else R.string.workout_text_preview),
+                        onClick = { analyze() },
+                        enabled = !busy
+                    )
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
             } else if (draft == null) {
-                Text(stringResource(R.string.workout_text_intro))
-                OutlinedTextField(value = description, onValueChange = { description = it.take(4000); error = null; followUpsJson = "[]"; question = null },
+                Text(stringResource(R.string.workout_text_intro), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, lineHeight = 21.sp)
+                TextField(shape = WorkoutFieldShape, colors = workoutFieldColors(), value = description, onValueChange = { description = it.take(4000); error = null; followUpsJson = "[]"; question = null },
                     enabled = !busy, modifier = Modifier.fillMaxWidth(), minLines = 2,
                     label = { Text(stringResource(R.string.workout_text_description)) },
                     placeholder = { Text(stringResource(R.string.workout_text_example)) })
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Button(modifier = Modifier.fillMaxWidth(), onClick = {
-                        analyze()
-                    }, enabled = description.isNotBlank() && !busy) { Text(stringResource(if (busy) R.string.workout_text_preparing else if (error != null) R.string.workout_text_retry else R.string.workout_text_preview)) }
-                }
+                AppPrimaryButton(
+                    stringResource(if (busy) R.string.workout_text_preparing else if (error != null) R.string.workout_text_retry else R.string.workout_text_preview),
+                    onClick = { analyze() },
+                    enabled = description.isNotBlank() && !busy
+                )
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             } else {
-                Text(stringResource(R.string.workout_text_review), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(value = draft.date, onValueChange = { update(draft.copy(date = it)) },
-                    enabled = !saving, label = { Text(stringResource(R.string.workout_text_date)) }, singleLine = true)
+                Text(stringResource(R.string.workout_text_review), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                TextField(shape = WorkoutFieldShape, colors = workoutFieldColors(), value = draft.date, onValueChange = { update(draft.copy(date = it)) },
+                    enabled = !saving, label = { Text(stringResource(R.string.workout_text_date)) }, singleLine = true,
+                    modifier = Modifier.fillMaxWidth())
                 draft.exercises.forEach { exercise ->
                     key(exercise.id) {
                         fun edit(value: WorkoutTextExercise) = update(draft.copy(exercises = draft.exercises.map {
                             if (it.id == value.id) value else it
                         }))
-                        Card(Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(labels.name(exercise.exerciseId.orEmpty(), exercise.name), style = MaterialTheme.typography.titleMedium)
-                                if (exercise.exerciseId == null) Text(stringResource(R.string.workout_text_custom),
-                                    style = MaterialTheme.typography.bodySmall)
-                                if (exercise.minutes.isNotBlank() || exercise.sets.isEmpty()) {
-                                    OutlinedTextField(value = exercise.minutes, onValueChange = { edit(exercise.copy(minutes = it)) },
-                                        label = { Text(stringResource(R.string.workout_text_minutes)) }, enabled = !saving, singleLine = true,
-                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                                }
-                                if (exercise.minutes.isNotBlank()) {
-                                    Text(stringResource(R.string.workout_text_effort))
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        listOf("light" to R.string.workout_text_light, "moderate" to R.string.workout_text_moderate,
-                                            "vigorous" to R.string.workout_text_vigorous).forEach { (value, label) ->
-                                            FilterChip(selected = exercise.intensity == value,
-                                                onClick = { edit(exercise.copy(intensity = value)) }, enabled = !saving,
-                                                label = { Text(stringResource(label)) })
-                                        }
-                                    }
-                                }
-                                if (exercise.sets.isNotEmpty()) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        listOf("kg", "lbs").forEach { option ->
-                                            FilterChip(selected = exercise.unit == option, onClick = { edit(exercise.copy(unit = option)) },
-                                                enabled = !saving, label = { Text(option) })
-                                        }
-                                    }
+                        AppCard(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(labels.name(exercise.exerciseId.orEmpty(), exercise.name), fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold)
+                            if (exercise.exerciseId == null) Text(stringResource(R.string.workout_text_custom),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                            if (exercise.minutes.isNotBlank() || exercise.sets.isEmpty()) {
+                                TextField(shape = WorkoutFieldShape, colors = workoutFieldColors(), value = exercise.minutes, onValueChange = { edit(exercise.copy(minutes = it)) },
+                                    label = { Text(stringResource(R.string.workout_text_minutes)) }, enabled = !saving, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                            }
+                            if (exercise.minutes.isNotBlank()) {
+                                Text(stringResource(R.string.workout_text_effort), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                                GlassSegmentedControl(
+                                    options = listOf("light", "moderate", "vigorous"),
+                                    selected = exercise.intensity,
+                                    label = {
+                                        stringResource(
+                                            when (it) {
+                                                "light" -> R.string.workout_text_light
+                                                "vigorous" -> R.string.workout_text_vigorous
+                                                else -> R.string.workout_text_moderate
+                                            }
+                                        )
+                                    },
+                                    onSelect = { edit(exercise.copy(intensity = it)) },
+                                    enabled = !saving
+                                )
+                            }
+                            if (exercise.sets.isNotEmpty()) {
+                                GlassSegmentedControl(
+                                    options = listOf("kg", "lbs"),
+                                    selected = exercise.unit,
+                                    label = { it },
+                                    onSelect = { edit(exercise.copy(unit = it)) },
+                                    enabled = !saving
+                                )
+                                Column {
+                                    WorkoutSetHeadings(WorkoutWeightUnit.fromStorage(exercise.unit), showsRest = false)
                                     exercise.sets.forEachIndexed { index, set ->
                                         key(set.id) {
-                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                                OutlinedTextField(value = set.weight, onValueChange = { value ->
-                                                    edit(exercise.copy(sets = exercise.sets.map { if (it.id == set.id) it.copy(weight = value) else it }))
-                                                }, label = { Text(stringResource(R.string.workout_text_set_weight, index + 1, exercise.unit)) }, enabled = !saving,
-                                                    singleLine = true, modifier = Modifier.weight(1f),
-                                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                                                OutlinedTextField(value = set.reps, onValueChange = { value ->
-                                                    edit(exercise.copy(sets = exercise.sets.map { if (it.id == set.id) it.copy(reps = value) else it }))
-                                                }, label = { Text(stringResource(R.string.workout_text_reps)) }, enabled = !saving, singleLine = true,
-                                                    modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                                            fun editSet(change: (WorkoutTextSet) -> WorkoutTextSet) =
+                                                edit(exercise.copy(sets = exercise.sets.map { if (it.id == set.id) change(it) else it }))
+                                            val weightLabel = stringResource(R.string.workout_text_set_weight, index + 1, exercise.unit)
+                                            val repsLabel = stringResource(R.string.workout_text_reps)
+                                            val rpeLabel = stringResource(R.string.workout_text_rpe)
+                                            // As in the diary, large numbers get the whole width and the set's name goes above them.
+                                            if (stacksForLargeText) Text(
+                                                stringResource(R.string.workout_set_number, index + 1),
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                fontSize = 15.sp,
+                                                fontWeight = FontWeight.Medium,
+                                                modifier = Modifier.padding(top = 4.dp)
+                                            )
+                                            Row(
+                                                Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(SetSpacing)
+                                            ) {
+                                                if (!stacksForLargeText) WorkoutSetName(index)
+                                                WorkoutSetField(set.weight, { value -> editSet { it.copy(weight = value) } }, exercise.unit,
+                                                    KeyboardType.Decimal, Modifier.weight(1f).semantics { contentDescription = weightLabel }, enabled = !saving)
+                                                WorkoutSetField(set.reps, { value -> editSet { it.copy(reps = value) } }, repsLabel,
+                                                    KeyboardType.Number, Modifier.weight(1f).semantics { contentDescription = repsLabel }, enabled = !saving)
+                                                WorkoutSetField(set.rpe, { value -> editSet { it.copy(rpe = value) } }, "RPE",
+                                                    KeyboardType.Decimal, Modifier.weight(1f).semantics { contentDescription = rpeLabel }, enabled = !saving)
                                             }
-                                            OutlinedTextField(value = set.rpe, onValueChange = { value ->
-                                                edit(exercise.copy(sets = exercise.sets.map { if (it.id == set.id) it.copy(rpe = value) else it }))
-                                            }, label = { Text(stringResource(R.string.workout_text_rpe)) }, enabled = !saving,
-                                                singleLine = true, modifier = Modifier.fillMaxWidth(),
-                                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                                         }
                                     }
                                 }
-                                TextButton(onClick = { update(draft.copy(exercises = draft.exercises.filterNot { it.id == exercise.id })) },
-                                    enabled = !saving) { Text(stringResource(R.string.workout_text_remove)) }
+                            }
+                            TextButton(onClick = { update(draft.copy(exercises = draft.exercises.filterNot { it.id == exercise.id })) },
+                                enabled = !saving, modifier = Modifier.offset(x = (-12).dp)) {
+                                Text(stringResource(R.string.workout_text_remove), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -221,18 +270,21 @@ internal fun WorkoutTextSheet(
                 }
                 val energyUnit = LocalEnergyUnit.current
                 estimate?.let {
-                    Text(
-                        stringResource(
-                            energyUnit.pick(R.string.workout_text_estimate, R.string.workout_text_estimate_kj),
-                            energyUnit.displayValue(it.calories)
-                        ),
-                        style = MaterialTheme.typography.titleMedium
-                    )
+                    AppCard(padding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
+                        AppRow(
+                            title = stringResource(
+                                energyUnit.pick(R.string.workout_text_estimate, R.string.workout_text_estimate_kj),
+                                energyUnit.displayValue(it.calories)
+                            ),
+                            icon = Icons.Filled.LocalFireDepartment,
+                            color = AppMeaning.EnergyBurn
+                        )
+                    }
                 }
-                Text(stringResource(R.string.workout_text_calories_note), style = MaterialTheme.typography.bodySmall)
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    OutlinedButton(onClick = { draftJson = null; error = null; followUpsJson = "[]"; question = null }, enabled = !saving) { Text(stringResource(R.string.workout_text_edit)) }
-                    Button(onClick = {
+                Text(stringResource(R.string.workout_text_calories_note), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                AppPrimaryButton(
+                    stringResource(if (saving) R.string.workout_text_adding else R.string.workout_text_add),
+                    onClick = {
                         saving = true; error = null
                         scope.launch {
                             try {
@@ -243,10 +295,18 @@ internal fun WorkoutTextSheet(
                             catch (e: Exception) { error = e.userText(context) ?: context.getString(R.string.workout_text_save_failed) }
                             finally { saving = false }
                         }
-                    }, enabled = !saving && draft.exercises.isNotEmpty()) { Text(stringResource(if (saving) R.string.workout_text_adding else R.string.workout_text_add)) }
-                }
+                    },
+                    enabled = !saving && draft.exercises.isNotEmpty()
+                )
+                AppSecondaryButton(
+                    stringResource(R.string.workout_text_edit),
+                    onClick = { draftJson = null; error = null; followUpsJson = "[]"; question = null },
+                    enabled = !saving
+                )
             }
-            TextButton(onClick = { startOver() }, enabled = !saving) { Text(stringResource(R.string.workout_text_start_over)) }
+            TextButton(onClick = { startOver() }, enabled = !saving, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text(stringResource(R.string.workout_text_start_over), color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
+            }
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         }
     }

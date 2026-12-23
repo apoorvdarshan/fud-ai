@@ -7,6 +7,7 @@ struct MaintenanceEstimateRow: View {
 
     @Environment(FoodStore.self) private var foodStore: FoodStore?
     @Environment(WeightStore.self) private var weightStore: WeightStore?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showInfo = false
     @State private var learned: EmpiricalMaintenance?
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
@@ -16,39 +17,45 @@ struct MaintenanceEstimateRow: View {
             maintenanceCalories: profile.planMaintenance ?? learned?.calories ?? profile.maintenanceBreakdown.maintenanceCalories,
             targetCalories: profile.effectiveCalories
         )
+        let isLarge = typeSize.isAccessibilitySize
+        let value = Text(energyUnit.format(kcal: breakdown.maintenanceCalories)).foregroundStyle(.secondary)
         Button {
             showInfo = true
         } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "gauge.with.dots.needle.50percent")
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 22)
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 8) {
-                        Text("Estimated Maintenance")
-                            .foregroundStyle(.primary)
-                        Image(systemName: "info.circle")
-                            .foregroundStyle(.secondary)
-                            .accessibilityHidden(true)
-                    }
-                    balanceText(breakdown)
-                        .font(.caption)
+            HStack(spacing: 0) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        // The value shares the first line only, so the grey lines get the full width.
+                        HStack(spacing: 6) {
+                            Text("Estimated Maintenance")
+                                .lineLimit(isLarge ? nil : 1)
+                                .minimumScaleFactor(0.75)
+                                .foregroundStyle(.primary)
+                            Image(systemName: "info.circle")
+                                .foregroundStyle(.secondary)
+                                .accessibilityHidden(true)
+                            Spacer(minLength: 0)
+                            if !isLarge { value.layoutPriority(1) }
+                        }
+                        if isLarge { value }
+                        Group {
+                            balanceText(breakdown)
+                            if profile.planMaintenance == nil, let learned {
+                                Text("From your food and weight logs, ±\(energyUnit.format(kcal: learned.margin))")
+                                    .accessibilityIdentifier("maintenance.learned")
+                            } else if let isFromLogs {
+                                Text(isFromLogs ? "Based on your logs" : "Starting estimate")
+                                    .accessibilityIdentifier(isFromLogs ? "maintenance.fromLogs" : "maintenance.starting")
+                            }
+                        }
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
-                    if profile.planMaintenance == nil, let learned {
-                        Text("From your food and weight logs, ±\(energyUnit.format(kcal: learned.margin))")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .accessibilityIdentifier("maintenance.learned")
-                    } else if let isFromLogs {
-                        Text(isFromLogs ? "Based on your logs" : "Starting estimate")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .accessibilityIdentifier(isFromLogs ? "maintenance.fromLogs" : "maintenance.starting")
                     }
+                } icon: {
+                    Image(systemName: "gauge.with.dots.needle.50percent")
+                        .foregroundStyle(AppColors.calorie)
                 }
-                Spacer()
-                Text(energyUnit.format(kcal: breakdown.maintenanceCalories))
-                    .foregroundStyle(.secondary)
+                Spacer(minLength: 0)
             }
             .contentShape(Rectangle())
         }

@@ -1,6 +1,19 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// The main button until a file is chosen; then Replace takes over.
+private struct ImportButtonStyle: ButtonStyle {
+    let isMain: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        if isMain {
+            AppPrimaryButtonStyle().makeBody(configuration: configuration)
+        } else {
+            AppSecondaryButtonStyle().makeBody(configuration: configuration)
+        }
+    }
+}
+
 struct ImportDiaryView: View {
     @Environment(FoodStore.self) private var foodStore
     @Environment(WaterStore.self) private var waterStore
@@ -19,11 +32,9 @@ struct ImportDiaryView: View {
                         isPickingFile = true
                     } label: {
                         Label("Choose JSON File", systemImage: "doc.badge.plus")
-                            .frame(maxWidth: .infinity)
-                            .font(.system(.body, design: .rounded, weight: .semibold))
+                            .labelStyle(.titleAndIcon)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(AppColors.calorie)
+                    .buttonStyle(ImportButtonStyle(isMain: preview == nil))
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                 } footer: {
@@ -36,17 +47,17 @@ struct ImportDiaryView: View {
                         LabeledContent("Water entries", value: "\(preview.waterEntries.count)")
                         LabeledContent("Date range", value: rangeText(preview))
                     }
+                    .listRowBackground(AppColors.appCard)
 
                     Section {
                         Button {
                             apply(preview, mode: .replaceDateRange)
                         } label: {
                             Label("Replace This Date Range", systemImage: "arrow.triangle.2.circlepath")
-                                .frame(maxWidth: .infinity)
-                                .font(.system(.body, design: .rounded, weight: .semibold))
+                                .labelStyle(.titleAndIcon)
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(AppColors.calorie)
+                        .buttonStyle(AppPrimaryButtonStyle())
+                        .listRowSeparator(.hidden)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
 
@@ -54,11 +65,9 @@ struct ImportDiaryView: View {
                             apply(preview, mode: .addAsNew)
                         } label: {
                             Label("Add as New Entries", systemImage: "plus.circle")
-                                .frame(maxWidth: .infinity)
-                                .font(.system(.body, design: .rounded, weight: .semibold))
+                                .labelStyle(.titleAndIcon)
                         }
-                        .buttonStyle(.bordered)
-                        .tint(AppColors.calorie)
+                        .buttonStyle(AppSecondaryButtonStyle())
                         .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                         .listRowBackground(Color.clear)
                     } footer: {
@@ -66,8 +75,7 @@ struct ImportDiaryView: View {
                     }
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(AppColors.appBackground)
+            .settingsList()
             .navigationTitle("Import Food Diary")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

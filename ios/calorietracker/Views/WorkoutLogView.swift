@@ -200,7 +200,7 @@ struct WorkoutLogView: View {
                         )
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
-                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+                        .listRowInsets(EdgeInsets())
                     }
 
                     Section {
@@ -215,7 +215,7 @@ struct WorkoutLogView: View {
                         )
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
-                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+                        .listRowInsets(EdgeInsets())
                     }
 
                     if !importedHealthWorkouts.isEmpty {
@@ -225,7 +225,7 @@ struct WorkoutLogView: View {
                                 .simultaneousGesture(daySwipeGesture)
                                 .listRowBackground(Color.clear)
                                 .listRowSeparator(.hidden)
-                                .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+                                .listRowInsets(EdgeInsets())
                         }
                     }
 
@@ -236,7 +236,7 @@ struct WorkoutLogView: View {
                                 .simultaneousGesture(daySwipeGesture)
                                 .listRowBackground(Color.clear)
                                 .listRowSeparator(.hidden)
-                                .listRowInsets(EdgeInsets(top: 7, leading: 16, bottom: 7, trailing: 16))
+                                .listRowInsets(EdgeInsets(top: 7, leading: 0, bottom: 7, trailing: 0))
                         } else if isReordering {
                             let count = selectedExercises.count
                             ForEach(Array(selectedExercises.enumerated()), id: \.element.id) { index, exercise in
@@ -250,7 +250,7 @@ struct WorkoutLogView: View {
                                 )
                                 .listRowBackground(Color.clear)
                                 .listRowSeparator(.hidden)
-                                .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
+                                .listRowInsets(EdgeInsets(top: 5, leading: 0, bottom: 5, trailing: 0))
                             }
                             // Long-press dragging is offered only here, so it never
                             // competes with set fields or swipe actions on normal cards.
@@ -344,7 +344,7 @@ struct WorkoutLogView: View {
                                 .id(exercise.id)
                                 .listRowBackground(Color.clear)
                                 .listRowSeparator(.hidden)
-                                .listRowInsets(EdgeInsets(top: 7, leading: 16, bottom: 7, trailing: 16))
+                                .listRowInsets(EdgeInsets(top: 7, leading: 0, bottom: 7, trailing: 0))
                                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                     Button {
                                         requestWorkoutDeletion(exercise)
@@ -367,16 +367,24 @@ struct WorkoutLogView: View {
                             }
                         }
                     } header: {
-                        HStack(alignment: .center) {
-                            Label(selectedDateTitle, systemImage: "dumbbell.fill")
-                            Spacer()
-                            Text(workoutCountText(selectedExercises.count))
-                                .font(.caption.weight(.bold))
-                            if selectedExercises.count > 1 {
+                        // Where a long button text leaves no room, the number goes under the day, then the button under both.
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 10) {
+                                dayTitleAndCount
+                                reorderButton
+                            }
+                            HStack(spacing: 10) {
+                                VStack(alignment: .leading, spacing: 0) { dayTitleAndCount }
+                                reorderButton
+                            }
+                            VStack(alignment: .trailing, spacing: 4) {
+                                HStack(spacing: 10) { dayTitleAndCount }
                                 reorderButton
                             }
                         }
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .textCase(nil)
+                        .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 4, trailing: 0))
                         .contentShape(Rectangle())
                         .simultaneousGesture(daySwipeGesture)
                     }
@@ -386,6 +394,7 @@ struct WorkoutLogView: View {
                 .background(Color.workoutBackground.ignoresSafeArea())
                 .listSectionSpacing(8)
                 .scrollDismissesKeyboard(.interactively)
+                .contentMargins(.top, 4, for: .scrollContent)
                 .contentMargins(.bottom, voiceAssistant.isActive || hideVoiceShortcut ? 96 : 168, for: .scrollContent)
                 // Pinned below the navigation bar so it stays visible above the
                 // keyboard while the next set is being typed.
@@ -641,7 +650,7 @@ struct WorkoutLogView: View {
         } label: {
             Image(systemName: "plus")
                 .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(AppColors.onCalorie)
                 .frame(width: 60, height: 60)
                 .background(Color.workoutAccent, in: Circle())
         }
@@ -654,21 +663,34 @@ struct WorkoutLogView: View {
         }
     }
 
+    @ViewBuilder
+    private var dayTitleAndCount: some View {
+        AppSectionTitle(selectedDateTitle)
+            .foregroundStyle(Color.primary)
+        Text(workoutCountText(selectedExercises.count))
+            .font(.system(.footnote, design: .rounded))
+            .foregroundStyle(Color.secondary)
+            .lineLimit(1)
+            .layoutPriority(1)
+    }
+
     /// A labeled header button rather than a hidden long-press drag keeps reordering discoverable.
+    @ViewBuilder
     private var reorderButton: some View {
-        Button {
-            dismissSetKeyboard()
-            withAnimation(.snappy(duration: 0.25)) {
-                reorderingDateKey = isReordering ? nil : selectedDateKey
+        if selectedExercises.count > 1 {
+            AppChip(
+                title: isReordering ? String(localized: "Done") : String(localized: "Reorder"),
+                systemImage: isReordering ? "checkmark" : "arrow.up.arrow.down",
+                isSelected: isReordering
+            ) {
+                dismissSetKeyboard()
+                withAnimation(.snappy(duration: 0.25)) {
+                    reorderingDateKey = isReordering ? nil : selectedDateKey
+                }
             }
-        } label: {
-            Label(isReordering ? "Done" : "Reorder", systemImage: isReordering ? "checkmark" : "arrow.up.arrow.down")
-                .font(.system(.subheadline, design: .rounded, weight: .bold))
+            .layoutPriority(1)
+            .accessibilityIdentifier("workout.log.reorder")
         }
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.capsule)
-        .tint(Color.workoutAccent)
-        .accessibilityIdentifier("workout.log.reorder")
     }
 
     private func moveExercise(_ exercise: StrengthPlannedExercise, by offset: Int) {

@@ -1,7 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -22,12 +24,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Favorite
@@ -39,55 +40,57 @@ import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.ui.res.stringResource
-import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.ui.util.gramsText
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.key
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.AppContainer
+import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.FrequentFoodGroup
 import com.apoorvdarshan.calorietracker.models.FoodEntry
-import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.components.rememberFoodThumbnail
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
-import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 enum class SavedTab { RECENTS, FREQUENT, FAVORITES }
 
@@ -96,9 +99,8 @@ enum class SavedTab { RECENTS, FREQUENT, FAVORITES }
  *
  * Layout:
  *   - selected destination as the inline title
- *   - per segment: List of `SavedMealRow` (56dp thumb · name + heart · pink kcal +
- *     optional subtitle · 3 macro tag pills · trailing plus.circle.fill log button)
- *   - destination-specific empty state: 32sp pink-tinted icon + secondary text
+ *   - per segment: Home's food rows in one card, with a plus instead of the time
+ *   - destination-specific empty state
  *
  * Favorites segment additionally supports:
  *   - swipe-left to unfavorite
@@ -156,20 +158,16 @@ fun SavedMealsSheet(
             SavedTab.FAVORITES -> Unit  // driven by `favorites` Flow above
         }
     }
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val sheetSurface = if (isDark) MaterialTheme.colorScheme.surface else Color(0xFFFAF3EE)
-    val searchSurface = if (isDark) Color.Transparent else Color(0xFFF2E9E3).copy(alpha = 0.78f)
-
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = sheetSurface
+        containerColor = MaterialTheme.colorScheme.background
     ) {
         Column(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = AppLayout.SideMargin)
                 .padding(bottom = 16.dp)
         ) {
             Text(
@@ -181,41 +179,44 @@ fun SavedMealsSheet(
                     }
                 ),
                 fontSize = 17.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp, bottom = 12.dp),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
             // Search only the directly selected Reuse Meal destination.
-            androidx.compose.material3.OutlinedTextField(
+            TextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
                 placeholder = { Text(stringResource(R.string.saved_meals_search_placeholder)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 leadingIcon = {
-                    Icon(Icons.Outlined.Search, contentDescription = null)
+                    Icon(Icons.Outlined.Search, contentDescription = null, tint = sheetGrey)
                 },
                 trailingIcon = if (isSearching) {
                     {
                         androidx.compose.material3.IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Outlined.Close, contentDescription = null)
+                            Icon(Icons.Outlined.Close, contentDescription = null, tint = sheetGrey)
                         }
                     }
                 } else null,
-                shape = RoundedCornerShape(14.dp),
-                colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = searchSurface,
-                    unfocusedContainerColor = searchSurface,
-                    focusedBorderColor = AppColors.Calorie.copy(alpha = 0.34f),
-                    unfocusedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = if (isDark) 0.16f else 0.12f)
+                shape = SheetFieldShape,
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    unfocusedPlaceholderColor = sheetGrey,
+                    focusedPlaceholderColor = sheetGrey,
+                    cursorColor = AppColors.Calorie
                 )
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(14.dp))
             if (showRepeating) {
                 RepeatingFoodsEntryRow(container)
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
             }
 
             when (tab) {
@@ -306,10 +307,21 @@ private fun <T> SavedList(
         modifier = Modifier
             .fillMaxWidth()
             .heightConstraint()
-            .blockSheetDragAtLazyListEdges(listState),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .blockSheetDragAtLazyListEdges(listState)
     ) {
-        items(items = items, key = key) { row(it) }
+        itemsIndexed(items = items, key = { _, item -> key(item) }) { index, item ->
+            // The rows read as one card.
+            val top = if (index == 0) AppLayout.CardCorner else 0.dp
+            val bottom = if (index == items.lastIndex) AppLayout.CardCorner else 0.dp
+            Column(
+                Modifier
+                    .clip(RoundedCornerShape(top, top, bottom, bottom))
+                    .background(MaterialTheme.colorScheme.surface)
+            ) {
+                if (index > 0) Divider()
+                row(item)
+            }
+        }
     }
 }
 
@@ -338,30 +350,32 @@ private fun FavoritesReorderableList(
             .fillMaxWidth()
             .heightConstraint()
             .blockSheetDragAtScrollEdges(scrollState)
-            .verticalScroll(scrollState),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .verticalScroll(scrollState)
     ) {
-        favorites.forEachIndexed { idx, entry ->
-            key(entry.favoriteKey) {
-                FavoriteSwipeToUnfavoriteRow(
-                    entry = entry,
-                    onUnfavorite = { onRemove(entry) }
-                ) {
-                    SavedMealRow(
+        AppCard(padding = PaddingValues(0.dp)) {
+            favorites.forEachIndexed { idx, entry ->
+                if (idx > 0) Divider()
+                key(entry.favoriteKey) {
+                    FavoriteSwipeToUnfavoriteRow(
                         entry = entry,
-                        isFavorite = true,
-                        subtitle = null,
-                        imageStore = imageStore,
-                        onClick = { onTap(entry) },
-                        trailing = {
-                            MoveButtons(
-                                canMoveUp = idx > 0,
-                                canMoveDown = idx < favorites.size - 1,
-                                onMoveUp = { onMove(idx, idx - 1) },
-                                onMoveDown = { onMove(idx, idx + 1) }
-                            )
-                        }
-                    )
+                        onUnfavorite = { onRemove(entry) }
+                    ) {
+                        SavedMealRow(
+                            entry = entry,
+                            isFavorite = true,
+                            subtitle = null,
+                            imageStore = imageStore,
+                            onClick = { onTap(entry) },
+                            trailing = {
+                                MoveButtons(
+                                    canMoveUp = idx > 0,
+                                    canMoveDown = idx < favorites.size - 1,
+                                    onMoveUp = { onMove(idx, idx - 1) },
+                                    onMoveDown = { onMove(idx, idx + 1) }
+                                )
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -472,8 +486,7 @@ private fun MoveButtons(
                 .size(width = 32.dp, height = 28.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(
-                    if (canMoveUp) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
-                    else Color.Transparent
+                    if (canMoveUp) sheetFill else Color.Transparent
                 )
                 .clickable(enabled = canMoveUp, onClick = onMoveUp),
             contentAlignment = Alignment.Center
@@ -490,8 +503,7 @@ private fun MoveButtons(
                 .size(width = 32.dp, height = 28.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(
-                    if (canMoveDown) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
-                    else Color.Transparent
+                    if (canMoveDown) sheetFill else Color.Transparent
                 )
                 .clickable(enabled = canMoveDown, onClick = onMoveDown),
             contentAlignment = Alignment.Center
@@ -531,14 +543,14 @@ private fun BoxScope.FavoriteUnfavoriteBackground(offsetPx: Float) {
             contentAlignment = Alignment.Center
         ) {
             if (revealWidthPx > 24f) {
-                Icon(Icons.Outlined.Favorite, contentDescription = stringResource(R.string.cd_unfavorite), tint = Color.White)
+                Icon(Icons.Outlined.Favorite, contentDescription = stringResource(R.string.cd_unfavorite), tint = AppColors.OnCalorie)
             }
         }
     }
 }
 
 /**
- * Verbatim port of `private struct SavedMealRow` in RecentsView.swift.
+ * Home's food row, with a plus instead of the time.
  * The optional [trailing] slot replaces the default "+ Log" button — the
  * Favorites tab uses it to inject a drag handle for reordering.
  */
@@ -551,84 +563,53 @@ private fun SavedMealRow(
     onClick: () -> Unit,
     trailing: (@Composable () -> Unit)? = null
 ) {
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val rowFill = if (isDark) {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.50f)
-    } else {
-        Color(0xFFF0E1DB).copy(alpha = 0.98f)
-    }
-    val rowSheen = Brush.verticalGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.13f else 0.18f),
-            Color.White.copy(alpha = if (isDark) 0.035f else 0.04f),
-            AppColors.Calorie.copy(alpha = if (isDark) 0.06f else 0.060f)
-        )
-    )
-    val rowBorder = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.13f else 0.46f),
-            Color.White.copy(alpha = if (isDark) 0.035f else 0.12f),
-            AppColors.Calorie.copy(alpha = if (isDark) 0.06f else 0.18f)
-        )
-    )
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(rowFill)
-            .background(rowSheen)
-            .border(
-                0.6.dp,
-                rowBorder,
-                RoundedCornerShape(18.dp)
-            )
+            .background(MaterialTheme.colorScheme.surface)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = DiaryRowPadding, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(DiaryRowSpacing)
     ) {
         Thumbnail(emoji = entry.emoji, imageFilenames = entry.thumbnailImageFilenames, imageStore = imageStore)
 
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.weight(1f)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     entry.name,
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 2
+                    lineHeight = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    modifier = Modifier.weight(1f, fill = false)
                 )
                 if (isFavorite) {
                     Icon(
                         Icons.Filled.Favorite,
                         contentDescription = null,
                         tint = AppColors.Calorie,
-                        modifier = Modifier.size(11.dp)
+                        modifier = Modifier.size(12.dp)
                     )
                 }
             }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(
                     energyText(entry.calories),
                     fontSize = 14.sp,
+                    lineHeight = 17.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = AppColors.Calorie
+                    color = AppColors.Calorie,
+                    modifier = Modifier.alignByBaseline()
                 )
                 if (subtitle != null) {
-                    Text("·", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f))
-                    Text(
-                        subtitle,
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                    )
+                    Text("· $subtitle", fontSize = 12.sp, lineHeight = 16.sp, color = sheetGrey, modifier = Modifier.alignByBaseline())
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                MacroTag(stringResource(R.string.macro_abbrev_protein), entry.protein)
-                MacroTag(stringResource(R.string.macro_abbrev_carbs), entry.carbs)
-                MacroTag(stringResource(R.string.macro_abbrev_fat), entry.fat)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MacroAmount(stringResource(R.string.macro_abbrev_protein), entry.protein)
+                MacroAmount(stringResource(R.string.macro_abbrev_carbs), entry.carbs)
+                MacroAmount(stringResource(R.string.macro_abbrev_fat), entry.fat)
             }
         }
 
@@ -639,28 +620,29 @@ private fun SavedMealRow(
                 Icons.Filled.AddCircle,
                 contentDescription = stringResource(R.string.cd_log),
                 tint = AppColors.Calorie,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(28.dp)
             )
         }
     }
 }
 
 /**
- * 56dp thumb. Prefers the saved food photo (via [imageStore]) over the emoji
+ * Prefers the saved food photo (via [imageStore]) over the emoji
  * fallback so logged entries with photos show their actual image — same as
  * iOS RecentsView's `entry.imageData` branch.
  */
 @Composable
 private fun Thumbnail(emoji: String?, imageFilenames: List<String>, imageStore: FoodImageStore) {
-    val shape = RoundedCornerShape(12.dp)
     val bitmap = rememberFoodThumbnail(imageStore, imageFilenames)
 
     Box(
         Modifier
-            .size(56.dp)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-            .border(1.dp, AppColors.Calorie.copy(alpha = 0.15f), shape),
+            .size(DiaryIconColumn)
+            .clip(SheetFieldShape)
+            .background(
+                if (bitmap == null && emoji == null) AppMeaning.Food.copy(alpha = 0.14f)
+                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)
+            ),
         contentAlignment = Alignment.Center
     ) {
         when {
@@ -668,59 +650,25 @@ private fun Thumbnail(emoji: String?, imageFilenames: List<String>, imageStore: 
                 bitmap = bitmap.asImageBitmap(),
                 contentDescription = null,
                 contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().clip(shape)
+                modifier = Modifier.fillMaxSize()
             )
             emoji != null -> Text(emoji, fontSize = 28.sp)
             else -> Icon(
                 Icons.Filled.Restaurant,
                 contentDescription = null,
-                tint = AppColors.Calorie,
-                modifier = Modifier.size(22.dp)
+                tint = AppMeaning.Food,
+                modifier = Modifier.size(26.dp)
             )
         }
-    }
-}
-
-@Composable
-private fun MacroTag(label: String, value: Double) {
-    Box(
-        Modifier
-            .clip(CircleShape)
-            .background(AppColors.Calorie.copy(alpha = 0.08f))
-            .padding(horizontal = 6.dp, vertical = 2.dp)
-    ) {
-        Text(
-            "$label ${gramsText(value)}",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-        )
     }
 }
 
 @Composable
 private fun EmptyState(icon: ImageVector, text: String) {
-    Box(
-        Modifier.fillMaxWidth().heightConstraint(),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = AppColors.Calorie.copy(alpha = 0.4f),
-                modifier = Modifier.size(32.dp)
-            )
-            Text(
-                text,
-                fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-        }
+    // The favourites text says what to do on its second line.
+    val lines = text.split("\n", limit = 2)
+    Box(Modifier.fillMaxWidth().heightConstraint()) {
+        AppCard { AppEmptyState(icon, lines[0], message = lines.getOrNull(1)) }
     }
 }
 

@@ -230,6 +230,7 @@ extension View {
 
 struct HealthAgeCard: View {
     let report: HealthAgeReport
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage(HealthInsightsSettings.showHealthAgeKey) private var showHealthAge = true
     @State private var showsExplanation = false
 
@@ -244,17 +245,11 @@ struct HealthAgeCard: View {
     private var card: some View {
         let estimate = report.estimate
         return VStack(alignment: .leading, spacing: 14) {
-            Label {
-                Text("Health age", tableName: HealthInsightsText.table)
-            } icon: {
-                Image(systemName: "person.crop.circle.badge.clock")
-                    .foregroundStyle(AppColors.calorie)
-            }
-            .font(.system(.headline, design: .rounded, weight: .semibold))
+            AppCardHeader(title: String(localized: "Health age", table: HealthInsightsText.table))
 
             HStack(alignment: .center, spacing: 14) {
                 Text(estimate.wholeYears.formatted())
-                    .font(.system(size: 46, weight: .bold, design: .rounded))
+                    .font(.system(size: 52, weight: .heavy, design: .rounded))
                     .foregroundStyle(AppColors.calorie)
                     .monospacedDigit()
                     .lineLimit(1)
@@ -271,35 +266,32 @@ struct HealthAgeCard: View {
             }
             .accessibilityElement(children: .combine)
 
-            VStack(spacing: 10) {
+            VStack(spacing: typeSize.isAccessibilitySize ? 14 : 0) {
                 ForEach(report.rows) { row in
                     HealthAgeFactorRowView(row: row)
                 }
             }
-            .padding(12)
-            .background(AppColors.calorie.opacity(0.055), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             if let since = estimate.sinceStartYears {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: HealthInsightsText.sinceYouStarted(since))
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
                         .monospacedDigit()
                     Text("from your weight change", tableName: HealthInsightsText.table)
-                        .font(.caption)
+                        .font(.system(.footnote, design: .rounded))
                         .foregroundStyle(.secondary)
                 }
                 .accessibilityElement(children: .combine)
             }
 
             Text("An estimate from what you log, based on population studies. It is not a medical assessment.", tableName: HealthInsightsText.table)
-                .font(.caption)
+                .font(.system(.footnote, design: .rounded))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             HealthInsightsExplanationButton { showsExplanation = true }
         }
-        .padding()
-        .progressCardStyle()
+        .appCard()
         .accessibilityIdentifier("progress.healthAge")
     }
 }
@@ -308,20 +300,48 @@ private struct HealthAgeFactorRowView: View {
     let row: HealthAgeFactorRow
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: HealthInsightsText.title(of: row.factor))
-                    .font(.system(.subheadline, design: .rounded, weight: .medium))
-                Text(verbatim: row.reason.text())
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 8)
-            Text(verbatim: HealthInsightsFormat.signedYears(row.years))
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+        AppRow(
+            systemImage: row.factor.icon,
+            color: row.factor.color,
+            title: HealthInsightsText.title(of: row.factor),
+            subtitle: row.reason.text()
+        ) {
+            // A quiet dash while there is nothing to go on: 0.0 would read as a result.
+            Text(verbatim: row.reason.isMissingData ? "–" : HealthInsightsFormat.signedYears(row.years))
+                .font(.system(.body, design: .rounded, weight: .bold))
                 .monospacedDigit()
+                .foregroundStyle(row.reason.isMissingData ? Color.secondary : Color.primary)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+private extension HealthAgeFactor {
+    var icon: String {
+        switch self {
+        case .weight: "scalemass.fill"
+        case .activity: "figure.run"
+        case .diet: "fork.knife"
+        case .water: "drop.fill"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .weight: AppColors.body
+        case .activity: AppColors.energyBurn
+        case .diet: AppColors.food
+        case .water: AppColors.water
+        }
+    }
+}
+
+private extension HealthAgeReason {
+    var isMissingData: Bool {
+        switch self {
+        case .dietNotEnoughDays, .waterTrackingOff, .waterNotEnoughLogs: true
+        default: false
+        }
     }
 }
 
@@ -335,10 +355,14 @@ private struct HealthInsightsExplanationButton: View {
             } icon: {
                 Image(systemName: "info.circle")
             }
-            .font(.system(.subheadline, design: .rounded, weight: .medium))
+            .font(.system(.subheadline, design: .rounded, weight: .semibold))
+            .padding(.vertical, 14)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
         .tint(AppColors.calorie)
+        // The full touch height without taking more room.
+        .padding(.vertical, -14)
     }
 }
 
@@ -353,8 +377,8 @@ private struct HealthInsightsExplanationSheet<Content: View>: View {
                     content
                 }
                 .font(.system(.body, design: .rounded))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
+                .appCard()
+                .padding(AppLayout.sideMargin)
             }
             .background(AppColors.appBackground)
             .navigationTitle(Text("How this is calculated", tableName: HealthInsightsText.table))
@@ -426,8 +450,7 @@ struct DietQualitySection: View {
 
     private var card: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Diet quality", tableName: HealthInsightsText.table)
-                .font(.system(.headline, design: .rounded, weight: .semibold))
+            AppCardHeader(title: String(localized: "Diet quality", table: HealthInsightsText.table))
 
             if let result {
                 content(result)
@@ -439,14 +462,13 @@ struct DietQualitySection: View {
             }
 
             Text("Scored from the nutrients in your logged food against general dietary guidelines. Days under 500 kcal or without nutrient detail are left out.", tableName: HealthInsightsText.table)
-                .font(.caption)
+                .font(.system(.footnote, design: .rounded))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             HealthInsightsExplanationButton { showsExplanation = true }
         }
-        .padding()
-        .progressCardStyle()
+        .appCard()
         .accessibilityIdentifier("progress.dietQuality")
     }
 
@@ -456,23 +478,19 @@ struct DietQualitySection: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(summary.rounded.formatted())
-                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .font(.system(size: 52, weight: .heavy, design: .rounded))
                         .foregroundStyle(AppColors.calorie)
                         .monospacedDigit()
                     Text("out of 100", tableName: HealthInsightsText.table)
                         .font(.system(.subheadline, design: .rounded))
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 8)
-                    Text(verbatim: HealthInsightsText.title(of: summary.grade))
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(AppColors.calorie.opacity(0.1), in: Capsule())
+                    AppStatusTag(text: HealthInsightsText.title(of: summary.grade), color: AppColors.calorie)
                 }
                 .accessibilityElement(children: .combine)
 
                 Text(verbatim: HealthInsightsText.scoredDays(result.scoredDays))
-                    .font(.system(.caption, design: .rounded))
+                    .font(.system(.footnote, design: .rounded))
                     .foregroundStyle(.secondary)
 
                 ForEach(DietQualityComponent.allCases, id: \.self) { component in
@@ -484,15 +502,15 @@ struct DietQualitySection: View {
                 if let lowest = summary.lowest {
                     let name = HealthInsightsText.title(of: lowest)
                     Text(verbatim: String(localized: "Furthest from its guideline: \(name)", table: HealthInsightsText.table))
-                        .font(.system(.subheadline, design: .rounded, weight: .medium))
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
                 }
             }
         } else {
-            Text("Log at least 3 days with nutrition detail to see a score.", tableName: HealthInsightsText.table)
-                .font(.system(.subheadline, design: .rounded))
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, minHeight: 60)
-                .multilineTextAlignment(.center)
+            AppEmptyState(
+                systemImage: "fork.knife",
+                color: AppColors.food,
+                title: String(localized: "Log at least 3 days with nutrition detail to see a score.", table: HealthInsightsText.table)
+            )
         }
     }
 }
@@ -504,17 +522,19 @@ private struct DietQualityComponentBar: View {
 
     var body: some View {
         let value = HealthInsightsFormat.wholePercent(score)
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: HealthInsightsText.title(of: component))
-                    .font(.system(.subheadline, design: .rounded, weight: .medium))
-                Spacer()
+                Spacer(minLength: 8)
                 Text(verbatim: value)
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
+                    .fontWeight(.bold)
                     .monospacedDigit()
             }
-            SlantedProgressBar(progress: HealthInsightsMath.clamp01(score), colors: AppColors.calorieGradient, height: 8, count: 16)
+            .font(.system(.subheadline, design: .rounded))
+            SlantedProgressBar(
+                progress: HealthInsightsMath.clamp01(score), colors: [AppColors.calorie], height: 6, count: 20,
+                glows: false, track: Color.primary.opacity(0.1)
+            )
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: HealthInsightsText.title(of: component)))
@@ -556,7 +576,8 @@ struct HealthInsightsSettingsRows: View {
             row(
                 title: Text("Health age", tableName: HealthInsightsText.table),
                 detail: Text("Shows an estimated health age in Progress.", tableName: HealthInsightsText.table),
-                icon: "person.crop.circle.badge.clock"
+                icon: "person.crop.circle.badge.clock",
+                color: AppColors.body
             )
         }
         .tint(AppColors.calorie)
@@ -566,14 +587,15 @@ struct HealthInsightsSettingsRows: View {
             row(
                 title: Text("Diet quality score", tableName: HealthInsightsText.table),
                 detail: Text("Shows a diet quality score in Progress.", tableName: HealthInsightsText.table),
-                icon: "chart.bar.doc.horizontal"
+                icon: "chart.bar.doc.horizontal",
+                color: AppColors.food
             )
         }
         .tint(AppColors.calorie)
         .accessibilityIdentifier("settings.showDietQualityScore")
     }
 
-    private func row(title: Text, detail: Text, icon: String) -> some View {
+    private func row(title: Text, detail: Text, icon: String, color: Color) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
                 title
@@ -583,7 +605,8 @@ struct HealthInsightsSettingsRows: View {
             }
         } icon: {
             Image(systemName: icon)
-                .foregroundStyle(AppColors.calorie)
+                .foregroundStyle(color)
         }
+        .labelStyle(SettingsLabelStyle())
     }
 }

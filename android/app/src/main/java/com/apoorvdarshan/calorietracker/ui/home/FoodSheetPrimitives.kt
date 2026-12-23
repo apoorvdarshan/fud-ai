@@ -1,83 +1,118 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.Icon
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.LocalCafe
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.filled.WbTwilight
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
+import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.ServingAmountExpression
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.components.DateWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
+import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
+import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
+import com.apoorvdarshan.calorietracker.ui.components.stacksForLargeText
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
 import com.apoorvdarshan.calorietracker.ui.util.mediumDateFormatter
@@ -86,9 +121,18 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// Shared visual primitives for the food review/edit sheets. Names are
-// `Sheet*`-prefixed so they don't collide with the look-alikes used by the
-// Home screen and NutritionDetailSheet.kt.
+// What the food sheets share, so a food looks the same before and after it is logged.
+// iPhone has the same set in Views/FoodEditorViews.swift.
+
+/** Second lines and units: readable on a card in every appearance. */
+internal val sheetGrey: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.64f)
+
+/** Fields, number blocks and small buttons on a card. */
+internal val sheetFill: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
+
+internal val SheetFieldShape = RoundedCornerShape(AppLayout.FieldCorner)
 
 @Composable
 internal fun SheetReviewToolbar(
@@ -103,16 +147,31 @@ internal fun SheetReviewToolbar(
     val compact = LocalConfiguration.current.screenWidthDp < 380
     val outerPadding = if (compact) 8.dp else 14.dp
     val itemGap = if (compact) 6.dp else 8.dp
+    // A title that would be cut off beside the buttons goes above them.
+    var titleFits by remember(title, primaryLabel, secondaryLabel) { mutableStateOf(true) }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        if (maxWidth < 320.dp || LocalDensity.current.fontScale > 1.2f) {
+        if (!titleFits || maxWidth < 320.dp || LocalDensity.current.fontScale > 1.2f) {
             Column(Modifier.fillMaxWidth().padding(horizontal = outerPadding, vertical = 6.dp)) {
-                Text(title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(itemGap), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SheetToolbarPill(stringResource(R.string.action_cancel), compact = compact, onClick = onCancel)
-                    if (secondaryLabel != null && onSecondary != null) {
-                        SheetToolbarPill(secondaryLabel, compact = compact, onClick = onSecondary)
+                Text(
+                    title,
+                    fontSize = 17.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(itemGap, Alignment.End),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Box(Modifier.weight(1f)) {
+                        SheetToolbarButton(stringResource(R.string.action_cancel), compact, onClick = onCancel)
                     }
-                    SheetToolbarPill(primaryLabel, bold = true, compact = compact, enabled = primaryEnabled, onClick = onPrimary)
+                    if (secondaryLabel != null && onSecondary != null) {
+                        SheetToolbarButton(secondaryLabel, compact, onClick = onSecondary)
+                    }
+                    SheetToolbarButton(primaryLabel, compact, main = true, enabled = primaryEnabled, onClick = onPrimary)
                 }
             }
         } else {
@@ -120,163 +179,599 @@ internal fun SheetReviewToolbar(
                 Modifier.fillMaxWidth().padding(horizontal = outerPadding, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                SheetToolbarPill(stringResource(R.string.action_cancel), compact = compact, onClick = onCancel)
+                SheetToolbarButton(stringResource(R.string.action_cancel), compact, onClick = onCancel)
                 Spacer(Modifier.width(itemGap))
                 Text(
                     title,
                     fontSize = if (compact) 16.sp else 17.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    onTextLayout = { if (it.hasVisualOverflow) titleFits = false },
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(itemGap))
                 if (secondaryLabel != null && onSecondary != null) {
-                    SheetToolbarPill(secondaryLabel, compact = compact, onClick = onSecondary)
+                    SheetToolbarButton(secondaryLabel, compact, onClick = onSecondary)
                     Spacer(Modifier.width(itemGap))
                 }
-                SheetToolbarPill(
-                    primaryLabel,
-                    bold = true,
-                    compact = compact,
-                    enabled = primaryEnabled,
-                    onClick = onPrimary
-                )
+                SheetToolbarButton(primaryLabel, compact, main = true, enabled = primaryEnabled, onClick = onPrimary)
             }
         }
     }
 }
 
+/** [main] is the sheet's one filled button; the others are plain theme text. */
 @Composable
-private fun SheetToolbarPill(
+private fun SheetToolbarButton(
     label: String,
-    bold: Boolean = false,
-    compact: Boolean = false,
+    compact: Boolean,
+    main: Boolean = false,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    val shape = CircleShape
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val horizontalPadding = when {
-        compact && bold -> 12.dp
-        compact -> 10.dp
-        else -> 16.dp
-    }
-    val modifier = Modifier
-        .clip(shape)
-        .background(if (isDark) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f) else Color(0xFFEDE3DD).copy(alpha = 0.82f))
-        .background(
-            Brush.verticalGradient(
-                listOf(
-                    Color.White.copy(alpha = if (isDark) 0.08f else 0.24f),
-                    Color.White.copy(alpha = if (isDark) 0.02f else 0.06f)
-                )
-            )
-        )
-        .border(
-            0.7.dp,
-            Color.White.copy(alpha = if (isDark) 0.10f else 0.48f),
-            shape
-        )
     Box(
-        modifier
-            .alpha(if (enabled) 1f else 0.55f)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = horizontalPadding, vertical = 8.dp)
+        Modifier
+            .heightIn(min = 48.dp)
+            .clip(CircleShape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center
     ) {
+        Box(
+            Modifier
+                .heightIn(min = 40.dp)
+                .clip(CircleShape)
+                .background(
+                    when {
+                        !main -> Color.Transparent
+                        enabled -> AppColors.Calorie
+                        else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+                    }
+                )
+                .padding(horizontal = if (main) (if (compact) 14.dp else 18.dp) else 8.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                label,
+                color = when {
+                    !enabled -> sheetGrey
+                    main -> AppColors.OnCalorie
+                    else -> AppColors.Calorie
+                },
+                fontSize = if (compact) 15.sp else 16.sp,
+                fontWeight = if (main) FontWeight.SemiBold else FontWeight.Medium
+            )
+        }
+    }
+}
+
+/** Cancel under the main button of a food dialog or the analysis page. */
+@Composable
+internal fun SheetCancelButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    TextButton(onClick = onClick, modifier = modifier.heightIn(min = 48.dp)) {
         Text(
-            label,
-            color = AppColors.Calorie,
-            fontSize = if (compact) 15.sp else 16.sp,
-            fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Medium
+            stringResource(R.string.action_cancel),
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium,
+            color = AppColors.Calorie
         )
     }
 }
 
 @Composable
-internal fun SheetSectionHeader(title: String) {
-    Text(
-        title,
-        fontSize = 14.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-        modifier = Modifier.padding(start = 18.dp, top = 8.dp, bottom = 4.dp)
-    )
-}
+internal fun SheetSectionHeader(title: String) =
+    AppSectionTitle(title, Modifier.padding(start = AppLayout.CardPadding, top = 12.dp))
 
 @Composable
 internal fun SheetPillRow(
     onClick: (() -> Unit)? = null,
     content: @Composable RowScope.() -> Unit
-) {
-    val shape = RoundedCornerShape(24.dp)
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val rowFill = if (isDark) {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.38f)
-    } else {
-        Color(0xFFE9DCD5).copy(alpha = 0.82f)
-    }
-    val rowSheen = Brush.verticalGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.075f else 0.18f),
-            Color.White.copy(alpha = if (isDark) 0.018f else 0.04f),
-            AppColors.Calorie.copy(alpha = if (isDark) 0.022f else 0.060f)
-        )
-    )
-    val rowBorder = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.14f else 0.50f),
-            AppColors.Calorie.copy(alpha = if (isDark) 0.07f else 0.18f)
-        )
-    )
-    val base = Modifier
+) = AppCard(padding = PaddingValues(0.dp)) { SheetRow(onClick = onClick, content = content) }
+
+@Composable
+internal fun SheetPillCard(content: @Composable ColumnScope.() -> Unit) =
+    AppCard(padding = PaddingValues(vertical = 4.dp), content = content)
+
+/** One line of a food card, 52 high. */
+@Composable
+internal fun SheetRow(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    content: @Composable RowScope.() -> Unit
+) = Row(
+    modifier
         .fillMaxWidth()
-        .clip(shape)
-        .background(rowFill)
-        .background(rowSheen)
-        .border(0.7.dp, rowBorder, shape)
-    val withClick = if (onClick != null) base.clickable(onClick = onClick) else base
-    Row(
-        withClick.padding(horizontal = 18.dp, vertical = 15.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content
+        .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+        .heightIn(min = 52.dp)
+        .padding(horizontal = 16.dp, vertical = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    content = content
+)
+
+/** What can be done with a logged food: the icon carries the colour, the text stays plain. */
+@Composable
+internal fun SheetActionRow(
+    label: String,
+    icon: ImageVector,
+    color: Color = AppColors.Calorie,
+    labelColor: Color = MaterialTheme.colorScheme.onSurface,
+    onClick: () -> Unit
+) = SheetRow(onClick = onClick) {
+    Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
+    Spacer(Modifier.width(14.dp))
+    Text(label, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = labelColor)
+}
+
+/** A card that opens in place. */
+@Composable
+internal fun SheetDisclosureCard(
+    title: String,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit
+) = SheetPillCard {
+    SheetRow(onClick = onToggle) {
+        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+        Icon(
+            if (expanded) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = sheetGrey
+        )
+    }
+    if (expanded) {
+        SheetHairline()
+        content()
+    }
+}
+
+/** A note for the AI on a card of its own. */
+@Composable
+internal fun SheetNoteField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    enabled: Boolean = true
+) {
+    val style = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, lineHeight = 22.sp)
+    BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        enabled = enabled,
+        textStyle = style,
+        cursorBrush = SolidColor(AppColors.Calorie),
+        modifier = Modifier.fillMaxWidth(),
+        decorationBox = { field ->
+            AppCard {
+                Box(Modifier.fillMaxWidth().heightIn(min = 66.dp)) {
+                    if (value.isEmpty()) Text(placeholder, style = style, color = sheetGrey)
+                    field()
+                }
+            }
+        }
+    )
+}
+
+// -- The food itself --------------------------------------------------------------------
+
+/** The food's photos: one fills the width, more can be swiped. [photos] is null while they load. */
+@Composable
+internal fun <K : Any> FoodPhotoStrip(
+    photos: List<Pair<K, Bitmap>>?,
+    onOpen: (Int) -> Unit,
+    onRemove: ((K) -> Unit)? = null,
+    removeEnabled: Boolean = true
+) {
+    val shape = RoundedCornerShape(AppLayout.CardCorner)
+    if (photos == null) {
+        Box(
+            Modifier.fillMaxWidth().height(PhotoHeight).clip(shape).background(sheetFill),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator(color = AppColors.Calorie, modifier = Modifier.size(32.dp))
+        }
+        return
+    }
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        itemsIndexed(photos, key = { _, photo -> photo.first }) { index, (id, bitmap) ->
+            Box(Modifier.fillParentMaxWidth(if (photos.size > 1) 0.86f else 1f).height(PhotoHeight).clip(shape)) {
+                Image(
+                    bitmap = remember(bitmap) { bitmap.asImageBitmap() },
+                    contentDescription = stringResource(R.string.cd_view_full_photo),
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().clickable { onOpen(index) }
+                )
+                if (onRemove != null) {
+                    SheetPhotoRemoveButton(
+                        stringResource(R.string.cd_remove_image),
+                        { onRemove(id) },
+                        Modifier.align(Alignment.TopEnd),
+                        removeEnabled
+                    )
+                }
+                if (photos.size > 1) {
+                    SheetPhotoTag("${index + 1}/${photos.size}", Modifier.align(Alignment.BottomEnd))
+                }
+            }
+        }
+    }
+}
+
+private val PhotoHeight = 210.dp
+
+/** The dark x on a photo. */
+@Composable
+internal fun SheetPhotoRemoveButton(
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) = IconButton(onClick = onClick, enabled = enabled, modifier = modifier.padding(2.dp).size(48.dp)) {
+    Icon(
+        Icons.Filled.Close,
+        contentDescription = description,
+        tint = Color.White,
+        modifier = Modifier.background(Color.Black.copy(alpha = 0.6f), CircleShape).padding(7.dp).size(18.dp)
     )
 }
 
 @Composable
-internal fun SheetPillCard(content: @Composable ColumnScope.() -> Unit) {
-    val shape = RoundedCornerShape(24.dp)
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val cardFill = if (isDark) {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.38f)
-    } else {
-        Color(0xFFE9DCD5).copy(alpha = 0.82f)
+internal fun SheetPhotoTag(text: String, modifier: Modifier = Modifier) = Text(
+    text,
+    color = Color.White,
+    fontSize = 12.sp,
+    lineHeight = 16.sp,
+    fontWeight = FontWeight.SemiBold,
+    modifier = modifier
+        .padding(10.dp)
+        .background(Color.Black.copy(alpha = 0.6f), CircleShape)
+        .padding(horizontal = 9.dp, vertical = 4.dp)
+)
+
+/** The review page's lock, and what typing into the open numbers does. */
+internal class FoodSummaryEditing(
+    val unlocked: Boolean,
+    val onToggleLock: () -> Unit,
+    val onCalories: (String) -> Unit,
+    val onProtein: (String) -> Unit,
+    val onCarbs: (String) -> Unit,
+    val onFat: (String) -> Unit
+)
+
+/** The food's name, its calories large, and the three macros side by side. */
+@Composable
+internal fun FoodSummaryCard(
+    name: String,
+    onNameChange: (String) -> Unit,
+    /** Shown beside the name when there is no photo. */
+    emoji: String?,
+    calories: Int,
+    protein: Double,
+    carbs: Double,
+    fat: Double,
+    editing: FoodSummaryEditing? = null,
+    footer: (@Composable () -> Unit)? = null
+) = AppCard(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    val energyUnit = LocalEnergyUnit.current
+    val unlocked = editing?.unlocked == true
+    val caloriesFocus = remember { FocusRequester() }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (emoji != null) {
+            Box(Modifier.size(56.dp).clip(SheetFieldShape).background(sheetFill), contentAlignment = Alignment.Center) {
+                Text(emoji, fontSize = 30.sp)
+            }
+        }
+        FoodNameField(name, onNameChange, Modifier.weight(1f))
     }
-    val cardSheen = Brush.verticalGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.075f else 0.18f),
-            Color.White.copy(alpha = if (isDark) 0.018f else 0.04f),
-            AppColors.Calorie.copy(alpha = if (isDark) 0.022f else 0.060f)
-        )
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) {
+            Row(
+                Modifier
+                    .clip(SheetFieldShape)
+                    .background(if (unlocked) AppColors.Calorie.copy(alpha = 0.1f) else Color.Transparent)
+                    .tapToType(caloriesFocus, enabled = unlocked)
+                    .padding(horizontal = if (unlocked) 12.dp else 0.dp)
+            ) {
+                SheetNumber(
+                    label = stringResource(R.string.nutrition_label_calories),
+                    value = if (unlocked) "${energyUnit.displayValue(calories)}" else energyUnit.number(calories),
+                    unlocked = unlocked,
+                    style = TextStyle(
+                        color = AppColors.Calorie,
+                        fontSize = 34.sp,
+                        lineHeight = 42.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum"
+                    ),
+                    onEdit = { editing?.onCalories?.invoke(it) },
+                    modifier = Modifier.alignByBaseline(),
+                    focus = caloriesFocus
+                )
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    energyUnitLabel(),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = sheetGrey,
+                    modifier = Modifier.alignByBaseline()
+                )
+            }
+        }
+        if (editing != null) {
+            IconButton(onClick = editing.onToggleLock) {
+                Icon(
+                    if (unlocked) Icons.Filled.LockOpen else Icons.Filled.Lock,
+                    contentDescription = stringResource(
+                        if (unlocked) R.string.nutrition_lock_editing else R.string.nutrition_unlock_editing
+                    ),
+                    tint = if (unlocked) AppColors.Calorie else sheetGrey,
+                    modifier = Modifier
+                        .background(if (unlocked) AppColors.Calorie.copy(alpha = 0.12f) else sheetFill, CircleShape)
+                        .padding(11.dp)
+                        .size(20.dp)
+                )
+            }
+        }
+    }
+    val macro = @Composable { label: String, grams: Double, onEdit: ((String) -> Unit)?, modifier: Modifier ->
+        FoodMacroBlock(label, grams, unlocked, { onEdit?.invoke(it) }, modifier)
+    }
+    val macros = @Composable { modifier: Modifier ->
+        macro(stringResource(R.string.nutrition_label_protein), protein, editing?.onProtein, modifier)
+        macro(stringResource(R.string.nutrition_label_carbs), carbs, editing?.onCarbs, modifier)
+        macro(stringResource(R.string.nutrition_label_fat), fat, editing?.onFat, modifier)
+    }
+    if (stacksForLargeText) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { macros(Modifier.fillMaxWidth()) }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { macros(Modifier.weight(1f)) }
+    }
+    footer?.invoke()
+}
+
+/** Wraps so a long name can be read, but a name stays one line of text. */
+@Composable
+private fun FoodNameField(name: String, onNameChange: (String) -> Unit, modifier: Modifier) {
+    val focusManager = LocalFocusManager.current
+    val label = stringResource(R.string.sheet_name)
+    var focused by remember { mutableStateOf(false) }
+    val style = TextStyle(
+        color = MaterialTheme.colorScheme.onSurface,
+        fontSize = 20.sp,
+        lineHeight = 26.sp,
+        fontWeight = FontWeight.Bold
     )
-    val cardBorder = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (isDark) 0.14f else 0.50f),
-            AppColors.Calorie.copy(alpha = if (isDark) 0.07f else 0.18f)
-        )
-    )
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(cardFill)
-            .background(cardSheen)
-            .border(0.7.dp, cardBorder, shape)
-            .padding(vertical = 4.dp),
-        content = content
+    BasicTextField(
+        value = name,
+        onValueChange = { onNameChange(it.replace(Regex("\\s*\\n\\s*"), " ")) },
+        maxLines = 4,
+        textStyle = style,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+        cursorBrush = SolidColor(AppColors.Calorie),
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .onFocusChanged { focused = it.isFocused }
+            .semantics { contentDescription = label },
+        decorationBox = { field ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.weight(1f)) {
+                    if (name.isEmpty()) Text(label, style = style, color = sheetGrey)
+                    field()
+                }
+                if (!focused) {
+                    Icon(
+                        Icons.Filled.Edit,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
     )
 }
+
+@Composable
+private fun FoodMacroBlock(
+    label: String,
+    grams: Double,
+    unlocked: Boolean,
+    onEdit: (String) -> Unit,
+    modifier: Modifier
+) {
+    val focus = remember { FocusRequester() }
+    Column(
+        modifier
+            .clip(SheetFieldShape)
+            .background(if (unlocked) AppColors.Calorie.copy(alpha = 0.1f) else sheetFill)
+            .tapToType(focus, enabled = unlocked)
+            .padding(horizontal = 11.dp, vertical = 9.dp)
+    ) {
+        Row {
+            SheetNumber(
+                label = label,
+                value = if (unlocked) MacroValueFormatter.string(grams) else MacroValueFormatter.display(grams),
+                unlocked = unlocked,
+                style = TextStyle(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 20.sp,
+                    lineHeight = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFeatureSettings = "tnum"
+                ),
+                onEdit = onEdit,
+                modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
+                focus = focus
+            )
+            Spacer(Modifier.width(3.dp))
+            Text(
+                stringResource(R.string.unit_g),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Medium,
+                color = sheetGrey,
+                modifier = Modifier.alignByBaseline()
+            )
+        }
+        BasicText(
+            label,
+            maxLines = 1,
+            style = TextStyle(color = sheetGrey, fontSize = 13.sp, lineHeight = 18.sp),
+            autoSize = TextAutoSize.StepBased(10.sp, 13.sp, 0.5.sp)
+        )
+    }
+}
+
+/** A tap anywhere on a filled box starts typing in the field inside it. */
+@Composable
+private fun Modifier.tapToType(field: FocusRequester, enabled: Boolean = true): Modifier {
+    val keyboard = LocalSoftwareKeyboardController.current
+    return if (!enabled) this else pointerInput(field) {
+        detectTapGestures {
+            field.requestFocus()
+            keyboard?.show()
+        }
+    }
+}
+
+/** A nutrition number that turns into a text field while the nutrition lock is open. */
+@Composable
+private fun SheetNumber(
+    label: String,
+    value: String,
+    unlocked: Boolean,
+    style: TextStyle,
+    onEdit: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    focus: FocusRequester = remember { FocusRequester() }
+) {
+    if (!unlocked) {
+        Text(value, style = style, maxLines = 1, modifier = modifier)
+        return
+    }
+    // The cursor waits behind the number.
+    fun draftOf(text: String) = TextFieldValue(text, TextRange(text.length))
+    var draft by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(draftOf(value)) }
+    var focused by remember { mutableStateOf(false) }
+    // A new serving changes the numbers that aren't being typed in.
+    LaunchedEffect(value, focused) { if (!focused) draft = draftOf(value) }
+    BasicTextField(
+        value = draft,
+        onValueChange = {
+            val typed = it.text != draft.text
+            draft = it
+            if (typed) onEdit(it.text)
+        },
+        singleLine = true,
+        textStyle = style,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        cursorBrush = SolidColor(AppColors.Calorie),
+        modifier = modifier
+            .width(IntrinsicSize.Min)
+            .widthIn(min = if (style.textAlign == TextAlign.End) 92.dp else 40.dp)
+            .focusRequester(focus)
+            .onFocusChanged { focused = it.isFocused }
+            .semantics { contentDescription = label }
+    )
+}
+
+/** One nutrient: its name, the number, and the unit in a column of its own so numbers line up. */
+@Composable
+internal fun SheetNutritionRow(
+    label: String,
+    value: String,
+    unit: String,
+    unlocked: Boolean = false,
+    onEdit: (String) -> Unit = {}
+) = SheetRow {
+    Text(label, fontSize = 16.sp, modifier = Modifier.weight(1f).padding(end = 12.dp))
+    SheetNumber(
+        label = label,
+        value = value,
+        unlocked = unlocked,
+        style = TextStyle(
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.End,
+            fontFeatureSettings = "tnum"
+        ),
+        onEdit = onEdit
+    )
+    Text(unit, fontSize = 14.sp, color = sheetGrey, modifier = Modifier.padding(start = 6.dp).widthIn(min = 32.dp))
+}
+
+/** Which meal, which day and what time. */
+@Composable
+internal fun SheetMealCard(
+    mealType: MealType,
+    onMealTypeChange: (MealType) -> Unit,
+    loggedDate: LocalDate,
+    loggedTime: LocalTime,
+    onEditDate: () -> Unit,
+    onEditTime: () -> Unit
+) {
+    val context = LocalContext.current
+    val dateFormatter = remember { mediumDateFormatter() }
+    val timeFormatter = remember(context) { DateTimeFormatter.ofPattern(clockTimePattern(context), Locale.getDefault()) }
+    SheetPillCard {
+        SheetMealTypeRow(mealType, onMealTypeChange)
+        SheetHairline()
+        SheetRow(onClick = onEditDate) {
+            Text(stringResource(R.string.label_date), fontSize = 16.sp, modifier = Modifier.weight(1f))
+            SheetPickedValue(loggedDate.format(dateFormatter))
+        }
+        SheetHairline()
+        SheetRow(onClick = onEditTime) {
+            Text(stringResource(R.string.label_time), fontSize = 16.sp, modifier = Modifier.weight(1f))
+            SheetPickedValue(loggedTime.format(timeFormatter))
+        }
+    }
+}
+
+@Composable
+private fun SheetPickedValue(text: String) =
+    Text(text, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = AppColors.Calorie)
+
+/** The meal, with its menu opening under the value and not at the row's left edge. */
+@Composable
+internal fun SheetMealTypeRow(mealType: MealType, onMealTypeChange: (MealType) -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    SheetRow(onClick = { expanded = true }) {
+        Text(stringResource(R.string.sheet_meal_type), fontSize = 16.sp, modifier = Modifier.weight(1f))
+        Box {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(
+                    sheetMealIcon(mealType),
+                    contentDescription = null,
+                    tint = AppColors.Calorie,
+                    modifier = Modifier.size(20.dp)
+                )
+                SheetPickedValue(stringResource(mealType.displayNameRes))
+                Icon(
+                    Icons.Filled.UnfoldMore,
+                    contentDescription = null,
+                    tint = AppColors.Calorie,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            SheetGlassDropdownMenu(expanded, onDismissRequest = { expanded = false }, menuWidth = 184.dp) {
+                for (meal in MealType.values()) {
+                    SheetGlassDropdownMenuItem(
+                        label = stringResource(meal.displayNameRes),
+                        leadingIcon = sheetMealIcon(meal),
+                        selected = meal == mealType,
+                        onClick = {
+                            onMealTypeChange(meal)
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+// -- Serving ----------------------------------------------------------------------------
 
 @Composable
 internal fun ServingQuantityCard(
@@ -346,13 +841,10 @@ internal fun ServingQuantityCard(
     }
 
     SheetPillCard {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        SheetRow {
             Text(
                 stringResource(R.string.sheet_quantity),
-                fontSize = 17.sp,
+                fontSize = 16.sp,
                 modifier = Modifier
                     .padding(end = 8.dp)
                     .clickable { dismissKeyboard() }
@@ -362,70 +854,84 @@ internal fun ServingQuantityCard(
                     .weight(1f)
                     .clickable { dismissKeyboard() }
             )
-            BasicTextField(
-                value = quantityFieldValue,
-                onValueChange = { newValue ->
-                    updateQuantity(newValue.text)
-                },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                textStyle = TextStyle(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 17.sp,
-                    textAlign = TextAlign.End
-                ),
-                cursorBrush = SolidColor(AppColors.Calorie),
-                modifier = Modifier
-                    .widthIn(min = 80.dp, max = 112.dp)
-                    .focusRequester(focusRequester)
-                    .onFocusChanged { state ->
-                        if (quantityFocused && !state.isFocused) {
-                            finalizeQuantity()
-                        }
-                        quantityFocused = state.isFocused
-                    }
-            )
-            if (quantityText.isNotEmpty()) {
-                Spacer(Modifier.width(6.dp))
-                Icon(
-                    Icons.Filled.Cancel,
-                    contentDescription = stringResource(R.string.cd_clear_quantity),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+            Row(
+                Modifier
+                    .clip(SheetFieldShape)
+                    .background(sheetFill)
+                    .tapToType(focusRequester)
+                    .heightIn(min = 40.dp)
+                    .padding(start = 12.dp, end = if (quantityText.isEmpty()) 12.dp else 0.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                BasicTextField(
+                    value = quantityFieldValue,
+                    onValueChange = { newValue ->
+                        updateQuantity(newValue.text)
+                    },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    textStyle = TextStyle(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.End
+                    ),
+                    cursorBrush = SolidColor(AppColors.Calorie),
                     modifier = Modifier
-                        .size(20.dp)
-                        .clip(CircleShape)
-                        .clickable {
-                            updateQuantity("")
-                            focusRequester.requestFocus()
+                        .width(IntrinsicSize.Min)
+                        .widthIn(min = 56.dp, max = 112.dp)
+                        .focusRequester(focusRequester)
+                        .onFocusChanged { state ->
+                            if (quantityFocused && !state.isFocused) {
+                                finalizeQuantity()
+                            }
+                            quantityFocused = state.isFocused
                         }
                 )
+                if (quantityText.isNotEmpty()) {
+                    Icon(
+                        Icons.Filled.Cancel,
+                        contentDescription = stringResource(R.string.cd_clear_quantity),
+                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .clickable {
+                                updateQuantity("")
+                                focusRequester.requestFocus()
+                            }
+                            .padding(10.dp)
+                            .size(20.dp)
+                    )
+                }
             }
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(10.dp))
             if (pickerOptions.size > 1) {
                 Box {
                     Row(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(SheetFieldShape)
                             .clickable {
                                 dismissKeyboard()
                                 onMenuExpandedChange(true)
                             }
-                            .padding(horizontal = 4.dp, vertical = 4.dp),
+                            .heightIn(min = 48.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             selectedUnitLabel,
-                            fontSize = 17.sp,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
                             color = AppColors.Calorie,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             textAlign = TextAlign.End,
-                            modifier = Modifier.widthIn(min = 32.dp, max = 88.dp)
+                            modifier = Modifier.widthIn(max = 110.dp)
                         )
                         Icon(
                             Icons.Filled.UnfoldMore,
                             contentDescription = null,
-                            tint = AppColors.Calorie
+                            tint = AppColors.Calorie,
+                            modifier = Modifier.size(18.dp)
                         )
                     }
                     SheetGlassDropdownMenu(
@@ -453,10 +959,10 @@ internal fun ServingQuantityCard(
             } else {
                 Text(
                     selectedUnitLabel,
-                    fontSize = 17.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    fontSize = 16.sp,
+                    color = sheetGrey,
                     modifier = Modifier
-                        .widthIn(min = 24.dp, max = 88.dp)
+                        .widthIn(max = 110.dp)
                         .clickable { dismissKeyboard() }
                 )
             }
@@ -467,7 +973,7 @@ internal fun ServingQuantityCard(
                 ?.takeIf { it > 0 && ServingAmountExpression.containsOperation(quantityFieldValue.text) }
             SheetHairline()
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 SheetCalculatorKey("C") {
@@ -496,15 +1002,12 @@ internal fun ServingQuantityCard(
 
         if (showGramTotal && !selectedOption.isGramUnit) {
             SheetHairline()
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(stringResource(R.string.label_total), fontSize = 17.sp, modifier = Modifier.weight(1f))
+            SheetRow {
+                Text(stringResource(R.string.label_total), fontSize = 16.sp, modifier = Modifier.weight(1f))
                 Text(
                     "~${sheetFormatGrams(servingSizeGrams)} $gramUnit",
-                    fontSize = 17.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                    fontSize = 16.sp,
+                    color = sheetGrey
                 )
             }
         }
@@ -517,22 +1020,18 @@ private fun RowScope.SheetCalculatorKey(
     emphasized: Boolean = false,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(10.dp)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .weight(1f)
-            .height(36.dp)
-            .clip(shape)
-            .background(
-                if (emphasized) AppColors.Calorie
-                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.075f)
-            )
+            .height(40.dp)
+            .clip(SheetFieldShape)
+            .background(if (emphasized) AppColors.Calorie else sheetFill)
             .clickable(onClick = onClick)
     ) {
         Text(
             label,
-            color = if (emphasized) Color.White else MaterialTheme.colorScheme.onSurface,
+            color = if (emphasized) AppColors.OnCalorie else MaterialTheme.colorScheme.onSurface,
             fontSize = when {
                 label.length > 7 -> 12.sp
                 label.length > 4 -> 14.sp
@@ -545,44 +1044,15 @@ private fun RowScope.SheetCalculatorKey(
     }
 }
 
-@Composable
-internal fun SheetNutritionRow(label: String, value: String, unit: String, dim: Boolean = false) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            label,
-            fontSize = 16.sp,
-            color = if (dim) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                    else MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f)
-        )
-        Text(
-            value,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Spacer(Modifier.width(6.dp))
-        Text(
-            unit,
-            fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-            modifier = Modifier.width(36.dp)
-        )
-    }
-}
-
 /** Caption that introduces the opt-in amino acid estimates in a More Nutrition card (#491). */
 @Composable
 internal fun SheetAminoAcidHeader() {
     Text(
         stringResource(R.string.nutrition_amino_acids_ai_estimate),
         fontSize = 13.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-        modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp)
+        lineHeight = 18.sp,
+        color = sheetGrey,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
     )
 }
 
@@ -590,7 +1060,7 @@ internal fun SheetAminoAcidHeader() {
 internal fun SheetHairline() {
     Box(
         Modifier
-            .padding(start = 18.dp)
+            .padding(start = 16.dp)
             .fillMaxWidth()
             .height(0.5.dp)
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
@@ -693,52 +1163,6 @@ internal fun SheetGlassDropdownMenuItem(
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                 modifier = Modifier.size(18.dp)
-            )
-        }
-    }
-}
-
-/** Date/time card shared by the review and edit sheets. */
-@Composable
-internal fun SheetDateTimeCard(
-    loggedDate: LocalDate,
-    loggedTime: LocalTime,
-    onEditDate: () -> Unit,
-    onEditTime: () -> Unit
-) {
-    val context = LocalContext.current
-    val dateFormatter = remember { mediumDateFormatter() }
-    val timeFormatter = remember(context) { DateTimeFormatter.ofPattern(clockTimePattern(context), Locale.getDefault()) }
-    SheetPillCard {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onEditDate)
-                .padding(horizontal = 18.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.label_date), fontSize = 17.sp, modifier = Modifier.weight(1f))
-            Text(
-                loggedDate.format(dateFormatter),
-                fontSize = 17.sp,
-                color = AppColors.Calorie,
-                fontWeight = FontWeight.Medium
-            )
-        }
-        SheetHairline()
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onEditTime)
-                .padding(horizontal = 18.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.label_time), fontSize = 17.sp, modifier = Modifier.weight(1f))
-            Text(
-                loggedTime.format(timeFormatter),
-                fontSize = 17.sp,
-                color = AppColors.Calorie,
-                fontWeight = FontWeight.Medium
             )
         }
     }

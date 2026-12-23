@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -18,7 +19,7 @@ import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 @Composable
 internal fun InlinePicker(
-    label: String, value: String, icon: @Composable () -> Unit,
+    label: String, value: String, icon: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
     @StringRes help: Int? = null,
     options: @Composable ColumnScope.(close: () -> Unit) -> Unit
@@ -60,16 +61,17 @@ internal fun <T> SettingChoiceRow(
     label: String,
     selection: T,
     options: List<T>,
-    icon: ImageVector,
+    icon: ImageVector? = null,
     modifier: Modifier = Modifier,
     optionLabel: @Composable (T) -> String,
     subtitle: (@Composable (T) -> String?)? = null,
     optionIcon: ((T) -> ImageVector)? = null,
     @StringRes help: Int? = null,
+    color: Color = AppColors.Calorie,
     onSelect: (T) -> Unit
 ) {
-    InlinePicker(label, optionLabel(selection), {
-        Icon(icon, null, Modifier.size(20.dp), tint = AppColors.Calorie)
+    InlinePicker(label, optionLabel(selection), icon?.let {
+        { Icon(it, null, Modifier.size(22.dp), tint = color) }
     }, modifier, help) { close ->
         for (option in options) {
             MenuOption(optionLabel(option), option == selection, subtitle = subtitle?.invoke(option),

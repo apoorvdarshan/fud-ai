@@ -29,13 +29,15 @@ struct CalorieRangeSettings: View {
             ceilingText = ceiling > 0 ? String(unit.displayValue(kcal: ceiling)) : ""
             editing = true
         } label: {
-            LabeledContent("Optional Calorie Range") {
-                if floor == 0 && ceiling == 0 { Text("Not set") }
-                else {
-                    Text(verbatim: [floor, ceiling].map { $0 > 0 ? unit.format(kcal: $0) : "—" }.joined(separator: " – "))
-                }
-            }
+            SettingsValueRow(
+                title: String(localized: "Optional Calorie Range"), systemImage: "arrow.up.and.down",
+                value: floor == 0 && ceiling == 0
+                    ? String(localized: "Not set")
+                    : [floor, ceiling].map { $0 > 0 ? unit.format(kcal: $0) : "—" }.joined(separator: " – "),
+                showsChevron: true
+            )
         }
+        .buttonStyle(.plain)
         .sheet(isPresented: $editing) {
             NavigationStack {
                 Form {
@@ -45,8 +47,11 @@ struct CalorieRangeSettings: View {
                     } footer: {
                         Text("Leave either bound blank to skip it. This range is for reference and does not change your targets.")
                     }
+                    .listRowBackground(AppColors.appCard)
                 }
+                .settingsList()
                 .navigationTitle("Optional Calorie Range")
+                .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel") { editing = false } }
                     ToolbarItem(placement: .confirmationAction) {

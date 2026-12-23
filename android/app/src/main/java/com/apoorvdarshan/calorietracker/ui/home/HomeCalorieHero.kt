@@ -36,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -66,9 +65,9 @@ import com.apoorvdarshan.calorietracker.services.CalorieBalanceDirection
 import com.apoorvdarshan.calorietracker.services.DailySummaryPolicy
 import com.apoorvdarshan.calorietracker.services.WeightPrediction
 import com.apoorvdarshan.calorietracker.services.health.HealthDailyEnergy
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.rememberLaunchFill
-import com.apoorvdarshan.calorietracker.ui.progress.AwayOrange
 import com.apoorvdarshan.calorietracker.ui.progress.WeightForecastFormat
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
@@ -114,25 +113,26 @@ internal fun CalorieHero(
     val ratio = if (goal > 0) (current.toFloat() / goal).coerceIn(0f, 1f) else 0f
     val fill = rememberLaunchFill(ratio)
     val dialFill = { fill.value }
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val density = LocalDensity.current
         val measurer = rememberTextMeasurer()
         val style = LocalTextStyle.current.copy(
             fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium
         )
         // Measure the actual translated labels before placing the four rows beside the dial.
-        val available = with(density) { (maxWidth - 196.dp - 14.dp - 20.dp).roundToPx() }
-        fun fits(text: String) = measurer.measure(text, style, softWrap = false).size.width <= available
+        val available = with(density) { (maxWidth - DialWidth - 10.dp - 20.dp).roundToPx() }
+        fun fits(text: String, weight: FontWeight = FontWeight.Medium) =
+            measurer.measure(text, style.copy(fontWeight = weight), softWrap = false).size.width <= available
         val sideBySide = (estimates.isNotEmpty() || hasActivity || forecast != null) &&
             listOfNotNull(burn, stepLabel, forecast?.text).all(::fits) &&
-            estimates.all { fits(it.value) && fits(it.label) }
+            estimates.all { fits(it.value, FontWeight.Bold) && fits(it.label) }
         ProvideTextStyle(style) {
             if (sideBySide) {
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     CalorieDial(current, goal, dialFill)
                     val gap = if (density.fontScale > 1.15f) 4.dp else 8.dp
                     Column(Modifier.width(IntrinsicSize.Max), verticalArrangement = Arrangement.spacedBy(gap)) {
-                        estimates.forEach { EnergyValue(it, wrap = !fits(it.text)) }
+                        estimates.forEach { EnergyValue(it, wrap = !fits(it.text, FontWeight.Bold)) }
                         if (estimates.isNotEmpty() && hasActivity) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f))
                         }
@@ -157,6 +157,8 @@ internal fun CalorieHero(
     }
 }
 
+private val DialWidth = 188.dp
+
 @Composable
 private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
     val energyUnit = LocalEnergyUnit.current
@@ -172,11 +174,12 @@ private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
         current > goal -> stringResource(R.string.home_macro_over_format, (shownCurrent - shownGoal).formattedWholeNumber())
         else -> stringResource(R.string.home_macro_goal_reached)
     }
-    val gradientColors = listOf(AppColors.CalorieStart, AppColors.CalorieEnd)
-    val trackColor = AppColors.Calorie.copy(alpha = 0.12f)
+    val fillColor = AppColors.Calorie
+    val textColor = MaterialTheme.colorScheme.onSurface
+    val trackColor = textColor.copy(alpha = 0.1f)
 
     Box(
-        modifier = Modifier.width(196.dp),
+        modifier = Modifier.width(DialWidth),
         contentAlignment = Alignment.TopCenter
     ) {
         Canvas(
@@ -199,7 +202,7 @@ private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
                 style = Stroke(width = stroke, cap = StrokeCap.Butt, pathEffect = dash)
             )
             drawArc(
-                brush = Brush.horizontalGradient(gradientColors),
+                color = fillColor,
                 startAngle = 180f,
                 sweepAngle = 180f * fill(),
                 useCenter = false,
@@ -220,7 +223,7 @@ private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
                 stringResource(
                     if (energyUnit == EnergyUnit.KJ) R.string.home_kilojoules else R.string.widget_calories
                 ).uppercase(LocalConfiguration.current.locales[0]),
-                modifier = Modifier.widthIn(max = 94.dp),
+                modifier = Modifier.widthIn(max = 82.dp),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(6.sp, 12.sp, 0.5.sp),
@@ -228,14 +231,14 @@ private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
                 lineHeight = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.5.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 formattedCurrent,
                 modifier = Modifier.widthIn(max = 148.dp),
                 autoSize = TextAutoSize.StepBased(18.sp, 42.sp, 1.sp),
                 style = TextStyle(
-                    brush = Brush.linearGradient(gradientColors),
+                    color = fillColor,
                     fontSize = 42.sp,
                     lineHeight = 46.sp,
                     fontWeight = FontWeight.Bold
@@ -243,16 +246,15 @@ private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
                 maxLines = 1
             )
             val goalLabel = stringResource(R.string.progress_stat_goal)
-            val accent = AppColors.Calorie
             Text(
                 text = buildAnnotatedString {
                     if (goal > 0 && current != goal) {
                         append("$goalLabel ${shownGoal.formattedWholeNumber()}")
                         append(if (LocalDensity.current.fontScale > 1.15f) " · " else "  ·  ")
                     }
-                    withStyle(SpanStyle(color = accent)) { append(statusText) }
+                    withStyle(SpanStyle(color = textColor, fontWeight = FontWeight.Bold)) { append(statusText) }
                 },
-                modifier = Modifier.widthIn(max = 172.dp),
+                modifier = Modifier.widthIn(max = 164.dp),
                 textAlign = TextAlign.Center,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
@@ -298,8 +300,15 @@ private fun EnergyValue(estimate: HomeEstimate, wrap: Boolean = false) {
                 color = AppColors.Calorie, textAlign = TextAlign.Center
             )
         }
-        Text(if (wrap) "${estimate.value}\n${estimate.label}" else estimate.text,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val valueStyle = SpanStyle(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
+        Text(
+            buildAnnotatedString {
+                withStyle(valueStyle) { append(estimate.value) }
+                append(if (wrap) "\n" else " ")
+                append(estimate.label)
+            },
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
@@ -339,11 +348,11 @@ private fun ForecastValue(forecast: HomeForecast, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(Icons.Filled.MonitorWeight, contentDescription = null, tint = if (forecast.warning) AwayOrange else AppColors.Calorie, modifier = Modifier.size(16.dp))
+        Icon(Icons.Filled.MonitorWeight, contentDescription = null, tint = if (forecast.warning) AppMeaning.Warning else AppMeaning.Body, modifier = Modifier.size(16.dp))
         Text(forecast.text, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null,
-            tint = AppColors.Calorie.copy(alpha = 0.6f), modifier = Modifier.size(14.dp)
+            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f), modifier = Modifier.size(14.dp)
         )
     }
 }
@@ -351,7 +360,7 @@ private fun ForecastValue(forecast: HomeForecast, onClick: () -> Unit) {
 @Composable
 private fun ActivityValue(icon: ImageVector, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Icon(icon, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(16.dp))
+        Icon(icon, contentDescription = null, tint = AppMeaning.EnergyBurn, modifier = Modifier.size(16.dp))
         Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

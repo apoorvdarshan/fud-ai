@@ -23,7 +23,7 @@ struct HostedAISettingsView: View {
     var body: some View {
         List {
             Section {
-                Picker("AI Mode", selection: $aiMode) {
+                SettingsMenu(title: "AI Mode", systemImage: "sparkles", value: aiMode.displayName, selection: $aiMode) {
                     ForEach(AIMode.allCases) { mode in
                         Text(mode.displayName).tag(mode)
                     }
@@ -40,42 +40,57 @@ struct HostedAISettingsView: View {
             } footer: {
                 Text("BYOK uses your own provider keys with no limits. Hosted uses Fud AI’s Plus/Pro plan and burns your daily pool, then credit bank.")
             }
+            .listRowBackground(AppColors.appCard)
 
             if aiMode == .hosted {
                 Section {
-                    LabeledContent("Plan", value: rc.activePlan.displayName)
+                    row("Plan", "crown.fill") {
+                        AppStatusTag(text: rc.activePlan.displayName, color: AppColors.calorie)
+                    }
                     if !rc.hasHostedEntitlement {
-                        LabeledContent("Free scans left", value: "\(quotaManager.freeActionsRemaining)")
+                        row("Free scans left", "camera.fill") { number("\(quotaManager.freeActionsRemaining)") }
                     }
                     if let end = rc.trialEndsAt {
-                        LabeledContent("Trial ends", value: end.formatted(date: .abbreviated, time: .shortened))
+                        row("Trial ends", "calendar") {
+                            Text(end.formatted(date: .abbreviated, time: .shortened))
+                                .foregroundStyle(.secondary)
+                        }
                     }
                     if rc.hasHostedEntitlement {
-                        LabeledContent("Today (UTC)", value: "\(quota.dailyUsed)/\(quota.dailyLimit)")
-                        LabeledContent("Credit bank", value: "\(quota.creditBank)")
+                        row("Today (UTC)", "chart.bar.fill") {
+                            number("\(quota.dailyUsed)") + Text(verbatim: "/\(quota.dailyLimit)").foregroundStyle(.secondary)
+                        }
+                        row("Credit bank", "bolt.fill") { number("\(quota.creditBank)") }
                     }
                 } header: {
                     Text("Hosted Plan")
                 } footer: {
                     Text("Usage is metered by Fud AI’s server per AI call and resets at midnight UTC. Coach replies that need several tool calls use several actions.")
                 }
+                .listRowBackground(AppColors.appCard)
 
                 Section {
                     Button("Subscribe or Upgrade") { showPaywall = true }
-                    Button("Buy Credits") { showCredits = true }
-                        .disabled(!rc.hasHostedEntitlement)
+                        .buttonStyle(AppPrimaryButtonStyle())
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
                 }
             }
 
             Section {
-                Button("Restore Purchases") {
+                if aiMode == .hosted {
+                    action("Buy Credits", "plus.circle.fill") { showCredits = true }
+                        .disabled(!rc.hasHostedEntitlement)
+                }
+                action("Restore Purchases", "arrow.clockwise") {
                     Task { await restore() }
                 }
                 .disabled(isRestoring)
             }
+            .listRowBackground(AppColors.appCard)
         }
+        .settingsList()
         .navigationTitle("AI Access")
-        .listRowBackground(AppColors.appCard)
         .task {
             await rc.refreshCustomerInfo()
             await rc.loadOfferings()
@@ -97,6 +112,23 @@ struct HostedAISettingsView: View {
         } message: {
             Text(restoreMessage ?? "")
         }
+    }
+
+    private func row(_ title: LocalizedStringKey, _ systemImage: String, @ViewBuilder value: () -> some View) -> some View {
+        SettingsRow(title: Text(title), icon: { SettingsIcon(systemImage: systemImage) }, trailing: value)
+            .accessibilityElement(children: .combine)
+    }
+
+    private func number(_ value: String) -> Text {
+        Text(verbatim: value)
+            .font(.system(.title3, design: .rounded, weight: .bold))
+            .monospacedDigit()
+            .foregroundStyle(Color.primary)
+    }
+
+    private func action(_ title: LocalizedStringKey, _ systemImage: String, run: @escaping () -> Void) -> some View {
+        Button(action: run) { SettingsLabel(title, systemImage: systemImage) }
+            .tint(.primary)
     }
 
     private func restore() async {

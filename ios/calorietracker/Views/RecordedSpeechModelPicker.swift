@@ -10,17 +10,14 @@ struct RecordedSpeechModelPicker: View {
     }
 
     var body: some View {
-        Picker(selection: Binding(
-            get: { provider.recordedModelOrDefault(selectedModel) },
-            set: { selectedModel = provider.recordedModelOrDefault($0) }
-        )) {
+        let model = provider.recordedModelOrDefault(selectedModel)
+        SettingsMenu(
+            title: "Model", systemImage: "brain", value: model,
+            selection: Binding(get: { model }, set: { selectedModel = provider.recordedModelOrDefault($0) })
+        ) {
             ForEach(provider.recordedModelChoices, id: \.self) { model in
                 Text(verbatim: model).tag(model)
             }
-        } label: {
-            Label("Model", systemImage: "slider.horizontal.3")
         }
-        .pickerStyle(.menu)
-        .tint(.secondary)
     }
 }

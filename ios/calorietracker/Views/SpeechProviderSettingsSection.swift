@@ -1,35 +1,5 @@
 import SwiftUI
 
-/// Keep provider logos in the menu and show just one, in the leading position, on the row.
-struct SpeechProviderMenu<Selection: Hashable, Icon: View, Options: View>: View {
-    let title: LocalizedStringKey
-    let value: String
-    @Binding var selection: Selection
-    @ViewBuilder let icon: () -> Icon
-    @ViewBuilder let options: () -> Options
-
-    var body: some View {
-        Menu {
-            Picker(selection: $selection, content: options) { Text(title) }
-                .pickerStyle(.inline)
-                .labelsHidden()
-        } label: {
-            LabeledContent {
-                HStack(spacing: 5) {
-                    Text(verbatim: value)
-                    Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.medium))
-                }
-                .foregroundStyle(.secondary)
-            } label: {
-                Label { Text(title) } icon: { icon() }
-            }
-        }
-        .tint(.secondary)
-        .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(verbatim: value))
-    }
-}
-
 struct SpeechProviderSettingsSection: View {
     @State private var primary = SpeechSettings.selectedProvider
     @State private var backup = SpeechSettings.selectedFallbackProvider
@@ -38,10 +8,8 @@ struct SpeechProviderSettingsSection: View {
 
     var body: some View {
         Section {
-            AISettingsSubsectionHeader(title: String(localized: "Speech-to-Text"),
-                                       systemImage: "waveform", help: .speechToText)
-            SpeechProviderMenu(title: "Primary", value: primary.displayName,
-                               selection: Binding(get: { primary }, set: choosePrimary)) {
+            SettingsMenu(title: "Primary", value: primary.displayName,
+                         selection: Binding(get: { primary }, set: choosePrimary)) {
                 SpeechProviderBrandIcon(provider: primary)
             } options: {
                 ForEach(SpeechProvider.availableProviders) { provider in
@@ -51,22 +19,24 @@ struct SpeechProviderSettingsSection: View {
             .accessibilityIdentifier("settings.speech.provider")
             .id("speech-provider-\(revision)")
             SpeechOptions(provider: primary).id(primary)
+        } header: {
+            SettingsHelpHeader(title: String(localized: "Speech-to-Text"), help: .speechToText)
         } footer: {
             Text(primary.description)
         }
         .listRowBackground(AppColors.appCard)
 
         Section {
-            AISettingsSubsectionHeader(title: String(localized: "Backup"),
-                                       systemImage: "waveform.badge.plus", help: .speechBackup)
-                .id(SettingsTarget.fallback)
             if primary == .nativeIOS {
-                LabeledContent("Provider") { Text("Automatic") }
+                SettingsValueRow(
+                    title: String(localized: "Provider"), systemImage: "arrow.triangle.branch",
+                    value: String(localized: "Automatic")
+                )
             } else {
-                SpeechProviderMenu(title: "Provider", value: enabled ? backup.displayName : String(localized: "None"),
-                                   selection: Binding(get: { enabled ? backup : nil }, set: chooseBackup)) {
+                SettingsMenu(title: "Provider", value: enabled ? backup.displayName : String(localized: "None"),
+                             selection: Binding(get: { enabled ? backup : nil }, set: chooseBackup)) {
                     if enabled { SpeechProviderBrandIcon(provider: backup) }
-                    else { Image(systemName: "arrow.triangle.branch").foregroundStyle(AppColors.calorie) }
+                    else { SettingsIcon(systemImage: "arrow.triangle.branch") }
                 } options: {
                     Text("None").tag(nil as SpeechProvider?)
                     ForEach(SpeechProvider.availableBatchProviders.filter { $0 != primary }) { provider in
@@ -77,8 +47,11 @@ struct SpeechProviderSettingsSection: View {
                 .id("speech-backup-\(revision)")
                 if enabled { SpeechOptions(provider: backup).id(backup) }
             }
+        } header: {
+            SettingsHelpHeader(title: String(localized: "Backup"), help: .speechBackup)
         }
         .listRowBackground(AppColors.appCard)
+        .id(SettingsTarget.fallback)
         .onAppear { resolveConflict() }
 
         Section {
@@ -86,7 +59,7 @@ struct SpeechProviderSettingsSection: View {
             LocalSpeechModelSettingsView(manager: .parakeet, onAvailabilityChange: refresh)
             LocalSpeechModelSettingsView(manager: .qwen, onAvailabilityChange: refresh)
         } header: {
-            Label("On-Device Models", systemImage: "arrow.down.circle")
+            Text("On-Device Models")
         }
         .listRowBackground(AppColors.appCard)
         .id(SettingsTarget.downloads)
@@ -148,21 +121,18 @@ private struct SpeechOptions: View {
         if provider.recordedModelChoices.count > 1 {
             RecordedSpeechModelPicker(provider: provider)
         } else if !provider.defaultModel.isEmpty {
-            LabeledContent {
-                Text(verbatim: provider.defaultModel)
-            } label: {
-                Label("Model", systemImage: "brain")
+            SettingsRow(title: Text("Model")) {
+                SettingsIcon(systemImage: "brain")
+            } trailing: {
+                Text(verbatim: provider.defaultModel).foregroundStyle(.secondary)
             }
+            .accessibilityElement(children: .combine)
         }
-        Picker(selection: $language) {
+        SettingsMenu(title: "Language", systemImage: "globe", value: language.displayName, selection: $language) {
             ForEach(provider.languageChoices) { language in
                 Text(language.displayName).tag(language)
             }
-        } label: {
-            Label("Language", systemImage: "globe")
         }
-        .pickerStyle(.menu)
-        .tint(.secondary)
         .onChange(of: language) { _, value in SpeechSettings.setLanguage(value, for: provider) }
         if #available(iOS 26.0, *), provider == .appleSpeechAnalyzer {
             AppleSpeechAnalyzerAssetRow(language: language)
@@ -182,7 +152,7 @@ private struct SpeechKey: View {
     @State private var confirm = false
 
     var body: some View {
-        DisclosureGroup(isExpanded: $expanded) {
+        SettingsDisclosure(isExpanded: $expanded) {
             HStack {
                 Group {
                     if reveal { TextField(provider.apiKeyPlaceholder, text: $draft) }
@@ -194,31 +164,43 @@ private struct SpeechKey: View {
                 .accessibilityLabel("API Key")
                 Button { reveal.toggle() } label: {
                     Image(systemName: reveal ? "eye.slash" : "eye")
-                        .frame(width: 44, height: 44)
+                        .frame(width: 44, height: 24)
+                        .contentShape(Rectangle().inset(by: -10))
                 }
                 .buttonStyle(.borderless)
                 .accessibilityLabel(reveal ? Text("Hide API Key") : Text("Show API Key"))
             }
+            .appField()
+            .padding(.vertical, 6)
             HStack {
                 if dedicated {
                     Button("Delete", role: .destructive) { confirm = true }
+                        .buttonStyle(SettingsPillButtonStyle())
                         .confirmationDialog("API Key", isPresented: $confirm, titleVisibility: .visible) {
                             Button("Delete", role: .destructive) { save(nil) }
                         }
                 }
                 Spacer()
                 Button("Cancel") { expanded = false }
+                    .tint(.secondary)
                 Button("Save") { save(draft.trimmingCharacters(in: .whitespacesAndNewlines)) }
                     .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || draft == saved)
+                    .buttonStyle(SettingsPillButtonStyle())
             }.buttonStyle(.borderless)
-            if failed { Text("Couldn't save this change. Try again.").foregroundStyle(.red) }
-        } label: {
-            LabeledContent {
-                if saved == nil { Text("Missing API key").foregroundStyle(.orange) }
-                else if dedicated { Text("Saved") }
-                else { Text("AI Models") }
-            } label: {
-                Label("API Key", systemImage: "key.fill")
+            if failed { SettingsNotice(text: Text("Couldn't save this change. Try again."), color: .red) }
+        } title: {
+            SettingsRow(title: Text("API Key")) {
+                SettingsIcon(systemImage: "key.fill")
+            } trailing: {
+                if saved == nil {
+                    AppStatusTag(
+                        text: String(localized: "Missing API key"), systemImage: "exclamationmark.triangle.fill",
+                        color: AppColors.warning
+                    )
+                } else if dedicated {
+                    AppStatusTag(text: String(localized: "Saved"), systemImage: "checkmark.circle.fill")
+                }
+                else { Text("AI Models").foregroundStyle(.secondary) }
             }
         }
         .onAppear { refresh() }

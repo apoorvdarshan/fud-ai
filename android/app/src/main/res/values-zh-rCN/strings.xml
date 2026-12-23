@@ -47,7 +47,6 @@
     <string name="action_reset">重置</string>
     <string name="action_keep_going">继续努力</string>
     <string name="action_send">发送</string>
-    <string name="action_pin">固定</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -427,7 +426,6 @@
     <string name="home_sodium_format">钠：%1$.1fmg</string>
     <string name="home_potassium_format">钾：%1$.1fmg</string>
     <string name="home_cholesterol_format">胆固醇：%1$.1fmg</string>
-    <string name="home_serving_format">份量：约 %1$dg</string>
     <string name="home_protein_value">蛋白质：%1$dg</string>
     <string name="home_carbs_value">碳水：%1$dg</string>
     <string name="home_fat_value">脂肪：%1$dg</string>
@@ -451,7 +449,6 @@
     <string name="error_barcode_title">无法使用此条形码</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">食物详情</string>
     <string name="sheet_serving">份量</string>
     <string name="recipe_servings_title">食谱份数</string>
     <string name="recipe_servings_footer">请在添加所有食材后再设置。Fud AI 会拆分食谱，让你记录 1 份，已保存的餐食也会保留这个份量。</string>
@@ -468,7 +465,6 @@
     <string name="settings_add_menu_title">“+”菜单</string>
     <string name="settings_add_menu_food_section">添加食物菜单</string>
     <string name="settings_add_menu_groups">分组</string>
-    <string name="sheet_nutrition">营养</string>
     <string name="sheet_meal">餐食</string>
     <string name="sheet_more_nutrition">更多营养</string>
     <string name="sheet_name">名称</string>
@@ -949,7 +945,6 @@
     <string name="sheet_gender">性别</string>
     <string name="sheet_activity_level">活动水平</string>
     <string name="sheet_goal">目标</string>
-    <string name="sheet_target_weight">目标体重</string>
     <string name="sheet_weight">体重</string>
     <string name="sheet_birthday">生日</string>
     <string name="sheet_appearance">外观</string>
@@ -966,7 +961,6 @@
     <string name="sheet_selected_a11y">已选择</string>
     <string name="sheet_reset_to_auto">重置为自动平衡</string>
 
-    <string name="sheet_macros">宏量营养素</string>
     <string name="sheet_macros_subtitle">最多可将 2 个宏量营养素固定为精确克数。未固定的会根据剩余卡路里自动平衡。</string>
     <string name="sheet_macro_pinned">已固定</string>
     <string name="sheet_macro_auto">自动</string>
@@ -1192,7 +1186,6 @@
     <string name="export_range">范围</string>
     <string name="export_format">格式</string>
     <string name="export_action">导出</string>
-    <string name="settings_other_nutrients">其他营养素</string>
     <string name="settings_other_nutrient_goals">其他营养素目标</string>
     <string name="settings_fasting_tracking">禁食跟踪</string>
     <string name="settings_walk_run_quick_log">步行与跑步</string>
@@ -1283,9 +1276,6 @@
     <string name="settings_reset_autobalance">重置为自动平衡</string>
     <string name="settings_pace_loss_format">每周减 %1$s</string>
     <string name="settings_pace_gain_format">每周增 %1$s</string>
-    <string name="settings_macro_pin_hint">最多可将 2 个宏量营养素固定为精确克数。未固定的会根据剩余卡路里自动平衡。</string>
-    <string name="settings_macro_pinned_label_format">%1$s（已固定）</string>
-    <string name="settings_macro_auto_label_format">%1$s（自动）</string>
     <string name="vm_health_connect_needed">需要 Health Connect</string>
     <string name="vm_not_enough_energy">能量数据不足</string>
     <string name="vm_adaptive_on_message">自适应目标已开启。积累足够的饮食和体重数据后，Fud AI 会每周检查一次。</string>
@@ -1402,8 +1392,6 @@
     <plurals name="copy_foods_to">
         <item quantity="other">将 %1$d 种食物复制到%2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">第一张照片已保存</string>
-    <string name="home_take_second_shot">拍摄第二张</string>
     <string name="edit_reprocess_section">用 AI 重新处理</string>
     <string name="edit_reprocess_hint">添加备注来完善这条记录——例如一大碗，多加橄榄油——然后轻点“重新处理”</string>
     <string name="edit_reprocess">重新处理</string>
@@ -1413,8 +1401,6 @@
     <string name="edit_remove_from_favorites">从收藏中移除</string>
     <string name="edit_delete_food_log">删除饮食记录</string>
     <string name="edit_reprocessing_failed">重新处理失败</string>
-    <string name="section_date_time">日期与时间</string>
-    <string name="section_share">分享</string>
     <string name="placeholder_hour">小时</string>
     <string name="placeholder_minute">分钟</string>
     <string name="nutrition_label_trans_fat">反式脂肪</string>
@@ -1449,21 +1435,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">记录时也将餐食照片保存到相册</string>
     <string name="settings_other_nutrients_note">更新目标时会保留自定义值。将营养素恢复为默认值后，AI 就能再次调整它。</string>
     <string name="settings_amino_acids_note">开启后，AI 食物分析还会估算 9 种必需氨基酸。数值为 AI 估算，并非实测。</string>
-    <string name="settings_reset_defaults">恢复默认值</string>
     <string name="copy_from">复制自</string>
-    <string name="macro_protein_format">蛋白质：%1$s</string>
-    <string name="macro_carbs_format">碳水：%1$s</string>
-    <string name="macro_fat_format">脂肪：%1$s</string>
     <string name="macro_abbrev_protein">蛋</string>
     <string name="macro_abbrev_carbs">碳</string>
     <string name="macro_abbrev_fat">脂</string>
     <string name="home_meal_macro_summary_format">蛋%1$d · 碳%2$d · 脂%3$d</string>
     <string name="nutrient_fiber_format">膳食纤维：%1$s 克</string>
-    <string name="nutrient_sugar_format">糖：%1$s 克</string>
-    <string name="nutrient_sat_fat_format">饱和脂肪：%1$s 克</string>
     <string name="nutrient_sodium_format">钠：%1$s 毫克</string>
-    <string name="nutrient_potassium_format">钾：%1$s 毫克</string>
-    <string name="nutrient_cholesterol_format">胆固醇：%1$s 毫克</string>
     <string name="label_date">日期</string>
     <string name="label_time">时间</string>
     <string name="share_meal">分享餐食</string>

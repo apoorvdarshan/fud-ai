@@ -294,10 +294,10 @@ struct RepeatingScheduleEditor: View {
                     Text(verbatim: RepeatingFoodText.weekdayName(weekday, style: .veryShort))
                         .font(.system(.subheadline, design: .rounded, weight: .semibold))
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .foregroundStyle(isOn ? Color.white : Color.primary)
+                        .foregroundStyle(isOn ? AppColors.onCalorie : Color.primary)
                         .background(
-                            isOn ? AppColors.calorie : Color.secondary.opacity(0.15),
-                            in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            isOn ? AppColors.calorie : Color.primary.opacity(0.06),
+                            in: RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous)
                         )
                 }
                 .buttonStyle(.plain)
@@ -368,10 +368,7 @@ struct RepeatingFoodsSection: View {
                 if store.foods.isEmpty, query.isEmpty {
                     Section {
                         VStack(spacing: 10) {
-                            Image(systemName: "repeat")
-                                .font(.system(size: 26))
-                                .foregroundStyle(AppColors.calorie.opacity(0.4))
-                                .accessibilityHidden(true)
+                            AppIconTile("repeat", color: AppColors.food, size: 56)
                             Text("Foods you have every day, like a vitamin or your morning coffee, can log themselves. Open a logged food and choose Repeat.", tableName: table)
                                 .font(.system(.subheadline, design: .rounded))
                                 .foregroundStyle(.secondary)
@@ -558,11 +555,11 @@ private struct RepeatingFoodIcon: View {
             } else {
                 Image(systemName: "fork.knife")
                     .font(.title3)
-                    .foregroundStyle(AppColors.calorie)
+                    .foregroundStyle(AppColors.food)
             }
         }
         .frame(width: 44, height: 44)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .accessibilityHidden(true)
     }
 }

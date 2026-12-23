@@ -20,25 +20,26 @@ struct WorkoutLogCopySheet: View {
         NavigationStack {
             List {
                 Section {
-                    Picker("What to copy", selection: $includeSetDetails) {
-                        Text("Without details").tag(false)
-                        Text("With set details").tag(true)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Picker("What to copy", selection: $includeSetDetails) {
+                            Text("Without details").tag(false)
+                            Text("With set details").tag(true)
+                        }
+                        .pickerStyle(.segmented)
+                        Text(includeSetDetails
+                             ? "Copies sets, weights, reps, RPE, units, and timers."
+                             : "Adds exercise names only, with blank sets.")
+                            .font(.system(.footnote, design: .rounded))
+                            .foregroundStyle(.secondary)
                     }
-                    .pickerStyle(.segmented)
-                    .listRowBackground(Color.workoutPanel.opacity(0.24))
-                    Text(includeSetDetails
-                         ? "Copies sets, weights, reps, RPE, units, and timers."
-                         : "Adds exercise names only, with blank sets.")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.workoutMutedText)
-                        .listRowBackground(Color.workoutPanel.opacity(0.24))
+                    .padding(.vertical, 4)
                 } header: {
                     Text("What to copy")
                 }
+                .listRowBackground(AppColors.appCard)
                 if days.isEmpty {
-                    ContentUnavailableView("No previous workouts", systemImage: "calendar.badge.exclamationmark")
-                        .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
+                    AppEmptyState(systemImage: "calendar", color: AppColors.energyBurn, title: String(localized: "No previous workouts"))
+                        .listRowBackground(AppColors.appCard)
                 } else {
                     ForEach(days) { day in
                         Button {
@@ -47,21 +48,20 @@ struct WorkoutLogCopySheet: View {
                             WorkoutLogCopyDayRow(day: day)
                         }
                         .buttonStyle(.plain)
-                        .listRowBackground(Color.workoutPanel.opacity(0.24))
-                        .listRowSeparatorTint(Color.workoutHairline.opacity(0.28))
+                        .listRowBackground(AppColors.appCard)
                     }
                 }
             }
             .scrollContentBackground(.hidden)
-            .listStyle(.plain)
+            .listStyle(.insetGrouped)
             .background(Color.workoutBackground)
             .navigationTitle("Copy to \(targetTitle)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done", action: onClose)
-                        .font(.headline.weight(.heavy))
-                        .foregroundStyle(Color.workoutAccent)
+                        .fontWeight(.semibold)
+                        .tint(Color.workoutAccent)
                 }
             }
         }
@@ -78,45 +78,21 @@ private struct WorkoutLogCopyDayRow: View {
     }
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            Image(systemName: "calendar")
-                .font(.headline.weight(.black))
-                .foregroundStyle(Color.workoutAccent)
-                .frame(width: 38, height: 38)
-                .background(Color.workoutCard.opacity(0.60), in: Circle())
-                .overlay {
-                    Circle()
-                        .stroke(Color.workoutHairline.opacity(0.34), lineWidth: 0.7)
-                }
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(dayTitle)
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(Color.workoutCharcoal)
-                    .lineLimit(1)
-                Text(workoutNames)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.workoutMutedText)
-                    .lineLimit(2)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            VStack(alignment: .trailing, spacing: 4) {
+        AppRow(systemImage: "calendar", color: AppColors.energyBurn, title: dayTitle, subtitle: workoutNames) {
+            VStack(alignment: .trailing, spacing: 0) {
                 Text("\(day.exercises.count)")
-                    .font(.system(.title3, design: .rounded, weight: .black).monospacedDigit())
-                    .foregroundStyle(Color.workoutAccent)
+                    .font(.system(.headline, design: .rounded, weight: .bold).monospacedDigit())
                 Text(day.exercises.count == 1 ? "workout" : "workouts")
-                    .font(.caption2.weight(.heavy))
-                    .foregroundStyle(Color.workoutMutedText)
+                    .font(.system(.caption, design: .rounded))
+                    .foregroundStyle(.secondary)
             }
 
-            Image(systemName: "plus")
-                .font(.caption.weight(.black))
-                .foregroundStyle(Color.workoutOnAccent)
-                .frame(width: 28, height: 28)
-                .background(Color.workoutAccent, in: Circle())
+            Image(systemName: "plus.circle.fill")
+                .font(.system(size: 22, weight: .medium))
+                .foregroundStyle(Color.workoutAccent)
         }
-        .padding(.vertical, 4)
+        .lineLimit(2)
+        .contentShape(Rectangle())
     }
 
     private var dayTitle: String {

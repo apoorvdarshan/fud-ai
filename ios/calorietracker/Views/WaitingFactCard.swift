@@ -32,24 +32,24 @@ struct WaitingFactCard: View {
             switch card {
             case .editorial(let index):
                 Text(Fact.allCases[index].text)
-                    .font(.system(.body, design: .serif))
+                    .font(.system(.body, design: .rounded))
                     .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             case .measurement(let entry):
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: entry.food)
-                        .font(.system(.body, design: .serif, weight: .semibold))
+                        .font(.system(.body, design: .rounded, weight: .semibold))
                     if entry.preparation != "plain" {
                         Text(preparation(entry.preparation))
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
                     Text(summary(entry))
-                        .font(.system(.body, design: .serif))
+                        .font(.system(.body, design: .rounded))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Text(verbatim: "USDA FoodData Central")
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             }
         }
@@ -57,11 +57,10 @@ struct WaitingFactCard: View {
         .padding(.horizontal, 18)
         .padding(.vertical, 14)
         .frame(maxWidth: 360, alignment: .leading)
-        .background(AppColors.calorie.opacity(0.09), in: RoundedRectangle(cornerRadius: 18))
-        .overlay {
-            RoundedRectangle(cornerRadius: 18)
-                .strokeBorder(AppColors.calorie.opacity(0.24), lineWidth: 1)
-        }
+        .background(
+            AppColors.calorie.opacity(0.09),
+            in: RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous)
+        )
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("analysis.waitingFact")
     }

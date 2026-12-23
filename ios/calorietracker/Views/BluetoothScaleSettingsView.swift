@@ -52,6 +52,33 @@ enum BluetoothScaleText {
     }
 }
 
+/// A weight as a big number with its unit small and grey beside it.
+private struct ScaleWeight: View {
+    let kilograms: Double?
+    var size: CGFloat = 22
+    @ScaledMetric(relativeTo: .title2) private var scale: CGFloat = 1
+
+    var body: some View {
+        let size = size * min(scale, 1.5)
+        let parts = kilograms.map { BluetoothScaleText.weight(kilograms: $0).split(separator: " ") } ?? ["–"]
+        HStack(alignment: .firstTextBaseline, spacing: 4) {
+            Text(verbatim: String(parts[0]))
+                .font(.system(size: size, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(kilograms == nil ? Color.secondary : Color.primary)
+                .contentTransition(.numericText())
+            if parts.count > 1 {
+                Text(verbatim: String(parts[1]))
+                    .font(.system(size: max(size / 2, 13), weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// The Bluetooth scale row in Settings › Health & Data.
 struct BluetoothScaleSettingsSection: View {
     @Environment(BluetoothScaleManager.self) private var manager: BluetoothScaleManager?
@@ -62,18 +89,10 @@ struct BluetoothScaleSettingsSection: View {
                 NavigationLink {
                     BluetoothScaleSettingsView()
                 } label: {
-                    Label {
-                        HStack {
-                            Text("Bluetooth Scale", tableName: BluetoothScaleText.table)
-                            Spacer()
-                            summary(manager)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                    } icon: {
-                        Image(systemName: "scalemass.fill")
-                            .foregroundStyle(AppColors.calorie)
-                    }
+                    SettingsValueRow(
+                        title: String(localized: "Bluetooth Scale", table: BluetoothScaleText.table),
+                        systemImage: "scalemass.fill", color: AppColors.body, value: summary(manager)
+                    )
                 }
                 .accessibilityIdentifier("settings.bluetoothScale")
             } footer: {
@@ -83,17 +102,9 @@ struct BluetoothScaleSettingsSection: View {
         }
     }
 
-    @ViewBuilder
-    private func summary(_ manager: BluetoothScaleManager) -> some View {
-        if let scale = manager.pairedScale {
-            if manager.isEnabled {
-                Text(verbatim: BluetoothScaleText.name(of: scale.family))
-            } else {
-                Text("Off")
-            }
-        } else {
-            Text("Set Up", tableName: BluetoothScaleText.table)
-        }
+    private func summary(_ manager: BluetoothScaleManager) -> String {
+        guard let scale = manager.pairedScale else { return String(localized: "Set Up", table: BluetoothScaleText.table) }
+        return manager.isEnabled ? BluetoothScaleText.name(of: scale.family) : String(localized: "Off")
     }
 }
 
@@ -103,6 +114,7 @@ struct BluetoothScaleSettingsView: View {
     @Environment(BluetoothScaleManager.self) private var manager: BluetoothScaleManager?
     @Environment(\.openURL) private var openURL
     @State private var showsCopied = false
+    @ScaledMetric(relativeTo: .subheadline) private var nameWidth: CGFloat = 130
 
     private let table = BluetoothScaleText.table
 
@@ -117,8 +129,7 @@ struct BluetoothScaleSettingsView: View {
                 detailsSection(manager)
             }
         }
-        .scrollContentBackground(.hidden)
-        .background(AppColors.appBackground)
+        .settingsList()
         .navigationTitle(Text("Bluetooth Scale", tableName: table))
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear {
@@ -129,12 +140,9 @@ struct BluetoothScaleSettingsView: View {
     private func enableSection(_ manager: BluetoothScaleManager) -> some View {
         Section {
             Toggle(isOn: Binding(get: { manager.isEnabled }, set: { manager.setEnabled($0) })) {
-                Label {
-                    Text("Log Weight From My Scale", tableName: table)
-                } icon: {
-                    Image(systemName: "scalemass.fill")
-                        .foregroundStyle(AppColors.calorie)
-                }
+                SettingsLabel(
+                    Text("Log Weight From My Scale", tableName: table), systemImage: "scalemass.fill", color: AppColors.body
+                )
             }
             .tint(AppColors.calorie)
             .accessibilityIdentifier("bluetoothScale.enabled")
@@ -156,7 +164,7 @@ struct BluetoothScaleSettingsView: View {
                 }
                 .accessibilityIdentifier("bluetoothScale.forget")
             } else if manager.isSearching {
-                HStack(spacing: 10) {
+                HStack(spacing: 12) {
                     ProgressView()
                     Text("Looking for scales…", tableName: table)
                         .foregroundStyle(.secondary)
@@ -169,16 +177,20 @@ struct BluetoothScaleSettingsView: View {
                     manager.endSearch()
                 } label: {
                     Text("Stop Searching", tableName: table)
+                        .foregroundStyle(AppColors.calorie)
                 }
             } else {
-                Button {
-                    manager.beginSearch()
-                } label: {
-                    Text("Find My Scale", tableName: table)
-                        .font(.system(.body, design: .rounded, weight: .semibold))
+                VStack(alignment: .leading, spacing: 12) {
+                    Button {
+                        manager.beginSearch()
+                    } label: {
+                        Text("Find My Scale", tableName: table)
+                    }
+                    .buttonStyle(AppPrimaryButtonStyle())
+                    .accessibilityIdentifier("bluetoothScale.find")
+                    problemRow(manager)
                 }
-                .accessibilityIdentifier("bluetoothScale.find")
-                problemRow(manager)
+                .padding(.vertical, 6)
             }
         } header: {
             Text("My Scale", tableName: table)
@@ -195,31 +207,18 @@ struct BluetoothScaleSettingsView: View {
     }
 
     private func pairedRow(_ scale: BluetoothScaleManager.PairedScale, _ manager: BluetoothScaleManager) -> some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: BluetoothScaleText.name(of: scale.family))
-                    .font(.system(.body, design: .rounded, weight: .medium))
-                if !scale.name.isEmpty {
-                    Text(verbatim: scale.name)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                if !BluetoothScaleText.problem(for: manager.availability).isEmpty {
-                    problemRow(manager)
-                } else {
-                    Text("Ready. Step on your scale.", tableName: table)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            Spacer(minLength: 0)
-            if let weightKg = manager.liveWeightKg {
-                Text(verbatim: BluetoothScaleText.weight(kilograms: weightKg))
-                    .font(.system(.title3, design: .rounded, weight: .semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(AppColors.calorie)
+        VStack(alignment: .leading, spacing: 8) {
+            scaleRow(scale.family, name: scale.name, weightKg: manager.liveWeightKg)
+            if BluetoothScaleText.problem(for: manager.availability).isEmpty {
+                AppStatusTag(
+                    text: String(localized: "Ready. Step on your scale.", table: table),
+                    systemImage: "checkmark.circle.fill"
+                )
+            } else {
+                problemRow(manager)
             }
         }
+        .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
     }
 
@@ -228,32 +227,27 @@ struct BluetoothScaleSettingsView: View {
             AppHaptics.selection()
             manager.pair(candidate)
         } label: {
-            HStack(alignment: .center, spacing: 12) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: BluetoothScaleText.name(of: candidate.family))
-                        .font(.system(.body, design: .rounded, weight: .medium))
-                        .foregroundStyle(Color.primary)
-                    if !candidate.name.isEmpty {
-                        Text(verbatim: candidate.name)
-                            .font(.caption)
-                            .foregroundStyle(Color.secondary)
-                    }
-                    if candidate.weightKg == nil {
-                        Text("Tap to use this scale", tableName: table)
-                            .font(.caption)
-                            .foregroundStyle(Color.secondary)
-                    }
-                }
-                Spacer(minLength: 0)
-                if let weightKg = candidate.weightKg {
-                    Text(verbatim: BluetoothScaleText.weight(kilograms: weightKg))
-                        .font(.system(.title3, design: .rounded, weight: .semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(AppColors.calorie)
+            VStack(alignment: .leading, spacing: 2) {
+                scaleRow(candidate.family, name: candidate.name, weightKg: candidate.weightKg)
+                if candidate.weightKg == nil {
+                    Text("Tap to use this scale", tableName: table)
+                        .font(.system(.footnote, design: .rounded))
+                        .foregroundStyle(Color.secondary)
                 }
             }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityIdentifier("bluetoothScale.candidate")
+    }
+
+    private func scaleRow(_ family: ScaleFamily, name: String, weightKg: Double?) -> some View {
+        AppRow(
+            systemImage: "scalemass.fill", color: AppColors.body,
+            title: BluetoothScaleText.name(of: family), subtitle: name.isEmpty ? nil : name
+        ) {
+            if let weightKg { ScaleWeight(kilograms: weightKg) }
+        }
     }
 
     /// Why the scale cannot be heard right now, with the way out where there is one.
@@ -261,10 +255,8 @@ struct BluetoothScaleSettingsView: View {
     private func problemRow(_ manager: BluetoothScaleManager) -> some View {
         let text = BluetoothScaleText.problem(for: manager.availability)
         if !text.isEmpty {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(verbatim: text)
-                    .font(.caption)
-                    .foregroundStyle(.orange)
+            VStack(alignment: .leading, spacing: 4) {
+                SettingsNotice(text: Text(verbatim: text))
                 if manager.availability == .unauthorized {
                     Button {
                         if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -272,7 +264,10 @@ struct BluetoothScaleSettingsView: View {
                         }
                     } label: {
                         Text("Open Settings")
-                            .font(.caption.weight(.semibold))
+                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                            .foregroundStyle(AppColors.calorie)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.borderless)
                 }
@@ -282,9 +277,16 @@ struct BluetoothScaleSettingsView: View {
 
     private var supportedSection: some View {
         Section {
-            ForEach(BluetoothScaleText.supportedNames, id: \.self) { name in
-                Text(verbatim: name)
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: nameWidth), spacing: 12, alignment: .topLeading)],
+                alignment: .leading, spacing: 12
+            ) {
+                ForEach(BluetoothScaleText.supportedNames, id: \.self) { name in
+                    Text(verbatim: name)
+                        .font(.system(.subheadline, design: .rounded))
+                }
             }
+            .padding(.vertical, 6)
         } header: {
             Text("Supported Scales", tableName: table)
         } footer: {
@@ -309,10 +311,10 @@ struct BluetoothScaleSettingsView: View {
             } label: {
                 HStack {
                     Text("Copy Search Details", tableName: table)
+                        .foregroundStyle(AppColors.calorie)
                     Spacer()
                     if showsCopied {
-                        Text("Copied", tableName: table)
-                            .foregroundStyle(.secondary)
+                        AppStatusTag(text: String(localized: "Copied", table: table), systemImage: "checkmark")
                     }
                 }
             }
@@ -370,15 +372,22 @@ struct BluetoothScaleWeighInSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: AppLayout.cardSpacing) {
                     if let manager {
-                        content(manager)
+                        VStack(spacing: 16) { content(manager) }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 8)
+                            .appCard()
+                        if let notice = manager.notice {
+                            ScaleNoticeCard(notice: notice, manager: manager)
+                                .appCard()
+                                .accessibilityIdentifier("bluetoothScale.weighIn.notice")
+                        }
                     }
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 20)
+                .padding(.horizontal, AppLayout.sideMargin)
+                .padding(.top, 12)
                 .padding(.bottom, 24)
-                .frame(maxWidth: .infinity)
             }
             .background(AppColors.appBackground)
             .navigationTitle(Text("From Scale", tableName: table))
@@ -420,33 +429,20 @@ struct BluetoothScaleWeighInSheet: View {
     @ViewBuilder
     private func content(_ manager: BluetoothScaleManager) -> some View {
         let problem = BluetoothScaleText.problem(for: manager.availability)
-        Image(systemName: "scalemass.fill")
-            .font(.system(size: 40, weight: .semibold))
-            .foregroundStyle(AppColors.calorie)
-            .accessibilityHidden(true)
+        AppIconTile("scalemass.fill", color: AppColors.body, size: 56)
 
         if !manager.isEnabled || manager.pairedScale == nil {
             // Nothing to listen to yet: the way to choose a scale.
-            Text("Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.", tableName: table)
-                .font(.system(.subheadline, design: .rounded))
-                .foregroundStyle(Color.secondary)
-                .multilineTextAlignment(.center)
+            hint("Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.")
             NavigationLink {
                 settings
             } label: {
                 Text(manager.isEnabled ? "Find My Scale" : "Set Up", tableName: table)
-                    .font(.system(.body, design: .rounded, weight: .semibold))
-                    .foregroundStyle(Color.white)
-                    .padding(.horizontal, 22)
-                    .frame(minHeight: 46)
-                    .background(AppColors.calorie, in: Capsule())
             }
+            .buttonStyle(AppPrimaryButtonStyle())
             .accessibilityIdentifier("bluetoothScale.weighIn.setUp")
         } else if !problem.isEmpty {
-            Text(verbatim: problem)
-                .font(.system(.subheadline, design: .rounded))
-                .foregroundStyle(.orange)
-                .multilineTextAlignment(.center)
+            SettingsNotice(text: Text(verbatim: problem))
             if manager.availability == .unauthorized {
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -454,21 +450,18 @@ struct BluetoothScaleWeighInSheet: View {
                     }
                 } label: {
                     Text("Open Settings")
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
                 }
+                .buttonStyle(AppSecondaryButtonStyle())
             }
         } else {
-            Text(verbatim: manager.liveWeightKg.map { BluetoothScaleText.weight(kilograms: $0) } ?? "–")
-                .font(.system(size: 44, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(manager.liveWeightKg == nil ? Color.secondary.opacity(0.45) : Color.primary)
-                .contentTransition(.numericText())
+            ScaleWeight(kilograms: manager.liveWeightKg, size: 56)
                 .accessibilityIdentifier("bluetoothScale.weighIn.weight")
             if let bodyFat = manager.loggedBodyFat {
                 HStack(spacing: 6) {
                     Text("Body Fat")
+                        .foregroundStyle(.secondary)
                     Text(verbatim: (bodyFat * 100).formatted(.number.precision(.fractionLength(1))) + "%")
-                        .fontWeight(.semibold)
+                        .fontWeight(.bold)
                         .monospacedDigit()
                 }
                 .font(.system(.title3, design: .rounded))
@@ -476,36 +469,29 @@ struct BluetoothScaleWeighInSheet: View {
                 .accessibilityIdentifier("bluetoothScale.weighIn.bodyFat")
             }
             if manager.bodyFatUnreadable {
-                Text("Couldn't measure body fat. Stand on the scale with bare, dry feet.", tableName: table)
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.orange)
-                    .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("bluetoothScale.weighIn.barefoot")
+                SettingsNotice(
+                    text: Text("Couldn't measure body fat. Stand on the scale with bare, dry feet.", tableName: table)
+                )
+                .accessibilityIdentifier("bluetoothScale.weighIn.barefoot")
             }
             if manager.weighInComplete {
-                Label {
-                    Text("Done. You can step off.", tableName: table)
-                } icon: {
-                    Image(systemName: "checkmark.circle.fill")
-                }
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                .foregroundStyle(AppColors.calorie)
+                AppStatusTag(
+                    text: String(localized: "Done. You can step off.", table: table),
+                    systemImage: "checkmark.circle.fill"
+                )
                 .accessibilityIdentifier("bluetoothScale.weighIn.done.hint")
             } else if manager.liveWeightKg == nil {
                 // With a weight on the display there is nothing left to ask for.
-                Text(manager.hearsScale ? "Ready. Step on your scale." : "Step on your scale to wake it up.", tableName: table)
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(Color.secondary)
-                    .multilineTextAlignment(.center)
+                hint(manager.hearsScale ? "Ready. Step on your scale." : "Step on your scale to wake it up.")
             }
         }
+    }
 
-        if let notice = manager.notice {
-            ScaleNoticeCard(notice: notice, manager: manager)
-                .padding(14)
-                .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .accessibilityIdentifier("bluetoothScale.weighIn.notice")
-        }
+    private func hint(_ text: LocalizedStringKey) -> some View {
+        Text(text, tableName: table)
+            .font(.system(.subheadline, design: .rounded))
+            .foregroundStyle(Color.secondary)
+            .multilineTextAlignment(.center)
     }
 }
 
@@ -520,15 +506,22 @@ struct BluetoothScaleIntro: View {
         NavigationStack {
             List {
                 Section {
-                    Label {
-                        Text("Log Weight From My Scale", tableName: table)
-                    } icon: {
-                        Image(systemName: "scalemass.fill")
-                            .foregroundStyle(AppColors.calorie)
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(spacing: 12) {
+                            AppIconTile("scalemass.fill", color: AppColors.body)
+                            AppCardHeader(title: String(localized: "Log Weight From My Scale", table: table))
+                        }
+                        Group {
+                            Text("Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.", tableName: table)
+                            Text("To turn it on, go to \(BluetoothScaleText.settingsPath) and choose your scale.", tableName: table)
+                                .foregroundStyle(.secondary)
+                        }
+                        .font(.system(.subheadline, design: .rounded))
                     }
-                    .font(.headline)
-                    Text("Step on your scale while Fud AI is open and your weight is logged for you, with body fat where your scale measures it.", tableName: table)
-                    Text("To turn it on, go to \(BluetoothScaleText.settingsPath) and choose your scale.", tableName: table)
+                    .padding(.vertical, 6)
+                }
+                .listRowBackground(AppColors.appCard)
+                Section {
                     NavigationLink {
                         BluetoothScaleSettingsView()
                             .toolbar {
@@ -537,16 +530,16 @@ struct BluetoothScaleIntro: View {
                                 }
                             }
                     } label: {
-                        Label {
-                            Text("Set Up", tableName: table)
-                        } icon: {
-                            Image(systemName: "slider.horizontal.3")
-                                .foregroundStyle(AppColors.calorie)
-                        }
+                        Text("Set Up", tableName: table)
                     }
+                    .buttonStyle(AppPrimaryButtonStyle())
+                    .navigationLinkIndicatorVisibility(.hidden)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
                     .accessibilityIdentifier("bluetoothScale.intro.setUp")
                 }
             }
+            .settingsList()
             .navigationTitle(Text("Bluetooth Scale", tableName: table))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -624,7 +617,7 @@ struct ScaleNoticeCard: View {
         case .logged:
             HStack(spacing: 10) {
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundStyle(AppColors.calorie)
+                    .foregroundStyle(.green)
                     .accessibilityHidden(true)
                 Text(verbatim: Self.message(for: notice, bodyFat: manager.loggedBodyFat))
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
@@ -637,9 +630,7 @@ struct ScaleNoticeCard: View {
         case .needsConfirmation:
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 10) {
-                    Image(systemName: "scalemass.fill")
-                        .foregroundStyle(AppColors.calorie)
-                        .accessibilityHidden(true)
+                    AppIconTile("scalemass.fill", color: AppColors.body)
                     Text(verbatim: Self.message(for: notice))
                         .font(.system(.subheadline, design: .rounded, weight: .semibold))
                         .lineLimit(3)
@@ -662,10 +653,12 @@ struct ScaleNoticeCard: View {
         Button(action: action) {
             title
                 .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                .foregroundStyle(prominent ? Color.white : Color.primary)
+                .foregroundStyle(prominent ? AppColors.onCalorie : Color.primary)
                 .padding(.horizontal, 14)
-                .frame(minHeight: 34)
-                .background(prominent ? AnyShapeStyle(AppColors.calorie) : AnyShapeStyle(.secondary.opacity(0.15)), in: Capsule())
+                .frame(minHeight: 36)
+                .background(prominent ? AppColors.calorie : Color.primary.opacity(0.08), in: Capsule())
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)

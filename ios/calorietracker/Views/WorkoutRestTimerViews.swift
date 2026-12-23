@@ -5,7 +5,6 @@ struct WorkoutRestTimerBar: View {
     let timer: WorkoutRestTimer
     let onExtend: () -> Void
     let onSkip: () -> Void
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         TimelineView(.periodic(from: timer.startedAt, by: 1)) { context in
@@ -29,11 +28,11 @@ struct WorkoutRestTimerBar: View {
                     // or wraps: a long translation of Rest gives way instead.
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text("Rest")
-                            .font(.system(.caption, design: .rounded, weight: .heavy))
-                            .foregroundStyle(Color.workoutMutedText)
+                            .font(.system(.footnote, design: .rounded, weight: .medium))
+                            .foregroundStyle(.secondary)
                             .lineLimit(1)
                         Text(WorkoutRestTimer.clockText(seconds: timer.remainingSeconds(at: context.date)))
-                            .font(.system(.title3, design: .rounded, weight: .heavy).monospacedDigit())
+                            .font(.system(.title3, design: .rounded, weight: .bold).monospacedDigit())
                             .foregroundStyle(Color.workoutCharcoal)
                             .contentTransition(.numericText(countsDown: true))
                             .lineLimit(1)
@@ -41,8 +40,8 @@ struct WorkoutRestTimerBar: View {
                             .layoutPriority(1)
                     }
                     Text(timer.exerciseName)
-                        .font(.system(.caption2, design: .rounded, weight: .semibold))
-                        .foregroundStyle(Color.workoutMutedText)
+                        .font(.system(.footnote, design: .rounded))
+                        .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -50,7 +49,7 @@ struct WorkoutRestTimerBar: View {
 
                 Button(action: onExtend) {
                     Text("+15s")
-                        .font(.system(.subheadline, design: .rounded, weight: .heavy).monospacedDigit())
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold).monospacedDigit())
                         .lineLimit(1)
                         .frame(minWidth: 44, minHeight: 36)
                 }
@@ -61,8 +60,10 @@ struct WorkoutRestTimerBar: View {
 
                 Button(action: onSkip) {
                     Text("Skip")
-                        .font(.system(.subheadline, design: .rounded, weight: .heavy))
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                        .foregroundStyle(AppColors.onCalorie)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         .frame(minWidth: 44, minHeight: 36)
                 }
                 .buttonStyle(.borderedProminent)
@@ -75,12 +76,12 @@ struct WorkoutRestTimerBar: View {
         .padding(.trailing, 10)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
-        .background(Color.workoutPanel, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(Color.workoutHairline.opacity(0.82), lineWidth: 0.8)
+        // It floats over the list, so it is the one card here with a shadow.
+        .background {
+            RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous)
+                .fill(AppColors.appCard)
+                .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
         }
-        .shadow(color: Color.black.opacity(colorScheme == .light ? 0.10 : 0.30), radius: 12, x: 0, y: 6)
         .accessibilityIdentifier("workout.rest.bar")
     }
 }
@@ -95,12 +96,14 @@ struct WorkoutRestSetButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: isResting ? "hourglass.circle.fill" : "hourglass")
-                .font(.system(size: 15, weight: .bold))
-                .frame(width: 32, height: 36)
+                .font(.system(size: 16, weight: .medium))
+                // The icon sits under the card's bin and arrow, not in the middle of its touch area.
+                .frame(width: 20)
+                .frame(width: 36, height: 44, alignment: .trailing)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .foregroundStyle(isResting ? Color.workoutAccent : Color.workoutMutedText.opacity(0.72))
+        .foregroundStyle(isResting ? Color.workoutAccent : Color.secondary)
         .accessibilityLabel(Text("Start rest after set \(setNumber)"))
     }
 }

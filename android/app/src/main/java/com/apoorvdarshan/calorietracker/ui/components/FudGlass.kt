@@ -17,11 +17,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
@@ -74,28 +71,6 @@ fun FudGlassColumn(
         padding = 0.dp
     ) {
         Column(Modifier.padding(padding), content = content)
-    }
-}
-
-@Composable
-fun FudIconBubble(
-    icon: ImageVector,
-    modifier: Modifier = Modifier,
-    size: Dp = 34.dp,
-    iconSize: Dp = 19.dp,
-    tint: Color = AppColors.Calorie
-) {
-    val plainIconSize = if (iconSize < size * 0.88f) size * 0.88f else iconSize
-    Box(
-        modifier = modifier.size(size),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = tint,
-            modifier = Modifier.size(plainIconSize)
-        )
     }
 }
 

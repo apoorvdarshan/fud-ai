@@ -90,20 +90,24 @@ struct TipJarSettingsSection: View {
         Button {
             if let product { Task { await tipJar.purchase(product) } }
         } label: {
-            HStack(spacing: 10) {
-                // PixelLab-generated pixel art; .none interpolation keeps pixels crisp.
-                Image(tier.icon)
-                    .resizable()
-                    .interpolation(.none)
-                    .scaledToFit()
-                    .frame(width: 24, height: 24)
-                Text(tier.name)
-                    .foregroundStyle(.primary)
-                Spacer()
+            HStack(spacing: 8) {
+                Label {
+                    Text(tier.name)
+                        .foregroundStyle(.primary)
+                } icon: {
+                    // PixelLab-generated pixel art; .none interpolation keeps pixels crisp.
+                    Image(tier.icon)
+                        .resizable()
+                        .interpolation(.none)
+                        .scaledToFit()
+                        .frame(width: 26, height: 26)
+                }
+                Spacer(minLength: 0)
                 if tipJar.purchasingID == tier.productID || (product == nil && tipJar.isLoading) {
                     ProgressView()
                 } else if let product {
                     Text(product.localizedPriceString)
+                        .fontWeight(.semibold)
                         .foregroundStyle(AppColors.calorie)
                 } else {
                     // Store unreachable (offline, or products still propagating).

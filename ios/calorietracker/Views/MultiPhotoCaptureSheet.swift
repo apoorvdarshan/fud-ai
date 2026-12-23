@@ -1,27 +1,6 @@
 import SwiftUI
 import PhotosUI
 
-private struct NativeSheetToolbarButton: View {
-    let title: LocalizedStringKey
-    var isEmphasized = false
-    var isDisabled = false
-    let action: () -> Void
-
-    var body: some View {
-        button
-    }
-
-    private var button: some View {
-        Button(action: action) {
-            Text(title)
-                .fixedSize()
-                .foregroundStyle(AppColors.calorie)
-        }
-        .fontWeight(isEmphasized ? .semibold : .regular)
-        .disabled(isDisabled)
-    }
-}
-
 // MARK: - Multi-photo Capture Review
 struct MultiPhotoCaptureSheet: View {
     @Binding var images: [UIImage]
@@ -43,25 +22,28 @@ struct MultiPhotoCaptureSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    if photoLimit == AIProvider.defaultMealPhotoLimit {
-                        Text("\(images.count) of 10 photos")
-                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Text("\(images.count) of \(photoLimit) photos")
-                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.secondary)
-                        Group {
-                            if photoLimitIsHosted {
-                                Text("Hosted AI accepts up to \(photoLimit) photos per request.")
-                            } else {
-                                Text("Your AI setup accepts up to \(photoLimit) photos per request.")
+                VStack(alignment: .leading, spacing: AppLayout.cardSpacing) {
+                    Group {
+                        if photoLimit == AIProvider.defaultMealPhotoLimit {
+                            Text("\(images.count) of 10 photos")
+                                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text("\(images.count) of \(photoLimit) photos")
+                                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                .foregroundStyle(.secondary)
+                            Group {
+                                if photoLimitIsHosted {
+                                    Text("Hosted AI accepts up to \(photoLimit) photos per request.")
+                                } else {
+                                    Text("Your AI setup accepts up to \(photoLimit) photos per request.")
+                                }
                             }
+                            .font(.system(.footnote, design: .rounded))
+                            .foregroundStyle(.secondary)
                         }
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        .foregroundStyle(.secondary)
                     }
+                    .padding(.horizontal, AppLayout.cardPadding)
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: 12) {
@@ -70,7 +52,7 @@ struct MultiPhotoCaptureSheet: View {
                                     .resizable()
                                     .scaledToFill()
                                     .frame(width: 240, height: 260)
-                                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                                    .clipShape(RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
                                     .overlay(alignment: .topTrailing) {
                                         Button {
                                             onRemove(index)
@@ -78,10 +60,11 @@ struct MultiPhotoCaptureSheet: View {
                                             Image(systemName: "xmark")
                                                 .font(.caption.weight(.bold))
                                                 .foregroundStyle(.white)
-                                                .frame(width: 30, height: 30)
+                                                .frame(width: 32, height: 32)
                                                 .background(.black.opacity(0.6), in: Circle())
+                                                .frame(width: 44, height: 44)
                                         }
-                                        .padding(10)
+                                        .padding(4)
                                     }
                                     .overlay(alignment: .bottomLeading) {
                                         Text("Photo \(index + 1)")
@@ -99,23 +82,19 @@ struct MultiPhotoCaptureSheet: View {
                     .scrollTargetBehavior(.viewAligned)
 
                     if images.count < photoLimit {
-                        HStack {
-                            Spacer()
-                            Button {
-                                if isImportingPhotos {
-                                    showAdditionalPhotoPicker = true
-                                } else {
-                                    onAddPhoto()
-                                }
-                            } label: {
-                                Label(
-                                    isImportingPhotos ? "Add Photos" : "Add Photo",
-                                    systemImage: isImportingPhotos ? "photo.on.rectangle" : "camera.fill"
-                                )
+                        Button {
+                            if isImportingPhotos {
+                                showAdditionalPhotoPicker = true
+                            } else {
+                                onAddPhoto()
                             }
-                            .buttonStyle(.bordered)
-                            .tint(AppColors.calorie)
+                        } label: {
+                            Label(
+                                isImportingPhotos ? "Add Photos" : "Add Photo",
+                                systemImage: isImportingPhotos ? "photo.on.rectangle" : "camera.fill"
+                            )
                         }
+                        .buttonStyle(AppSecondaryButtonStyle())
                     }
 
                     HStack(spacing: 12) {
@@ -126,14 +105,14 @@ struct MultiPhotoCaptureSheet: View {
                                 Button {
                                     showProgressiveInfo = true
                                 } label: {
-                                    Image(systemName: "info.circle.fill")
-                                        .foregroundStyle(AppColors.calorie)
+                                    Image(systemName: "info.circle")
+                                        .foregroundStyle(.secondary)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel("How Progressive Meal works")
                             }
                             Text("Photo 1 → 2 → 3 follows each ingredient added to the same plate. Visible scale differences become ingredient weights.")
-                                .font(.caption)
+                                .font(.system(.footnote, design: .rounded))
                                 .foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -143,29 +122,24 @@ struct MultiPhotoCaptureSheet: View {
                             .tint(AppColors.calorie)
                             .disabled(images.count < 2)
                     }
-                    .padding(14)
-                    .background(
-                        Color(.secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    )
+                    .appCard()
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Note for food analysis (optional)")
-                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.secondary)
+                        AppSectionTitle(String(localized: "Note for food analysis (optional)"))
+                            .padding(.horizontal, AppLayout.cardPadding)
                         TextField(
                             "e.g. chicken is 180g, rice is 220g, use half the sauce",
                             text: $description,
                             axis: .vertical
                         )
                         .lineLimit(3...6)
-                        .padding(14)
-                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+                        .font(.system(.body, design: .rounded))
+                        .appCard()
                     }
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppColors.appBackground)
             .navigationTitle("Meal Photos")
             .navigationBarTitleDisplayMode(.inline)
             .photosPicker(
@@ -177,21 +151,17 @@ struct MultiPhotoCaptureSheet: View {
             )
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    NativeSheetToolbarButton(title: "Cancel", action: onCancel)
+                    Button("Cancel", action: onCancel)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    NativeSheetToolbarButton(
-                        title: "Analyze",
-                        isEmphasized: true,
+                    FoodMainActionButton("Analyze") { onAnalyze(progressiveMeal && images.count > 1) }
                         // A hosted set over the limit stays here until photos are removed; the
                         // count and the hosted note above say why (#801).
-                        isDisabled: !AIProviderSettings.canAnalyzeMealPhotos(
+                        .disabled(!AIProviderSettings.canAnalyzeMealPhotos(
                             count: images.count,
                             limit: photoLimit,
                             limitIsHosted: photoLimitIsHosted
-                        ),
-                        action: { onAnalyze(progressiveMeal && images.count > 1) }
-                    )
+                        ))
                 }
             }
             .onChange(of: images.count) { _, count in
@@ -226,58 +196,40 @@ struct ContextDescriptionSheet: View {
                             .resizable()
                             .scaledToFit()
                             .frame(maxHeight: 240)
-                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .strokeBorder(AppColors.calorie.opacity(0.15), lineWidth: 1)
-                            )
+                            .clipShape(RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Note for food analysis (optional)")
-                            .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.secondary)
+                        AppSectionTitle(String(localized: "Note for food analysis (optional)"))
+                            .padding(.horizontal, AppLayout.cardPadding)
 
                         ZStack(alignment: .topLeading) {
                             if description.isEmpty {
                                 Text("e.g. \"This is a half portion\" or \"Cooked in olive oil\"")
-                                    .foregroundStyle(.tertiary)
-                                    .font(.body)
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 10)
+                                    .foregroundStyle(.secondary)
                                     .allowsHitTesting(false)
                             }
                             TextField("", text: $description, axis: .vertical)
-                                .font(.body)
                                 .lineLimit(3...6)
                                 .textFieldStyle(.plain)
                                 .focused($isFocused)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 10)
                         }
-                        .padding(12)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(Color(.secondarySystemGroupedBackground))
-                        )
+                        .font(.system(.body, design: .rounded))
+                        .appCard()
                     }
 
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppColors.appBackground)
             .navigationTitle("Add Description")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    NativeSheetToolbarButton(title: "Cancel", action: onCancel)
+                    Button("Cancel", action: onCancel)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    NativeSheetToolbarButton(
-                        title: "Analyze",
-                        isEmphasized: true,
-                        action: onAnalyze
-                    )
+                    FoodMainActionButton("Analyze", action: onAnalyze)
                 }
             }
             .onAppear { isFocused = true }

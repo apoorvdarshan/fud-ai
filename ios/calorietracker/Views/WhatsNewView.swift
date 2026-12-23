@@ -192,6 +192,11 @@ struct WhatsNewSheet: View {
 
     private var pages: [WhatsNewPage] { WhatsNewPages.pages(access: access, edition: edition, asked: askedBefore) }
     private var isLast: Bool { selection >= pages.count - 1 }
+    /// These pages have a main button of their own, so the one below them steps back.
+    private var pageHasMainButton: Bool {
+        guard pages.indices.contains(selection) else { return false }
+        return pages[selection] == .access || pages[selection] == .plusOffer
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -274,24 +279,20 @@ struct WhatsNewSheet: View {
     private var controls: some View {
         HStack(spacing: 12) {
             if selection > 0 {
-                Button {
+                Button("Previous") {
                     withAnimation(.easeInOut(duration: 0.3)) { selection -= 1 }
-                } label: {
-                    WhatsNewButtonLabel(title: "Previous", prominent: false)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(AppSecondaryButtonStyle())
                 .accessibilityIdentifier("whatsNew.previous")
             }
-            Button {
+            Button(isLast ? "Close" : "Next") {
                 if isLast {
                     onClose()
                 } else {
                     withAnimation(.easeInOut(duration: 0.3)) { selection += 1 }
                 }
-            } label: {
-                WhatsNewButtonLabel(title: isLast ? "Close" : "Next", prominent: true)
             }
-            .buttonStyle(.plain)
+            .whatsNewButton(prominent: !pageHasMainButton)
             .accessibilityIdentifier(isLast ? "whatsNew.close" : "whatsNew.next")
         }
     }
@@ -354,19 +355,16 @@ private struct WhatsNewLiveVoicePage: View {
                     .foregroundStyle(.white)
                     .frame(width: 38, height: 38)
                     .background(.black.opacity(0.5), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .padding(10)
+            .padding(7)
             .accessibilityLabel(muted ? Text("Turn sound on") : Text("Turn sound off"))
             .accessibilityIdentifier("whatsNew.sound")
         }
         .background(Color.black)
-        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .strokeBorder(.white.opacity(0.08))
-        }
-        .shadow(color: .black.opacity(0.22), radius: 18, y: 8)
+        .clipShape(RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
     }
 }
 
@@ -465,18 +463,14 @@ private struct WhatsNewAccessPage: View {
             VStack(spacing: 10) {
                 // Only plans that can actually be bought; otherwise the paywall would be empty.
                 if access.canBuyPlans {
-                    Button(action: onPlans) {
-                        WhatsNewButtonLabel(title: "See Plus & Pro Plans", systemImage: "sparkles", prominent: true)
-                    }
-                    .buttonStyle(.plain)
+                    Button("See Plus & Pro Plans", systemImage: "sparkles", action: onPlans)
+                        .buttonStyle(AppPrimaryButtonStyle())
                     .accessibilityIdentifier("whatsNew.plans")
                 }
 
                 if access.needsLiveVoiceSetup {
-                    Button(action: onAddKey) {
-                        WhatsNewButtonLabel(title: "Add an API Key", systemImage: "key.fill", prominent: !access.canBuyPlans)
-                    }
-                    .buttonStyle(.plain)
+                    Button("Add an API Key", systemImage: "key.fill", action: onAddKey)
+                        .whatsNewButton(prominent: !access.canBuyPlans)
                     .accessibilityIdentifier("whatsNew.addKey")
 
                     HStack(spacing: 16) {
@@ -518,15 +512,11 @@ private struct WhatsNewPlusOfferPage: View {
             .fixedSize(horizontal: false, vertical: true)
 
             VStack(spacing: 10) {
-                Button(action: onTryFree) {
-                    WhatsNewButtonLabel(title: "Try 3 Free Scans", systemImage: "sparkles", prominent: true)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("whatsNew.tryFree")
-                Button(action: onPlans) {
-                    WhatsNewButtonLabel(title: "See Plus Plans", prominent: false)
-                }
-                .buttonStyle(.plain)
+                Button("Try 3 Free Scans", systemImage: "sparkles", action: onTryFree)
+                    .buttonStyle(AppPrimaryButtonStyle())
+                    .accessibilityIdentifier("whatsNew.tryFree")
+                Button("See Plus Plans", action: onPlans)
+                    .buttonStyle(AppSecondaryButtonStyle())
                 .accessibilityIdentifier("whatsNew.plusPlans")
             }
 
@@ -578,32 +568,26 @@ private struct WhatsNewSupportPage: View {
             .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 10) {
-                Button {
-                    AppRating.rate(openURL: openURL)
-                } label: {
-                    WhatsNewButtonLabel(title: "Rate the App", systemImage: "star.fill", prominent: false)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("whatsNew.rate")
-                Button {
-                    showShareSheet = true
-                } label: {
-                    WhatsNewButtonLabel(title: "Share the App", systemImage: "square.and.arrow.up", prominent: false)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("whatsNew.share")
+                Button("Rate the App", systemImage: "star.fill") { AppRating.rate(openURL: openURL) }
+                    .accessibilityIdentifier("whatsNew.rate")
+                Button("Share the App", systemImage: "square.and.arrow.up") { showShareSheet = true }
+                    .accessibilityIdentifier("whatsNew.share")
             }
+            .buttonStyle(AppSecondaryButtonStyle())
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
 
             VStack(alignment: .leading, spacing: 10) {
-                Text("Leave a Tip")
-                    .font(.system(.footnote, design: .rounded, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .textCase(.uppercase)
-                    .accessibilityAddTraits(.isHeader)
+                AppSectionTitle(String(localized: "Leave a Tip"))
+                // The last of an odd number takes the whole row.
+                let paired = TipJarStore.tiers.count / 2 * 2
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                    ForEach(TipJarStore.tiers) { tier in
+                    ForEach(TipJarStore.tiers.prefix(paired)) { tier in
                         tipButton(tier)
                     }
+                }
+                ForEach(TipJarStore.tiers.dropFirst(paired)) { tier in
+                    tipButton(tier)
                 }
             }
         }
@@ -652,9 +636,7 @@ private struct WhatsNewSupportPage: View {
                 .frame(height: 20)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .contentShape(Rectangle())
+            .appCard(padding: 12)
         }
         .buttonStyle(.plain)
         .disabled(product == nil || tipJar.purchasingID != nil)
@@ -691,62 +673,39 @@ private struct WhatsNewDeveloperPage: View {
             .fixedSize(horizontal: false, vertical: true)
 
             VStack(spacing: 0) {
-                socialRow("Follow on X", handle: FudAILinks.socialHandle, systemImage: "at", url: FudAILinks.x)
-                Divider().padding(.leading, 52)
-                socialRow("Follow on Instagram", handle: FudAILinks.socialHandle, systemImage: "camera.fill", url: FudAILinks.instagram)
+                socialRow(String(localized: "Follow on X"), systemImage: "at", url: FudAILinks.x)
+                Divider().padding(.leading, 48)
+                socialRow(String(localized: "Follow on Instagram"), systemImage: "camera.fill", url: FudAILinks.instagram)
             }
-            .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .padding(.vertical, 4)
+            .padding(.horizontal, AppLayout.cardPadding)
+            .appCard(padding: 0)
 
-            VStack(spacing: 10) {
-                Label {
-                    Text("Join the Fud AI community")
-                        .font(.system(.headline, design: .rounded))
-                } icon: {
-                    Image(systemName: "bubble.left.and.bubble.right.fill")
-                        .foregroundStyle(AppColors.calorie)
-                }
-                Text("Get help, share ideas and meet other Fud AI users on Discord.")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                Button {
-                    openURL(FudAILinks.discord)
-                } label: {
-                    WhatsNewButtonLabel(title: "Join Discord", prominent: true)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("whatsNew.discord")
+            VStack(alignment: .leading, spacing: 14) {
+                AppRow(
+                    systemImage: "bubble.left.and.bubble.right.fill",
+                    title: String(localized: "Join the Fud AI community"),
+                    subtitle: String(localized: "Get help, share ideas and meet other Fud AI users on Discord.")
+                )
+                Button("Join Discord") { openURL(FudAILinks.discord) }
+                    .buttonStyle(AppSecondaryButtonStyle())
+                    .accessibilityIdentifier("whatsNew.discord")
             }
-            .padding(16)
-            .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .appCard()
         }
     }
 
-    private func socialRow(_ title: LocalizedStringKey, handle: String, systemImage: String, url: URL) -> some View {
+    private func socialRow(_ title: String, systemImage: String, url: URL) -> some View {
         Button {
             openURL(url)
         } label: {
-            HStack(spacing: 12) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.system(.body, design: .rounded, weight: .semibold))
-                        .foregroundStyle(.primary)
-                    Text(verbatim: handle)
-                        .font(.system(.subheadline, design: .rounded))
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
+            AppRow(systemImage: systemImage, title: title, subtitle: FudAILinks.socialHandle) {
                 Image(systemName: "arrow.up.right")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.system(.footnote, weight: .semibold))
                     .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 12)
+            .padding(.vertical, 4)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -773,29 +732,13 @@ private struct WhatsNewPageScroll<Content: View>: View {
     }
 }
 
-private struct WhatsNewButtonLabel: View {
-    let title: LocalizedStringKey
-    var systemImage: String?
-    let prominent: Bool
-
-    var body: some View {
-        HStack(spacing: 8) {
-            if let systemImage {
-                Image(systemName: systemImage)
-            }
-            Text(title)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+private extension View {
+    /// The page's main button, or a second one.
+    @ViewBuilder func whatsNewButton(prominent: Bool) -> some View {
+        if prominent {
+            buttonStyle(AppPrimaryButtonStyle())
+        } else {
+            buttonStyle(AppSecondaryButtonStyle())
         }
-        .font(.system(.body, design: .rounded, weight: .semibold))
-        .foregroundStyle(prominent ? Color.white : Color.primary)
-        .padding(.horizontal, 12)
-        .frame(maxWidth: .infinity)
-        .frame(minHeight: 52)
-        .background(
-            prominent ? AnyShapeStyle(AppColors.calorie) : AnyShapeStyle(Color.secondary.opacity(0.14)),
-            in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-        )
-        .contentShape(Rectangle())
     }
 }

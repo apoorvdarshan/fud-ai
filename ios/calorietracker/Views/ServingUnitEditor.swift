@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// How much was eaten: the amount in a field, and its unit.
 struct ServingUnitEditor: View {
     @Binding var quantityText: String
     @Binding var servingSizeGrams: Double
@@ -10,6 +11,7 @@ struct ServingUnitEditor: View {
     let focusRequest: Int
     var onEditingChanged: (Bool) -> Void
     var onClear: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var pickerOptions: [ServingUnitOption] {
         let options = ServingUnitOption.pickerOptions(for: unitOptions)
@@ -31,7 +33,20 @@ struct ServingUnitEditor: View {
     }
 
     var body: some View {
-        HStack(spacing: 8) {
+        let isLarge = typeSize.isAccessibilitySize
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 8))
+        layout {
+            Text("Quantity")
+            if !isLarge { Spacer(minLength: 0) }
+            HStack(spacing: 10) {
+                quantityField
+                unitControl
+            }
+        }
+    }
+
+    private var quantityField: some View {
+        HStack(spacing: 2) {
             EndEditingDecimalTextField(
                 text: $quantityText,
                 focusRequest: focusRequest,
@@ -43,7 +58,7 @@ struct ServingUnitEditor: View {
                 },
                 showsCalculatorToolbar: true
             )
-            .frame(width: 104)
+            .frame(minWidth: 56, maxWidth: typeSize.isAccessibilitySize ? .infinity : 104)
             .onChange(of: quantityText) { _, newValue in
                 guard let parsed = ServingAmountExpression.evaluate(newValue), parsed > 0 else { return }
                 servingSizeGrams = parsed * selectedOption.gramsPerUnit
@@ -55,43 +70,55 @@ struct ServingUnitEditor: View {
             if !quantityText.isEmpty {
                 Button(action: onClear) {
                     Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 17))
                         .foregroundStyle(.secondary)
+                        .frame(width: 32, height: 40)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Clear quantity")
             }
+        }
+        .padding(.leading, 10)
+        .padding(.trailing, quantityText.isEmpty ? 10 : 2)
+        .frame(minHeight: 40)
+        .background(
+            Color.primary.opacity(0.06),
+            in: RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous)
+        )
+    }
 
-            if pickerOptions.count > 1 {
-                Menu {
-                    ForEach(pickerOptions) { option in
-                        Button {
-                            selectedUnitID = option.id
-                        } label: {
-                            Text(displayUnit(for: option, quantity: option.id == selectedUnitID ? selectedQuantity : nil))
-                        }
+    /// Ends at the row's right edge, whatever the unit is.
+    @ViewBuilder
+    private var unitControl: some View {
+        if pickerOptions.count > 1 {
+            Menu {
+                ForEach(pickerOptions) { option in
+                    Button {
+                        selectedUnitID = option.id
+                    } label: {
+                        Text(displayUnit(for: option, quantity: option.id == selectedUnitID ? selectedQuantity : nil))
                     }
-                } label: {
-                    HStack(spacing: 3) {
-                        Text(selectedUnitLabel)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.78)
-                            .allowsTightening(true)
-                        Image(systemName: "chevron.up.chevron.down")
-                            .font(.caption.weight(.semibold))
-                    }
-                    .foregroundStyle(AppColors.calorie)
-                    .frame(width: 90, alignment: .trailing)
                 }
-                .buttonStyle(.plain)
-                .fixedSize(horizontal: true, vertical: false)
-            } else {
-                Text(selectedUnitLabel)
-                    .foregroundStyle(.secondary)
-                    .frame(
-                        width: selectedOption.normalizedUnit == "serving" ? 90 : 36,
-                        alignment: .leading
-                    )
+            } label: {
+                HStack(spacing: 3) {
+                    Text(selectedUnitLabel)
+                        .fontWeight(.medium)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.78)
+                        .allowsTightening(true)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption.weight(.semibold))
+                }
+                .foregroundStyle(AppColors.calorie)
+                .frame(maxWidth: 110, minHeight: 40, alignment: .trailing)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .fixedSize(horizontal: true, vertical: false)
+        } else {
+            Text(selectedUnitLabel)
+                .foregroundStyle(.secondary)
         }
     }
 

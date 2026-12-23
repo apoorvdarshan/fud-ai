@@ -67,6 +67,8 @@ struct WeekEnergyStrip: View {
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(.paging)
+        // Seven days share the width, so larger numbers than this would be cut.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         // Start anchored at the current week so the strip shows it before the first layout pass;
         // `scrolledWeek` then takes over for programmatic + user paging.
         .defaultScrollAnchor(Self.currentWeekAnchor)
@@ -113,18 +115,16 @@ struct WeekEnergyStrip: View {
         } label: {
             VStack(spacing: 6) {
                 Text(date.formatted(.dateTime.weekday(.narrow)))
-                    .font(.system(.caption2, design: .rounded, weight: .medium))
-                    .foregroundStyle(isSelected ? AppColors.calorie : Color.secondary.opacity(0.6))
+                    .font(.system(.caption2, design: .rounded, weight: isSelected ? .bold : .medium))
+                    .foregroundStyle(isSelected ? AppColors.calorie : .secondary)
 
                 Text(date.formatted(.dateTime.day()))
                     .font(.system(.body, design: .rounded, weight: .semibold))
-                    .foregroundStyle(isSelected ? .white : (isToday ? AppColors.calorie : .primary))
+                    .foregroundStyle(isSelected ? AppColors.onCalorie : (isToday ? AppColors.calorie : .primary))
                     .frame(width: 36, height: 36)
                     .background {
                         if isSelected {
-                            Circle()
-                                .fill(LinearGradient(colors: AppColors.calorieGradient, startPoint: .topLeading, endPoint: .bottomTrailing))
-                                .shadow(color: AppColors.calorie.opacity(0.35), radius: 6, y: 3)
+                            Circle().fill(AppColors.calorie)
                         } else if isToday {
                             Circle()
                                 .strokeBorder(AppColors.calorie.opacity(0.35), lineWidth: 1.5)
@@ -267,19 +267,6 @@ enum HomeTopNutrient: String, CaseIterable, Identifiable {
         }
     }
 
-    var gradientColors: [Color] {
-        switch self {
-        case .protein:
-            AppColors.proteinGradient
-        case .carbs:
-            AppColors.carbsGradient
-        case .fat:
-            AppColors.fatGradient
-        default:
-            AppColors.calorieGradient
-        }
-    }
-
     func value(from foodStore: FoodStore, on date: Date) -> Double {
         total(in: foodStore.entries(for: date))
     }
@@ -396,8 +383,11 @@ struct HomeNutrientPickerSheet: View {
 
                     if waterTrackingEnabled {
                         HStack(spacing: 12) {
-                            Label("Water", systemImage: "drop.fill")
-                                .foregroundStyle(AppColors.calorie)
+                            Label {
+                                Text("Water")
+                            } icon: {
+                                Image(systemName: "drop.fill").foregroundStyle(AppColors.water)
+                            }
                             Spacer()
                             Text("\(draftSelection.count + 1)")
                                 .font(.system(.caption, design: .rounded, weight: .semibold))
@@ -485,80 +475,7 @@ struct HomeNutrientPickerSheet: View {
     }
 }
 
-// MARK: - Macro Card
-
-struct MacroCard: View {
-    let label: String
-    let current: Double
-    let goal: Double
-    let unit: String
-    let gradientColors: [Color]
-
-    init(label: String, current: Int, goal: Int, gradientColors: [Color]) {
-        self.label = label
-        self.current = Double(current)
-        self.goal = Double(goal)
-        self.unit = "g"
-        self.gradientColors = gradientColors
-    }
-
-    init(label: String, current: Double, goal: Double, unit: String, gradientColors: [Color]) {
-        self.label = label
-        self.current = current
-        self.goal = goal
-        self.unit = unit
-        self.gradientColors = gradientColors
-    }
-
-    private var progress: Double {
-        goal > 0 ? min(current / goal, 1.0) : 0
-    }
-
-    var body: some View {
-        VStack(spacing: 8) {
-            HStack(alignment: .lastTextBaseline, spacing: 2) {
-                Text(formatted(current))
-                    .font(.system(.title, design: .rounded, weight: .bold))
-                    .foregroundStyle(gradientColors.first ?? .primary)
-                Text("/\(formatted(goal))\(unit)")
-                    .font(.system(.subheadline, design: .rounded, weight: .medium))
-                    .foregroundStyle(.secondary)
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
-
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule()
-                        .fill(gradientColors.first?.opacity(0.12) ?? Color.gray.opacity(0.12))
-
-                    Capsule()
-                        .fill(LinearGradient(colors: gradientColors, startPoint: .leading, endPoint: .trailing))
-                        .frame(width: max(6, geo.size.width * progress))
-                        .shadow(color: (gradientColors.first ?? .clear).opacity(0.3), radius: 4, y: 2)
-                        .animation(.spring(response: 0.8, dampingFraction: 0.75), value: progress)
-                }
-            }
-            .frame(height: 6)
-
-            Text(LocalizedDisplayText.text(label))
-                .font(.system(.caption, design: .rounded, weight: .medium))
-                .foregroundStyle(.secondary)
-
-            Text(String(format: LocalizedDisplayText.text("%@ left"), "\(formatted(max(goal - current, 0)))\(unit)"))
-                .font(.system(.caption2, design: .rounded))
-                .foregroundStyle(.tertiary)
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    private func formatted(_ value: Double) -> String {
-        if unit == "kcal" {
-            return "\(Int(value.rounded()))"
-        }
-        return MacroValueFormatter.string(value)
-    }
-}
+// MARK: - Summary
 
 /// The Home calorie dial's forecast line: "80 kg · Jan 3", or "Holding steady".
 struct HomeWeightForecast: Equatable {
@@ -593,7 +510,7 @@ struct HomeWeightForecast: Equatable {
 }
 
 /// Semicircle speedometer-style gauge for total calories — segmented (dashed) accent arc with the
-/// calorie count, "Calories" label, and remaining read out in the center. Flat, no card.
+/// calorie count, "Calories" label, and remaining read out in the center.
 struct CalorieGauge: View {
     let eaten: Int
     let goal: Int
@@ -607,9 +524,10 @@ struct CalorieGauge: View {
     var forecast: HomeWeightForecast? = nil
     var onForecastTap: () -> Void = {}
 
-    private let diameter: CGFloat = 196
+    private let diameter: CGFloat = 188
     private let lineWidth: CGFloat = 11
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var shownProgress: Double = 0
     @State private var lastEpoch = 0
     // The arc reads its colors from static AppColors accessors and none of the
@@ -677,17 +595,12 @@ struct CalorieGauge: View {
             ZStack {
                 Circle()
                     .trim(from: 0.5, to: 1.0)
-                    .stroke(AppColors.calorie.opacity(0.12), style: dashedStroke)
+                    .stroke(Color.primary.opacity(0.1), style: dashedStroke)
                     .padding(lineWidth / 2)
                 Circle()
                     .trim(from: 0.5, to: 0.5 + 0.5 * shownProgress)
-                    .stroke(
-                        LinearGradient(colors: AppColors.calorieGradient,
-                                       startPoint: .leading, endPoint: .trailing),
-                        style: dashedStroke
-                    )
+                    .stroke(AppColors.calorie, style: dashedStroke)
                     .padding(lineWidth / 2)
-                    .shadow(color: AppColors.calorie.opacity(0.35), radius: 6, y: 2)
                     .animation(.spring(response: 0.9, dampingFraction: 0.85), value: shownProgress)
             }
             .frame(width: diameter, height: diameter)
@@ -703,14 +616,12 @@ struct CalorieGauge: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.4)
-                    .frame(maxWidth: 94)
+                    .frame(maxWidth: 82)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
 
                 Text(shownEaten.formatted())
                     .font(.system(size: 42, weight: .bold, design: .rounded))
-                    .foregroundStyle(
-                        LinearGradient(colors: AppColors.calorieGradient,
-                                       startPoint: .topLeading, endPoint: .bottomTrailing)
-                    )
+                    .foregroundStyle(AppColors.calorie)
                     .contentTransition(.numericText())
                     .animation(.snappy, value: shownEaten)
                     .lineLimit(1)
@@ -718,7 +629,7 @@ struct CalorieGauge: View {
                     .frame(maxWidth: 148)
 
                 let goalLabel = "\(String(localized: "Goal")) \(shownGoal.formatted())"
-                let status = Text(statusText).foregroundStyle(AppColors.calorie)
+                let status = Text(statusText).fontWeight(.bold)
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 6) {
                         if goal > 0, eaten != goal {
@@ -734,17 +645,18 @@ struct CalorieGauge: View {
                 }
                 .font(.system(.caption, design: .rounded, weight: .semibold))
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: diameter - 40)
+                .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : diameter - 40)
             }
             .padding(.top, 21)
         }
-        .frame(width: diameter)
+        // The largest text gets the card's whole width below the arc.
+        .frame(width: dynamicTypeSize.isAccessibilitySize ? nil : diameter)
     }
 
     private var hasActivity: Bool { burn != nil || steps != nil }
 
     private func summaryBesideDial(wrapMaintenance: Bool) -> some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             dial
             VStack(alignment: .leading, spacing: 8) {
                 if maintenance > 0 { estimates(wrapMaintenance: wrapMaintenance) }
@@ -793,10 +705,10 @@ struct CalorieGauge: View {
         HStack(alignment: wrap ? .firstTextBaseline : .center, spacing: 4) {
             Text(verbatim: symbol)
                 .font(.system(.footnote, design: .rounded, weight: .bold))
-                .frame(width: 15)
+                .frame(minWidth: 15)
                 .foregroundStyle(AppColors.calorie)
                 .accessibilityHidden(true)
-            Text(verbatim: value + (wrap ? "\n" : " ") + label)
+            Text("\(Text(verbatim: value).fontWeight(.bold).foregroundStyle(.primary))\(wrap ? "\n" : " ")\(label)")
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
         }
@@ -809,14 +721,14 @@ struct CalorieGauge: View {
         Button(action: onForecastTap) {
             HStack(spacing: 4) {
                 Image(systemName: "scalemass.fill")
-                    .frame(width: 15)
-                    .foregroundStyle(forecast.isWarning ? Color.orange : AppColors.calorie)
+                    .frame(minWidth: 15)
+                    .foregroundStyle(forecast.isWarning ? AppColors.warning : AppColors.body)
                 Text(verbatim: forecast.text)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                 Image(systemName: "chevron.right")
                     .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(AppColors.calorie.opacity(0.6))
+                    .foregroundStyle(.tertiary)
             }
             .contentShape(Rectangle())
         }
@@ -829,7 +741,7 @@ struct CalorieGauge: View {
 
     private func activity(_ text: String, icon: String) -> some View {
         HStack(spacing: 4) {
-            Image(systemName: icon).frame(width: 15).foregroundStyle(AppColors.calorie).accessibilityHidden(true)
+            Image(systemName: icon).frame(minWidth: 15).foregroundStyle(AppColors.energyBurn).accessibilityHidden(true)
             Text(text).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
@@ -862,7 +774,9 @@ struct MacroLoadingBar: View {
     let current: Double
     let goal: Double
     let unit: String
-    let gradient: [Color]
+    let color: Color
+    /// Across both columns, with twice the segments.
+    var isWide = false
     /// Increments when the app is opened; drives the fill-from-zero reveal.
     var launchFillEpoch: Int = 0
 
@@ -879,50 +793,62 @@ struct MacroLoadingBar: View {
         guard goal > 0 else { return String(localized: "No goal") }
         let difference = goal - current
         if abs(difference) < 0.0001 { return String(localized: "Goal reached") }
-        let amount = MacroValueFormatter.display(abs(difference))
+        let amount = MacroValueFormatter.grouped(abs(difference))
         return difference > 0 ? String(localized: "\(amount)\(unit) left") : String(localized: "\(amount)\(unit) over")
     }
 
-    private var bar: some View {
-        SlantedProgressBar(progress: shownProgress, colors: gradient)
-    }
-
     var body: some View {
-        cellBody
-            .accessibilityElement(children: .combine)
-            .onAppear {
-                if lastEpoch != launchFillEpoch { playLaunchFill() } else { shownProgress = progress }
-            }
-            .onChange(of: launchFillEpoch) { _, _ in playLaunchFill() }
-            .onChange(of: progress) { _, newValue in
-                withAnimation(.spring(response: 0.8, dampingFraction: 0.78)) { shownProgress = newValue }
-            }
-    }
-
-    private var cellBody: some View {
         VStack(alignment: .leading, spacing: 5) {
-            HStack(alignment: .firstTextBaseline, spacing: 5) {
-                Text(LocalizedDisplayText.text(label))
-                    .font(.system(.caption, design: .rounded, weight: .semibold))
-                    .foregroundStyle(.primary)
-                Text(MacroValueFormatter.string(current))
-                    .font(.system(.subheadline, design: .rounded, weight: .bold))
-                    .foregroundStyle(LinearGradient(colors: gradient, startPoint: .leading, endPoint: .trailing))
-                    .contentTransition(.numericText())
-                    .animation(.snappy, value: current)
-                    .monospacedDigit()
-                    .layoutPriority(1)
-                Spacer(minLength: 4)
-                Text(statusText)
-                    .font(.system(.caption2, design: .rounded, weight: isOver ? .bold : .medium))
-                    .foregroundStyle(isOver ? AppColors.calorie : .secondary)
+            // A long name takes the line and moves what's left below it, so neither is cut.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    amount
+                    Spacer(minLength: 2)
+                    status
+                }
+                VStack(alignment: .leading, spacing: 1) {
+                    amount
+                    status
+                }
+                .minimumScaleFactor(0.7)
+                .fixedSize(horizontal: false, vertical: true)
             }
             .lineLimit(1)
-            .minimumScaleFactor(0.7)
 
-            bar.accessibilityHidden(true)
+            SlantedProgressBar(
+                progress: shownProgress, colors: [color], height: 6, count: isWide ? 21 : 10,
+                glows: false, track: Color.primary.opacity(0.1)
+            )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .onAppear {
+            if lastEpoch != launchFillEpoch { playLaunchFill() } else { shownProgress = progress }
+        }
+        .onChange(of: launchFillEpoch) { _, _ in playLaunchFill() }
+        .onChange(of: progress) { _, newValue in
+            withAnimation(.spring(response: 0.8, dampingFraction: 0.78)) { shownProgress = newValue }
+        }
+    }
+
+    private var amount: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Text(LocalizedDisplayText.text(label))
+                .font(.system(.caption, design: .rounded, weight: .medium))
+                .foregroundStyle(.secondary)
+            Text(MacroValueFormatter.grouped(current))
+                .font(.system(.subheadline, design: .rounded, weight: .bold))
+                .contentTransition(.numericText())
+                .animation(.snappy, value: current)
+                .monospacedDigit()
+                .layoutPriority(1)
+        }
+    }
+
+    private var status: some View {
+        Text(statusText)
+            .font(.system(.caption2, design: .rounded, weight: isOver ? .bold : .medium))
+            .foregroundStyle(isOver ? .primary : .secondary)
     }
 
     private func playLaunchFill() {
@@ -931,5 +857,142 @@ struct MacroLoadingBar: View {
         DispatchQueue.main.async {
             withAnimation(.spring(response: 0.9, dampingFraction: 0.85)) { shownProgress = progress }
         }
+    }
+}
+
+extension MacroValueFormatter {
+    /// "1,750", "12.5" or "3,427.2".
+    static func grouped(_ value: Double) -> String {
+        let whole = value.rounded()
+        return abs(whole - value) < 0.0001 ? Int(whole).formatted() : value.formatted(.number.precision(.fractionLength(1)))
+    }
+}
+
+// MARK: - Diary
+
+/// A meal's icon and name above its foods, with room for its buttons beside the name and its totals below.
+struct MealTitle<Actions: View, Totals: View>: View {
+    let meal: MealType
+    @ViewBuilder var actions: Actions
+    @ViewBuilder var totals: Totals
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
+            AppIconTile(meal.icon, color: AppColors.food)
+            VStack(alignment: .leading, spacing: 1) {
+                if dynamicTypeSize.isAccessibilitySize {
+                    name
+                    totals
+                    HStack(spacing: 12) { actions }
+                        .padding(.vertical, 10)
+                } else {
+                    HStack(spacing: 4) {
+                        name.layoutPriority(1)
+                        // At the end of the line, so Share is in the same place for every meal.
+                        Spacer(minLength: 0)
+                        actions
+                    }
+                    totals
+                }
+            }
+        }
+        .textCase(nil)
+    }
+
+    private var name: some View {
+        Text(meal.displayName)
+            .font(.system(.title3, design: .rounded, weight: .bold))
+            // Color.primary, because a list header dims the plain .primary.
+            .foregroundStyle(Color.primary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("home.meal.title")
+    }
+}
+
+/// Sort and Share beside a meal's name: grey, 44 pt to tap, and no taller than the name.
+struct MealActionLabel: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .foregroundStyle(Color.secondary)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
+            .padding(.vertical, -10)
+    }
+}
+
+extension MealTitle where Actions == EmptyView, Totals == EmptyView {
+    init(meal: MealType) { self.init(meal: meal) {} totals: {} }
+}
+
+/// The column a photo, an emoji or an icon tile stands in, so every diary row's text starts at the same place.
+enum DiaryRowLayout {
+    static let iconColumn: CGFloat = 52
+    static let spacing: CGFloat = 12
+    static var textStart: CGFloat { iconColumn + spacing }
+    /// Lines the diary up with the date and the summary card above it.
+    static let insets = EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16)
+    /// Free space at the end of a row on Home, where the floating buttons hang over the diary.
+    static let actionClearance: CGFloat = 54
+}
+
+/// Water and fasts in the diary: an icon the size of a photo, a name, and the amount where a food shows its calories.
+struct DiaryIconRow<Extra: View>: View {
+    let systemImage: String
+    let color: Color
+    let title: Text
+    let value: String
+    var detail: String?
+    @ViewBuilder var extra: Extra
+
+    var body: some View {
+        HStack(spacing: DiaryRowLayout.spacing) {
+            Image(systemName: systemImage)
+                .font(.system(size: 22, weight: .semibold))
+                .foregroundStyle(color)
+                .frame(width: DiaryRowLayout.iconColumn, height: DiaryRowLayout.iconColumn)
+                .background(color.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                title.font(.system(.body, design: .rounded, weight: .medium))
+                if let detail {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            amount
+                            Text(verbatim: "·").foregroundStyle(.tertiary)
+                            note(detail)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            amount
+                            note(detail)
+                        }
+                    }
+                } else {
+                    amount
+                }
+                extra
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var amount: some View {
+        Text(verbatim: value)
+            .font(.system(.subheadline, design: .rounded, weight: .semibold))
+            .monospacedDigit()
+    }
+
+    private func note(_ detail: String) -> some View {
+        Text(verbatim: detail)
+            .font(.system(.caption, design: .rounded))
+            .foregroundStyle(.secondary)
+    }
+}
+
+extension DiaryIconRow where Extra == EmptyView {
+    init(systemImage: String, color: Color, title: Text, value: String, detail: String? = nil) {
+        self.init(systemImage: systemImage, color: color, title: title, value: value, detail: detail) {}
     }
 }

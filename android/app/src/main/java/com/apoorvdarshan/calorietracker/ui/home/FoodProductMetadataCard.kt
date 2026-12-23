@@ -36,6 +36,7 @@ import com.apoorvdarshan.calorietracker.models.FoodProductMetadata
 import com.apoorvdarshan.calorietracker.models.IngredientLabelItem
 import com.apoorvdarshan.calorietracker.models.IngredientLabelParser
 import com.apoorvdarshan.calorietracker.models.ProductInfoField
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 
 /**
  * Open Food Facts details for a barcode log. [fields] comes from
@@ -89,18 +90,18 @@ internal fun FoodProductMetadataCard(
 @Composable
 private fun IngredientLabelSection(text: String, sensitivities: List<String>) {
     val label = remember(text, sensitivities) { IngredientLabelParser.parse(text, sensitivities) }
-    val secondary = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
+    val secondary = sheetGrey
     val emphasis = MaterialTheme.colorScheme.onSurface
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
             stringResource(R.string.product_ingredient_label),
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium,
             modifier = Modifier.semantics { heading() }
         )
         if (label.items.isEmpty()) {
@@ -144,7 +145,7 @@ private fun IngredientLabelRow(
             Icon(
                 Icons.Filled.Warning,
                 contentDescription = null,
-                tint = AllergenWarningColor,
+                tint = AppMeaning.Warning,
                 modifier = Modifier
                     .padding(top = 3.dp)
                     .size(14.dp)
@@ -175,9 +176,6 @@ private fun ingredientLabelText(segments: List<IngredientLabelItem.Segment>, emp
         }
     }
 
-/** Matches the iOS system orange used for the same warning. */
-private val AllergenWarningColor = Color(0xFFFF9500)
-
 private data class ProductMetadataItem(
     val label: String,
     val value: String,
@@ -193,17 +191,17 @@ private fun ProductMetadataRow(item: ProductMetadataItem) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             Text(
                 item.label,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium
             )
             Text(
                 item.value,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),
+                color = sheetGrey,
                 fontSize = 14.sp,
                 lineHeight = 20.sp
             )
@@ -214,12 +212,12 @@ private fun ProductMetadataRow(item: ProductMetadataItem) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.Top
     ) {
         Text(
             item.label,
-            fontSize = 15.sp,
+            fontSize = 16.sp,
             modifier = Modifier
                 .weight(1f)
                 .padding(end = 12.dp)
@@ -227,8 +225,8 @@ private fun ProductMetadataRow(item: ProductMetadataItem) {
         Text(
             item.value,
             modifier = Modifier.weight(1.6f),
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),
-            fontSize = 15.sp,
+            color = sheetGrey,
+            fontSize = 16.sp,
             textAlign = TextAlign.End
         )
     }

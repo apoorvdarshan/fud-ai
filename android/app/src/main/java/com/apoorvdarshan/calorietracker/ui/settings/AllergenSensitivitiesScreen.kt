@@ -17,11 +17,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -29,21 +26,18 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -59,7 +53,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -72,19 +65,20 @@ import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysisService
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
-import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun AllergenSensitivitiesScreen(
@@ -196,165 +190,79 @@ fun AllergenSensitivitiesScreen(
         }
     }
 
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-        Box(Modifier.fillMaxSize()) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(horizontal = 16.dp),
-                contentPadding = PaddingValues(top = 14.dp, bottom = BottomNavScrollPadding),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                item {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .clickable { onBack() }
-                            .padding(horizontal = 2.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null,
-                            tint = AppColors.Calorie,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(Modifier.width(6.dp))
+    Box {
+        SettingsSubPage(stringResource(R.string.settings_allergen_sensitivities), onBack) {
+            item {
+                SectionCard(footer = stringResource(R.string.settings_allergen_disclaimer)) {
+                    if (allergens.isEmpty()) {
                         Text(
-                            stringResource(R.string.nav_settings),
-                            color = AppColors.Calorie,
-                            fontWeight = FontWeight.SemiBold
+                            stringResource(R.string.settings_allergen_empty),
+                            modifier = Modifier.padding(horizontal = AppLayout.CardPadding, vertical = 14.dp),
+                            color = settingsGrey
                         )
                     }
-                }
-                item {
-                    Text(
-                        stringResource(R.string.settings_allergen_sensitivities),
-                        fontSize = 28.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        stringResource(R.string.settings_allergen_disclaimer),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
-                    )
-                }
-                item {
-                    FudGlassSurface(
-                        modifier = Modifier.fillMaxWidth(),
-                        cornerRadius = 22.dp,
-                        padding = 0.dp
-                    ) {
-                        Column {
-                            if (allergens.isEmpty()) {
-                                Text(
-                                    stringResource(R.string.settings_allergen_empty),
-                                    modifier = Modifier.padding(16.dp),
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                                    fontSize = 16.sp
-                                )
-                            } else {
-                                allergens.forEachIndexed { index, allergen ->
-                                    key(allergen) {
-                                        AllergenSwipeRow(
-                                            allergen = allergen,
-                                            onRequestDelete = { pendingDelete = allergen }
-                                        )
-                                    }
-                                    if (index != allergens.lastIndex) {
-                                        HorizontalDivider(
-                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                item {
-                    FudGlassSurface(
-                        modifier = Modifier.fillMaxWidth(),
-                        cornerRadius = 22.dp,
-                        padding = 16.dp
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text(
-                                stringResource(R.string.settings_allergen_import_section),
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-                            )
-                            FudGlassTextButton(
-                                text = stringResource(R.string.settings_allergen_import_button),
-                                onClick = { showImportSource = true },
-                                modifier = Modifier.fillMaxWidth(),
-                                enabled = !isImporting
-                            )
-                            Text(
-                                stringResource(R.string.settings_allergen_import_disclaimer),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                    allergens.forEachIndexed { index, allergen ->
+                        key(allergen) {
+                            AllergenSwipeRow(
+                                allergen = allergen,
+                                onRequestDelete = { pendingDelete = allergen }
                             )
                         }
-                    }
-                }
-                item {
-                    FudGlassSurface(
-                        modifier = Modifier.fillMaxWidth(),
-                        cornerRadius = 22.dp,
-                        padding = 16.dp
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text(
-                                stringResource(R.string.settings_allergen_add_section),
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-                            )
-                            FudGlassTextField(
-                                value = value,
-                                onValueChange = { value = it },
-                                placeholder = stringResource(R.string.settings_allergen_add_placeholder),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                                keyboardActions = KeyboardActions(onDone = { addCurrentValue() })
-                            )
-                            Text(
-                                stringResource(R.string.settings_allergen_add_hint),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-                            )
-                        }
+                        if (index != allergens.lastIndex) SettingsDivider(inset = AppLayout.CardPadding)
                     }
                 }
             }
-
-            if (isImporting) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.Black.copy(alpha = 0.28f))
-                        .clickable(enabled = false) {},
-                    contentAlignment = Alignment.Center
+            item {
+                SectionCard(
+                    title = stringResource(R.string.settings_allergen_import_section),
+                    footer = stringResource(R.string.settings_allergen_import_disclaimer)
                 ) {
-                    FudGlassSurface(cornerRadius = 20.dp, padding = 20.dp) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            CircularProgressIndicator(
-                                color = AppColors.Calorie,
-                                strokeWidth = 2.dp,
-                                modifier = Modifier.size(28.dp)
-                            )
-                            Text(
-                                stringResource(R.string.settings_allergen_import_loading),
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
+                    SettingRow(
+                        stringResource(R.string.settings_allergen_import_button),
+                        "",
+                        icon = Icons.Outlined.DocumentScanner,
+                        labelColor = AppColors.Calorie,
+                        busy = isImporting,
+                        showArrow = false
+                    ) { showImportSource = true }
+                }
+            }
+            item {
+                SectionCard(
+                    title = stringResource(R.string.settings_allergen_add_section),
+                    footer = stringResource(R.string.settings_allergen_add_hint)
+                ) {
+                    FudGlassTextField(
+                        value = value,
+                        onValueChange = { value = it },
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        placeholder = stringResource(R.string.settings_allergen_add_placeholder),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { addCurrentValue() })
+                    )
+                }
+            }
+        }
+
+        if (isImporting) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(Color.Black.copy(alpha = 0.28f))
+                    .clickable(enabled = false) {},
+                contentAlignment = Alignment.Center
+            ) {
+                AppCard(Modifier.padding(horizontal = 48.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    CircularProgressIndicator(
+                        color = AppColors.Calorie,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(28.dp).align(Alignment.CenterHorizontally)
+                    )
+                    Text(
+                        stringResource(R.string.settings_allergen_import_loading),
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
         }
@@ -362,11 +270,7 @@ fun AllergenSensitivitiesScreen(
 
     pendingDelete?.let { allergen ->
         FudGlassDialog(onDismissRequest = { pendingDelete = null }) {
-            Text(
-                stringResource(R.string.settings_allergen_remove_title),
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold
-            )
+            AppSectionTitle(stringResource(R.string.settings_allergen_remove_title))
             Text(
                 stringResource(R.string.settings_allergen_remove_message, allergen),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),
@@ -388,11 +292,7 @@ fun AllergenSensitivitiesScreen(
 
     if (showImportSource) {
         FudGlassDialog(onDismissRequest = { showImportSource = false }) {
-            Text(
-                stringResource(R.string.settings_allergen_import_button),
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold
-            )
+            AppSectionTitle(stringResource(R.string.settings_allergen_import_button))
             Text(
                 stringResource(R.string.settings_allergen_import_source_message),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),
@@ -429,11 +329,7 @@ fun AllergenSensitivitiesScreen(
     pendingImport?.let { candidates ->
         val allSelected = candidates.isNotEmpty() && selectedImport.containsAll(candidates)
         FudGlassDialog(onDismissRequest = { clearPendingImport() }) {
-            Text(
-                stringResource(R.string.settings_allergen_import_confirm_title),
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold
-            )
+            AppSectionTitle(stringResource(R.string.settings_allergen_import_confirm_title))
             Text(
                 stringResource(R.string.settings_allergen_import_confirm_message),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),
@@ -494,11 +390,7 @@ fun AllergenSensitivitiesScreen(
 
     importError?.let { message ->
         FudGlassDialog(onDismissRequest = { importError = null }) {
-            Text(
-                stringResource(R.string.settings_allergen_import_error_title),
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold
-            )
+            AppSectionTitle(stringResource(R.string.settings_allergen_import_error_title))
             Text(
                 message,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f),
@@ -573,8 +465,6 @@ private fun AllergenSwipeRow(
     val density = LocalDensity.current
     val deleteTriggerPx = with(density) { 220.dp.toPx() }
     var offsetPx by remember(allergen) { mutableFloatStateOf(0f) }
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val rowBg = if (isDark) Color(0xFF17171B) else Color(0xFFFAF2EC)
 
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         val maxSwipePx = with(density) { maxWidth.toPx() * 0.72f }
@@ -604,7 +494,7 @@ private fun AllergenSwipeRow(
                 modifier = Modifier
                     .offset { IntOffset(offsetPx.roundToInt(), 0) }
                     .fillMaxWidth()
-                    .background(rowBg)
+                    .background(MaterialTheme.colorScheme.surface)
                     .pointerInput(allergen, maxSwipePx) {
                         detectHorizontalDragGestures(
                             onHorizontalDrag = { change, dragAmount ->
@@ -619,15 +509,11 @@ private fun AllergenSwipeRow(
                             onDragCancel = { offsetPx = 0f }
                         )
                     }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .heightIn(min = 52.dp)
+                    .padding(horizontal = AppLayout.CardPadding, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    allergen,
-                    modifier = Modifier.weight(1f),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium
-                )
+                Text(allergen, style = MaterialTheme.typography.bodyLarge)
             }
         }
     }

@@ -95,7 +95,6 @@
     <string name="hosted_upsell_title">Opcional: deja que gestionemos las claves de IA</string>
     <string name="hosted_upsell_body">Fud AI es gratis con tus propias claves API (BYOK), y siempre lo será. Si manejar claves te resulta confuso, los planes Plus y Pro ejecutan la IA por ti sin claves que gestionar. Es totalmente opcional; nada cambia a menos que te cambies.</string>
     <string name="hosted_upsell_cta">Ver planes Plus y Pro</string>
-    <string name="hosted_upsell_keep">Seguir con BYOK (gratis)</string>
 
     <!-- Onboarding: Hosted path -->
     <string name="onboarding_ai_hosted_subtitle">Fud AI ejecuta la IA por ti, sin configurar ninguna clave de API. Puedes cambiar a tu propia clave cuando quieras en Ajustes.</string>

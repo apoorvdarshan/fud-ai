@@ -159,13 +159,12 @@ private struct ExerciseLibraryBrowserView: View {
         // exercise list scrolls beneath them.
         VStack(alignment: .leading, spacing: 0) {
             filters
-                .padding(.horizontal, 20)
-                .padding(.top, 18)
-                .padding(.bottom, 18)
+                .padding(.horizontal, AppLayout.sideMargin)
+                .padding(.top, 12)
+                .padding(.bottom, 4)
 
-            ResultsHeader(
+            ExerciseResultsHeader(
                 count: displayItems.count,
-                subtitle: selectedSort.title,
                 selectedSort: $selectedSort,
                 canReset: hasActiveFilters,
                 onReset: {
@@ -174,7 +173,7 @@ private struct ExerciseLibraryBrowserView: View {
                     }
                 }
             )
-            .padding(.horizontal, 20)
+            .padding(.horizontal, AppLayout.sideMargin)
             .padding(.bottom, 4)
 
             scrollingList
@@ -261,43 +260,32 @@ private struct ExerciseLibraryBrowserView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 if displayItems.isEmpty {
-                    VStack(spacing: 16) {
-                        ContentUnavailableView {
-                            Label("No exercises match", systemImage: "line.3.horizontal.decrease")
-                        } description: {
-                            Text("Try a different muscle, equipment, or search — or create your own exercise.")
-                        }
-                        Button {
-                            isCreateExercisePresented = true
-                        } label: {
-                            Label("Create exercise", systemImage: "plus.circle.fill")
-                                .font(.headline.weight(.semibold))
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color.workoutAccent)
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 260)
-                    .padding(.horizontal, 20)
+                    AppEmptyState(
+                        systemImage: "line.3.horizontal.decrease",
+                        title: String(localized: "No exercises match"),
+                        message: String(localized: "Try a different muscle, equipment, or search — or create your own exercise."),
+                        actionTitle: String(localized: "Create exercise"),
+                        action: { isCreateExercisePresented = true }
+                    )
+                    .padding(AppLayout.cardPadding)
                 } else {
                     ForEach(displayItems) { item in
                         Button {
                             selectedDetailItem = item
                         } label: {
-                            ExerciseLibraryRow(item: item)
+                            ExerciseLibraryRow(item: item, detail: item.sortDetail(selectedSort))
                         }
                         .accessibilityIdentifier("workouts.exercise.\(item.id)")
                         .buttonStyle(.plain)
-                        .padding(.horizontal, 20)
 
                         if item.id != displayItems.last?.id {
-                            Divider()
-                                .overlay(Color.workoutHairline.opacity(0.28))
-                                .padding(.leading, 144)
-                                .padding(.horizontal, 20)
+                            Divider().padding(.leading, 88)
                         }
                     }
                 }
             }
+            .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
+            .padding(.horizontal, AppLayout.sideMargin)
             .padding(.bottom, 112)
         }
         .contentMargins(.bottom, 104, for: .scrollContent)
@@ -305,28 +293,26 @@ private struct ExerciseLibraryBrowserView: View {
     }
 
     private var filters: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
                 WorkoutsSearchPill(searchText: $searchText)
 
                 if let onShowWorkoutLog {
                     Button(action: onShowWorkoutLog) {
                         Image(systemName: "figure.strengthtraining.traditional")
-                            .font(.system(size: 18, weight: .bold))
+                            .font(.system(size: 18, weight: .semibold))
                             .foregroundStyle(Color.workoutAccent)
-                            .frame(width: 50, height: 50)
-                            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                            .frame(width: 48, height: 48)
+                            .exerciseSearchSurface()
                     }
-                    .buttonStyle(.plain)
                     .workoutPressable()
-                    .workoutLiquidBarSurface(cornerRadius: 22)
                     .accessibilityLabel("Workout log")
                     .accessibilityHint("Opens your workout diary")
                 }
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 9) {
+                HStack(spacing: 8) {
                     filterMenuPill(
                         title: String(
                             localized: "workouts.filter.source",
@@ -483,6 +469,8 @@ private struct ExerciseLibraryBrowserView: View {
                 }
                 .padding(.vertical, 1)
             }
+            // The chips run on to the edge of the screen instead of ending at the margin.
+            .scrollClipDisabled()
         }
     }
 
@@ -640,7 +628,7 @@ private struct ExerciseLibraryBrowserView: View {
         Menu {
             content()
         } label: {
-            FilterMenuPill(title: title, value: value, systemImage: systemImage, isActive: isActive)
+            ExerciseFilterChip(title: title, value: value, systemImage: systemImage, isActive: isActive)
         }
         .workoutPressable()
     }
@@ -678,14 +666,14 @@ private struct WorkoutsSearchPill: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(searchText.isEmpty ? Color.workoutSecondaryAccent : Color.workoutAccent)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(.secondary)
 
             TextField("Search", text: $searchText)
                 .accessibilityIdentifier("workouts.search")
                 .textFieldStyle(.plain)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.workoutCharcoal)
+                .font(.system(.body, design: .rounded))
+                .foregroundStyle(.primary)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
                 .textInputAutocapitalization(.never)
@@ -696,234 +684,71 @@ private struct WorkoutsSearchPill: View {
                     searchText = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(Color.workoutMutedText)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("workouts.search.clear")
                 .accessibilityLabel("Clear search")
             }
         }
-        .padding(.horizontal, 14)
-        .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
-        .workoutLiquidBarSurface(cornerRadius: 22)
+        .padding(.leading, 14)
+        .padding(.trailing, searchText.isEmpty ? 14 : 2)
+        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+        .exerciseSearchSurface()
     }
 }
 
-private struct FilterMenuPill: View {
-    let title: String
-    let value: String
-    let systemImage: String
-    let isActive: Bool
-
-    private var isDefaultValue: Bool {
-        !isActive
-    }
-
-    var body: some View {
-        HStack(spacing: 9) {
-            Image(systemName: systemImage)
-                .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(isDefaultValue ? Color.workoutSecondaryAccent : Color.workoutAccent)
-                .frame(width: 18)
-
-            VStack(alignment: .leading, spacing: 1) {
-                Text(ExerciseLabels.term(title))
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(Color.workoutMutedText)
-                    .textCase(.uppercase)
-                    .lineLimit(1)
-
-                Text(ExerciseLabels.term(value))
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Color.workoutCharcoal)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.78)
-            }
-
-            Image(systemName: "chevron.down")
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(Color.workoutMutedText)
-                .padding(.leading, 1)
-        }
-        .padding(.horizontal, 12)
-        .frame(minWidth: 112, minHeight: 46, alignment: .leading)
-        .background(
-            Color.workoutPanel.opacity(isDefaultValue ? 0.30 : 0.46),
-            in: RoundedRectangle(cornerRadius: 17, style: .continuous)
-        )
-        .overlay {
-            RoundedRectangle(cornerRadius: 17, style: .continuous)
-                .stroke(
-                    (isDefaultValue ? Color.workoutHairline : Color.workoutAccent).opacity(isDefaultValue ? 0.30 : 0.42),
-                    lineWidth: 0.5
-                )
-        }
-        .contentShape(RoundedRectangle(cornerRadius: 17, style: .continuous))
-    }
-}
-
-private struct ResultsHeader: View {
-    let count: Int
-    let subtitle: String
-    @Binding var selectedSort: ExerciseLibrarySort
-    let canReset: Bool
-    let onReset: () -> Void
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(count) exercises")
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(Color.workoutCharcoal)
-                    .textCase(nil)
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(Color.workoutMutedText)
-                    .textCase(nil)
-            }
-
-            Spacer()
-
-            HStack(spacing: 8) {
-                Button {
-                    onReset()
-                } label: {
-                    Label("Reset", systemImage: "arrow.counterclockwise")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(canReset ? Color.workoutInferno : Color.workoutMutedText)
-                        .lineLimit(1)
-                        .padding(.horizontal, 11)
-                        .frame(height: 34)
-                        .background((canReset ? Color.workoutInferno : Color.workoutPanel).opacity(canReset ? 0.10 : 0.22), in: Capsule())
-                        .overlay {
-                            Capsule()
-                                .stroke((canReset ? Color.workoutInferno : Color.workoutHairline).opacity(canReset ? 0.28 : 0.24), lineWidth: 0.5)
-                        }
-                }
-                .disabled(!canReset)
-                .buttonStyle(.plain)
-                .workoutPressable()
-
-                Menu {
-                    ForEach(ExerciseLibrarySort.allCases) { sort in
-                        Button {
-                            selectedSort = sort
-                        } label: {
-                            if selectedSort == sort {
-                                Label(sort.title, systemImage: "checkmark")
-                            } else {
-                                Text(sort.title)
-                            }
-                        }
-                    }
-                } label: {
-                    Label("Sort", systemImage: "arrow.up.arrow.down")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(count == 0 ? Color.workoutMutedText : (selectedSort == .name ? Color.workoutMutedText : Color.workoutAccent))
-                        .lineLimit(1)
-                        .padding(.horizontal, 11)
-                        .frame(height: 34)
-                        .background(Color.workoutPanel.opacity(selectedSort == .name ? 0.30 : 0.46), in: Capsule())
-                        .overlay {
-                            Capsule()
-                                .stroke((selectedSort == .name ? Color.workoutHairline : Color.workoutAccent).opacity(0.32), lineWidth: 0.5)
-                        }
-                }
-                .buttonStyle(.plain)
-                .workoutPressable()
-                .disabled(count == 0)
-            }
-        }
-        .padding(.top, 6)
+private extension View {
+    func exerciseSearchSurface() -> some View {
+        let shape = RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous)
+        return background(AppColors.appCard, in: shape).contentShape(shape)
     }
 }
 
 private struct ExerciseLibraryRow: View {
     let item: ExerciseLibraryItem
+    let detail: String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 16) {
-            thumbnail
+        HStack(spacing: 12) {
+            AnimatedExerciseVisual(
+                exerciseName: item.name,
+                imagePaths: item.imagePaths,
+                height: 64,
+                fillsWidth: false,
+                allowsDerivedImageLookup: false,
+                animatesFrames: false
+            )
+            .frame(width: 64, height: 64)
+            .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 9) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(item.displayName)
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(Color.workoutCharcoal)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.82)
+                    .font(.system(.body, design: .rounded, weight: .semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
 
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) {
-                        LibraryTag(title: item.primaryMusclesTitle, systemImage: "scope", tint: Color.workoutMutedText)
-                        LibraryTag(title: ExerciseLabels.term(item.rawEquipment), systemImage: "dumbbell.fill", tint: Color.workoutMutedText)
-                        LibraryTag(title: ExerciseLabels.term(item.rawLevel), systemImage: "chart.bar.fill", tint: Color.workoutMutedText)
-                    }
-
-                    VStack(alignment: .leading, spacing: 5) {
-                        LibraryTag(title: item.primaryMusclesTitle, systemImage: "scope", tint: Color.workoutMutedText)
-                        LibraryTag(title: "\(ExerciseLabels.term(item.rawEquipment)) - \(ExerciseLabels.term(item.rawLevel))", systemImage: "dumbbell.fill", tint: Color.workoutMutedText)
-                    }
-                }
-
-                Label(item.databaseMetadataSummary, systemImage: "server.rack")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.workoutSecondaryAccent)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.78)
+                Text(verbatim: "\(item.primaryMusclesTitle) - \(ExerciseLabels.term(item.rawEquipment)) - \(detail)")
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
             }
-
-            Spacer(minLength: 8)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.workoutHairline)
+                .foregroundStyle(.tertiary)
         }
-        .padding(.vertical, 15)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-    }
-
-    private var thumbnail: some View {
-        AnimatedExerciseVisual(
-            exerciseName: item.name,
-            imagePaths: item.imagePaths,
-            height: 104,
-            fillsWidth: false,
-            allowsDerivedImageLookup: false,
-            animatesFrames: false
-        )
-        .frame(width: 104, height: 104)
-        .background(Color.workoutPanel.opacity(0.32), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(Color.workoutHairline.opacity(0.38), lineWidth: 0.5)
-        }
-        .accessibilityHidden(true)
-    }
-
-}
-
-private struct LibraryTag: View {
-    let title: String
-    let systemImage: String
-    let tint: Color
-
-    var body: some View {
-        Label(title, systemImage: systemImage)
-            .font(.caption2.weight(.bold))
-            .labelStyle(.titleAndIcon)
-            .foregroundStyle(tint)
-            .lineLimit(1)
-            .minimumScaleFactor(0.78)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 4)
-            .background(Color.workoutPanel.opacity(0.28), in: Capsule())
-            .overlay {
-                Capsule().stroke(Color.workoutHairline.opacity(0.22), lineWidth: 0.5)
-            }
-            .accessibilityElement(children: .combine)
+        .accessibilityValue(item.databaseMetadataSummary)
     }
 }
 
@@ -954,8 +779,8 @@ struct ExerciseLibraryDetailView: View {
                                 instructions: item.instructions
                             )
                         }
-                        .padding(.horizontal, 20)
-                        .padding(.top, 24)
+                        .padding(.horizontal, AppLayout.sideMargin)
+                        .padding(.top, AppLayout.sectionSpacing)
                         .padding(.bottom, 40)
                         .frame(width: screenWidth, alignment: .leading)
                     }
@@ -978,8 +803,7 @@ struct ExerciseLibraryDetailView: View {
             if let onEdit {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Edit", action: onEdit)
-                        .font(.headline.weight(.semibold))
-                        .foregroundStyle(Color.workoutAccent)
+                        .tint(Color.workoutAccent)
                 }
             }
         }
@@ -997,31 +821,23 @@ struct ExerciseLibraryDetailView: View {
 
     private func detailHero(width: CGFloat) -> some View {
         ZStack(alignment: .topTrailing) {
-            // Opaque fill so transparent PNG cutouts don't let instructions
-            // show through while this pinned hero covers the scroll content.
-            Color.workoutBackground
-                .frame(width: width, height: 294)
-
             AnimatedExerciseVisual(
                 exerciseName: item.name,
                 imagePaths: item.imagePaths,
                 height: 294,
                 allowsDerivedImageLookup: false
             )
-            .frame(width: width, height: 294)
-            .frame(width: width, height: 294, alignment: .bottomLeading)
 
             if isMetricsPresented {
                 Color.black.opacity(0.5)
-                    .frame(width: width, height: 294)
                     .allowsHitTesting(false)
                     .transition(.opacity)
 
                 ExerciseHeroMetricOverlay(item: item)
-                    .padding(.top, 8)
-                    .padding(.leading, 24)
-                    .padding(.trailing, 84)
-                    .frame(width: width, height: 294, alignment: .topLeading)
+                    .padding(.top, 12)
+                    .padding(.leading, 12)
+                    .padding(.trailing, 68)
+                    .frame(maxHeight: .infinity, alignment: .topLeading)
                     .transition(.asymmetric(
                         insertion: .move(edge: .trailing).combined(with: .opacity),
                         removal: .move(edge: .trailing).combined(with: .opacity)
@@ -1033,47 +849,43 @@ struct ExerciseLibraryDetailView: View {
                     isMetricsPresented.toggle()
                 }
             } label: {
-                Image(systemName: "info.circle.fill")
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(Color.workoutAccent)
-                    .frame(width: 44, height: 44)
-                    .background(Color.workoutBackground.opacity(0.78), in: Circle())
-                    .overlay {
-                        Circle()
-                            .stroke(Color.workoutHairline.opacity(0.42), lineWidth: 0.7)
-                    }
+                heroButton("info")
             }
-            .buttonStyle(.plain)
             .workoutPressable()
-            .padding(.top, 14)
-            .padding(.trailing, 16)
             .accessibilityLabel(isMetricsPresented ? String(localized: "Hide exercise details") : String(localized: "Show exercise details"))
 
             if !UserExercise.isUserExercise(item.id), !item.id.hasPrefix("custom_activity_") {
                 Button {
                     isImageReportPresented = true
                 } label: {
-                    Image(systemName: "flag")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(Color.workoutAccent)
-                        .frame(width: 44, height: 44)
-                        .background(Color.workoutBackground.opacity(0.88), in: Circle())
-                        .overlay { Circle().stroke(Color.workoutHairline.opacity(0.55), lineWidth: 0.7) }
+                    heroButton("flag")
                 }
-                .buttonStyle(.plain)
-                .padding(.trailing, 16)
-                .padding(.bottom, 14)
-                .frame(width: width, height: 294, alignment: .bottomTrailing)
+                .workoutPressable()
+                .frame(maxHeight: .infinity, alignment: .bottom)
                 .accessibilityLabel(Text("Report image issue", tableName: "ExerciseImageReport"))
                 .accessibilityIdentifier("workouts.exercise.reportImage")
             }
         }
+        .frame(height: 294)
+        .clipShape(RoundedRectangle(cornerRadius: AppLayout.cardCorner, style: .continuous))
+        .padding(.horizontal, AppLayout.sideMargin)
+        // Opaque, so the instructions scrolling behind this pinned picture don't show beside it.
+        .background(Color.workoutBackground)
         .frame(width: width, height: 294)
         .animation(.snappy(duration: 0.28), value: isMetricsPresented)
         .clipped()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("workouts.exercise.visual.\(item.id)")
         .accessibilityLabel(Text("\(item.displayName) exercise visual"))
+    }
+
+    private func heroButton(_ systemImage: String) -> some View {
+        Image(systemName: systemImage)
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundStyle(Color.workoutAccent)
+            .frame(width: 44, height: 44)
+            .background(AppColors.appCard, in: Circle())
+            .padding(12)
     }
 }
 
@@ -1111,6 +923,7 @@ private struct ExerciseImageReportSheet: View {
                 } footer: {
                     Text("Reports become public. Don't include private information.", tableName: "ExerciseImageReport")
                 }
+                .listRowBackground(AppColors.appCard)
                 Section {
                     Button {
                         githubURL = ExerciseImageReport.issueURL(
@@ -1131,7 +944,9 @@ private struct ExerciseImageReportSheet: View {
                     Text("The app copies the report. In Fud AI’s Discord server, run /bug and paste it in the report field.", tableName: "ExerciseImageReport")
                 }
                 .disabled(ExerciseImageReport.cleanNote(note).isEmpty)
+                .listRowBackground(AppColors.appCard)
             }
+            .workoutScreen()
             .navigationTitle(Text("Report image issue", tableName: "ExerciseImageReport"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1146,7 +961,6 @@ private struct ExerciseImageReportSheet: View {
 
 private struct ExerciseHeroMetricOverlay: View {
     let item: ExerciseLibraryItem
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(alignment: .center, spacing: 6) {
@@ -1169,18 +983,15 @@ private struct ExerciseHeroMetricOverlay: View {
 
     private func metricButton(title: String, value: String, systemImage: String, compact: Bool = true, valueLineLimit: Int = 1) -> some View {
         let valueFontSize: CGFloat = compact ? 15 : (valueLineLimit > 2 ? 13 : 14)
-        let labelColor = colorScheme == .light ? Color.workoutSecondaryAccent : Color.workoutAccent
-        let fillColor = colorScheme == .light ? Color.workoutBackground.opacity(0.92) : Color.workoutBackground.opacity(0.55)
-        let strokeColor = colorScheme == .light ? Color.workoutHairline.opacity(0.45) : Color.workoutHairline.opacity(0.32)
 
         return VStack(alignment: .leading, spacing: 3) {
             Label(title, systemImage: systemImage)
-                .font(.system(size: 10, weight: .bold, design: .rounded))
-                .foregroundStyle(labelColor)
+                .font(.system(size: 11, weight: .medium, design: .rounded))
+                .foregroundStyle(.secondary)
                 .lineLimit(1)
 
             Text(ExerciseLabels.term(value))
-                .font(.system(size: valueFontSize, weight: .bold, design: .rounded))
+                .font(.system(size: valueFontSize, weight: .semibold, design: .rounded))
                 .foregroundStyle(Color.workoutCharcoal)
                 .lineLimit(valueLineLimit)
                 .minimumScaleFactor(0.50)
@@ -1190,21 +1001,7 @@ private struct ExerciseHeroMetricOverlay: View {
         .padding(.horizontal, 12)
         .padding(.vertical, compact ? 6 : 5)
         .frame(maxWidth: .infinity, minHeight: compact ? 44 : (valueLineLimit > 2 ? 50 : 42), alignment: .leading)
-        .background {
-            if colorScheme == .light {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(fillColor)
-            } else {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(fillColor)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            }
-        }
-        .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(strokeColor, lineWidth: 0.6)
-        }
-        .shadow(color: Color.black.opacity(colorScheme == .light ? 0.12 : 0.32), radius: 9, x: 0, y: 4)
+        .background(AppColors.appCard, in: RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous))
     }
 }
 
@@ -1214,94 +1011,49 @@ private struct DetailInstructionSection: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 10) {
-                Image(systemName: "list.number")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Color.workoutAccent)
-                    .frame(width: 30, height: 30)
-                    .background(Color.workoutAccent.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-
-                Text("Instructions")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Color.workoutCharcoal)
-
-                Spacer(minLength: 0)
-
-                Text("\(instructions.count)")
-                    .font(.caption.weight(.bold))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.workoutSecondaryAccent)
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 4)
-                    .background(Color.workoutSecondaryAccent.opacity(0.12), in: Capsule())
-            }
-
+        VStack(alignment: .leading, spacing: AppLayout.cardSpacing) {
             Button {
                 if let url = youtubeSearchURL(for: exerciseName) {
                     openURL(url)
                 }
             } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "play.rectangle.fill")
-                        .font(.body.weight(.bold))
-                        .foregroundStyle(Color.workoutAccent)
-                        .frame(width: 30, height: 30)
-                        .background(Color.workoutAccent.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Watch on YouTube")
-                            .font(.callout.weight(.bold))
-                            .foregroundStyle(Color.workoutCharcoal)
-                        Text("Opens YouTube search — not an official Fud AI video")
-                            .font(.caption)
-                            .foregroundStyle(Color.workoutMutedText)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-
-                    Spacer(minLength: 0)
-
+                AppRow(
+                    systemImage: "play.rectangle.fill",
+                    title: String(localized: "Watch on YouTube"),
+                    subtitle: String(localized: "Opens YouTube search — not an official Fud AI video")
+                ) {
                     Image(systemName: "arrow.up.right")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(Color.workoutMutedText)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
                 }
-                .padding(14)
-                .background(Color.workoutPanel.opacity(0.16), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(Color.workoutHairline.opacity(0.20), lineWidth: 0.5)
-                }
+                .multilineTextAlignment(.leading)
+                .appCard(padding: 12)
             }
-            .buttonStyle(.plain)
             .workoutPressable()
             .accessibilityHint(String(localized: "Opens YouTube search — not an official Fud AI video"))
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 16) {
+                AppCardHeader(title: String(localized: "Instructions"), value: instructions.count.formatted(), tint: .secondary)
+
                 ForEach(Array(instructions.enumerated()), id: \.offset) { index, instruction in
-                    HStack(alignment: .top, spacing: 13) {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
                         Text("\(index + 1)")
-                            .font(.subheadline.weight(.heavy))
+                            .font(.system(.subheadline, design: .rounded, weight: .bold))
                             .monospacedDigit()
-                            .foregroundStyle(Color.workoutOnAccent)
-                            .frame(width: 27, height: 27)
-                            .background(Color.workoutAccent, in: Circle())
-                            .shadow(color: Color.workoutAccent.opacity(0.35), radius: 6, y: 2)
+                            .foregroundStyle(Color.workoutAccent)
+                            .frame(minWidth: 28, minHeight: 28)
+                            .background(Color.workoutAccent.opacity(0.14), in: Circle())
 
                         Text(instruction)
-                            .font(.callout)
-                            .foregroundStyle(Color.workoutCharcoal.opacity(0.86))
-                            .lineSpacing(4)
+                            .font(.system(.callout, design: .rounded))
+                            .foregroundStyle(.primary)
+                            .lineSpacing(3)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .padding(14)
-                    .background(Color.workoutPanel.opacity(0.16), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .stroke(Color.workoutHairline.opacity(0.20), lineWidth: 0.5)
-                    }
                 }
             }
+            .appCard()
         }
     }
 

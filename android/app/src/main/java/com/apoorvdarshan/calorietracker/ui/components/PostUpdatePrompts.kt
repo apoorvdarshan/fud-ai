@@ -11,17 +11,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material3.Icon
@@ -37,10 +35,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.apoorvdarshan.calorietracker.AppContainer
@@ -54,7 +52,6 @@ import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleIntroDialog
-import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedData
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebugHost
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedFollowUp
@@ -151,13 +148,11 @@ object PostUpdatePromptRules {
 /**
  * One-time prompts for *existing* users the first time they open the app after
  * updating: the Live Voice What's new pop-up (once; it covers Plus/Pro and Meet the
- * developer) or, after it, the optional Hosted Plus/Pro upsell (only once plans are
- * actually purchasable), then Meet the developer, then a Product Hunt vote sheet during
- * the launch day, then arms the launch reminder. On a launch without the upsell, the
- * Bluetooth scale introduction comes first (once), then on a later launch the Plus
+ * developer), on a later launch the Bluetooth scale introduction (once), then the Plus
  * introduction (once), then the note about yearly for someone whose monthly plan is
  * running out (once per plan period); each is the only pop-up of its launch, and the rest
- * wait for the next one.
+ * wait for the next one. After them comes Meet the developer, then a Product Hunt vote
+ * sheet during the launch day, then the launch reminder is armed.
  * Fresh installs never qualify — onboarding marks prompts as seen
  * (see PreferencesStore.setOnboardingCompleted).
  *
@@ -186,9 +181,6 @@ fun PostUpdatePromptsHost(
     // Saved, so a rotation keeps it on screen.
     var showOutsideWorkouts by rememberSaveable { mutableStateOf(false) }
     var showMeetDeveloper by remember { mutableStateOf(false) }
-    var showHostedUpsell by remember { mutableStateOf(false) }
-    var waitingForPaywall by remember { mutableStateOf(false) }
-    val hostedPrompt by container.hostedUi.prompt.collectAsState()
     var showProductHuntLaunch by remember { mutableStateOf(false) }
     var showWhatsNew by remember { mutableStateOf(false) }
     var whatsNewAccess by remember { mutableStateOf<WhatsNewAccess?>(null) }
@@ -323,27 +315,7 @@ fun PostUpdatePromptsHost(
         showProductHuntLaunch = true
     }
 
-    /**
-     * iOS #493 gating: the upsell is consumed only when it is actually shown. A failed
-     * RevenueCat refresh, or plans that are not purchasable yet, leave it for later.
-     */
-    suspend fun shouldShowHostedUpsell(): Boolean {
-        if (prefs.hasSeenHostedUpsellPrompt.first()) return false
-        val billing = container.billing
-        if (!billing.isAvailable || !billing.refreshCustomerInfo()) return false
-        if (billing.entitlement.value.isEntitled) {
-            prefs.setHasSeenHostedUpsellPrompt(true)
-            return false
-        }
-        billing.loadOfferings()
-        val eligible = prefs.aiAccessMode.first() == AiAccessMode.BYOK &&
-            !billing.entitlement.value.isEntitled &&
-            billing.hasEligibleYearlyTrial
-        if (eligible) prefs.setHasSeenHostedUpsellPrompt(true)
-        return eligible
-    }
-
-    suspend fun continueToMeetDeveloper(delayMillis: Long) {
+    suspend fun continueToMeetDeveloper() {
         val seen = prefs.hasSeenMeetDeveloperPrompt.first()
         val askedBefore = meetDeveloperAskedBefore ?: prefs.updateAsksMade()
         if (!PostUpdatePromptRules.shouldMeetDeveloper(seen, askedBefore)) {
@@ -351,7 +323,6 @@ fun PostUpdatePromptsHost(
             continueToProductHuntLaunch()
             return
         }
-        delay(delayMillis)
         meetDeveloperAskedBefore = askedBefore
         // Mark seen only on Done so opening Instagram/X and returning keeps the dialog.
         showMeetDeveloper = true
@@ -441,10 +412,6 @@ fun PostUpdatePromptsHost(
             showWhatsNew = true
             return@LaunchedEffect
         }
-        if (shouldShowHostedUpsell()) {
-            showHostedUpsell = true
-            return@LaunchedEffect
-        }
         val bluetoothScaleIntroSeen = prefs.hasSeenBluetoothScaleIntro.first()
         if (!bluetoothScaleIntroSeen) {
             // One introduction a launch: the prompts after it wait for the next one. So does
@@ -482,15 +449,7 @@ fun PostUpdatePromptsHost(
             }
             return@LaunchedEffect
         }
-        continueToMeetDeveloper(delayMillis = 0)
-    }
-
-    // "See Plus & Pro plans" hands off to the shared paywall; the chain resumes when it closes.
-    LaunchedEffect(waitingForPaywall, hostedPrompt) {
-        if (waitingForPaywall && hostedPrompt == null) {
-            waitingForPaywall = false
-            continueToMeetDeveloper(delayMillis = 400)
-        }
+        continueToMeetDeveloper()
     }
 
     if (wrappedShowing == WrappedShowing.FIRST) {
@@ -628,20 +587,6 @@ fun PostUpdatePromptsHost(
         )
     }
 
-    if (showHostedUpsell) {
-        HostedUpsellDialog(
-            onSeePlans = {
-                showHostedUpsell = false
-                waitingForPaywall = true
-                container.hostedUi.show(HostedPrompt.Paywall)
-            },
-            onKeepByok = {
-                showHostedUpsell = false
-                scope.launch { continueToMeetDeveloper(delayMillis = 400) }
-            }
-        )
-    }
-
     if (showMeetDeveloper) {
         MarkAsked(prefs, setOf(UpdateAsk.FOLLOW))
         MeetDeveloperDialog(
@@ -687,7 +632,7 @@ private fun OutsideWorkoutsDialog(onTurnOn: () -> Unit, onNotNow: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                FudIconBubble(icon = Icons.Outlined.FitnessCenter)
+                AppIconTile(Icons.Outlined.FitnessCenter, color = AppMeaning.EnergyBurn)
                 Spacer(Modifier.width(12.dp))
                 Text(
                     text = stringResource(R.string.post_update_outside_workouts_title),
@@ -706,28 +651,6 @@ private fun OutsideWorkoutsDialog(onTurnOn: () -> Unit, onNotNow: () -> Unit) {
             onPrimary = onTurnOn,
             dismissText = stringResource(R.string.post_update_product_hunt_not_now),
             onDismiss = onNotNow
-        )
-    }
-}
-
-@Composable
-private fun HostedUpsellDialog(onSeePlans: () -> Unit, onKeepByok: () -> Unit) {
-    FudGlassDialog(onDismissRequest = onKeepByok) {
-        Text(
-            text = stringResource(R.string.hosted_trial_invite_title),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = stringResource(R.string.hosted_trial_invite_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
-        )
-        FudGlassDialogActions(
-            primaryText = stringResource(R.string.hosted_upsell_cta),
-            onPrimary = onSeePlans,
-            dismissText = stringResource(R.string.hosted_upsell_keep),
-            onDismiss = onKeepByok
         )
     }
 }
@@ -799,7 +722,7 @@ private fun MeetDeveloperDialog(onDone: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
         )
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column {
             LinkRow(Icons.Filled.AlternateEmail, stringResource(R.string.about_follow_x)) { open(FudAILinks.X) }
             LinkRow(Icons.Filled.CameraAlt, stringResource(R.string.about_follow_instagram)) { open(FudAILinks.INSTAGRAM) }
             LinkRow(Icons.Filled.Forum, stringResource(R.string.about_join_discord)) { open(FudAILinks.DISCORD) }
@@ -812,18 +735,26 @@ private fun MeetDeveloperDialog(onDone: () -> Unit) {
     }
 }
 
+/** A link out of the app, as the update pop-ups list them. */
 @Composable
-private fun LinkRow(icon: ImageVector, label: String, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
+internal fun LinkRow(
+    icon: ImageVector,
+    label: String,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    onClick: () -> Unit
+) {
+    AppRow(
+        title = label,
+        modifier = modifier.clickable(role = Role.Button, onClick = onClick),
+        icon = icon,
+        subtitle = subtitle
     ) {
-        Icon(icon, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(22.dp))
-        Spacer(Modifier.width(12.dp))
-        Text(label, style = MaterialTheme.typography.bodyLarge)
+        Icon(
+            Icons.Filled.NorthEast,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+            modifier = Modifier.size(16.dp)
+        )
     }
 }

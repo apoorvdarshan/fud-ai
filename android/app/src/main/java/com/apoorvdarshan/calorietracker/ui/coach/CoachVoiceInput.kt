@@ -10,7 +10,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +48,7 @@ import com.apoorvdarshan.calorietracker.models.SpeechProvider
 import com.apoorvdarshan.calorietracker.services.speech.AudioRecorder
 import com.apoorvdarshan.calorietracker.services.speech.NativeSpeechRecognizer
 import com.apoorvdarshan.calorietracker.services.speech.SttEvent
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -253,13 +253,9 @@ fun CoachMicButton(controller: CoachVoiceController) {
     val holding = controller.phase == VoicePhase.Holding
     Box(
         modifier = Modifier
-            .size(40.dp)
+            .size(48.dp)
             .scale(if (holding) 1.18f else 1f)
             .clip(CircleShape)
-            .background(
-                if (holding) AppColors.Calorie
-                else AppColors.Calorie.copy(alpha = 0.12f)
-            )
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
@@ -291,13 +287,16 @@ fun CoachMicButton(controller: CoachVoiceController) {
                         else -> controller.stopAndSend()
                     }
                 }
-            },
+            }
+            .padding(4.dp)
+            .clip(CircleShape)
+            .background(AppColors.Calorie.copy(alpha = if (holding) 1f else 0.14f)),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             Icons.Filled.Mic,
             contentDescription = stringResource(R.string.cd_hold_to_record),
-            tint = if (holding) Color.White else AppColors.Calorie,
+            tint = if (holding) AppColors.OnCalorie else AppColors.Calorie,
             modifier = Modifier.size(18.dp)
         )
     }
@@ -357,29 +356,19 @@ fun CoachRecordingIndicator(controller: CoachVoiceController, modifier: Modifier
             },
             fontSize = 15.sp,
             color = if (armed) Color(0xFFFF3B30)
-                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             maxLines = 1,
             modifier = Modifier.weight(1f, fill = false)
         )
     }
 }
 
-/** Small circular cancel (trash) button used in the locked recording state. */
+/** The trash button of the locked recording state. */
 @Composable
-fun CoachVoiceCancelButton(onClick: () -> Unit) {
-    Box(
-        Modifier
-            .size(40.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.Filled.Delete,
-            contentDescription = stringResource(R.string.cd_cancel_recording),
-            tint = Color(0xFFFF3B30),
-            modifier = Modifier.size(18.dp)
-        )
-    }
-}
+fun CoachVoiceCancelButton(onClick: () -> Unit) = CoachRoundButton(
+    icon = Icons.Filled.Delete,
+    contentDescription = stringResource(R.string.cd_cancel_recording),
+    onClick = onClick,
+    tint = Color(0xFFFF3B30),
+    fill = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
+)

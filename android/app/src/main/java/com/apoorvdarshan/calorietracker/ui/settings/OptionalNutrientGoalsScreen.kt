@@ -1,33 +1,30 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.outlined.DataUsage
+import androidx.compose.material.icons.outlined.Accessibility
+import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.Coffee
+import androidx.compose.material.icons.outlined.Contrast
+import androidx.compose.material.icons.outlined.Eco
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.Grain
+import androidx.compose.material.icons.outlined.Grass
+import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.Science
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.ViewInAr
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,21 +33,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.OptionalNutrient
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
-import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
-import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.valueWithUnit
 
@@ -63,105 +58,29 @@ fun OptionalNutrientGoalsScreen(
     val ui by vm.ui.collectAsState()
     var editing by remember { mutableStateOf<OptionalNutrient?>(null) }
 
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 16.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                top = 14.dp,
-                bottom = BottomNavScrollPadding
-            ),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            item {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .clickable { onBack() }
-                            .padding(horizontal = 2.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null,
-                            tint = AppColors.Calorie,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            stringResource(R.string.nav_settings),
-                            color = AppColors.Calorie,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
-            }
-
-            item {
-                Text(
-                    stringResource(R.string.settings_other_nutrient_goals),
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            }
-            item {
-                FudGlassSurface(
-                    modifier = Modifier.fillMaxWidth(),
-                    cornerRadius = 22.dp,
-                    padding = 0.dp
-                ) {
-                    Column {
-                        OptionalNutrient.values().forEachIndexed { index, nutrient ->
-                            OptionalNutrientGoalRow(
-                                nutrient = nutrient,
-                                value = ui.optionalNutrientGoals.valueFor(nutrient),
-                                onClick = { editing = nutrient }
-                            )
-                            if (index != OptionalNutrient.values().lastIndex) {
-                                HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
-                            }
-                        }
-                    }
-                }
-            }
-
-            item {
-                Text(
-                    stringResource(R.string.settings_other_nutrients_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
-                    modifier = Modifier.padding(start = 4.dp, top = 4.dp)
-                )
-            }
-
-            item {
-                FudGlassSurface(
-                    modifier = Modifier.fillMaxWidth(),
-                    cornerRadius = 22.dp,
-                    padding = 0.dp
-                ) {
-                    ToggleRow(
-                        label = stringResource(R.string.nutrition_section_amino_acids),
-                        checked = ui.aminoAcidEstimatesEnabled,
-                        icon = Icons.Outlined.Science,
-                        onChange = vm::setAminoAcidEstimatesEnabled
+    SettingsSubPage(stringResource(R.string.settings_other_nutrient_goals), onBack) {
+        item {
+            SectionCard(footer = stringResource(R.string.settings_other_nutrients_note)) {
+                OptionalNutrient.values().forEachIndexed { index, nutrient ->
+                    OptionalNutrientGoalRow(
+                        nutrient = nutrient,
+                        value = ui.optionalNutrientGoals.valueFor(nutrient),
+                        onClick = { editing = nutrient }
                     )
+                    if (index != OptionalNutrient.values().lastIndex) {
+                        SettingsDivider()
+                    }
                 }
             }
+        }
 
-            item {
-                Text(
-                    stringResource(R.string.settings_amino_acids_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
-                    modifier = Modifier.padding(start = 4.dp, top = 4.dp)
+        item {
+            SectionCard(footer = stringResource(R.string.settings_amino_acids_note)) {
+                ToggleRow(
+                    label = stringResource(R.string.nutrition_section_amino_acids),
+                    checked = ui.aminoAcidEstimatesEnabled,
+                    icon = Icons.Outlined.Science,
+                    onChange = vm::setAminoAcidEstimatesEnabled
                 )
             }
         }
@@ -194,111 +113,60 @@ fun OptionalNutrientGoalsScreen(
 }
 
 @Composable
-internal fun OptionalNutrientGoalsSheet(
-    goals: OptionalNutrientGoals,
-    onChange: (OptionalNutrientGoals) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var editing by remember { mutableStateOf<OptionalNutrient?>(null) }
-    val nutrient = editing
-
-    if (nutrient != null) {
-        TextButton(onClick = { editing = null }) {
-            Text(stringResource(R.string.settings_other_nutrients), color = AppColors.Calorie)
-        }
-        Spacer(Modifier.height(4.dp))
-        NutritionPickerSheet(
-            label = stringResource(nutrient.displayNameRes),
-            unit = stringResource(nutrient.unitRes),
-            currentValue = goals.valueFor(nutrient),
-            range = nutrient.pickerRange(),
-            step = nutrient.pickerStep(),
-            allowCustomValue = true,
-            guidanceUpperLimit = nutrient.generalAdultUpperLimit(),
-            customValueDetail = nutrient::customValueDetail,
-            onSave = { value ->
-                onChange(goals.edited(nutrient, value))
-                editing = null
-            }
-        )
-        return
-    }
-
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.settings_other_nutrient_goals), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.weight(1f))
-        TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_done), color = AppColors.Calorie) }
-    }
-    Text(
-        stringResource(R.string.settings_other_nutrients_note),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-    )
-    Spacer(Modifier.height(12.dp))
-    LazyColumn(
-        Modifier.fillMaxWidth().heightIn(max = 420.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(OptionalNutrient.values().toList()) { item ->
-            OptionalNutrientGoalRow(
-                nutrient = item,
-                value = goals.valueFor(item),
-                onClick = { editing = item }
-            )
-        }
-    }
-    TextButton(
-        onClick = { onChange(OptionalNutrientGoals.Default) },
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Text(stringResource(R.string.settings_reset_defaults), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-    }
-}
-
-@Composable
 private fun OptionalNutrientGoalRow(
     nutrient: OptionalNutrient,
     value: Int,
     onClick: () -> Unit
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
+    SettingRow(
+        stringResource(nutrient.displayNameRes),
+        valueWithUnit(value.toString(), nutrient.unit),
+        icon = nutrient.icon(),
+        leadingContent = nutrient.vitaminLetter()?.let { letter -> { VitaminLetter(letter) } },
+        onClick = onClick
+    )
+}
+
+/** The same idea as the iPhone app's symbol for each nutrient. */
+private fun OptionalNutrient.icon(): ImageVector = when (this) {
+    OptionalNutrient.SUGAR -> Icons.Outlined.ViewInAr
+    OptionalNutrient.ADDED_SUGAR -> Icons.Outlined.AddCircleOutline
+    OptionalNutrient.FIBER -> Icons.Outlined.Grass
+    OptionalNutrient.SATURATED_FAT -> Icons.Outlined.Contrast
+    OptionalNutrient.CHOLESTEROL -> Icons.Outlined.FavoriteBorder
+    OptionalNutrient.CAFFEINE -> Icons.Outlined.Coffee
+    OptionalNutrient.SODIUM -> Icons.Outlined.Grain
+    OptionalNutrient.POTASSIUM -> Icons.Outlined.MonitorHeart
+    OptionalNutrient.TRANS_FAT -> Icons.Outlined.WarningAmber
+    OptionalNutrient.CALCIUM -> Icons.Outlined.Accessibility
+    OptionalNutrient.IRON -> Icons.Outlined.Bolt
+    OptionalNutrient.MAGNESIUM -> Icons.Outlined.AutoAwesome
+    OptionalNutrient.ZINC -> Icons.Outlined.Shield
+    OptionalNutrient.FOLATE -> Icons.Outlined.Eco
+    OptionalNutrient.OMEGA3 -> Icons.Outlined.WaterDrop
+    else -> Icons.Outlined.FitnessCenter
+}
+
+private fun OptionalNutrient.vitaminLetter(): String? = when (this) {
+    OptionalNutrient.VITAMIN_A -> "A"
+    OptionalNutrient.VITAMIN_B12 -> "B"
+    OptionalNutrient.VITAMIN_C -> "C"
+    OptionalNutrient.VITAMIN_D -> "D"
+    OptionalNutrient.VITAMIN_E -> "E"
+    OptionalNutrient.VITAMIN_K -> "K"
+    else -> null
+}
+
+/** A letter in a ring, drawn like the outline icons around it. */
+@Composable
+private fun VitaminLetter(letter: String) {
+    Box(
+        Modifier.size(19.dp).border(1.7.dp, AppColors.Calorie, CircleShape).clearAndSetSemantics {},
+        contentAlignment = Alignment.Center
     ) {
-        FudIconBubble(
-            Icons.Outlined.DataUsage,
-            size = 22.dp,
-            iconSize = 15.dp
-        )
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                stringResource(nutrient.displayNameRes),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium
-            )
-            Text(
-                stringResource(nutrient.unitRes),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.48f)
-            )
-        }
-        Text(
-            valueWithUnit(value.toString(), nutrient.unit),
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-        )
-        Spacer(Modifier.width(8.dp))
-        Icon(
-            Icons.Filled.ChevronRight,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
-            modifier = Modifier.size(18.dp)
-        )
+        // Sized like an icon, so it doesn't outgrow its ring with large text.
+        val size = with(LocalDensity.current) { 11.dp.toSp() }
+        Text(letter, fontSize = size, lineHeight = size, fontWeight = FontWeight.Bold, color = AppColors.Calorie)
     }
 }
 

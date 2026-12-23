@@ -1,18 +1,16 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -30,13 +28,14 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.WaterReminderSchedule
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
+import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import com.apoorvdarshan.calorietracker.ui.components.WheelPicker
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
@@ -65,27 +64,29 @@ private fun WaterReminderRepeatRows(schedule: WaterReminderSchedule, onChange: (
     fun time(minuteOfDay: Int): String = LocalTime.of(minuteOfDay / 60, minuteOfDay % 60).format(formatter)
     var editing by remember { mutableStateOf<WaterReminderEdge?>(null) }
 
-    HorizontalDivider()
+    SettingsDivider()
     WaterReminderRepeatRow(schedule, onChange)
     if (schedule.repeats) {
-        HorizontalDivider()
+        SettingsDivider()
         Box(Modifier.testTag("settings.waterReminder.from")) {
             SettingRow(
                 label = stringResource(R.string.water_reminders_from),
                 value = time(schedule.startMinute),
-                icon = Icons.Outlined.Schedule
+                icon = Icons.Outlined.Schedule,
+                color = AppMeaning.Water
             ) { editing = WaterReminderEdge.FROM }
         }
-        HorizontalDivider()
+        SettingsDivider()
         Box(Modifier.testTag("settings.waterReminder.until")) {
             SettingRow(
                 label = stringResource(R.string.water_reminders_until),
                 value = time(schedule.endMinute),
-                icon = Icons.Outlined.Schedule
+                icon = Icons.Outlined.Schedule,
+                color = AppMeaning.Water
             ) { editing = WaterReminderEdge.UNTIL }
         }
         val slots = schedule.slots()
-        Text(
+        SettingNote(
             text = if (slots.size == 1) {
                 stringResource(R.string.water_reminders_summary_single, time(slots.first()))
             } else {
@@ -97,14 +98,11 @@ private fun WaterReminderRepeatRows(schedule: WaterReminderSchedule, onChange: (
                     time(slots.last())
                 )
             },
-            fontSize = 12.sp,
-            lineHeight = 18.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
             modifier = Modifier
                 .testTag("settings.waterReminder.summary")
                 // Read out when a choice above changes what the day adds up to.
                 .semantics { liveRegion = LiveRegionMode.Polite }
-                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .padding(top = 4.dp)
         )
     }
 
@@ -142,6 +140,7 @@ private fun WaterReminderRepeatRow(schedule: WaterReminderSchedule, onChange: (W
             label = stringResource(R.string.water_reminders_repeat),
             value = stringResource(waterReminderRepeatLabel(schedule.intervalHours)),
             icon = Icons.Filled.Repeat,
+            color = AppMeaning.Water,
             inlineMenu = true
         ) { expanded = true }
         GlassDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -189,7 +188,7 @@ private fun WaterReminderTimeDialog(
     var picked by remember(initialMinute) { mutableIntStateOf(initialMinute) }
     val options = remember(initialMinute) { WaterReminderSchedule.pickerMinutes(initialMinute) }
     FudGlassDialog(onDismissRequest = onDismiss) {
-        Text(title, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+        AppSectionTitle(title)
         WheelPicker(
             items = options,
             selected = picked,

@@ -46,7 +46,6 @@
     <string name="action_reset">Сбросить</string>
     <string name="action_keep_going">Продолжить</string>
     <string name="action_send">Отправить</string>
-    <string name="action_pin">Закрепить</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">ккал</string>
@@ -388,7 +387,6 @@
     <string name="home_sodium_format">Натрий: %1$.1f мг</string>
     <string name="home_potassium_format">Калий: %1$.1f мг</string>
     <string name="home_cholesterol_format">Холестерин: %1$.1f мг</string>
-    <string name="home_serving_format">Порция: ~%1$d г</string>
     <string name="home_protein_value">Белок: %1$dg</string>
     <string name="home_carbs_value">Углеводы: %1$dg</string>
     <string name="home_fat_value">Жиры: %1$dg</string>
@@ -412,7 +410,6 @@
     <string name="error_barcode_title">Не удалось использовать этот штрихкод</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Сведения о еде</string>
     <string name="sheet_serving">Порция</string>
     <string name="recipe_servings_title">Порций в рецепте</string>
     <string name="recipe_servings_footer">Укажите это после добавления всех ингредиентов. Fud AI разделит рецепт, чтобы вы записали 1 порцию, а в сохранённых блюдах останется этот размер порции.</string>
@@ -429,7 +426,6 @@
     <string name="settings_add_menu_title">Меню «+»</string>
     <string name="settings_add_menu_food_section">Меню добавления еды</string>
     <string name="settings_add_menu_groups">Группы</string>
-    <string name="sheet_nutrition">Питание</string>
     <string name="sheet_meal">Приём пищи</string>
     <string name="sheet_more_nutrition">Подробнее о нутриентах</string>
     <string name="sheet_name">Название</string>
@@ -880,7 +876,6 @@
     <string name="sheet_gender">Пол</string>
     <string name="sheet_activity_level">Уровень активности</string>
     <string name="sheet_goal">Цель</string>
-    <string name="sheet_target_weight">Целевой вес</string>
     <string name="sheet_weight">Вес</string>
     <string name="sheet_birthday">Дата рождения</string>
     <string name="sheet_appearance">Оформление</string>
@@ -897,7 +892,6 @@
     <string name="sheet_selected_a11y">Выбрано</string>
     <string name="sheet_reset_to_auto">Сбросить на Авто-баланс</string>
 
-    <string name="sheet_macros">Макросы</string>
     <string name="sheet_macros_subtitle">Закрепите до 2 макросов с точным числом граммов. Незакреплённые автоматически балансируются из оставшихся калорий.</string>
     <string name="sheet_macro_pinned">закреплено</string>
     <string name="sheet_macro_auto">авто</string>
@@ -1186,25 +1180,16 @@
     <string name="export_range">Диапазон</string>
     <string name="export_format">Формат</string>
     <string name="export_action">Экспортировать</string>
-    <string name="settings_other_nutrients">Другие нутриенты</string>
     <string name="settings_other_nutrient_goals">Цели по другим нутриентам</string>
     <string name="settings_other_nutrients_note">При обновлении целей ваши значения сохраняются. Верните значение нутриента по умолчанию, чтобы ИИ снова мог его менять.</string>
     <string name="settings_amino_acids_note">Если включено, анализ еды с помощью ИИ также оценивает 9 незаменимых аминокислот. Значения — это оценки ИИ, а не измерения.</string>
-    <string name="settings_reset_defaults">Сбросить по умолчанию</string>
     <string name="copy_from">Копировать из</string>
-    <string name="macro_protein_format">Белки: %1$s</string>
-    <string name="macro_carbs_format">Углеводы: %1$s</string>
-    <string name="macro_fat_format">Жиры: %1$s</string>
     <string name="macro_abbrev_protein">Б</string>
     <string name="macro_abbrev_carbs">У</string>
     <string name="macro_abbrev_fat">Ж</string>
     <string name="home_meal_macro_summary_format">%1$dБ · %2$dУ · %3$dЖ</string>
     <string name="nutrient_fiber_format">Клетчатка: %1$s г</string>
-    <string name="nutrient_sugar_format">Сахар: %1$s г</string>
-    <string name="nutrient_sat_fat_format">Насыщ. жиры: %1$s г</string>
     <string name="nutrient_sodium_format">Натрий: %1$s мг</string>
-    <string name="nutrient_potassium_format">Калий: %1$s мг</string>
-    <string name="nutrient_cholesterol_format">Холестерин: %1$s мг</string>
     <string name="label_date">Дата</string>
     <string name="label_time">Время</string>
     <string name="share_meal">Поделиться приёмом пищи</string>
@@ -1256,8 +1241,6 @@
         <item quantity="many">Скопировать %1$d блюд в %2$s</item>
         <item quantity="other">Скопировать %1$d блюда в %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">Первое фото сохранено</string>
-    <string name="home_take_second_shot">Сделайте второй снимок</string>
     <string name="edit_reprocess_section">Повторный анализ с ИИ</string>
     <string name="edit_reprocess_hint">Добавьте заметку, чтобы уточнить запись — например, большая порция, много масла — и нажмите «Переанализировать»</string>
     <string name="edit_reprocess">Переанализировать</string>
@@ -1267,8 +1250,6 @@
     <string name="edit_remove_from_favorites">Удалить из избранного</string>
     <string name="edit_delete_food_log">Удалить запись о еде</string>
     <string name="edit_reprocessing_failed">Не удалось переанализировать</string>
-    <string name="section_date_time">Дата и время</string>
-    <string name="section_share">Поделиться</string>
     <string name="placeholder_hour">Часы</string>
     <string name="placeholder_minute">Минуты</string>
     <string name="nutrition_label_trans_fat">Трансжиры</string>
@@ -1315,9 +1296,6 @@
     <string name="settings_reset_autobalance">Сбросить на автобаланс</string>
     <string name="settings_pace_loss_format">%1$s/нед. — снижение</string>
     <string name="settings_pace_gain_format">%1$s/нед. — набор</string>
-    <string name="settings_macro_pin_hint">Закрепите до 2 макросов в граммах. Остальные балансируются автоматически из оставшихся калорий.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (закреплено)</string>
-    <string name="settings_macro_auto_label_format">%1$s (авто)</string>
     <string name="vm_health_connect_needed">Нужен Health Connect</string>
     <string name="vm_not_enough_energy">Недостаточно данных об энергии</string>
     <string name="vm_adaptive_on_message">Адаптивные цели включены. Fud AI будет проверять раз в неделю, когда накопится достаточно данных о еде и весе.</string>

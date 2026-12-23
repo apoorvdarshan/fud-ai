@@ -197,8 +197,8 @@ struct HomeView: View {
                 .fixedSize()
                 .padding(.horizontal, 16)
                 .frame(minHeight: 44)
-                .foregroundStyle(AppColors.calorie.opacity(selectedFoodIDs.count < 2 ? 0.45 : 1))
-                .background(AppColors.calorie.opacity(0.12), in: Capsule())
+                .foregroundStyle(selectedFoodIDs.count < 2 ? AnyShapeStyle(.secondary) : AnyShapeStyle(AppColors.onCalorie))
+                .background(selectedFoodIDs.count < 2 ? Color.primary.opacity(0.1) : AppColors.calorie, in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(selectedFoodIDs.count < 2)
@@ -266,7 +266,7 @@ struct HomeView: View {
         let current: Double
         let goal: Double
         let unit: String
-        let gradient: [Color]
+        let color: Color
     }
 
     /// The nutrients chosen for Home, then water when it is tracked.
@@ -276,7 +276,7 @@ struct HomeView: View {
                 id: nutrient.id, label: nutrient.displayName,
                 current: nutrient.value(from: foodStore, on: selectedDate),
                 goal: nutrient.goal(for: userProfile, optionalGoals: optionalNutrientGoals),
-                unit: nutrient.unit, gradient: nutrient.gradientColors
+                unit: nutrient.unit, color: AppColors.calorie
             )
         }
         if waterTrackingEnabled, !isPlannedDay {
@@ -284,7 +284,7 @@ struct HomeView: View {
                 id: "water", label: "Water",
                 current: waterUnit.displayAmount(forMilliliters: waterStore.total(on: selectedDate)),
                 goal: waterUnit.displayAmount(forMilliliters: waterDailyGoal),
-                unit: waterPillarUnit, gradient: AppColors.calorieGradient
+                unit: waterPillarUnit, color: AppColors.water
             ))
         }
         return bars
@@ -519,6 +519,28 @@ struct HomeView: View {
         !voiceAssistant.isActive && !hideVoiceShortcut
     }
 
+    private func sortMenu(showsWord: Bool) -> some View {
+        Menu {
+            Picker("Food Log Order", selection: $foodLogSortOrderRaw) {
+                ForEach(FoodLogSortOrder.allCases) { order in
+                    Text(order.displayName).tag(order.rawValue)
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "arrow.up.arrow.down")
+                    .font(.system(.caption, design: .rounded, weight: .semibold))
+                if showsWord {
+                    Text("Sort")
+                        .font(.system(.subheadline, design: .rounded, weight: .medium))
+                        .lineLimit(1)
+                }
+            }
+            .modifier(MealActionLabel())
+        }
+        .accessibilityLabel("Sort")
+    }
+
     private var homeActionBar: some View {
         VStack(alignment: .trailing, spacing: 12) {
             if showsAssistantShortcut {
@@ -532,7 +554,7 @@ struct HomeView: View {
                         } label: {
                             Image(systemName: method.systemImageName)
                                 .frame(width: 44, height: 44)
-                                .foregroundStyle(.white)
+                                .foregroundStyle(AppColors.onCalorie)
                                 .background(AppColors.calorie, in: Circle())
                         }
                         .accessibilityLabel(method.title)
@@ -542,6 +564,8 @@ struct HomeView: View {
                 homeAddMenu
             }
         }
+        // The buttons keep their size, so their icons do too.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .shadow(color: .black.opacity(0.16), radius: 5, y: 2)
         .padding(.trailing, 16)
         .padding(.bottom, 12)
@@ -553,9 +577,15 @@ struct HomeView: View {
             Button {
                 showDiaryCalendar = true
             } label: {
-                Label(navigationTitle, systemImage: "calendar")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
+                HStack(spacing: 8) {
+                    Text(navigationTitle)
+                        .font(.system(.title3, design: .rounded, weight: .bold))
+                        .foregroundStyle(Color.primary)
+                    Image(systemName: "calendar")
+                        .font(.system(.body, design: .rounded, weight: .semibold))
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
             }
             .accessibilityIdentifier("home.calendar")
             .popover(isPresented: $showDiaryCalendar) {
@@ -631,7 +661,7 @@ struct HomeView: View {
         } label: {
             Image(systemName: "plus")
                 .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(AppColors.onCalorie)
                 .frame(width: 60, height: 60)
                 .background(AppColors.calorie, in: Circle())
         }
@@ -780,6 +810,7 @@ struct HomeView: View {
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                 }
+                .listSectionSpacing(14)
 
                 // One hit area covers the gauge, steps, nutrients, and the spaces between them.
                 Section {
@@ -828,34 +859,36 @@ struct HomeView: View {
 
                         // Two nutrients a row, each a slanted-segment loading bar.
                         let bars = homeNutrientBars
-                        let perRow = 2
-                        Grid(horizontalSpacing: 18, verticalSpacing: 12) {
+                        let perRow = dynamicTypeSize.isAccessibilitySize ? 1 : 2
+                        Grid(alignment: .bottom, horizontalSpacing: 18, verticalSpacing: 12) {
                             ForEach(Array(stride(from: 0, to: bars.count, by: perRow)), id: \.self) { start in
                                 GridRow {
+                                    // The last bar of an odd number takes the whole row.
+                                    let isAlone = start + 1 >= bars.count
                                     ForEach(bars[start..<min(start + perRow, bars.count)]) { bar in
                                         MacroLoadingBar(
                                             label: bar.label, current: bar.current, goal: bar.goal,
-                                            unit: bar.unit, gradient: bar.gradient, launchFillEpoch: launchFillEpoch
+                                            unit: bar.unit, color: bar.color, isWide: isAlone || perRow == 1,
+                                            launchFillEpoch: launchFillEpoch
                                         )
+                                        .gridCellColumns(isAlone ? perRow : 1)
                                     }
-                                    if start + 1 >= bars.count { Color.clear.gridCellUnsizedAxes(.vertical) }
                                 }
                             }
                         }
-                        .padding(.horizontal, 4)
                         .contentShape(Rectangle())
 
-                        Group {
-                            HStack {
-                                Spacer()
-                                Text("View More")
-                                    .font(.system(.subheadline, design: .rounded, weight: .medium))
-                                Image(systemName: "chevron.right")
-                                    .font(.caption2)
-                                Spacer()
-                            }
-                            .foregroundStyle(AppColors.calorie.opacity(0.6))
+                        HStack(spacing: 8) {
+                            Text("View More")
+                                .font(.system(.subheadline, design: .rounded, weight: .medium))
+                                .foregroundStyle(.secondary)
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
                         }
+                        .frame(minHeight: 44)
+                        .overlay(alignment: .top) { Divider() }
                         .contentShape(Rectangle())
                         .overlay { DiaryNutritionTapTarget { showNutritionDetail = true } }
                         .accessibilityElement(children: .combine)
@@ -866,8 +899,8 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity)
                     .contentShape(Rectangle())
                     .simultaneousGesture(daySwipeGesture)
-                    .listRowInsets(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 14, leading: 16, bottom: 0, trailing: 16))
+                    .listRowBackground(AppColors.appCard)
                     .listRowSeparator(.hidden)
                 }
 
@@ -885,10 +918,18 @@ struct HomeView: View {
                     order: foodLogSortOrder
                 )
                 if mealGroups.isEmpty {
-                    Section(isToday ? "Today's Diary" : "Diary") {
-                        Text("No diary entries")
-                            .foregroundStyle(.secondary)
-                            .listRowBackground(AppColors.appCard)
+                    Section {
+                        AppEmptyState(
+                            systemImage: "fork.knife", color: AppColors.food,
+                            title: String(localized: "No diary entries")
+                        )
+                        .listRowBackground(AppColors.appCard)
+                    } header: {
+                        Text(isToday ? "Today's Diary" : "Diary")
+                            .font(.system(.title3, design: .rounded, weight: .bold))
+                            .foregroundStyle(Color.primary)
+                            .textCase(nil)
+                            .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 8, trailing: 16))
                     }
                 } else {
                     ForEach(mealGroups) { group in
@@ -988,71 +1029,51 @@ struct HomeView: View {
                                         }
                                     }
                                 }
-                                .padding(.trailing, isFoodSelectionMode ? 0 : 54)
+                                .padding(.trailing, isFoodSelectionMode ? 0 : DiaryRowLayout.actionClearance)
+                                .alignmentGuide(.listRowSeparatorLeading) { _ in DiaryRowLayout.textStart }
+                                .listRowInsets(DiaryRowLayout.insets)
                                 .listRowBackground(AppColors.appCard)
                             }
                         } header: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                HStack(alignment: .center) {
-                                    Label(group.meal.displayName, systemImage: group.meal.icon)
-                                        .accessibilityIdentifier("home.meal.title")
-                                    if group.id == mealGroups.first?.id {
-                                        Menu {
-                                            Picker("Food Log Order", selection: $foodLogSortOrderRaw) {
-                                                ForEach(FoodLogSortOrder.allCases) { order in
-                                                    Text(order.displayName).tag(order.rawValue)
-                                                }
-                                            }
-                                        } label: {
-                                            HStack(spacing: 6) {
-                                                Image(systemName: "arrow.up.arrow.down")
-                                                    .font(.system(.caption2, design: .rounded, weight: .semibold))
-                                                if dynamicTypeSize <= .xLarge {
-                                                    Text("Sort")
-                                                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                                                }
-                                            }
-                                        }
-                                        .accessibilityLabel("Sort")
-                                        .tint(AppColors.calorie)
-                                        .textCase(nil)
-                                        .padding(.leading, 8)
+                            MealTitle(meal: group.meal) {
+                                if group.id == mealGroups.first?.id {
+                                    ViewThatFits(in: .horizontal) {
+                                        sortMenu(showsWord: true)
+                                        sortMenu(showsWord: false)
                                     }
-                                    if !group.foodEntries.isEmpty {
-                                        Button {
-                                            MealShare.presentShareSheet(for: group.foodEntries)
-                                        } label: {
-                                            Image(systemName: "square.and.arrow.up")
-                                                .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                                                .foregroundStyle(AppColors.calorie)
-                                        }
-                                        .buttonStyle(.plain)
-                                        .padding(.leading, 8)
-                                        .textCase(nil)
-                                    }
-                                    Spacer(minLength: 0)
                                 }
                                 if !group.foodEntries.isEmpty {
+                                    Button {
+                                        MealShare.presentShareSheet(for: group.foodEntries)
+                                    } label: {
+                                        Image(systemName: "square.and.arrow.up")
+                                            .font(.system(.subheadline, design: .rounded, weight: .medium))
+                                            .modifier(MealActionLabel())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel("Share Meal")
+                                }
+                            } totals: {
+                                if !group.foodEntries.isEmpty {
                                     let calories = Text(energyUnit.format(kcal: group.totalCalories))
-                                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                        .font(.system(.subheadline, design: .rounded, weight: .bold))
                                         .foregroundStyle(AppColors.calorie)
                                         .accessibilityIdentifier("home.meal.calories")
                                     let macros = Text("\(Int(group.totalProtein.rounded()))P · \(Int(group.totalCarbs.rounded()))C · \(Int(group.totalFat.rounded()))F")
-                                        .font(.system(.caption2, design: .rounded, weight: .medium))
-                                        .foregroundStyle(.secondary)
+                                        .font(.system(.footnote, design: .rounded))
+                                        .foregroundStyle(Color.secondary)
                                         .accessibilityIdentifier("home.meal.macros")
                                     ViewThatFits(in: .horizontal) {
-                                        if group.id == mealGroups.first?.id {
-                                            HStack(alignment: .firstTextBaseline, spacing: 10) { calories; macros }
-                                        }
+                                        HStack(alignment: .firstTextBaseline, spacing: 8) { calories; macros }
                                         VStack(alignment: .leading, spacing: 1) { calories; macros }
                                     }
+                                    .monospacedDigit()
                                     .fixedSize(horizontal: false, vertical: true)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .textCase(nil)
                                 }
                             }
-                            .padding(.trailing, isFoodSelectionMode ? 0 : 54)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.trailing, isFoodSelectionMode ? 0 : DiaryRowLayout.actionClearance)
+                            .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 8, trailing: 16))
                         }
                     }
                 }

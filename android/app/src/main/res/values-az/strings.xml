@@ -47,7 +47,6 @@
     <string name="action_reset">Sıfırla</string>
     <string name="action_keep_going">Davam Et</string>
     <string name="action_send">Göndər</string>
-    <string name="action_pin">Sabitlə</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -428,7 +427,6 @@
     <string name="home_sodium_format">Natrium: %1$.1fmg</string>
     <string name="home_potassium_format">Kalium: %1$.1fmg</string>
     <string name="home_cholesterol_format">Xolesterin: %1$.1fmg</string>
-    <string name="home_serving_format">Porsiya: ~%1$dg</string>
     <string name="home_protein_value">Protein: %1$dg</string>
     <string name="home_carbs_value">Karbohidrat: %1$dg</string>
     <string name="home_fat_value">Yağ: %1$dg</string>
@@ -452,7 +450,6 @@
     <string name="error_barcode_title">Bu barkoddan istifadə etmək mümkün olmadı</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Yemək Təfərrüatları</string>
     <string name="sheet_serving">Porsiya</string>
     <string name="recipe_servings_title">Reseptdəki porsiyalar</string>
     <string name="recipe_servings_footer">Bunu bütün inqrediyentləri əlavə etdikdən sonra təyin edin. Fud AI resepti bölür ki, 1 porsiya qeyd edəsiniz, Saxlanılmış Yeməklər isə həmin porsiya ölçüsünü yadda saxlayır.</string>
@@ -469,7 +466,6 @@
     <string name="settings_add_menu_title">+ Menyu</string>
     <string name="settings_add_menu_food_section">Qida əlavə etmə menyusu</string>
     <string name="settings_add_menu_groups">Qruplar</string>
-    <string name="sheet_nutrition">Qidalanma</string>
     <string name="sheet_meal">Yemək</string>
     <string name="sheet_more_nutrition">Daha çox Qidalanma</string>
     <string name="sheet_name">Ad</string>
@@ -955,7 +951,6 @@
     <string name="sheet_gender">Cins</string>
     <string name="sheet_activity_level">Fəaliyyət səviyyəsi</string>
     <string name="sheet_goal">Hədəf</string>
-    <string name="sheet_target_weight">Hədəf çəkisi</string>
     <string name="sheet_weight">Çəki</string>
     <string name="sheet_birthday">Doğum Günü</string>
     <string name="sheet_appearance">Görünüş</string>
@@ -972,7 +967,6 @@
     <string name="sheet_selected_a11y">Seçilmiş</string>
     <string name="sheet_reset_to_auto">Avtomatik balansa sıfırla</string>
 
-    <string name="sheet_macros">Makrolar</string>
     <string name="sheet_macros_subtitle">Dəqiq qramlara qədər 2 makroya qədər sabitləyin. Sabitlənməmişlər qalan kalorilərdən avtomatik balanslanır.</string>
     <string name="sheet_macro_pinned">sabitlənmiş</string>
     <string name="sheet_macro_auto">avto</string>
@@ -1199,7 +1193,6 @@
     <string name="export_range">Aralıq</string>
     <string name="export_format">Format</string>
     <string name="export_action">İxrac et</string>
-    <string name="settings_other_nutrients">Digər qida maddələri</string>
     <string name="settings_other_nutrient_goals">Digər qida maddəsi hədəfləri</string>
     <string name="settings_fasting_tracking">Oruc izləmə</string>
     <string name="settings_walk_run_quick_log">Yeriş və qaçış</string>
@@ -1290,9 +1283,6 @@
     <string name="settings_reset_autobalance">Avtomatik balansa sıfırla</string>
     <string name="settings_pace_loss_format">Həftədə %1$s itki</string>
     <string name="settings_pace_gain_format">Həftədə %1$s artım</string>
-    <string name="settings_macro_pin_hint">Dəqiq qramlara qədər 2 makroya qədər sabitləyin. Sabitlənməmişlər qalan kalorilərdən avtomatik balanslanır.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (sabitlənib)</string>
-    <string name="settings_macro_auto_label_format">%1$s (avto)</string>
     <string name="vm_health_connect_needed">Health Connect lazımdır</string>
     <string name="vm_not_enough_energy">Kifayət qədər enerji məlumatı yoxdur</string>
     <string name="vm_adaptive_on_message">Adaptiv hədəflər aktivdir. Kifayət qədər qida və çəki məlumatı olduqdan sonra Fud AI həftədə bir dəfə yoxlayacaq.</string>
@@ -1411,8 +1401,6 @@
         <item quantity="one">%1$d qidanı %2$s tarixinə kopyala</item>
         <item quantity="other">%1$d qidanı %2$s tarixinə kopyala</item>
     </plurals>
-    <string name="home_first_photo_saved">Birinci foto saxlanıldı</string>
-    <string name="home_take_second_shot">İkinci şəkli çəkin</string>
     <string name="edit_reprocess_section">AI ilə yenidən emal et</string>
     <string name="edit_reprocess_hint">Bu qeydi dəqiqləşdirmək üçün qeyd əlavə edin — məs. böyük kasa, əlavə zeytun yağı — sonra Yenidən emal et düyməsinə toxunun</string>
     <string name="edit_reprocess">Yenidən emal et</string>
@@ -1422,8 +1410,6 @@
     <string name="edit_remove_from_favorites">Seçilmişlərdən sil</string>
     <string name="edit_delete_food_log">Qida qeydini sil</string>
     <string name="edit_reprocessing_failed">Yenidən emal alınmadı</string>
-    <string name="section_date_time">Tarix və vaxt</string>
-    <string name="section_share">Paylaş</string>
     <string name="placeholder_hour">Saat</string>
     <string name="placeholder_minute">Dəqiqə</string>
     <string name="nutrition_label_trans_fat">Trans yağ</string>
@@ -1458,21 +1444,13 @@
     <string name="settings_save_photos_to_gallery_subtitle">Qeyd edərkən yemək fotolarını qalereyada da saxla</string>
     <string name="settings_other_nutrients_note">Hədəflər yenilənəndə fərdi dəyərləriniz saxlanılır. Süni intellektin yenidən tənzimləməsi üçün qida maddəsinin ilkin dəyərini bərpa edin.</string>
     <string name="settings_amino_acids_note">Aktiv olduqda AI qida analizləri 9 əvəzolunmaz amin turşusunu da təxmin edir. Dəyərlər ölçmə deyil, AI təxminləridir.</string>
-    <string name="settings_reset_defaults">Defoltlara sıfırla</string>
     <string name="copy_from">Buradan kopyala</string>
-    <string name="macro_protein_format">Protein: %1$s</string>
-    <string name="macro_carbs_format">Karbohidrat: %1$s</string>
-    <string name="macro_fat_format">Yağ: %1$s</string>
     <string name="macro_abbrev_protein">P</string>
     <string name="macro_abbrev_carbs">K</string>
     <string name="macro_abbrev_fat">Y</string>
     <string name="home_meal_macro_summary_format">%1$dP · %2$dK · %3$dY</string>
     <string name="nutrient_fiber_format">Lif: %1$s q</string>
-    <string name="nutrient_sugar_format">Şəkər: %1$s q</string>
-    <string name="nutrient_sat_fat_format">Doymuş yağ: %1$s q</string>
     <string name="nutrient_sodium_format">Natrium: %1$s mq</string>
-    <string name="nutrient_potassium_format">Kalium: %1$s mq</string>
-    <string name="nutrient_cholesterol_format">Xolesterin: %1$s mq</string>
     <string name="label_date">Tarix</string>
     <string name="label_time">Vaxt</string>
     <string name="share_meal">Yeməyi Paylaş</string>

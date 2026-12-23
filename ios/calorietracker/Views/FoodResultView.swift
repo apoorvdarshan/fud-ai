@@ -32,6 +32,7 @@ struct FoodResultView: View {
     /// a split recipe, so that portion is never split again (#458).
     let allowsRecipeServings: Bool
 
+    @State private var showsMoreNutrition = false
     @State private var baseServingSizeGrams: Double
     @State private var servingUnitOptions: [ServingUnitOption]
     @State private var servingSizeIsKnown: Bool
@@ -474,61 +475,45 @@ struct FoodResultView: View {
                 List {
                     if !images.isEmpty {
                         Section {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                LazyHStack(spacing: 12) {
-                                    ForEach(Array(images.enumerated()), id: \.offset) { index, image in
-                                        Image(uiImage: image)
-                                            .resizable()
-                                            .scaledToFill()
-                                            .frame(width: 220, height: 200)
-                                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                            .onTapGesture {
-                                                imagePreview = FullScreenImagePreview(images: images, initialIndex: index)
-                                            }
-                                            .accessibilityAddTraits(.isButton)
-                                            .accessibilityLabel("View full photo")
-                                            .overlay(alignment: .bottomTrailing) {
-                                                if images.count > 1 {
-                                                    Text("\(index + 1)/\(images.count)")
-                                                        .font(.caption2.weight(.semibold))
-                                                        .padding(.horizontal, 8)
-                                                        .padding(.vertical, 5)
-                                                        .background(.ultraThinMaterial, in: Capsule())
-                                                        .padding(8)
-                                                }
-                                            }
-                                    }
-                                }
-                                .scrollTargetLayout()
-                            }
-                            .scrollTargetBehavior(.viewAligned)
-                            .listRowBackground(Color.clear)
-                        }
-                    } else if let emoji {
-                        Section {
-                            HStack {
-                                Spacer()
-                                Text(emoji)
-                                    .font(.system(size: 80))
-                                Spacer()
-                            }
-                            .listRowBackground(Color.clear)
+                            FoodPhotoStrip(
+                                ids: Array(images.indices),
+                                image: { images.indices.contains($0) ? images[$0] : nil },
+                                onOpen: { imagePreview = FullScreenImagePreview(images: images, initialIndex: $0) }
+                            )
                         }
                     }
 
                     if usesSavedBarcodeLabel {
                         SavedBarcodeLabelNoticeSection()
+                            .listRowBackground(AppColors.appCard)
                     }
 
-                    Section("Food Details") {
-                        HStack {
-                            Text("Name")
-                            Spacer()
-                            TextField("Food name", text: $name)
-                                .multilineTextAlignment(.trailing)
+                    Section {
+                        FoodSummaryCard(
+                            name: $name,
+                            emoji: images.isEmpty ? emoji : nil,
+                            calories: scaledCalories,
+                            protein: scaledProtein,
+                            carbs: scaledCarbs,
+                            fat: scaledFat,
+                            editing: .init(
+                                isUnlocked: nutritionUnlocked,
+                                onToggleLock: toggleNutritionLock,
+                                onCalories: updateBaseCalories,
+                                onProtein: { updateBaseDouble(from: $0) { editableProtein = $0 } },
+                                onCarbs: { updateBaseDouble(from: $0) { editableCarbs = $0 } },
+                                onFat: { updateBaseDouble(from: $0) { editableFat = $0 } }
+                            )
+                        )
+                    } footer: {
+                        if let shownReferenceFood {
+                            Text(
+                                "Nutrition from USDA FoodData Central: \(shownReferenceFood)",
+                                comment: "Food review: note under the nutrition values of a single food whose values came from the bundled USDA database. The placeholder is USDA's English description of the food."
+                            )
                         }
                     }
+                    .listRowBackground(AppColors.appCard)
 
                     // Allergen safety stays near the top for configured sensitivities;
                     // the longer product details sit at the end of the form (#426).
@@ -539,33 +524,29 @@ struct FoodResultView: View {
                                     for: profile.configuredAllergenSensitivities
                                 ).summary
                             )
-                            .foregroundStyle(.secondary)
                             Text("Check the package label and follow your clinician's advice.")
-                                .font(.caption)
+                                .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
+                        .listRowBackground(AppColors.appCard)
                     }
 
                     Section("Serving") {
-                        HStack {
-                            Text("Quantity")
-                            Spacer()
-                            ServingUnitEditor(
-                                quantityText: $servingSizeText,
-                                servingSizeGrams: $servingSizeGrams,
-                                selectedUnitID: $selectedServingUnitID,
-                                unitOptions: servingUnitOptions,
-                                allowsGramUnit: servingSizeIsKnown,
-                                focusRequest: quantityFocusRequest,
-                                onEditingChanged: { editing in
-                                    isQuantityEditing = editing
-                                },
-                                onClear: {
-                                    servingSizeText = ""
-                                    quantityFocusRequest += 1
-                                }
-                            )
-                        }
+                        ServingUnitEditor(
+                            quantityText: $servingSizeText,
+                            servingSizeGrams: $servingSizeGrams,
+                            selectedUnitID: $selectedServingUnitID,
+                            unitOptions: servingUnitOptions,
+                            allowsGramUnit: servingSizeIsKnown,
+                            focusRequest: quantityFocusRequest,
+                            onEditingChanged: { editing in
+                                isQuantityEditing = editing
+                            },
+                            onClear: {
+                                servingSizeText = ""
+                                quantityFocusRequest += 1
+                            }
+                        )
                         .id(ScrollTarget.quantity)
                         if servingSizeIsKnown && !selectedServingOption.isGramUnit {
                             HStack {
@@ -576,60 +557,7 @@ struct FoodResultView: View {
                             }
                         }
                     }
-
-                    Section {
-                        ReviewNutritionValueRow(
-                            label: "Calories",
-                            displayValue: "\(energyUnit.displayValue(kcal: scaledCalories))",
-                            editValue: "\(energyUnit.displayValue(kcal: scaledCalories))",
-                            unit: energyUnit.symbol,
-                            isUnlocked: nutritionUnlocked,
-                            onEdit: updateBaseCalories
-                        )
-                        ReviewNutritionValueRow(
-                            label: "Protein",
-                            displayValue: MacroValueFormatter.string(scaledProtein),
-                            editValue: MacroValueFormatter.string(scaledProtein),
-                            unit: "g",
-                            isUnlocked: nutritionUnlocked,
-                            onEdit: { updateBaseDouble(from: $0) { editableProtein = $0 } }
-                        )
-                        ReviewNutritionValueRow(
-                            label: "Carbs",
-                            displayValue: MacroValueFormatter.string(scaledCarbs),
-                            editValue: MacroValueFormatter.string(scaledCarbs),
-                            unit: "g",
-                            isUnlocked: nutritionUnlocked,
-                            onEdit: { updateBaseDouble(from: $0) { editableCarbs = $0 } }
-                        )
-                        ReviewNutritionValueRow(
-                            label: "Fat",
-                            displayValue: MacroValueFormatter.string(scaledFat),
-                            editValue: MacroValueFormatter.string(scaledFat),
-                            unit: "g",
-                            isUnlocked: nutritionUnlocked,
-                            onEdit: { updateBaseDouble(from: $0) { editableFat = $0 } }
-                        )
-                    } header: {
-                        HStack {
-                            Text("Nutrition")
-                            Spacer()
-                            Button(action: toggleNutritionLock) {
-                                Image(systemName: nutritionUnlocked ? "lock.open.fill" : "lock.fill")
-                                    .font(.system(size: 14, weight: .semibold))
-                            }
-                            .buttonStyle(.borderless)
-                            .foregroundStyle(nutritionUnlocked ? AppColors.calorie : .secondary)
-                            .accessibilityLabel(nutritionUnlocked ? "Lock nutrition editing" : "Unlock nutrition editing")
-                        }
-                    } footer: {
-                        if let shownReferenceFood {
-                            Text(
-                                "Nutrition from USDA FoodData Central: \(shownReferenceFood)",
-                                comment: "Food review: note under the nutrition values of a single food whose values came from the bundled USDA database. The placeholder is USDA's English description of the food."
-                            )
-                        }
-                    }
+                    .listRowBackground(AppColors.appCard)
 
                     MealIngredientsSection(
                         ingredients: scaledIngredients,
@@ -651,32 +579,33 @@ struct FoodResultView: View {
                         ),
                         recipeServings: recipeServingsBinding
                     )
+                    .listRowBackground(AppColors.appCard)
 
                     Section {
-                        DisclosureGroup("More Nutrition") {
-                            ReviewNutritionValueRow(label: "Sugar", displayValue: displayText(scaledSugar), editValue: editText(scaledSugar), unit: "g", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableSugar = $0 } })
-                            ReviewNutritionValueRow(label: "Added Sugar", displayValue: displayText(scaledAddedSugar), editValue: editText(scaledAddedSugar), unit: "g", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableAddedSugar = $0 } })
-                            ReviewNutritionValueRow(label: "Fiber", displayValue: displayText(scaledFiber), editValue: editText(scaledFiber), unit: "g", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableFiber = $0 } })
-                            ReviewNutritionValueRow(label: "Saturated Fat", displayValue: displayText(scaledSaturatedFat), editValue: editText(scaledSaturatedFat), unit: "g", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableSaturatedFat = $0 } })
-                            ReviewNutritionValueRow(label: "Mono Fat", displayValue: displayText(scaledMonounsaturatedFat), editValue: editText(scaledMonounsaturatedFat), unit: "g", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableMonounsaturatedFat = $0 } })
-                            ReviewNutritionValueRow(label: "Poly Fat", displayValue: displayText(scaledPolyunsaturatedFat), editValue: editText(scaledPolyunsaturatedFat), unit: "g", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editablePolyunsaturatedFat = $0 } })
-                            ReviewNutritionValueRow(label: "Cholesterol", displayValue: displayText(scaledCholesterol), editValue: editText(scaledCholesterol), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableCholesterol = $0 } })
-                            ReviewNutritionValueRow(label: "Caffeine", displayValue: displayText(scaledCaffeine), editValue: editText(scaledCaffeine), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableCaffeine = $0 } })
-                            ReviewNutritionValueRow(label: "Sodium", displayValue: displayText(scaledSodium), editValue: editText(scaledSodium), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableSodium = $0 } })
-                            ReviewNutritionValueRow(label: "Potassium", displayValue: displayText(scaledPotassium), editValue: editText(scaledPotassium), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editablePotassium = $0 } })
-                            ReviewNutritionValueRow(label: "Trans Fat", displayValue: displayText(scaledTransFat), editValue: editText(scaledTransFat), unit: "g", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableTransFat = $0 } })
-                            ReviewNutritionValueRow(label: "Calcium", displayValue: displayText(scaledCalcium), editValue: editText(scaledCalcium), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableCalcium = $0 } })
-                            ReviewNutritionValueRow(label: "Iron", displayValue: displayText(scaledIron), editValue: editText(scaledIron), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableIron = $0 } })
-                            ReviewNutritionValueRow(label: "Magnesium", displayValue: displayText(scaledMagnesium), editValue: editText(scaledMagnesium), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableMagnesium = $0 } })
-                            ReviewNutritionValueRow(label: "Zinc", displayValue: displayText(scaledZinc), editValue: editText(scaledZinc), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableZinc = $0 } })
-                            ReviewNutritionValueRow(label: "Vitamin A", displayValue: displayText(scaledVitaminA), editValue: editText(scaledVitaminA), unit: "mcg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminA = $0 } })
-                            ReviewNutritionValueRow(label: "Vitamin C", displayValue: displayText(scaledVitaminC), editValue: editText(scaledVitaminC), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminC = $0 } })
-                            ReviewNutritionValueRow(label: "Vitamin D", displayValue: displayText(scaledVitaminD), editValue: editText(scaledVitaminD), unit: "mcg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminD = $0 } })
-                            ReviewNutritionValueRow(label: "Vitamin B12", displayValue: displayText(scaledVitaminB12), editValue: editText(scaledVitaminB12), unit: "mcg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminB12 = $0 } })
-                            ReviewNutritionValueRow(label: "Vitamin E", displayValue: displayText(scaledVitaminE), editValue: editText(scaledVitaminE), unit: "mg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminE = $0 } })
-                            ReviewNutritionValueRow(label: "Vitamin K", displayValue: displayText(scaledVitaminK), editValue: editText(scaledVitaminK), unit: "mcg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminK = $0 } })
-                            ReviewNutritionValueRow(label: "Folate", displayValue: displayText(scaledFolate), editValue: editText(scaledFolate), unit: "mcg", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableFolate = $0 } })
-                            ReviewNutritionValueRow(label: "Omega-3", displayValue: displayText(scaledOmega3), editValue: editText(scaledOmega3), unit: "g", isUnlocked: nutritionUnlocked, dim: true, onEdit: { updateOptionalBaseDouble(from: $0) { editableOmega3 = $0 } })
+                        SettingsDisclosure(isExpanded: $showsMoreNutrition) {
+                            ReviewNutritionValueRow(label: "Sugar", displayValue: displayText(scaledSugar), editValue: editText(scaledSugar), unit: "g", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableSugar = $0 } })
+                            ReviewNutritionValueRow(label: "Added Sugar", displayValue: displayText(scaledAddedSugar), editValue: editText(scaledAddedSugar), unit: "g", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableAddedSugar = $0 } })
+                            ReviewNutritionValueRow(label: "Fiber", displayValue: displayText(scaledFiber), editValue: editText(scaledFiber), unit: "g", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableFiber = $0 } })
+                            ReviewNutritionValueRow(label: "Saturated Fat", displayValue: displayText(scaledSaturatedFat), editValue: editText(scaledSaturatedFat), unit: "g", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableSaturatedFat = $0 } })
+                            ReviewNutritionValueRow(label: "Mono Fat", displayValue: displayText(scaledMonounsaturatedFat), editValue: editText(scaledMonounsaturatedFat), unit: "g", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableMonounsaturatedFat = $0 } })
+                            ReviewNutritionValueRow(label: "Poly Fat", displayValue: displayText(scaledPolyunsaturatedFat), editValue: editText(scaledPolyunsaturatedFat), unit: "g", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editablePolyunsaturatedFat = $0 } })
+                            ReviewNutritionValueRow(label: "Cholesterol", displayValue: displayText(scaledCholesterol), editValue: editText(scaledCholesterol), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableCholesterol = $0 } })
+                            ReviewNutritionValueRow(label: "Caffeine", displayValue: displayText(scaledCaffeine), editValue: editText(scaledCaffeine), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableCaffeine = $0 } })
+                            ReviewNutritionValueRow(label: "Sodium", displayValue: displayText(scaledSodium), editValue: editText(scaledSodium), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableSodium = $0 } })
+                            ReviewNutritionValueRow(label: "Potassium", displayValue: displayText(scaledPotassium), editValue: editText(scaledPotassium), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editablePotassium = $0 } })
+                            ReviewNutritionValueRow(label: "Trans Fat", displayValue: displayText(scaledTransFat), editValue: editText(scaledTransFat), unit: "g", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableTransFat = $0 } })
+                            ReviewNutritionValueRow(label: "Calcium", displayValue: displayText(scaledCalcium), editValue: editText(scaledCalcium), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableCalcium = $0 } })
+                            ReviewNutritionValueRow(label: "Iron", displayValue: displayText(scaledIron), editValue: editText(scaledIron), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableIron = $0 } })
+                            ReviewNutritionValueRow(label: "Magnesium", displayValue: displayText(scaledMagnesium), editValue: editText(scaledMagnesium), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableMagnesium = $0 } })
+                            ReviewNutritionValueRow(label: "Zinc", displayValue: displayText(scaledZinc), editValue: editText(scaledZinc), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableZinc = $0 } })
+                            ReviewNutritionValueRow(label: "Vitamin A", displayValue: displayText(scaledVitaminA), editValue: editText(scaledVitaminA), unit: "mcg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminA = $0 } })
+                            ReviewNutritionValueRow(label: "Vitamin C", displayValue: displayText(scaledVitaminC), editValue: editText(scaledVitaminC), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminC = $0 } })
+                            ReviewNutritionValueRow(label: "Vitamin D", displayValue: displayText(scaledVitaminD), editValue: editText(scaledVitaminD), unit: "mcg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminD = $0 } })
+                            ReviewNutritionValueRow(label: "Vitamin B12", displayValue: displayText(scaledVitaminB12), editValue: editText(scaledVitaminB12), unit: "mcg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminB12 = $0 } })
+                            ReviewNutritionValueRow(label: "Vitamin E", displayValue: displayText(scaledVitaminE), editValue: editText(scaledVitaminE), unit: "mg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminE = $0 } })
+                            ReviewNutritionValueRow(label: "Vitamin K", displayValue: displayText(scaledVitaminK), editValue: editText(scaledVitaminK), unit: "mcg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableVitaminK = $0 } })
+                            ReviewNutritionValueRow(label: "Folate", displayValue: displayText(scaledFolate), editValue: editText(scaledFolate), unit: "mcg", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableFolate = $0 } })
+                            ReviewNutritionValueRow(label: "Omega-3", displayValue: displayText(scaledOmega3), editValue: editText(scaledOmega3), unit: "g", isUnlocked: nutritionUnlocked, onEdit: { updateOptionalBaseDouble(from: $0) { editableOmega3 = $0 } })
                             ForEach(SupplementalNutrient.allCases) { nutrient in
                                 let value = scaledSupplementalNutrients[nutrient.rawValue]
                                 ReviewNutritionValueRow(
@@ -685,7 +614,6 @@ struct FoodResultView: View {
                                     editValue: editText(value),
                                     unit: "g",
                                     isUnlocked: nutritionUnlocked,
-                                    dim: true,
                                     onEdit: { text in
                                         updateOptionalBaseDouble(from: text) { value in
                                             if let value {
@@ -707,7 +635,6 @@ struct FoodResultView: View {
                                         editValue: value.map(AminoAcidEstimates.formattedGrams) ?? "",
                                         unit: "g",
                                         isUnlocked: nutritionUnlocked,
-                                        dim: true,
                                         onEdit: { text in
                                             updateOptionalBaseDouble(from: text) { value in
                                                 if let value {
@@ -720,38 +647,30 @@ struct FoodResultView: View {
                                     )
                                 }
                             }
+                        } title: {
+                            Text("More Nutrition")
                         }
-                        .tint(AppColors.calorie)
                     }
+                    .listRowBackground(AppColors.appCard)
 
                     Section("Meal") {
-                        Picker("Meal Type", selection: Binding(get: { mealType }, set: { mealTypeOverride = $0 })) {
-                            ForEach(MealType.allCases, id: \.self) { meal in
-                                Label(meal.displayName, systemImage: meal.icon)
-                                    .tag(meal)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(AppColors.calorie)
-                    }
-
-                    Section("Date & Time") {
+                        FoodMealTypeRow(mealType: Binding(get: { mealType }, set: { mealTypeOverride = $0 }))
                         DatePicker("Date", selection: $loggedAt, in: MealPlanning.selectableDates(), displayedComponents: .date)
                             .tint(AppColors.calorie)
                         DatePicker("Time", selection: $loggedAt, displayedComponents: .hourAndMinute)
                             .tint(AppColors.calorie)
                     }
+                    .listRowBackground(AppColors.appCard)
 
                     if let productMetadata, productMetadata.hasDisplayDetails {
                         FoodProductMetadataSection(
                             metadata: productMetadata,
                             allergenSensitivities: profile.configuredAllergenSensitivities
                         )
+                        .listRowBackground(AppColors.appCard)
                     }
-
                 }
-                .scrollContentBackground(.hidden)
-                .background(AppColors.appBackground)
+                .settingsList()
                 .background(KeyboardDismissTapInstaller())
                 .safeAreaInset(edge: .bottom) {
                     if isQuantityEditing {
@@ -762,22 +681,24 @@ struct FoodResultView: View {
                     guard editing else { return }
                     scrollQuantityIntoView(scrollProxy)
                 }
+                .contentMargins(.top, 8, for: .scrollContent)
                 .navigationTitle("Review Food")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Cancel") { dismiss() }
                     }
-                    ToolbarItemGroup(placement: .confirmationAction) {
+                    FoodBarTitle(title: String(localized: "Review Food"))
+                    ToolbarItem(placement: .topBarTrailing) {
                         Button("What if?") { showWhatIfSheet = true }
-                            .font(.system(.body, design: .rounded, weight: .semibold))
+                            .font(.system(.body, design: .rounded))
                             .tint(AppColors.protein)
-
-                        Button("Log", action: logFood)
-                            .font(.system(.body, design: .rounded, weight: .semibold))
-                            .tint(AppColors.calorie)
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        FoodMainActionButton("Log", action: logFood)
                             .disabled(submissionGate.isSubmitting)
                     }
+                    .staysInBar()
                 }
                 .sheet(isPresented: $showWhatIfSheet) {
                     WhatIfMealImpactSheet(
@@ -888,9 +809,12 @@ struct FoodResultView: View {
 private struct SavedBarcodeLabelNoticeSection: View {
     var body: some View {
         Section {
-            Label("Using your saved label for this barcode", systemImage: "barcode.viewfinder")
-                .font(.system(.body, design: .rounded, weight: .semibold))
-                .foregroundStyle(AppColors.calorie)
+            Label {
+                Text("Using your saved label for this barcode")
+            } icon: {
+                Image(systemName: "barcode.viewfinder")
+                    .foregroundStyle(AppColors.calorie)
+            }
         } footer: {
             Text("Open Food Facts has no nutrition for this product. To forget this label, delete the food logs that used it.")
         }
@@ -912,51 +836,41 @@ struct MealIngredientsSection: View {
     var recipeServings: Binding<Int>? = nil
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
+    /// The picture column is there only when at least one ingredient has a picture.
+    private var showsPictures: Bool {
+        ingredients.contains { $0.imageFilename != nil || $0.emoji != nil }
+    }
+
     var body: some View {
         Section {
             if ingredients.isEmpty {
                 Text("No ingredient breakdown yet")
-                    .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(Array(ingredients.enumerated()), id: \.element.id) { index, ingredient in
                     Button {
                         onEdit(index)
                     } label: {
-                        VStack(alignment: .leading, spacing: 6) {
-                            HStack {
-                                Group {
-                                    if let filename = ingredient.imageFilename,
-                                       let data = FoodImageStore.shared.load(filename: filename),
-                                       let image = UIImage(data: data) {
-                                        Image(uiImage: image).resizable().scaledToFill()
-                                    } else {
-                                        Text(ingredient.emoji ?? "🍽️").font(.title2)
-                                    }
+                        HStack(spacing: 12) {
+                            if showsPictures { picture(of: ingredient) }
+                            VStack(alignment: .leading, spacing: 3) {
+                                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                    Text(ingredient.name)
+                                        .font(.system(.body, design: .rounded, weight: .medium))
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    Text(energyUnit.format(kcal: ingredient.calories))
+                                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                        .monospacedDigit()
                                 }
-                                .frame(width: 44, height: 44)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
-                                .accessibilityHidden(true)
-                                Text(ingredient.name)
-                                    .font(.system(.body, design: .rounded, weight: .semibold))
-                                    .foregroundStyle(.primary)
-                                Spacer()
-                                Text("\(MacroValueFormatter.string(ingredient.grams))g · \(energyUnit.format(kcal: ingredient.calories))")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                                Image(systemName: "chevron.right")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.tertiary)
-                            }
-                            HStack(spacing: 14) {
-                                macro("P", ingredient.protein, AppColors.protein)
-                                macro("C", ingredient.carbs, AppColors.carbs)
-                                macro("F", ingredient.fat, AppColors.fat)
-                                if ingredient.referenceFood != nil {
-                                    Spacer(minLength: 0)
-                                    ReferenceFoodMark()
+                                HStack(spacing: 8) {
+                                    Text(verbatim: details(of: ingredient))
+                                        .font(.system(.footnote, design: .rounded))
+                                        .foregroundStyle(.secondary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    if ingredient.referenceFood != nil { ReferenceFoodMark() }
                                 }
                             }
+                            SettingsChevron()
                         }
                         .contentShape(Rectangle())
                     }
@@ -1000,10 +914,32 @@ struct MealIngredientsSection: View {
         }
     }
 
-    private func macro(_ label: String, _ value: Double, _ color: Color) -> some View {
-        Text("\(label) \(MacroValueFormatter.string(value))g")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(color)
+    private func picture(of ingredient: MealIngredient) -> some View {
+        Group {
+            if let filename = ingredient.imageFilename,
+               let data = FoodImageStore.shared.load(filename: filename),
+               let image = UIImage(data: data) {
+                Image(uiImage: image).resizable().scaledToFill()
+            } else if let emoji = ingredient.emoji {
+                Text(emoji).font(.title2)
+            } else {
+                Image(systemName: "fork.knife").foregroundStyle(.secondary)
+            }
+        }
+        .frame(width: 40, height: 40)
+        .background(Color.primary.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .accessibilityHidden(true)
+    }
+
+    /// "140g · P 43.4g · C 0g · F 5g"
+    private func details(of ingredient: MealIngredient) -> String {
+        [
+            MacroValueFormatter.withUnit(ingredient.grams),
+            String(localized: "P", comment: "Abbreviation for protein.") + " " + MacroValueFormatter.withUnit(ingredient.protein),
+            String(localized: "C", comment: "Abbreviation for carbs.") + " " + MacroValueFormatter.withUnit(ingredient.carbs),
+            String(localized: "F", comment: "Abbreviation for fat.") + " " + MacroValueFormatter.withUnit(ingredient.fat)
+        ].joined(separator: " · ")
     }
 }
 
@@ -1012,11 +948,11 @@ struct MealIngredientsSection: View {
 struct ReferenceFoodMark: View {
     var body: some View {
         Text(verbatim: "USDA")
-            .font(.caption2.weight(.semibold))
+            .font(.system(.caption2, design: .rounded, weight: .semibold))
             .foregroundStyle(.secondary)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
-            .overlay(Capsule().strokeBorder(.secondary.opacity(0.45), lineWidth: 1))
+            .background(Color.primary.opacity(0.06), in: Capsule())
             .accessibilityLabel(Text(
                 "Values from USDA FoodData Central",
                 comment: "Accessibility label of the USDA mark on an ingredient whose calories and macros come from the bundled USDA database."
@@ -1086,11 +1022,13 @@ struct IngredientEditorSheet: View {
                     valueRow("Weight", text: Binding(get: { grams }, set: changeWeight), unit: "g")
                     valueRow("Calories", text: nutritionBinding($calories), unit: energyUnit.symbol)
                 }
+                .listRowBackground(AppColors.appCard)
                 Section("Macros") {
                     valueRow("Protein", text: nutritionBinding($protein), unit: "g")
                     valueRow("Carbs", text: nutritionBinding($carbs), unit: "g")
                     valueRow("Fat", text: nutritionBinding($fat), unit: "g")
                 }
+                .listRowBackground(AppColors.appCard)
                 if let onDelete {
                     Section {
                         Button("Remove Ingredient", role: .destructive) {
@@ -1098,28 +1036,31 @@ struct IngredientEditorSheet: View {
                             dismiss()
                         }
                     }
+                    .listRowBackground(AppColors.appCard)
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(AppColors.appBackground)
-            .navigationTitle(target.index == nil ? String(localized: "Add Ingredient") : String(localized: "Edit Ingredient"))
+            .settingsList()
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
+                FoodBarTitle(title: title)
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    FoodMainActionButton("Save") {
                         guard let ingredient = parsedIngredient else { return }
                         onSave(ingredient)
                         dismiss()
                     }
                     .disabled(parsedIngredient == nil)
-                    .font(.system(.body, design: .rounded, weight: .semibold))
-                    .tint(AppColors.calorie)
                 }
             }
         }
+    }
+
+    private var title: String {
+        target.index == nil ? String(localized: "Add Ingredient") : String(localized: "Edit Ingredient")
     }
 
     private func changeWeight(_ text: String) {
@@ -1142,15 +1083,11 @@ struct IngredientEditorSheet: View {
     }
 
     private func valueRow(_ label: String, text: Binding<String>, unit: String) -> some View {
-        HStack {
-            Text(LocalizedDisplayText.text(label))
-            Spacer()
+        FoodNutrientRow(label: label, unit: unit) {
             TextField("0", text: text)
                 .keyboardType(.decimalPad)
                 .multilineTextAlignment(.trailing)
                 .frame(maxWidth: 110)
-            Text(unit)
-                .foregroundStyle(.secondary)
         }
     }
 
@@ -1218,38 +1155,35 @@ private struct WhatIfMealImpactSheet: View {
                         added: "+\(energyUnit.format(kcal: entry.calories))",
                         after: "\(energyUnit.number(kcal: afterTotals.calories)) / \(energyUnit.format(kcal: goals.calories))",
                         remaining: remainingCaloriesText,
-                        isOver: afterTotals.calories > goals.calories,
-                        tint: AppColors.calorie
+                        isOver: afterTotals.calories > goals.calories
                     )
                     WhatIfImpactRow(
                         label: "Protein",
                         added: "+\(MacroValueFormatter.withUnit(entry.protein))",
                         after: "\(MacroValueFormatter.string(afterTotals.protein)) / \(profile.effectiveProtein)g",
                         remaining: remainingMacroText(afterTotals.protein, goal: Double(profile.effectiveProtein)),
-                        isOver: false,
-                        tint: AppColors.protein
+                        isOver: false
                     )
                     WhatIfImpactRow(
                         label: "Carbs",
                         added: "+\(MacroValueFormatter.withUnit(entry.carbs))",
                         after: "\(MacroValueFormatter.string(afterTotals.carbs)) / \(profile.effectiveCarbs)g",
                         remaining: remainingMacroText(afterTotals.carbs, goal: Double(profile.effectiveCarbs)),
-                        isOver: afterTotals.carbs > Double(profile.effectiveCarbs),
-                        tint: AppColors.carbs
+                        isOver: afterTotals.carbs > Double(profile.effectiveCarbs)
                     )
                     WhatIfImpactRow(
                         label: "Fat",
                         added: "+\(MacroValueFormatter.withUnit(entry.fat))",
                         after: "\(MacroValueFormatter.string(afterTotals.fat)) / \(profile.effectiveFat)g",
                         remaining: remainingMacroText(afterTotals.fat, goal: Double(profile.effectiveFat)),
-                        isOver: afterTotals.fat > Double(profile.effectiveFat),
-                        tint: AppColors.fat
+                        isOver: afterTotals.fat > Double(profile.effectiveFat)
                     )
                 } header: {
                     Text("Impact on Today")
                 } footer: {
                     Text("This does not log the meal. It shows what today would look like if you logged \(entry.name).")
                 }
+                .listRowBackground(AppColors.appCard)
 
                 Section("AI Suggestion") {
                     if isLoadingSuggestion {
@@ -1262,8 +1196,6 @@ private struct WhatIfMealImpactSheet: View {
                         WaitingFactCard()
                     } else if let suggestion {
                         Text(suggestion)
-                            .font(.body)
-                            .foregroundStyle(.primary)
                             .textSelection(.enabled)
                     } else if let suggestionError {
                         VStack(alignment: .leading, spacing: 10) {
@@ -1277,9 +1209,9 @@ private struct WhatIfMealImpactSheet: View {
                         }
                     }
                 }
+                .listRowBackground(AppColors.appCard)
             }
-            .scrollContentBackground(.hidden)
-            .background(AppColors.appBackground)
+            .settingsList()
             .navigationTitle("What if?")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1341,24 +1273,14 @@ private struct WhatIfImpactRow: View {
     let after: String
     let remaining: String
     let isOver: Bool
-    let tint: Color
 
     var body: some View {
-        HStack(spacing: 12) {
-            Circle()
-                .fill(tint.opacity(0.18))
-                .frame(width: 30, height: 30)
-                .overlay {
-                    Circle()
-                        .fill(tint)
-                        .frame(width: 10, height: 10)
-                }
-
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(LocalizedDisplayText.text(label))
-                    .font(.system(.body, design: .rounded, weight: .semibold))
+                    .fontWeight(.medium)
                 Text(after)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
             }
 
@@ -1366,12 +1288,14 @@ private struct WhatIfImpactRow: View {
 
             VStack(alignment: .trailing, spacing: 3) {
                 Text(added)
-                    .font(.system(.body, design: .rounded, weight: .semibold))
+                    .fontWeight(.bold)
+                    .foregroundStyle(AppColors.calorie)
                 Text(remaining)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(isOver ? Color.red : .secondary)
             }
         }
+        .monospacedDigit()
         .padding(.vertical, 2)
     }
 }
@@ -1485,7 +1409,10 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
         textField.textAlignment = .right
         textField.placeholder = placeholder
         textField.accessibilityLabel = accessibilityLabel
-        textField.font = .preferredFont(forTextStyle: .body)
+        let body = UIFont.systemFont(ofSize: 17, weight: .medium)
+        textField.font = UIFontMetrics(forTextStyle: .body).scaledFont(
+            for: body.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: 0) } ?? body
+        )
         textField.adjustsFontForContentSizeCategory = true
         context.coordinator.textField = textField
         textField.inputAccessoryView = context.coordinator.makeInputAccessoryView()
@@ -1680,7 +1607,7 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
         ) -> UIButton {
             let button = UIButton(type: .system)
             button.setTitle(title, for: .normal)
-            button.setTitleColor(emphasized ? .white : Self.calorieTint, for: .normal)
+            button.setTitleColor(emphasized ? UIColor(AppColors.onCalorie) : Self.calorieTint, for: .normal)
             button.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold)
             button.titleLabel?.adjustsFontSizeToFitWidth = true
             button.titleLabel?.minimumScaleFactor = 0.72
@@ -1695,7 +1622,7 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
             UIBarButtonItem(systemItem: .flexibleSpace)
         }
 
-        private static let calorieTint = UIColor(red: 1.0, green: 55.0 / 255.0, blue: 95.0 / 255.0, alpha: 1.0)
+        private static var calorieTint: UIColor { UIColor(AppColors.calorie) }
     }
 }
 
@@ -1718,71 +1645,24 @@ private struct ReviewNutritionValueRow: View {
     let editValue: String
     let unit: String
     let isUnlocked: Bool
-    var dim = false
     let onEdit: (String) -> Void
 
-    @State private var draft = ""
-    @FocusState private var isFocused: Bool
-
     var body: some View {
-        HStack {
-            Text(LocalizedDisplayText.text(label))
-                .foregroundStyle(dim ? .secondary : .primary)
-            Spacer()
-            if isUnlocked {
-                TextField("0", text: Binding(
-                    get: { isFocused ? draft : editValue },
-                    set: { newValue in
-                        draft = newValue
-                        onEdit(newValue)
-                    }
-                ))
-                .focused($isFocused)
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
-                .fontWeight(.medium)
-                .frame(minWidth: 76, maxWidth: 118)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(AppColors.calorie.opacity(0.10), in: RoundedRectangle(cornerRadius: 9))
-                .onAppear { draft = editValue }
-                .onChange(of: editValue) { _, newValue in
-                    if !isFocused {
-                        draft = newValue
-                    }
-                }
-                .onChange(of: isUnlocked) { _, unlocked in
-                    if unlocked {
-                        draft = editValue
-                    } else {
-                        isFocused = false
-                    }
-                }
-            } else {
-                Text(displayValue)
-                    .fontWeight(.medium)
-            }
-            Text(unit)
-                .foregroundStyle(.secondary)
-                .frame(width: 36, alignment: .leading)
-        }
-    }
-}
-
-struct NutritionDisplayRow: View {
-    let label: String
-    let value: String
-    let unit: String
-
-    var body: some View {
-        HStack {
-            Text(LocalizedDisplayText.text(label))
-            Spacer()
-            Text(value)
-                .fontWeight(.medium)
-            Text(unit)
-                .foregroundStyle(.secondary)
-                .frame(width: 36, alignment: .leading)
+        FoodNutrientRow(label: label, unit: unit) {
+            FoodNumberText(
+                label: label,
+                displayValue: displayValue,
+                editValue: editValue,
+                isUnlocked: isUnlocked,
+                onEdit: onEdit
+            )
+            .frame(minWidth: isUnlocked ? 76 : nil, maxWidth: isUnlocked ? 118 : nil)
+            .padding(.horizontal, isUnlocked ? 10 : 0)
+            .padding(.vertical, isUnlocked ? 5 : 0)
+            .background(
+                isUnlocked ? AppColors.calorie.opacity(0.1) : .clear,
+                in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+            )
         }
     }
 }
@@ -1794,15 +1674,8 @@ struct OptionalNutritionDisplayRow: View {
     var format: (Double) -> String = { String(format: "%.1f", $0) }
 
     var body: some View {
-        HStack {
-            Text(LocalizedDisplayText.text(label))
-                .foregroundStyle(.secondary)
-            Spacer()
+        FoodNutrientRow(label: label, unit: unit) {
             Text(value.map(format) ?? "—")
-                .fontWeight(.medium)
-            Text(unit)
-                .foregroundStyle(.secondary)
-                .frame(width: 36, alignment: .leading)
         }
     }
 }

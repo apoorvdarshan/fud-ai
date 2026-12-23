@@ -4,13 +4,13 @@ import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -43,7 +42,6 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Tag
@@ -51,7 +49,6 @@ import androidx.compose.material.icons.filled.SportsGymnastics
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,6 +60,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -70,20 +68,43 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.apoorvdarshan.calorietracker.AppContainer
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.LayoutDirection
+import com.apoorvdarshan.calorietracker.ui.components.AppCard
+import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.stacksForLargeText
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
+import androidx.compose.ui.unit.Dp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.data.ExerciseRepository
@@ -92,7 +113,6 @@ import com.apoorvdarshan.calorietracker.data.ExerciseVisual
 import com.apoorvdarshan.calorietracker.models.UserExercise
 import com.apoorvdarshan.calorietracker.models.WorkoutTabMode
 import com.apoorvdarshan.calorietracker.models.WorkoutWeightUnit
-import com.apoorvdarshan.calorietracker.ui.components.FudGlassSurface
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.Dispatchers
@@ -252,12 +272,16 @@ internal fun WorkoutModeToggleButton(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    FudGlassSurface(
-        modifier = modifier
+    // Over the diary it floats above the cards, so it is round with a soft shadow like the + button.
+    val floats = mode == WorkoutTabMode.LOG
+    val shape = if (floats) CircleShape else RoundedCornerShape(AppLayout.ButtonCorner)
+    Box(
+        modifier
             .size(48.dp)
-            .clickable(onClick = onToggle),
-        cornerRadius = 18.dp,
-        padding = 0.dp,
+            .shadow(if (floats) 4.dp else 0.dp, shape)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .clickable(role = Role.Button, onClick = onToggle),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -273,10 +297,11 @@ internal fun WorkoutModeToggleButton(
 private fun WorkoutLibrarySearchRow(
     value: String,
     onValueChange: (String) -> Unit,
-    onShowLog: (() -> Unit)?
+    onShowLog: (() -> Unit)?,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -353,43 +378,56 @@ private fun WorkoutLibraryScreen(
             .background(workoutsColors().background)
     ) {
         Column(
-            Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            Modifier.padding(top = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             WorkoutLibrarySearchRow(
                 value = vm.searchInput,
                 onValueChange = { vm.searchInput = it },
-                onShowLog = onShowLog
+                onShowLog = onShowLog,
+                modifier = Modifier.padding(horizontal = AppLayout.SideMargin)
             )
             FilterRow(repo, vm)
         }
-        ResultsHeader(
-            count = items.size,
-            sortTitle = stringResource(vm.sort.titleRes),
-            canReset = vm.hasActiveFilters,
-            onReset = vm::reset,
-            selectedSort = vm.sort,
-            onSort = { vm.sort = it },
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
-        )
+        OneLineTextSize {
+            ResultsHeader(
+                count = items.size,
+                canReset = vm.hasActiveFilters,
+                onReset = vm::reset,
+                selectedSort = vm.sort,
+                onSort = { vm.sort = it },
+                modifier = Modifier.padding(horizontal = AppLayout.SideMargin)
+            )
+        }
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().testTag("workouts.results"),
-            contentPadding = PaddingValues(bottom = BottomNavScrollPadding)
+            contentPadding = PaddingValues(
+                start = AppLayout.SideMargin,
+                end = AppLayout.SideMargin,
+                bottom = BottomNavScrollPadding
+            )
         ) {
             if (items.isEmpty()) {
-                item(key = "empty") { EmptyState(onCreateExercise = onCreateExercise) }
+                item(key = "empty") {
+                    AppCard {
+                        AppEmptyState(
+                            icon = Icons.Filled.FilterListOff,
+                            title = stringResource(R.string.empty_title),
+                            message = stringResource(R.string.workout_empty_subtitle),
+                            actionText = stringResource(R.string.workout_create_exercise),
+                            onAction = onCreateExercise
+                        )
+                    }
+                }
             } else {
-                items(items, key = { it.id }) { item ->
+                itemsIndexed(items, key = { _, item -> item.id }) { index, item ->
                     ExerciseRow(
                         item = item,
                         visual = repo.visualFor(item, vm.diaryUiState.visualGender),
-                        onClick = { vm.openExerciseId = item.id }
-                    )
-                    HorizontalDivider(
-                        color = workoutsColors().hairline.copy(alpha = 0.28f),
-                        thickness = 0.5.dp,
-                        modifier = Modifier.padding(start = 144.dp, end = 20.dp)
+                        detail = labels.sortDetail(item, vm.sort),
+                        onClick = { vm.openExerciseId = item.id },
+                        modifier = Modifier.exerciseListCard(index, items.size)
                     )
                 }
             }
@@ -404,10 +442,9 @@ internal fun SearchPill(value: String, onValueChange: (String) -> Unit, modifier
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 50.dp)
-            .clip(RoundedCornerShape(22.dp))
-            .background(colors.panel.copy(alpha = 0.62f))
-            .border(0.5.dp, colors.hairline.copy(alpha = 0.52f), RoundedCornerShape(22.dp))
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(AppLayout.ButtonCorner))
+            .background(colors.panel)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -415,8 +452,8 @@ internal fun SearchPill(value: String, onValueChange: (String) -> Unit, modifier
         Icon(
             Icons.Filled.Search,
             contentDescription = null,
-            tint = if (value.isEmpty()) colors.secondaryAccent else colors.accent,
-            modifier = Modifier.size(18.dp)
+            tint = colors.mutedText,
+            modifier = Modifier.size(20.dp)
         )
         BasicTextField(
             value = value,
@@ -426,12 +463,12 @@ internal fun SearchPill(value: String, onValueChange: (String) -> Unit, modifier
                 autoCorrectEnabled = false,
                 capitalization = KeyboardCapitalization.None
             ),
-            textStyle = TextStyle(color = colors.charcoal, fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
+            textStyle = TextStyle(color = colors.charcoal, fontSize = 16.sp),
             cursorBrush = SolidColor(colors.accent),
             decorationBox = { inner ->
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
                     if (value.isEmpty()) {
-                        Text(stringResource(R.string.search), color = colors.mutedText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.search), color = colors.mutedText, fontSize = 16.sp)
                     }
                     inner()
                 }
@@ -452,8 +489,10 @@ internal fun SearchPill(value: String, onValueChange: (String) -> Unit, modifier
 @Composable
 private fun FilterRow(repo: ExerciseRepository, vm: WorkoutsViewModel) {
     Row(
-        modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(9.dp)
+        modifier = Modifier
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = AppLayout.SideMargin),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         val allLabel = stringResource(R.string.filter_all)
         val mineLabel = stringResource(R.string.workout_source_mine)
@@ -544,28 +583,15 @@ internal fun FilterPill(
     val clearLabel = "${stringResource(R.string.filter_all)} $title"
 
     Box {
-        Row(
-            modifier = Modifier
-                .heightIn(min = 46.dp)
-                .widthIn(min = 112.dp)
-                .clip(RoundedCornerShape(17.dp))
-                .background(colors.panel.copy(alpha = if (active) 0.46f else 0.30f))
-                .border(
-                    0.5.dp,
-                    (if (active) colors.accent else colors.hairline).copy(alpha = if (active) 0.42f else 0.30f),
-                    RoundedCornerShape(17.dp)
-                )
-                .clickable { expanded = true }
-                .padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp)
-        ) {
-            Icon(icon, null, tint = if (active) colors.accent else colors.secondaryAccent, modifier = Modifier.size(18.dp))
-            Column {
-                Text(title.uppercase(), color = colors.mutedText, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                Text(value, color = colors.charcoal, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-            }
-            Icon(Icons.Filled.KeyboardArrowDown, null, tint = colors.mutedText, modifier = Modifier.size(16.dp))
+        ExerciseChip(icon = icon, active = active, onClick = { expanded = true }, stateDescription = value) {
+            Text(title, fontWeight = if (active) FontWeight.Normal else FontWeight.SemiBold, maxLines = 1)
+            if (active) Text(value, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            Icon(
+                Icons.Filled.KeyboardArrowDown,
+                contentDescription = null,
+                tint = if (active) AppColors.OnCalorie else colors.mutedText,
+                modifier = Modifier.size(18.dp)
+            )
         }
         GlassDropdownMenu(
             expanded = expanded,
@@ -606,7 +632,6 @@ internal fun FilterPill(
 @Composable
 internal fun ResultsHeader(
     count: Int,
-    sortTitle: String,
     canReset: Boolean,
     onReset: () -> Unit,
     selectedSort: ExerciseSort,
@@ -615,64 +640,166 @@ internal fun ResultsHeader(
 ) {
     val colors = workoutsColors()
     var sortExpanded by remember { mutableStateOf(false) }
-    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                pluralStringResource(R.plurals.exercises_count, count, count),
-                color = colors.charcoal, fontSize = 17.sp, fontWeight = FontWeight.SemiBold
-            )
-            Text(sortTitle, color = colors.mutedText, fontSize = 12.sp)
+    CountBesideControls(pluralStringResource(R.plurals.exercises_count, count, count), modifier) {
+        Row(
+            Modifier
+                .heightIn(min = 48.dp)
+                .clip(CircleShape)
+                .clickable(enabled = canReset, role = Role.Button, onClick = onReset)
+                .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            val tint = if (canReset) colors.accent else colors.mutedText
+            Icon(Icons.Filled.Refresh, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+            Text(stringResource(R.string.reset), color = tint, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            CapsuleButton(
-                text = stringResource(R.string.reset), icon = Icons.Filled.Refresh,
-                tint = if (canReset) colors.secondaryAccent else colors.mutedText,
-                enabled = canReset, active = canReset, onClick = onReset
-            )
-            Box {
-                CapsuleButton(
-                    text = stringResource(R.string.sort), icon = Icons.Filled.SwapVert,
-                    tint = if (count == 0) colors.mutedText else if (selectedSort == ExerciseSort.NAME) colors.mutedText else colors.accent,
-                    enabled = count > 0, active = selectedSort != ExerciseSort.NAME, onClick = { sortExpanded = true }
-                )
-                GlassDropdownMenu(
-                    expanded = sortExpanded,
-                    onDismissRequest = { sortExpanded = false }
-                ) {
-                    ExerciseSort.entries.forEach { sort ->
-                        val isSel = selectedSort == sort
-                        DropdownMenuItem(
-                            text = { Text(stringResource(sort.titleRes), color = if (isSel) colors.accent else colors.charcoal, fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal) },
-                            onClick = { onSort(sort); sortExpanded = false },
-                            trailingIcon = if (isSel) {
-                                { Icon(Icons.Filled.Check, null, tint = colors.accent) }
-                            } else null
-                        )
-                    }
+        Box {
+            val sortLabel = stringResource(R.string.sort)
+            ExerciseChip(
+                icon = Icons.Filled.SwapVert,
+                active = false,
+                onClick = { sortExpanded = true },
+                enabled = count > 0,
+                modifier = Modifier.semantics { contentDescription = sortLabel },
+                stateDescription = stringResource(selectedSort.titleRes)
+            ) {
+                Text(stringResource(selectedSort.titleRes), fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
+            GlassDropdownMenu(
+                expanded = sortExpanded,
+                onDismissRequest = { sortExpanded = false }
+            ) {
+                ExerciseSort.entries.forEach { sort ->
+                    val isSel = selectedSort == sort
+                    DropdownMenuItem(
+                        text = { Text(stringResource(sort.titleRes), color = if (isSel) colors.accent else colors.charcoal, fontWeight = if (isSel) FontWeight.Bold else FontWeight.Normal) },
+                        onClick = { onSort(sort); sortExpanded = false },
+                        trailingIcon = if (isSel) {
+                            { Icon(Icons.Filled.Check, null, tint = colors.accent) }
+                        } else null
+                    )
                 }
             }
         }
     }
 }
 
+/** The count goes smaller, then on two lines, then above the buttons, but is never cut off. */
 @Composable
-internal fun CapsuleButton(text: String, icon: ImageVector, tint: Color, enabled: Boolean, active: Boolean = false, onClick: () -> Unit) {
-    val colors = workoutsColors()
-    val bg = if (active) tint.copy(alpha = 0.12f) else colors.panel.copy(alpha = 0.30f)
-    val border = if (active) tint.copy(alpha = 0.32f) else colors.hairline.copy(alpha = 0.30f)
-    Row(
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(bg)
-            .border(0.5.dp, border, CircleShape)
-            .then(if (enabled) Modifier.clickable { onClick() } else Modifier)
-            .padding(horizontal = 11.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp)
-    ) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(15.dp))
-        Text(text, color = tint, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+private fun CountBesideControls(count: String, modifier: Modifier, controls: @Composable FlowRowScope.() -> Unit) {
+    val style = LocalTextStyle.current.copy(fontWeight = FontWeight.Bold)
+    BesideOrAbove(
+        narrowest = longestWordWidth(count, style.copy(fontSize = 13.sp)),
+        modifier = modifier,
+        start = {
+            Text(
+                count,
+                color = workoutsColors().charcoal,
+                style = style,
+                lineHeight = 1.2.em,
+                maxLines = 2,
+                autoSize = TextAutoSize.StepBased(minFontSize = 13.sp, maxFontSize = 17.sp, stepSize = 0.5.sp)
+            )
+        },
+        end = {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                itemVerticalAlignment = Alignment.CenterVertically,
+                content = controls
+            )
+        }
+    )
+}
+
+@Composable
+internal fun longestWordWidth(text: String, style: TextStyle): Dp {
+    val measurer = rememberTextMeasurer()
+    val width = text.split(' ').maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }
+    return with(LocalDensity.current) { (width + 1).toDp() }
+}
+
+/** [start] shares the line with [end] while at least [narrowest] is left for it. Else it goes above. */
+@Composable
+internal fun BesideOrAbove(
+    narrowest: Dp,
+    modifier: Modifier = Modifier,
+    gap: Dp = 8.dp,
+    start: @Composable () -> Unit,
+    end: @Composable () -> Unit
+) = Layout({ Box { start() }; Box { end() } }, modifier.fillMaxWidth()) { (first, second), constraints ->
+    val whole = constraints.copy(minWidth = 0, minHeight = 0)
+    val right = second.measure(whole)
+    val room = constraints.maxWidth - if (right.width > 0) right.width + gap.roundToPx() else 0
+    val beside = narrowest.roundToPx() <= room
+    val left = first.measure(if (beside) whole.copy(maxWidth = room) else whole)
+    val height = maxOf(constraints.minHeight, if (beside) maxOf(left.height, right.height) else left.height + right.height)
+    layout(constraints.maxWidth, height) {
+        left.placeRelative(0, if (beside) (height - left.height) / 2 else 0)
+        right.placeRelative(constraints.maxWidth - right.width, if (beside) (height - right.height) / 2 else height - right.height)
     }
+}
+
+/** The look of [AppChip], for a chip that opens a menu. */
+@Composable
+private fun ExerciseChip(
+    icon: ImageVector,
+    active: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    stateDescription: String? = null,
+    content: @Composable RowScope.() -> Unit
+) {
+    Box(
+        modifier
+            .heightIn(min = 48.dp)
+            .clip(CircleShape)
+            .clickable(enabled = enabled, role = Role.DropdownList, onClick = onClick)
+            .semantics { if (stateDescription != null) this.stateDescription = stateDescription },
+        contentAlignment = Alignment.Center
+    ) {
+        Row(
+            Modifier
+                .heightIn(min = 40.dp)
+                .clip(CircleShape)
+                .background(if (active) AppColors.Calorie else MaterialTheme.colorScheme.surface)
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(icon, contentDescription = null, tint = if (active) AppColors.OnCalorie else AppColors.Calorie, modifier = Modifier.size(18.dp))
+            CompositionLocalProvider(
+                LocalContentColor provides if (active) AppColors.OnCalorie else MaterialTheme.colorScheme.onSurface,
+                LocalTextStyle provides LocalTextStyle.current.copy(fontSize = 15.sp)
+            ) { content() }
+        }
+    }
+}
+
+/** Draws row [index] of [count] as part of one card, so a long list stays lazy. */
+@Composable
+internal fun Modifier.exerciseListCard(index: Int, count: Int, lineInset: Dp = 88.dp): Modifier {
+    val top = if (index == 0) AppLayout.CardCorner else 0.dp
+    val bottom = if (index == count - 1) AppLayout.CardCorner else 0.dp
+    val line = if (index == count - 1) Color.Transparent else workoutsColors().hairline
+    return clip(RoundedCornerShape(top, top, bottom, bottom))
+        .background(MaterialTheme.colorScheme.surface)
+        .drawBehind {
+            val inset = lineInset.toPx()
+            val y = size.height - 0.5.dp.toPx()
+            val rtl = layoutDirection == LayoutDirection.Rtl
+            drawLine(line, Offset(if (rtl) 0f else inset, y), Offset(if (rtl) size.width - inset else size.width, y), 1.dp.toPx())
+        }
+}
+
+/** The level, or whatever the list is sorted by when the row doesn't show it anyway. */
+internal fun ExerciseLabels.sortDetail(item: ExerciseItem, sort: ExerciseSort): String = when (sort) {
+    ExerciseSort.SECONDARY -> muscles(item.secondaryMuscles, "None")
+    ExerciseSort.CATEGORY -> term(item.category)
+    ExerciseSort.FORCE -> term(item.force)
+    ExerciseSort.MECHANIC -> term(item.mechanic)
+    ExerciseSort.NAME, ExerciseSort.LEVEL, ExerciseSort.PRIMARY, ExerciseSort.EQUIPMENT -> term(item.level)
 }
 
 @Composable
@@ -680,89 +807,53 @@ internal fun ExerciseRow(
     item: ExerciseItem,
     visual: ExerciseVisual,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    /** Stands after the muscle and the equipment. */
+    detail: String? = null,
     trailingContent: @Composable () -> Unit = {
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = workoutsColors().hairline,
+            tint = workoutsColors().mutedText,
             modifier = Modifier.size(20.dp)
         )
     }
 ) {
     val colors = workoutsColors()
+    val labels = LocalExerciseLabels.current
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(horizontal = 20.dp, vertical = 15.dp),
+            .semantics { stateDescription = labels.summary(item) }
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Box(
-            Modifier
-                .size(104.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(colors.panel.copy(alpha = 0.32f))
-                .border(0.5.dp, colors.hairline.copy(alpha = 0.38f), RoundedCornerShape(18.dp))
-        ) {
-            AnimatedExerciseImage(visual, Modifier.fillMaxSize(), animatesFrames = false)
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Text(LocalExerciseLabels.current.name(item.id, item.name), color = colors.charcoal, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                Tag(LocalExerciseLabels.current.muscles(item.primaryMuscles, "Unspecified"), Icons.Filled.GpsFixed)
-                Tag(LocalExerciseLabels.current.term(item.equipment), Icons.Filled.FitnessCenter)
-                Tag(LocalExerciseLabels.current.term(item.level), Icons.Filled.BarChart)
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                Icon(Icons.Filled.Storage, null, tint = colors.secondaryAccent, modifier = Modifier.size(13.dp))
-                Text(LocalExerciseLabels.current.summary(item), color = colors.secondaryAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+        AnimatedExerciseImage(
+            visual,
+            Modifier.size(64.dp).clip(RoundedCornerShape(AppLayout.FieldCorner)),
+            animatesFrames = false
+        )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                labels.name(item.id, item.name),
+                color = colors.charcoal,
+                fontSize = 17.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = if (stacksForLargeText) Int.MAX_VALUE else 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                listOfNotNull(labels.muscles(item.primaryMuscles, "Unspecified"), labels.term(item.equipment), detail).joinToString(" · "),
+                color = colors.mutedText,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                maxLines = if (stacksForLargeText) Int.MAX_VALUE else 2,
+                overflow = TextOverflow.Ellipsis
+            )
         }
         trailingContent()
-    }
-}
-
-@Composable
-private fun Tag(title: String, icon: ImageVector) {
-    val colors = workoutsColors()
-    Row(
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(colors.panel.copy(alpha = 0.28f))
-            .border(0.5.dp, colors.hairline.copy(alpha = 0.22f), CircleShape)
-            .padding(horizontal = 9.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        Icon(icon, null, tint = colors.mutedText, modifier = Modifier.size(11.dp))
-        Text(title, color = colors.mutedText, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
-private fun EmptyState(onCreateExercise: (() -> Unit)? = null) {
-    val colors = workoutsColors()
-    Column(
-        Modifier.fillMaxWidth().heightIn(min = 240.dp).padding(horizontal = 32.dp, vertical = 48.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Icon(Icons.Filled.FilterListOff, null, tint = colors.mutedText, modifier = Modifier.size(40.dp))
-        Text(stringResource(R.string.empty_title), color = colors.charcoal, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-        Text(
-            stringResource(R.string.workout_empty_subtitle),
-            color = colors.mutedText, fontSize = 14.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
-        )
-        onCreateExercise?.let { create ->
-            Button(onClick = create, modifier = Modifier.padding(top = 8.dp)) {
-                Text(stringResource(R.string.workout_create_exercise))
-            }
-        }
     }
 }

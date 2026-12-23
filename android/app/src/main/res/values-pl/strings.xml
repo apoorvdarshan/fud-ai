@@ -47,7 +47,6 @@
     <string name="action_reset">Resetuj</string>
     <string name="action_keep_going">Kontynuuj</string>
     <string name="action_send">Wyślij</string>
-    <string name="action_pin">Przypnij</string>
 
     <!-- Generic units / labels -->
     <string name="unit_kcal">kcal</string>
@@ -434,7 +433,6 @@
     <string name="home_sodium_format">Sód: %1$.1fmg</string>
     <string name="home_potassium_format">Potas: %1$.1fmg</string>
     <string name="home_cholesterol_format">Cholesterol: %1$.1fmg</string>
-    <string name="home_serving_format">Porcja: ~%1$dg</string>
     <string name="home_protein_value">Białko: %1$dg</string>
     <string name="home_carbs_value">Węglowodany: %1$dg</string>
     <string name="home_fat_value">Tłuszcz: %1$dg</string>
@@ -458,7 +456,6 @@
     <string name="error_barcode_title">Nie można użyć tego kodu kreskowego</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Szczegóły jedzenia</string>
     <string name="sheet_serving">Porcja</string>
     <string name="recipe_servings_title">Porcje w przepisie</string>
     <string name="recipe_servings_footer">Ustaw to po dodaniu wszystkich składników. Fud AI dzieli przepis, więc zapisujesz 1 porcję, a Zapisane posiłki zachowują tę wielkość porcji.</string>
@@ -475,7 +472,6 @@
     <string name="settings_add_menu_title">Menu +</string>
     <string name="settings_add_menu_food_section">Menu dodawania jedzenia</string>
     <string name="settings_add_menu_groups">Grupy</string>
-    <string name="sheet_nutrition">Odżywianie</string>
     <string name="sheet_meal">Posiłek</string>
     <string name="sheet_more_nutrition">Więcej wartości odżywczych</string>
     <string name="sheet_name">Nazwa</string>
@@ -973,7 +969,6 @@
     <string name="sheet_gender">Płeć</string>
     <string name="sheet_activity_level">Poziom aktywności</string>
     <string name="sheet_goal">Cel</string>
-    <string name="sheet_target_weight">Waga docelowa</string>
     <string name="sheet_weight">Waga</string>
     <string name="sheet_birthday">Data urodzenia</string>
     <string name="sheet_appearance">Wygląd</string>
@@ -990,7 +985,6 @@
     <string name="sheet_selected_a11y">Wybrano</string>
     <string name="sheet_reset_to_auto">Resetuj do automatycznego równoważenia</string>
 
-    <string name="sheet_macros">Makra</string>
     <string name="sheet_macros_subtitle">Przypnij do 2 makro do dokładnych gramów. Nieprzypięte automatycznie równoważą się z pozostałych kalorii.</string>
     <string name="sheet_macro_pinned">przypięte</string>
     <string name="sheet_macro_auto">auto</string>
@@ -1221,25 +1215,16 @@
     <string name="export_range">Zakres</string>
     <string name="export_format">Format</string>
     <string name="export_action">Eksportuj</string>
-    <string name="settings_other_nutrients">Inne składniki odżywcze</string>
     <string name="settings_other_nutrient_goals">Inne cele składników odżywczych</string>
     <string name="settings_other_nutrients_note">Aktualizacja celów zachowuje własne wartości. Przywróć domyślną wartość składnika, aby AI mogła znów ją dostosowywać.</string>
     <string name="settings_amino_acids_note">Po włączeniu analizy jedzenia przez AI szacują też 9 aminokwasów egzogennych. Wartości są szacunkami AI, a nie pomiarami.</string>
-    <string name="settings_reset_defaults">Przywróć ustawienia domyślne</string>
     <string name="copy_from">Kopiuj z</string>
-    <string name="macro_protein_format">Białko: %1$s</string>
-    <string name="macro_carbs_format">Węglowodany: %1$s</string>
-    <string name="macro_fat_format">Tłuszcz: %1$s</string>
     <string name="macro_abbrev_protein">B</string>
     <string name="macro_abbrev_carbs">W</string>
     <string name="macro_abbrev_fat">T</string>
     <string name="home_meal_macro_summary_format">%1$dB · %2$dW · %3$dT</string>
     <string name="nutrient_fiber_format">Błonnik: %1$s g</string>
-    <string name="nutrient_sugar_format">Cukier: %1$s g</string>
-    <string name="nutrient_sat_fat_format">Tł. nasycone: %1$s g</string>
     <string name="nutrient_sodium_format">Sód: %1$s mg</string>
-    <string name="nutrient_potassium_format">Potas: %1$s mg</string>
-    <string name="nutrient_cholesterol_format">Cholesterol: %1$s mg</string>
     <string name="settings_fasting_tracking">Śledzenie postu</string>
     <string name="settings_walk_run_quick_log">Spacer i bieg</string>
     <string name="settings_walk_run_quick_log_footer">Domyślnie wyłączone. Po włączeniu Spacer i Bieg pojawią się w menu + Treningów, aby szybko zapisywać aktywności na zewnątrz.</string>
@@ -1329,9 +1314,6 @@
     <string name="settings_reset_autobalance">Resetuj do automatycznego równoważenia</string>
     <string name="settings_pace_loss_format">Utrata %1$s/tydzień</string>
     <string name="settings_pace_gain_format">Przyrost %1$s/tydzień</string>
-    <string name="settings_macro_pin_hint">Przypnij do 2 makro do dokładnych gramów. Nieprzypięte automatycznie równoważą się z pozostałych kalorii.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (przypięte)</string>
-    <string name="settings_macro_auto_label_format">%1$s (auto)</string>
     <string name="vm_health_connect_needed">Wymagany Health Connect</string>
     <string name="vm_not_enough_energy">Za mało danych o energii</string>
     <string name="vm_adaptive_on_message">Cele adaptacyjne są włączone. Fud AI sprawdzi je raz w tygodniu, gdy będzie wystarczająco dużo danych o jedzeniu i wadze.</string>
@@ -1454,8 +1436,6 @@
         <item quantity="many">Kopiuj %1$d produktów do %2$s</item>
         <item quantity="other">Kopiuj %1$d produktu do %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">Zapisano pierwsze zdjęcie</string>
-    <string name="home_take_second_shot">Zrób drugie zdjęcie</string>
     <string name="edit_reprocess_section">Przetwórz ponownie z AI</string>
     <string name="edit_reprocess_hint">Dodaj notatkę, aby doprecyzować ten wpis — np. duża miska, dodatkowa oliwa — a potem stuknij Przetwórz ponownie</string>
     <string name="edit_reprocess">Przetwórz ponownie</string>
@@ -1465,8 +1445,6 @@
     <string name="edit_remove_from_favorites">Usuń z ulubionych</string>
     <string name="edit_delete_food_log">Usuń wpis z dziennika</string>
     <string name="edit_reprocessing_failed">Ponowne przetwarzanie nie powiodło się</string>
-    <string name="section_date_time">Data i godzina</string>
-    <string name="section_share">Udostępnij</string>
     <string name="placeholder_hour">Godzina</string>
     <string name="placeholder_minute">Minuta</string>
     <string name="nutrition_label_trans_fat">Tłuszcze trans</string>

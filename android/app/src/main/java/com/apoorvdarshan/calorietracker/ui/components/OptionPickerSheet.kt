@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,22 +33,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 /**
- * Polished selection bottom sheet shared by Settings and Onboarding so the two stay
- * pixel-identical: rounded top corners, the app's surface tint, rounded-card option rows
- * with a glass sheen + accent border, and an accent checkmark on the selected item.
- * Optionally accepts a free-form custom value (e.g. a custom model ID).
- *
- * Mirrors the styling of SettingsScreen's internal ListSheet.
+ * A bottom sheet to pick one of a list: a card per option, the picked one with the app's
+ * selection tint, border and checkmark. Optionally accepts a free-form custom value (e.g. a
+ * custom model ID).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,15 +60,14 @@ fun <T> OptionPickerSheet(
     customPlaceholder: String? = null,
     onCustomSubmit: ((String) -> Unit)? = null
 ) {
-    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = if (isDark) Color(0xF2141416) else Color(0xFFFAF3EE)
+        containerColor = MaterialTheme.colorScheme.background
     ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = AppLayout.SideMargin, vertical = 8.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(12.dp))
             LazyColumn(
@@ -83,7 +79,6 @@ fun <T> OptionPickerSheet(
                         label = label(item),
                         subtitle = subtitle?.invoke(item),
                         isSelected = selected(item),
-                        isDark = isDark,
                         onClick = { onSelect(item) }
                     )
                 }
@@ -122,65 +117,39 @@ private fun OptionPickerRow(
     label: String,
     subtitle: String?,
     isSelected: Boolean,
-    isDark: Boolean,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(16.dp)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(
-                if (isSelected) AppColors.Calorie.copy(alpha = 0.13f)
-                else if (isDark) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.38f)
-                else Color(0xFFEDE3DD).copy(alpha = 0.76f)
-            )
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        Color.White.copy(alpha = if (isDark) 0.08f else 0.18f),
-                        Color.White.copy(alpha = if (isDark) 0.02f else 0.04f),
-                        AppColors.Calorie.copy(alpha = if (isSelected) 0.065f else if (isDark) 0.025f else 0.050f)
-                    )
-                )
-            )
-            .border(
-                0.7.dp,
-                Brush.linearGradient(
-                    listOf(
-                        Color.White.copy(alpha = if (isDark) 0.16f else 0.46f),
-                        AppColors.Calorie.copy(alpha = if (isSelected) 0.22f else if (isDark) 0.08f else 0.16f)
-                    )
-                ),
-                shape
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
+    AppCard(
+        Modifier.clip(RoundedCornerShape(AppLayout.CardCorner)).clickable(role = Role.Button, onClick = onClick),
+        padding = PaddingValues(horizontal = AppLayout.CardPadding, vertical = 14.dp),
+        selected = isSelected
     ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                label,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium
-            )
-            if (!subtitle.isNullOrBlank()) {
-                Spacer(Modifier.height(2.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
                 Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    label,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium
+                )
+                if (!subtitle.isNullOrBlank()) {
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        subtitle,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
+                    )
+                }
+            }
+            if (isSelected) {
+                Spacer(Modifier.width(8.dp))
+                Icon(
+                    Icons.Filled.Check,
+                    contentDescription = stringResource(R.string.sheet_selected_a11y),
+                    tint = AppColors.Calorie,
+                    modifier = Modifier.size(20.dp)
                 )
             }
-        }
-        if (isSelected) {
-            Spacer(Modifier.width(8.dp))
-            Icon(
-                Icons.Filled.Check,
-                contentDescription = stringResource(R.string.sheet_selected_a11y),
-                tint = AppColors.Calorie,
-                modifier = Modifier.size(20.dp)
-            )
         }
     }
 }

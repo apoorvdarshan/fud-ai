@@ -97,7 +97,8 @@ enum AppThemeColor: String, CaseIterable, Identifiable {
     // swatch has to be a pre-rendered UIImage marked alwaysOriginal to keep its color.
     var menuSwatchImage: UIImage {
         let size = CGSize(width: 22, height: 22)
-        let image = UIGraphicsImageRenderer(size: size).image { context in
+        // The closed menu sets the picture right against the name, so the gap is part of it.
+        let image = UIGraphicsImageRenderer(size: CGSize(width: size.width + 6, height: size.height)).image { context in
             let rect = CGRect(origin: .zero, size: size)
             UIBezierPath(ovalIn: rect).addClip()
             let colors = [UIColor(color), UIColor(gradientColors.last ?? color)].map(\.cgColor)

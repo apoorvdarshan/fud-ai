@@ -3,23 +3,18 @@ package com.apoorvdarshan.calorietracker.ui.about
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -42,7 +37,7 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarRate
+import androidx.compose.material.icons.filled.Stars
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.ThumbUp
@@ -69,6 +64,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FudAILinks
@@ -78,10 +75,16 @@ import com.apoorvdarshan.calorietracker.services.hosted.BillingManager
 import com.apoorvdarshan.calorietracker.services.hosted.PurchaseOutcome
 import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateChecker
 import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateState
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppStatusTag
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.TIP_TIERS
 import com.apoorvdarshan.calorietracker.ui.hosted.findActivity
+import com.apoorvdarshan.calorietracker.ui.settings.SettingRow
+import com.apoorvdarshan.calorietracker.ui.settings.SettingsDivider
+import com.apoorvdarshan.calorietracker.ui.settings.settingsGrey
 import com.revenuecat.purchases.models.StoreProduct
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.Dispatchers
@@ -127,15 +130,12 @@ fun AboutAppHeader() {
         )
         Text(
             text = stringResource(R.string.app_name),
-            fontSize = 24.sp,
+            fontSize = 22.sp,
+            lineHeight = 28.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
-        Text(
-            text = stringResource(R.string.about_version_format, currentVersion),
-            fontSize = 13.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-        )
+        AppStatusTag(stringResource(R.string.about_version_format, currentVersion), color = AppColors.Calorie)
     }
 }
 
@@ -206,7 +206,7 @@ fun AboutSettingsRows(category: AboutSettingsCategory, billing: BillingManager? 
                     onRefresh = ::refreshUpdateState,
                     onOpenStore = ::openPlayStore
                 )
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.Code, stringResource(R.string.about_open_source)) {
                     open("https://github.com/apoorvdarshan/fud-ai")
                 }
@@ -217,16 +217,16 @@ fun AboutSettingsRows(category: AboutSettingsCategory, billing: BillingManager? 
                 // links to outside payment methods in an app that sells digital goods).
                 if (billing != null && billing.isAvailable) {
                     TipJarRows(billing)
-                    Hairline()
+                    SettingsDivider()
                 }
-                AboutRow(Icons.Filled.Star, stringResource(R.string.about_rate), onClick = ::rate)
-                Hairline()
-                AboutRow(Icons.Filled.Share, stringResource(R.string.about_share), onClick = ::share)
-                Hairline()
-                AboutRow(Icons.Filled.StarRate, stringResource(R.string.about_star_github)) {
+                AboutRow(Icons.Filled.Star, stringResource(R.string.about_rate), showArrow = false, onClick = ::rate)
+                SettingsDivider()
+                AboutRow(Icons.Filled.Share, stringResource(R.string.about_share), showArrow = false, onClick = ::share)
+                SettingsDivider()
+                AboutRow(Icons.Filled.Stars, stringResource(R.string.about_star_github)) {
                     open("https://github.com/apoorvdarshan/fud-ai")
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.ThumbUp, stringResource(R.string.about_vote_ph)) {
                     open(FudAILinks.PRODUCT_HUNT)
                 }
@@ -236,19 +236,19 @@ fun AboutSettingsRows(category: AboutSettingsCategory, billing: BillingManager? 
                 AboutRow(Icons.Filled.BugReport, stringResource(R.string.about_report_issue)) {
                     openGithubIssueForm("https://github.com/apoorvdarshan/fud-ai/issues/new?template=bug_report.yml")
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.Forum, stringResource(R.string.about_report_issue_discord)) {
                     open(FudAILinks.DISCORD)
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.Lightbulb, stringResource(R.string.about_request_feature)) {
                     openGithubIssueForm("https://github.com/apoorvdarshan/fud-ai/issues/new?template=feature_request.yml")
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.Forum, stringResource(R.string.about_request_feature_discord)) {
                     open(FudAILinks.DISCORD)
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.Email, stringResource(R.string.about_contact), onClick = ::email)
             }
 
@@ -256,15 +256,15 @@ fun AboutSettingsRows(category: AboutSettingsCategory, billing: BillingManager? 
                 AboutRow(Icons.Filled.Forum, stringResource(R.string.about_join_discord)) {
                     open(FudAILinks.DISCORD)
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.AlternateEmail, stringResource(R.string.about_follow_x)) {
                     open(FudAILinks.X)
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.Work, stringResource(R.string.about_follow_linkedin)) {
                     open("https://www.linkedin.com/company/fud-ai-app")
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.CameraAlt, stringResource(R.string.about_follow_instagram)) {
                     open(FudAILinks.INSTAGRAM)
                 }
@@ -274,11 +274,11 @@ fun AboutSettingsRows(category: AboutSettingsCategory, billing: BillingManager? 
                 AboutRow(Icons.Filled.Lock, stringResource(R.string.about_privacy)) {
                     open("https://fud-ai.app/privacy.html")
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(Icons.Filled.Description, stringResource(R.string.about_terms)) {
                     open("https://fud-ai.app/terms.html")
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(
                     Icons.Filled.Business,
                     stringResource(R.string.about_udyam),
@@ -286,32 +286,37 @@ fun AboutSettingsRows(category: AboutSettingsCategory, billing: BillingManager? 
                 ) {
                     open("https://udyamregistration.gov.in/")
                 }
-                Hairline()
+                SettingsDivider()
                 DunAndBradstreetRow()
-                Hairline()
-                AboutRow(
-                    iconRes = R.drawable.ace_cpt_mark,
-                    label = stringResource(R.string.about_ace),
-                    subtitle = stringResource(R.string.about_ace_desc),
-                    iconSize = 28.dp
+                SettingsDivider()
+                SettingRow(
+                    stringResource(R.string.about_ace), "",
+                    leadingContent = {
+                        Image(
+                            painter = painterResource(R.drawable.ace_cpt_mark),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp).clip(RoundedCornerShape(4.dp))
+                        )
+                    },
+                    subtitle = stringResource(R.string.about_ace_desc)
                 ) {
                     open("https://credentials.acefitness.org/d23fcb24-899b-4588-be1b-93298a039289")
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(
                     Icons.Filled.Description,
                     stringResource(R.string.about_litert_notices)
                 ) {
                     showLiteRtNotices = true
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(
                     Icons.Filled.Description,
                     stringResource(R.string.about_whisper_notices)
                 ) {
                     showWhisperNotices = true
                 }
-                Hairline()
+                SettingsDivider()
                 AboutRow(
                     Icons.Filled.Description,
                     stringResource(R.string.about_sherpa_notices)
@@ -450,12 +455,12 @@ fun AboutFooter() {
             stringResource(R.string.about_made_by),
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+            color = settingsGrey
         )
         Text(
             stringResource(R.string.about_with_care),
-            fontSize = 11.sp,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f)
+            fontSize = 12.sp,
+            color = settingsGrey
         )
     }
 }
@@ -470,59 +475,52 @@ internal fun UpdateRow(
     onOpenStore: () -> Unit
 ) {
     when (state) {
-        AndroidUpdateState.Checking -> AboutRow(
-            icon = Icons.Filled.Sync,
-            label = stringResource(R.string.about_update_checking),
-            trailing = {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(18.dp),
-                    strokeWidth = 2.dp,
-                    color = AppColors.Calorie
-                )
-            },
-            onClick = {}
+        AndroidUpdateState.Checking -> SettingRow(
+            stringResource(R.string.about_update_checking), "", Icons.Filled.Sync, busy = true, onClick = {}
         )
-        is AndroidUpdateState.Available -> AboutRow(
-            icon = Icons.Filled.SystemUpdate,
-            label = stringResource(R.string.about_update_available),
+        is AndroidUpdateState.Available -> SettingRow(
+            stringResource(R.string.about_update_available), "",
+            leadingContent = {
+                Icon(Icons.Filled.SystemUpdate, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(22.dp))
+                Box(Modifier.fillMaxSize()) {
+                    Box(Modifier.align(Alignment.TopEnd).size(8.dp).clip(CircleShape).background(AppColors.Calorie))
+                }
+            },
             subtitle = stringResource(
                 R.string.about_update_details_format,
                 state.current,
                 state.latestBuild?.let { stringResource(R.string.about_update_build, it) } ?: state.latest
             ),
-            showDot = true,
             trailing = {
                 Text(
                     stringResource(R.string.about_update_action),
                     fontSize = 15.sp,
+                    lineHeight = 20.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = AppColors.Calorie
+                    color = AppColors.OnCalorie,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(AppColors.Calorie)
+                        .padding(horizontal = 14.dp, vertical = 7.dp)
                 )
             },
             onClick = onOpenStore
         )
-        is AndroidUpdateState.Failed -> AboutRow(
-            icon = Icons.Filled.Sync,
-            label = stringResource(R.string.about_check_updates),
+        is AndroidUpdateState.Failed -> SettingRow(
+            stringResource(R.string.about_check_updates), "", Icons.Filled.Sync,
             subtitle = stringResource(R.string.about_version_format, state.current),
+            showArrow = false,
             onClick = onRefresh
         )
-        is AndroidUpdateState.UpToDate -> AboutRow(
-            icon = Icons.Filled.CheckCircle,
-            label = stringResource(R.string.about_app_version),
-            trailing = {
-                Text(
-                    state.current,
-                    fontSize = 15.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-                )
-            },
+        is AndroidUpdateState.UpToDate -> SettingRow(
+            stringResource(R.string.about_app_version), state.current, Icons.Filled.CheckCircle,
+            showArrow = false,
             onClick = onRefresh
         )
-        AndroidUpdateState.Idle -> AboutRow(
-            icon = Icons.Filled.Sync,
-            label = stringResource(R.string.about_check_updates),
+        AndroidUpdateState.Idle -> SettingRow(
+            stringResource(R.string.about_check_updates), "", Icons.Filled.Sync,
             subtitle = stringResource(R.string.about_version_format, currentVersion),
+            showArrow = false,
             onClick = onRefresh
         )
     }
@@ -534,26 +532,13 @@ private fun DunAndBradstreetRow() {
     val date = remember(locale) {
         LocalDate.of(2026, 10, 28).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale))
     }
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("about.legal.duns"),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
-            Icon(Icons.Filled.Business, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(22.dp))
-        }
-        Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(R.string.about_duns), fontSize = 17.sp, color = MaterialTheme.colorScheme.onSurface)
-            SelectionContainer {
-                Text("311099925", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-            }
-            Text("Dun & Bradstreet", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(
-                stringResource(R.string.about_duns_issued, date),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+    SelectionContainer {
+        SettingRow(
+            stringResource(R.string.about_duns), "311099925", Icons.Filled.Business,
+            modifier = Modifier.testTag("about.legal.duns"),
+            subtitle = "Dun & Bradstreet\n" + stringResource(R.string.about_duns_issued, date),
+            onClick = null
+        )
     }
 }
 
@@ -562,107 +547,9 @@ private fun AboutRow(
     icon: ImageVector,
     label: String,
     subtitle: String? = null,
-    showDot: Boolean = false,
-    trailing: (@Composable () -> Unit)? = null,
+    showArrow: Boolean = true,
     onClick: () -> Unit
-) {
-    AboutRow(
-        iconContent = {
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = AppColors.Calorie,
-                modifier = Modifier.size(22.dp)
-            )
-        },
-        label = label,
-        subtitle = subtitle,
-        showDot = showDot,
-        trailing = trailing,
-        onClick = onClick
-    )
-}
-
-@Composable
-private fun AboutRow(
-    @DrawableRes iconRes: Int,
-    label: String,
-    subtitle: String? = null,
-    iconSize: androidx.compose.ui.unit.Dp = 22.dp,
-    onClick: () -> Unit
-) {
-    AboutRow(
-        iconContent = {
-            Image(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-                modifier = Modifier
-                    .size(iconSize)
-                    .clip(RoundedCornerShape(4.dp))
-            )
-        },
-        label = label,
-        subtitle = subtitle,
-        onClick = onClick
-    )
-}
-
-@Composable
-private fun AboutRow(
-    iconContent: @Composable () -> Unit,
-    label: String,
-    subtitle: String? = null,
-    showDot: Boolean = false,
-    trailing: (@Composable () -> Unit)? = null,
-    onClick: () -> Unit
-) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
-            iconContent()
-            if (showDot) {
-                Box(
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .size(8.dp)
-                        .clip(CircleShape)
-                        .background(AppColors.Calorie)
-                )
-            }
-        }
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(label, fontSize = 17.sp, color = MaterialTheme.colorScheme.onSurface)
-            if (!subtitle.isNullOrBlank()) {
-                Text(
-                    subtitle,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
-                )
-            }
-        }
-        if (trailing != null) {
-            Spacer(Modifier.width(12.dp))
-            trailing()
-        }
-    }
-}
-
-@Composable
-private fun Hairline() {
-    Box(
-        Modifier
-            .padding(start = 58.dp)
-            .fillMaxWidth()
-            .height(0.5.dp)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
-    )
-}
+) = SettingRow(label, "", icon, subtitle = subtitle, showArrow = showArrow, onClick = onClick)
 
 /** iOS tip jar parity: four consumable Play products with PixelLab pixel-art icons. */
 @Composable
@@ -678,16 +565,18 @@ internal fun TipJarRows(billing: BillingManager) {
 
     Text(
         stringResource(R.string.tip_jar_title),
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-        modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp)
+        fontSize = 17.sp,
+        lineHeight = 22.sp,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.padding(start = AppLayout.CardPadding, top = 12.dp, bottom = 4.dp).semantics { heading() }
     )
     TIP_TIERS.forEachIndexed { index, tier ->
-        if (index > 0) Hairline()
+        if (index > 0) SettingsDivider()
         val product = products?.get(tier.productId)
-        AboutRow(
-            iconContent = {
+        SettingRow(
+            stringResource(tier.nameRes), "",
+            leadingContent = {
                 // Pixel art: nearest-neighbour scaling keeps the pixels crisp.
                 Image(
                     bitmap = ImageBitmap.imageResource(tier.icon),
@@ -696,23 +585,22 @@ internal fun TipJarRows(billing: BillingManager) {
                     modifier = Modifier.size(24.dp)
                 )
             },
-            label = stringResource(tier.nameRes),
+            busy = purchasingId == tier.productId || products == null,
             trailing = {
-                when {
-                    purchasingId == tier.productId || products == null ->
-                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AppColors.Calorie)
-                    product != null -> Text(product.price.formatted, color = AppColors.Calorie, fontWeight = FontWeight.SemiBold)
-                    else -> Icon(
+                if (product != null) {
+                    Text(product.price.formatted, color = AppColors.Calorie, fontWeight = FontWeight.SemiBold)
+                } else {
+                    Icon(
                         Icons.Filled.CloudOff,
                         contentDescription = stringResource(R.string.tip_unavailable),
-                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
-                        modifier = Modifier.size(18.dp)
+                        tint = settingsGrey,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
         ) {
             val activity = context.findActivity()
-            if (product == null || activity == null || purchasingId != null) return@AboutRow
+            if (product == null || activity == null || purchasingId != null) return@SettingRow
             purchasingId = tier.productId
             scope.launch {
                 if (billing.purchaseProduct(activity, product) == PurchaseOutcome.Success) thanked = true

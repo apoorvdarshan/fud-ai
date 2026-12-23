@@ -21,11 +21,12 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.services.ai.analysisClockMillis
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressState
+import com.apoorvdarshan.calorietracker.services.ai.analysisClockMillis
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.delay
 
@@ -60,7 +61,8 @@ fun AnalysisProgressView(
         Text(
             text = stageLabel(progress),
             fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
             // Full on-background instead of the pink accent: the accent only reaches
             // about 3:1 on the light theme, below WCAG AA for this text size.
             color = MaterialTheme.colorScheme.onBackground,

@@ -55,6 +55,8 @@ struct WorkoutLogWeekStrip: View {
                 dayTile(for: date)
             }
         }
+        // Seven days share one line, so a date can't grow past its circle.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     private func dayTile(for date: Date) -> some View {
@@ -71,7 +73,7 @@ struct WorkoutLogWeekStrip: View {
             VStack(spacing: 6) {
                 Text(date.formatted(.dateTime.weekday(.narrow)))
                     .font(.system(.caption2, design: .rounded, weight: .medium))
-                    .foregroundStyle(isSelected ? Color.workoutAccent : Color.workoutMutedText.opacity(0.62))
+                    .foregroundStyle(isSelected ? Color.workoutAccent : Color.workoutMutedText)
 
                 Text(date.formatted(.dateTime.day()))
                     .font(.system(.body, design: .rounded, weight: .semibold))
@@ -79,9 +81,7 @@ struct WorkoutLogWeekStrip: View {
                     .frame(width: 36, height: 36)
                     .background {
                         if isSelected {
-                            Circle()
-                                .fill(Color.workoutAccent)
-                                .shadow(color: Color.workoutAccent.opacity(0.28), radius: 6, y: 3)
+                            Circle().fill(Color.workoutAccent)
                         } else if isToday {
                             Circle()
                                 .strokeBorder(Color.workoutAccent.opacity(0.35), lineWidth: 1.5)
@@ -196,7 +196,7 @@ private struct WorkoutLogBurnButton: View {
                     .foregroundStyle(Color.white)
                     .contentTransition(.opacity)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.9)
+                    .minimumScaleFactor(0.6)
                     .frame(width: 118)
                     .shadow(color: Color.black.opacity(0.62), radius: 2, y: 1)
 
@@ -205,6 +205,9 @@ private struct WorkoutLogBurnButton: View {
                     .tracking(0.4)
                     .foregroundStyle(Color.white.opacity(0.90))
                     .lineLimit(1)
+                    // Longer translations shrink to stay on the red; English fits as it is.
+                    .minimumScaleFactor(0.6)
+                    .frame(maxWidth: 80)
             }
             .frame(width: 156, height: 156)
             .background {
@@ -236,72 +239,62 @@ private struct WorkoutLogStatsStrip: View {
     let workoutCount: Int
     let repCount: Int
     let caloriesBurned: Int?
-    @Environment(\.colorScheme) private var colorScheme
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
     var body: some View {
-        HStack(spacing: 0) {
-            metric(label: "Sets", value: setCount.formatted(), systemImage: "checklist", active: setCount > 0)
-            divider
-            metric(label: "Workouts", value: workoutCount.formatted(), systemImage: "dumbbell.fill", active: workoutCount > 0)
-            divider
-            metric(label: "Reps", value: repCount.formatted(), systemImage: "repeat", active: repCount > 0)
-            divider
+        // On one baseline, also when a long word or number had to shrink.
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
+            metric(label: "Sets", value: setCount.formatted(), active: setCount > 0)
+            metric(label: "Workouts", value: workoutCount.formatted(), active: workoutCount > 0)
+                .overlay(alignment: .leading) { divider }
+            metric(label: "Reps", value: repCount.formatted(), active: repCount > 0)
+                .overlay(alignment: .leading) { divider }
             metric(
                 label: "Burn",
                 value: caloriesBurned.map { energyUnit.format(kcal: $0) } ?? "-- \(energyUnit.symbol)",
                 systemImage: "flame.fill",
                 active: caloriesBurned != nil
             )
+            .overlay(alignment: .leading) { divider }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 10)
-        .background(Color.workoutPanel.opacity(0.84), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .stroke(Color.workoutHairline.opacity(0.72), lineWidth: 0.8)
-        }
-        .shadow(color: shadowColor, radius: colorScheme == .light ? 0 : 12, x: 0, y: colorScheme == .light ? 0 : 8)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .appCard(padding: 12)
         .accessibilityElement(children: .contain)
-    }
-
-    private var shadowColor: Color {
-        colorScheme == .light ? .clear : Color.black.opacity(0.18)
     }
 
     private var divider: some View {
         Rectangle()
-            .fill(Color.workoutHairline.opacity(0.52))
-            .frame(width: 1, height: 44)
-            .padding(.horizontal, 2)
+            .fill(Color.workoutHairline)
+            .frame(width: 1, height: 32)
             .accessibilityHidden(true)
     }
 
-    private func metric(label: String, value: String, systemImage: String, active: Bool) -> some View {
+    private func metric(label: String, value: String, systemImage: String? = nil, active: Bool) -> some View {
         let localizedLabel = LocalizedDisplayText.text(label)
-        return VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 4) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 11, weight: .heavy))
-                    .foregroundStyle(active ? Color.workoutAccent : Color.workoutMutedText.opacity(0.72))
-                    .frame(width: 14, height: 14)
-                Text(localizedLabel)
-                    .font(.system(size: 10, weight: .heavy, design: .rounded))
-                    .foregroundStyle(Color.workoutMutedText)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-            }
-
-            Text(ExerciseLabels.term(value))
-                .font(.system(size: 24, weight: .black, design: .rounded))
-                .foregroundStyle(active ? Color.workoutAccent : Color.workoutCharcoal)
+        return VStack(spacing: 2) {
+            Text(value)
+                .font(.system(.title3, design: .rounded, weight: .bold))
+                .monospacedDigit()
+                .foregroundStyle(active ? Color.primary : Color.secondary)
                 .contentTransition(.numericText())
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
+
+            HStack(spacing: 3) {
+                if let systemImage {
+                    Image(systemName: systemImage)
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(AppColors.energyBurn)
+                }
+                Text(localizedLabel)
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
         }
-        .frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
-        .padding(.horizontal, 7)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 4)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(localizedLabel)
         .accessibilityValue(value)

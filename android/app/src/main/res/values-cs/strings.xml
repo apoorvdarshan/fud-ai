@@ -68,7 +68,6 @@
     <string name="action_reset">Resetovat</string>
     <string name="action_keep_going">Jen tak dál</string>
     <string name="action_send">Odeslat</string>
-    <string name="action_pin">Připnout</string>
     <string name="unit_kcal">kcal</string>
 
     <!-- Generic units / labels -->
@@ -416,7 +415,6 @@
     <string name="home_sodium_format">Sodík: %1$.1f mg</string>
     <string name="home_potassium_format">Draslík: %1$.1f mg</string>
     <string name="home_cholesterol_format">Cholesterol: %1$.1f mg</string>
-    <string name="home_serving_format">Porce: ~%1$d g</string>
     <string name="home_protein_value">Bílkoviny: %1$d g</string>
     <string name="home_carbs_value">Sacharidy: %1$d g</string>
     <string name="home_fat_value">Tuky: %1$d g</string>
@@ -440,9 +438,7 @@
     <string name="error_barcode_title">Tento čárový kód nelze použít</string>
 
     <!-- Food sheets shared primitives -->
-    <string name="sheet_food_details">Detail jídla</string>
     <string name="sheet_serving">Porce</string>
-    <string name="sheet_nutrition">Nutriční hodnoty</string>
     <string name="sheet_meal">Jídlo</string>
     <string name="sheet_more_nutrition">Další nutriční hodnoty</string>
     <string name="sheet_name">Název</string>
@@ -1016,7 +1012,6 @@
     <string name="sheet_gender">Pohlaví</string>
     <string name="sheet_activity_level">Úroveň aktivity</string>
     <string name="sheet_goal">Cíl</string>
-    <string name="sheet_target_weight">Cílová váha</string>
     <string name="sheet_weight">Váha</string>
     <string name="sheet_birthday">Narozeniny</string>
     <string name="sheet_appearance">Vzhled</string>
@@ -1036,7 +1031,6 @@
     <string name="sheet_selected_a11y">Vybráno</string>
     <string name="sheet_reset_to_auto">Vrátit na automatické dorovnání</string>
 
-    <string name="sheet_macros">Makroživiny</string>
     <string name="sheet_macros_subtitle">Připni až 2 makra na přesné gramy. Nepřipnutá se automaticky dorovnají ze zbývajících kalorií.</string>
     <string name="sheet_macro_pinned">připnuto</string>
     <string name="sheet_macro_auto">auto</string>
@@ -1217,25 +1211,16 @@
     <string name="export_range">Období</string>
     <string name="export_format">Formát</string>
     <string name="export_action">Exportovat</string>
-    <string name="settings_other_nutrients">Další živiny</string>
     <string name="settings_other_nutrient_goals">Cíle dalších živin</string>
     <string name="settings_other_nutrients_note">Při aktualizaci cílů se vlastní hodnoty zachovají. Obnovte výchozí hodnotu živiny, aby ji AI mohla znovu upravovat.</string>
     <string name="settings_amino_acids_note">Když je zapnuto, analýzy jídla pomocí AI odhadnou také 9 esenciálních aminokyselin. Hodnoty jsou odhady AI, ne měření.</string>
-    <string name="settings_reset_defaults">Obnovit výchozí</string>
     <string name="copy_from">Zkopírovat z</string>
-    <string name="macro_protein_format">Bílkoviny: %1$s</string>
-    <string name="macro_carbs_format">Sacharidy: %1$s</string>
-    <string name="macro_fat_format">Tuky: %1$s</string>
     <string name="macro_abbrev_protein">B</string>
     <string name="macro_abbrev_carbs">S</string>
     <string name="macro_abbrev_fat">T</string>
     <string name="home_meal_macro_summary_format">%1$dB · %2$dS · %3$dT</string>
     <string name="nutrient_fiber_format">Vláknina: %1$s g</string>
-    <string name="nutrient_sugar_format">Cukr: %1$s g</string>
-    <string name="nutrient_sat_fat_format">Nasyc. tuky: %1$s g</string>
     <string name="nutrient_sodium_format">Sodík: %1$s mg</string>
-    <string name="nutrient_potassium_format">Draslík: %1$s mg</string>
-    <string name="nutrient_cholesterol_format">Cholesterol: %1$s mg</string>
     <string name="label_date">Datum</string>
     <string name="label_time">Čas</string>
     <string name="share_meal">Sdílet jídlo</string>
@@ -1289,8 +1274,6 @@
         <item quantity="many">Zkopírovat %1$d jídla do: %2$s</item>
         <item quantity="other">Zkopírovat %1$d jídel do: %2$s</item>
     </plurals>
-    <string name="home_first_photo_saved">První fotka uložena</string>
-    <string name="home_take_second_shot">Vyfoť druhý snímek</string>
     <string name="edit_reprocess_section">Zpracovat znovu s AI</string>
     <string name="edit_reprocess_hint">Přidej poznámku pro upřesnění záznamu — např. velká miska, extra olivový olej — a klepni na Zpracovat znovu</string>
     <string name="edit_reprocess">Zpracovat znovu</string>
@@ -1300,8 +1283,6 @@
     <string name="edit_remove_from_favorites">Odebrat z oblíbených</string>
     <string name="edit_delete_food_log">Smazat záznam jídla</string>
     <string name="edit_reprocessing_failed">Nové zpracování se nezdařilo</string>
-    <string name="section_date_time">Datum a čas</string>
-    <string name="section_share">Sdílení</string>
     <string name="placeholder_hour">Hodina</string>
     <string name="placeholder_minute">Minuta</string>
     <string name="nutrition_label_trans_fat">Trans tuky</string>
@@ -1348,9 +1329,6 @@
     <string name="settings_reset_autobalance">Vrátit na automatické dorovnání</string>
     <string name="settings_pace_loss_format">%1$s/týden úbytek</string>
     <string name="settings_pace_gain_format">%1$s/týden přírůstek</string>
-    <string name="settings_macro_pin_hint">Připni až 2 makra na přesné gramy. Nepřipnutá se automaticky dorovnají ze zbývajících kalorií.</string>
-    <string name="settings_macro_pinned_label_format">%1$s (připnuto)</string>
-    <string name="settings_macro_auto_label_format">%1$s (auto)</string>
     <string name="vm_health_connect_needed">Je potřeba Health Connect</string>
     <string name="vm_not_enough_energy">Málo dat o energii</string>
     <string name="vm_adaptive_on_message">Adaptivní cíle jsou zapnuté. Fud AI provede kontrolu jednou týdně, jakmile bude dost dat o jídle a váze.</string>

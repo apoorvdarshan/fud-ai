@@ -1,42 +1,41 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
+import android.annotation.SuppressLint
 import android.app.StatusBarManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.graphics.drawable.Icon
 import android.os.Build
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.outlined.AddToHomeScreen
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.Face
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.WorkspacePremium
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -47,21 +46,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -76,15 +77,19 @@ import com.apoorvdarshan.calorietracker.services.voice.LiveProvider
 import com.apoorvdarshan.calorietracker.services.voice.QwenRealtimeWire
 import com.apoorvdarshan.calorietracker.services.voice.VoiceAccess
 import com.apoorvdarshan.calorietracker.services.voice.VoiceAssistantTileService
-import com.apoorvdarshan.calorietracker.services.voice.shownAppLanguage
-import com.apoorvdarshan.calorietracker.services.voice.VoiceProviderChoice
-import com.apoorvdarshan.calorietracker.services.voice.VoiceProviderResolver
-import com.apoorvdarshan.calorietracker.services.voice.VoicePhase
 import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences
+import com.apoorvdarshan.calorietracker.services.voice.VoicePhase
 import com.apoorvdarshan.calorietracker.services.voice.VoicePreviewError
 import com.apoorvdarshan.calorietracker.services.voice.VoicePreviewPhase
 import com.apoorvdarshan.calorietracker.services.voice.VoicePreviewState
-import com.apoorvdarshan.calorietracker.ui.components.FudIconBubble
+import com.apoorvdarshan.calorietracker.services.voice.VoiceProviderChoice
+import com.apoorvdarshan.calorietracker.services.voice.VoiceProviderResolver
+import com.apoorvdarshan.calorietracker.services.voice.shownAppLanguage
+import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
+import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
+import com.apoorvdarshan.calorietracker.ui.components.AppStatusTag
+import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.voice.minutesText
 import com.apoorvdarshan.calorietracker.ui.voice.providerName
@@ -166,7 +171,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
     LaunchedEffect(prefs, selectedAi, keys, entitlement.isEntitled, appLanguage) { preview.stop() }
     LaunchedEffect(assistantActive) { if (assistantActive) preview.stop() }
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppLayout.CardSpacing)) {
         SectionCard(title = stringResource(R.string.voice_mascot)) {
             VoiceMascotGallery(mascot) { selection ->
                 if (selection != mascot.selected) {
@@ -174,7 +179,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                     scope.launch { container.prefs.selectVoiceMascot(selection) }
                 }
             }
-            HorizontalDivider()
+            SettingsDivider()
             SettingRow(stringResource(R.string.settings_meal_times_customize), mascot.profile.name,
                 icon = Icons.Outlined.Face, expanded = customize, wrapValue = true) { customize = !customize }
             if (customize) VoiceMascotSettingsContent(
@@ -182,7 +187,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                 onEdit = { selection, change -> scope.launch { container.prefs.editVoiceMascot(selection, change) } }
             )
         }
-        SectionCard(target = SettingsTarget.PROVIDER) {
+        SectionCard(target = SettingsTarget.PROVIDER, footer = stringResource(R.string.voice_settings_automatic_footer)) {
             InlinePicker(stringResource(R.string.voice_settings_provider), choiceLabel(prefs.choice), {
                 val brand = prefs.choice.provider?.aiProvider
                 if (brand != null) AIProviderBrandIcon(brand, Modifier.size(20.dp))
@@ -197,7 +202,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                     }
                 }
             }
-            HorizontalDivider()
+            SettingsDivider()
             AccessRow(
                 access = access,
                 onAddKey = onOpenAiProviders,
@@ -206,7 +211,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
             if (prefs.choice == VoiceProviderChoice.QWEN ||
                 (prefs.choice == VoiceProviderChoice.AUTOMATIC && selectedAi == AIProvider.QWEN)
             ) {
-                HorizontalDivider()
+                SettingsDivider()
                 QwenWorkspaceFields(prefs.qwenWorkspace, LiveProvider.QWEN in keys, onSave = { workspace, key ->
                     preview.stop()
                     scope.launch {
@@ -224,22 +229,21 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                 })
             }
         }
-        VoiceFooter(stringResource(R.string.voice_settings_automatic_footer))
         SectionCard(target = SettingsTarget.VOICE) {
             if (provider.usesOwnKey) {
                 SettingChoiceRow(stringResource(R.string.voice_settings_model), model, provider.models,
-                    Icons.Outlined.Tune, optionLabel = { it }) { selected ->
+                    Icons.Outlined.Psychology, optionLabel = { it }) { selected ->
                     if (selected != model) container.voiceAssistant.close()
                     scope.launch { container.prefs.setVoiceAssistantModel(provider, selected) }
                 }
-                HorizontalDivider()
+                SettingsDivider()
             }
             SettingChoiceRow(stringResource(R.string.voice_settings_voice), voice, provider.voices,
                 Icons.Outlined.GraphicEq, optionLabel = { LiveProvider.voiceDisplayName(it) }) { selected ->
                 if (selected != voice) container.voiceAssistant.close()
                 scope.launch { container.prefs.setVoiceAssistantVoice(provider, selected) }
             }
-            HorizontalDivider()
+            SettingsDivider()
             SettingChoiceRow(stringResource(R.string.voice_settings_language), prefs.language,
                 listOf(VoiceAssistantPreferences.LANGUAGE_APP, VoiceAssistantPreferences.LANGUAGE_AUTOMATIC) + REPLY_LANGUAGES,
                 Icons.Outlined.Translate, optionLabel = { languageLabel(it) }) { language ->
@@ -251,66 +255,72 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
         }
         SectionCard(target = SettingsTarget.BEHAVIOR) {
             if (provider == LiveProvider.GEMINI || provider == LiveProvider.HOSTED) {
-                VoiceToggleRow(
+                ToggleRow(
                     label = stringResource(R.string.voice_settings_gemini_barge_in),
                     subtitle = stringResource(R.string.voice_settings_gemini_barge_in_detail),
                     checked = prefs.geminiBargeIn,
                     icon = Icons.Outlined.GraphicEq,
-                    testTag = "voiceSettings.geminiBargeIn"
+                    switchModifier = Modifier.testTag("voiceSettings.geminiBargeIn")
                 ) { enabled ->
                     container.voiceAssistant.close()
                     scope.launch { container.prefs.setGeminiBargeIn(enabled) }
                 }
-                HorizontalDivider()
+                SettingsDivider()
             }
-            VoiceToggleRow(
+            ToggleRow(
                 label = stringResource(R.string.voice_settings_auto_capture),
                 subtitle = stringResource(R.string.voice_settings_auto_capture_footer),
                 checked = prefs.autoCapture,
                 icon = Icons.Outlined.CameraAlt,
-                testTag = "voiceSettings.autoCapture"
+                switchModifier = Modifier.testTag("voiceSettings.autoCapture")
             ) { on -> scope.launch { container.prefs.setVoiceAssistantAutoCapture(on) } }
-            HorizontalDivider()
-            VoiceToggleRow(
+            SettingsDivider()
+            ToggleRow(
                 label = stringResource(R.string.voice_settings_confirm_saves),
                 subtitle = stringResource(R.string.voice_settings_confirm_saves_footer),
                 checked = prefs.confirmSaves,
                 icon = Icons.Outlined.VerifiedUser,
-                testTag = "voiceSettings.confirmSaves"
+                switchModifier = Modifier.testTag("voiceSettings.confirmSaves")
             ) { on -> scope.launch { container.prefs.setVoiceAssistantConfirmSaves(on) } }
-            HorizontalDivider()
-            VoiceToggleRow(
+            SettingsDivider()
+            ToggleRow(
                 label = stringResource(R.string.voice_settings_save_to_coach),
                 subtitle = stringResource(R.string.voice_settings_save_to_coach_footer),
                 checked = prefs.saveToCoach,
                 icon = Icons.Outlined.Forum,
-                testTag = "voiceSettings.saveToCoach"
+                switchModifier = Modifier.testTag("voiceSettings.saveToCoach")
             ) { on -> scope.launch { container.prefs.setVoiceAssistantSaveToCoach(on) } }
         }
 
         if (entitlement.isEntitled || prefs.choice == VoiceProviderChoice.HOSTED) {
-            SectionCard(target = SettingsTarget.MINUTES) {
+            val footer = if (entitlement.trialEndsAt != null) {
+                stringResource(R.string.hosted_trial_limits,
+                    if (entitlement.plan == com.apoorvdarshan.calorietracker.services.hosted.HostedPlan.PLUS) 2 else 5)
+            } else {
+                stringResource(R.string.voice_settings_minutes_footer)
+            }
+            SectionCard(target = SettingsTarget.MINUTES, footer = footer) {
                 SettingRow(
                     stringResource(R.string.voice_settings_minutes_left),
                     voiceQuota?.let { minutesLeftLabel(it) } ?: stringResource(R.string.voice_settings_minutes_unknown),
                     icon = Icons.Outlined.Timer
                 ) { container.hostedUi.show(if (entitlement.isEntitled) HostedPrompt.Credits else HostedPrompt.Paywall) }
             }
-            VoiceFooter(if (entitlement.trialEndsAt != null)
-                stringResource(R.string.hosted_trial_limits,
-                    if (entitlement.plan == com.apoorvdarshan.calorietracker.services.hosted.HostedPlan.PLUS) 2 else 5)
-                else stringResource(R.string.voice_settings_minutes_footer))
         }
 
-        SectionCard(title = stringResource(R.string.voice_settings_open_title), target = SettingsTarget.LAUNCH) {
+        SectionCard(
+            title = stringResource(R.string.voice_settings_open_title), target = SettingsTarget.LAUNCH,
+            footer = stringResource(R.string.voice_settings_privacy_footer)
+        ) {
             Text(
                 stringResource(R.string.voice_settings_open_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                fontSize = 15.sp,
+                lineHeight = 20.sp,
+                color = settingsGrey,
+                modifier = Modifier.padding(horizontal = AppLayout.CardPadding, vertical = 10.dp)
             )
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                HorizontalDivider()
+                SettingsDivider()
                 SettingRow(stringResource(R.string.voice_settings_add_tile), "", icon = Icons.Outlined.GraphicEq) {
                     runCatching {
                         context.getSystemService(StatusBarManager::class.java)?.requestAddTileService(
@@ -324,7 +334,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
             }
             val widgets = remember(context) { AppWidgetManager.getInstance(context) }
             if (widgets?.isRequestPinAppWidgetSupported == true) {
-                HorizontalDivider()
+                SettingsDivider()
                 SettingRow(stringResource(R.string.voice_settings_add_widget), "", icon = Icons.AutoMirrored.Outlined.AddToHomeScreen) {
                     runCatching {
                         widgets.requestPinAppWidget(ComponentName(context, VoiceAssistantWidgetReceiver::class.java), null, null)
@@ -332,9 +342,7 @@ internal fun VoiceAssistantSettings(container: AppContainer, onOpenAiProviders: 
                 }
             }
         }
-        VoiceFooter(stringResource(R.string.voice_settings_privacy_footer))
     }
-
 }
 
 @Composable
@@ -346,36 +354,69 @@ private fun QwenWorkspaceFields(
 ) {
     var workspace by remember(savedWorkspace) { mutableStateOf(savedWorkspace) }
     var key by remember { mutableStateOf("") }
-    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.voice_qwen_workspace_help), style = MaterialTheme.typography.bodySmall)
-        OutlinedTextField(
-            workspace, { workspace = it }, Modifier.fillMaxWidth(), singleLine = true,
-            label = { Text(stringResource(R.string.voice_qwen_workspace)) },
-            isError = workspace.isNotBlank() && !QwenRealtimeWire.isValidWorkspace(workspace)
-        )
-        OutlinedTextField(
-            key, { key = it }, Modifier.fillMaxWidth(), singleLine = true,
-            label = { Text(stringResource(R.string.voice_qwen_workspace_key)) },
-            visualTransformation = PasswordVisualTransformation()
-        )
-        if (hasSavedKey) Text(stringResource(R.string.voice_qwen_workspace_key_saved))
-        Row {
-            TextButton(
+    Text(
+        stringResource(R.string.voice_qwen_workspace_help),
+        Modifier.padding(horizontal = AppLayout.CardPadding).padding(top = 12.dp),
+        fontSize = 13.sp, lineHeight = 18.sp, color = settingsGrey
+    )
+    QwenField(stringResource(R.string.voice_qwen_workspace), Icons.Outlined.Badge, workspace,
+        invalid = workspace.isNotBlank() && !QwenRealtimeWire.isValidWorkspace(workspace)) { workspace = it }
+    QwenField(stringResource(R.string.voice_qwen_workspace_key), Icons.Outlined.Key, key, secret = true) { key = it }
+    Column(
+        Modifier.padding(horizontal = AppLayout.CardPadding).padding(bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        if (hasSavedKey) AppStatusTag(stringResource(R.string.voice_qwen_workspace_key_saved), icon = Icons.Filled.CheckCircle)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SettingsPillButton(
+                stringResource(R.string.voice_qwen_workspace_save),
                 onClick = { onSave(workspace, key); key = "" },
                 enabled = QwenRealtimeWire.isValidWorkspace(workspace) &&
                     (key.isNotBlank() || (hasSavedKey && workspace.trim() == savedWorkspace))
-            ) { Text(stringResource(R.string.voice_qwen_workspace_save)) }
+            )
             if (hasSavedKey || savedWorkspace.isNotBlank()) {
-                TextButton(onClick = { key = ""; onClear() }) { Text(stringResource(R.string.voice_qwen_workspace_clear)) }
+                SettingsPillButton(
+                    stringResource(R.string.voice_qwen_workspace_clear),
+                    onClick = { key = ""; onClear() },
+                    color = MaterialTheme.colorScheme.error
+                )
             }
         }
     }
 }
 
+/** An [invalid] value gets a red outline, and TalkBack the same words as on Material's own fields. */
+@SuppressLint("PrivateResource")
+@Composable
+private fun QwenField(
+    label: String,
+    icon: ImageVector,
+    value: String,
+    invalid: Boolean = false,
+    secret: Boolean = false,
+    onChange: (String) -> Unit
+) = SettingsFieldRow(label, icon) {
+    val invalidInput = stringResource(androidx.compose.ui.R.string.default_error_message)
+    FudGlassTextField(
+        value, onChange,
+        Modifier
+            .fillMaxWidth()
+            .semantics {
+                contentDescription = label
+                if (invalid) error(invalidInput)
+            }
+            .then(
+                if (invalid) Modifier.border(1.5.dp, MaterialTheme.colorScheme.error, RoundedCornerShape(AppLayout.FieldCorner))
+                else Modifier
+            ),
+        visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None
+    )
+}
+
 @Composable
 private fun AccessRow(access: VoiceAccess, onAddKey: () -> Unit, onSeePlans: () -> Unit) {
     val (text, action, icon) = when (access) {
-        is VoiceAccess.Ready -> Triple(stringResource(R.string.voice_settings_using, providerName(access.provider)), null, Icons.Filled.Check)
+        is VoiceAccess.Ready -> Triple(stringResource(R.string.voice_settings_using, providerName(access.provider)), null, Icons.Filled.CheckCircle)
         is VoiceAccess.MissingKey -> Triple(
             stringResource(R.string.voice_settings_add_key, providerName(access.provider)),
             onAddKey,
@@ -387,24 +428,12 @@ private fun AccessRow(access: VoiceAccess, onAddKey: () -> Unit, onSeePlans: () 
         VoiceAccess.NeedsSubscription -> Triple(stringResource(R.string.voice_settings_needs_plan), onSeePlans, Icons.Outlined.WorkspacePremium)
         VoiceAccess.NeedsSetup -> Triple(stringResource(R.string.voice_settings_needs_setup), onAddKey, Icons.Outlined.Key)
     }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .then(if (action != null) Modifier.clickable(onClick = action) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-            .testTag("voiceSettings.access"),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(icon, contentDescription = null, tint = AppColors.Calorie, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(14.dp))
-        Text(
-            text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (action != null) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
-            fontWeight = if (action != null) FontWeight.SemiBold else FontWeight.Normal,
-            modifier = Modifier.weight(1f)
-        )
-    }
+    SettingRow(
+        text, "", icon,
+        color = if (access is VoiceAccess.Ready) AppMeaning.Food else AppMeaning.Warning,
+        modifier = Modifier.testTag("voiceSettings.access"),
+        onClick = action
+    )
 }
 
 /** A physical button with a stop action during both setup and playback. */
@@ -415,20 +444,22 @@ internal fun VoicePreviewControls(
     assistantActive: Boolean,
     onToggle: () -> Unit
 ) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 12.dp)) {
-        TextButton(
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = AppLayout.CardPadding).padding(top = 6.dp, bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        AppSecondaryButton(
+            stringResource(if (state.active) R.string.voice_preview_stop else R.string.voice_preview_start),
             onClick = onToggle,
             enabled = state.active || (available && !assistantActive),
+            icon = if (state.active) Icons.Filled.Stop else Icons.Filled.PlayArrow,
             modifier = Modifier.testTag("voiceSettings.preview")
-        ) {
-            Icon(if (state.active) Icons.Outlined.Stop else Icons.Outlined.PlayArrow, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(if (state.active) R.string.voice_preview_stop else R.string.voice_preview_start))
-        }
+        )
         if (state.phase == VoicePreviewPhase.PREPARING) {
             Text(
                 stringResource(R.string.voice_preview_preparing),
-                style = MaterialTheme.typography.bodySmall,
+                fontSize = 15.sp,
+                lineHeight = 20.sp,
                 modifier = Modifier.testTag("voiceSettings.previewPreparing").semantics { liveRegion = LiveRegionMode.Polite }
             )
         }
@@ -438,52 +469,14 @@ internal fun VoicePreviewControls(
             else -> null
         }
         if (error != null) {
-            Text(
+            SettingsNotice(
                 stringResource(error),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.testTag("voiceSettings.previewError").semantics { liveRegion = LiveRegionMode.Polite }
+                Modifier.testTag("voiceSettings.previewError").semantics { liveRegion = LiveRegionMode.Polite },
+                MaterialTheme.colorScheme.error
             )
         }
-        Text(
-            stringResource(R.string.voice_preview_usage),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Text(stringResource(R.string.voice_preview_usage), fontSize = 13.sp, lineHeight = 18.sp, color = settingsGrey)
     }
-}
-
-@Composable
-private fun VoiceToggleRow(
-    label: String,
-    subtitle: String,
-    checked: Boolean,
-    icon: ImageVector,
-    testTag: String,
-    onChange: (Boolean) -> Unit
-) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FudIconBubble(icon = icon, size = 22.dp, iconSize = 14.dp)
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        GlassSwitch(checked = checked, onCheckedChange = onChange, modifier = Modifier.testTag(testTag))
-    }
-}
-
-@Composable
-private fun VoiceFooter(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-        modifier = Modifier.padding(horizontal = 8.dp)
-    )
 }
 
 @Composable

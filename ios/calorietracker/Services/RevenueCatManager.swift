@@ -20,26 +20,9 @@ final class RevenueCatManager: NSObject {
     private(set) var isLoadingOfferings = false
     private(set) var offerings: Offerings?
     private(set) var lastError: String?
-    private(set) var trialEligibility: [String: IntroEligibility] = [:]
     private(set) var trialEndsAt: Date?
     /// When a monthly Plus plan whose renewal was turned off runs out; nil otherwise.
     private(set) var endingMonthlyPlanExpiry: Date?
-
-    func hasThreeDayTrial(_ package: Package) -> Bool {
-        let product = package.storeProduct
-        guard HostedBillingPeriod(package: package) == .yearly,
-              let offer = product.introductoryDiscount,
-              offer.paymentMode == .freeTrial,
-              offer.subscriptionPeriod.unit == .day,
-              offer.subscriptionPeriod.value * offer.numberOfPeriods == 3 else { return false }
-        return trialEligibility[product.productIdentifier]?.status == .eligible
-    }
-
-    var hasEligibleYearlyTrial: Bool {
-        offeredPlans.contains { plan in
-            offerings?.offering(identifier: plan.rawValue)?.availablePackages.contains(where: hasThreeDayTrial) == true
-        }
-    }
 
     /// The plans on sale to this user: Plus, and Pro only for someone who has it.
     /// Pro is no longer sold, so a Pro package alone is nothing anyone else can buy.
@@ -105,10 +88,7 @@ final class RevenueCatManager: NSObject {
         isLoadingOfferings = true
         defer { isLoadingOfferings = false }
         do {
-            trialEligibility = [:]
             offerings = try await Purchases.shared.offerings()
-            let ids = [HostedAIConstants.plusYearlyProductID, HostedAIConstants.proYearlyProductID]
-            trialEligibility = await Purchases.shared.checkTrialOrIntroDiscountEligibility(productIdentifiers: ids)
         } catch {
             lastError = error.localizedDescription
         }

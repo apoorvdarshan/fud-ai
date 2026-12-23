@@ -70,13 +70,6 @@ fun isPlanOffered(plan: HostedPlan, activePlan: HostedPlan): Boolean =
 
 data class PlanOption(val plan: HostedPlan, val period: BillingPeriod, val pkg: Package) {
     val product: StoreProduct get() = pkg.product
-    // Play only returns eligible acquisition offers. Match the exact default
-    // option the SDK will purchase, not an arbitrary offer on the product.
-    val hasThreeDayTrial: Boolean get() {
-        val free = product.defaultOption?.freePhase ?: return false
-        return period == BillingPeriod.YEARLY && free.billingPeriod.unit == Period.Unit.DAY &&
-            free.billingPeriod.value * (free.billingCycleCount ?: 1) == 3
-    }
 }
 
 /** Purchasable plans and credit packs, resolved from the `plus` / `pro` offerings. */
@@ -220,9 +213,6 @@ class BillingManager(
 
     val hasPurchasablePlans: Boolean
         get() = offeredCatalog?.hasPurchasablePlans == true
-
-    val hasEligibleYearlyTrial: Boolean
-        get() = offeredCatalog?.plans?.any { it.hasThreeDayTrial } == true
 
     suspend fun purchasePlan(activity: Activity, option: PlanOption): PurchaseOutcome = guarded {
         val current = _entitlement.value

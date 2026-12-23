@@ -58,9 +58,9 @@ enum SettingsHelp: CaseIterable {
         case .waterReminder:
             String(localized: "Reminds you to drink water once a day, or every few hours between the times you choose.", table: Self.table)
         case .photoModels:
-            String(localized: "The AI model that reads your food photos and nutrition labels. The backup is used when the primary one fails.", table: Self.table)
+            String(localized: "The AI model that reads your food photos and nutrition labels. When it fails or hits its limit, your backups are tried in order.", table: Self.table)
         case .textModels:
-            String(localized: "The AI model for typed food, Coach, voice transcripts and Adaptive Goals. The backup is used when the primary one fails.", table: Self.table)
+            String(localized: "The AI model for typed food, Coach, voice transcripts and Adaptive Goals. Use the same models as for photos, or choose others.", table: Self.table)
         case .requestTimeout:
             String(localized: "How long to wait for Ollama or your own server before giving up, from 30 to 600 seconds. Raise it if a slow server often fails.", table: Self.table)
         case .geminiTimeout:

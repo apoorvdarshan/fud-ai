@@ -96,7 +96,7 @@ enough to add photo routes for MiniMax M3.1 Flash, Qwen 3.8 Flash or GLM 5.3 Fla
 
 ## Before merging or deploying
 
-1. Verify both apps' saved primary and fallback choices and user-entered router IDs.
+1. Verify both apps' saved primary and backup choices and user-entered router IDs.
 2. With approved synthetic inputs, check photos, labels, structured food JSON,
    multiple Coach tool rounds, fixed/automatic dictation and Live Voice
    interruption/camera/reconnect. Documentation and fixture tests don't prove

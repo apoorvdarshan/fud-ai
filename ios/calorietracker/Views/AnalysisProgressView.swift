@@ -30,6 +30,13 @@ struct AnalysisProgressView: View {
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.center)
 
+            if state.stage == .fallback, let model = state.model, state.provider != nil {
+                Text(verbatim: model)
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(Color.primary.opacity(0.7))
+                    .multilineTextAlignment(.center)
+            }
+
             Text(elapsedLabel(elapsedSeconds))
                 .font(.system(.subheadline, design: .rounded))
                 // Secondary is below AA in the light theme; 80 % primary stays readable
@@ -79,11 +86,9 @@ struct AnalysisProgressView: View {
         case .validating:
             return String(localized: "Checking the nutrition data…")
         case .fallback:
-            if state.attempt > 1 {
-                return String(
-                    format: String(localized: "Trying the backup model (attempt %d)…"),
-                    state.attempt
-                )
+            // Naming it shows that something changed, every time the app moves on.
+            if let provider = state.provider {
+                return String(format: String(localized: "Trying %@…"), provider.displayName)
             }
             return String(localized: "Trying the backup model…")
         }

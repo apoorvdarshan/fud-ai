@@ -14,6 +14,10 @@ struct LocalModelSelectionSanitizationTests {
         defaults.set(true, forKey: "separateTextProviderEnabled")
         defaults.set(true, forKey: "aiFallbackEnabled")
         defaults.set(true, forKey: "textAIFallbackEnabled")
+        let groq = AIBackup(provider: AIProvider.groq.rawValue, model: "qwen/qwen3.8-27b")
+        for group in AIModelGroup.allCases {
+            AIProviderSettings.saveBackups([AIBackup(provider: AIProvider.gemma4Local.rawValue, model: "e2b"), groq], for: group, in: defaults)
+        }
 
         AIProviderSettings.replaceDeletedLocalGemmaSelections(defaults: defaults)
 
@@ -24,6 +28,7 @@ struct LocalModelSelectionSanitizationTests {
         #expect(!defaults.bool(forKey: "separateTextProviderEnabled"))
         #expect(!defaults.bool(forKey: "aiFallbackEnabled"))
         #expect(!defaults.bool(forKey: "textAIFallbackEnabled"))
+        for group in AIModelGroup.allCases { #expect(AIProviderSettings.savedBackups(group, in: defaults) == [groq]) }
     }
 
     @Test func deletingWhisperSanitizesPrimaryAndFallbackSelection() throws {

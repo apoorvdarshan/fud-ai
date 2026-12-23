@@ -26,6 +26,8 @@ struct ChatView: View {
     @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var isSending = false
     @State private var errorMessage: String?
+    /// What to offer under this one error.
+    @State private var limitHelp: (error: String, ways: AILimitHelp)?
     @State private var showHostedQuotaPaywall = false
     @State private var showHostedPaywall = false
     @State private var showHostedCredits = false
@@ -45,7 +47,8 @@ struct ChatView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 Group {
-                    if messages.isEmpty {
+                    // A first message that hit a limit was taken back, but its error is shown.
+                    if messages.isEmpty, errorMessage == nil || errorMessage != limitHelp?.error {
                         emptyState
                     } else {
                         messageList
@@ -142,6 +145,22 @@ struct ChatView: View {
 
     // MARK: - Sections
 
+    /// Under the message that the person's own AI ran out of its limit.
+    private func limitActions(_ help: AILimitHelp) -> some View {
+        FlashAdaptiveStack {
+            Button("Add a Backup", action: help.addBackup)
+                .accessibilityIdentifier("coach.limit.backup")
+            if let hosted = help.hosted {
+                Button("Let Fud AI Run the AI") {
+                    if hosted == .plans { showHostedPaywall = true }
+                    else { VoiceAssistantNavigator.shared.show(.settings, settingsSection: .aiAccess) }
+                }
+                .accessibilityIdentifier("coach.limit.hosted")
+            }
+        }
+        .buttonStyle(SettingsPillButtonStyle())
+    }
+
     private var emptyState: some View {
         ScrollView {
             VStack(spacing: AppLayout.sectionSpacing) {
@@ -198,7 +217,10 @@ struct ChatView: View {
                             Image(systemName: "exclamationmark.triangle.fill")
                                 .foregroundStyle(.red)
                                 .accessibilityHidden(true)
-                            Text(err)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(err)
+                                if let limitHelp, limitHelp.error == err { limitActions(limitHelp.ways) }
+                            }
                         }
                         .font(.system(.footnote, design: .rounded, weight: .medium))
                         .appCard(padding: 14)
@@ -575,10 +597,12 @@ struct ChatView: View {
             return
         }
 
-        chatStore.append(ChatMessage(role: .user, content: text, attachmentImageData: thumbnailData))
+        let question = ChatMessage(role: .user, content: text, attachmentImageData: thumbnailData)
+        chatStore.append(question)
         draft = ""
         attachedImage = nil
         errorMessage = nil
+        limitHelp = nil
         isSending = true
         let historyForCall = chatStore.contextMessages().dropLast()  // exclude the user msg we just appended
 
@@ -627,7 +651,17 @@ struct ChatView: View {
                         errorMessage = quotaError.errorDescription
                     }
                 } else {
-                    errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                    let help = await AILimitHelp.current(for: error, photos: image == nil ? 0 : 1)
+                    guard resetRevision == chatStore.resetRevision else { return }
+                    let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                    limitHelp = help.map { (message, $0) }
+                    errorMessage = message
+                    // They may leave to set something up, so the message waits in the text field.
+                    if help != nil, draft.isEmpty, attachedImage == nil {
+                        chatStore.remove(question.id)
+                        draft = typedText
+                        attachedImage = image
+                    }
                 }
             }
         }

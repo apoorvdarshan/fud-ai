@@ -101,6 +101,7 @@ struct calorietrackerApp: App {
         AIProviderSettings.migrateLegacyGeminiModelsIfNeeded()
         SpeechSettings.migrateMatchingPrimaryProviderIfNeeded()
         AIProviderSettings.migrateFallbackBaseURLsIfNeeded()
+        AIProviderSettings.moveBackupsToListsIfNeeded()
         VoiceAssistantSettings().removeRetiredOfflineVoicePreferences()
         Task.detached(priority: .utility) { RetiredOfflineVoiceFiles.cleanUp() }
         if CommandLine.arguments.contains("--reset-onboarding") {

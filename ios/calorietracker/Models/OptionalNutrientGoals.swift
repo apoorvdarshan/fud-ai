@@ -1,6 +1,6 @@
 import Foundation
 
-enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
+nonisolated enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
     case fiber
     case sugar
     case addedSugar
@@ -30,6 +30,18 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
     case taurine
     case betaine
     case hmb
+    case thiamin
+    case riboflavin
+    case niacin
+    case pantothenicAcid
+    case vitaminB6
+    case biotin
+    case choline
+    case phosphorus
+    case selenium
+    case copper
+    case manganese
+    case iodine
 
     var id: String { rawValue }
 
@@ -64,6 +76,18 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .vitaminK: "vitamin_k"
         case .folate: "folate"
         case .omega3: "omega_3"
+        case .thiamin: "thiamin"
+        case .riboflavin: "riboflavin"
+        case .niacin: "niacin"
+        case .pantothenicAcid: "pantothenic_acid"
+        case .vitaminB6: "vitamin_b6"
+        case .biotin: "biotin"
+        case .choline: "choline"
+        case .phosphorus: "phosphorus"
+        case .selenium: "selenium"
+        case .copper: "copper"
+        case .manganese: "manganese"
+        case .iodine: "iodine"
         }
     }
 
@@ -98,11 +122,23 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case "vitamin_k": self = .vitaminK
         case "folate": self = .folate
         case "omega_3": self = .omega3
+        case "thiamin": self = .thiamin
+        case "riboflavin": self = .riboflavin
+        case "niacin": self = .niacin
+        case "pantothenic_acid": self = .pantothenicAcid
+        case "vitamin_b6": self = .vitaminB6
+        case "biotin": self = .biotin
+        case "choline": self = .choline
+        case "phosphorus": self = .phosphorus
+        case "selenium": self = .selenium
+        case "copper": self = .copper
+        case "manganese": self = .manganese
+        case "iodine": self = .iodine
         default: return nil
         }
     }
 
-    var displayName: String {
+    @MainActor var displayName: String {
         switch self {
         case .fiber: LocalizedDisplayText.text("Fiber", polish: "Błonnik")
         case .sugar: LocalizedDisplayText.text("Sugar", polish: "Cukier")
@@ -133,10 +169,22 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .vitaminK: LocalizedDisplayText.text("Vitamin K", polish: "Witamina K")
         case .folate: LocalizedDisplayText.text("Folate", polish: "Foliany")
         case .omega3: LocalizedDisplayText.text("Omega-3", polish: "Omega-3")
+        case .thiamin: LocalizedDisplayText.text("Vitamin B1")
+        case .riboflavin: LocalizedDisplayText.text("Vitamin B2")
+        case .niacin: LocalizedDisplayText.text("Vitamin B3")
+        case .pantothenicAcid: LocalizedDisplayText.text("Vitamin B5")
+        case .vitaminB6: LocalizedDisplayText.text("Vitamin B6")
+        case .biotin: LocalizedDisplayText.text("Biotin")
+        case .choline: LocalizedDisplayText.text("Choline")
+        case .phosphorus: LocalizedDisplayText.text("Phosphorus")
+        case .selenium: LocalizedDisplayText.text("Selenium")
+        case .copper: LocalizedDisplayText.text("Copper")
+        case .manganese: LocalizedDisplayText.text("Manganese")
+        case .iodine: LocalizedDisplayText.text("Iodine")
         }
     }
 
-    var shortDisplayName: String {
+    @MainActor var shortDisplayName: String {
         switch self {
         case .saturatedFat: LocalizedDisplayText.text("Sat Fat", polish: "Nasyc.")
         case .transFat: LocalizedDisplayText.text("Trans", polish: "Trans")
@@ -148,14 +196,22 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .vitaminE: LocalizedDisplayText.text("Vit E", polish: "Wit. E")
         case .vitaminK: LocalizedDisplayText.text("Vit K", polish: "Wit. K")
         case .omega3: LocalizedDisplayText.text("Omega", polish: "Omega")
+        case .thiamin: "B1"
+        case .riboflavin: "B2"
+        case .niacin: "B3"
+        case .pantothenicAcid: "B5"
+        case .vitaminB6: "B6"
         case .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb: displayName
         default: displayName
         }
     }
 
-    var localizedGoalStyle: String {
+    @MainActor var localizedGoalStyle: String {
         switch self {
-        case .fiber, .potassium, .calcium, .iron, .magnesium, .zinc, .vitaminA, .vitaminC, .vitaminD, .vitaminB12, .vitaminE, .vitaminK, .folate, .omega3, .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
+        case .fiber, .potassium, .calcium, .iron, .magnesium, .zinc, .vitaminA, .vitaminC, .vitaminD, .vitaminB12, .vitaminE, .vitaminK, .folate, .omega3,
+             .thiamin, .riboflavin, .niacin, .pantothenicAcid, .vitaminB6, .biotin,
+             .choline, .phosphorus, .selenium, .copper, .manganese, .iodine,
+             .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
             LocalizedDisplayText.text("Target", polish: "Cel")
         case .sugar, .addedSugar, .saturatedFat, .cholesterol, .caffeine, .sodium, .transFat:
             LocalizedDisplayText.text("Limit", polish: "Limit")
@@ -186,6 +242,14 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .vitaminK: "k.circle.fill"
         case .folate: "leaf.fill"
         case .omega3: "drop.fill"
+        case .thiamin, .riboflavin, .niacin, .pantothenicAcid, .vitaminB6: "b.circle.fill"
+        case .biotin: "comb.fill"
+        case .choline: "brain.fill"
+        case .phosphorus: "p.circle.fill"
+        case .selenium: "s.circle.fill"
+        case .copper: "c.square.fill"
+        case .manganese: "m.circle.fill"
+        case .iodine: "i.circle.fill"
         }
     }
 
@@ -196,11 +260,24 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
 
     var unit: String {
         switch self {
-        case .cholesterol, .caffeine, .sodium, .potassium, .calcium, .iron, .magnesium, .zinc, .vitaminC, .vitaminE: "mg"
-        case .vitaminA, .vitaminD, .vitaminB12, .vitaminK, .folate: "mcg"
+        case .cholesterol, .caffeine, .sodium, .potassium, .calcium, .iron, .magnesium, .zinc, .vitaminC, .vitaminE,
+             .thiamin, .riboflavin, .niacin, .pantothenicAcid, .vitaminB6, .choline, .phosphorus, .copper, .manganese: "mg"
+        case .vitaminA, .vitaminD, .vitaminB12, .vitaminK, .folate, .biotin, .selenium, .iodine: "mcg"
         default: "g"
         }
     }
+
+    /// Goals are saved as whole numbers. These need tenths, so theirs are saved times 10. That
+    /// goes for `defaultGoal`, `range`, `step` and `generalAdultUpperLimit` too.
+    var goalScale: Int {
+        switch self {
+        case .thiamin, .riboflavin, .vitaminB6, .copper, .manganese: 10
+        default: 1
+        }
+    }
+
+    /// Whether the AI sets this goal when it works out the plan.
+    var hasAIGoal: Bool { FoodNutrient(rawValue: rawValue)?.isMapped != true }
 
     var defaultGoal: Int {
         switch self {
@@ -226,6 +303,18 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .folate: 400
         case .omega3: 2
         case .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb: 0
+        case .thiamin: 12
+        case .riboflavin: 13
+        case .niacin: 16
+        case .pantothenicAcid: 5
+        case .vitaminB6: 17
+        case .biotin: 30
+        case .choline: 550
+        case .phosphorus: 1_250
+        case .selenium: 55
+        case .copper: 9
+        case .manganese: 23
+        case .iodine: 150
         }
     }
 
@@ -253,16 +342,29 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .folate: 100...1_000
         case .omega3: 0...10
         case .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb: 0...50
+        case .thiamin: 5...100
+        case .riboflavin: 5...100
+        case .niacin: 5...50
+        case .pantothenicAcid: 1...30
+        case .vitaminB6: 5...250
+        case .biotin: 10...300
+        case .choline: 100...2_000
+        case .phosphorus: 300...3_000
+        case .selenium: 20...400
+        case .copper: 2...100
+        case .manganese: 5...110
+        case .iodine: 50...1_000
         }
     }
 
     var step: Int {
         switch self {
-        case .sodium, .potassium, .calcium, .vitaminA, .folate: 50
+        case .sodium, .potassium, .calcium, .vitaminA, .folate, .choline, .phosphorus: 50
         case .magnesium: 25
-        case .vitaminC, .vitaminK: 10
+        case .vitaminC, .vitaminK, .iodine: 10
         case .cholesterol: 50
         case .caffeine: 25
+        case .thiamin, .riboflavin, .niacin, .pantothenicAcid, .vitaminB6, .copper, .manganese: 1
         case .iron, .zinc, .vitaminD, .vitaminB12, .vitaminE, .transFat, .omega3, .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb: 1
         default: 5
         }
@@ -270,7 +372,10 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
 
     var goalStyle: String {
         switch self {
-        case .fiber, .potassium, .calcium, .iron, .magnesium, .zinc, .vitaminA, .vitaminC, .vitaminD, .vitaminB12, .vitaminE, .vitaminK, .folate, .omega3, .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
+        case .fiber, .potassium, .calcium, .iron, .magnesium, .zinc, .vitaminA, .vitaminC, .vitaminD, .vitaminB12, .vitaminE, .vitaminK, .folate, .omega3,
+             .thiamin, .riboflavin, .niacin, .pantothenicAcid, .vitaminB6, .biotin,
+             .choline, .phosphorus, .selenium, .copper, .manganese, .iodine,
+             .creatine, .betaAlanine, .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
             "target"
         case .sugar, .addedSugar, .saturatedFat, .cholesterol, .caffeine, .sodium, .transFat:
             "limit"
@@ -290,6 +395,13 @@ enum OptionalNutrient: String, CaseIterable, Identifiable, Codable {
         case .vitaminD: 100
         case .vitaminE: 1_000
         case .folate: 1_000
+        case .vitaminB6: 1_000
+        case .choline: 3_500
+        case .phosphorus: 4_000
+        case .selenium: 400
+        case .copper: 100
+        case .manganese: 110
+        case .iodine: 1_100
         default: nil
         }
     }
@@ -309,7 +421,7 @@ struct OptionalNutrientGoals: Codable, Equatable {
     private var custom: Set<String>?
 
     private var overrides: Set<String> {
-        custom ?? Set(OptionalNutrient.allCases.filter { goal(for: $0) != $0.defaultGoal }.map(\.rawValue))
+        custom ?? Set(OptionalNutrient.allCases.filter { savedGoal(for: $0) != $0.defaultGoal }.map(\.rawValue))
     }
 
     func applying(_ suggestion: Self) -> Self {
@@ -348,7 +460,13 @@ struct OptionalNutrientGoals: Codable, Equatable {
         (try? JSONEncoder().encode(mergedWithDefaults())) ?? Data()
     }
 
-    func goal(for nutrient: OptionalNutrient) -> Int {
+    /// The goal in the nutrient's unit, such as 1.2 mg.
+    func goal(for nutrient: OptionalNutrient) -> Double {
+        Double(savedGoal(for: nutrient)) / Double(nutrient.goalScale)
+    }
+
+    /// The whole number that is saved: the goal times `goalScale`.
+    func savedGoal(for nutrient: OptionalNutrient) -> Int {
         values[nutrient.rawValue] ?? nutrient.defaultGoal
     }
 

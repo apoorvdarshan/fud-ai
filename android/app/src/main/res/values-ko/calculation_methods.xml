@@ -27,7 +27,7 @@
     <string name="calc_activity_factors" formatted="false">좌식: 1.2 · 가벼움: 1.375 · 보통: 1.465 · 활동적: 1.55 · 매우 활동적: 1.725 · 극도로 활동적: 1.9</string>
     <string name="calc_sec_target" formatted="false">목표를 위한 칼로리 목표</string>
     <string name="calc_target_name" formatted="false">목표와 속도</string>
-    <string name="calc_target_body" formatted="false">주간 속도를 하루 칼로리 차이로 바꿔, 감량할 때는 유지 칼로리보다 적게, 증량할 때는 많게 잡습니다. 계산된 목표는 800~6,000 kcal 안에서 정해지므로 선택한 속도보다 느리게 진행될 수 있습니다. AI가 수치를 다듬을 수 있지만, 앞뒤가 맞지 않거나 공식에서 너무 벗어난 답은 휴대폰이 받아들이지 않습니다.</string>
+    <string name="calc_target_body" formatted="false">주간 속도를 하루 칼로리 차이로 바꿔, 감량할 때는 유지 칼로리보다 적게, 증량할 때는 많게 잡습니다. 계산된 목표는 800~6,000 kcal 안에서 정해지므로 선택한 속도보다 느리게 진행될 수 있습니다. AI가 수치를 다듬을 수 있지만 조금만 바뀝니다. 휴대폰이 내 기록, ‘에너지 소모’ 또는 공식에 가깝게 유지하고, 앞뒤가 맞지 않는 답은 받아들이지 않습니다.</string>
     <string name="calc_target_formula" formatted="false">하루 칼로리 차이 = 주간 속도(kg) × 7,700 ÷ 7\n1 kg ≈ 7,700 kcal · 1 lb ≈ 3,500 kcal</string>
     <string name="calc_forecast_name" formatted="false">체중 예측</string>
     <string name="calc_forecast_body" formatted="false">내일부터 칼로리 목표대로 먹으면 언제 목표 체중에 도달할 수 있는지, 그리고 최근 속도가 이어지면 어떻게 되는지 보여 줍니다. 최근 3주 안에 식사를 빠짐없이 기록한 날 7일과 체중 기록 2회가 필요합니다. 몸이 가벼워지면 필요한 에너지가 줄고 무거워지면 늘기 때문에, 시간이 지날수록 변화가 느려집니다. 날짜 범위는 예측이 얼마나 불확실한지를 나타냅니다.</string>

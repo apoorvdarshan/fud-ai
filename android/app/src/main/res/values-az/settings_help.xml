@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Ana Səhifəyə və + menyusuna oruc taymeri əlavə edir. Oruc zamanı qida qeyd etmək olmur. Söndürmək davam edən orucu bitirir, əvvəlkiləri saxlayır.</string>
     <string name="settings_help_notifications">Xatırlatmaların əsas açarı. Onu yandır, sonra aşağıdan istədiklərini seç.</string>
     <string name="settings_help_water_reminder">Gündə bir dəfə və ya seçdiyin saatlar arasında bir neçə saatdan bir su içməyi xatırladır.</string>
-    <string name="settings_help_photo_models">Yemək fotolarını və qida etiketlərini oxuyan süni intellekt modeli. Əsas model işləməyəndə ehtiyat istifadə olunur.</string>
-    <string name="settings_help_text_models">Yazılan qidalar, Məşqçi, səs transkriptləri və adaptiv hədəflər üçün süni intellekt modeli. Əsas model işləməyəndə ehtiyat istifadə olunur.</string>
+    <string name="settings_help_photo_models">Yemək fotolarını və qida etiketlərini oxuyan süni intellekt modeli. O işləməyəndə və ya limiti bitəndə ehtiyat modelləriniz ardıcıl sınanır.</string>
+    <string name="settings_help_text_models">Yazılan qidalar, Məşqçi, səs transkriptləri və adaptiv hədəflər üçün süni intellekt modeli. Fotolardakı modellərdən istifadə edin və ya başqalarını seçin.</string>
     <string name="settings_help_request_timeout">Ollama və ya öz serverini gözləmə müddəti, 30-dan 600 saniyəyə qədər. Yavaş server tez-tez uğursuz olursa, artır.</string>
     <string name="settings_help_gemini_timeout">Öz açarından istifadə edəndə Gemini-ni gözləmə müddəti. Böyük fotolar tez-tez uğursuz olursa, artır.</string>
     <string name="settings_help_max_tokens">Süni intellektin yaza biləcəyi ən uzun cavab. Cavablar yarımçıq kəsilirsə, artır. Öz açarınla daha uzun cavablar daha baha başa gələ bilər.</string>

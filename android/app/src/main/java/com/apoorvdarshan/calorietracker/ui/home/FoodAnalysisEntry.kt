@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.ui.home
 
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
+import com.apoorvdarshan.calorietracker.models.SupplementalNutrients
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import java.time.Instant
@@ -50,7 +51,7 @@ internal fun FoodAnalysis.toFoodEntry(
         polyunsaturatedFat = s(analysis.polyunsaturatedFat),
         cholesterol = s(analysis.cholesterol),
         caffeine = s(analysis.caffeine),
-        supplementalNutrients = analysis.supplementalNutrients.mapValues { (_, value) -> s(value) ?: 0.0 },
+        supplementalNutrients = SupplementalNutrients.scaled(analysis.supplementalNutrients, scale),
         sodium = s(analysis.sodium),
         potassium = s(analysis.potassium),
         transFat = s(analysis.transFat),

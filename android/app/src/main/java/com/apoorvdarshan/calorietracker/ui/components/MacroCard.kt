@@ -40,6 +40,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
+import com.apoorvdarshan.calorietracker.models.NutrientAmount
 import com.apoorvdarshan.calorietracker.ui.navigation.LocalLaunchFillEpoch
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
@@ -138,6 +140,7 @@ fun MacroLoadingBar(
     color: Color = AppColors.Calorie,
     /** Across both columns, with twice the segments. */
     wide: Boolean = false,
+    amountText: (Double) -> String = ::homeNumber,
 ) {
     val progress = if (goal > 0) (current / goal).toFloat().coerceIn(0f, 1f) else 0f
     val fill = rememberLaunchFill(progress)
@@ -146,10 +149,10 @@ fun MacroLoadingBar(
         goal <= 0 -> stringResource(R.string.home_macro_no_goal)
         current == goal -> stringResource(R.string.home_macro_goal_reached)
         current < goal -> stringResource(
-            R.string.home_macro_left_format, valueWithUnit(homeNumber(goal - current), unit),
+            R.string.home_macro_left_format, valueWithUnit(amountText(goal - current), unit),
         )
         else -> stringResource(
-            R.string.home_macro_over_format, valueWithUnit(homeNumber(current - goal), unit),
+            R.string.home_macro_over_format, valueWithUnit(amountText(current - goal), unit),
         )
     }
     Column(
@@ -168,7 +171,7 @@ fun MacroLoadingBar(
                 )
                 Spacer(Modifier.width(5.dp))
                 Text(
-                    homeNumber(current), fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
+                    amountText(current), fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface, maxLines = 1, modifier = Modifier.alignByBaseline()
                 )
             }
@@ -189,6 +192,10 @@ fun MacroLoadingBar(
         )
     }
 }
+
+/** An amount of this nutrient the way lists and cards show it: small ones need two decimals. */
+internal fun FoodNutrient.amountText(value: Double): String =
+    if (isTrace) NutrientAmount.text(value) else homeNumber(value)
 
 /** "1,750", "12.5" or "3,427.2". */
 internal fun homeNumber(value: Double): String =

@@ -42,11 +42,11 @@ struct ProgressFoodRangeStats {
             buckets[day, default: []].append(entry)
         }
 
-        let nutrients = HomeTopNutrient.allCases.filter { $0 != .protein && $0 != .carbs && $0 != .fat }
         var dailyCalories: [(date: Date, calories: Int)] = []
         var totalP = 0.0, totalC = 0.0, totalF = 0.0
         var loggedDays = 0
-        var nutrientTotals = Dictionary(uniqueKeysWithValues: nutrients.map { ($0, 0.0) })
+        // A nutrient that no food has is missing here: nobody knows it, which isn't none.
+        var nutrientTotals: [FoodNutrient: Double] = [:]
 
         for day in buckets.keys.sorted() {
             let dayEntries = buckets[day] ?? []
@@ -62,24 +62,26 @@ struct ProgressFoodRangeStats {
             totalF += dayEntries.reduce(0) { $0 + $1.fat }
             loggedDays += 1
 
-            for nutrient in nutrients {
-                nutrientTotals[nutrient, default: 0] += nutrient.total(in: dayEntries)
+            for nutrient in FoodNutrient.allCases {
+                if let total = nutrient.total(in: dayEntries) { nutrientTotals[nutrient, default: 0] += total }
             }
         }
 
         let divisor = Double(max(loggedDays, 1))
         let nutrientItems: [NutrientAverageItem] = loggedDays == 0
             ? []
-            : nutrients.compactMap { nutrient in
-                let average = (nutrientTotals[nutrient] ?? 0) / divisor
-                let goal = Int(nutrient.goal(for: profile, optionalGoals: optionalGoals).rounded())
+            : FoodNutrient.allCases.compactMap { nutrient in
+                guard let optionalNutrient = nutrient.optionalNutrient, let total = nutrientTotals[nutrient] else { return nil }
+                let average = total / divisor
+                let goal = optionalGoals.goal(for: optionalNutrient)
                 if average < 0.05 && goal == 0 { return nil }
                 return NutrientAverageItem(
                     id: nutrient.rawValue,
-                    label: nutrient.optionalNutrient?.displayName ?? nutrient.displayName,
+                    label: nutrient.displayName,
                     current: average,
                     goal: goal,
-                    unit: nutrient.unit
+                    unit: nutrient.unit,
+                    isPrecise: nutrient.isMapped
                 )
             }
 
@@ -131,9 +133,9 @@ struct MacroAveragesSection: View {
         VStack(alignment: .leading, spacing: 12) {
             AppCardHeader(title: String(localized: "Macro Averages"))
 
-            MacroProgressRow(label: "Protein", current: avgProtein, goal: proteinGoal)
-            MacroProgressRow(label: "Carbs", current: avgCarbs, goal: carbsGoal)
-            MacroProgressRow(label: "Fat", current: avgFat, goal: fatGoal)
+            MacroProgressRow(label: "Protein", current: avgProtein, goal: Double(proteinGoal))
+            MacroProgressRow(label: "Carbs", current: avgCarbs, goal: Double(carbsGoal))
+            MacroProgressRow(label: "Fat", current: avgFat, goal: Double(fatGoal))
         }
         .appCard()
     }
@@ -143,8 +145,9 @@ struct NutrientAverageItem: Identifiable {
     let id: String
     let label: String
     let current: Double
-    let goal: Int
+    let goal: Double
     let unit: String
+    let isPrecise: Bool
 }
 
 struct NutrientAveragesSection: View {
@@ -160,7 +163,8 @@ struct NutrientAveragesSection: View {
                     current: item.current,
                     goal: item.goal,
                     unit: item.unit,
-                    localizeLabel: false
+                    localizeLabel: false,
+                    isPrecise: item.isPrecise
                 )
             }
         }
@@ -171,25 +175,29 @@ struct NutrientAveragesSection: View {
 struct MacroProgressRow: View {
     let label: String
     let current: Double
-    let goal: Int
+    let goal: Double
     var unit: String = "g"
     var localizeLabel: Bool = true
+    /// Amounts below 1 matter, such as 0.46 mg of vitamin B1.
+    var isPrecise = false
 
     private var progress: Double {
-        goal > 0 ? min(current / Double(goal), 1.0) : 0
+        goal > 0 ? min(current / goal, 1.0) : 0
     }
 
     /// How far past the goal, in Home's words; nil up to the goal.
     private var overText: String? {
-        let over = current - Double(goal)
-        guard goal > 0, over >= 0.05 else { return nil }
-        return String(localized: "\(MacroValueFormatter.grouped(over))\(unit) over")
+        let over = current - goal
+        guard goal > 0, over >= (isPrecise ? 0.005 : 0.05) else { return nil }
+        let amount = isPrecise ? NutrientAmount.text(over) : MacroValueFormatter.grouped(over)
+        return String(localized: "\(amount)\(unit) over")
     }
 
     private var valueText: Text {
-        let amount = Text(verbatim: "\(MacroValueFormatter.display(current))\(unit)").fontWeight(.bold)
+        let eaten = isPrecise ? NutrientAmount.text(current, grouped: false) : MacroValueFormatter.display(current)
+        let amount = Text(verbatim: "\(eaten)\(unit)").fontWeight(.bold)
         guard goal > 0 else { return amount }
-        return amount + Text(verbatim: " / \(goal)\(unit)").foregroundStyle(.secondary)
+        return amount + Text(verbatim: " / \(MacroValueFormatter.display(goal))\(unit)").foregroundStyle(.secondary)
     }
 
     var body: some View {

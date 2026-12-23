@@ -37,6 +37,55 @@ struct MaintenanceParityTests {
         }
     }
 
+    @Test func aiAnswersMatchSharedExamples() throws {
+        let nutrients = Dictionary(uniqueKeysWithValues: OptionalNutrient.allCases.map { ($0.jsonKey, $0.defaultGoal) })
+        let examples = try SharedExample.load("maintenance").aiAnswers.list
+        try #require(!examples.isEmpty)
+        for example in examples {
+            let name = Comment(rawValue: example.name.string!)
+            let person = example.person
+            var profile = UserProfile.default
+            profile.birthday = Calendar.current.date(byAdding: DateComponents(year: -person.age.int!, month: -1), to: Date())!
+            profile.gender = Gender(rawValue: person.gender.string!)!
+            profile.heightCm = person.heightCm.double!
+            profile.weightKg = person.weightKg.double!
+            profile.activityLevel = ActivityLevel(rawValue: person.activityLevel.string!)!
+            profile.goal = WeightGoal(rawValue: person.goal.string!)!
+            profile.weeklyChangeKg = person.weeklyChangeKg.double
+            profile.worksOutElsewhere = person.trainsOutsideApp.bool
+            let burn = example.energyBurn.int
+            let learned = example.logs.isNull ? nil : EmpiricalMaintenance(
+                calories: example.logs.calories.int!, caloriesFromDataAlone: example.logs.calories.int!,
+                margin: example.logs.margin.int!, windowDays: 42, completeDays: 40, weighInDays: 12, weeklyChangeKg: 0
+            )
+
+            // What a refused answer ends up as.
+            let local = GeminiService.GoalCalculation.local(profile: profile, measured: burn, learned: learned?.calories)
+            #expect(local.maintenance == example.appMaintenance.int, name)
+            #expect(local.protein * 4 + local.carbs * 4 + local.fat * 9 == local.calories, name)
+
+            var answer: [String: Any] = example.answer.fields.mapValues { $0.int! }
+            answer["nutrients"] = nutrients
+            answer["reason"] = "Because"
+            let text = String(decoding: try JSONSerialization.data(withJSONObject: answer), as: UTF8.self)
+            let result = try? GeminiService.parseGoalCalculation(
+                from: text, profile: profile, combined: true, learned: learned, measuredTdee: burn
+            )
+            let expected = example.expected
+            guard !expected.isNull else {
+                #expect(result == nil, name)
+                continue
+            }
+            #expect(result?.maintenance == expected.maintenance.int, name)
+            #expect(result?.calories == expected.calories.int, name)
+            #expect(result?.protein == expected.protein.int, name)
+            #expect(result?.carbs == expected.carbs.int, name)
+            #expect(result?.fat == expected.fat.int, name)
+            #expect((result?.reason != nil) == expected.keepsReason.bool, name)
+            #expect(result?.fromLogs == (learned != nil), name)
+        }
+    }
+
     @Test func balancesMatchSharedExamples() throws {
         let calendar = Calendar.shared()
         let examples = try SharedExample.load("maintenance").balances.list

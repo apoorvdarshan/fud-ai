@@ -28,6 +28,7 @@ struct NutritionDetailView: View {
 
     var body: some View {
         let _ = profileStore.profile
+        let day = foodStore.nutrients(for: date)
         return NavigationStack {
             List {
                 Section {
@@ -80,40 +81,31 @@ struct NutritionDetailView: View {
                 }
                 .listRowBackground(AppColors.appCard)
 
-                Section {
-                    optionalNutritionRow(.sugar, value: foodStore.sugar(for: date))
-                    optionalNutritionRow(.addedSugar, value: foodStore.addedSugar(for: date))
-                    optionalNutritionRow(.fiber, value: foodStore.fiber(for: date))
-                    optionalNutritionRow(.saturatedFat, value: foodStore.saturatedFat(for: date))
-                    NutritionDetailRow(label: "Mono Unsat. Fat", value: formatMicro(foodStore.monounsaturatedFat(for: date)), unit: "g")
-                    NutritionDetailRow(label: "Poly Unsat. Fat", value: formatMicro(foodStore.polyunsaturatedFat(for: date)), unit: "g")
-                    optionalNutritionRow(.cholesterol, value: foodStore.cholesterol(for: date))
-                    optionalNutritionRow(.caffeine, value: foodStore.caffeine(for: date))
-                    optionalNutritionRow(.sodium, value: foodStore.sodium(for: date))
-                    optionalNutritionRow(.potassium, value: foodStore.potassium(for: date))
-                    optionalNutritionRow(.transFat, value: foodStore.transFat(for: date))
-                    optionalNutritionRow(.calcium, value: foodStore.calcium(for: date))
-                    optionalNutritionRow(.iron, value: foodStore.iron(for: date))
-                    optionalNutritionRow(.magnesium, value: foodStore.magnesium(for: date))
-                    optionalNutritionRow(.zinc, value: foodStore.zinc(for: date))
-                    optionalNutritionRow(.vitaminA, value: foodStore.vitaminA(for: date))
-                    optionalNutritionRow(.vitaminC, value: foodStore.vitaminC(for: date))
-                    optionalNutritionRow(.vitaminD, value: foodStore.vitaminD(for: date))
-                    optionalNutritionRow(.vitaminB12, value: foodStore.vitaminB12(for: date))
-                    optionalNutritionRow(.vitaminE, value: foodStore.vitaminE(for: date))
-                    optionalNutritionRow(.vitaminK, value: foodStore.vitaminK(for: date))
-                    optionalNutritionRow(.folate, value: foodStore.folate(for: date))
-                    optionalNutritionRow(.omega3, value: foodStore.omega3(for: date))
-                    ForEach(SupplementalNutrient.allCases) { nutrient in
-                        optionalNutritionRow(
-                            nutrient.optionalNutrient,
-                            value: foodStore.supplementalNutrient(nutrient, for: date)
-                        )
+                ForEach(NutrientGroup.allCases) { group in
+                    let nutrients = group.nutrients.filter { day.lists($0, goal: goal(for: $0) ?? 0) }
+                    if !nutrients.isEmpty {
+                        Section {
+                            ForEach(nutrients) { nutritionRow($0, amount: day[$0]) }
+                        } header: {
+                            NutritionSectionTitle(Text(group.title))
+                        }
+                        .listRowBackground(AppColors.appCard)
                     }
-                } header: {
-                    NutritionSectionTitle("Detailed Nutrition")
                 }
-                .listRowBackground(AppColors.appCard)
+
+                if !day.label.isEmpty {
+                    Section {
+                        ForEach(day.label) { nutrient in
+                            NutritionDetailRow(
+                                label: nutrient.name, value: NutrientAmount.text(nutrient.amount),
+                                unit: nutrient.unit.rawValue, localizesLabel: false
+                            )
+                        }
+                    } header: {
+                        NutritionSectionTitle("Also on the Label")
+                    }
+                    .listRowBackground(AppColors.appCard)
+                }
 
                 if aminoAcidsEnabled {
                     AminoAcidDailySection(
@@ -152,17 +144,19 @@ struct NutritionDetailView: View {
         WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: userProfile)
     }
 
-    private func formatMicro(_ value: Double) -> String {
-        value == 0 ? "—" : MacroValueFormatter.grouped(value)
+    private func goal(for nutrient: FoodNutrient) -> Double? {
+        nutrient.optionalNutrient.map { optionalNutrientGoals.goal(for: $0) }
     }
 
-    private func optionalNutritionRow(_ nutrient: OptionalNutrient, value: Double) -> some View {
-        NutritionDetailRow(
+    /// "—" when nobody knows the amount; a food with none counts as 0.
+    private func nutritionRow(_ nutrient: FoodNutrient, amount: Double?) -> some View {
+        let goal = goal(for: nutrient)
+        return NutritionDetailRow(
             label: nutrient.displayName,
-            value: formatMicro(value),
+            value: amount.map(nutrient.text) ?? NutritionDetailRow.unknown,
             unit: nutrient.unit,
-            goal: optionalNutrientGoals.goal(for: nutrient).formatted(),
-            progress: Self.fraction(value, of: Double(optionalNutrientGoals.goal(for: nutrient)))
+            goal: goal?.formatted(),
+            progress: goal.flatMap { Self.fraction(amount ?? 0, of: $0) }
         )
     }
 
@@ -174,12 +168,13 @@ struct NutritionDetailView: View {
 
 /// The title above a group of nutrients.
 struct NutritionSectionTitle: View {
-    let title: LocalizedStringKey
+    let title: Text
 
-    init(_ title: LocalizedStringKey) { self.title = title }
+    init(_ title: LocalizedStringKey) { self.title = Text(title) }
+    init(_ title: Text) { self.title = title }
 
     var body: some View {
-        Text(title)
+        title
             .font(.system(.title3, design: .rounded, weight: .bold))
             // Color.primary, because a list header dims the plain .primary.
             .foregroundStyle(Color.primary)
@@ -196,6 +191,10 @@ struct NutritionDetailRow: View {
     var goal: String? = nil
     /// How far toward the goal, 0–1 or more; shows a slanted bar under the row.
     var progress: Double? = nil
+    /// Off for a name that comes from the food.
+    var localizesLabel = true
+
+    static let unknown = "—"
 
     var body: some View {
         HStack(spacing: 12) {
@@ -223,10 +222,10 @@ struct NutritionDetailRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var isEmpty: Bool { value == "—" }
+    private var isEmpty: Bool { value == Self.unknown }
 
     private var name: some View {
-        Text(LocalizedDisplayText.text(label))
+        Text(localizesLabel ? LocalizedDisplayText.text(label) : label)
             .font(.system(.body, design: .rounded))
     }
 

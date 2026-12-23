@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Wie bei Fotos &amp; Bildern</string>
+    <string name="model_backup_number">Ersatz %1$d</string>
+    <string name="model_add_backup">Ersatzmodell hinzufügen</string>
+    <string name="model_remove_backup">Ersatzmodell entfernen</string>
+    <string name="model_choose">Auswählen</string>
+    <string name="model_order_note">Werden von oben nach unten versucht, wenn das vorige Modell ausfällt oder sein Limit erreicht.</string>
+    <string name="model_repeated">Steht schon weiter oben, wird übersprungen</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Kostenlose Optionen</string>
+    <string name="free_options_gemini">Ein viel höheres kostenloses Tageslimit als Gemini Flash. Am besten für den Anfang.</string>
+    <string name="free_options_groq">Das Limit ist getrennt von dem von Gemini, also ein guter Ersatz. Bis zu 3 Fotos pro Scan.</string>
+    <string name="free_options_openrouter">Ein kleines kostenloses Tageslimit. Ein guter letzter Ersatz.</string>
+    <string name="free_options_use">Dieses Modell verwenden</string>
+    <string name="free_options_use_primary">Als primäres Modell verwenden</string>
+    <string name="free_options_use_backup">Als Ersatz hinzufügen</string>
+    <string name="free_options_order">Jedes Modell hat sein eigenes Limit. Mit mehreren hintereinander reichen kostenlose Scans länger.</string>
+    <string name="free_options_limits">Limits ändern sich. Die aktuellen findest du beim Anbieter.</string>
+    <string name="free_options_google">In der kostenlosen Stufe kann Google das, was du sendest, zur Verbesserung seiner Produkte verwenden.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">%1$s wird versucht…</string>
+    <string name="ai_error_all_failed">%1$s und alle Ersatzmodelle sind fehlgeschlagen. %2$s</string>
+    <string name="ai_limit_add_backup">Ersatzmodell hinzufügen</string>
+    <string name="ai_limit_hosted">Fud AI die KI überlassen</string>
+    <string name="ai_limit_meal_kept">Deine Mahlzeit ist noch da</string>
+</resources>

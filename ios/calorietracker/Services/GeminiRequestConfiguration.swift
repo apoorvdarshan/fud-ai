@@ -45,7 +45,7 @@ enum GeminiRequestConfiguration {
     /// Room for thinking on top of the answer cap. Gemini counts thinking tokens against
     /// `maxOutputTokens`. At `minimal` that hardly matters, but 3.7+ Flash, Pro and every
     /// Gemini 4 model go no lower than `low` (Gemini 4 cannot switch thinking off), and on a food
-    /// photo they used up the default 1024 tokens before writing any JSON. Both the request and
+    /// photo they used up the then default 1024 tokens before writing any JSON. Both the request and
     /// its compact retry then ended with `MAX_TOKENS`, so every analysis failed as "truncated
     /// twice". Gemini bills only the thinking a model actually does, so this is a ceiling, not
     /// a cost.

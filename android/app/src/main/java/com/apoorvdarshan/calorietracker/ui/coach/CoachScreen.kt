@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -135,6 +136,10 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.CoachExerciseProposal
 import com.apoorvdarshan.calorietracker.models.WorkoutDate
+import com.apoorvdarshan.calorietracker.services.ai.AiLimitHelp
+import com.apoorvdarshan.calorietracker.services.ai.openBackups
+import com.apoorvdarshan.calorietracker.services.ai.openHostedAi
+import com.apoorvdarshan.calorietracker.ui.settings.SettingsPillButton
 import com.apoorvdarshan.calorietracker.ui.components.InAppCameraCaptureDialog
 import com.apoorvdarshan.calorietracker.models.SpeechLanguage
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
@@ -167,8 +172,8 @@ import kotlinx.coroutines.withContext
 fun CoachScreen(container: AppContainer) {
     val vm: CoachViewModel = viewModel(factory = CoachViewModel.Factory(container))
     val ui by vm.ui.collectAsState()
-    var input by remember { mutableStateOf("") }
-    var attachedImageBytes by remember { mutableStateOf<ByteArray?>(null) }
+    var input by vm::draft
+    var attachedImageBytes by vm::draftImage
     var showCameraCapture by remember { mutableStateOf(false) }
     // Always enter at the newest end, not at a saved offset in older history.
     val listState = remember { LazyListState() }
@@ -325,7 +330,7 @@ fun CoachScreen(container: AppContainer) {
                         detectTapGestures(onTap = { hideKeyboard() })
                     }
             ) {
-                if (ui.historyLoaded && ui.messages.isEmpty()) {
+                if (ui.historyLoaded && ui.messages.isEmpty() && ui.limitHelp == null) {
                     EmptyState(
                         prompts = resolvedChips,
                         enabled = !ui.sending,
@@ -333,12 +338,15 @@ fun CoachScreen(container: AppContainer) {
                         topInset = padding.calculateTopPadding(),
                         modifier = Modifier.fillMaxSize()
                     )
-                } else if (ui.messages.isNotEmpty()) {
+                } else {
                     val resolvedError = ui.error ?: ui.errorRes?.let { stringResource(it) }
                     MessageList(
                         messages = ui.messages,
                         sending = ui.sending,
                         error = resolvedError,
+                        limitHelp = ui.limitHelp,
+                        onAddBackup = container::openBackups,
+                        onOpenHosted = container::openHostedAi,
                         listState = listState,
                         resolvingProposalIds = ui.resolvingProposalIds,
                         onAddProposal = { message, proposal -> vm.addProposal(message.id, proposal.id) },
@@ -484,6 +492,9 @@ private fun MessageList(
     messages: List<ChatMessage>,
     sending: Boolean,
     error: String?,
+    limitHelp: AiLimitHelp?,
+    onAddBackup: (AiLimitHelp) -> Unit,
+    onOpenHosted: (AiLimitHelp.Hosted) -> Unit,
     listState: LazyListState,
     resolvingProposalIds: Set<String>,
     onAddProposal: (ChatMessage, CoachExerciseProposal) -> Unit,
@@ -543,13 +554,16 @@ private fun MessageList(
                         tint = Color(0xFFFF3B30),
                         modifier = Modifier.size(18.dp)
                     )
-                    Text(
-                        error,
-                        fontSize = 13.sp,
-                        lineHeight = 18.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
+                    Column {
+                        Text(
+                            error,
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        if (limitHelp != null) LimitActions(limitHelp, onAddBackup, onOpenHosted)
+                    }
                 }
             }
         }
@@ -562,6 +576,17 @@ private fun MessageList(
                 onDismissProposal = { onDismissProposal(message, it) }
             )
         }
+    }
+}
+
+/** Under the message that the person's own AI ran out of its limit. */
+@Composable
+private fun LimitActions(
+    help: AiLimitHelp, onAddBackup: (AiLimitHelp) -> Unit, onOpenHosted: (AiLimitHelp.Hosted) -> Unit
+) = FlowRow(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    SettingsPillButton(stringResource(R.string.ai_limit_add_backup), { onAddBackup(help) }, Modifier.testTag("coach.limit.backup"))
+    help.hosted?.let { hosted ->
+        SettingsPillButton(stringResource(R.string.ai_limit_hosted), { onOpenHosted(hosted) }, Modifier.testTag("coach.limit.hosted"))
     }
 }
 

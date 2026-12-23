@@ -116,7 +116,7 @@ struct GeminiService {
                 polyunsaturatedFat: polyunsaturatedFatPer100g.map { round($0 * scale * 10) / 10 },
                 cholesterol: cholesterolPer100g.map { round($0 * scale * 10) / 10 },
                 caffeine: caffeinePer100g.map { round($0 * scale * 10) / 10 },
-                supplementalNutrients: AminoAcidEstimates.roundedSupplementalNutrients(supplementalNutrientsPer100g, scaledBy: scale),
+                supplementalNutrients: NutrientMap.rounded(supplementalNutrientsPer100g, scaledBy: scale),
                 sodium: sodiumPer100g.map { round($0 * scale * 10) / 10 },
                 potassium: potassiumPer100g.map { round($0 * scale * 10) / 10 },
                 transFat: transFatPer100g.map { round($0 * scale * 10) / 10 },
@@ -153,9 +153,13 @@ struct GeminiService {
         var fromLogs = false
 
         /// Enough logs beat everything else. Until then, Energy Burn, then the profile formula.
-        static func local(profile: UserProfile, measured: Int?, learned: Int?) -> Self {
-            let maintenance = [learned, profile.startingEnergyBurn(measured), Int(profile.tdee)].compactMap { $0 }
+        static func ownMaintenance(profile: UserProfile, measured: Int?, learned: Int? = nil) -> Int {
+            [learned, profile.startingEnergyBurn(measured), Int(profile.tdee)].compactMap { $0 }
                 .first { (800...6000).contains($0) } ?? min(6000, max(800, Int(profile.tdee)))
+        }
+
+        static func local(profile: UserProfile, measured: Int?, learned: Int?) -> Self {
+            let maintenance = ownMaintenance(profile: profile, measured: measured, learned: learned)
             let calories = min(6000, max(800, maintenance + profile.calorieAdjustment))
             // Match the 4/4/9 sum exactly, including when a low target leaves little room.
             let minimumFat = 10 + (calories - 10) % 4
@@ -335,7 +339,7 @@ struct GeminiService {
             let searchResponse = try await callAI(prompt: WorkoutTextDraft.searchPrompt(description: description), image: nil)
             let queries = WorkoutTextDraft.searchQueries(searchResponse, fallback: description)
             let prompt = WorkoutTextDraft.prompt(description: description, selectedDate: date, unit: unit, library: library, searchQueries: queries)
-            return try WorkoutTextDraft.parse(try await callAI(prompt: prompt, image: nil), library: library)
+            return try await callAI(prompt: prompt, images: []) { try WorkoutTextDraft.parse($0, library: library) }
         }
     }
 
@@ -372,8 +376,9 @@ struct GeminiService {
         let prompt = AIPrompts.text("food.photo_or_label")
         progress?(AnalysisProgressUpdate(stage: .preparing))
         return try await runWithHostedQuota(.photoFood) {
-            let text = try await callAI(prompt: withFoodAnalysisAddenda(prompt), image: image, progress: progress)
-            let analysis = try parseFoodAnalysis(from: text)
+            let analysis = try await callAI(prompt: withFoodAnalysisAddenda(prompt), images: [image], progress: progress) {
+                try parseFoodAnalysis(from: $0)
+            }
             let repaired = await addingFallbackServingUnits(
                 to: analysis,
                 image: image,
@@ -409,8 +414,9 @@ struct GeminiService {
                 progress?(AnalysisProgressUpdate(stage: .validating))
                 return repaired
             }
-            let text = try await callAI(prompt: withFoodAnalysisAddenda(prompt), image: image, progress: progress)
-            let analysis = try parseFoodAnalysis(from: text)
+            let analysis = try await callAI(prompt: withFoodAnalysisAddenda(prompt), images: [image], progress: progress) {
+                try parseFoodAnalysis(from: $0)
+            }
             let repaired = await addingFallbackServingUnits(
                 to: analysis,
                 image: image,
@@ -473,8 +479,9 @@ struct GeminiService {
                 progress?(AnalysisProgressUpdate(stage: .validating))
                 return result
             }
-            let text = try await callAI(prompt: withFoodAnalysisAddenda(prompt), images: images, labelText: labelText, progress: progress)
-            let analysis = try parseFoodAnalysis(from: text)
+            let analysis = try await callAI(
+                prompt: withFoodAnalysisAddenda(prompt), images: images, labelText: labelText, progress: progress
+            ) { try parseFoodAnalysis(from: $0) }
             var result = await addingFallbackServingUnits(
                 to: analysis,
                 image: images[0],
@@ -495,9 +502,23 @@ struct GeminiService {
             AminoAcidSettings.isEnabled ? AminoAcidEstimates.labelPromptInstruction : nil
         )
         return try await runWithHostedQuota(.photoFood) {
-            let text = try await callAI(prompt: prompt, image: image)
-            let analysis = try parseNutritionLabel(from: text)
+            let analysis = try await callAI(prompt: prompt, images: [image]) { try parseNutritionLabel(from: $0) }
             return await addingFallbackServingUnits(to: analysis, image: image)
+        }
+    }
+
+    /// Estimates the nutrients that `food` lacks, for the portion it describes.
+    static func estimateMissingNutrients(_ food: MissingNutrients) async throws -> [FoodNutrient: Double] {
+        func parse(_ text: String) throws -> [FoodNutrient: Double] {
+            guard let data = extractJSON(from: text).data(using: .utf8),
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+            else { throw AnalysisError.invalidResponse }
+            let estimates = food.estimates(from: json)
+            guard !estimates.isEmpty else { throw AnalysisError.invalidResponse }
+            return estimates
+        }
+        return try await runWithHostedQuota(.missingNutrients) {
+            try await callAI(prompt: food.prompt, images: []) { try parse($0) }
         }
     }
 
@@ -511,8 +532,7 @@ struct GeminiService {
         guard !images.isEmpty else { throw AnalysisError.imageConversionFailed }
         let prompt = AIPrompts.text("lab_report.allergens")
         return try await runWithHostedQuota(.allergensLab) {
-            let text = try await callAI(prompt: prompt, images: images)
-            return try parseAllergensFromLabReport(from: text)
+            return try await callAI(prompt: prompt, images: images) { try parseAllergensFromLabReport(from: $0) }
         }
     }
 
@@ -523,8 +543,9 @@ struct GeminiService {
         options: UserExerciseAIFill.Options
     ) async throws -> UserExerciseAIFill.Suggestion {
         try await runWithHostedQuota(.workoutAI) {
-            let text = try await callAI(prompt: UserExerciseAIFill.prompt(options: options), image: image)
-            return try UserExerciseAIFill.parse(text, options: options)
+            return try await callAI(prompt: UserExerciseAIFill.prompt(options: options), images: [image]) {
+                try UserExerciseAIFill.parse($0, options: options)
+            }
         }
     }
 
@@ -631,10 +652,9 @@ struct GeminiService {
             evidenceSection
         )
 
-        let text = try await callAI(prompt: prompt, images: [], validatePrimary: {
-            _ = try parseGoalCalculation(from: $0, profile: profile, combined: true, learned: learned)
-        })
-        return try parseGoalCalculation(from: text, profile: profile, combined: true, learned: learned)
+        return try await callAI(prompt: prompt, images: []) {
+            try parseGoalCalculation(from: $0, profile: profile, combined: true, learned: learned, measuredTdee: measuredTdee)
+        }
         }
 
         do {
@@ -751,18 +771,56 @@ struct GeminiService {
     /// - Parameter jsonResponse: true (default) for prompts that demand a JSON object; providers with
     ///   structured output are asked for `application/json` so they cannot wander off into prose.
     ///   Pass false for the few plain-English prompts.
-    private static func callAI(
-        prompt: String,
-        image: UIImage?,
-        jsonResponse: Bool = true,
-        progress: AnalysisProgressReporter? = nil
-    ) async throws -> String {
-        try await callAI(
-            prompt: prompt,
-            images: image.map { [$0] } ?? [],
-            jsonResponse: jsonResponse,
-            progress: progress
-        )
+    private static func callAI(prompt: String, image: UIImage?, jsonResponse: Bool = true) async throws -> String {
+        try await callAI(prompt: prompt, images: image.map { [$0] } ?? [], jsonResponse: jsonResponse) { $0 }
+    }
+
+    /// Asks the primary and then its backups, in order, and names each one in the progress. `ask`
+    /// also reads the answer, so one that can't be used moves on like a failed request.
+    private static func askModels<Answer>(
+        photos: Int,
+        progress: AnalysisProgressReporter?,
+        ask: (AIProviderSettings.RequestConfig) async throws -> Answer
+    ) async throws -> Answer {
+        // Read once, before the request starts. The local history is only touched for real meal
+        // analyses with a progress reporter; goals, chat and workout prompts must not skew it.
+        let models = AIProviderSettings.requestModels(photos: photos)
+        guard !models.isEmpty else {
+            // Some models accept fewer photos than the app's picker allows (Groq's Qwen models take
+            // three). Never analyze a silently truncated set.
+            let primary = AIProviderSettings.currentConfig(requiresVision: true)
+            throw AnalysisError.photoLimit(
+                provider: primary.provider.displayName,
+                limit: AIProvider.requestImageLimit(provider: primary.provider, model: primary.model) ?? 0
+            )
+        }
+        let durationStore = AnalysisDurationStore()
+        do {
+            return try await AIBackupPlan.run(models, stops: { error in
+                // A photo that can't be read stays unreadable for the next model.
+                if case AnalysisError.imageConversionFailed = error { return true }
+                return false
+            }) { index, config in
+                let attempt = index == 0 ? nil : index + 1
+                progress?(AnalysisProgressUpdate(
+                    stage: index == 0 ? .requesting : .fallback,
+                    attempt: attempt,
+                    provider: config.provider,
+                    model: config.model,
+                    estimateSeconds: progress == nil ? nil : durationStore.estimate(
+                        provider: config.provider, model: config.model, kind: photos == 0 ? .text : .image
+                    )
+                ))
+                if config.provider.requiresAPIKey, config.apiKey == nil { throw AnalysisError.noAPIKey }
+                let answer = try await ask(config)
+                progress?(AnalysisProgressUpdate(
+                    stage: .responding, attempt: attempt, provider: config.provider, model: config.model
+                ))
+                return answer
+            }
+        } catch let failed as AIBackupPlan.AllFailed {
+            throw AIRequestErrorPolicy.errorToSurface(failed.errors, providers: models.map(\.provider))
+        }
     }
 
     private static func callTextFoodAnalysis(
@@ -781,86 +839,15 @@ struct GeminiService {
             progress?(AnalysisProgressUpdate(stage: .responding))
             return try parseFoodAnalysis(from: text)
         }
-        // The provider and model are resolved before the request starts; the optional
-        // estimate is read from the local history only for a real meal analysis.
-        let primary = AIProviderSettings.currentConfig(requiresVision: false)
-        if primary.provider.requiresAPIKey, primary.apiKey == nil {
-            throw AnalysisError.noAPIKey
-        }
-        let durationStore = AnalysisDurationStore()
-        // The local history is only touched for real meal analyses with a progress
-        // reporter; goals, chat and workout prompts must not skew the estimate.
-        let primaryEstimate = progress == nil ? nil : durationStore.estimate(
-            provider: primary.provider,
-            model: primary.model,
-            kind: .text
-        )
-        progress?(AnalysisProgressUpdate(
-            stage: .requesting,
-            provider: primary.provider,
-            model: primary.model,
-            estimateSeconds: primaryEstimate
-        ))
-
-        do {
-            let analysis = try await dispatchFoodAnalysis(
-                provider: primary.provider,
-                model: primary.model,
-                baseURL: primary.baseURL,
-                apiKey: primary.apiKey,
+        return try await askModels(photos: 0, progress: progress) { config in
+            try await dispatchFoodAnalysis(
+                provider: config.provider,
+                model: config.model,
+                baseURL: config.baseURL,
+                apiKey: config.apiKey,
                 prompt: prompt,
                 description: description
             )
-            progress?(AnalysisProgressUpdate(stage: .responding))
-            return analysis
-        } catch {
-            if error is CancellationError { throw error }
-            guard let fallback = AIProviderSettings.currentTextFallbackConfig(
-                excludingPrimary: primary.provider,
-                model: primary.model
-            ) else {
-                throw error
-            }
-            // The primary request failed: say so plainly instead of looking stuck.
-            if progress != nil {
-                progress?(AnalysisProgressUpdate(
-                    stage: .fallback,
-                    attempt: 2,
-                    provider: fallback.provider,
-                    model: fallback.model,
-                    estimateSeconds: durationStore.estimate(
-                        provider: fallback.provider,
-                        model: fallback.model,
-                        kind: .text
-                    )
-                ))
-            }
-            do {
-                let analysis = try await dispatchFoodAnalysis(
-                    provider: fallback.provider,
-                    model: fallback.model,
-                    baseURL: fallback.baseURL,
-                    apiKey: fallback.apiKey,
-                    prompt: prompt,
-                    description: description
-                )
-                progress?(AnalysisProgressUpdate(
-                    stage: .responding,
-                    attempt: 2,
-                    provider: fallback.provider,
-                    model: fallback.model
-                ))
-                return analysis
-            } catch let fallbackError {
-                if fallbackError is CancellationError { throw fallbackError }
-                let chosenError = AIRequestErrorPolicy.errorToSurface(
-                    primaryProvider: primary.provider, primaryError: error, fallbackError: fallbackError
-                )
-                let detail = (chosenError as? AnalysisError)?.localizedDescription
-                    ?? (primary.provider.localGemmaVariant != nil ? chosenError.localizedDescription : AIErrorKind.generic.message)
-                throw AnalysisFallbackError(primaryName: primary.provider.displayName,
-                    fallbackName: fallback.provider.displayName, detail: detail)
-            }
         }
     }
 
@@ -904,7 +891,7 @@ struct GeminiService {
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
-                // Let callAI retry / use the configured image fallback.
+                // Let callAI retry / use the backups.
                 return nil
             }
         }
@@ -953,17 +940,17 @@ struct GeminiService {
 
     /// - Parameter labelText: adds the nutrition label text to `prompt` only
     ///   for a provider that runs on this iPhone, whether it is the selected
-    ///   provider or the image fallback, so cloud requests keep the original
-    ///   prompt (#486).
-    private static func callAI(
+    ///   provider or a backup, so cloud requests keep the original prompt (#486).
+    /// - Parameter read: turns an answer into the result, or throws when it can't be used.
+    ///   Every model's answer gets this same check.
+    private static func callAI<Answer>(
         prompt: String,
         images: [UIImage],
         jsonResponse: Bool = true,
         labelText: OnDeviceLabelText? = nil,
-        validatePrimary: ((String) throws -> Void)? = nil,
-        progress: AnalysisProgressReporter? = nil
-    ) async throws -> String {
-        let kind: AnalysisKind = images.isEmpty ? .text : .image
+        progress: AnalysisProgressReporter? = nil,
+        read: (String) throws -> Answer
+    ) async throws -> Answer {
         if AIModeSettings.isHosted {
             // The Worker rejects more photos than the plan allows (3 on the free scans, 10
             // with a plan). Fail before encoding or sending anything (no hosted action is
@@ -981,141 +968,19 @@ struct GeminiService {
                 maxImages: limit
             )
             progress?(AnalysisProgressUpdate(stage: .responding))
-            return text
+            return try read(text)
         }
-        // The provider and model are resolved before the request starts; the optional
-        // estimate is read from the local history only for a real meal analysis.
-        let primary = AIProviderSettings.currentConfig(requiresVision: !images.isEmpty)
-        if validatePrimary == nil, primary.provider.requiresAPIKey, primary.apiKey == nil {
-            throw AnalysisError.noAPIKey
-        }
-        let imageDataList = try images.map {
-            try encodedJPEGData(for: $0)
-        }
-        let durationStore = AnalysisDurationStore()
-        let primaryEstimate = progress == nil ? nil : durationStore.estimate(
-            provider: primary.provider,
-            model: primary.model,
-            kind: kind
-        )
-        progress?(AnalysisProgressUpdate(
-            stage: .requesting,
-            provider: primary.provider,
-            model: primary.model,
-            estimateSeconds: primaryEstimate
-        ))
-        // Some BYOK models accept fewer images than the app's picker allows (Groq's
-        // Qwen models take three). Never analyze a silently truncated set: route to
-        // a capable fallback with the full set, or reject with the provider's limit.
-        let primaryLimit = AIProvider.requestImageLimit(provider: primary.provider, model: primary.model)
-        if let primaryLimit, images.count > primaryLimit {
-            if let fallback = AIProviderSettings.currentImageFallbackConfig(
-                excludingPrimary: primary.provider, model: primary.model),
-               AIProvider.requestImageLimit(provider: fallback.provider, model: fallback.model) == nil {
-                // Announce the provider that will actually run, so the progress UI and
-                // the duration sample attribute the wait to it, not to Groq.
-                progress?(AnalysisProgressUpdate(
-                    stage: .fallback,
-                    attempt: 2,
-                    provider: fallback.provider,
-                    model: fallback.model,
-                    estimateSeconds: durationStore.estimate(
-                        provider: fallback.provider,
-                        model: fallback.model,
-                        kind: kind
-                    )
-                ))
-                return try await dispatch(
-                    provider: fallback.provider,
-                    model: fallback.model,
-                    baseURL: fallback.baseURL,
-                    apiKey: fallback.apiKey,
-                    prompt: try await labelText?.prompt(prompt, for: fallback.provider) ?? prompt,
-                    imageDataList: imageDataList,
-                    jsonResponse: jsonResponse
-                )
-            }
-            throw AnalysisError.photoLimit(provider: primary.provider.displayName, limit: primaryLimit)
-        }
-
-        do {
-            if primary.provider.requiresAPIKey, primary.apiKey == nil { throw AnalysisError.noAPIKey }
-            let text = try await dispatch(
-                provider: primary.provider,
-                model: primary.model,
-                baseURL: primary.baseURL,
-                apiKey: primary.apiKey,
-                prompt: try await labelText?.prompt(prompt, for: primary.provider) ?? prompt,
+        let imageDataList = try images.map { try encodedJPEGData(for: $0) }
+        return try await askModels(photos: images.count, progress: progress) { config in
+            try read(try await dispatch(
+                provider: config.provider,
+                model: config.model,
+                baseURL: config.baseURL,
+                apiKey: config.apiKey,
+                prompt: try await labelText?.prompt(prompt, for: config.provider) ?? prompt,
                 imageDataList: imageDataList,
                 jsonResponse: jsonResponse
-            )
-            try validatePrimary?(text)
-            progress?(AnalysisProgressUpdate(stage: .responding))
-            return text
-        } catch {
-            if error is CancellationError { throw error }
-            // imageConversionFailed is local — fallback won't help, rethrow.
-            // For everything else (network / 5xx / 4xx / parser failure) try fallback.
-            if case AnalysisError.imageConversionFailed = error { throw error }
-            let fallback = images.isEmpty
-                ? AIProviderSettings.currentTextFallbackConfig(
-                    excludingPrimary: primary.provider,
-                    model: primary.model
-                )
-                : AIProviderSettings.currentImageFallbackConfig(
-                    excludingPrimary: primary.provider,
-                    model: primary.model
-                )
-            guard let fallback else {
-                throw error
-            }
-            // The primary request failed: say so plainly instead of looking stuck.
-            if progress != nil {
-                progress?(AnalysisProgressUpdate(
-                    stage: .fallback,
-                    attempt: 2,
-                    provider: fallback.provider,
-                    model: fallback.model,
-                    estimateSeconds: durationStore.estimate(
-                        provider: fallback.provider,
-                        model: fallback.model,
-                        kind: kind
-                    )
-                ))
-            }
-            do {
-                // A fallback that cannot take the full photo set is no help: surface
-                // the original error rather than analyzing a truncated set.
-                if let fallbackLimit = AIProvider.requestImageLimit(provider: fallback.provider, model: fallback.model),
-                   images.count > fallbackLimit {
-                    throw error
-                }
-                let text = try await dispatch(
-                    provider: fallback.provider,
-                    model: fallback.model,
-                    baseURL: fallback.baseURL,
-                    apiKey: fallback.apiKey,
-                    prompt: try await labelText?.prompt(prompt, for: fallback.provider) ?? prompt,
-                    imageDataList: imageDataList,
-                    jsonResponse: jsonResponse
-                )
-                progress?(AnalysisProgressUpdate(
-                    stage: .responding,
-                    attempt: 2,
-                    provider: fallback.provider,
-                    model: fallback.model
-                ))
-                return text
-            } catch let fallbackError {
-                if fallbackError is CancellationError { throw fallbackError }
-                let chosenError = AIRequestErrorPolicy.errorToSurface(
-                    primaryProvider: primary.provider, primaryError: error, fallbackError: fallbackError
-                )
-                let detail = (chosenError as? AnalysisError)?.localizedDescription
-                    ?? (primary.provider.localGemmaVariant != nil ? chosenError.localizedDescription : AIErrorKind.generic.message)
-                throw AnalysisFallbackError(primaryName: primary.provider.displayName,
-                    fallbackName: fallback.provider.displayName, detail: detail)
-            }
+            ))
         }
     }
 
@@ -1539,6 +1404,7 @@ struct GeminiService {
         // Retry transient overload responses (503/429/529) with exponential backoff (default 1s, 2s, 4s).
         // The "model is currently experiencing high demand" message is Google's global throttle on
         // the Gemini model, not a per-key rate limit, so a quick retry usually succeeds.
+        // While a backup is left the wait is shorter; see AIBackupPlan.
         var lastError: AnalysisError = .apiError("Request failed")
 
         for attempt in 0...retryDelaysNs.count {
@@ -1567,11 +1433,8 @@ struct GeminiService {
             let parsedMessage = parsed.isEmpty ? "HTTP \(httpResponse.statusCode)" : parsed
             lastError = .requestFailed(AIErrorKind.classify(status: httpResponse.statusCode, raw: parsedMessage + "\n" + (String(data: data, encoding: .utf8) ?? "")))
 
-            let isRetryable = httpResponse.statusCode == 503
-                           || httpResponse.statusCode == 529
-                           || httpResponse.statusCode == 429
-            if isRetryable && attempt < retryDelaysNs.count {
-                try await Task.sleep(nanoseconds: retryDelaysNs[attempt])
+            if let wait = AIBackupPlan.retryWait(status: httpResponse.statusCode, attempt: attempt, waits: retryDelaysNs) {
+                try await Task.sleep(nanoseconds: wait)
                 continue
             }
             throw lastError
@@ -1655,12 +1518,6 @@ struct GeminiService {
         func double(_ key: String) -> Double? {
             (json[key] as? NSNumber)?.doubleValue
         }
-        let supplementalNutrients = Dictionary(uniqueKeysWithValues: SupplementalNutrient.allCases.compactMap { nutrient in
-            double(nutrient.jsonKey).map { (nutrient.rawValue, $0) }
-        }).merging(
-            AminoAcidEstimates.parse(json, limitGrams: responseServingSizeGrams),
-            uniquingKeysWith: { current, _ in current }
-        )
         let ingredients = parseIngredientBreakdown(
             json["ingredients"],
             mealCalories: calories,
@@ -1678,7 +1535,7 @@ struct GeminiService {
             polyunsaturatedFat: double("polyunsaturated_fat"),
             cholesterol: double("cholesterol"),
             caffeine: double("caffeine"),
-            supplementalNutrients: supplementalNutrients,
+            supplementalNutrients: nutrientMap(from: json, limitGrams: responseServingSizeGrams),
             sodium: double("sodium"),
             potassium: double("potassium"),
             transFat: double("trans_fat"),
@@ -1709,6 +1566,21 @@ struct GeminiService {
             json: json,
             servingSizeGrams: responseServingSizeGrams
         ).withIngredientMacroTotals()
+    }
+
+    /// Every nutrient of the answer without a field of its own, for `supplementalNutrients`.
+    private static func nutrientMap(
+        from json: [String: Any], keySuffix: String = "", limitGrams: Double?
+    ) -> [String: Double] {
+        var map = LabelNutrient.parse(json["other_nutrients" + keySuffix])
+        for nutrient in SupplementalNutrient.allCases {
+            map[nutrient.rawValue] = (json[nutrient.jsonKey + keySuffix] as? NSNumber)?.doubleValue
+        }
+        for nutrients in [NutrientMap.parse(json, keySuffix: keySuffix),
+                          AminoAcidEstimates.parse(json, keySuffix: keySuffix, limitGrams: limitGrams)] {
+            map.merge(nutrients) { current, _ in current }
+        }
+        return map
     }
 
     /// The prompts ask for at most this many entries; a longer list is dropped, never truncated.
@@ -1793,18 +1665,9 @@ struct GeminiService {
     }
 
     /// Ingredient numbers as JSON numbers or numeric strings ("156"), like Android's jsonNumber,
-    /// so one quoted value does not drop the whole breakdown. Booleans and non-finite values are not numbers.
+    /// so one quoted value does not drop the whole breakdown.
     static func ingredientNumber(_ value: Any?) -> Double? {
-        let number: Double?
-        if let string = value as? String {
-            number = Double(string.trimmingCharacters(in: .whitespacesAndNewlines))
-        } else if let value = value as? NSNumber, CFGetTypeID(value) != CFBooleanGetTypeID() {
-            number = value.doubleValue
-        } else {
-            number = nil
-        }
-        guard let number, number.isFinite else { return nil }
-        return number
+        NutrientMap.number(value)
     }
 
     private static func allergenIDs(from value: Any?) -> [String] {
@@ -1852,12 +1715,6 @@ struct GeminiService {
         func double(_ key: String) -> Double? {
             (json[key] as? NSNumber)?.doubleValue
         }
-        let supplementalNutrientsPer100g = Dictionary(uniqueKeysWithValues: SupplementalNutrient.allCases.compactMap { nutrient in
-            double("\(nutrient.jsonKey)_per_100g").map { (nutrient.rawValue, $0) }
-        }).merging(
-            AminoAcidEstimates.parse(json, keySuffix: "_per_100g", limitGrams: 100),
-            uniquingKeysWith: { current, _ in current }
-        )
         return NutritionLabelAnalysis(
             name: name, caloriesPer100g: caloriesPer100g, proteinPer100g: proteinPer100g,
             carbsPer100g: carbsPer100g, fatPer100g: fatPer100g,
@@ -1870,7 +1727,7 @@ struct GeminiService {
             polyunsaturatedFatPer100g: double("polyunsaturated_fat_per_100g"),
             cholesterolPer100g: double("cholesterol_per_100g"),
             caffeinePer100g: double("caffeine_per_100g"),
-            supplementalNutrientsPer100g: supplementalNutrientsPer100g,
+            supplementalNutrientsPer100g: nutrientMap(from: json, keySuffix: "_per_100g", limitGrams: 100),
             sodiumPer100g: double("sodium_per_100g"),
             potassiumPer100g: double("potassium_per_100g"),
             transFatPer100g: double("trans_fat_per_100g"),
@@ -1892,10 +1749,14 @@ struct GeminiService {
         )
     }
 
-    /// - Parameter learned: maintenance from the user's own logs, when there is enough of them. The
-    ///   AI may place it within the margin, but not override it.
+    /// - Parameters:
+    ///   - learned: maintenance from the user's own logs, when there is enough of them. The
+    ///     AI may place it within the margin, but not override it.
+    ///   - measuredTdee: Energy Burn. Without enough logs the AI stays within 12% of it, or of the
+    ///     profile formula when it can't be used (shared/nutrition-goals).
     static func parseGoalCalculation(
-        from text: String, profile: UserProfile? = nil, combined: Bool = false, learned: EmpiricalMaintenance? = nil
+        from text: String, profile: UserProfile? = nil, combined: Bool = false, learned: EmpiricalMaintenance? = nil,
+        measuredTdee: Int? = nil
     ) throws -> GoalCalculation {
         let jsonString = extractJSON(from: text)
         guard let data = jsonString.data(using: .utf8),
@@ -1907,6 +1768,7 @@ struct GeminiService {
         else { throw AnalysisError.invalidResponse }
 
         var maintenance: Int?
+        var pulledIn = false
         var nutrients: OptionalNutrientGoals?
         var calories = Int(min(6000, max(800, rawCalories)).rounded())
         if combined {
@@ -1917,11 +1779,14 @@ struct GeminiService {
             let stated = Int(value.rounded())
             let statedCalories = min(6000, max(800, stated + profile.calorieAdjustment))
             guard abs(Double(statedCalories) - rawCalories) <= 10 else { throw AnalysisError.invalidResponse }
-            let settled = learned.map { min($0.calories + $0.margin, max($0.calories - $0.margin, stated)) } ?? stated
+            let anchor = learned?.calories ?? GoalCalculation.ownMaintenance(profile: profile, measured: measuredTdee)
+            let margin = learned?.margin ?? Int((Double(anchor) * EmpiricalMaintenance.formulaSpread).rounded())
+            let settled = min(anchor + margin, max(anchor - margin, stated))
             maintenance = settled
+            pulledIn = settled != stated
             calories = min(6000, max(800, settled + profile.calorieAdjustment))
             var goals = OptionalNutrientGoals.defaults
-            for nutrient in OptionalNutrient.allCases {
+            for nutrient in OptionalNutrient.allCases where nutrient.hasAIGoal {
                 let lower: Double = switch nutrient {
                 case .sugar, .addedSugar, .caffeine, .saturatedFat, .cholesterol: 0
                 default: Double(nutrient.defaultGoal) * 0.25
@@ -1986,7 +1851,8 @@ struct GeminiService {
             // Do not apply a lower independent cap: that would break 4/4/9 equality.
             carbs: carbs,
             fat: fat,
-            reason: json["reason"] as? String,
+            // It may name the AI's own number, which is no longer the goal.
+            reason: pulledIn ? nil : json["reason"] as? String,
             maintenance: maintenance, nutrients: nutrients, fromLogs: learned != nil
         )
     }
@@ -2073,8 +1939,9 @@ struct GeminiService {
             "context": contextLine ?? "",
         ])
 
-        let text = try await callAI(prompt: prompt, image: image, progress: progress)
-        return try parseServingUnitOptions(from: text, servingSizeGrams: servingSizeGrams)
+        return try await callAI(prompt: prompt, images: image.map { [$0] } ?? [], progress: progress) {
+            try parseServingUnitOptions(from: $0, servingSizeGrams: servingSizeGrams)
+        }
     }
 
     private struct ParsedInitialServingUnitOptions {

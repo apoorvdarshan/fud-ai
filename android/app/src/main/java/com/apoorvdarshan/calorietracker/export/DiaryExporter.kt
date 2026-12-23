@@ -3,11 +3,14 @@ package com.apoorvdarshan.calorietracker.export
 import com.apoorvdarshan.calorietracker.R
 
 import com.apoorvdarshan.calorietracker.models.WaterEntry
-import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodSource
+import com.apoorvdarshan.calorietracker.models.LabelNutrient
 import com.apoorvdarshan.calorietracker.models.MealType
+import com.apoorvdarshan.calorietracker.models.OptionalNutrient
+import com.apoorvdarshan.calorietracker.models.SupplementalNutrients
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import kotlinx.serialization.Serializable
@@ -143,6 +146,11 @@ object DiaryExporter {
     /** Body weight keeps two decimals, so a reading logged in pounds converts back to the same 0.1 lb. */
     private fun r2(x: Double): Double = (x * 100).roundToLong() / 100.0
     private fun optionalNumber(x: Double?, missing: String = ""): String = x?.let { r1(it).toString() } ?: missing
+    /** The amount of one of [FoodNutrient.traces], to 0.001. */
+    private fun trace(entry: FoodEntry, nutrient: FoodNutrient): Double? =
+        entry.supplementalNutrients[nutrient.storageKey]?.let(nutrient::rounded)
+    private fun traces(entry: FoodEntry, missing: String = ""): List<String> =
+        FoodNutrient.traces.map { trace(entry, it)?.toString() ?: missing }
     private fun time(entry: FoodEntry): String = timeFmt.format(entry.timestamp.atZone(zone))
 
     // --- JSON ---
@@ -152,6 +160,7 @@ object DiaryExporter {
         val name: String, val quantity_g: Double, val calories: Int,
         val protein_g: Double, val carbs_g: Double, val fat_g: Double,
     )
+    @Serializable private data class LabelNutrientDto(val name: String, val amount: Double, val unit: String)
     @Serializable private data class ItemDto(
         val entry_id: String, val name: String, val quantity_g: Double? = null, val calories: Int,
         val protein_g: Double, val carbs_g: Double, val fat_g: Double,
@@ -165,6 +174,11 @@ object DiaryExporter {
         val vitamin_d_mcg: Double? = null, val vitamin_b12_mcg: Double? = null,
         val vitamin_e_mg: Double? = null, val vitamin_k_mcg: Double? = null,
         val folate_mcg: Double? = null, val omega3_g: Double? = null,
+        val thiamin_mg: Double? = null, val riboflavin_mg: Double? = null, val niacin_mg: Double? = null,
+        val pantothenic_acid_mg: Double? = null, val vitamin_b6_mg: Double? = null, val biotin_mcg: Double? = null,
+        val choline_mg: Double? = null, val phosphorus_mg: Double? = null, val selenium_mcg: Double? = null,
+        val copper_mg: Double? = null, val manganese_mg: Double? = null, val iodine_mcg: Double? = null,
+        val label_nutrients: List<LabelNutrientDto> = emptyList(), val estimated_nutrients: List<String> = emptyList(),
         val time: String, val source: String, val note: String? = null,
         val ingredients: List<IngredientDto> = emptyList(),
     )
@@ -196,7 +210,7 @@ object DiaryExporter {
                             monounsaturated_fat_g = e.monounsaturatedFat?.let { r1(it) },
                             polyunsaturated_fat_g = e.polyunsaturatedFat?.let { r1(it) },
                             cholesterol_mg = e.cholesterol?.let { r1(it) }, caffeine_mg = e.caffeine?.let { r1(it) }, sodium_mg = e.sodium?.let { r1(it) },
-                            supplemental_nutrients_g = AminoAcidEstimates.roundedSupplementalNutrients(e.supplementalNutrients),
+                            supplemental_nutrients_g = SupplementalNutrients.rounded(SupplementalNutrients.grams(e.supplementalNutrients)),
                             potassium_mg = e.potassium?.let { r1(it) }, trans_fat_g = e.transFat?.let { r1(it) },
                             calcium_mg = e.calcium?.let { r1(it) }, iron_mg = e.iron?.let { r1(it) },
                             magnesium_mg = e.magnesium?.let { r1(it) }, zinc_mg = e.zinc?.let { r1(it) },
@@ -204,6 +218,16 @@ object DiaryExporter {
                             vitamin_d_mcg = e.vitaminD?.let { r1(it) }, vitamin_b12_mcg = e.vitaminB12?.let { r1(it) },
                             vitamin_e_mg = e.vitaminE?.let { r1(it) }, vitamin_k_mcg = e.vitaminK?.let { r1(it) },
                             folate_mcg = e.folate?.let { r1(it) }, omega3_g = e.omega3?.let { r1(it) },
+                            thiamin_mg = trace(e, FoodNutrient.THIAMIN), riboflavin_mg = trace(e, FoodNutrient.RIBOFLAVIN),
+                            niacin_mg = trace(e, FoodNutrient.NIACIN), pantothenic_acid_mg = trace(e, FoodNutrient.PANTOTHENIC_ACID),
+                            vitamin_b6_mg = trace(e, FoodNutrient.VITAMIN_B6), biotin_mcg = trace(e, FoodNutrient.BIOTIN),
+                            choline_mg = trace(e, FoodNutrient.CHOLINE), phosphorus_mg = trace(e, FoodNutrient.PHOSPHORUS),
+                            selenium_mcg = trace(e, FoodNutrient.SELENIUM), copper_mg = trace(e, FoodNutrient.COPPER),
+                            manganese_mg = trace(e, FoodNutrient.MANGANESE), iodine_mcg = trace(e, FoodNutrient.IODINE),
+                            label_nutrients = LabelNutrient.totals(listOf(e.supplementalNutrients)).map { (nutrient, amount) ->
+                                LabelNutrientDto(nutrient.name, SupplementalNutrients.rounded(nutrient.storageKey, amount), nutrient.unit)
+                            },
+                            estimated_nutrients = SupplementalNutrients.estimated(e.supplementalNutrients).map { it.jsonKey },
                             time = time(e), source = sourceLabel(e.source),
                             note = e.customNote?.takeIf { it.isNotBlank() },
                             ingredients = e.ingredients.map { ingredient ->
@@ -237,7 +261,7 @@ object DiaryExporter {
             )
         }
         val doc = Doc(
-            export = MetaDto("Fud AI", "1.6", RangeDto(dayFmt.format(lo), dayFmt.format(hi))),
+            export = MetaDto("Fud AI", "1.7", RangeDto(dayFmt.format(lo), dayFmt.format(hi))),
             days = days,
         )
         return jsonPretty.encodeToString(Doc.serializer(), doc)
@@ -254,6 +278,9 @@ object DiaryExporter {
         energyUnit: EnergyUnit,
     ): String {
         val sb = StringBuilder()
+        val traceColumns = FoodNutrient.traces.joinToString(" | ") {
+            "${OptionalNutrient.valueOf(it.name).displayName} (${it.unit})"
+        }
         sb.append("# Food diary export\n")
         sb.append("Date range: ${dayFmt.format(lo)} to ${dayFmt.format(hi)}\n")
         sb.append("Generated by Fud AI\n")
@@ -279,8 +306,8 @@ object DiaryExporter {
             }
             for ((mt, items) in meals(dayEntries)) {
                 sb.append("### ${mealDisplay(mt)}\n")
-                sb.append("| Time | Food | Weight | Calories | Protein (g) | Carbs (g) | Fat (g) | Sugar (g) | Added sugar (g) | Fiber (g) | Saturated fat (g) | Monounsaturated fat (g) | Polyunsaturated fat (g) | Cholesterol (mg) | Caffeine (mg) | Sodium (mg) | Potassium (mg) | Trans fat (g) | Calcium (mg) | Iron (mg) | Magnesium (mg) | Zinc (mg) | Vitamin A (mcg) | Vitamin C (mg) | Vitamin D (mcg) | Vitamin B12 (mcg) | Vitamin E (mg) | Vitamin K (mcg) | Folate (mcg) | Omega-3 (g) | Source | Ingredients |\n")
-                sb.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|\n")
+                sb.append("| Time | Food | Weight | Calories | Protein (g) | Carbs (g) | Fat (g) | Sugar (g) | Added sugar (g) | Fiber (g) | Saturated fat (g) | Monounsaturated fat (g) | Polyunsaturated fat (g) | Cholesterol (mg) | Caffeine (mg) | Sodium (mg) | Potassium (mg) | Trans fat (g) | Calcium (mg) | Iron (mg) | Magnesium (mg) | Zinc (mg) | Vitamin A (mcg) | Vitamin C (mg) | Vitamin D (mcg) | Vitamin B12 (mcg) | Vitamin E (mg) | Vitamin K (mcg) | Folate (mcg) | Omega-3 (g) | $traceColumns | Source | Ingredients |\n")
+                sb.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|${"---:|".repeat(FoodNutrient.traces.size)}---|---|\n")
                 for (e in items) {
                     val weight = e.servingSizeGrams?.let { "${it.roundToInt()} g" } ?: "-"
                     val food = e.name.replace("|", "/")
@@ -295,8 +322,7 @@ object DiaryExporter {
                         optionalNumber(e.zinc, "-"), optionalNumber(e.vitaminA, "-"), optionalNumber(e.vitaminC, "-"),
                         optionalNumber(e.vitaminD, "-"), optionalNumber(e.vitaminB12, "-"), optionalNumber(e.vitaminE, "-"),
                         optionalNumber(e.vitaminK, "-"), optionalNumber(e.folate, "-"), optionalNumber(e.omega3, "-"),
-                        sourceLabel(e.source), ingredientsText(e),
-                    )
+                    ) + traces(e, "-") + listOf(sourceLabel(e.source), ingredientsText(e))
                     sb.append("| ").append(cells.joinToString(" | ")).append(" |\n")
                 }
             }
@@ -305,6 +331,10 @@ object DiaryExporter {
     }
 
     // --- CSV ---
+
+    /** Where the entry_type column is; the water and weight columns follow it. */
+    private val CSV_ENTRY_TYPE = 35 + FoodNutrient.traces.size
+    private val CSV_COLUMNS = CSV_ENTRY_TYPE + 4
 
     private fun csv(
         byDay: Map<LocalDate, List<FoodEntry>>,
@@ -316,8 +346,9 @@ object DiaryExporter {
         // like the other unit-suffixed columns; kcal exports keep the original header.
         val caloriesColumn = if (energyUnit == EnergyUnit.KJ) "calories_kcal" else "calories"
         // Body weight is always the stored kg, so the header stays the same when the weight unit changes.
+        val traceColumns = FoodNutrient.traces.joinToString(",") { it.exportKey }
         val sb = StringBuilder()
-        sb.append("date,meal,time,food,weight_g,$caloriesColumn,protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,source,note,ingredients,entry_type,water_ml,water_total_ml,body_weight_kg\n")
+        sb.append("date,meal,time,food,weight_g,$caloriesColumn,protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,$traceColumns,source,note,ingredients,entry_type,water_ml,water_total_ml,body_weight_kg\n")
         for ((date, dayEntries) in byDay) {
             val d = dayFmt.format(date)
             for ((mt, items) in meals(dayEntries)) {
@@ -334,26 +365,27 @@ object DiaryExporter {
                         optionalNumber(e.vitaminA), optionalNumber(e.vitaminC), optionalNumber(e.vitaminD),
                         optionalNumber(e.vitaminB12), optionalNumber(e.vitaminE), optionalNumber(e.vitaminK),
                         optionalNumber(e.folate), optionalNumber(e.omega3),
+                    ) + traces(e) + listOf(
                         sourceLabel(e.source), e.customNote ?: "", ingredientsText(e), "food", "", "", "",
                     )
                     sb.append(cols.joinToString(",") { csvEscape(it) }).append("\n")
                 }
             }
             weight[date].orEmpty().forEach { entry ->
-                val cols = MutableList(39) { "" }
+                val cols = MutableList(CSV_COLUMNS) { "" }
                 cols[0] = d; cols[2] = timeFmt.format(entry.date.atZone(zone)); cols[3] = "Body weight"
-                cols[35] = "weight"; cols[38] = r2(entry.weightKg).toString()
+                cols[CSV_ENTRY_TYPE] = "weight"; cols[CSV_ENTRY_TYPE + 3] = r2(entry.weightKg).toString()
                 sb.append(cols.joinToString(",", transform = ::csvEscape)).append("\n")
             }
             water[date].orEmpty().forEach { entry ->
-                val cols = MutableList(39) { "" }
+                val cols = MutableList(CSV_COLUMNS) { "" }
                 cols[0] = d; cols[2] = timeFmt.format(entry.date.atZone(zone)); cols[3] = "Water"
-                cols[35] = "water"; cols[36] = entry.milliliters.toString()
+                cols[CSV_ENTRY_TYPE] = "water"; cols[CSV_ENTRY_TYPE + 1] = entry.milliliters.toString()
                 sb.append(cols.joinToString(",", transform = ::csvEscape)).append("\n")
             }
-            val summary = MutableList(39) { "" }
-            summary[0] = d; summary[35] = "water_total"
-            summary[37] = water[date].orEmpty().sumOf { it.milliliters.toLong() }.toString()
+            val summary = MutableList(CSV_COLUMNS) { "" }
+            summary[0] = d; summary[CSV_ENTRY_TYPE] = "water_total"
+            summary[CSV_ENTRY_TYPE + 2] = water[date].orEmpty().sumOf { it.milliliters.toLong() }.toString()
             sb.append(summary.joinToString(",")).append("\n")
         }
         return sb.toString()

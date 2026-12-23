@@ -484,15 +484,7 @@
     <string name="nutrition_unlock_editing">解锁营养编辑</string>
     <string name="nutrition_lock_editing">锁定营养编辑</string>
 
-    <string name="sheet_micro_sugar">糖</string>
-    <string name="sheet_micro_added_sugar">添加糖</string>
     <string name="sheet_micro_fiber">膳食纤维</string>
-    <string name="sheet_micro_saturated_fat">饱和脂肪</string>
-    <string name="sheet_micro_mono_fat">单不饱和脂肪</string>
-    <string name="sheet_micro_poly_fat">多不饱和脂肪</string>
-    <string name="sheet_micro_cholesterol">胆固醇</string>
-    <string name="sheet_micro_sodium">钠</string>
-    <string name="sheet_micro_potassium">钾</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">添加备注</string>
@@ -730,7 +722,6 @@
     <string name="model_photos">照片和图像</string>
     <string name="model_text">文本和聊天</string>
     <string name="model_backup">备用</string>
-    <string name="model_same">与照片主模型相同</string>
     <string name="model_no_matches">没有匹配的模型</string>
     <string name="model_keys">API 密钥</string>
     <string name="model_advanced">高级设置</string>
@@ -1246,6 +1237,7 @@
     <string name="nutrient_custom_amount">自定义数量</string>
     <string name="nutrient_use_preset_wheel">使用预设滚轮</string>
     <string name="nutrient_custom_invalid">请输入 0 到 999,999 之间的整数。</string>
+    <string name="nutrient_custom_invalid_tenths">请输入 0 到 99,999.9 之间的数字。</string>
     <string name="nutrient_custom_upper_warning">高于成人一般可耐受最高摄入量。仅在医疗专业人员建议时使用。</string>
     <string name="water_add">添加饮水</string>
     <string name="water_progress">%1$d / %2$d 毫升</string>
@@ -1305,6 +1297,11 @@
     <string name="nutrient_short_vit_a">维 A</string>
     <string name="nutrient_short_vit_c">维 C</string>
     <string name="nutrient_short_vit_d">维 D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">维 E</string>
     <string name="nutrient_short_vit_k">维 K</string>
@@ -1423,6 +1420,28 @@
     <string name="nutrition_label_vitamin_k">维生素 K</string>
     <string name="nutrition_label_folate">叶酸</string>
     <string name="nutrition_label_omega3">Omega-3</string>
+    <string name="nutrition_label_vitamin_b1">维生素 B1</string>
+    <string name="nutrition_label_vitamin_b2">维生素 B2</string>
+    <string name="nutrition_label_vitamin_b3">维生素 B3</string>
+    <string name="nutrition_label_vitamin_b5">维生素 B5</string>
+    <string name="nutrition_label_vitamin_b6">维生素 B6</string>
+    <string name="nutrition_label_biotin">生物素</string>
+    <string name="nutrition_label_choline">胆碱</string>
+    <string name="nutrition_label_phosphorus">磷</string>
+    <string name="nutrition_label_selenium">硒</string>
+    <string name="nutrition_label_copper">铜</string>
+    <string name="nutrition_label_manganese">锰</string>
+    <string name="nutrition_label_iodine">碘</string>
+    <string name="nutrition_section_vitamins">维生素</string>
+    <string name="nutrition_section_minerals">矿物质</string>
+    <string name="nutrition_section_supplements">补充剂</string>
+    <string name="nutrition_section_label_extras">标签上的其他营养素</string>
+    <string name="nutrition_estimate_missing">估算缺失的营养数据</string>
+    <string name="nutrition_estimating">正在估算…</string>
+    <string name="nutrition_estimated">估算值</string>
+    <string name="nutrition_estimate_caption">AI 会估算标签或条形码信息中未列出的营养素。</string>
+    <string name="nutrition_estimate_uses_scan">将使用 1 次 AI 扫描。</string>
+    <string name="nutrition_estimate_failed">无法估算缺失的营养数据，请重试。</string>
     <string name="nutrition_section_home_cards">主页卡片</string>
     <string name="home_nutrients_pick_four">为主页摘要行选择一到四种营养素。</string>
     <string name="home_nutrients_pick_three_water">选择一到四种营养素。开启饮水记录时，饮水会显示在它们之后。</string>
@@ -1617,7 +1636,6 @@
     <string name="analysis_stage_requesting">正在等待 AI 提供商…</string>
     <string name="analysis_stage_responding">正在读取响应…</string>
     <string name="analysis_stage_validating">正在检查营养数据…</string>
-    <string name="analysis_stage_fallback_attempt">正在尝试备用模型（第 %1$d 次）…</string>
     <string name="analysis_elapsed_seconds">已用时 %1$d 秒</string>
     <string name="coach_analyze_image_default">分析这张图片。</string>
     <string name="delete_food_preview">预览</string>

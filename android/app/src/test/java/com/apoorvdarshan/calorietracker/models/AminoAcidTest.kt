@@ -89,18 +89,18 @@ class AminoAcidTest {
             "tryptophan" to 0.04, "methionine" to 0.011, "histidine" to 0.09, "valine" to 0.0564, "creatine" to 0.44
         )
 
-        val saved = AminoAcidEstimates.roundedSupplementalNutrients(analyzed)
+        val saved = SupplementalNutrients.rounded(analyzed)
         assertEquals(0.04, saved.getValue("tryptophan"), 0.0)
         assertEquals(0.011, saved.getValue("methionine"), 0.0)
         assertEquals(0.09, saved.getValue("histidine"), 0.0)
         assertEquals(0.056, saved.getValue("valine"), 0.0)
         assertEquals(0.4, saved.getValue("creatine"), 0.0)
 
-        val halfServing = AminoAcidEstimates.roundedSupplementalNutrients(analyzed, factor = 0.5)
+        val halfServing = SupplementalNutrients.rounded(analyzed, factor = 0.5)
         assertEquals(0.02, halfServing.getValue("tryptophan"), 0.0)
         assertEquals(0.028, halfServing.getValue("valine"), 0.0)
         assertEquals(0.2, halfServing.getValue("creatine"), 0.0)
-        assertEquals(0.02, AminoAcidEstimates.roundedSupplementalNutrient("tryptophan", 0.04 * 0.5), 0.0)
+        assertEquals(0.02, SupplementalNutrients.rounded("tryptophan", 0.04 * 0.5), 0.0)
     }
 
     @Test

@@ -113,7 +113,7 @@ class LoggedFoodEntriesTest {
         val weights = (0L..40L).map { back ->
             WeightEntry(date = today.minusDays(back).atTime(7, 0).atZone(zone).toInstant(), weightKg = 80.0 + if (back % 2 == 0L) 0.2 else -0.2)
         }
-        val averages = computeProgressFoodRangeStats(foods, 60, today.plusDays(14), zone, profile, OptionalNutrientGoals())
+        val averages = computeProgressFoodRangeStats(foods, 60, today.plusDays(14), zone, OptionalNutrientGoals())
         return Report(
             averageProtein = averages.avgProtein,
             days = averages.dailyCalories.size,

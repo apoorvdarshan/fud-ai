@@ -28,7 +28,7 @@ fun analysisStageLabelRes(progress: AnalysisProgressState): Int = when {
     progress.stage == AnalysisStage.REQUESTING -> R.string.analysis_stage_requesting
     progress.stage == AnalysisStage.RESPONDING -> R.string.analysis_stage_responding
     progress.stage == AnalysisStage.VALIDATING -> R.string.analysis_stage_validating
-    // The backup model is always the second try, and the attempt is named.
-    progress.stage == AnalysisStage.FALLBACK -> R.string.analysis_stage_fallback_attempt
+    // It is named, so every move to another model can be seen.
+    progress.stage == AnalysisStage.FALLBACK -> R.string.analysis_stage_trying
     else -> R.string.analysis_stage_preparing
 }

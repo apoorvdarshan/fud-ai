@@ -25,11 +25,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.NutrientAmount
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
 import com.apoorvdarshan.calorietracker.ui.components.WheelPicker
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 
 /**
@@ -51,9 +53,14 @@ fun NutritionPickerSheet(
     // before Save (e.g. to convert it when a unit switcher flips).
     onValueChange: ((Int) -> Unit)? = null,
     allowCustomValue: Boolean = false,
+    /** All values are times this: with 10, 12 is shown and typed as 1.2. */
+    scale: Int = 1,
     guidanceUpperLimit: Int? = null,
     customValueDetail: ((Int) -> String?)? = null
 ) {
+    fun text(value: Int): String =
+        if (scale == 1) value.toString() else NutrientAmount.editText(value / scale.toDouble())
+
     val items = remember(range, step) { (range.first..range.last step step).toList() }
     val snapped = (currentValue / step) * step
     val initial = snapped.coerceIn(range.first, range.last).let { v ->
@@ -64,8 +71,8 @@ fun NutritionPickerSheet(
     var customMode by remember(currentValue, range, step, allowCustomValue) {
         mutableStateOf(allowCustomValue && !isPresetValue)
     }
-    var customText by remember(currentValue) { mutableStateOf(currentValue.toString()) }
-    val customValue = customText.toIntOrNull()
+    var customText by remember(currentValue) { mutableStateOf(text(currentValue)) }
+    val customValue = (if (scale == 1) customText.toIntOrNull() else scaledGoal(customText, scale))
         ?.takeIf { it in 0..OptionalNutrientGoals.MaximumCustomGoal }
     val valueToSave = if (customMode) customValue else selected
 
@@ -79,7 +86,7 @@ fun NutritionPickerSheet(
                     stringResource(if (customMode) R.string.nutrient_use_preset_wheel else R.string.nutrient_custom_amount)
                 ) {
                     customMode = !customMode
-                    if (customMode) customText = selected.toString()
+                    if (customMode) customText = text(selected)
                 }
             }
             if (onResetToAuto != null) {
@@ -95,17 +102,22 @@ fun NutritionPickerSheet(
             if (customMode) {
                 FudGlassTextField(
                     value = customText,
-                    onValueChange = { value -> customText = value.filter(Char::isDigit).take(7) },
+                    onValueChange = { value ->
+                        customText = value.filter { it.isDigit() || (scale > 1 && it in DECIMAL_SEPARATORS) }.take(7)
+                    },
                     modifier = Modifier.weight(1f),
                     placeholder = "0",
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = if (scale == 1) KeyboardType.Number else KeyboardType.Decimal
+                    )
                 )
             } else {
                 WheelPicker(
                     items = items,
                     selected = selected,
                     onSelect = { selected = it; onValueChange?.invoke(it) },
-                    modifier = Modifier.width(120.dp)
+                    modifier = Modifier.width(120.dp),
+                    label = ::text
                 )
             }
             Text(unit, style = MaterialTheme.typography.titleMedium, color = settingsGrey)
@@ -113,13 +125,22 @@ fun NutritionPickerSheet(
         if (customMode) {
             customValue?.let { value -> customValueDetail?.invoke(value) }?.let { CustomValueNote(it) }
             if (customValue == null) {
-                CustomValueNote(stringResource(R.string.nutrient_custom_invalid))
+                CustomValueNote(
+                    stringResource(
+                        if (scale == 1) R.string.nutrient_custom_invalid else R.string.nutrient_custom_invalid_tenths
+                    )
+                )
             } else if (guidanceUpperLimit != null && customValue > guidanceUpperLimit) {
                 CustomValueNote(stringResource(R.string.nutrient_custom_upper_warning), warning = true)
             }
         }
     }
 }
+
+private const val DECIMAL_SEPARATORS = ".,٫"
+
+/** A typed goal such as "1.2" or "1,2" the way it is saved, times [scale]; null when it is no number. */
+internal fun scaledGoal(text: String, scale: Int): Int? = NutrientAmount.parse(text)?.let { (it * scale).roundToInt() }
 
 @Composable
 private fun CustomValueNote(text: String, warning: Boolean = false) {

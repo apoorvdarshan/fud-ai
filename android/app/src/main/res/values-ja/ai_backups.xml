@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">「写真と画像」と同じ</string>
+    <string name="model_backup_number">予備%1$d</string>
+    <string name="model_add_backup">予備を追加</string>
+    <string name="model_remove_backup">予備を削除</string>
+    <string name="model_choose">選択</string>
+    <string name="model_order_note">前のモデルが失敗するか上限に達すると、上から順に試します。</string>
+    <string name="model_repeated">上ですでに使われているため、飛ばされます</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">無料の選択肢</string>
+    <string name="free_options_gemini">無料で使える1日の上限がGemini Flashよりずっと多く、最初の1つに最適です。</string>
+    <string name="free_options_groq">上限がGeminiとは別なので、予備に向いています。1回のスキャンで写真3枚まで。</string>
+    <string name="free_options_openrouter">無料で使える1日の上限は少なめです。最後の予備に向いています。</string>
+    <string name="free_options_use">このモデルを使う</string>
+    <string name="free_options_use_primary">メインとして使う</string>
+    <string name="free_options_use_backup">予備として追加</string>
+    <string name="free_options_order">上限はモデルごとに別なので、いくつか順に追加すると無料スキャンが長持ちします。</string>
+    <string name="free_options_limits">上限は変わることがあります。最新の上限はプロバイダで確認してください。</string>
+    <string name="free_options_google">無料枠では、送信した内容をGoogleが製品の改善に使うことがあります。</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">%1$sで試しています…</string>
+    <string name="ai_error_all_failed">%1$sとすべての予備が失敗しました。%2$s</string>
+    <string name="ai_limit_add_backup">予備を追加</string>
+    <string name="ai_limit_hosted">AIはFud AIにまかせる</string>
+    <string name="ai_limit_meal_kept">食事はそのまま残っています</string>
+</resources>

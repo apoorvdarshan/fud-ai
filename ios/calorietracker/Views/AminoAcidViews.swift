@@ -52,12 +52,3 @@ private struct AminoAcidDetailRow: View {
         .accessibilityElement(children: .combine)
     }
 }
-
-/// Caption that introduces the amino acid rows inside a "More Nutrition" group.
-struct AminoAcidEstimateHeader: View {
-    var body: some View {
-        Text("Amino acids (AI estimate)")
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
-    }
-}

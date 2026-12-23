@@ -11,21 +11,23 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
     let iconName: String
     let value: Double
     let goal: Double
+    /// The amounts are small enough to need decimals, such as 0.46 mg. Nil in older snapshots.
+    var showsFractions: Bool? = nil
 
     var progress: Double {
         guard goal > 0 else { return 0 }
         return min(1.0, value / goal)
     }
 
-    var displayValue: String { Self.format(value) }
-    var displayGoal: String { Self.format(goal) }
+    var displayValue: String { format(value) }
+    var displayGoal: String { format(goal) }
     var displayCurrentWithUnit: String { "\(displayValue)\(unit)" }
     var displayGoalWithUnit: String { "\(displayGoal)\(unit)" }
     var displayPair: String { "\(displayCurrentWithUnit) / \(displayGoalWithUnit)" }
     var displayRemaining: String {
         String.localizedStringWithFormat(
-            NSLocalizedString("%lld%@ left", bundle: .main, comment: "Nutrient amount remaining"),
-            Int64(max(0, (goal - value).rounded())),
+            NSLocalizedString("%@%@ left", bundle: .main, comment: "Nutrient amount remaining"),
+            showsFractions == true ? format(max(0, goal - value)) : Int64(max(0, (goal - value).rounded())).formatted(),
             unit
         )
     }
@@ -38,12 +40,16 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
             unit: unit,
             iconName: iconName,
             value: 0,
-            goal: goal
+            goal: goal,
+            showsFractions: showsFractions
         )
     }
 
-    private static func format(_ value: Double) -> String {
-        "\(Int(value.rounded()))"
+    private func format(_ amount: Double) -> String {
+        guard showsFractions == true else { return "\(Int(amount.rounded()))" }
+        return amount.formatted(
+            .number.precision(.fractionLength(0...(amount < 1 ? 2 : 1))).rounded(rule: .toNearestOrAwayFromZero)
+        )
     }
 }
 

@@ -12,7 +12,7 @@ struct OptionalNutrientGoalsTests {
         let tooHigh = OptionalNutrientGoals.defaults.settingGoal(1_000_000, for: .vitaminD)
         let negative = OptionalNutrientGoals.defaults.settingGoal(-1, for: .iron)
 
-        #expect(tooHigh.goal(for: .vitaminD) == OptionalNutrientGoals.maximumCustomGoal)
+        #expect(tooHigh.savedGoal(for: .vitaminD) == OptionalNutrientGoals.maximumCustomGoal)
         #expect(negative.goal(for: .iron) == 0)
     }
 

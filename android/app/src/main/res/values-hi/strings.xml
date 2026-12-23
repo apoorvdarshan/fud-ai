@@ -485,15 +485,7 @@
     <string name="nutrition_unlock_editing">पोषण संपादन अनलॉक करें</string>
     <string name="nutrition_lock_editing">पोषण संपादन लॉक करें</string>
 
-    <string name="sheet_micro_sugar">चीनी</string>
-    <string name="sheet_micro_added_sugar">अतिरिक्त चीनी</string>
     <string name="sheet_micro_fiber">फ़ाइबर</string>
-    <string name="sheet_micro_saturated_fat">संतृप्त फैट</string>
-    <string name="sheet_micro_mono_fat">मोनो फैट</string>
-    <string name="sheet_micro_poly_fat">पॉली फैट</string>
-    <string name="sheet_micro_cholesterol">कोलेस्ट्रॉल</string>
-    <string name="sheet_micro_sodium">सोडियम</string>
-    <string name="sheet_micro_potassium">पोटैशियम</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">नोट जोड़ें</string>
@@ -736,7 +728,6 @@
     <string name="model_photos">फ़ोटो और इमेज</string>
     <string name="model_text">टेक्स्ट और चैट</string>
     <string name="model_backup">बैकअप</string>
-    <string name="model_same">फ़ोटो के मुख्य मॉडल जैसा</string>
     <string name="model_no_matches">कोई मॉडल नहीं मिला</string>
     <string name="model_keys">API कुंजियाँ</string>
     <string name="model_advanced">उन्नत सेटिंग्स</string>
@@ -1253,6 +1244,7 @@
     <string name="nutrient_custom_amount">कस्टम मात्रा</string>
     <string name="nutrient_use_preset_wheel">प्रीसेट व्हील का उपयोग करें</string>
     <string name="nutrient_custom_invalid">0 से 999,999 तक की पूर्ण संख्या दर्ज करें।</string>
+    <string name="nutrient_custom_invalid_tenths">0 से 99,999.9 तक की संख्या दर्ज करें।</string>
     <string name="nutrient_custom_upper_warning">वयस्कों के लिए सामान्य ऊपरी सेवन सीमा से अधिक। केवल स्वास्थ्य पेशेवर की सलाह पर ही उपयोग करें।</string>
     <string name="water_add">पानी जोड़ें</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1313,6 +1305,11 @@
     <string name="nutrient_short_vit_a">विट A</string>
     <string name="nutrient_short_vit_c">विट C</string>
     <string name="nutrient_short_vit_d">विट D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">विट E</string>
     <string name="nutrient_short_vit_k">विट K</string>
@@ -1432,6 +1429,28 @@
     <string name="nutrition_label_vitamin_k">विटामिन K</string>
     <string name="nutrition_label_folate">फोलेट</string>
     <string name="nutrition_label_omega3">ओमेगा-3</string>
+    <string name="nutrition_label_vitamin_b1">विटामिन B1</string>
+    <string name="nutrition_label_vitamin_b2">विटामिन B2</string>
+    <string name="nutrition_label_vitamin_b3">विटामिन B3</string>
+    <string name="nutrition_label_vitamin_b5">विटामिन B5</string>
+    <string name="nutrition_label_vitamin_b6">विटामिन B6</string>
+    <string name="nutrition_label_biotin">बायोटिन</string>
+    <string name="nutrition_label_choline">कोलीन</string>
+    <string name="nutrition_label_phosphorus">फॉस्फोरस</string>
+    <string name="nutrition_label_selenium">सेलेनियम</string>
+    <string name="nutrition_label_copper">कॉपर</string>
+    <string name="nutrition_label_manganese">मैंगनीज़</string>
+    <string name="nutrition_label_iodine">आयोडीन</string>
+    <string name="nutrition_section_vitamins">विटामिन</string>
+    <string name="nutrition_section_minerals">मिनरल</string>
+    <string name="nutrition_section_supplements">सप्लीमेंट</string>
+    <string name="nutrition_section_label_extras">लेबल पर दिए अन्य पोषक तत्व</string>
+    <string name="nutrition_estimate_missing">छूटे हुए पोषक तत्वों का अनुमान लगाएँ</string>
+    <string name="nutrition_estimating">अनुमान लगाया जा रहा है…</string>
+    <string name="nutrition_estimated">अनुमानित</string>
+    <string name="nutrition_estimate_caption">लेबल या बारकोड में जो नहीं दिया है, AI उसका अनुमान लगाता है।</string>
+    <string name="nutrition_estimate_uses_scan">एक AI स्कैन इस्तेमाल होगा।</string>
+    <string name="nutrition_estimate_failed">छूटे हुए पोषक तत्वों का अनुमान नहीं लगाया जा सका। फिर से कोशिश करें।</string>
     <string name="nutrition_section_home_cards">होम कार्ड</string>
     <string name="home_nutrients_pick_four">होम की सारांश पंक्ति के लिए एक से चार पोषक तत्व चुनें।</string>
     <string name="home_nutrients_pick_three_water">एक से चार पोषक तत्व चुनें। ट्रैकिंग चालू रहने पर उनके बाद पानी दिखता है।</string>
@@ -1630,7 +1649,6 @@
     <string name="analysis_stage_requesting">AI प्रदाता के जवाब का इंतज़ार है…</string>
     <string name="analysis_stage_responding">जवाब पढ़ा जा रहा है…</string>
     <string name="analysis_stage_validating">पोषण डेटा जाँचा जा रहा है…</string>
-    <string name="analysis_stage_fallback_attempt">बैकअप मॉडल आज़माया जा रहा है (प्रयास %1$d)…</string>
     <string name="analysis_elapsed_seconds">%1$d सेकंड बीते</string>
     <string name="coach_analyze_image_default">इस इमेज का विश्लेषण करें।</string>
     <string name="delete_food_preview">पूर्वावलोकन</string>

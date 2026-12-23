@@ -128,6 +128,8 @@ class HealthKitManager {
     /// v8: stepCount joined the read set for daily steps on Home.
     /// v9: workout samples joined the read set so Apple Watch / Health workouts
     /// can be imported into Fud AI without a Watch companion app.
+    /// The types of `mappedNutrientTypes` joined without a bump, so nobody is asked out of the
+    /// blue: Health asks for them the next time Fud AI is connected, and until then they are left out.
     private let typesVersion = 9
     private let typesVersionKey = "healthKitTypesVersion"
 
@@ -173,9 +175,24 @@ class HealthKitManager {
         .dietaryVitaminE,
         .dietaryVitaminK,
         .dietaryFolate,
+    ] + mappedNutrientTypes.map(\.identifier)
+
+    /// The nutrients of `FoodNutrient.mapped` that Apple Health has; it has no choline.
+    private static let mappedNutrientTypes: [(nutrient: FoodNutrient, identifier: HKQuantityTypeIdentifier)] = [
+        (.thiamin, .dietaryThiamin),
+        (.riboflavin, .dietaryRiboflavin),
+        (.niacin, .dietaryNiacin),
+        (.pantothenicAcid, .dietaryPantothenicAcid),
+        (.vitaminB6, .dietaryVitaminB6),
+        (.biotin, .dietaryBiotin),
+        (.phosphorus, .dietaryPhosphorus),
+        (.selenium, .dietarySelenium),
+        (.copper, .dietaryCopper),
+        (.manganese, .dietaryManganese),
+        (.iodine, .dietaryIodine),
     ]
 
-    private let expandedNutritionTypeIdentifiers: Set<HKQuantityTypeIdentifier> = [
+    private let expandedNutritionTypeIdentifiers: Set<HKQuantityTypeIdentifier> = Set([
         .dietaryCaffeine,
         .dietaryCalcium,
         .dietaryIron,
@@ -188,7 +205,7 @@ class HealthKitManager {
         .dietaryVitaminE,
         .dietaryVitaminK,
         .dietaryFolate,
-    ]
+    ] + mappedNutrientTypes.map(\.identifier))
 
     private var dietaryShareTypes: Set<HKSampleType> {
         Set(nutritionTypeIdentifiers.map { HKQuantityType($0) })
@@ -1218,6 +1235,9 @@ class HealthKitManager {
         append(.dietaryVitaminE, value: entry.vitaminE, unit: .gramUnit(with: .milli))
         append(.dietaryVitaminK, value: entry.vitaminK, unit: .gramUnit(with: .micro))
         append(.dietaryFolate, value: entry.folate, unit: .gramUnit(with: .micro))
+        for (nutrient, identifier) in Self.mappedNutrientTypes {
+            append(identifier, value: entry[nutrient], unit: recoveryUnit(for: identifier))
+        }
 
         return quantities
     }
@@ -1640,6 +1660,9 @@ class HealthKitManager {
                 polyunsaturatedFat: values[.dietaryFatPolyunsaturated],
                 cholesterol: values[.dietaryCholesterol],
                 caffeine: values[.dietaryCaffeine],
+                supplementalNutrients: Dictionary(uniqueKeysWithValues: HealthKitManager.mappedNutrientTypes.compactMap { nutrient, identifier in
+                    values[identifier].map { (nutrient.rawValue, nutrient.rounded($0)) }
+                }),
                 sodium: values[.dietarySodium],
                 potassium: values[.dietaryPotassium],
                 calcium: values[.dietaryCalcium],
@@ -1682,8 +1705,14 @@ class HealthKitManager {
         let unit = recoveryUnit(for: identifier)
         let predicate = HKQuery.predicateForObjects(withMetadataKey: "fudai_entry_id")
         let sortDescriptor = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: true)
+        // Somebody who connected Health before these types joined was never asked about them.
+        let mayBeUnasked = Self.mappedNutrientTypes.contains { $0.identifier == identifier }
         return await withCheckedContinuation { continuation in
             let query = HKSampleQuery(sampleType: type, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: [sortDescriptor]) { _, results, error in
+                if mayBeUnasked, (error as? HKError)?.code == .errorAuthorizationNotDetermined {
+                    continuation.resume(returning: [])
+                    return
+                }
                 guard error == nil, let samples = results as? [HKQuantitySample] else {
                     continuation.resume(returning: nil)
                     return
@@ -1708,7 +1737,10 @@ class HealthKitManager {
 
     /// Inverse of the units in nutritionQuantities(for:) — must stay in sync.
     private func recoveryUnit(for identifier: HKQuantityTypeIdentifier) -> HKUnit {
-        switch identifier {
+        if let nutrient = Self.mappedNutrientTypes.first(where: { $0.identifier == identifier })?.nutrient {
+            return HKUnit(from: nutrient.unit)
+        }
+        return switch identifier {
         case .dietaryEnergyConsumed:
             .kilocalorie()
         case .dietaryCholesterol, .dietarySodium, .dietaryPotassium, .dietaryCalcium,

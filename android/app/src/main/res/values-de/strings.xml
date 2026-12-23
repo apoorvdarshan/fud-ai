@@ -431,7 +431,6 @@
     <string name="analysis_stage_on_device">Läuft auf dem Gerät…</string>
     <string name="analysis_stage_responding">Antwort wird gelesen…</string>
     <string name="analysis_stage_validating">Nährwerte werden geprüft…</string>
-    <string name="analysis_stage_fallback_attempt">Ersatzmodell wird versucht (Versuch %1$d)…</string>
     <string name="analysis_stage_barcode">Barcode wird gesucht…</string>
     <string name="analysis_elapsed_seconds">%1$d s vergangen</string>
     <string name="analysis_estimate_range">Dauert meist etwa %1$d–%2$d s</string>
@@ -496,15 +495,7 @@
     <string name="nutrition_unlock_editing">Nährwertbearbeitung entsperren</string>
     <string name="nutrition_lock_editing">Nährwertbearbeitung sperren</string>
 
-    <string name="sheet_micro_sugar">Zucker</string>
-    <string name="sheet_micro_added_sugar">Zugesetzter Zucker</string>
     <string name="sheet_micro_fiber">Ballaststoffe</string>
-    <string name="sheet_micro_saturated_fat">Gesättigtes Fett</string>
-    <string name="sheet_micro_mono_fat">Einfach unges. Fett</string>
-    <string name="sheet_micro_poly_fat">Mehrfach unges. Fett</string>
-    <string name="sheet_micro_cholesterol">Cholesterin</string>
-    <string name="sheet_micro_sodium">Natrium</string>
-    <string name="sheet_micro_potassium">Kalium</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Notiz hinzufügen</string>
@@ -747,7 +738,6 @@
     <string name="model_photos">Fotos &amp; Bilder</string>
     <string name="model_text">Text &amp; Chat</string>
     <string name="model_backup">Ersatz</string>
-    <string name="model_same">Wie das Hauptmodell für Fotos</string>
     <string name="model_no_matches">Keine passenden Modelle</string>
     <string name="model_keys">API-Schlüssel</string>
     <string name="model_advanced">Erweiterte Einstellungen</string>
@@ -1264,6 +1254,7 @@
     <string name="nutrient_custom_amount">Eigene Menge</string>
     <string name="nutrient_use_preset_wheel">Vorgabe-Rad verwenden</string>
     <string name="nutrient_custom_invalid">Gib eine ganze Zahl von 0 bis 999.999 ein.</string>
+    <string name="nutrient_custom_invalid_tenths">Gib eine Zahl von 0 bis 99.999,9 ein.</string>
     <string name="nutrient_custom_upper_warning">Über der allgemeinen oberen Zufuhrgrenze für Erwachsene. Nur auf Empfehlung einer medizinischen Fachkraft verwenden.</string>
     <string name="water_add">Wasser hinzufügen</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1324,6 +1315,11 @@
     <string name="nutrient_short_vit_a">Vit. A</string>
     <string name="nutrient_short_vit_c">Vit. C</string>
     <string name="nutrient_short_vit_d">Vit. D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Vit. E</string>
     <string name="nutrient_short_vit_k">Vit. K</string>
@@ -1443,6 +1439,28 @@
     <string name="nutrition_label_vitamin_k">Vitamin K</string>
     <string name="nutrition_label_folate">Folat</string>
     <string name="nutrition_label_omega3">Omega-3</string>
+    <string name="nutrition_label_vitamin_b1">Vitamin B1</string>
+    <string name="nutrition_label_vitamin_b2">Vitamin B2</string>
+    <string name="nutrition_label_vitamin_b3">Vitamin B3</string>
+    <string name="nutrition_label_vitamin_b5">Vitamin B5</string>
+    <string name="nutrition_label_vitamin_b6">Vitamin B6</string>
+    <string name="nutrition_label_biotin">Biotin</string>
+    <string name="nutrition_label_choline">Cholin</string>
+    <string name="nutrition_label_phosphorus">Phosphor</string>
+    <string name="nutrition_label_selenium">Selen</string>
+    <string name="nutrition_label_copper">Kupfer</string>
+    <string name="nutrition_label_manganese">Mangan</string>
+    <string name="nutrition_label_iodine">Jod</string>
+    <string name="nutrition_section_vitamins">Vitamine</string>
+    <string name="nutrition_section_minerals">Mineralstoffe</string>
+    <string name="nutrition_section_supplements">Nahrungsergänzung</string>
+    <string name="nutrition_section_label_extras">Außerdem auf dem Etikett</string>
+    <string name="nutrition_estimate_missing">Fehlende Nährwerte schätzen</string>
+    <string name="nutrition_estimating">Wird geschätzt…</string>
+    <string name="nutrition_estimated">Geschätzt</string>
+    <string name="nutrition_estimate_caption">Die KI schätzt Werte, die auf dem Etikett oder beim Barcode fehlen.</string>
+    <string name="nutrition_estimate_uses_scan">Verbraucht einen KI-Scan.</string>
+    <string name="nutrition_estimate_failed">Die fehlenden Nährwerte konnten nicht geschätzt werden. Versuch es noch einmal.</string>
     <string name="nutrition_section_home_cards">Karten auf Start</string>
     <string name="home_nutrients_pick_four">Wähle ein bis vier Nährstoffe für die Übersichtszeile auf Start.</string>
     <string name="home_nutrients_pick_three_water">Wähle ein bis vier Nährstoffe. Wasser wird danach angezeigt, solange die Aufzeichnung aktiviert ist.</string>

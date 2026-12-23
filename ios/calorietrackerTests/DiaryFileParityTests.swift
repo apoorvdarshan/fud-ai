@@ -113,7 +113,7 @@ struct DiaryFileParityTests {
             sugar: nutrients["sugar_g"].double, addedSugar: nutrients["added_sugar_g"].double, fiber: nutrients["fiber_g"].double,
             saturatedFat: nutrients["saturated_fat_g"].double, monounsaturatedFat: nutrients["monounsaturated_fat_g"].double,
             polyunsaturatedFat: nutrients["polyunsaturated_fat_g"].double, cholesterol: nutrients["cholesterol_mg"].double,
-            caffeine: nutrients["caffeine_mg"].double, supplementalNutrients: row.supplemental.fields.mapValues { $0.double! },
+            caffeine: nutrients["caffeine_mg"].double, supplementalNutrients: nutrientMap(row),
             sodium: nutrients["sodium_mg"].double, potassium: nutrients["potassium_mg"].double, transFat: nutrients["trans_fat_g"].double,
             calcium: nutrients["calcium_mg"].double, iron: nutrients["iron_mg"].double, magnesium: nutrients["magnesium_mg"].double,
             zinc: nutrients["zinc_mg"].double, vitaminA: nutrients["vitamin_a_mcg"].double, vitaminC: nutrients["vitamin_c_mg"].double,
@@ -124,6 +124,15 @@ struct DiaryFileParityTests {
                 MealIngredient(name: $0[0].string!, grams: $0[1].double!, calories: $0[2].int!, protein: $0[3].double!, carbs: $0[4].double!, fat: $0[5].double!)
             }
         )
+    }
+
+    /// Everything without a field of its own, by the keys of a food's map.
+    private func nutrientMap(_ row: SharedExample) -> [String: Double] {
+        var map = row.supplemental.fields.mapValues { $0.double! }
+        for nutrient in FoodNutrient.mapped { map[nutrient.rawValue] = row.nutrients[nutrient.exportKey].double }
+        for label in row.label.list { map["label.\(label[2].string!).\(label[0].string!)"] = label[1].double! }
+        for key in row.estimated.strings { map["estimated.\(key)"] = 1 }
+        return map
     }
 
     private func water(_ row: SharedExample) -> WaterEntry {

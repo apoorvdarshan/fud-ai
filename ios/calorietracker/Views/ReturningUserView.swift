@@ -622,6 +622,7 @@ struct ReturningUserView: View {
                 AIProviderSettings.migrateLegacyGeminiModelsIfNeeded()
                 SpeechSettings.migrateMatchingPrimaryProviderIfNeeded()
                 AIProviderSettings.migrateFallbackBaseURLsIfNeeded()
+                AIProviderSettings.moveBackupsToListsIfNeeded()
                 // A backup taken mid-setup, after a wipe, or by a newer app has
                 // no usable profile, so it must not skip setup.
                 finishedSetup = backupFinishedSetup && UserProfile.load() != nil

@@ -10,36 +10,18 @@ struct OptionalNutrientGoalsSettingsView: View {
 
     var body: some View {
         List {
-            Section {
-                ForEach(OptionalNutrient.allCases) { nutrient in
-                    Button {
-                        editingNutrient = nutrient
-                    } label: {
-                        HStack(spacing: 12) {
-                            Label {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(nutrient.displayName)
-                                    Text(nutrient.localizedGoalStyle)
-                                        .font(.footnote)
-                                        .foregroundStyle(.secondary)
-                                }
-                            } icon: {
-                                Image(systemName: nutrient.outlineIconName)
-                                    .foregroundStyle(AppColors.calorie)
-                            }
-                            Spacer(minLength: 0)
-                            Text("\(goals.goal(for: nutrient)) \(nutrient.unit)")
-                                .foregroundStyle(.secondary)
-                            SettingsChevron()
-                        }
-                        .contentShape(.rect)
+            ForEach(NutrientGroup.allCases) { group in
+                Section {
+                    ForEach(group.nutrients.compactMap(\.optionalNutrient)) { row(for: $0) }
+                } header: {
+                    Text(group.title)
+                } footer: {
+                    if group == NutrientGroup.allCases.last {
+                        Text("Goal updates keep your custom values. Set a nutrient back to its default to let AI adjust it again.")
                     }
-                    .buttonStyle(.plain)
                 }
-            } footer: {
-                Text("Goal updates keep your custom values. Set a nutrient back to its default to let AI adjust it again.")
+                .listRowBackground(AppColors.appCard)
             }
-            .listRowBackground(AppColors.appCard)
 
             Section {
                 Toggle(isOn: $aminoAcidsEnabled) {
@@ -64,9 +46,10 @@ struct OptionalNutrientGoalsSettingsView: View {
             NutritionPickerSheet(
                 label: nutrient.displayName,
                 unit: nutrient.unit,
-                currentValue: goals.goal(for: nutrient),
+                currentValue: goals.savedGoal(for: nutrient),
                 range: nutrient.range,
                 step: nutrient.step,
+                scale: nutrient.goalScale,
                 allowsCustomValue: true,
                 guidanceUpperLimit: nutrient.generalAdultUpperLimit,
                 customValueDetail: nutrient.customValueDetail
@@ -74,6 +57,33 @@ struct OptionalNutrientGoalsSettingsView: View {
                 save(goals.settingGoal(value, for: nutrient))
             }
         }
+    }
+
+    private func row(for nutrient: OptionalNutrient) -> some View {
+        Button {
+            editingNutrient = nutrient
+        } label: {
+            HStack(spacing: 12) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(nutrient.displayName)
+                        Text(nutrient.localizedGoalStyle)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: nutrient.outlineIconName)
+                        .foregroundStyle(AppColors.calorie)
+                }
+                Spacer(minLength: 0)
+                Text(verbatim: "\(goals.goal(for: nutrient).formatted()) \(nutrient.unit)")
+                    .foregroundStyle(.secondary)
+                SettingsChevron()
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("nutrientGoal.\(nutrient.rawValue)")
     }
 
     private func save(_ newGoals: OptionalNutrientGoals) {

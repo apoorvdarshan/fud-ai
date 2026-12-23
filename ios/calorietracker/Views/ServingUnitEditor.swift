@@ -198,7 +198,7 @@ struct ServingUnitEditor: View {
     /// Parse a decimal string — accepts both "." (C locale) and "," (user locale).
     /// Tries C-locale parsing first, then locale-aware as fallback.
     static func parseDecimal(_ string: String, locale: Locale = .current) -> Double? {
-        let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines).withWesternDigits
         guard !trimmed.isEmpty else { return nil }
         if let value = Double(trimmed) {
             return value
@@ -214,6 +214,19 @@ struct ServingUnitEditor: View {
         }
         normalized = normalized.replacingOccurrences(of: decimalSeparator, with: ".")
         return Double(normalized)
+    }
+}
+
+nonisolated extension String {
+    /// The digits of every script, such as the Arabic ones, as 0–9, which is all `Double` reads.
+    var withWesternDigits: String {
+        String(map { character in
+            guard character.unicodeScalars.count == 1,
+                  character.unicodeScalars.first?.properties.numericType == .decimal,
+                  let digit = character.wholeNumberValue
+            else { return character }
+            return Character(String(digit))
+        })
     }
 }
 

@@ -30,6 +30,11 @@ class ChatRepository(private val prefs: PreferencesStore) {
         prefs.setChatHistory(current + message)
     }
 
+    /** Takes back a message that was never answered. */
+    suspend fun remove(id: UUID) = mutex.withLock {
+        prefs.setChatHistory(prefs.chatHistory.first().filterNot { it.id == id })
+    }
+
     suspend fun replaceAll(messages: List<ChatMessage>) = mutex.withLock {
         prefs.setChatHistory(messages)
     }

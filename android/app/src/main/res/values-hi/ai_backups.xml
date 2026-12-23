@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">फ़ोटो और इमेज जैसा ही</string>
+    <string name="model_backup_number">बैकअप %1$d</string>
+    <string name="model_add_backup">बैकअप जोड़ें</string>
+    <string name="model_remove_backup">बैकअप हटाएँ</string>
+    <string name="model_choose">चुनें</string>
+    <string name="model_order_note">पिछला मॉडल विफल होने या उसकी सीमा पूरी होने पर ऊपर से नीचे आज़माए जाते हैं।</string>
+    <string name="model_repeated">ऊपर पहले से है, इसलिए छोड़ा जाता है</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">मुफ़्त विकल्प</string>
+    <string name="free_options_gemini">Gemini Flash से कहीं ज़्यादा मुफ़्त दैनिक सीमा। शुरुआत के लिए सबसे अच्छा।</string>
+    <string name="free_options_groq">इसकी सीमा Gemini से अलग है, इसलिए यह अच्छा बैकअप है। हर स्कैन में 3 फ़ोटो तक।</string>
+    <string name="free_options_openrouter">छोटी मुफ़्त दैनिक सीमा। आखिरी बैकअप के लिए अच्छा।</string>
+    <string name="free_options_use">यह मॉडल इस्तेमाल करें</string>
+    <string name="free_options_use_primary">मुख्य मॉडल बनाएँ</string>
+    <string name="free_options_use_backup">बैकअप के रूप में जोड़ें</string>
+    <string name="free_options_order">हर मॉडल की अपनी सीमा होती है, इसलिए क्रम से कुछ मॉडल जोड़ने पर मुफ़्त स्कैन ज़्यादा चलते हैं।</string>
+    <string name="free_options_limits">सीमाएँ बदलती रहती हैं। मौजूदा सीमाएँ प्रदाता के यहाँ देखें।</string>
+    <string name="free_options_google">मुफ़्त टियर में Google आपकी भेजी चीज़ों का इस्तेमाल अपने प्रोडक्ट बेहतर बनाने में कर सकता है।</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">%1$s आज़माया जा रहा है…</string>
+    <string name="ai_error_all_failed">%1$s और सभी बैकअप विफल रहे। %2$s</string>
+    <string name="ai_limit_add_backup">बैकअप जोड़ें</string>
+    <string name="ai_limit_hosted">AI को Fud AI पर छोड़ें</string>
+    <string name="ai_limit_meal_kept">आपका खाना अब भी यहाँ है</string>
+</resources>

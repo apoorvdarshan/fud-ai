@@ -58,9 +58,14 @@ import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AminoAcid
 import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
+import com.apoorvdarshan.calorietracker.models.LabelNutrient
+import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
+import com.apoorvdarshan.calorietracker.models.NutrientAmount
+import com.apoorvdarshan.calorietracker.models.NutrientGroup
+import com.apoorvdarshan.calorietracker.models.OptionalNutrient
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
-import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.ui.components.AppCard
@@ -73,6 +78,7 @@ import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
+import com.apoorvdarshan.calorietracker.ui.components.amountText
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import com.apoorvdarshan.calorietracker.ui.components.homeNumber
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -101,35 +107,9 @@ fun NutritionDetailSheet(
     val protein = entries.sumOf { it.protein }
     val carbs = entries.sumOf { it.carbs }
     val fat = entries.sumOf { it.fat }
-    val sugar = entries.sumOf { it.sugar ?: 0.0 }
-    val addedSugar = entries.sumOf { it.addedSugar ?: 0.0 }
-    val fiber = entries.sumOf { it.fiber ?: 0.0 }
-    val satFat = entries.sumOf { it.saturatedFat ?: 0.0 }
-    val monoFat = entries.sumOf { it.monounsaturatedFat ?: 0.0 }
-    val polyFat = entries.sumOf { it.polyunsaturatedFat ?: 0.0 }
-    val cholesterol = entries.sumOf { it.cholesterol ?: 0.0 }
-    val caffeine = entries.sumOf { it.caffeine ?: 0.0 }
-    val supplementalNutrients = SupplementalNutrient.values().associateWith { nutrient ->
-        entries.sumOf { it.supplementalNutrients[nutrient.storageKey] ?: 0.0 }
-    }
-    val sodium = entries.sumOf { it.sodium ?: 0.0 }
-    val potassium = entries.sumOf { it.potassium ?: 0.0 }
-    val transFat = entries.sumOf { it.transFat ?: 0.0 }
-    val calcium = entries.sumOf { it.calcium ?: 0.0 }
-    val iron = entries.sumOf { it.iron ?: 0.0 }
-    val magnesium = entries.sumOf { it.magnesium ?: 0.0 }
-    val zinc = entries.sumOf { it.zinc ?: 0.0 }
-    val vitaminA = entries.sumOf { it.vitaminA ?: 0.0 }
-    val vitaminC = entries.sumOf { it.vitaminC ?: 0.0 }
-    val vitaminD = entries.sumOf { it.vitaminD ?: 0.0 }
-    val vitaminB12 = entries.sumOf { it.vitaminB12 ?: 0.0 }
-    val vitaminE = entries.sumOf { it.vitaminE ?: 0.0 }
-    val vitaminK = entries.sumOf { it.vitaminK ?: 0.0 }
-    val folate = entries.sumOf { it.folate ?: 0.0 }
-    val omega3 = entries.sumOf { it.omega3 ?: 0.0 }
+    val foods = remember(entries) { entries.map { MealMicronutrientSnapshot.from(it) } }
+    val labelTotals = remember(entries) { LabelNutrient.totals(entries.map { it.supplementalNutrients }) }
     val aminoAcidTotals = AminoAcidEstimates.dailyTotals(entries)
-
-    fun fmt(v: Double): String = if (v == 0.0) "—" else homeNumber(v)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -204,63 +184,28 @@ fun NutritionDetailSheet(
                 }
             }
 
-            item { SectionHeader(stringResource(R.string.nutrition_section_detailed)) }
-            item {
-                Card {
-                    DetailRow(stringResource(R.string.nutrition_label_sugar), fmt(sugar), stringResource(R.string.unit_g), goal = optionalGoals.sugar.formattedWholeNumber(), progress = fraction(sugar, optionalGoals.sugar))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_added_sugar), fmt(addedSugar), stringResource(R.string.unit_g), goal = optionalGoals.addedSugar.formattedWholeNumber(), progress = fraction(addedSugar, optionalGoals.addedSugar))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_fiber), fmt(fiber), stringResource(R.string.unit_g), goal = optionalGoals.fiber.formattedWholeNumber(), progress = fraction(fiber, optionalGoals.fiber))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_saturated_fat), fmt(satFat), stringResource(R.string.unit_g), goal = optionalGoals.saturatedFat.formattedWholeNumber(), progress = fraction(satFat, optionalGoals.saturatedFat))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_mono_fat), fmt(monoFat), stringResource(R.string.unit_g))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_poly_fat), fmt(polyFat), stringResource(R.string.unit_g))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_cholesterol), fmt(cholesterol), stringResource(R.string.unit_mg), goal = optionalGoals.cholesterol.formattedWholeNumber(), progress = fraction(cholesterol, optionalGoals.cholesterol))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_caffeine), fmt(caffeine), stringResource(R.string.unit_mg), goal = optionalGoals.caffeine.formattedWholeNumber(), progress = fraction(caffeine, optionalGoals.caffeine))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_sodium), fmt(sodium), stringResource(R.string.unit_mg), goal = optionalGoals.sodium.formattedWholeNumber(), progress = fraction(sodium, optionalGoals.sodium))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_potassium), fmt(potassium), stringResource(R.string.unit_mg), goal = optionalGoals.potassium.formattedWholeNumber(), progress = fraction(potassium, optionalGoals.potassium))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_trans_fat), fmt(transFat), stringResource(R.string.unit_g), goal = optionalGoals.transFat.formattedWholeNumber(), progress = fraction(transFat, optionalGoals.transFat))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_calcium), fmt(calcium), stringResource(R.string.unit_mg), goal = optionalGoals.calcium.formattedWholeNumber(), progress = fraction(calcium, optionalGoals.calcium))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_iron), fmt(iron), stringResource(R.string.unit_mg), goal = optionalGoals.iron.formattedWholeNumber(), progress = fraction(iron, optionalGoals.iron))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_magnesium), fmt(magnesium), stringResource(R.string.unit_mg), goal = optionalGoals.magnesium.formattedWholeNumber(), progress = fraction(magnesium, optionalGoals.magnesium))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_zinc), fmt(zinc), stringResource(R.string.unit_mg), goal = optionalGoals.zinc.formattedWholeNumber(), progress = fraction(zinc, optionalGoals.zinc))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_vitamin_a), fmt(vitaminA), stringResource(R.string.unit_mcg), goal = optionalGoals.vitaminA.formattedWholeNumber(), progress = fraction(vitaminA, optionalGoals.vitaminA))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_vitamin_c), fmt(vitaminC), stringResource(R.string.unit_mg), goal = optionalGoals.vitaminC.formattedWholeNumber(), progress = fraction(vitaminC, optionalGoals.vitaminC))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_vitamin_d), fmt(vitaminD), stringResource(R.string.unit_mcg), goal = optionalGoals.vitaminD.formattedWholeNumber(), progress = fraction(vitaminD, optionalGoals.vitaminD))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_vitamin_b12), fmt(vitaminB12), stringResource(R.string.unit_mcg), goal = optionalGoals.vitaminB12.formattedWholeNumber(), progress = fraction(vitaminB12, optionalGoals.vitaminB12))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_vitamin_e), fmt(vitaminE), stringResource(R.string.unit_mg), goal = optionalGoals.vitaminE.formattedWholeNumber(), progress = fraction(vitaminE, optionalGoals.vitaminE))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_vitamin_k), fmt(vitaminK), stringResource(R.string.unit_mcg), goal = optionalGoals.vitaminK.formattedWholeNumber(), progress = fraction(vitaminK, optionalGoals.vitaminK))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_folate), fmt(folate), stringResource(R.string.unit_mcg), goal = optionalGoals.folate.formattedWholeNumber(), progress = fraction(folate, optionalGoals.folate))
-                    Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_omega3), fmt(omega3), stringResource(R.string.unit_g), goal = optionalGoals.omega3.formattedWholeNumber(), progress = fraction(omega3, optionalGoals.omega3))
-                    SupplementalNutrient.values().forEach { nutrient ->
-                        Hairline()
-                        DetailRow(
-                            stringResource(nutrient.displayNameRes),
-                            fmt(supplementalNutrients[nutrient] ?: 0.0),
-                            stringResource(R.string.unit_g),
-                            goal = optionalGoals.valueFor(nutrient.optionalNutrient).formattedWholeNumber(),
-                            progress = fraction(supplementalNutrients[nutrient] ?: 0.0, optionalGoals.valueFor(nutrient.optionalNutrient))
-                        )
+            NutrientGroup.entries.forEach { group ->
+                val listed = group.nutrients.filter { it.isListed(foods, optionalGoals) }
+                if (listed.isEmpty()) return@forEach
+                item { SectionHeader(stringResource(group.titleRes)) }
+                item {
+                    Card {
+                        listed.forEachIndexed { index, nutrient ->
+                            if (index > 0) Hairline()
+                            NutrientRow(nutrient, nutrient.total(foods), nutrient.goal, optionalGoals)
+                        }
+                    }
+                }
+            }
+
+            if (labelTotals.isNotEmpty()) {
+                item { SectionHeader(stringResource(R.string.nutrition_section_label_extras)) }
+                item {
+                    Card {
+                        labelTotals.forEachIndexed { index, (nutrient, amount) ->
+                            if (index > 0) Hairline()
+                            DetailRow(nutrient.name, NutrientAmount.text(amount), nutrient.unitText())
+                        }
                     }
                 }
             }
@@ -419,48 +364,15 @@ private fun HomeTopNutrientPickerDialog(
                     }
                 }
             }
-            items(HomeTopNutrient.values().toList(), key = { it.name }) { nutrient ->
-                val checked = nutrient in draft
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(AppLayout.FieldCorner))
-                        .background(
-                            if (checked) AppColors.Calorie.copy(alpha = 0.1f)
-                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
-                        )
-                        .testTag("nutrition.picker.${nutrient.name}")
-                        .toggleable(value = checked, role = Role.Checkbox) { toggle(nutrient) }
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        Modifier
-                            .size(28.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(
-                                if (checked) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (checked) {
-                            Icon(
-                                Icons.Filled.Check,
-                                contentDescription = null,
-                                tint = AppColors.OnCalorie,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(nutrient.displayNameRes), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                        Text(
-                            stringResource(nutrient.unitRes),
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+            HomeTopNutrient.sections.forEach { (group, nutrients) ->
+                item(key = group?.name ?: "macros") {
+                    AppSectionTitle(
+                        stringResource(group?.titleRes ?: R.string.nutrition_section_macros),
+                        Modifier.padding(start = 14.dp, top = 8.dp)
+                    )
+                }
+                items(nutrients, key = { it.name }) { nutrient ->
+                    PickerRow(nutrient, checked = nutrient in draft, onToggle = { toggle(nutrient) })
                 }
             }
         }
@@ -476,6 +388,70 @@ private fun HomeTopNutrientPickerDialog(
             primaryEnabled = draft.size in 1..selectionLimit
         )
     }
+}
+
+@Composable
+private fun PickerRow(nutrient: HomeTopNutrient, checked: Boolean, onToggle: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(AppLayout.FieldCorner))
+            .background(
+                if (checked) AppColors.Calorie.copy(alpha = 0.1f)
+                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
+            )
+            .testTag("nutrition.picker.${nutrient.name}")
+            .toggleable(value = checked, role = Role.Checkbox) { onToggle() }
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            Modifier
+                .size(28.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(
+                    if (checked) AppColors.Calorie else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            if (checked) {
+                Icon(
+                    Icons.Filled.Check,
+                    contentDescription = null,
+                    tint = AppColors.OnCalorie,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(nutrient.displayNameRes), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+            Text(
+                stringResource(nutrient.unitRes),
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+/** Supplements are only listed when eaten or aimed for, and biotin and iodine when a food has them. */
+internal fun FoodNutrient.isListed(foods: List<MealMicronutrientSnapshot>, goals: OptionalNutrientGoals): Boolean = when {
+    group == NutrientGroup.SUPPLEMENTS -> foods.any { (it[this] ?: 0.0) > 0 } || goal?.let { goals.valueFor(it) > 0 } == true
+    isRarelyKnown -> foods.any { it[this] != null }
+    else -> true
+}
+
+/** [amount] null: foods were logged, but none of them says how much it has. */
+@Composable
+private fun NutrientRow(nutrient: FoodNutrient, amount: Double?, goal: OptionalNutrient?, goals: OptionalNutrientGoals) {
+    DetailRow(
+        stringResource(nutrient.displayNameRes),
+        amount?.let { nutrient.amountText(it) } ?: UNKNOWN_AMOUNT,
+        stringResource(nutrient.unitRes),
+        goal = goal?.let { it.goalText(goals.valueFor(it)) },
+        progress = goal?.let { fraction(amount ?: 0.0, goals.goalFor(it)) }
+    )
 }
 
 /** A nutrient, how much of it, and a bar toward its goal. The amount moves below a long name. */
@@ -516,8 +492,8 @@ private fun Amount(value: String, rest: String, modifier: Modifier = Modifier) {
     )
     Text(
         buildAnnotatedString {
-            // Nothing logged: a quiet dash.
-            if (value == "—") withStyle(restStyle.copy(fontSize = 17.sp)) { append(value) } else append(value)
+            // Nobody knows: a quiet dash.
+            if (value == UNKNOWN_AMOUNT) withStyle(restStyle.copy(fontSize = 17.sp)) { append(value) } else append(value)
             withStyle(restStyle) { append(" $rest") }
         },
         modifier = modifier,

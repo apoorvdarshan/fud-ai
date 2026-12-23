@@ -16,9 +16,4 @@ enum class SupplementalNutrient(
     TAURINE("taurine", "taurine", "Taurine", R.string.nutrition_label_taurine),
     BETAINE("betaine", "betaine", "Betaine", R.string.nutrition_label_betaine),
     HMB("hmb", "hmb", "HMB", R.string.nutrition_label_hmb)
-
-    ;
-
-    val optionalNutrient: OptionalNutrient
-        get() = OptionalNutrient.valueOf(name)
 }

@@ -10,40 +10,17 @@ struct EditFoodEntryView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(\.dismiss) private var dismiss
 
-    @State private var showsMoreNutrition = false
+    @State private var nutritionUnlocked = false
     // Base values (the entry's nutrition at its logged serving size)
     @State private var baseCalories: Int
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
-    @AppStorage(AminoAcidSettings.enabledKey) private var aminoAcidsEnabled = false
     @State private var baseProtein: Double
     @State private var baseCarbs: Double
     @State private var baseFat: Double
     @State private var baseServingSizeGrams: Double
-    @State private var baseSugar: Double?
-    @State private var baseAddedSugar: Double?
-    @State private var baseFiber: Double?
-    @State private var baseSaturatedFat: Double?
-    @State private var baseMonounsaturatedFat: Double?
-    @State private var basePolyunsaturatedFat: Double?
-    @State private var baseCholesterol: Double?
-    @State private var baseCaffeine: Double?
-    @State private var baseSupplementalNutrients: [String: Double]
-    @State private var baseSodium: Double?
-    @State private var basePotassium: Double?
-    @State private var baseTransFat: Double?
-    @State private var baseCalcium: Double?
-    @State private var baseIron: Double?
-    @State private var baseMagnesium: Double?
-    @State private var baseZinc: Double?
-    @State private var baseVitaminA: Double?
-    @State private var baseVitaminC: Double?
-    @State private var baseVitaminD: Double?
-    @State private var baseVitaminB12: Double?
-    @State private var baseVitaminE: Double?
-    @State private var baseVitaminK: Double?
-    @State private var baseFolate: Double?
-    @State private var baseOmega3: Double?
+    @State private var baseNutrients: MealMicronutrientSnapshot
     @State private var baseIngredients: [MealIngredient]
+    @State private var nutrientsEstimator = MissingNutrientsEstimator()
     @State private var aiAllergens: [String]
     @State private var servingUnitOptions: [ServingUnitOption]
     @State private var servingSizeIsKnown: Bool
@@ -77,34 +54,9 @@ struct EditFoodEntryView: View {
     private var scaledProtein: Double { baseProtein * scale }
     private var scaledCarbs: Double { baseCarbs * scale }
     private var scaledFat: Double { baseFat * scale }
-    private var scaledSugar: Double? { baseSugar.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledAddedSugar: Double? { baseAddedSugar.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledFiber: Double? { baseFiber.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledSaturatedFat: Double? { baseSaturatedFat.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledMonounsaturatedFat: Double? { baseMonounsaturatedFat.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledPolyunsaturatedFat: Double? { basePolyunsaturatedFat.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledCholesterol: Double? { baseCholesterol.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledCaffeine: Double? { baseCaffeine.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledSupplementalNutrients: [String: Double] {
-        scale == 1
-            ? baseSupplementalNutrients
-            : AminoAcidEstimates.roundedSupplementalNutrients(baseSupplementalNutrients, scaledBy: scale)
+    private var scaledNutrients: MealMicronutrientSnapshot {
+        scale == 1 ? baseNutrients : baseNutrients.portion(scale: scale)
     }
-    private var scaledSodium: Double? { baseSodium.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledPotassium: Double? { basePotassium.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledTransFat: Double? { baseTransFat.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledCalcium: Double? { baseCalcium.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledIron: Double? { baseIron.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledMagnesium: Double? { baseMagnesium.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledZinc: Double? { baseZinc.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledVitaminA: Double? { baseVitaminA.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledVitaminC: Double? { baseVitaminC.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledVitaminD: Double? { baseVitaminD.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledVitaminB12: Double? { baseVitaminB12.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledVitaminE: Double? { baseVitaminE.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledVitaminK: Double? { baseVitaminK.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledFolate: Double? { baseFolate.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
-    private var scaledOmega3: Double? { baseOmega3.map { scale == 1 ? $0 : round($0 * scale * 10) / 10 } }
     private var scaledIngredients: [MealIngredient] {
         baseIngredients.map { $0.removingPhotos(withIDs: removedPhotoIDs).scaled(by: scale) }
     }
@@ -142,30 +94,7 @@ struct EditFoodEntryView: View {
         self._baseCarbs = State(initialValue: entry.carbs)
         self._baseFat = State(initialValue: entry.fat)
         self._baseServingSizeGrams = State(initialValue: serving)
-        self._baseSugar = State(initialValue: entry.sugar)
-        self._baseAddedSugar = State(initialValue: entry.addedSugar)
-        self._baseFiber = State(initialValue: entry.fiber)
-        self._baseSaturatedFat = State(initialValue: entry.saturatedFat)
-        self._baseMonounsaturatedFat = State(initialValue: entry.monounsaturatedFat)
-        self._basePolyunsaturatedFat = State(initialValue: entry.polyunsaturatedFat)
-        self._baseCholesterol = State(initialValue: entry.cholesterol)
-        self._baseCaffeine = State(initialValue: entry.caffeine)
-        self._baseSupplementalNutrients = State(initialValue: entry.supplementalNutrients)
-        self._baseSodium = State(initialValue: entry.sodium)
-        self._basePotassium = State(initialValue: entry.potassium)
-        self._baseTransFat = State(initialValue: entry.transFat)
-        self._baseCalcium = State(initialValue: entry.calcium)
-        self._baseIron = State(initialValue: entry.iron)
-        self._baseMagnesium = State(initialValue: entry.magnesium)
-        self._baseZinc = State(initialValue: entry.zinc)
-        self._baseVitaminA = State(initialValue: entry.vitaminA)
-        self._baseVitaminC = State(initialValue: entry.vitaminC)
-        self._baseVitaminD = State(initialValue: entry.vitaminD)
-        self._baseVitaminB12 = State(initialValue: entry.vitaminB12)
-        self._baseVitaminE = State(initialValue: entry.vitaminE)
-        self._baseVitaminK = State(initialValue: entry.vitaminK)
-        self._baseFolate = State(initialValue: entry.folate)
-        self._baseOmega3 = State(initialValue: entry.omega3)
+        self._baseNutrients = State(initialValue: MealMicronutrientSnapshot(from: entry))
         self._baseIngredients = State(initialValue: entry.ingredients)
         self._aiAllergens = State(initialValue: entry.aiAllergens)
         self._servingUnitOptions = State(initialValue: normalizedServingUnitOptions)
@@ -193,60 +122,20 @@ struct EditFoodEntryView: View {
         return String(format: "%.1f", value)
     }
 
-    private var currentMicros: MealMicronutrientSnapshot {
-        MealMicronutrientSnapshot(
-            sugar: baseSugar,
-            addedSugar: baseAddedSugar,
-            fiber: baseFiber,
-            saturatedFat: baseSaturatedFat,
-            monounsaturatedFat: baseMonounsaturatedFat,
-            polyunsaturatedFat: basePolyunsaturatedFat,
-            cholesterol: baseCholesterol,
-            caffeine: baseCaffeine,
-            supplementalNutrients: baseSupplementalNutrients,
-            sodium: baseSodium,
-            potassium: basePotassium,
-            transFat: baseTransFat,
-            calcium: baseCalcium,
-            iron: baseIron,
-            magnesium: baseMagnesium,
-            zinc: baseZinc,
-            vitaminA: baseVitaminA,
-            vitaminC: baseVitaminC,
-            vitaminD: baseVitaminD,
-            vitaminB12: baseVitaminB12,
-            vitaminE: baseVitaminE,
-            vitaminK: baseVitaminK,
-            folate: baseFolate,
-            omega3: baseOmega3
+    /// Nil while there is nothing to log.
+    private var missingNutrients: MissingNutrients? {
+        guard scale > 0, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return MissingNutrients(
+            name: name, grams: servingSizeIsKnown ? servingSizeGrams : nil, calories: scaledCalories,
+            protein: scaledProtein, carbs: scaledCarbs, fat: scaledFat, nutrients: scaledNutrients
         )
     }
 
-    private func applyMicros(_ snapshot: MealMicronutrientSnapshot) {
-        baseSugar = snapshot.sugar
-        baseAddedSugar = snapshot.addedSugar
-        baseFiber = snapshot.fiber
-        baseSaturatedFat = snapshot.saturatedFat
-        baseMonounsaturatedFat = snapshot.monounsaturatedFat
-        basePolyunsaturatedFat = snapshot.polyunsaturatedFat
-        baseCholesterol = snapshot.cholesterol
-        baseCaffeine = snapshot.caffeine
-        baseSupplementalNutrients = snapshot.supplementalNutrients
-        baseSodium = snapshot.sodium
-        basePotassium = snapshot.potassium
-        baseTransFat = snapshot.transFat
-        baseCalcium = snapshot.calcium
-        baseIron = snapshot.iron
-        baseMagnesium = snapshot.magnesium
-        baseZinc = snapshot.zinc
-        baseVitaminA = snapshot.vitaminA
-        baseVitaminC = snapshot.vitaminC
-        baseVitaminD = snapshot.vitaminD
-        baseVitaminB12 = snapshot.vitaminB12
-        baseVitaminE = snapshot.vitaminE
-        baseVitaminK = snapshot.vitaminK
-        baseFolate = snapshot.folate
-        baseOmega3 = snapshot.omega3
+    private var estimatedFood: EstimatedFood {
+        EstimatedFood(
+            name: name, calories: baseCalories, protein: baseProtein, carbs: baseCarbs, fat: baseFat,
+            grams: baseServingSizeGrams, ingredients: baseIngredients
+        )
     }
 
     private func applyIngredientChanges(_ displayedIngredients: [MealIngredient]) {
@@ -259,11 +148,9 @@ struct EditFoodEntryView: View {
             selectedUnitID: selectedServingUnitID
         )
         let nextIngredients = keptSplit?.ingredients ?? displayedIngredients
-        applyMicros(
-            currentMicros.stretched(
-                oldGrams: baseIngredients.ingredientTotals.grams,
-                newGrams: nextIngredients.ingredientTotals.grams
-            )
+        baseNutrients = baseNutrients.stretched(
+            oldGrams: baseIngredients.ingredientTotals.grams,
+            newGrams: nextIngredients.ingredientTotals.grams
         )
         baseIngredients = nextIngredients
         let totals = nextIngredients.ingredientTotals
@@ -418,54 +305,11 @@ struct EditFoodEntryView: View {
                     )
                     .listRowBackground(AppColors.appCard)
 
-                    Section {
-                        SettingsDisclosure(isExpanded: $showsMoreNutrition) {
-                            OptionalNutritionDisplayRow(label: "Sugar", value: scaledSugar, unit: "g")
-                            OptionalNutritionDisplayRow(label: "Added Sugar", value: scaledAddedSugar, unit: "g")
-                            OptionalNutritionDisplayRow(label: "Fiber", value: scaledFiber, unit: "g")
-                            OptionalNutritionDisplayRow(label: "Saturated Fat", value: scaledSaturatedFat, unit: "g")
-                            OptionalNutritionDisplayRow(label: "Mono Fat", value: scaledMonounsaturatedFat, unit: "g")
-                            OptionalNutritionDisplayRow(label: "Poly Fat", value: scaledPolyunsaturatedFat, unit: "g")
-                            OptionalNutritionDisplayRow(label: "Cholesterol", value: scaledCholesterol, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Caffeine", value: scaledCaffeine, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Sodium", value: scaledSodium, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Potassium", value: scaledPotassium, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Trans Fat", value: scaledTransFat, unit: "g")
-                            OptionalNutritionDisplayRow(label: "Calcium", value: scaledCalcium, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Iron", value: scaledIron, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Magnesium", value: scaledMagnesium, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Zinc", value: scaledZinc, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Vitamin A", value: scaledVitaminA, unit: "mcg")
-                            OptionalNutritionDisplayRow(label: "Vitamin C", value: scaledVitaminC, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Vitamin D", value: scaledVitaminD, unit: "mcg")
-                            OptionalNutritionDisplayRow(label: "Vitamin B12", value: scaledVitaminB12, unit: "mcg")
-                            OptionalNutritionDisplayRow(label: "Vitamin E", value: scaledVitaminE, unit: "mg")
-                            OptionalNutritionDisplayRow(label: "Vitamin K", value: scaledVitaminK, unit: "mcg")
-                            OptionalNutritionDisplayRow(label: "Folate", value: scaledFolate, unit: "mcg")
-                            OptionalNutritionDisplayRow(label: "Omega-3", value: scaledOmega3, unit: "g")
-                            ForEach(SupplementalNutrient.allCases) { nutrient in
-                                OptionalNutritionDisplayRow(
-                                    label: nutrient.displayName,
-                                    value: scaledSupplementalNutrients[nutrient.rawValue],
-                                    unit: "g"
-                                )
-                            }
-                            if aminoAcidsEnabled {
-                                AminoAcidEstimateHeader()
-                                ForEach(AminoAcid.allCases) { aminoAcid in
-                                    OptionalNutritionDisplayRow(
-                                        label: aminoAcid.englishName,
-                                        value: scaledSupplementalNutrients[aminoAcid.storageKey],
-                                        unit: "g",
-                                        format: AminoAcidEstimates.formattedGrams
-                                    )
-                                }
-                            }
-                        } title: {
-                            Text("More Nutrition")
-                        }
-                    }
-                    .listRowBackground(AppColors.appCard)
+                    FoodNutritionSection(
+                        nutrients: $baseNutrients, scale: scale, shown: scaledNutrients,
+                        isUnlocked: nutritionUnlocked, onToggleLock: { nutritionUnlocked.toggle() },
+                        estimate: missingNutrients, estimator: nutrientsEstimator
+                    )
 
                     Section("Reprocess with AI") {
                         ZStack(alignment: .topLeading) {
@@ -547,6 +391,7 @@ struct EditFoodEntryView: View {
                     .listRowBackground(AppColors.appCard)
                 }
                 .settingsList()
+                .estimatesMissingNutrients(of: estimatedFood, with: nutrientsEstimator)
                 .background(KeyboardDismissTapInstaller())
                 .safeAreaInset(edge: .bottom) {
                     if isQuantityEditing {
@@ -655,30 +500,7 @@ struct EditFoodEntryView: View {
                 baseFat = newAnalysis.fat
                 baseServingSizeGrams = newAnalysis.servingSizeGrams
                 servingSizeIsKnown = newAnalysis.servingSizeIsKnown
-                baseSugar = newAnalysis.sugar
-                baseAddedSugar = newAnalysis.addedSugar
-                baseFiber = newAnalysis.fiber
-                baseSaturatedFat = newAnalysis.saturatedFat
-                baseMonounsaturatedFat = newAnalysis.monounsaturatedFat
-                basePolyunsaturatedFat = newAnalysis.polyunsaturatedFat
-                baseCholesterol = newAnalysis.cholesterol
-                baseCaffeine = newAnalysis.caffeine
-                baseSupplementalNutrients = newAnalysis.supplementalNutrients
-                baseSodium = newAnalysis.sodium
-                basePotassium = newAnalysis.potassium
-                baseTransFat = newAnalysis.transFat
-                baseCalcium = newAnalysis.calcium
-                baseIron = newAnalysis.iron
-                baseMagnesium = newAnalysis.magnesium
-                baseZinc = newAnalysis.zinc
-                baseVitaminA = newAnalysis.vitaminA
-                baseVitaminC = newAnalysis.vitaminC
-                baseVitaminD = newAnalysis.vitaminD
-                baseVitaminB12 = newAnalysis.vitaminB12
-                baseVitaminE = newAnalysis.vitaminE
-                baseVitaminK = newAnalysis.vitaminK
-                baseFolate = newAnalysis.folate
-                baseOmega3 = newAnalysis.omega3
+                baseNutrients = MealMicronutrientSnapshot(from: newAnalysis)
                 baseIngredients = newAnalysis.ingredients
                 aiAllergens = newAnalysis.aiAllergens
                 emoji = newAnalysis.emoji
@@ -731,7 +553,7 @@ struct EditFoodEntryView: View {
 
     /// The entry as currently edited: what Save writes and what Share builds on.
     private var editedEntry: FoodEntry {
-        FoodEntry(
+        var edited = FoodEntry(
             id: entry.id,
             name: name,
             calories: scaledCalories,
@@ -746,30 +568,6 @@ struct EditFoodEntryView: View {
             emoji: emoji,
             source: entry.source,
             mealType: mealType,
-            sugar: scaledSugar,
-            addedSugar: scaledAddedSugar,
-            fiber: scaledFiber,
-            saturatedFat: scaledSaturatedFat,
-            monounsaturatedFat: scaledMonounsaturatedFat,
-            polyunsaturatedFat: scaledPolyunsaturatedFat,
-            cholesterol: scaledCholesterol,
-            caffeine: scaledCaffeine,
-            supplementalNutrients: scaledSupplementalNutrients,
-            sodium: scaledSodium,
-            potassium: scaledPotassium,
-            transFat: scaledTransFat,
-            calcium: scaledCalcium,
-            iron: scaledIron,
-            magnesium: scaledMagnesium,
-            zinc: scaledZinc,
-            vitaminA: scaledVitaminA,
-            vitaminC: scaledVitaminC,
-            vitaminD: scaledVitaminD,
-            vitaminB12: scaledVitaminB12,
-            vitaminE: scaledVitaminE,
-            vitaminK: scaledVitaminK,
-            folate: scaledFolate,
-            omega3: scaledOmega3,
             servingSizeGrams: servingSizeIsKnown ? servingSizeGrams : nil,
             servingUnitOptions: servingSizeIsKnown ? servingUnitOptions : [],
             selectedServingUnit: servingSizeIsKnown
@@ -786,5 +584,7 @@ struct EditFoodEntryView: View {
             // Moving the entry to another day keeps it linked to the food that logged it.
             repeatingFoodID: entry.repeatingFoodID
         )
+        edited.copyNutrients(from: scaledNutrients)
+        return edited
     }
 }

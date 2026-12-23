@@ -1,10 +1,14 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.services.SecureHttpClient
+import com.apoorvdarshan.calorietracker.data.AiModelConfig
+import com.apoorvdarshan.calorietracker.data.AiModelSettings
 import com.apoorvdarshan.calorietracker.data.AnalysisDurationEstimate
 import com.apoorvdarshan.calorietracker.data.KeyStore
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.FoodEntry
@@ -100,10 +104,10 @@ class FoodAnalysisService(
         library: List<com.apoorvdarshan.calorietracker.data.ExerciseItem>
     ): com.apoorvdarshan.calorietracker.models.WorkoutTextDraft {
         require(description.isNotBlank() && description.length <= 16000)
-        val searchResponse = callAi(com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.searchPrompt(description), emptyList())
+        val searchResponse = callAi(com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.searchPrompt(description), emptyList()) { it }
         val queries = com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.searchQueries(searchResponse, description)
         val prompt = com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.prompt(description, date, unit, library, queries)
-        return com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.parse(callAi(prompt, emptyList()), library)
+        return callAi(prompt, emptyList()) { com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.parse(it, library) }
     }
 
     suspend fun suggestHealthEnergyGoals(
@@ -166,7 +170,7 @@ class FoodAnalysisService(
             - Basal energy average: ${energy.basalAverageCalories?.let { "$it kcal/day" } ?: "not available"}
             - Health total: $healthTotalLine
         """.trimIndent()
-        return FoodJsonParser.parseHealthEnergyGoalSuggestion(callAi(prompt, imageBytes = null))
+        return callAi(prompt, emptyList(), read = FoodJsonParser::parseHealthEnergyGoalSuggestion)
     }
 
     /**
@@ -273,10 +277,9 @@ class FoodAnalysisService(
             evidenceSection
         )
         return try {
-            val text = callAi(prompt, emptyList(), automatic = automatic, validatePrimary = {
-                FoodJsonParser.parseGoalCalculation(it, profile, combined = true, learned = learned)
-            })
-            FoodJsonParser.parseGoalCalculation(text, profile, combined = true, learned = learned)
+            callAi(prompt, emptyList(), automatic = automatic) {
+                FoodJsonParser.parseGoalCalculation(it, profile, combined = true, learned = learned, measuredTdee = measuredTdee)
+            }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -323,7 +326,7 @@ class FoodAnalysisService(
             // Null for kcal users, so their prompt is unchanged.
             prefs.energyUnit.first().aiReplyInstruction()
         )
-        return callAi(prompt, imageBytesList = emptyList(), jsonResponse = false).trim()
+        return callAi(prompt, emptyList(), jsonResponse = false) { it }.trim()
     }
 
     suspend fun analyzeText(
@@ -410,12 +413,11 @@ class FoodAnalysisService(
     }
 
     suspend fun analyzeNutritionLabel(imageBytes: ByteArray, servingGrams: Double): FoodAnalysis {
-        val parsed = FoodJsonParser.parseLabelResponse(
-            callAi(
-                withFoodRules(AiPrompts.text("label.per_100g"), appLanguage()),
-                imageBytes,
-                aminoAcidInstruction = AminoAcidEstimates.labelPromptInstruction
-            )
+        val parsed = callAi(
+            withFoodRules(AiPrompts.text("label.per_100g"), appLanguage()),
+            listOf(imageBytes),
+            aminoAcidInstruction = AminoAcidEstimates.labelPromptInstruction,
+            read = FoodJsonParser::parseLabelResponse
         )
         return addingFallbackServingUnits(
             analysis = parsed.analysis,
@@ -432,7 +434,7 @@ class FoodAnalysisService(
         val images = imageBytesList.filter { it.isNotEmpty() }
         if (images.isEmpty()) throw AiError.InvalidResponse
         val prompt = AiPrompts.text("lab_report.allergens")
-        return FoodJsonParser.parseAllergensFromLabReport(callAi(prompt, images))
+        return callAi(prompt, images, read = FoodJsonParser::parseAllergensFromLabReport)
     }
 
     /**
@@ -444,7 +446,7 @@ class FoodAnalysisService(
         options: UserExerciseAiFill.Options
     ): UserExerciseAiFill.Suggestion {
         if (imageBytes.isEmpty()) throw AiError.ImageConversionFailed
-        return UserExerciseAiFill.parse(callAi(UserExerciseAiFill.prompt(options), imageBytes), options)
+        return callAi(UserExerciseAiFill.prompt(options), listOf(imageBytes)) { UserExerciseAiFill.parse(it, options) }
     }
 
     // -- Internal dispatch ------------------------------------------------
@@ -467,35 +469,18 @@ class FoodAnalysisService(
         kind: AnalysisDurationEstimate.Kind
     ): ParsedFoodResponse {
         val referenceFoodRequest = ReferenceFoodRequest()
-        val text = callAi(
+        return callAi(
             withFoodRules(prompt, appLanguage()),
             images,
             aminoAcidInstruction = AminoAcidEstimates.foodPromptInstruction,
             referenceFoodRequest = referenceFoodRequest,
             progress = progress,
             kind = kind
-        )
-        // A catalog that cannot be read is null here: the analysis then stays the model's own.
-        val catalog = if (referenceFoodRequest.asked) referenceFoods?.catalog() else null
-        return FoodJsonParser.parseFoodResponse(text, catalog)
-    }
-
-    private suspend fun callAi(
-        prompt: String,
-        imageBytes: ByteArray?,
-        aminoAcidInstruction: String? = null,
-        progress: AnalysisProgressReporter? = null,
-        kind: AnalysisDurationEstimate.Kind = AnalysisDurationEstimate.Kind.TEXT,
-        automatic: Boolean = false
-    ): String {
-        return callAi(
-            prompt,
-            imageBytes?.let { listOf(it) }.orEmpty(),
-            aminoAcidInstruction = aminoAcidInstruction,
-            progress = progress,
-            kind = kind,
-            automatic = automatic
-        )
+        ) { text ->
+            // A catalog that cannot be read is null here: the analysis then stays the model's own.
+            val catalog = if (referenceFoodRequest.asked) referenceFoods?.catalog() else null
+            FoodJsonParser.parseFoodResponse(text, catalog)
+        }
     }
 
     /**
@@ -510,37 +495,29 @@ class FoodAnalysisService(
      * @param automatic true for a request the user did not start themselves. Hosted AI does
      * not spend a free action on one: for someone without a plan it fails before any network
      * call (see [HostedAiAccess.requireEntitlement]).
+     * @param read turns an answer into the result, or throws when it can't be used. Every model's
+     * answer gets this same check, so one that fails it moves on to the next backup.
      */
-    private suspend fun callAi(
+    private suspend fun <Answer> callAi(
         prompt: String,
         imageBytesList: List<ByteArray>,
         jsonResponse: Boolean = true,
         aminoAcidInstruction: String? = null,
         referenceFoodRequest: ReferenceFoodRequest? = null,
-        validatePrimary: ((String) -> Unit)? = null,
         progress: AnalysisProgressReporter? = null,
         kind: AnalysisDurationEstimate.Kind = AnalysisDurationEstimate.Kind.TEXT,
-        automatic: Boolean = false
-    ): String {
+        automatic: Boolean = false,
+        read: suspend (String) -> Answer
+    ): Answer {
         // Load settings + preprocess images in parallel. A chain of DataStore `.first()` calls
         // used to queue behind cold-start migrations and stall the analyzing overlay before any
         // HTTP went out — especially the first scan after opening the app.
-        val (settings, uploadImages, estimate) = coroutineScope {
-            val settingsDeferred = async { prefs.foodAiCallSettings(forImages = imageBytesList.isNotEmpty()) }
+        val (settings, uploadImages) = coroutineScope {
+            val settingsDeferred = async { prefs.foodAiCallSettings() }
             val imagesDeferred = async(Dispatchers.IO) {
                 imageBytesList.map(FoodImagePreprocessor::prepareForUpload)
             }
-            // The optional estimate is another DataStore read. Read it beside the images
-            // instead of adding a second sequential wait before the request starts.
-            val estimateDeferred = async {
-                val loaded = settingsDeferred.await()
-                if (progress == null || loaded.accessMode == AiAccessMode.HOSTED) {
-                    null
-                } else {
-                    prefs.analysisDurationEstimate(loaded.provider, loaded.model, kind)
-                }
-            }
-            Triple(settingsDeferred.await(), imagesDeferred.await(), estimateDeferred.await())
+            settingsDeferred.await() to imagesDeferred.await()
         }
         val asksForUsdaNames = referenceFoodRequest != null && settings.usdaReferenceValues &&
             referenceFoods != null && !referenceFoods.isUnavailable
@@ -556,7 +533,7 @@ class FoodAnalysisService(
         )
         if (settings.accessMode == AiAccessMode.HOSTED && hosted != null) {
             // Hosted AI (Plus/Pro): the Worker picks the model and meters the call.
-            // No BYOK key, fallback chain, or on-device model is involved.
+            // No BYOK key, backups, or on-device model is involved.
             hosted.requireEntitlement(automatic)
             // The plan's limit (3 on the free scans, 10 with a plan); the Worker rejects more.
             val maxImages = hosted.maxImages()
@@ -575,7 +552,7 @@ class FoodAnalysisService(
                 maxImages = maxImages
             )
             progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.RESPONDING))
-            return hostedText
+            return read(hostedText)
         }
         // BYOK: the provider and the model are known here, so the progress UI can name
         // them and show the usual duration of this combination from the local history.
@@ -584,115 +561,66 @@ class FoodAnalysisService(
         } else {
             requestPrompt
         }
-        val primaryKey = keyStore.apiKey(settings.provider)
-        if (validatePrimary == null && settings.provider.requiresApiKey && primaryKey.isNullOrEmpty()) throw AiError.NoApiKey
-
-        progress?.onProgress(
-            AnalysisProgressUpdate(
-                stage = AnalysisStage.REQUESTING,
-                provider = settings.provider,
-                model = settings.model,
-                estimateSeconds = estimate
-            )
-        )
-        // Some BYOK models accept fewer images than the app's picker allows (Groq's
-        // Qwen models take three). Never analyze a silently truncated set: route to a
-        // capable fallback with the full set, or reject with the provider's limit.
-        val primaryLimit = AIProvider.requestImageLimit(settings.provider, settings.model)
-        if (primaryLimit != null && imageBytesList.size > primaryLimit) {
-            val fallback = currentImageFallbackConfig(settings.provider, settings.model, settings.baseUrl)
-            if (fallback != null && AIProvider.requestImageLimit(fallback.provider, fallback.model) == null) {
-                // Gemini honors its own longer opt-in timeout, like the normal dispatch paths.
-                val fallbackTimeout = if (fallback.provider == AIProvider.GEMINI) {
-                    settings.geminiTimeoutSeconds
-                } else {
-                    settings.requestTimeoutSeconds
-                }
-                progress?.onProgress(
-                    AnalysisProgressUpdate(
-                        stage = AnalysisStage.FALLBACK,
-                        attempt = 1,
-                        provider = fallback.provider,
-                        model = fallback.model,
-                        estimateSeconds = prefs.analysisDurationEstimate(fallback.provider, fallback.model, kind)
-                    )
-                )
-                return dispatch(
-                    fallback.provider, fallback.model, fallback.baseUrl, fallback.apiKey,
-                    finalPrompt, uploadImages, settings.maxTokens, fallbackTimeout,
-                    jsonResponse, settings.openRouterReasoningEffort
-                )
-            }
-            throw AiError.PhotoLimit(primaryLimit)
-        }
-        return try {
-            if (settings.provider.requiresApiKey && primaryKey.isNullOrEmpty()) throw AiError.NoApiKey
-            val text = dispatch(
-                settings.provider,
-                settings.model,
-                settings.baseUrl,
-                primaryKey,
+        return askModels(settings.models, imageBytesList.size, progress, kind) { config ->
+            read(dispatch(
+                config.provider,
+                config.model,
+                config.baseUrl,
+                config.apiKey,
                 finalPrompt,
                 uploadImages,
                 settings.maxTokens,
-                if (settings.provider == AIProvider.GEMINI) settings.geminiTimeoutSeconds else settings.requestTimeoutSeconds,
+                if (config.provider == AIProvider.GEMINI) settings.geminiTimeoutSeconds else settings.requestTimeoutSeconds,
                 jsonResponse,
                 settings.openRouterReasoningEffort
-            )
-            validatePrimary?.invoke(text)
-            progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.RESPONDING))
-            text
-        } catch (primaryError: Throwable) {
-            if (primaryError is kotlinx.coroutines.CancellationException) throw primaryError
-            val fallback = if (imageBytesList.isEmpty()) {
-                currentTextFallbackConfig(settings.provider, settings.model, settings.baseUrl)
-            } else {
-                currentImageFallbackConfig(settings.provider, settings.model, settings.baseUrl)
-            } ?: throw primaryError
-            // The primary request failed: say so plainly instead of looking stuck.
-            if (progress != null) {
-                progress.onProgress(
+            ))
+        }
+    }
+
+    /**
+     * Asks the primary and then its backups, in order, and names each one in the progress. [ask]
+     * also reads the answer, so one that can't be used moves on like a failed request.
+     */
+    private suspend fun <Answer> askModels(
+        settings: AiModelSettings,
+        photos: Int,
+        progress: AnalysisProgressReporter?,
+        kind: AnalysisDurationEstimate.Kind,
+        ask: suspend (AiModelConfig) -> Answer
+    ): Answer {
+        val models = settings.requestModels(photos, keyStore::apiKey, prefs::runsHere)
+        if (models.isEmpty()) {
+            // Some models accept fewer photos than the app's picker allows (Groq's Qwen models take
+            // three). Never analyze a silently truncated set.
+            val primary = settings.primary(settings.group(photos))
+            throw AiError.PhotoLimit(AIProvider.requestImageLimit(primary.provider, primary.model) ?: 0)
+        }
+        try {
+            // A photo that can't be read stays unreadable for the next model.
+            return AiBackupPlan.run(models, stops = { it === AiError.ImageConversionFailed }) { index, config ->
+                val attempt = index + 1
+                progress?.onProgress(
                     AnalysisProgressUpdate(
-                        stage = AnalysisStage.FALLBACK,
-                        attempt = 2,
-                        provider = fallback.provider,
-                        model = fallback.model,
-                        estimateSeconds = prefs.analysisDurationEstimate(fallback.provider, fallback.model, kind)
+                        stage = if (index == 0) AnalysisStage.REQUESTING else AnalysisStage.FALLBACK,
+                        attempt = attempt.takeIf { index > 0 },
+                        provider = config.provider,
+                        model = config.model,
+                        estimateSeconds = prefs.analysisDurationEstimate(config.provider, config.model, kind)
                     )
                 )
-            }
-            try {
-                // A fallback that cannot take the full photo set is no help: surface
-                // the original error rather than analyzing a truncated set.
-                if (AIProvider.requestImageLimit(fallback.provider, fallback.model)
-                        ?.let { imageBytesList.size > it } == true) {
-                    throw primaryError
-                }
-                val text = dispatch(
-                    fallback.provider,
-                    fallback.model,
-                    fallback.baseUrl,
-                    fallback.apiKey,
-                    finalPrompt,
-                    uploadImages,
-                    settings.maxTokens,
-                    if (fallback.provider == AIProvider.GEMINI) settings.geminiTimeoutSeconds else settings.requestTimeoutSeconds,
-                    jsonResponse,
-                    settings.openRouterReasoningEffort
-                )
+                val answer = ask(config)
                 progress?.onProgress(
                     AnalysisProgressUpdate(
                         stage = AnalysisStage.RESPONDING,
-                        attempt = 2,
-                        provider = fallback.provider,
-                        model = fallback.model
+                        attempt = attempt.takeIf { index > 0 },
+                        provider = config.provider,
+                        model = config.model
                     )
                 )
-                text
-            } catch (fallbackError: Throwable) {
-                if (fallbackError is kotlinx.coroutines.CancellationException) throw fallbackError
-                throw AiError.BothProvidersFailed(settings.provider, fallback.provider, fallbackError)
+                answer
             }
+        } catch (failed: AiBackupPlan.AllFailed) {
+            throw AiError.afterAll(failed.errors, models.map { it.provider })
         }
     }
 
@@ -763,13 +691,19 @@ class FoodAnalysisService(
             "grams" to String.format(Locale.US, "%.1f", servingSizeGrams),
             "context" to context.orEmpty()
         )
-        return FoodJsonParser.parseServingUnitOptions(
-            // A follow-up the user did not ask for: on the free scans it is left out rather
-            // than cost a second one.
-            callAi(prompt, imageBytes, progress = progress, kind = kind, automatic = true),
-            servingSizeGrams
-        )
+        // A follow-up the user did not ask for (`automatic`): on the free scans it is left out
+        // rather than cost a second one.
+        return callAi(prompt, listOfNotNull(imageBytes), progress = progress, kind = kind, automatic = true) {
+            FoodJsonParser.parseServingUnitOptions(it, servingSizeGrams)
+        }
     }
+
+    /**
+     * Fills in what a food's label or barcode doesn't list, for the amount [food] describes. It
+     * goes through the same access and quota checks as any other request the user starts.
+     */
+    suspend fun estimateMissingNutrients(food: MissingNutrients): Map<FoodNutrient, Double> =
+        callAi(food.prompt(), emptyList()) { food.parse(it) }
 
     /** A direct, user-initiated probe. Never include user context, diary data or a fallback. */
     suspend fun testConnection(provider: AIProvider, model: String, baseUrl: String, key: String?, photo: Boolean) {
@@ -828,49 +762,6 @@ class FoodAnalysisService(
             AIProvider.ApiFormat.LOCAL -> error("Local inference must be dispatched before network setup.")
         }
     }
-
-    private suspend fun currentImageFallbackConfig(
-        primary: AIProvider,
-        primaryModel: String,
-        primaryBaseUrl: String
-    ): FallbackConfig? {
-        prefs.migrateFallbackBaseUrls()
-        if (!prefs.fallbackEnabled.first()) return null
-        val provider = prefs.selectedFallbackProvider.first()
-        val model = provider.supportedModelOrDefault(prefs.selectedFallbackModel.first())
-        val baseUrl = prefs.fallbackCustomBaseUrl(provider).first()?.takeIf { it.isNotEmpty() } ?: provider.baseUrl
-        // Fallback identical to primary would be a pointless retry of the same call.
-        // The same provider and model on a *different* server is a legitimate config.
-        if (provider == primary && model == primaryModel && baseUrl == primaryBaseUrl) return null
-        val key = keyStore.apiKey(provider)
-        if (provider.requiresApiKey && key.isNullOrEmpty()) return null
-        if (provider.localModelId == null && baseUrl.isEmpty()) return null
-        return FallbackConfig(provider, model, baseUrl, key)
-    }
-
-    private suspend fun currentTextFallbackConfig(
-        primary: AIProvider,
-        primaryModel: String,
-        primaryBaseUrl: String
-    ): FallbackConfig? {
-        prefs.migrateFallbackBaseUrls()
-        if (!prefs.textFallbackEnabled.first()) return null
-        val provider = prefs.selectedTextFallbackProvider.first()
-        val model = provider.supportedTextModelOrDefault(prefs.selectedTextFallbackModel.first())
-        val baseUrl = prefs.fallbackCustomBaseUrl(provider).first()?.takeIf { it.isNotEmpty() } ?: provider.baseUrl
-        if (provider == primary && model == primaryModel && baseUrl == primaryBaseUrl) return null
-        val key = keyStore.apiKey(provider)
-        if (provider.requiresApiKey && key.isNullOrEmpty()) return null
-        if (provider.localModelId == null && baseUrl.isEmpty()) return null
-        return FallbackConfig(provider, model, baseUrl, key)
-    }
-
-    private data class FallbackConfig(
-        val provider: AIProvider,
-        val model: String,
-        val baseUrl: String,
-        val apiKey: String?
-    )
 
     companion object {
         internal fun clientForProvider(

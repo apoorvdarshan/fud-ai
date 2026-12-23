@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Ajoute un minuteur de jeûne à Accueil et au menu +. Aucun repas ne peut être noté pendant un jeûne. Désactiver l’option met fin au jeûne en cours et garde les précédents.</string>
     <string name="settings_help_notifications">L’interrupteur principal des rappels. Active-le, puis choisis ci-dessous ceux que tu veux.</string>
     <string name="settings_help_water_reminder">Te rappelle de boire de l’eau une fois par jour, ou toutes les quelques heures entre les heures que tu choisis.</string>
-    <string name="settings_help_photo_models">Le modèle d’IA qui lit tes photos de repas et les étiquettes nutritionnelles. Le modèle de secours sert quand le principal échoue.</string>
-    <string name="settings_help_text_models">Le modèle d’IA pour les repas saisis au clavier, Coach, les transcriptions vocales et les objectifs adaptatifs. Le modèle de secours sert quand le principal échoue.</string>
+    <string name="settings_help_photo_models">Le modèle d’IA qui lit tes photos de repas et les étiquettes nutritionnelles. S’il échoue ou atteint sa limite, tes modèles de secours sont essayés dans l’ordre.</string>
+    <string name="settings_help_text_models">Le modèle d’IA pour les repas saisis au clavier, Coach, les transcriptions vocales et les objectifs adaptatifs. Garde les mêmes modèles que pour les photos ou choisis-en d’autres.</string>
     <string name="settings_help_request_timeout">Temps d’attente pour Ollama ou ton propre serveur avant d’abandonner, de 30 à 600 secondes. Augmente-le si un serveur lent échoue souvent.</string>
     <string name="settings_help_gemini_timeout">Temps d’attente pour Gemini quand tu utilises ta propre clé. Augmente-le si les grandes photos échouent souvent.</string>
     <string name="settings_help_max_tokens">La réponse la plus longue que l’IA peut écrire. Augmente cette valeur si les réponses sont coupées. Avec ta propre clé, des réponses plus longues peuvent coûter plus cher.</string>

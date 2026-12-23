@@ -11,10 +11,6 @@ enum MealMicronutrientStretch {
     static func scale(_ value: Double?, by factor: Double) -> Double? {
         value.map { $0 * factor }
     }
-
-    static func scale(_ values: [String: Double], by factor: Double) -> [String: Double] {
-        values.mapValues { $0 * factor }
-    }
 }
 
 struct MealMicronutrientSnapshot: Equatable {
@@ -95,96 +91,35 @@ struct MealMicronutrientSnapshot: Equatable {
         self.omega3 = omega3
     }
 
-    init(from entry: FoodEntry) {
-        self.init(
-            sugar: entry.sugar,
-            addedSugar: entry.addedSugar,
-            fiber: entry.fiber,
-            saturatedFat: entry.saturatedFat,
-            monounsaturatedFat: entry.monounsaturatedFat,
-            polyunsaturatedFat: entry.polyunsaturatedFat,
-            cholesterol: entry.cholesterol,
-            caffeine: entry.caffeine,
-            supplementalNutrients: entry.supplementalNutrients,
-            sodium: entry.sodium,
-            potassium: entry.potassium,
-            transFat: entry.transFat,
-            calcium: entry.calcium,
-            iron: entry.iron,
-            magnesium: entry.magnesium,
-            zinc: entry.zinc,
-            vitaminA: entry.vitaminA,
-            vitaminC: entry.vitaminC,
-            vitaminD: entry.vitaminD,
-            vitaminB12: entry.vitaminB12,
-            vitaminE: entry.vitaminE,
-            vitaminK: entry.vitaminK,
-            folate: entry.folate,
-            omega3: entry.omega3
-        )
+    init(from food: some NutrientCarrying) {
+        self.init()
+        copyNutrients(from: food)
     }
 
     func stretched(oldGrams: Double, newGrams: Double) -> MealMicronutrientSnapshot {
         guard let factor = MealMicronutrientStretch.factor(oldGrams: oldGrams, newGrams: newGrams) else {
             return self
         }
-        return MealMicronutrientSnapshot(
-            sugar: MealMicronutrientStretch.scale(sugar, by: factor),
-            addedSugar: MealMicronutrientStretch.scale(addedSugar, by: factor),
-            fiber: MealMicronutrientStretch.scale(fiber, by: factor),
-            saturatedFat: MealMicronutrientStretch.scale(saturatedFat, by: factor),
-            monounsaturatedFat: MealMicronutrientStretch.scale(monounsaturatedFat, by: factor),
-            polyunsaturatedFat: MealMicronutrientStretch.scale(polyunsaturatedFat, by: factor),
-            cholesterol: MealMicronutrientStretch.scale(cholesterol, by: factor),
-            caffeine: MealMicronutrientStretch.scale(caffeine, by: factor),
-            supplementalNutrients: MealMicronutrientStretch.scale(supplementalNutrients, by: factor),
-            sodium: MealMicronutrientStretch.scale(sodium, by: factor),
-            potassium: MealMicronutrientStretch.scale(potassium, by: factor),
-            transFat: MealMicronutrientStretch.scale(transFat, by: factor),
-            calcium: MealMicronutrientStretch.scale(calcium, by: factor),
-            iron: MealMicronutrientStretch.scale(iron, by: factor),
-            magnesium: MealMicronutrientStretch.scale(magnesium, by: factor),
-            zinc: MealMicronutrientStretch.scale(zinc, by: factor),
-            vitaminA: MealMicronutrientStretch.scale(vitaminA, by: factor),
-            vitaminC: MealMicronutrientStretch.scale(vitaminC, by: factor),
-            vitaminD: MealMicronutrientStretch.scale(vitaminD, by: factor),
-            vitaminB12: MealMicronutrientStretch.scale(vitaminB12, by: factor),
-            vitaminE: MealMicronutrientStretch.scale(vitaminE, by: factor),
-            vitaminK: MealMicronutrientStretch.scale(vitaminK, by: factor),
-            folate: MealMicronutrientStretch.scale(folate, by: factor),
-            omega3: MealMicronutrientStretch.scale(omega3, by: factor)
-        )
+        var next = self
+        next.supplementalNutrients = NutrientMap.scaled(supplementalNutrients, by: factor)
+        for nutrient in FoodNutrient.withField {
+            next[nutrient] = MealMicronutrientStretch.scale(self[nutrient], by: factor)
+        }
+        return next
+    }
+
+    /// The nutrients of a portion of the food, rounded as they are saved.
+    func portion(scale: Double) -> MealMicronutrientSnapshot {
+        var next = self
+        next.supplementalNutrients = NutrientMap.rounded(supplementalNutrients, scaledBy: scale)
+        for nutrient in FoodNutrient.withField {
+            next[nutrient] = self[nutrient].map { nutrient.rounded($0 * scale) }
+        }
+        return next
     }
 }
 
 extension FoodEntry {
-    mutating func apply(_ snapshot: MealMicronutrientSnapshot) {
-        sugar = snapshot.sugar
-        addedSugar = snapshot.addedSugar
-        fiber = snapshot.fiber
-        saturatedFat = snapshot.saturatedFat
-        monounsaturatedFat = snapshot.monounsaturatedFat
-        polyunsaturatedFat = snapshot.polyunsaturatedFat
-        cholesterol = snapshot.cholesterol
-        caffeine = snapshot.caffeine
-        supplementalNutrients = snapshot.supplementalNutrients
-        sodium = snapshot.sodium
-        potassium = snapshot.potassium
-        transFat = snapshot.transFat
-        calcium = snapshot.calcium
-        iron = snapshot.iron
-        magnesium = snapshot.magnesium
-        zinc = snapshot.zinc
-        vitaminA = snapshot.vitaminA
-        vitaminC = snapshot.vitaminC
-        vitaminD = snapshot.vitaminD
-        vitaminB12 = snapshot.vitaminB12
-        vitaminE = snapshot.vitaminE
-        vitaminK = snapshot.vitaminK
-        folate = snapshot.folate
-        omega3 = snapshot.omega3
-    }
-
     /// Review/Edit Food ingredient edits reset meal scale to 1.0, so micros must be rewritten.
     func applyingIngredientChanges(_ displayedIngredients: [MealIngredient]) -> FoodEntry {
         let totals = displayedIngredients.ingredientTotals
@@ -195,7 +130,7 @@ extension FoodEntry {
         next.protein = totals.protein
         next.carbs = totals.carbs
         next.fat = totals.fat
-        next.apply(stretched)
+        next.copyNutrients(from: stretched)
         next.servingSizeGrams = totals.grams > 0 ? totals.grams : servingSizeGrams
         next.servingUnitOptions = []
         next.selectedServingUnit = nil

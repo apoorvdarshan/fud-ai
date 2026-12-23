@@ -171,6 +171,16 @@ enum DiaryExporter {
         x.map { String(r1($0)) } ?? missing
     }
 
+    /// The amount of one of `FoodNutrient.mapped`, to 0.001.
+    private nonisolated static func mapped(_ entry: FoodEntry, _ nutrient: FoodNutrient) -> Double? {
+        entry[nutrient].map(nutrient.rounded)
+    }
+
+    /// The columns of `FoodNutrient.mapped` in a CSV or Markdown row.
+    private nonisolated static func mappedColumns(_ entry: FoodEntry, missing: String = "") -> [String] {
+        FoodNutrient.mapped.map { mapped(entry, $0).map { String($0) } ?? missing }
+    }
+
     private static let dayFmt: DateFormatter = {
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"; return f
     }()
@@ -186,6 +196,7 @@ enum DiaryExporter {
             let name: String; let quantity_g: Double; let calories: Int
             let protein_g: Double; let carbs_g: Double; let fat_g: Double
         }
+        struct Label: Encodable { let name: String; let amount: Double; let unit: String }
         struct Item: Encodable {
             let entry_id: String; let name: String; let quantity_g: Double?; let calories: Int
             let protein_g: Double; let carbs_g: Double; let fat_g: Double
@@ -198,6 +209,11 @@ enum DiaryExporter {
             let vitamin_a_mcg: Double?; let vitamin_c_mg: Double?; let vitamin_d_mcg: Double?
             let vitamin_b12_mcg: Double?; let vitamin_e_mg: Double?; let vitamin_k_mcg: Double?
             let folate_mcg: Double?; let omega3_g: Double?
+            let thiamin_mg: Double?; let riboflavin_mg: Double?; let niacin_mg: Double?
+            let pantothenic_acid_mg: Double?; let vitamin_b6_mg: Double?; let biotin_mcg: Double?
+            let choline_mg: Double?; let phosphorus_mg: Double?; let selenium_mcg: Double?
+            let copper_mg: Double?; let manganese_mg: Double?; let iodine_mcg: Double?
+            let label_nutrients: [Label]; let estimated_nutrients: [String]
             let time: String; let source: String; let note: String?; let ingredients: [Ingredient]
         }
         struct Meal: Encodable { let type: String; let items: [Item] }
@@ -223,7 +239,7 @@ enum DiaryExporter {
                          polyunsaturated_fat_g: e.polyunsaturatedFat.map(r1),
                          cholesterol_mg: e.cholesterol.map(r1), caffeine_mg: e.caffeine.map(r1), sodium_mg: e.sodium.map(r1),
                          potassium_mg: e.potassium.map(r1),
-                         supplemental_nutrients_g: AminoAcidEstimates.roundedSupplementalNutrients(e.supplementalNutrients),
+                         supplemental_nutrients_g: NutrientMap.rounded(NutrientMap.grams(in: e.supplementalNutrients)),
                          trans_fat_g: e.transFat.map(r1),
                          calcium_mg: e.calcium.map(r1), iron_mg: e.iron.map(r1),
                          magnesium_mg: e.magnesium.map(r1), zinc_mg: e.zinc.map(r1),
@@ -231,6 +247,16 @@ enum DiaryExporter {
                          vitamin_d_mcg: e.vitaminD.map(r1), vitamin_b12_mcg: e.vitaminB12.map(r1),
                          vitamin_e_mg: e.vitaminE.map(r1), vitamin_k_mcg: e.vitaminK.map(r1),
                          folate_mcg: e.folate.map(r1), omega3_g: e.omega3.map(r1),
+                         thiamin_mg: mapped(e, .thiamin), riboflavin_mg: mapped(e, .riboflavin),
+                         niacin_mg: mapped(e, .niacin), pantothenic_acid_mg: mapped(e, .pantothenicAcid),
+                         vitamin_b6_mg: mapped(e, .vitaminB6), biotin_mcg: mapped(e, .biotin),
+                         choline_mg: mapped(e, .choline), phosphorus_mg: mapped(e, .phosphorus),
+                         selenium_mcg: mapped(e, .selenium), copper_mg: mapped(e, .copper),
+                         manganese_mg: mapped(e, .manganese), iodine_mcg: mapped(e, .iodine),
+                         label_nutrients: LabelNutrient.list(in: NutrientMap.rounded(e.supplementalNutrients)).map {
+                             Label(name: $0.name, amount: $0.amount, unit: $0.unit.rawValue)
+                         },
+                         estimated_nutrients: NutrientMap.estimated(in: e.supplementalNutrients).map(\.jsonKey).sorted(),
                          time: timeFmt.string(from: e.timestamp), source: sourceLabel(e.source),
                          note: (e.customNote?.isEmpty == false) ? e.customNote : nil,
                          ingredients: e.ingredients.map { ingredient in
@@ -255,7 +281,7 @@ enum DiaryExporter {
                 weight_entries: bundle.weight.map { Weight(entry_id: $0.id.uuidString, time: timeFmt.string(from: $0.date), weight_kg: r2($0.weightKg)) }
             )
         }
-        let doc = Doc(export: Meta(app: "Fud AI", format_version: "1.6",
+        let doc = Doc(export: Meta(app: "Fud AI", format_version: "1.7",
                                    date_range: Meta.Range(start: dayFmt.string(from: start), end: dayFmt.string(from: end))),
                       days: dayDocs)
         let enc = JSONEncoder()
@@ -297,8 +323,8 @@ enum DiaryExporter {
             }
             for g in bundle.groups {
                 s += "### \(g.meal.displayName)\n"
-                s += "| Time | Food | Weight | Calories | Protein (g) | Carbs (g) | Fat (g) | Sugar (g) | Added sugar (g) | Fiber (g) | Saturated fat (g) | Monounsaturated fat (g) | Polyunsaturated fat (g) | Cholesterol (mg) | Caffeine (mg) | Sodium (mg) | Potassium (mg) | Trans fat (g) | Calcium (mg) | Iron (mg) | Magnesium (mg) | Zinc (mg) | Vitamin A (mcg) | Vitamin C (mg) | Vitamin D (mcg) | Vitamin B12 (mcg) | Vitamin E (mg) | Vitamin K (mcg) | Folate (mcg) | Omega-3 (g) | Source | Ingredients |\n"
-                s += "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|\n"
+                s += "| Time | Food | Weight | Calories | Protein (g) | Carbs (g) | Fat (g) | Sugar (g) | Added sugar (g) | Fiber (g) | Saturated fat (g) | Monounsaturated fat (g) | Polyunsaturated fat (g) | Cholesterol (mg) | Caffeine (mg) | Sodium (mg) | Potassium (mg) | Trans fat (g) | Calcium (mg) | Iron (mg) | Magnesium (mg) | Zinc (mg) | Vitamin A (mcg) | Vitamin C (mg) | Vitamin D (mcg) | Vitamin B12 (mcg) | Vitamin E (mg) | Vitamin K (mcg) | Folate (mcg) | Omega-3 (g) | Vitamin B1 (mg) | Vitamin B2 (mg) | Vitamin B3 (mg) | Vitamin B5 (mg) | Vitamin B6 (mg) | Biotin (mcg) | Choline (mg) | Phosphorus (mg) | Selenium (mcg) | Copper (mg) | Manganese (mg) | Iodine (mcg) | Source | Ingredients |\n"
+                s += "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|\n"
                 for e in g.entries {
                     let weight = e.servingSizeGrams.map { "\(Int($0)) g" } ?? "-"
                     let food = e.name.replacingOccurrences(of: "|", with: "/")
@@ -315,9 +341,8 @@ enum DiaryExporter {
                         optionalNumber(e.vitaminA, missing: "-"), optionalNumber(e.vitaminC, missing: "-"),
                         optionalNumber(e.vitaminD, missing: "-"), optionalNumber(e.vitaminB12, missing: "-"),
                         optionalNumber(e.vitaminE, missing: "-"), optionalNumber(e.vitaminK, missing: "-"),
-                        optionalNumber(e.folate, missing: "-"), optionalNumber(e.omega3, missing: "-"),
-                        sourceLabel(e.source), ingredientsText(e)
-                    ]
+                        optionalNumber(e.folate, missing: "-"), optionalNumber(e.omega3, missing: "-")
+                    ] + mappedColumns(e, missing: "-") + [sourceLabel(e.source), ingredientsText(e)]
                     s += "| " + cells.joined(separator: " | ") + " |\n"
                 }
             }
@@ -331,9 +356,12 @@ enum DiaryExporter {
         // Values stay the stored kcal. A kJ user gets the unit in the column name,
         // like the other unit-suffixed columns; kcal exports keep the original header.
         let caloriesColumn = energyUnit == .kj ? "calories_kcal" : "calories"
+        let mappedNames = FoodNutrient.mapped.map(\.exportKey).joined(separator: ",")
         // Body weight is always the stored kg, so the header stays the same when the weight unit changes.
-        let header = "date,meal,time,food,weight_g,\(caloriesColumn),protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,source,note,ingredients,entry_type,water_ml,water_total_ml,body_weight_kg"
+        let header = "date,meal,time,food,weight_g,\(caloriesColumn),protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,\(mappedNames),source,note,ingredients,entry_type,water_ml,water_total_ml,body_weight_kg"
         let width = header.split(separator: ",").count
+        // The last four columns: entry_type, water_ml, water_total_ml and body_weight_kg.
+        let entryType = width - 4
         var s = header + "\n"
         for bundle in days {
             let date = dayFmt.string(from: bundle.date)
@@ -350,7 +378,8 @@ enum DiaryExporter {
                         optionalNumber(e.calcium), optionalNumber(e.iron), optionalNumber(e.magnesium),
                         optionalNumber(e.zinc), optionalNumber(e.vitaminA), optionalNumber(e.vitaminC),
                         optionalNumber(e.vitaminD), optionalNumber(e.vitaminB12), optionalNumber(e.vitaminE),
-                        optionalNumber(e.vitaminK), optionalNumber(e.folate), optionalNumber(e.omega3),
+                        optionalNumber(e.vitaminK), optionalNumber(e.folate), optionalNumber(e.omega3)
+                    ] + mappedColumns(e) + [
                         sourceLabel(e.source), e.customNote ?? "", ingredientsText(e), "food", "", "", ""
                     ]
                     s += cols.map(csvEscape).joined(separator: ",") + "\n"
@@ -359,18 +388,18 @@ enum DiaryExporter {
             for entry in bundle.weight {
                 var cols = Array(repeating: "", count: width)
                 cols[0] = date; cols[2] = timeFmt.string(from: entry.date); cols[3] = "Body weight"
-                cols[35] = "weight"; cols[38] = String(r2(entry.weightKg))
+                cols[entryType] = "weight"; cols[entryType + 3] = String(r2(entry.weightKg))
                 s += cols.map(csvEscape).joined(separator: ",") + "\n"
             }
             let total = bundle.water.reduce(0) { $0 + $1.milliliters }
             for entry in bundle.water {
                 var cols = Array(repeating: "", count: width)
                 cols[0] = date; cols[2] = timeFmt.string(from: entry.date); cols[3] = "Water"
-                cols[35] = "water"; cols[36] = String(entry.milliliters)
+                cols[entryType] = "water"; cols[entryType + 1] = String(entry.milliliters)
                 s += cols.map(csvEscape).joined(separator: ",") + "\n"
             }
             var summary = Array(repeating: "", count: width)
-            summary[0] = date; summary[35] = "water_total"; summary[37] = String(total)
+            summary[0] = date; summary[entryType] = "water_total"; summary[entryType + 2] = String(total)
             s += summary.joined(separator: ",") + "\n"
         }
         return s

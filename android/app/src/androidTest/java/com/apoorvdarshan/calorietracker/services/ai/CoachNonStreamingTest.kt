@@ -1,10 +1,12 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.apoorvdarshan.calorietracker.data.AiModelSettings
 import com.apoorvdarshan.calorietracker.data.KeyStore
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
+import com.apoorvdarshan.calorietracker.models.ModelChoice
 import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import io.mockk.every
@@ -30,10 +32,14 @@ class CoachNonStreamingTest {
         val keys = mockk<KeyStore>()
         every { prefs.energyUnit } returns flowOf(EnergyUnit.KCAL)
         every { prefs.userContext } returns flowOf("")
-        every { prefs.separateTextProviderEnabled } returns flowOf(false)
-        every { prefs.selectedAIProvider } returns flowOf(AIProvider.CUSTOM_OPENAI)
-        every { prefs.selectedAIModel } returns flowOf("test-model")
-        every { prefs.customBaseUrl(AIProvider.CUSTOM_OPENAI) } returns flowOf("https://example.invalid/v1")
+        val choice = ModelChoice(AIProvider.CUSTOM_OPENAI, "test-model")
+        every { prefs.aiModelSettings } returns flowOf(
+            AiModelSettings(
+                choice, choice, textUsesPhotoModels = true, backups = emptyMap(),
+                servers = mapOf(AIProvider.CUSTOM_OPENAI to "https://example.invalid/v1")
+            )
+        )
+        every { prefs.runsHere(any()) } returns true
         every { prefs.maxResponseTokens } returns flowOf(4096)
         every { prefs.aiRequestTimeoutSeconds } returns flowOf(60)
         every { prefs.openRouterReasoningEffort } returns flowOf(OpenRouterReasoningEffort.AUTO)

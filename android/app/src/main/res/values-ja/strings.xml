@@ -484,15 +484,7 @@
     <string name="nutrition_unlock_editing">栄養の編集のロックを解除</string>
     <string name="nutrition_lock_editing">栄養の編集をロック</string>
 
-    <string name="sheet_micro_sugar">糖類</string>
-    <string name="sheet_micro_added_sugar">添加糖</string>
     <string name="sheet_micro_fiber">食物繊維</string>
-    <string name="sheet_micro_saturated_fat">飽和脂肪酸</string>
-    <string name="sheet_micro_mono_fat">一価不飽和脂肪酸</string>
-    <string name="sheet_micro_poly_fat">多価不飽和脂肪酸</string>
-    <string name="sheet_micro_cholesterol">コレステロール</string>
-    <string name="sheet_micro_sodium">ナトリウム</string>
-    <string name="sheet_micro_potassium">カリウム</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">メモを追加</string>
@@ -730,7 +722,6 @@
     <string name="model_photos">写真と画像</string>
     <string name="model_text">テキストとチャット</string>
     <string name="model_backup">予備</string>
-    <string name="model_same">写真のメインモデルと同じ</string>
     <string name="model_no_matches">一致するモデルがありません</string>
     <string name="model_keys">APIキー</string>
     <string name="model_advanced">詳細設定</string>
@@ -1246,6 +1237,7 @@
     <string name="nutrient_custom_amount">カスタム量</string>
     <string name="nutrient_use_preset_wheel">プリセットのホイールを使用</string>
     <string name="nutrient_custom_invalid">0〜999,999の整数を入力してください。</string>
+    <string name="nutrient_custom_invalid_tenths">0〜99,999.9の数値を入力してください。</string>
     <string name="nutrient_custom_upper_warning">成人の一般的な耐容上限量を超えています。医療専門家に勧められた場合にのみ使用してください。</string>
     <string name="water_add">水分を追加</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1305,6 +1297,11 @@
     <string name="nutrient_short_vit_a">ビタミンA</string>
     <string name="nutrient_short_vit_c">ビタミンC</string>
     <string name="nutrient_short_vit_d">ビタミンD</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">ビタミンE</string>
     <string name="nutrient_short_vit_k">ビタミンK</string>
@@ -1423,6 +1420,28 @@
     <string name="nutrition_label_vitamin_k">ビタミンK</string>
     <string name="nutrition_label_folate">葉酸</string>
     <string name="nutrition_label_omega3">オメガ3</string>
+    <string name="nutrition_label_vitamin_b1">ビタミンB1</string>
+    <string name="nutrition_label_vitamin_b2">ビタミンB2</string>
+    <string name="nutrition_label_vitamin_b3">ビタミンB3</string>
+    <string name="nutrition_label_vitamin_b5">ビタミンB5</string>
+    <string name="nutrition_label_vitamin_b6">ビタミンB6</string>
+    <string name="nutrition_label_biotin">ビオチン</string>
+    <string name="nutrition_label_choline">コリン</string>
+    <string name="nutrition_label_phosphorus">リン</string>
+    <string name="nutrition_label_selenium">セレン</string>
+    <string name="nutrition_label_copper">銅</string>
+    <string name="nutrition_label_manganese">マンガン</string>
+    <string name="nutrition_label_iodine">ヨウ素</string>
+    <string name="nutrition_section_vitamins">ビタミン</string>
+    <string name="nutrition_section_minerals">ミネラル</string>
+    <string name="nutrition_section_supplements">サプリメント</string>
+    <string name="nutrition_section_label_extras">ラベル記載のその他の栄養素</string>
+    <string name="nutrition_estimate_missing">未記載の栄養素を推定</string>
+    <string name="nutrition_estimating">推定中…</string>
+    <string name="nutrition_estimated">推定値</string>
+    <string name="nutrition_estimate_caption">ラベルやバーコードの情報にない栄養素をAIが推定します。</string>
+    <string name="nutrition_estimate_uses_scan">AIスキャンを1回分使用します。</string>
+    <string name="nutrition_estimate_failed">未記載の栄養素を推定できませんでした。もう一度お試しください。</string>
     <string name="nutrition_section_home_cards">ホームのカード</string>
     <string name="home_nutrients_pick_four">ホームの概要行に表示する栄養素を1〜4個選んでください。</string>
     <string name="home_nutrients_pick_three_water">栄養素を1〜4個選んでください。記録がオンの間は、その後に水分が表示されます。</string>
@@ -1617,7 +1636,6 @@
     <string name="analysis_stage_requesting">AIプロバイダの応答を待っています…</string>
     <string name="analysis_stage_responding">応答を読み取り中…</string>
     <string name="analysis_stage_validating">栄養データを確認中…</string>
-    <string name="analysis_stage_fallback_attempt">予備のモデルで試しています（%1$d回目）…</string>
     <string name="analysis_elapsed_seconds">%1$d秒経過</string>
     <string name="coach_analyze_image_default">この画像を分析してください。</string>
     <string name="delete_food_preview">プレビュー</string>

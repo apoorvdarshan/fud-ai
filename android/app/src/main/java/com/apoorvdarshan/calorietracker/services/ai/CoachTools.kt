@@ -1,12 +1,16 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
+import com.apoorvdarshan.calorietracker.models.AminoAcid
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.CoachExerciseProposal
 import com.apoorvdarshan.calorietracker.models.CoachProposalCollector
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodSource
+import com.apoorvdarshan.calorietracker.models.LabelNutrient
+import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.UserExercise
 import com.apoorvdarshan.calorietracker.models.ExerciseLiftHistory
@@ -25,6 +29,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 import java.util.UUID
 import kotlin.math.abs
 
@@ -927,35 +932,18 @@ class CoachTools(
     private data class RpeAggregate(var total: Double = 0.0, var count: Int = 0)
 
     companion object {
-        /** What is known about a food beyond its macros, named with the unit: "fiber_g". */
+        /** What is known about a food beyond its macros, named with the unit: "fiber_g", "chromium_mcg". */
         internal fun nutrients(food: FoodEntry): Map<String, Double> = buildMap {
-            listOf(
-                "sugar_g" to food.sugar,
-                "added_sugar_g" to food.addedSugar,
-                "fiber_g" to food.fiber,
-                "saturated_fat_g" to food.saturatedFat,
-                "monounsaturated_fat_g" to food.monounsaturatedFat,
-                "polyunsaturated_fat_g" to food.polyunsaturatedFat,
-                "cholesterol_mg" to food.cholesterol,
-                "caffeine_mg" to food.caffeine,
-                "sodium_mg" to food.sodium,
-                "potassium_mg" to food.potassium,
-                "trans_fat_g" to food.transFat,
-                "calcium_mg" to food.calcium,
-                "iron_mg" to food.iron,
-                "magnesium_mg" to food.magnesium,
-                "zinc_mg" to food.zinc,
-                "vitamin_a_mcg" to food.vitaminA,
-                "vitamin_c_mg" to food.vitaminC,
-                "vitamin_d_mcg" to food.vitaminD,
-                "vitamin_b12_mcg" to food.vitaminB12,
-                "vitamin_e_mg" to food.vitaminE,
-                "vitamin_k_mcg" to food.vitaminK,
-                "folate_mcg" to food.folate,
-                "omega_3_g" to food.omega3
-            ).forEach { (key, value) -> value?.takeIf { it.isFinite() }?.let { put(key, it) } }
-            food.supplementalNutrients.forEach { (key, value) -> put("${key}_g", value) }
-        }
+            val amounts = MealMicronutrientSnapshot.from(food)
+            FoodNutrient.entries.forEach { nutrient -> amounts[nutrient]?.let { put(nutrient.exportKey, it) } }
+            AminoAcid.entries.forEach { aminoAcid ->
+                food.supplementalNutrients[aminoAcid.storageKey]?.let { put("${aminoAcid.storageKey}_g", it) }
+            }
+            LabelNutrient.totals(listOf(food.supplementalNutrients)).forEach { (nutrient, amount) ->
+                val name = nutrient.name.lowercase(Locale.ROOT).replace(' ', '_')
+                putIfAbsent("${name}_${nutrient.unit.lowercase(Locale.ROOT)}", amount)
+            }
+        }.filterValues { it.isFinite() }
 
         val NUTRITION_TOOL_NAMES = listOf(
             "get_data_summary",

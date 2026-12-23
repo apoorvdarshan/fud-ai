@@ -93,7 +93,7 @@ nonisolated enum CoachAppData {
         struct Goal: Codable, Equatable, Sendable {
             /// With its unit, as in `get_food_entries`: "fiber_g".
             var key: String
-            var amount: Int
+            var amount: Double
             /// A most, like sodium, instead of an aim.
             var isLimit: Bool
         }
@@ -269,7 +269,7 @@ nonisolated enum CoachAppData {
                 "fat_g": tenth(average(\.fat)),
             ]
             for key in Set(averaged.flatMap(\.nutrients.keys)) {
-                averages[key] = tenth(average { $0.nutrients[key] ?? 0 })
+                averages[key] = rounded(average { $0.nutrients[key] ?? 0 }, of: key)
             }
             answer["average_per_day_with_food"] = averages
             answer["average_leaves_out_today"] = averaged.count < days.count
@@ -283,7 +283,9 @@ nonisolated enum CoachAppData {
                 "carbs_g": tenth(day.carbs),
                 "fat_g": tenth(day.fat),
             ]
-            if showsNutrients { row.merge(day.nutrients.mapValues(tenth)) { current, _ in current } }
+            if showsNutrients {
+                for (key, amount) in day.nutrients where row[key] == nil { row[key] = rounded(amount, of: key) }
+            }
             return row
         }
         return answer
@@ -460,6 +462,13 @@ nonisolated enum CoachAppData {
     }
 
     static func tenth(_ value: Double) -> Double { (value * 10).rounded() / 10 }
+
+    /// Foods often have only thousandths of a B vitamin or an amino acid, so those keep three decimals.
+    private static func rounded(_ value: Double, of key: String) -> Double {
+        keysWithTenths.contains(key) ? tenth(value) : (value * 1_000).rounded() / 1_000
+    }
+
+    private static let keysWithTenths = Set(FoodNutrient.allCases.filter { !$0.isMapped }.map(\.exportKey))
 
     /// Minutes after midnight as "07:30".
     static func clock(_ minuteOfDay: Int) -> String {

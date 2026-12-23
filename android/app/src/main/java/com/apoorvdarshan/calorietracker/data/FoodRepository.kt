@@ -453,6 +453,7 @@ class FoodRepository(
                     vitaminE = record.vitaminE,
                     vitaminK = record.vitaminK,
                     folate = record.folate,
+                    supplementalNutrients = record.supplementalNutrients,
                     // Health Connect NutritionRecord exposes nutrient totals but
                     // no food-mass/custom-metadata field. Preserve that truth as
                     // one logged serving instead of fabricating 100 grams.

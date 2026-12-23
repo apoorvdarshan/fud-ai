@@ -43,7 +43,7 @@ import java.text.Normalizer
 
 internal enum class SettingsTarget(val route: String? = null) {
     TOP, TARGETS, WATER, FASTING, NOTIFICATIONS, LOGGING, UNITS, TRANSFER, DELETION, STORAGE,
-    PROVIDER, VOICE, BEHAVIOR, MINUTES, LAUNCH, MASCOT, FALLBACK, DOWNLOADS, TEXT, KEYS, ADVANCED, INSTRUCTIONS,
+    PROVIDER, VOICE, BEHAVIOR, MINUTES, LAUNCH, MASCOT, FALLBACK, DOWNLOADS, TEXT, KEYS, FREE_OPTIONS, ADVANCED, INSTRUCTIONS,
     MEASUREMENTS(FudAIRoutes.BODY_MEASUREMENTS), ALLERGENS(FudAIRoutes.ALLERGEN_SENSITIVITIES),
     NUTRIENTS(FudAIRoutes.OPTIONAL_NUTRIENT_GOALS), METHODS(FudAIRoutes.CALCULATION_METHODS),
     PRODUCTS(FudAIRoutes.PRODUCT_INFO), QUICK_ACTIONS(FudAIRoutes.QUICK_ACTIONS), ADD_MENU(FudAIRoutes.ADD_MENU),
@@ -142,15 +142,16 @@ private class SettingsIndex(res: Resources) {
         SettingsCategory.AI_ACCESS.add(S.hosted_mode_title, S.hosted_mode_byok, S.hosted_mode_hosted, S.hosted_view_plans,
             S.hosted_buy_credits, S.hosted_manage_subscription, S.hosted_restore, aliases = "BYOK billing plus pro usage free scans")
         with(SettingsCategory.AI_PROVIDERS) {
-            add(S.model_photos, S.label_primary, S.model_backup, S.settings_ai_model, S.settings_server_url, S.model_test,
+            add(S.model_photos, S.label_primary, S.model_backup, S.model_add_backup, S.settings_ai_model, S.settings_server_url, S.model_test,
                 aliases = "vision fallback custom " + AIProvider.visionProviders.joinToString(" ") {
                     res.getString(it.displayNameRes) + " " + it.models.joinToString(" ")
                 })
-            add(S.model_text, S.label_primary, S.model_backup, S.settings_ai_model, S.settings_server_url, S.model_test,
+            add(S.model_text, S.model_same_as_photos, S.label_primary, S.model_backup, S.model_add_backup, S.settings_ai_model, S.settings_server_url, S.model_test,
                 target = SettingsTarget.TEXT, aliases = "coach fallback custom " + AIProvider.textProviders.joinToString(" ") {
                     res.getString(it.displayNameRes) + " " + it.textModels.joinToString(" ")
                 })
             add(S.model_keys, target = SettingsTarget.KEYS, aliases = "credentials BYOK")
+            add(S.free_options_title, target = SettingsTarget.FREE_OPTIONS, aliases = "free tier limit API key")
             add(S.settings_on_device_models, target = SettingsTarget.DOWNLOADS, aliases = "Gemma offline local downloads")
             add(S.model_advanced, S.settings_request_timeout, S.settings_gemini_timeout, S.settings_reasoning_effort,
                 S.settings_max_tokens, target = SettingsTarget.ADVANCED)

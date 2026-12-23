@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import org.junit.Assert.assertEquals
@@ -68,7 +69,6 @@ class ProgressRangeTest {
             dayCount = 7,
             endDay = LocalDate.parse("2026-10-10"),
             zone = zone,
-            profile = null,
             optionalGoals = OptionalNutrientGoals.Default
         )
 
@@ -94,7 +94,6 @@ class ProgressRangeTest {
             dayCount = TimeRange.WEEK.days,
             endDay = TimeRange.WEEK.dateRange(today, offset).second,
             zone = zone,
-            profile = null,
             optionalGoals = OptionalNutrientGoals.Default
         )
 
@@ -105,6 +104,36 @@ class ProgressRangeTest {
         assertEquals(280.0 / 3, current.avgProtein, 0.0001)
         assertEquals(listOf(1_800), previous.dailyCalories.map { it.second })
         assertEquals(100.0, previous.avgProtein, 0.0001)
+    }
+
+    @Test
+    fun nutrientAveragesLeaveOutWhatNoFoodSaysAndKeepAKnownZero() {
+        val foods = listOf(
+            food(calories = 500, protein = 20.0, at = "2026-10-15T13:00").copy(
+                sugar = 10.0, monounsaturatedFat = 3.0, vitaminC = 0.0,
+                supplementalNutrients = mapOf("copper" to 0.0, "thiamin" to 0.4, "creatine" to 0.0)
+            ),
+            food(calories = 500, protein = 20.0, at = "2026-10-15T19:00"),
+            food(calories = 500, protein = 20.0, at = "2026-10-16T13:00").copy(
+                supplementalNutrients = mapOf("thiamin" to 0.8)
+            )
+        )
+
+        val items = computeProgressFoodRangeStats(
+            foods = foods,
+            dayCount = 7,
+            endDay = LocalDate.parse("2026-10-17"),
+            zone = zone,
+            optionalGoals = OptionalNutrientGoals.Default
+        ).nutrientItems
+
+        // No food says how much iodine it has; mono fat has no goal, and creatine neither a goal nor any.
+        assertEquals(
+            listOf(FoodNutrient.SUGAR, FoodNutrient.THIAMIN, FoodNutrient.VITAMIN_C, FoodNutrient.COPPER),
+            items.map { it.nutrient }
+        )
+        listOf(5.0, 0.6, 0.0, 0.0).zip(items) { average, item -> assertEquals(average, item.current, 0.0001) }
+        assertEquals(1.2, items[1].goal, 0.0)
     }
 
     @Test

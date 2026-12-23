@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.glance.appwidget.updateAll
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.data.AiModelGroup
 import com.apoorvdarshan.calorietracker.data.BodyFatRepository
 import com.apoorvdarshan.calorietracker.data.BodyMeasurementRepository
 import com.apoorvdarshan.calorietracker.data.ChatRepository
@@ -188,7 +189,7 @@ open class FudAIApp : Application() {
             container.prefs.reconcileLocalModelSelections()
             container.prefs.migrateAIModelSelections()
             container.prefs.migrateMatchingSpeechProviderIfNeeded()
-            container.prefs.migrateFallbackBaseUrls()
+            container.prefs.moveAiBackupsToLists()
         }
         container.prefs.mealSchedule
             .onEach { CurrentMealSchedule.value = it }
@@ -587,10 +588,11 @@ class AppContainer(app: FudAIApp) {
 
     /** Whether the AI provider selected for the user's own key can run as it is set up. */
     suspend fun ownProviderUsable(): Boolean {
-        val own = prefs.foodAiCallSettings(forImages = true)
+        val models = prefs.aiModelSettings.first()
+        val own = models.primary(AiModelGroup.PHOTOS)
         return own.provider.isUsableWith(
             apiKey = keyStore.apiKey(own.provider),
-            baseUrl = own.baseUrl,
+            baseUrl = models.server(own.provider),
             model = own.model,
             localModelReady = localModels::isExecutable
         )

@@ -393,7 +393,7 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         }
     }
     var isLoadingFoodRangeStats by remember { mutableStateOf(false) }
-    LaunchedEffect(foods, range, rangeStartDate, rangeEndDate, zone, ui.profile, optionalNutrientGoals) {
+    LaunchedEffect(foods, range, rangeStartDate, rangeEndDate, zone, optionalNutrientGoals) {
         if (healthOnly) return@LaunchedEffect
         isLoadingFoodRangeStats = true
         foodRangeStats = null
@@ -403,7 +403,6 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                 dayCount = activeCustomDays?.dayCount ?: range.days,
                 endDay = rangeEndDate,
                 zone = zone,
-                profile = ui.profile,
                 optionalGoals = optionalNutrientGoals
             )
         }

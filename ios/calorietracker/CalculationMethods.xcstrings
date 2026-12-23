@@ -7623,115 +7623,115 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your weekly pace becomes a daily gap below maintenance to lose weight, or above it to gain. Calculated goals stay between 800 and 6,000 kcal, so progress can be slower than the pace you chose. AI may refine the numbers, but your phone rejects an answer that doesn’t add up or strays too far from the formulas."
+            "value" : "Your weekly pace becomes a daily gap below maintenance to lose weight, or above it to gain. Calculated goals stay between 800 and 6,000 kcal, so progress can be slower than the pace you chose. AI may refine the numbers, but only a little: your phone keeps them close to your logs, Energy Burn or the formula, and rejects an answer that doesn’t add up."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تتحول وتيرتك الأسبوعية إلى فارق يومي تحت سعرات الحفاظ لخسارة الوزن، أو فوقها لزيادته. تبقى الأهداف المحسوبة بين 800 و6,000 سعرة حرارية، لذلك قد يكون التقدم أبطأ من الوتيرة التي اخترتها. قد يضبط الذكاء الاصطناعي الأرقام، لكن هاتفك يرفض أي نتيجة لا يستقيم حسابها أو تبتعد كثيرًا عن المعادلات."
+            "value" : "تتحول وتيرتك الأسبوعية إلى فارق يومي تحت سعرات الحفاظ لخسارة الوزن، أو فوقها لزيادته. تبقى الأهداف المحسوبة بين 800 و6,000 سعرة حرارية، لذلك قد يكون التقدم أبطأ من الوتيرة التي اخترتها. قد يضبط الذكاء الاصطناعي الأرقام، لكن قليلًا فقط: يبقيها هاتفك قريبة من سجلاتك أو حرق الطاقة أو المعادلة، ويرفض أي نتيجة لا يستقيم حسابها."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Həftəlik tempiniz gündəlik fərqə çevrilir: arıqlamaq üçün saxlama kalorisindən aşağı, çəki artırmaq üçün yuxarı. Hesablanan hədəflər 800 ilə 6 000 kkal arasında qalır, ona görə irəliləyiş seçdiyiniz tempdən yavaş ola bilər. AI rəqəmləri dəqiqləşdirə bilər, amma telefonunuz hesabı düz gəlməyən və ya düsturlardan çox uzaqlaşan cavabı rədd edir."
+            "value" : "Həftəlik tempiniz gündəlik fərqə çevrilir: arıqlamaq üçün saxlama kalorisindən aşağı, çəki artırmaq üçün yuxarı. Hesablanan hədəflər 800 ilə 6 000 kkal arasında qalır, ona görə irəliləyiş seçdiyiniz tempdən yavaş ola bilər. AI rəqəmləri dəqiqləşdirə bilər, amma yalnız bir az: telefonunuz onları qeydlərinizə, Enerji sərfinə və ya düstura yaxın saxlayır və hesabı düz gəlməyən cavabı rədd edir."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Z týdenního tempa se stane denní rozdíl: při hubnutí pod udržovacím příjmem, při přibírání nad ním. Vypočítané cíle zůstávají mezi 800 a 6 000 kcal, takže postup může být pomalejší než zvolené tempo. AI může čísla doladit, ale telefon odmítne odpověď, ve které počty nesedí nebo která se příliš vzdálí od vzorců."
+            "value" : "Z týdenního tempa se stane denní rozdíl: při hubnutí pod udržovacím příjmem, při přibírání nad ním. Vypočítané cíle zůstávají mezi 800 a 6 000 kcal, takže postup může být pomalejší než zvolené tempo. AI může čísla doladit, ale jen trochu: telefon je drží blízko tvých záznamů, funkce Spálená energie nebo vzorce a odmítne odpověď, ve které počty nesedí."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aus deinem Wochentempo wird ein täglicher Abstand zum Erhaltungsbedarf: darunter zum Abnehmen, darüber zum Zunehmen. Berechnete Ziele bleiben zwischen 800 und 6.000 kcal, daher kann es langsamer vorangehen als im gewählten Tempo. Die KI kann die Werte verfeinern, aber dein Telefon lehnt Antworten ab, die nicht aufgehen oder zu weit von den Formeln abweichen."
+            "value" : "Aus deinem Wochentempo wird ein täglicher Abstand zum Erhaltungsbedarf: darunter zum Abnehmen, darüber zum Zunehmen. Berechnete Ziele bleiben zwischen 800 und 6.000 kcal, daher kann es langsamer vorangehen als im gewählten Tempo. Die KI kann die Werte verfeinern, aber nur ein wenig: Dein Telefon hält sie nah an deinen Einträgen, am „Energieverbrauch“ oder an der Formel und lehnt Antworten ab, die nicht aufgehen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu ritmo semanal se convierte en una diferencia diaria por debajo del mantenimiento para perder peso, o por encima para ganarlo. Los objetivos calculados se quedan entre 800 y 6.000 kcal, así que puedes avanzar más despacio que al ritmo que elegiste. La IA puede afinar los números, pero tu teléfono rechaza una respuesta que no cuadre o se aleje demasiado de las fórmulas."
+            "value" : "Tu ritmo semanal se convierte en una diferencia diaria por debajo del mantenimiento para perder peso, o por encima para ganarlo. Los objetivos calculados se quedan entre 800 y 6.000 kcal, así que puedes avanzar más despacio que al ritmo que elegiste. La IA puede afinar los números, pero solo un poco: tu teléfono los mantiene cerca de tus registros, de Quema de energía o de la fórmula, y rechaza una respuesta que no cuadre."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre rythme hebdomadaire devient un écart quotidien sous le maintien pour perdre du poids, ou au-dessus pour en prendre. Les objectifs calculés restent entre 800 et 6 000 kcal, donc vos progrès peuvent être plus lents que le rythme choisi. L’IA peut affiner les chiffres, mais votre téléphone rejette une réponse incohérente ou trop éloignée des formules."
+            "value" : "Votre rythme hebdomadaire devient un écart quotidien sous le maintien pour perdre du poids, ou au-dessus pour en prendre. Les objectifs calculés restent entre 800 et 6 000 kcal, donc vos progrès peuvent être plus lents que le rythme choisi. L’IA peut affiner les chiffres, mais seulement un peu : votre téléphone les garde proches de vos repas et pesées, de « Calories brûlées » ou de la formule, et rejette une réponse incohérente."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपकी साप्ताहिक गति से रोज़ का अंतर निकलता है: वज़न घटाने के लिए मेंटेनेंस से कम, बढ़ाने के लिए उससे ज़्यादा। गणना से निकले लक्ष्य 800 से 6,000 kcal के बीच रहते हैं, इसलिए प्रगति आपकी चुनी हुई गति से धीमी हो सकती है। AI इन संख्याओं को थोड़ा बदल सकता है, लेकिन जिस नतीजे का हिसाब न बैठे या जो फ़ॉर्मूलों से बहुत दूर हो, उसे आपका फ़ोन नहीं मानता।"
+            "value" : "आपकी साप्ताहिक गति से रोज़ का अंतर निकलता है: वज़न घटाने के लिए मेंटेनेंस से कम, बढ़ाने के लिए उससे ज़्यादा। गणना से निकले लक्ष्य 800 से 6,000 kcal के बीच रहते हैं, इसलिए प्रगति आपकी चुनी हुई गति से धीमी हो सकती है। AI इन संख्याओं को बदल सकता है, लेकिन सिर्फ़ थोड़ा: आपका फ़ोन इन्हें आपके लॉग, एनर्जी बर्न या फ़ॉर्मूले के करीब रखता है, और जिस नतीजे का हिसाब न बैठे, उसे नहीं मानता।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il ritmo settimanale diventa una differenza giornaliera: sotto il mantenimento per perdere peso, sopra per aumentarlo. Gli obiettivi calcolati restano tra 800 e 6.000 kcal, quindi i progressi possono essere più lenti del ritmo che hai scelto. L’IA può affinare i numeri, ma il telefono rifiuta una risposta che non torna o che si allontana troppo dalle formule."
+            "value" : "Il ritmo settimanale diventa una differenza giornaliera: sotto il mantenimento per perdere peso, sopra per aumentarlo. Gli obiettivi calcolati restano tra 800 e 6.000 kcal, quindi i progressi possono essere più lenti del ritmo che hai scelto. L’IA può affinare i numeri, ma solo di poco: il telefono li tiene vicini ai dati che registri, a Consumo energetico o alla formula, e rifiuta una risposta che non torna."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "週あたりのペースを毎日のカロリー差に換算し、減量では維持カロリーより少なく、増量では多くします。計算される目標は800～6,000 kcalの範囲に収まるため、選んだペースより進みが遅くなることがあります。AIが数値を微調整することもありますが、つじつまが合わない答えや計算式から離れすぎた答えは、スマートフォンが受け付けません。"
+            "value" : "週あたりのペースを毎日のカロリー差に換算し、減量では維持カロリーより少なく、増量では多くします。計算される目標は800～6,000 kcalの範囲に収まるため、選んだペースより進みが遅くなることがあります。AIが数値を調整することもありますが、変わるのは少しだけです。スマートフォンが、あなたの記録、「消費エネルギー」、または計算式に近い値に保ち、つじつまが合わない答えは受け付けません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "주간 속도를 하루 칼로리 차이로 바꿔, 감량할 때는 유지 칼로리보다 적게, 증량할 때는 많게 잡습니다. 계산된 목표는 800~6,000 kcal 안에서 정해지므로 선택한 속도보다 느리게 진행될 수 있습니다. AI가 수치를 다듬을 수 있지만, 앞뒤가 맞지 않거나 공식에서 너무 벗어난 답은 휴대폰이 받아들이지 않습니다."
+            "value" : "주간 속도를 하루 칼로리 차이로 바꿔, 감량할 때는 유지 칼로리보다 적게, 증량할 때는 많게 잡습니다. 계산된 목표는 800~6,000 kcal 안에서 정해지므로 선택한 속도보다 느리게 진행될 수 있습니다. AI가 수치를 다듬을 수 있지만 조금만 바뀝니다. 휴대폰이 내 기록, ‘에너지 소모’ 또는 공식에 가깝게 유지하고, 앞뒤가 맞지 않는 답은 받아들이지 않습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je weektempo wordt een dagelijks verschil met je onderhoud: eronder om af te vallen, erboven om aan te komen. Berekende doelen blijven tussen 800 en 6.000 kcal, dus het kan langzamer gaan dan het tempo dat je koos. AI kan de cijfers verfijnen, maar je telefoon weigert een antwoord dat niet klopt of te ver van de formules afwijkt."
+            "value" : "Je weektempo wordt een dagelijks verschil met je onderhoud: eronder om af te vallen, erboven om aan te komen. Berekende doelen blijven tussen 800 en 6.000 kcal, dus het kan langzamer gaan dan het tempo dat je koos. AI kan de cijfers verfijnen, maar alleen een beetje: je telefoon houdt ze dicht bij je logs, ‘Energieverbruik’ of de formule en weigert een antwoord dat niet klopt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tygodniowe tempo zamienia się w dzienną różnicę: poniżej kalorii na utrzymanie, aby schudnąć, lub powyżej, aby przytyć. Obliczone cele mieszczą się zawsze między 800 a 6 000 kcal, więc postępy mogą być wolniejsze niż wybrane tempo. AI może doprecyzować liczby, ale telefon odrzuci odpowiedź, w której się nie zgadzają lub zbytnio odbiegają od wzorów."
+            "value" : "Tygodniowe tempo zamienia się w dzienną różnicę: poniżej kalorii na utrzymanie, aby schudnąć, lub powyżej, aby przytyć. Obliczone cele mieszczą się zawsze między 800 a 6 000 kcal, więc postępy mogą być wolniejsze niż wybrane tempo. AI może doprecyzować liczby, ale tylko trochę: telefon trzyma je blisko Twoich wpisów, opcji „Spalanie energii” lub wzoru i odrzuca odpowiedź, w której się nie zgadzają."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seu ritmo semanal vira uma diferença diária abaixo da manutenção para perder peso, ou acima dela para ganhar. As metas calculadas ficam entre 800 e 6.000 kcal, então o progresso pode ser mais lento que o ritmo escolhido. A IA pode refinar os números, mas seu telefone rejeita uma resposta cuja conta não fecha ou que se afasta demais das fórmulas."
+            "value" : "Seu ritmo semanal vira uma diferença diária abaixo da manutenção para perder peso, ou acima dela para ganhar. As metas calculadas ficam entre 800 e 6.000 kcal, então o progresso pode ser mais lento que o ritmo escolhido. A IA pode refinar os números, mas só um pouco: seu telefone os mantém perto dos seus registros, da Queima de energia ou da fórmula e rejeita uma resposta cuja conta não fecha."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ritmul săptămânal devine o diferență zilnică: sub menținere ca să slăbești, peste ea ca să iei în greutate. Obiectivele calculate rămân între 800 și 6.000 kcal, deci progresul poate fi mai lent decât ritmul ales. AI poate ajusta cifrele, dar telefonul respinge un răspuns în care calculele nu ies sau care se îndepărtează prea mult de formule."
+            "value" : "Ritmul săptămânal devine o diferență zilnică: sub menținere ca să slăbești, peste ea ca să iei în greutate. Obiectivele calculate rămân între 800 și 6.000 kcal, deci progresul poate fi mai lent decât ritmul ales. AI poate ajusta cifrele, dar numai puțin: telefonul le ține aproape de înregistrările tale, de Ardere de energie sau de formulă și respinge un răspuns în care calculele nu ies."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недельный темп превращается в дневную разницу: ниже нормы поддержания, чтобы снизить вес, или выше неё, чтобы набрать. Рассчитанные цели всегда остаются в пределах от 800 до 6 000 ккал, поэтому прогресс может быть медленнее выбранного темпа. ИИ может уточнить цифры, но телефон отклонит ответ, в котором они не сходятся или слишком далеки от формул."
+            "value" : "Недельный темп превращается в дневную разницу: ниже нормы поддержания, чтобы снизить вес, или выше неё, чтобы набрать. Рассчитанные цели всегда остаются в пределах от 800 до 6 000 ккал, поэтому прогресс может быть медленнее выбранного темпа. ИИ может уточнить цифры, но лишь немного: телефон держит их близко к вашим записям, «Сжиганию энергии» или формуле и отклонит ответ, в котором они не сходятся."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haftalık temponuz günlük bir farka dönüşür: kilo vermek için koruma kalorisinin altında, kilo almak için üstünde. Hesaplanan hedefler 800 ile 6.000 kcal arasında kalır; bu yüzden ilerleme seçtiğiniz tempodan yavaş olabilir. Yapay zekâ sayılara ince ayar yapabilir, ama telefonunuz hesabı tutmayan veya formüllerden çok uzaklaşan bir yanıtı reddeder."
+            "value" : "Haftalık temponuz günlük bir farka dönüşür: kilo vermek için koruma kalorisinin altında, kilo almak için üstünde. Hesaplanan hedefler 800 ile 6.000 kcal arasında kalır; bu yüzden ilerleme seçtiğiniz tempodan yavaş olabilir. Yapay zekâ sayılara ince ayar yapabilir, ama yalnızca biraz: telefonunuz onları kayıtlarınıza, Enerji Yakımı’na veya formüle yakın tutar ve hesabı tutmayan bir yanıtı reddeder."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тижневий темп перетворюється на денну різницю: нижче від норми підтримки, щоб схуднути, або вище від неї, щоб набрати вагу. Розраховані цілі завжди лишаються в межах від 800 до 6 000 ккал, тож прогрес може бути повільнішим за вибраний темп. ШІ може уточнити цифри, але телефон відхилить відповідь, у якій вони не сходяться або надто далекі від формул."
+            "value" : "Тижневий темп перетворюється на денну різницю: нижче від норми підтримки, щоб схуднути, або вище від неї, щоб набрати вагу. Розраховані цілі завжди лишаються в межах від 800 до 6 000 ккал, тож прогрес може бути повільнішим за вибраний темп. ШІ може уточнити цифри, але лише трохи: телефон тримає їх близько до ваших записів, «Витрат енергії» або формули й відхилить відповідь, у якій вони не сходяться."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的每周速度会换算成每天的热量差：减重时低于维持热量，增重时高于维持热量。计算出的目标保持在 800 到 6,000 kcal 之间，因此实际进展可能比你选择的速度慢。AI 可能会微调这些数值，但如果结果前后对不上，或偏离公式太远，手机会拒绝采用。"
+            "value" : "你的每周速度会换算成每天的热量差：减重时低于维持热量，增重时高于维持热量。计算出的目标保持在 800 到 6,000 kcal 之间，因此实际进展可能比你选择的速度慢。AI 可能会调整这些数值，但幅度很小：手机会让它们贴近你的记录、“能量消耗”或公式，如果结果前后对不上，手机会拒绝采用。"
           }
         }
       }

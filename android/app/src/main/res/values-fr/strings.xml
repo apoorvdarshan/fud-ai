@@ -486,15 +486,7 @@
     <string name="nutrition_unlock_editing">Déverrouiller la modification nutritionnelle</string>
     <string name="nutrition_lock_editing">Verrouiller la modification nutritionnelle</string>
 
-    <string name="sheet_micro_sugar">Sucre</string>
-    <string name="sheet_micro_added_sugar">Sucres ajoutés</string>
     <string name="sheet_micro_fiber">Fibres</string>
-    <string name="sheet_micro_saturated_fat">Lipides saturés</string>
-    <string name="sheet_micro_mono_fat">Lipides mono-insat.</string>
-    <string name="sheet_micro_poly_fat">Lipides poly-insat.</string>
-    <string name="sheet_micro_cholesterol">Cholestérol</string>
-    <string name="sheet_micro_sodium">Sodium</string>
-    <string name="sheet_micro_potassium">Potassium</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Ajouter une note</string>
@@ -737,7 +729,6 @@
     <string name="model_photos">Photos et images</string>
     <string name="model_text">Texte et chat</string>
     <string name="model_backup">Secours</string>
-    <string name="model_same">Comme le modèle principal des photos</string>
     <string name="model_no_matches">Aucun modèle correspondant</string>
     <string name="model_keys">Clés API</string>
     <string name="model_advanced">Réglages avancés</string>
@@ -1255,6 +1246,7 @@
     <string name="nutrient_custom_amount">Quantité personnalisée</string>
     <string name="nutrient_use_preset_wheel">Utiliser la roue de valeurs prédéfinies</string>
     <string name="nutrient_custom_invalid">Saisissez un nombre entier de 0 à 999 999.</string>
+    <string name="nutrient_custom_invalid_tenths">Saisissez un nombre de 0 à 99 999,9.</string>
     <string name="nutrient_custom_upper_warning">Au-dessus de l’apport maximal général pour les adultes. À utiliser uniquement sur recommandation d’un professionnel de santé.</string>
     <string name="water_add">Ajouter de l’eau</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1316,6 +1308,11 @@
     <string name="nutrient_short_vit_a">Vit. A</string>
     <string name="nutrient_short_vit_c">Vit. C</string>
     <string name="nutrient_short_vit_d">Vit. D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Vit. E</string>
     <string name="nutrient_short_vit_k">Vit. K</string>
@@ -1436,6 +1433,28 @@
     <string name="nutrition_label_vitamin_k">Vitamine K</string>
     <string name="nutrition_label_folate">Folate</string>
     <string name="nutrition_label_omega3">Oméga-3</string>
+    <string name="nutrition_label_vitamin_b1">Vitamine B1</string>
+    <string name="nutrition_label_vitamin_b2">Vitamine B2</string>
+    <string name="nutrition_label_vitamin_b3">Vitamine B3</string>
+    <string name="nutrition_label_vitamin_b5">Vitamine B5</string>
+    <string name="nutrition_label_vitamin_b6">Vitamine B6</string>
+    <string name="nutrition_label_biotin">Biotine</string>
+    <string name="nutrition_label_choline">Choline</string>
+    <string name="nutrition_label_phosphorus">Phosphore</string>
+    <string name="nutrition_label_selenium">Sélénium</string>
+    <string name="nutrition_label_copper">Cuivre</string>
+    <string name="nutrition_label_manganese">Manganèse</string>
+    <string name="nutrition_label_iodine">Iode</string>
+    <string name="nutrition_section_vitamins">Vitamines</string>
+    <string name="nutrition_section_minerals">Minéraux</string>
+    <string name="nutrition_section_supplements">Compléments alimentaires</string>
+    <string name="nutrition_section_label_extras">Également sur l’étiquette</string>
+    <string name="nutrition_estimate_missing">Estimer les nutriments manquants</string>
+    <string name="nutrition_estimating">Estimation en cours…</string>
+    <string name="nutrition_estimated">Valeur estimée</string>
+    <string name="nutrition_estimate_caption">L’IA estime ce que l’étiquette ou le code-barres n’indique pas.</string>
+    <string name="nutrition_estimate_uses_scan">Un scan IA sera utilisé.</string>
+    <string name="nutrition_estimate_failed">Impossible d’estimer les nutriments manquants. Réessayez.</string>
     <string name="nutrition_section_home_cards">Cartes de l’accueil</string>
     <string name="home_nutrients_pick_four">Choisissez un à quatre nutriments pour la ligne récapitulative de l’accueil.</string>
     <string name="home_nutrients_pick_three_water">Choisissez un à quatre nutriments. L’eau s’affiche ensuite tant que le suivi est activé.</string>
@@ -1638,7 +1657,6 @@
     <string name="analysis_stage_requesting">En attente du fournisseur d’IA…</string>
     <string name="analysis_stage_responding">Lecture de la réponse…</string>
     <string name="analysis_stage_validating">Vérification des données nutritionnelles…</string>
-    <string name="analysis_stage_fallback_attempt">Essai du modèle de secours (tentative %1$d)…</string>
     <string name="analysis_elapsed_seconds">Temps écoulé : %1$d s</string>
     <string name="coach_analyze_image_default">Analyse cette image.</string>
     <string name="delete_food_preview">Aperçu</string>

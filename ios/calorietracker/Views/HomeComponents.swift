@@ -177,93 +177,51 @@ enum HomeTopNutrient: String, CaseIterable, Identifiable {
     case taurine
     case betaine
     case hmb
+    case thiamin
+    case riboflavin
+    case niacin
+    case pantothenicAcid
+    case vitaminB6
+    case biotin
+    case choline
+    case phosphorus
+    case selenium
+    case copper
+    case manganese
+    case iodine
 
     static let storageKey = "homeTopNutrients"
     static let defaultSelection: [HomeTopNutrient] = [.protein, .carbs, .fat, .fiber]
 
     var id: String { rawValue }
 
-    var optionalNutrient: OptionalNutrient? {
-        switch self {
-        case .fiber: .fiber
-        case .sugar: .sugar
-        case .addedSugar: .addedSugar
-        case .saturatedFat: .saturatedFat
-        case .cholesterol: .cholesterol
-        case .caffeine: .caffeine
-        case .creatine: .creatine
-        case .betaAlanine: .betaAlanine
-        case .lCitrulline: .lCitrulline
-        case .lCarnitine: .lCarnitine
-        case .lArginine: .lArginine
-        case .taurine: .taurine
-        case .betaine: .betaine
-        case .hmb: .hmb
-        case .sodium: .sodium
-        case .potassium: .potassium
-        case .transFat: .transFat
-        case .calcium: .calcium
-        case .iron: .iron
-        case .magnesium: .magnesium
-        case .zinc: .zinc
-        case .vitaminA: .vitaminA
-        case .vitaminC: .vitaminC
-        case .vitaminD: .vitaminD
-        case .vitaminB12: .vitaminB12
-        case .vitaminE: .vitaminE
-        case .vitaminK: .vitaminK
-        case .folate: .folate
-        case .omega3: .omega3
-        case .protein, .carbs, .fat: nil
-        }
-    }
+    /// Everything but the macros, in the order of the nutrient lists.
+    static let detailed = FoodNutrient.allCases.compactMap { HomeTopNutrient(rawValue: $0.rawValue) }
+
+    /// Nil for the macros.
+    var optionalNutrient: OptionalNutrient? { OptionalNutrient(rawValue: rawValue) }
+    var foodNutrient: FoodNutrient? { FoodNutrient(rawValue: rawValue) }
+
+    /// Whether amounts this small need `NutrientAmount`'s decimals.
+    var isPrecise: Bool { foodNutrient?.isMapped == true }
 
     var displayName: String {
-        if let optionalNutrient {
-            return optionalNutrient.shortDisplayName
-        }
-
         switch self {
-        case .protein: return LocalizedDisplayText.text("Protein", polish: "Białko")
-        case .carbs: return LocalizedDisplayText.text("Carbs", polish: "Węglowodany")
-        case .fat: return LocalizedDisplayText.text("Fat", polish: "Tłuszcz")
-        case .fiber, .sugar, .addedSugar, .saturatedFat, .cholesterol, .caffeine, .sodium, .potassium,
-             .transFat, .calcium, .iron, .magnesium, .zinc, .vitaminA, .vitaminC, .vitaminD,
-             .vitaminB12, .vitaminE, .vitaminK, .folate, .omega3, .creatine, .betaAlanine,
-             .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
-            return optionalNutrient?.shortDisplayName ?? rawValue
+        case .protein: LocalizedDisplayText.text("Protein", polish: "Białko")
+        case .carbs: LocalizedDisplayText.text("Carbs", polish: "Węglowodany")
+        case .fat: LocalizedDisplayText.text("Fat", polish: "Tłuszcz")
+        default: optionalNutrient?.shortDisplayName ?? rawValue
         }
     }
 
-    var unit: String {
-        if let optionalNutrient {
-            return optionalNutrient.unit
-        }
-
-        switch self {
-        case .protein, .carbs, .fat: return "g"
-        case .fiber, .sugar, .addedSugar, .saturatedFat, .cholesterol, .caffeine, .sodium, .potassium,
-             .transFat, .calcium, .iron, .magnesium, .zinc, .vitaminA, .vitaminC, .vitaminD,
-             .vitaminB12, .vitaminE, .vitaminK, .folate, .omega3, .creatine, .betaAlanine,
-             .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
-            return optionalNutrient?.unit ?? "g"
-        }
-    }
+    var unit: String { optionalNutrient?.unit ?? "g" }
 
     var iconName: String {
-        if let optionalNutrient {
-            return optionalNutrient.iconName
-        }
-
         switch self {
-        case .protein: return "fork.knife"
-        case .carbs: return "leaf"
-        case .fat: return "drop.fill"
-        case .fiber, .sugar, .addedSugar, .saturatedFat, .cholesterol, .caffeine, .sodium, .potassium,
-             .transFat, .calcium, .iron, .magnesium, .zinc, .vitaminA, .vitaminC, .vitaminD,
-             .vitaminB12, .vitaminE, .vitaminK, .folate, .omega3, .creatine, .betaAlanine,
-             .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
-            return optionalNutrient?.iconName ?? "circle"
+        case .protein: "fork.knife"
+        case .carbs: "leaf"
+        case .fat: "drop.fill"
+        default: optionalNutrient?.iconName ?? "circle"
         }
     }
 
@@ -278,49 +236,16 @@ enum HomeTopNutrient: String, CaseIterable, Identifiable {
         case .protein: entries.reduce(0) { $0 + $1.protein }
         case .carbs: entries.reduce(0) { $0 + $1.carbs }
         case .fat: entries.reduce(0) { $0 + $1.fat }
-        case .fiber: entries.reduce(0) { $0 + ($1.fiber ?? 0) }
-        case .sugar: entries.reduce(0) { $0 + ($1.sugar ?? 0) }
-        case .addedSugar: entries.reduce(0) { $0 + ($1.addedSugar ?? 0) }
-        case .saturatedFat: entries.reduce(0) { $0 + ($1.saturatedFat ?? 0) }
-        case .cholesterol: entries.reduce(0) { $0 + ($1.cholesterol ?? 0) }
-        case .caffeine: entries.reduce(0) { $0 + ($1.caffeine ?? 0) }
-        case .creatine: entries.reduce(0) { $0 + ($1.supplementalNutrients[SupplementalNutrient.creatine.rawValue] ?? 0) }
-        case .betaAlanine: entries.reduce(0) { $0 + ($1.supplementalNutrients[SupplementalNutrient.betaAlanine.rawValue] ?? 0) }
-        case .lCitrulline: entries.reduce(0) { $0 + ($1.supplementalNutrients[SupplementalNutrient.lCitrulline.rawValue] ?? 0) }
-        case .lCarnitine: entries.reduce(0) { $0 + ($1.supplementalNutrients[SupplementalNutrient.lCarnitine.rawValue] ?? 0) }
-        case .lArginine: entries.reduce(0) { $0 + ($1.supplementalNutrients[SupplementalNutrient.lArginine.rawValue] ?? 0) }
-        case .taurine: entries.reduce(0) { $0 + ($1.supplementalNutrients[SupplementalNutrient.taurine.rawValue] ?? 0) }
-        case .betaine: entries.reduce(0) { $0 + ($1.supplementalNutrients[SupplementalNutrient.betaine.rawValue] ?? 0) }
-        case .hmb: entries.reduce(0) { $0 + ($1.supplementalNutrients[SupplementalNutrient.hmb.rawValue] ?? 0) }
-        case .sodium: entries.reduce(0) { $0 + ($1.sodium ?? 0) }
-        case .potassium: entries.reduce(0) { $0 + ($1.potassium ?? 0) }
-        case .transFat: entries.reduce(0) { $0 + ($1.transFat ?? 0) }
-        case .calcium: entries.reduce(0) { $0 + ($1.calcium ?? 0) }
-        case .iron: entries.reduce(0) { $0 + ($1.iron ?? 0) }
-        case .magnesium: entries.reduce(0) { $0 + ($1.magnesium ?? 0) }
-        case .zinc: entries.reduce(0) { $0 + ($1.zinc ?? 0) }
-        case .vitaminA: entries.reduce(0) { $0 + ($1.vitaminA ?? 0) }
-        case .vitaminC: entries.reduce(0) { $0 + ($1.vitaminC ?? 0) }
-        case .vitaminD: entries.reduce(0) { $0 + ($1.vitaminD ?? 0) }
-        case .vitaminB12: entries.reduce(0) { $0 + ($1.vitaminB12 ?? 0) }
-        case .vitaminE: entries.reduce(0) { $0 + ($1.vitaminE ?? 0) }
-        case .vitaminK: entries.reduce(0) { $0 + ($1.vitaminK ?? 0) }
-        case .folate: entries.reduce(0) { $0 + ($1.folate ?? 0) }
-        case .omega3: entries.reduce(0) { $0 + ($1.omega3 ?? 0) }
+        default: foodNutrient?.total(in: entries) ?? 0
         }
     }
 
     func goal(for profile: UserProfile, optionalGoals: OptionalNutrientGoals = .current) -> Double {
         switch self {
-        case .protein: return Double(profile.effectiveProtein)
-        case .carbs: return Double(profile.effectiveCarbs)
-        case .fat: return Double(profile.effectiveFat)
-        case .fiber, .sugar, .addedSugar, .saturatedFat, .cholesterol, .caffeine, .sodium, .potassium,
-             .transFat, .calcium, .iron, .magnesium, .zinc, .vitaminA, .vitaminC, .vitaminD,
-             .vitaminB12, .vitaminE, .vitaminK, .folate, .omega3, .creatine, .betaAlanine,
-             .lCitrulline, .lCarnitine, .lArginine, .taurine, .betaine, .hmb:
-            guard let optionalNutrient else { return 0 }
-            return Double(optionalGoals.goal(for: optionalNutrient))
+        case .protein: Double(profile.effectiveProtein)
+        case .carbs: Double(profile.effectiveCarbs)
+        case .fat: Double(profile.effectiveFat)
+        default: optionalNutrient.map { optionalGoals.goal(for: $0) } ?? 0
         }
     }
 
@@ -403,26 +328,7 @@ struct HomeNutrientPickerSheet: View {
                 .listRowBackground(AppColors.appCard)
 
                 Section {
-                    ForEach(HomeTopNutrient.allCases) { nutrient in
-                        Button {
-                            toggle(nutrient)
-                        } label: {
-                            HStack(spacing: 12) {
-                                Label(nutrient.displayName, systemImage: nutrient.iconName)
-                                    .foregroundStyle(.primary)
-                                Spacer()
-                                if draftSelection.contains(nutrient) {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .foregroundStyle(AppColors.calorie)
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("nutrition.picker.\(nutrient.rawValue)")
-                        .accessibilityAddTraits(draftSelection.contains(nutrient) ? .isSelected : [])
-                    }
+                    choices([.protein, .carbs, .fat])
                 } header: {
                     Text("Choose 1–4 Nutrients")
                 } footer: {
@@ -433,6 +339,15 @@ struct HomeNutrientPickerSheet: View {
                     }
                 }
                 .listRowBackground(AppColors.appCard)
+
+                ForEach(NutrientGroup.allCases) { group in
+                    Section {
+                        choices(HomeTopNutrient.detailed.filter { $0.foodNutrient?.group == group })
+                    } header: {
+                        Text(group.title)
+                    }
+                    .listRowBackground(AppColors.appCard)
+                }
             }
             .scrollContentBackground(.hidden)
             .background(AppColors.appBackground)
@@ -459,6 +374,29 @@ struct HomeNutrientPickerSheet: View {
                     .disabled(draftSelection.isEmpty || draftSelection.count > selectionLimit)
                 }
             }
+        }
+    }
+
+    private func choices(_ nutrients: [HomeTopNutrient]) -> some View {
+        ForEach(nutrients) { nutrient in
+            Button {
+                toggle(nutrient)
+            } label: {
+                HStack(spacing: 12) {
+                    Label(nutrient.displayName, systemImage: nutrient.iconName)
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    if draftSelection.contains(nutrient) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(AppColors.calorie)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("nutrition.picker.\(nutrient.rawValue)")
+            .accessibilityAddTraits(draftSelection.contains(nutrient) ? .isSelected : [])
         }
     }
 
@@ -775,6 +713,8 @@ struct MacroLoadingBar: View {
     let goal: Double
     let unit: String
     let color: Color
+    /// Amounts below 1 matter, such as 0.46 mg of vitamin B1.
+    var isPrecise = false
     /// Across both columns, with twice the segments.
     var isWide = false
     /// Increments when the app is opened; drives the fill-from-zero reveal.
@@ -789,11 +729,15 @@ struct MacroLoadingBar: View {
 
     private var isOver: Bool { goal > 0 && current > goal }
 
+    private func text(_ amount: Double) -> String {
+        isPrecise ? NutrientAmount.text(amount) : MacroValueFormatter.grouped(amount)
+    }
+
     private var statusText: String {
         guard goal > 0 else { return String(localized: "No goal") }
         let difference = goal - current
-        if abs(difference) < 0.0001 { return String(localized: "Goal reached") }
-        let amount = MacroValueFormatter.grouped(abs(difference))
+        if abs(difference) < (isPrecise ? 0.005 : 0.0001) { return String(localized: "Goal reached") }
+        let amount = text(abs(difference))
         return difference > 0 ? String(localized: "\(amount)\(unit) left") : String(localized: "\(amount)\(unit) over")
     }
 
@@ -836,7 +780,7 @@ struct MacroLoadingBar: View {
             Text(LocalizedDisplayText.text(label))
                 .font(.system(.caption, design: .rounded, weight: .medium))
                 .foregroundStyle(.secondary)
-            Text(MacroValueFormatter.grouped(current))
+            Text(text(current))
                 .font(.system(.subheadline, design: .rounded, weight: .bold))
                 .contentTransition(.numericText())
                 .animation(.snappy, value: current)

@@ -27,7 +27,7 @@
     <string name="calc_activity_factors" formatted="false">Sedavý: 1,2 · Lehce aktivní: 1,375 · Středně: 1,465 · Aktivní: 1,55 · Velmi aktivní: 1,725 · Extrémně aktivní: 1,9</string>
     <string name="calc_sec_target" formatted="false">Kalorický cíl podle cíle</string>
     <string name="calc_target_name" formatted="false">Cíl a tempo</string>
-    <string name="calc_target_body" formatted="false">Z týdenního tempa se stane denní rozdíl: při hubnutí pod udržovacím příjmem, při přibírání nad ním. Vypočítané cíle zůstávají mezi 800 a 6 000 kcal, takže postup může být pomalejší než zvolené tempo. AI může čísla doladit, ale telefon odmítne odpověď, ve které počty nesedí nebo která se příliš vzdálí od vzorců.</string>
+    <string name="calc_target_body" formatted="false">Z týdenního tempa se stane denní rozdíl: při hubnutí pod udržovacím příjmem, při přibírání nad ním. Vypočítané cíle zůstávají mezi 800 a 6 000 kcal, takže postup může být pomalejší než zvolené tempo. AI může čísla doladit, ale jen trochu: telefon je drží blízko tvých záznamů, funkce Spálená energie nebo vzorce a odmítne odpověď, ve které počty nesedí.</string>
     <string name="calc_target_formula" formatted="false">Denní rozdíl = týdenní tempo(kg) × 7 700 ÷ 7\n1 kg ≈ 7 700 kcal · 1 lb ≈ 3 500 kcal</string>
     <string name="calc_forecast_name" formatted="false">Předpověď váhy</string>
     <string name="calc_forecast_body" formatted="false">Ukazuje, kdy můžeš dosáhnout cílové váhy, když budeš od zítřka plnit svůj kalorický cíl, a kam vede tvé nedávné tempo. Potřebuje 7 kompletně zapsaných dní za poslední 3 týdny a k tomu 2 vážení. Lehčí tělo potřebuje méně energie a těžší víc, takže se změna časem zpomaluje. Rozmezí dat ukazuje, jak je odhad nejistý.</string>

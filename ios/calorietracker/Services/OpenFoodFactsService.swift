@@ -248,6 +248,9 @@ enum OpenFoodFactsService {
             supplementalNutrients: Dictionary(uniqueKeysWithValues: SupplementalNutrient.allCases.compactMap { nutrient in
                 rounded(servingValue(nutrient.jsonKey.replacingOccurrences(of: "_", with: "-"), in: nutriments, scale: scale))
                     .map { (nutrient.rawValue, $0) }
+            } + mappedNames.compactMap { nutrient, name in
+                servingValue(name, in: nutriments, scale: scale)
+                    .flatMap { $0 >= 0 ? (nutrient.rawValue, nutrient.amount(fromGrams: $0)) : nil }
             }),
             sodium: milligrams(servingValue("sodium", in: nutriments, scale: scale)),
             potassium: milligrams(servingValue("potassium", in: nutriments, scale: scale)),
@@ -270,6 +273,14 @@ enum OpenFoodFactsService {
             productMetadata: metadata
         )
     }
+
+    /// Open Food Facts' names for `FoodNutrient.mapped`; every amount there is in grams.
+    private static let mappedNames: [(FoodNutrient, String)] = [
+        (.thiamin, "vitamin-b1"), (.riboflavin, "vitamin-b2"), (.niacin, "vitamin-pp"),
+        (.pantothenicAcid, "pantothenic-acid"), (.vitaminB6, "vitamin-b6"), (.biotin, "biotin"),
+        (.choline, "choline"), (.phosphorus, "phosphorus"), (.selenium, "selenium"),
+        (.copper, "copper"), (.manganese, "manganese"), (.iodine, "iodine"),
+    ]
 
     private static func servingValue(
         _ key: String,

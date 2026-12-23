@@ -250,6 +250,9 @@ enum FoodDataCentralService {
             polyunsaturatedFat: rounded(nutrients.grams([1293])),
             cholesterol: milligrams(nutrients.grams([1253], label: "cholesterol", labelUnit: 0.001)),
             caffeine: milligrams(nutrients.grams([1057])),
+            supplementalNutrients: Dictionary(uniqueKeysWithValues: mappedIDs.compactMap { nutrient, id in
+                nutrients.grams([id]).map { (nutrient.rawValue, nutrient.amount(fromGrams: $0)) }
+            }),
             sodium: milligrams(nutrients.grams([1093], label: "sodium", labelUnit: 0.001)),
             potassium: milligrams(nutrients.grams([1092], label: "potassium", labelUnit: 0.001)),
             transFat: rounded(nutrients.grams([1257], label: "transFat")),
@@ -271,6 +274,13 @@ enum FoodDataCentralService {
             productMetadata: metadata
         )
     }
+
+    /// FoodData Central's nutrient ids for `FoodNutrient.mapped`.
+    private static let mappedIDs: [(FoodNutrient, Int)] = [
+        (.thiamin, 1165), (.riboflavin, 1166), (.niacin, 1167), (.pantothenicAcid, 1170),
+        (.vitaminB6, 1175), (.biotin, 1176), (.choline, 1180), (.phosphorus, 1091),
+        (.selenium, 1103), (.copper, 1098), (.manganese, 1101), (.iodine, 1100),
+    ]
 
     /// Nutrient amounts for the mapped amount. Label values (already per serving) win;
     /// otherwise the per-100 g Branded values are multiplied by `scale`. Only the

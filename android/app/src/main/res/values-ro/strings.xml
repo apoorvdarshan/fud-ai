@@ -487,15 +487,7 @@
     <string name="nutrition_unlock_editing">Deblochează editarea valorilor nutriționale</string>
     <string name="nutrition_lock_editing">Blochează editarea valorilor nutriționale</string>
 
-    <string name="sheet_micro_sugar">Zahăr</string>
-    <string name="sheet_micro_added_sugar">Zahăr adăugat</string>
     <string name="sheet_micro_fiber">Fibre</string>
-    <string name="sheet_micro_saturated_fat">Grăsimi saturate</string>
-    <string name="sheet_micro_mono_fat">Grăsimi mono</string>
-    <string name="sheet_micro_poly_fat">Grăsimi poli</string>
-    <string name="sheet_micro_cholesterol">Colesterol</string>
-    <string name="sheet_micro_sodium">Sodiu</string>
-    <string name="sheet_micro_potassium">Potasiu</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Adaugă notă</string>
@@ -744,7 +736,6 @@
     <string name="model_photos">Fotografii și imagini</string>
     <string name="model_text">Text și chat</string>
     <string name="model_backup">Rezervă</string>
-    <string name="model_same">Ca modelul principal pentru fotografii</string>
     <string name="model_no_matches">Nu există modele potrivite</string>
     <string name="model_keys">Chei API</string>
     <string name="model_advanced">Setări avansate</string>
@@ -1263,6 +1254,7 @@
     <string name="nutrient_custom_amount">Cantitate personalizată</string>
     <string name="nutrient_use_preset_wheel">Folosește roata cu valori presetate</string>
     <string name="nutrient_custom_invalid">Introdu un număr întreg de la 0 la 999.999.</string>
+    <string name="nutrient_custom_invalid_tenths">Introdu un număr de la 0 la 99.999,9.</string>
     <string name="nutrient_custom_upper_warning">Peste nivelul maxim general de aport pentru adulți. Folosește doar la recomandarea unui specialist medical.</string>
     <string name="water_add">Adaugă apă</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1324,6 +1316,11 @@
     <string name="nutrient_short_vit_a">Vit. A</string>
     <string name="nutrient_short_vit_c">Vit. C</string>
     <string name="nutrient_short_vit_d">Vit. D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Vit. E</string>
     <string name="nutrient_short_vit_k">Vit. K</string>
@@ -1444,6 +1441,28 @@
     <string name="nutrition_label_vitamin_k">Vitamina K</string>
     <string name="nutrition_label_folate">Folat</string>
     <string name="nutrition_label_omega3">Omega-3</string>
+    <string name="nutrition_label_vitamin_b1">Vitamina B1</string>
+    <string name="nutrition_label_vitamin_b2">Vitamina B2</string>
+    <string name="nutrition_label_vitamin_b3">Vitamina B3</string>
+    <string name="nutrition_label_vitamin_b5">Vitamina B5</string>
+    <string name="nutrition_label_vitamin_b6">Vitamina B6</string>
+    <string name="nutrition_label_biotin">Biotină</string>
+    <string name="nutrition_label_choline">Colină</string>
+    <string name="nutrition_label_phosphorus">Fosfor</string>
+    <string name="nutrition_label_selenium">Seleniu</string>
+    <string name="nutrition_label_copper">Cupru</string>
+    <string name="nutrition_label_manganese">Mangan</string>
+    <string name="nutrition_label_iodine">Iod</string>
+    <string name="nutrition_section_vitamins">Vitamine</string>
+    <string name="nutrition_section_minerals">Minerale</string>
+    <string name="nutrition_section_supplements">Suplimente</string>
+    <string name="nutrition_section_label_extras">Alți nutrienți de pe etichetă</string>
+    <string name="nutrition_estimate_missing">Estimează nutrienții lipsă</string>
+    <string name="nutrition_estimating">Se estimează…</string>
+    <string name="nutrition_estimated">Valoare estimată</string>
+    <string name="nutrition_estimate_caption">AI-ul estimează ce nu apare pe etichetă sau la codul de bare.</string>
+    <string name="nutrition_estimate_uses_scan">Se folosește o scanare AI.</string>
+    <string name="nutrition_estimate_failed">Nutrienții lipsă nu au putut fi estimați. Încearcă din nou.</string>
     <string name="nutrition_section_home_cards">Carduri Acasă</string>
     <string name="home_nutrients_pick_four">Alege între unul și patru nutrienți pentru rândul de rezumat de pe Acasă.</string>
     <string name="home_nutrients_pick_three_water">Alege între unul și patru nutrienți. Apa apare după ei cât timp urmărirea este activată.</string>
@@ -1646,7 +1665,6 @@
     <string name="analysis_stage_requesting">Se așteaptă furnizorul AI…</string>
     <string name="analysis_stage_responding">Se citește răspunsul…</string>
     <string name="analysis_stage_validating">Se verifică datele nutriționale…</string>
-    <string name="analysis_stage_fallback_attempt">Se încearcă modelul de rezervă (încercarea %1$d)…</string>
     <string name="analysis_elapsed_seconds">Timp scurs: %1$d s</string>
     <string name="coach_analyze_image_default">Analizează această imagine.</string>
     <string name="delete_food_preview">Previzualizare</string>

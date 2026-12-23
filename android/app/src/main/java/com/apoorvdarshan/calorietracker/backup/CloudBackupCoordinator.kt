@@ -270,6 +270,9 @@ class CloudBackupCoordinator(
         val email = prefs.cloudBackupAccountEmail.first()
         CloudBackupRestore.apply(zip, images) { document ->
             prefs.restoreCloudBackupValues(document.payload.values)
+            // An older backup still has the models and the single backups of its version.
+            prefs.migrateAIModelSelections()
+            prefs.moveAiBackupsToLists()
             // Device-specific Health Connect tokens must not transfer. Mark food
             // restore done so Health Connect skips a second import of the same IDs.
             prefs.clearHealthChangesToken()

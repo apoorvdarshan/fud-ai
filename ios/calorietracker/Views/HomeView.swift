@@ -47,6 +47,7 @@ struct HomeView: View {
     @State private var errorMessage = ""
     @State private var showHostedQuotaPaywall = false
     @State private var showHostedPaywall = false
+    @State private var showWaitingMeal = false
     @State private var showHostedCredits = false
     private enum RetryRequest {
         case analysis(images: [UIImage], mode: CameraMode, description: String?, progressiveMeal: Bool, labelBarcode: String?)
@@ -54,6 +55,9 @@ struct HomeView: View {
         case barcode(String)
     }
     @State private var retryRequest: RetryRequest?
+    @State private var limitHelp: AILimitHelp?
+    /// They went to add a backup or see the plans; the meal in `retryRequest` waits for them.
+    @State private var leftForLimitHelp = false
     /// Barcode carried from the "Scan Label" prompt into the next label photo (#485).
     @AppStorage("food.entry.labelBarcode") private var draftLabelBarcode = ""
     @State private var labelScanBarcode = LabelScanBarcodeHandoff()
@@ -269,6 +273,7 @@ struct HomeView: View {
         let goal: Double
         let unit: String
         let color: Color
+        var isPrecise = false
     }
 
     /// The nutrients chosen for Home, then water when it is tracked.
@@ -278,7 +283,7 @@ struct HomeView: View {
                 id: nutrient.id, label: nutrient.displayName,
                 current: nutrient.value(from: foodStore, on: selectedDate),
                 goal: nutrient.goal(for: userProfile, optionalGoals: optionalNutrientGoals),
-                unit: nutrient.unit, color: AppColors.calorie
+                unit: nutrient.unit, color: AppColors.calorie, isPrecise: nutrient.isPrecise
             )
         }
         if waterTrackingEnabled, !isPlannedDay {
@@ -870,7 +875,8 @@ struct HomeView: View {
                                     ForEach(bars[start..<min(start + perRow, bars.count)]) { bar in
                                         MacroLoadingBar(
                                             label: bar.label, current: bar.current, goal: bar.goal,
-                                            unit: bar.unit, color: bar.color, isWide: isAlone || perRow == 1,
+                                            unit: bar.unit, color: bar.color, isPrecise: bar.isPrecise,
+                                            isWide: isAlone || perRow == 1,
                                             launchFillEpoch: launchFillEpoch
                                         )
                                         .gridCellColumns(isAlone ? perRow : 1)
@@ -1308,30 +1314,7 @@ struct HomeView: View {
                             isNewFood: currentFoodResultIsNewFood,
                             allowsRecipeServings: !currentFoodResultIsLoggedPortion,
                             servingSizeGrams: result.servingSizeGrams,
-                            sugar: result.sugar,
-                            addedSugar: result.addedSugar,
-                            fiber: result.fiber,
-                            saturatedFat: result.saturatedFat,
-                            monounsaturatedFat: result.monounsaturatedFat,
-                            polyunsaturatedFat: result.polyunsaturatedFat,
-                            cholesterol: result.cholesterol,
-                            caffeine: result.caffeine,
-                            supplementalNutrients: result.supplementalNutrients,
-                            sodium: result.sodium,
-                            potassium: result.potassium,
-                            transFat: result.transFat,
-                            calcium: result.calcium,
-                            iron: result.iron,
-                            magnesium: result.magnesium,
-                            zinc: result.zinc,
-                            vitaminA: result.vitaminA,
-                            vitaminC: result.vitaminC,
-                            vitaminD: result.vitaminD,
-                            vitaminB12: result.vitaminB12,
-                            vitaminE: result.vitaminE,
-                            vitaminK: result.vitaminK,
-                            folate: result.folate,
-                            omega3: result.omega3,
+                            nutrients: MealMicronutrientSnapshot(from: result),
                             servingUnitOptions: result.servingUnitOptions,
                             selectedServingUnit: result.selectedServingUnit,
                             selectedServingQuantity: result.selectedServingQuantity,
@@ -1463,10 +1446,30 @@ struct HomeView: View {
                 }
             }
             .alert("Error", isPresented: $showError) {
+                if let limitHelp {
+                    Button("Add a Backup") {
+                        leftForLimitHelp = true
+                        limitHelp.addBackup()
+                    }
+                    if let hosted = limitHelp.hosted {
+                        Button("Let Fud AI Run the AI") {
+                            leftForLimitHelp = true
+                            if hosted == .plans { showHostedPaywall = true }
+                            else { assistantNavigator.show(.settings, settingsSection: .aiAccess) }
+                        }
+                    }
+                }
                 Button("Retry") { retryLastRequest() }
                 Button("Cancel", role: .cancel) { retryRequest = nil }
             } message: {
                 Text(errorMessage)
+            }
+            .alert("Your meal is still here", isPresented: $showWaitingMeal) {
+                Button("Retry") { retryLastRequest() }
+                Button("Cancel", role: .cancel) { retryRequest = nil }
+            }
+            .onChange(of: assistantNavigator.currentScreen) { _, screen in
+                if screen == .home { offerWaitingMeal() }
             }
             .sheet(isPresented: $showHostedQuotaPaywall) {
                 HostedQuotaSoftPaywall(
@@ -1480,7 +1483,7 @@ struct HomeView: View {
                     onSwitchBYOK: {}
                 )
             }
-            .sheet(isPresented: $showHostedPaywall) {
+            .sheet(isPresented: $showHostedPaywall, onDismiss: offerWaitingMeal) {
                 HostedPaywallView()
             }
             .sheet(isPresented: $showHostedCredits) {
@@ -1805,8 +1808,7 @@ struct HomeView: View {
                 // User tapped Cancel on the analyzing sheet; cancelAnalysis already reset the UI.
             } catch {
                 if Task.isCancelled { return }
-                finishAnalysisProgress(.failed, runID: progress.runID)
-                presentAnalysisError(error)
+                await presentAnalysisError(error, runID: progress.runID)
             }
         }
     }
@@ -2019,8 +2021,7 @@ struct HomeView: View {
                 // User tapped Cancel on the analyzing sheet; cancelAnalysis already reset the UI.
             } catch {
                 if Task.isCancelled { return }
-                finishAnalysisProgress(.failed, runID: progress.runID)
-                presentAnalysisError(error)
+                await presentAnalysisError(error, runID: progress.runID)
             }
         }
     }
@@ -2041,7 +2042,14 @@ struct HomeView: View {
     /// animation finishes. Presenting both in the same turn makes SwiftUI flash
     /// or drop the alert.
     @MainActor
-    private func presentAnalysisError(_ error: Error) {
+    private func presentAnalysisError(_ error: Error, runID: Int) async {
+        var photos = 0
+        if case let .analysis(images, _, _, _, _) = retryRequest { photos = images.count }
+        let help = await AILimitHelp.current(for: error, photos: photos)
+        // Cancelled, or another meal started, while asking the store.
+        if Task.isCancelled { return }
+        finishAnalysisProgress(.failed, runID: runID)
+        limitHelp = help
         foodLogPhase = .result
         activeSheet = nil
         if let quotaError = error as? HostedAIQuotaError {
@@ -2063,6 +2071,16 @@ struct HomeView: View {
         errorMessage = GeminiService.analysisErrorMessage(error)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
             showError = true
+        }
+    }
+
+    /// Back from adding a backup or from the plans: the meal that failed can be sent again.
+    private func offerWaitingMeal() {
+        guard leftForLimitHelp else { return }
+        leftForLimitHelp = false
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+            guard retryRequest != nil, activeSheet == nil, !foodLogPhase.isLoading else { return }
+            showWaitingMeal = true
         }
     }
 

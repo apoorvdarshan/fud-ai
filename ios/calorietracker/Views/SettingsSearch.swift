@@ -4,7 +4,7 @@ import SwiftUI
 /// keys, server URLs, instructions, health records or conversations for search.
 enum SettingsTarget: Hashable {
     case top, targets, notifications, water, fasting, logging, units
-    case text, keys, downloads, advanced, instructions, fallback
+    case text, keys, freeOptions, downloads, advanced, instructions, fallback
     case provider, voice, behavior, minutes, launch, mascot, transfer, deletion, storage, scale, allergens
     case products, quickActions, addMenu, tabBar, nutrients, measurements, meals
 }
@@ -39,11 +39,12 @@ private struct SettingsIndex {
         add(.trackingNotifications, ["Fasting Tracking", "Default Fasting Goal"], "intermittent fast", .fasting)
         add(.trackingNotifications, ["Notifications", "Meal Reminders", "Breakfast", "Lunch", "Dinner", "Water Reminder", "Smart Notifications", "Daily Summary", "Streak Reminder", "Log Weight", "Log Body Fat", "Goal Reached", "App Updates"], "alerts fasting repeat schedule reminder", .notifications)
         add(.aiAccess, ["AI Mode", "Hosted Plan", "Subscribe or Upgrade", "Buy Credits", "Restore Purchases"], "BYOK subscription plus pro billing free scans usage")
-        add(.aiProviders, ["Photos & Images", "Primary", "Backup", "Model", "Server URL", "Test Connection"],
+        add(.aiProviders, ["Photos & Images", "Primary", "Backup", "Add Backup", "Model", "Server URL", "Test Connection"],
             "vision fallback custom " + AIProvider.visionProviders.flatMap { [$0.displayName] + $0.models }.joined(separator: " "))
-        add(.aiProviders, ["Text & Chat", "Primary", "Backup", "Model", "Server URL", "Test Connection"],
+        add(.aiProviders, ["Text & Chat", "Same as Photos & Images", "Primary", "Backup", "Add Backup", "Model", "Server URL", "Test Connection"],
             "coach fallback custom " + AIProvider.textProviders.flatMap { [$0.displayName] + $0.textModels }.joined(separator: " "), .text)
         add(.aiProviders, ["API Keys"], "credentials BYOK", .keys)
+        add(.aiProviders, ["Free Options"], "free limit quota key gemini groq openrouter", .freeOptions)
         add(.aiProviders, ["On-Device Models"], "Gemma offline downloads local", .downloads)
         add(.aiProviders, ["Advanced Settings", "Request Timeout", "Gemini request timeout", "OpenRouter Reasoning Effort", "Max Response Tokens"], "", .advanced)
         add(.aiProviders, ["Custom AI Instructions"], "prompt context", .instructions)

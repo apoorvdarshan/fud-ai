@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Fügt einen Fasten-Timer zu „Start“ und zum +-Menü hinzu. Während des Fastens kann kein Essen eingetragen werden. Beim Ausschalten endet ein laufendes Fasten, frühere bleiben erhalten.</string>
     <string name="settings_help_notifications">Der Hauptschalter für Erinnerungen. Schalte ihn ein und wähle darunter aus, welche du möchtest.</string>
     <string name="settings_help_water_reminder">Erinnert dich einmal am Tag ans Trinken oder alle paar Stunden zwischen den Zeiten, die du wählst.</string>
-    <string name="settings_help_photo_models">Das KI-Modell, das deine Essensfotos und Nährwerttabellen liest. Der Ersatz springt ein, wenn das primäre Modell ausfällt.</string>
-    <string name="settings_help_text_models">Das KI-Modell für getipptes Essen, Coach, Sprachtranskripte und adaptive Ziele. Der Ersatz springt ein, wenn das primäre Modell ausfällt.</string>
+    <string name="settings_help_photo_models">Das KI-Modell, das deine Essensfotos und Nährwerttabellen liest. Fällt es aus oder erreicht es sein Limit, werden deine Ersatzmodelle der Reihe nach versucht.</string>
+    <string name="settings_help_text_models">Das KI-Modell für getipptes Essen, Coach, Sprachtranskripte und adaptive Ziele. Verwende dieselben Modelle wie für Fotos oder wähle andere.</string>
     <string name="settings_help_request_timeout">Wie lange auf Ollama oder deinen eigenen Server gewartet wird, bevor abgebrochen wird: 30 bis 600 Sekunden. Erhöhe den Wert, wenn ein langsamer Server oft fehlschlägt.</string>
     <string name="settings_help_gemini_timeout">Wie lange auf Gemini gewartet wird, wenn du deinen eigenen Schlüssel verwendest. Erhöhe den Wert, wenn große Fotos oft fehlschlagen.</string>
     <string name="settings_help_max_tokens">Die längste Antwort, die die KI schreiben kann. Erhöhe den Wert, wenn Antworten abgeschnitten werden. Längere Antworten können mit eigenem Schlüssel mehr kosten.</string>

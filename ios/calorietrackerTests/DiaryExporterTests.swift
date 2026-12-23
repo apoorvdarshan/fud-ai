@@ -23,10 +23,10 @@ struct DiaryExporterTests {
             .map { $0.split(separator: ",", omittingEmptySubsequences: false) }
         #expect(csv.count == 3)
         #expect(csv.allSatisfy { $0.count == csv[0].count })
-        #expect(csv[1][35] == "water")
-        #expect(csv[1][36] == "250")
-        #expect(csv[2][35] == "water_total")
-        #expect(csv[2][37] == "250")
+        #expect(csv[1][47] == "water")
+        #expect(csv[1][48] == "250")
+        #expect(csv[2][47] == "water_total")
+        #expect(csv[2][49] == "250")
         #expect(DiaryImporter.applyingWater(preview, to: [water], mode: .replaceDateRange) == [water])
         var emptyWater = preview
         emptyWater.waterEntries = []
@@ -79,7 +79,9 @@ struct DiaryExporterTests {
         "sodium_mg", "potassium_mg", "trans_fat_g", "calcium_mg", "iron_mg",
         "magnesium_mg", "zinc_mg", "vitamin_a_mcg", "vitamin_c_mg",
         "vitamin_d_mcg", "vitamin_b12_mcg", "vitamin_e_mg", "vitamin_k_mcg",
-        "folate_mcg", "omega3_g"
+        "folate_mcg", "omega3_g",
+        "thiamin_mg", "riboflavin_mg", "niacin_mg", "pantothenic_acid_mg", "vitamin_b6_mg", "biotin_mcg",
+        "choline_mg", "phosphorus_mg", "selenium_mcg", "copper_mg", "manganese_mg", "iodine_mcg"
     ]
 
     @Test func jsonIncludesEveryStoredNutrient() throws {
@@ -94,7 +96,7 @@ struct DiaryExporterTests {
 
         let root = try #require(JSONSerialization.jsonObject(with: export.data) as? [String: Any])
         let metadata = try #require(root["export"] as? [String: Any])
-        #expect(metadata["format_version"] as? String == "1.6")
+        #expect(metadata["format_version"] as? String == "1.7")
         let days = try #require(root["days"] as? [[String: Any]])
         let meals = try #require(days.first?["meals"] as? [[String: Any]])
         let items = try #require(meals.first?["items"] as? [[String: Any]])
@@ -107,6 +109,8 @@ struct DiaryExporterTests {
         #expect(item["fiber_g"] as? Double == 3.3)
         #expect(item["sodium_mg"] as? Double == 8.8)
         #expect(item["vitamin_b12_mcg"] as? Double == 18.8)
+        #expect(item["thiamin_mg"] as? Double == 0.123)
+        #expect((item["supplemental_nutrients_g"] as? [String: Double])?.isEmpty == true)
         let ingredients = try #require(item["ingredients"] as? [[String: Any]])
         #expect(ingredients.first?["name"] as? String == "Rice")
     }
@@ -140,7 +144,7 @@ struct DiaryExporterTests {
             profile: makeProfile()
         ))
         let markdown = String(decoding: markdownExport.data, as: UTF8.self)
-        for heading in ["Fiber (g)", "Sodium (mg)", "Vitamin A (mcg)", "Vitamin B12 (mcg)", "Omega-3 (g)"] {
+        for heading in ["Fiber (g)", "Sodium (mg)", "Vitamin A (mcg)", "Vitamin B12 (mcg)", "Omega-3 (g)", "Vitamin B1 (mg)", "Iodine (mcg)"] {
             #expect(markdown.contains(heading), "Missing Markdown nutrient heading: \(heading)")
         }
         #expect(markdown.contains("Rice"))
@@ -183,7 +187,7 @@ struct DiaryExporterTests {
     // MARK: - Body weight
 
     /// The CSV header before body weight was added; every one of these columns keeps its place.
-    private static let headerBeforeWeight = "date,meal,time,food,weight_g,calories,protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,source,note,ingredients,entry_type,water_ml,water_total_ml"
+    private static let headerBeforeWeight = "date,meal,time,food,weight_g,calories,protein_g,carbs_g,fat_g,sugar_g,added_sugar_g,fiber_g,saturated_fat_g,monounsaturated_fat_g,polyunsaturated_fat_g,cholesterol_mg,caffeine_mg,sodium_mg,potassium_mg,trans_fat_g,calcium_mg,iron_mg,magnesium_mg,zinc_mg,vitamin_a_mcg,vitamin_c_mg,vitamin_d_mcg,vitamin_b12_mcg,vitamin_e_mg,vitamin_k_mcg,folate_mcg,omega3_g,thiamin_mg,riboflavin_mg,niacin_mg,pantothenic_acid_mg,vitamin_b6_mg,biotin_mcg,choline_mg,phosphorus_mg,selenium_mcg,copper_mg,manganese_mg,iodine_mcg,source,note,ingredients,entry_type,water_ml,water_total_ml"
 
     /// 3 September has food, water and a weigh-in; 4 September has only a weigh-in.
     private func weightFixture() -> (start: Date, end: Date, food: FoodEntry, water: WaterEntry, weights: [WeightEntry]) {
@@ -208,26 +212,26 @@ struct DiaryExporterTests {
         }
         let csv = try rows(f.weights)
         #expect(csv[0].joined(separator: ",") == Self.headerBeforeWeight + ",body_weight_kg")
-        try #require(csv.allSatisfy { $0.count == 39 })
+        try #require(csv.allSatisfy { $0.count == 51 })
 
-        let weightRows = csv.filter { $0[35] == "weight" }
-        #expect(weightRows.map { [$0[0], $0[2], $0[3], $0[38]] } == [
+        let weightRows = csv.filter { $0[47] == "weight" }
+        #expect(weightRows.map { [$0[0], $0[2], $0[3], $0[50]] } == [
             ["2026-09-03", "07:05", "Body weight", "72.57"],
             ["2026-09-04", "06:45", "Body weight", "72.2"],
         ])
         for row in weightRows {
-            for (index, value) in row.enumerated() where ![0, 2, 3, 35, 38].contains(index) {
+            for (index, value) in row.enumerated() where ![0, 2, 3, 47, 50].contains(index) {
                 #expect(value.isEmpty, "\(csv[0][index]) on a weight row")
             }
         }
         // Food, water and water total rows are the ones an export without weigh-ins writes.
-        let others = csv.filter { $0[0] == "2026-09-03" && $0[35] != "weight" }
+        let others = csv.filter { $0[0] == "2026-09-03" && $0[47] != "weight" }
         let withoutWeighIns = try rows([]).dropFirst()
-        #expect(others.map { $0[35] } == ["food", "water", "water_total"])
+        #expect(others.map { $0[47] } == ["food", "water", "water_total"])
         #expect(others == Array(withoutWeighIns))
-        #expect(others.allSatisfy { $0[38].isEmpty })
+        #expect(others.allSatisfy { $0[50].isEmpty })
         // A day with only a weigh-in still gets its water total row.
-        #expect(csv.filter { $0[0] == "2026-09-04" }.map { $0[35] } == ["weight", "water_total"])
+        #expect(csv.filter { $0[0] == "2026-09-04" }.map { $0[47] } == ["weight", "water_total"])
     }
 
     @Test func jsonListsWeighInsBesideWater() throws {
@@ -317,6 +321,7 @@ struct DiaryExporterTests {
             monounsaturatedFat: 5.5,
             polyunsaturatedFat: 6.6,
             cholesterol: 7.7,
+            supplementalNutrients: Dictionary(uniqueKeysWithValues: FoodNutrient.mapped.map { ($0.rawValue, 0.1234) }),
             sodium: 8.8,
             potassium: 9.9,
             transFat: 10.1,

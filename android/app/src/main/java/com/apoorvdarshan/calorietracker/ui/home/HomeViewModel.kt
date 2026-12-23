@@ -37,6 +37,7 @@ import com.apoorvdarshan.calorietracker.services.FoodDataCentralService
 import com.apoorvdarshan.calorietracker.services.OpenFoodFactsService
 import com.apoorvdarshan.calorietracker.ui.components.autoSaveMealPhotoIfEnabled
 import com.apoorvdarshan.calorietracker.services.ai.AiError
+import com.apoorvdarshan.calorietracker.services.ai.AiLimitHelp
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisKind
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisOutcome
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressReporter
@@ -146,6 +147,10 @@ data class HomeUiState(
     val foodLoggingBlocked: Boolean = false,
     val fastingOverlap: Boolean = false,
     val error: String? = null,
+    /** What to offer beside [error] when the person's own AI ran out of its limit. */
+    val limitHelp: AiLimitHelp? = null,
+    /** They came back from adding a backup or from the plans; the meal that failed can be sent again. */
+    val mealIsWaiting: Boolean = false,
     /** When true, the error dialog's primary action opens the food camera instead of retrying. */
     val errorOffersScanLabel: Boolean = false,
 /** Daily step total from Health Connect for [date]; null when health is off, unreadable, or loading. */
@@ -230,6 +235,8 @@ class HomeViewModel(
      * cached, and the message re-appears with Save as draft once the prompt closes.
      */
     private var routedFailureMessage: String? = null
+    /** They went to add a backup or see the plans; the failed meal waits for them. */
+    private var leftForLimitHelp = false
     /** The free hosted scans that were left when the running (or last) scan started. */
     private var freeScansBefore: Int? = null
     private val _lastFreeScanLogged = MutableSharedFlow<Unit>()
@@ -248,6 +255,7 @@ class HomeViewModel(
         viewModelScope.launch {
             container.hostedUi.prompt.collect { prompt ->
                 if (prompt != null) return@collect
+                offerWaitingMeal()
                 val message = routedFailureMessage ?: return@collect
                 routedFailureMessage = null
                 if (failedMealInput != null && !_ui.value.analyzing && _ui.value.pendingAnalysis == null) {
@@ -562,12 +570,15 @@ viewModelScope.launch {
     }
 
     /** Hosted AI quota / no-plan errors open the paywall flow instead of an error dialog. */
-    private fun showAnalysisError(e: AiError) {
+    private suspend fun showAnalysisError(e: AiError, run: AnalysisProgressRun, photos: Int) {
+        val help = AiLimitHelp.current(container, e, photos)
+        finishAnalysisProgress(AnalysisOutcome.FAILED, run)
         val routed = container.hostedUi.handle(e)
         routedFailureMessage = if (routed) e.userMessage(container.appContext) else null
         _ui.value = _ui.value.copy(
             analyzing = false,
             error = if (routed) null else e.userMessage(container.appContext),
+            limitHelp = help,
             errorOffersScanLabel = false
         )
     }
@@ -602,8 +613,7 @@ viewModelScope.launch {
                 throw e
             } catch (e: AiError) {
                 ensureActive()
-                finishAnalysisProgress(AnalysisOutcome.FAILED, run)
-                showAnalysisError(e)
+                showAnalysisError(e, run, photos = 0)
             } catch (e: Throwable) {
                 ensureActive()
                 finishAnalysisProgress(AnalysisOutcome.FAILED, run)
@@ -642,8 +652,7 @@ viewModelScope.launch {
                 throw e
             } catch (e: AiError) {
                 ensureActive()
-                finishAnalysisProgress(AnalysisOutcome.FAILED, run)
-                showAnalysisError(e)
+                showAnalysisError(e, run, photos = 1)
             } catch (e: Throwable) {
                 ensureActive()
                 finishAnalysisProgress(AnalysisOutcome.FAILED, run)
@@ -713,8 +722,7 @@ viewModelScope.launch {
                 throw e
             } catch (e: AiError) {
                 ensureActive()
-                finishAnalysisProgress(AnalysisOutcome.FAILED, run)
-                showAnalysisError(e)
+                showAnalysisError(e, run, photos = images.size)
             } catch (e: Throwable) {
                 ensureActive()
                 finishAnalysisProgress(AnalysisOutcome.FAILED, run)
@@ -975,6 +983,8 @@ viewModelScope.launch {
             pendingDraftAdditionalImageFilenames = emptyList(),
             pendingReviewSource = null,
             error = null,
+            limitHelp = null,
+            mealIsWaiting = false,
             errorOffersScanLabel = false
         )
         viewModelScope.launch {
@@ -1000,8 +1010,23 @@ viewModelScope.launch {
     fun retryPendingAnalysis() {
         if (_ui.value.failedMealDraftBusy) return
         val action = retryAction ?: return
-        _ui.value = _ui.value.copy(error = null, errorOffersScanLabel = false)
+        _ui.value = _ui.value.copy(error = null, limitHelp = null, mealIsWaiting = false, errorOffersScanLabel = false)
         action()
+    }
+
+    /** They leave to add a backup or see the plans: the error closes, the failed meal stays. */
+    fun leaveForLimitHelp() {
+        leftForLimitHelp = true
+        _ui.value = _ui.value.copy(error = null, limitHelp = null)
+    }
+
+    /** Home is back on screen, or the plans closed. */
+    fun offerWaitingMeal() {
+        if (!leftForLimitHelp) return
+        leftForLimitHelp = false
+        if (failedMealInput != null && !_ui.value.analyzing && _ui.value.pendingAnalysis == null) {
+            _ui.value = _ui.value.copy(mealIsWaiting = true)
+        }
     }
 
     private fun cacheFailedMealInput(draft: FailedMealDraft?) {

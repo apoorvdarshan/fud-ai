@@ -493,15 +493,7 @@
     <string name="nutrition_unlock_editing">إلغاء قفل تعديل القيم الغذائية</string>
     <string name="nutrition_lock_editing">قفل تعديل القيم الغذائية</string>
 
-    <string name="sheet_micro_sugar">السكر</string>
-    <string name="sheet_micro_added_sugar">السكر المضاف</string>
     <string name="sheet_micro_fiber">الألياف</string>
-    <string name="sheet_micro_saturated_fat">الدهون المشبعة</string>
-    <string name="sheet_micro_mono_fat">دهون أحادية</string>
-    <string name="sheet_micro_poly_fat">دهون متعددة</string>
-    <string name="sheet_micro_cholesterol">الكوليسترول</string>
-    <string name="sheet_micro_sodium">الصوديوم</string>
-    <string name="sheet_micro_potassium">البوتاسيوم</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">إضافة ملاحظة</string>
@@ -768,7 +760,6 @@
     <string name="model_photos">الصور واللقطات</string>
     <string name="model_text">النص والمحادثة</string>
     <string name="model_backup">احتياطي</string>
-    <string name="model_same">نفس النموذج الأساسي للصور</string>
     <string name="model_no_matches">لا توجد نماذج مطابقة</string>
     <string name="model_keys">مفاتيح API</string>
     <string name="model_advanced">إعدادات متقدمة</string>
@@ -1293,6 +1284,7 @@
     <string name="nutrient_custom_amount">كمية مخصصة</string>
     <string name="nutrient_use_preset_wheel">استخدام عجلة القيم المعدّة مسبقًا</string>
     <string name="nutrient_custom_invalid">أدخل عددًا صحيحًا من 0 إلى 999,999.</string>
+    <string name="nutrient_custom_invalid_tenths">أدخل عددًا من 0 إلى 99,999.9.</string>
     <string name="nutrient_custom_upper_warning">أعلى من الحد الأعلى العام للمدخول لدى البالغين. استخدمه فقط إذا أوصى به أخصائي رعاية صحية.</string>
     <string name="water_add">إضافة ماء</string>
     <string name="water_progress">%1$d / %2$d مل</string>
@@ -1357,6 +1349,11 @@
     <string name="nutrient_short_vit_a">فيتامين A</string>
     <string name="nutrient_short_vit_c">فيتامين C</string>
     <string name="nutrient_short_vit_d">فيتامين D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">فيتامين E</string>
     <string name="nutrient_short_vit_k">فيتامين K</string>
@@ -1480,6 +1477,28 @@
     <string name="nutrition_label_vitamin_k">فيتامين K</string>
     <string name="nutrition_label_folate">الفولات</string>
     <string name="nutrition_label_omega3">أوميغا 3</string>
+    <string name="nutrition_label_vitamin_b1">فيتامين B1</string>
+    <string name="nutrition_label_vitamin_b2">فيتامين B2</string>
+    <string name="nutrition_label_vitamin_b3">فيتامين B3</string>
+    <string name="nutrition_label_vitamin_b5">فيتامين B5</string>
+    <string name="nutrition_label_vitamin_b6">فيتامين B6</string>
+    <string name="nutrition_label_biotin">البيوتين</string>
+    <string name="nutrition_label_choline">الكولين</string>
+    <string name="nutrition_label_phosphorus">الفوسفور</string>
+    <string name="nutrition_label_selenium">السيلينيوم</string>
+    <string name="nutrition_label_copper">النحاس</string>
+    <string name="nutrition_label_manganese">المنغنيز</string>
+    <string name="nutrition_label_iodine">اليود</string>
+    <string name="nutrition_section_vitamins">الفيتامينات</string>
+    <string name="nutrition_section_minerals">المعادن</string>
+    <string name="nutrition_section_supplements">المكمّلات الغذائية</string>
+    <string name="nutrition_section_label_extras">مذكور أيضًا على الملصق</string>
+    <string name="nutrition_estimate_missing">تقدير العناصر الغذائية غير المذكورة</string>
+    <string name="nutrition_estimating">جارٍ التقدير…</string>
+    <string name="nutrition_estimated">قيمة مقدّرة</string>
+    <string name="nutrition_estimate_caption">يقدّر الذكاء الاصطناعي ما لا يذكره الملصق أو الباركود.</string>
+    <string name="nutrition_estimate_uses_scan">تُستخدم عملية مسح واحدة بالذكاء الاصطناعي.</string>
+    <string name="nutrition_estimate_failed">تعذّر تقدير العناصر الغذائية غير المذكورة. حاول مرة أخرى.</string>
     <string name="nutrition_section_home_cards">بطاقات الرئيسية</string>
     <string name="home_nutrients_pick_four">اختر من عنصر إلى أربعة عناصر غذائية لصف الملخص في الرئيسية.</string>
     <string name="home_nutrients_pick_three_water">اختر من عنصر إلى أربعة عناصر غذائية. يظهر الماء بعدها أثناء تفعيل التتبع.</string>
@@ -1694,7 +1713,6 @@
     <string name="analysis_stage_requesting">في انتظار مزود الذكاء الاصطناعي…</string>
     <string name="analysis_stage_responding">جارٍ قراءة الرد…</string>
     <string name="analysis_stage_validating">جارٍ التحقق من بيانات التغذية…</string>
-    <string name="analysis_stage_fallback_attempt">جارٍ تجربة النموذج الاحتياطي (المحاولة %1$d)…</string>
     <string name="analysis_elapsed_seconds">الوقت المنقضي: %1$d ث</string>
     <string name="coach_analyze_image_default">حلّل هذه الصورة.</string>
     <string name="delete_food_preview">معاينة</string>

@@ -175,7 +175,8 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
             return model
         }
         let normalized = Self.upgradedLegacyModel(for: self, model: model, text: true) ?? Self.normalizedModelID(model)
-        return textModels.contains(normalized) ? normalized : defaultTextModel
+        // A photo model answers text too, and an own text setup starts as a copy of the photo one.
+        return textModels.contains(normalized) || models.contains(normalized) ? normalized : defaultTextModel
     }
 
     /// Public vision presets for food photos and labels, not dedicated deployments.
@@ -367,23 +368,24 @@ struct AIProviderSettings {
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "openRouterReasoningEffort") }
     }
 
-    private static let providerKey = "selectedAIProvider"
-    private static let modelKey = "selectedAIModel"
+    static let providerKey = "selectedAIProvider"
+    static let modelKey = "selectedAIModel"
     private static let lastPrimaryCustomModelKey = "lastPrimaryCustomAIModel"
     static var lastCustomModel: String? { UserDefaults.standard.string(forKey: lastPrimaryCustomModelKey) }
-    private static let separateTextProviderEnabledKey = "separateTextProviderEnabled"
-    private static let textProviderKey = "selectedTextAIProvider"
-    private static let textModelKey = "selectedTextAIModel"
-    private static let baseURLKey = "customBaseURL_"
+    static let separateTextProviderEnabledKey = "separateTextProviderEnabled"
+    static let textProviderKey = "selectedTextAIProvider"
+    static let textModelKey = "selectedTextAIModel"
+    static let baseURLKey = "customBaseURL_"
     private static let userContextKey = "aiUserContext"
-    private static let fallbackEnabledKey = "aiFallbackEnabled"
-    private static let fallbackProviderKey = "selectedFallbackAIProvider"
-    private static let fallbackModelKey = "selectedFallbackAIModel"
-    private static let textFallbackEnabledKey = "textAIFallbackEnabled"
-    private static let textFallbackProviderKey = "selectedTextFallbackAIProvider"
-    private static let textFallbackModelKey = "selectedTextFallbackAIModel"
-    private static let fallbackBaseURLKey = "fallbackCustomBaseURL_"
-    private static let fallbackBaseURLMigrationVersionKey = "fallbackBaseURLMigrationVersion"
+    // The single backups of older versions, which AIBackups.swift moves to lists.
+    static let fallbackEnabledKey = "aiFallbackEnabled"
+    static let fallbackProviderKey = "selectedFallbackAIProvider"
+    static let fallbackModelKey = "selectedFallbackAIModel"
+    static let textFallbackEnabledKey = "textAIFallbackEnabled"
+    static let textFallbackProviderKey = "selectedTextFallbackAIProvider"
+    static let textFallbackModelKey = "selectedTextFallbackAIModel"
+    static let fallbackBaseURLKey = "fallbackCustomBaseURL_"
+    static let fallbackBaseURLMigrationVersionKey = "fallbackBaseURLMigrationVersion"
     private static let geminiModelMigrationVersionKey = "geminiModelMigrationVersion"
     private static let modelRegistryMigrationVersionKey = "aiModelRegistryMigrationVersion"
     private static let currentModelRegistryMigrationVersion = 5
@@ -392,12 +394,13 @@ struct AIProviderSettings {
     static let geminiTimeoutSecondsKey = "byokGeminiRequestTimeoutSeconds"
 
     /// The AI output-token cap sent with every request (`max_tokens` /
-    /// `max_completion_tokens` / Gemini `maxOutputTokens`). Default 1024; raise it for
-    /// local models whose replies get truncated.
+    /// `max_completion_tokens` / Gemini `maxOutputTokens`). Default 2048: a meal with many
+    /// ingredients and every nutrient takes more than 1024. Raise it for local models whose
+    /// replies get truncated.
     static var maxResponseTokens: Int {
         get {
             let v = UserDefaults.standard.integer(forKey: maxResponseTokensKey)
-            return v > 0 ? v : 1024 // 0 == unset -> default
+            return v > 0 ? v : 2048 // 0 == unset -> default
         }
         set { UserDefaults.standard.set(max(1, newValue), forKey: maxResponseTokensKey) }
     }
@@ -508,6 +511,10 @@ struct AIProviderSettings {
                let upgraded = AIProvider.upgradedLegacyGeminiModel(defaults.string(forKey: fallbackModelKey)) {
                 defaults.set(upgraded, forKey: fallbackModelKey)
             }
+            changeSavedBackups(.photos, in: defaults) { backup in
+                guard backup.knownProvider == .gemini, let upgraded = AIProvider.upgradedLegacyGeminiModel(backup.model) else { return backup }
+                return AIBackup(provider: backup.provider, model: upgraded, server: backup.server)
+            }
 
             defaults.set(1, forKey: geminiModelMigrationVersionKey)
         }
@@ -536,6 +543,15 @@ struct AIProviderSettings {
             }
         }
 
+        for group in AIModelGroup.allCases {
+            changeSavedBackups(group, in: defaults) { backup in
+                guard let provider = backup.knownProvider, let upgraded = AIProvider.upgradedLegacyModel(
+                    for: provider, model: backup.model, text: group == .text
+                ) else { return backup }
+                return AIBackup(provider: backup.provider, model: upgraded, server: backup.server)
+            }
+        }
+
         defaults.set(currentModelRegistryMigrationVersion, forKey: modelRegistryMigrationVersionKey)
     }
 
@@ -556,12 +572,11 @@ struct AIProviderSettings {
     /// different servers. Seeding the role-scoped key from the shared value keeps
     /// existing fallback setups working after the split (Custom endpoints have no
     /// default URL to fall back to).
-    static func migrateFallbackBaseURLsIfNeeded() {
-        let defaults = UserDefaults.standard
+    static func migrateFallbackBaseURLsIfNeeded(defaults: UserDefaults = .standard) {
         guard defaults.integer(forKey: fallbackBaseURLMigrationVersionKey) < 1 else { return }
 
-        for provider in AIProvider.allCases where fallbackCustomBaseURL(for: provider) == nil {
-            if let shared = customBaseURL(for: provider) {
+        for provider in AIProvider.allCases where defaults.string(forKey: fallbackBaseURLKey + provider.rawValue) == nil {
+            if let shared = defaults.string(forKey: baseURLKey + provider.rawValue) {
                 defaults.set(shared, forKey: fallbackBaseURLKey + provider.rawValue)
             }
         }
@@ -599,21 +614,6 @@ struct AIProviderSettings {
             UserDefaults.standard.set(url, forKey: baseURLKey + provider.rawValue)
         } else {
             UserDefaults.standard.removeObject(forKey: baseURLKey + provider.rawValue)
-        }
-    }
-
-    /// Base URL override used when the provider runs in the fallback role. Stored
-    /// separately from `customBaseURL(for:)` so a primary and fallback of the same
-    /// provider type can point at different servers.
-    static func fallbackCustomBaseURL(for provider: AIProvider) -> String? {
-        UserDefaults.standard.string(forKey: fallbackBaseURLKey + provider.rawValue)
-    }
-
-    static func setFallbackCustomBaseURL(_ url: String?, for provider: AIProvider) {
-        if let url, !url.isEmpty {
-            UserDefaults.standard.set(url, forKey: fallbackBaseURLKey + provider.rawValue)
-        } else {
-            UserDefaults.standard.removeObject(forKey: fallbackBaseURLKey + provider.rawValue)
         }
     }
 
@@ -676,172 +676,25 @@ struct AIProviderSettings {
         return ctx.isEmpty ? nil : ctx
     }
 
-    // MARK: - Image AI Fallback
-
-    /// Master toggle for fallback. When true and primary call fails, the app retries
-    /// once on the configured fallback provider before surfacing the error.
-    static var fallbackEnabled: Bool {
-        get { UserDefaults.standard.bool(forKey: fallbackEnabledKey) }
-        set { UserDefaults.standard.set(newValue, forKey: fallbackEnabledKey) }
-    }
-
-    static var selectedFallbackProvider: AIProvider {
-        get {
-            guard AIProviderCatalog.bundled != nil else { return .gemini }
-            guard let raw = UserDefaults.standard.string(forKey: fallbackProviderKey),
-                  let provider = AIProvider(rawValue: raw),
-                  AIProvider.visionProviders.contains(provider) else {
-                if let raw = UserDefaults.standard.string(forKey: fallbackProviderKey),
-                   AIProvider(rawValue: raw)?.localGemmaVariant != nil {
-                    UserDefaults.standard.set(false, forKey: fallbackEnabledKey)
-                }
-                let resolved = providersWithSavedKeys(excluding: selectedProvider).first ?? .gemini
-                UserDefaults.standard.set(resolved.rawValue, forKey: fallbackProviderKey)
-                UserDefaults.standard.set(resolved.defaultModel, forKey: fallbackModelKey)
-                return resolved
-            }
-            return provider
-        }
-        set {
-            let resolved = AIProvider.visionProviders.contains(newValue) ? newValue : .gemini
-            UserDefaults.standard.set(resolved.rawValue, forKey: fallbackProviderKey)
-        }
-    }
-
-    static var selectedFallbackModel: String {
-        get {
-            let provider = selectedFallbackProvider
-            let saved = UserDefaults.standard.string(forKey: fallbackModelKey)
-            return provider.supportedModelOrDefault(saved)
-        }
-        set { UserDefaults.standard.set(newValue, forKey: fallbackModelKey) }
-    }
-
-    // MARK: - Text AI Fallback
-
-    static var textFallbackEnabled: Bool {
-        get { UserDefaults.standard.bool(forKey: textFallbackEnabledKey) }
-        set { UserDefaults.standard.set(newValue, forKey: textFallbackEnabledKey) }
-    }
-
-    static var selectedTextFallbackProvider: AIProvider {
-        get {
-            guard AIProviderCatalog.bundled != nil else { return .gemini }
-            guard let raw = UserDefaults.standard.string(forKey: textFallbackProviderKey),
-                  let provider = AIProvider(rawValue: raw),
-                  AIProvider.textProviders.contains(provider) else {
-                if let raw = UserDefaults.standard.string(forKey: textFallbackProviderKey),
-                   AIProvider(rawValue: raw)?.localGemmaVariant != nil {
-                    UserDefaults.standard.set(false, forKey: textFallbackEnabledKey)
-                }
-                UserDefaults.standard.set(AIProvider.gemini.rawValue, forKey: textFallbackProviderKey)
-                UserDefaults.standard.set(AIProvider.gemini.defaultTextModel, forKey: textFallbackModelKey)
-                return .gemini
-            }
-            return provider
-        }
-        set {
-            let resolved = AIProvider.textProviders.contains(newValue) ? newValue : .gemini
-            UserDefaults.standard.set(resolved.rawValue, forKey: textFallbackProviderKey)
-        }
-    }
-
-    static var selectedTextFallbackModel: String {
-        get {
-            let provider = selectedTextFallbackProvider
-            let saved = UserDefaults.standard.string(forKey: textFallbackModelKey)
-            return provider.supportedTextModelOrDefault(saved)
-        }
-        set { UserDefaults.standard.set(newValue, forKey: textFallbackModelKey) }
-    }
-
-    /// Providers that have a saved API key (or don't require one, e.g. Ollama),
-    /// optionally excluding the primary so the fallback picker doesn't list it.
-    static func providersWithSavedKeys(excluding: AIProvider? = nil) -> [AIProvider] {
-        AIProvider.visionProviders.filter { provider in
-            if let excluding, provider == excluding { return false }
-            if !provider.requiresAPIKey { return true }
-            return apiKey(for: provider) != nil
-        }
-    }
-
-    struct FallbackConfig {
-        let provider: AIProvider
-        let model: String
-        let baseURL: String
-        let apiKey: String?
-    }
-
     /// The photo cap for the meal capture flow. Hosted AI takes the plan's number of photos
     /// per request (3 on the free scans, 10 with Plus or Pro; see
     /// `HostedAIConstants.maxImages(hasPlan:)`) and the Worker rejects more, so the camera and
-    /// picker stop there (#801). With the user's own providers it is the smallest limit of the
-    /// primary vision provider and the image fallback (#712).
+    /// picker stop there (#801). With the user's own providers it is the smaller of the
+    /// primary's limit and the largest one among the usable backups (#712).
     static var mealPhotoCaptureLimit: Int {
         if AIModeSettings.isHosted { return HostedAIConstants.maxImagesForCurrentPlan }
-        let primary = currentConfig(requiresVision: true)
-        var limits = [AIProvider.requestImageLimit(provider: primary.provider, model: primary.model)].compactMap { $0 }
-        if let fallback = currentImageFallbackConfig(excludingPrimary: primary.provider, model: primary.model),
-           let fallbackLimit = AIProvider.requestImageLimit(provider: fallback.provider, model: fallback.model) {
-            limits.append(fallbackLimit)
-        }
-        return mealPhotoLimit(
-            primaryLimit: limits.first,
-            fallbackLimit: limits.count > 1 ? limits.last : nil
-        )
-    }
-
-    /** The smallest photo cap of the primary provider and the image fallback. Pure:
-     *  testable without the Keychain or UserDefaults-backed settings state. */
-    static func mealPhotoLimit(primaryLimit: Int?, fallbackLimit: Int?) -> Int {
-        [primaryLimit, fallbackLimit].compactMap { $0 }.min() ?? AIProvider.defaultMealPhotoLimit
+        let models = requestModels(photos: 0, for: .photos)
+        let limits = models.map { AIProvider.requestImageLimit(provider: $0.provider, model: $0.model) }
+        return AIBackupPlan.photoLimit(primary: limits.first ?? nil, backups: Array(limits.dropFirst()))
     }
 
     /// Whether the meal photo review can send its photos for analysis. Hosted AI refuses
     /// more than its limit, so an oversized set (a restored draft, or one that grew before
     /// AI Access changed) waits in the review until photos are removed, instead of being
     /// cleared and then failing (#801). With the user's own key an over-limit set can still
-    /// go to an image fallback without a limit (#712), so it isn't held back.
+    /// go to a backup without a limit (#712), so it isn't held back.
     nonisolated static func canAnalyzeMealPhotos(count: Int, limit: Int, limitIsHosted: Bool) -> Bool {
         count > 0 && !(limitIsHosted && count > limit)
-    }
-
-    /// Returns the resolved fallback config when (a) fallback is enabled, (b) the fallback
-    /// provider has a usable key (or doesn't require one), and (c) the fallback config
-    /// isn't byte-for-byte identical to the primary (same provider + model + server =
-    /// pointless retry). Same provider with a *different* model IS allowed — common pattern
-    /// is e.g. Gemini Pro primary with Gemini Flash fallback for capacity-pool diversity
-    /// within one provider — and so is the same model on a *different* server.
-    static func currentImageFallbackConfig(excludingPrimary primary: AIProvider, model primaryModel: String) -> FallbackConfig? {
-        guard fallbackEnabled else { return nil }
-        let provider = selectedFallbackProvider
-        let model = selectedFallbackModel
-        let baseURL = fallbackCustomBaseURL(for: provider) ?? provider.baseURL
-        if provider == primary, model == primaryModel,
-           baseURL == (customBaseURL(for: primary) ?? primary.baseURL) { return nil }
-        if provider.requiresAPIKey, apiKey(for: provider) == nil { return nil }
-        return FallbackConfig(
-            provider: provider,
-            model: model,
-            baseURL: baseURL,
-            apiKey: apiKey(for: provider)
-        )
-    }
-
-    static func currentTextFallbackConfig(excludingPrimary primary: AIProvider, model primaryModel: String) -> FallbackConfig? {
-        guard textFallbackEnabled else { return nil }
-        let provider = selectedTextFallbackProvider
-        let model = selectedTextFallbackModel
-        let baseURL = fallbackCustomBaseURL(for: provider) ?? provider.baseURL
-        if provider == primary, model == primaryModel,
-           baseURL == (customBaseURL(for: primary) ?? primary.baseURL) { return nil }
-        if provider.requiresAPIKey, apiKey(for: provider) == nil { return nil }
-        return FallbackConfig(
-            provider: provider,
-            model: model,
-            baseURL: baseURL,
-            apiKey: apiKey(for: provider)
-        )
     }
 
     static func deleteAllData() {
@@ -851,8 +704,9 @@ struct AIProviderSettings {
         for provider in AIProvider.allCases {
             setAPIKey(nil, for: provider)
             setCustomBaseURL(nil, for: provider)
-            setFallbackCustomBaseURL(nil, for: provider)
+            UserDefaults.standard.removeObject(forKey: fallbackBaseURLKey + provider.rawValue)
         }
+        AIModelGroup.allCases.forEach { UserDefaults.standard.removeObject(forKey: $0.backupsKey) }
         UserDefaults.standard.removeObject(forKey: providerKey)
         UserDefaults.standard.removeObject(forKey: modelKey)
         UserDefaults.standard.removeObject(forKey: separateTextProviderEnabledKey)
@@ -892,6 +746,9 @@ struct AIProviderSettings {
             defaults.set(AIProvider.gemini.rawValue, forKey: textFallbackProviderKey)
             defaults.set(AIProvider.gemini.defaultTextModel, forKey: textFallbackModelKey)
             defaults.set(false, forKey: textFallbackEnabledKey)
+        }
+        AIModelGroup.allCases.forEach { group in
+            changeSavedBackups(group, in: defaults) { $0.knownProvider == provider ? nil : $0 }
         }
     }
 }

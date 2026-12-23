@@ -2,9 +2,11 @@ package com.apoorvdarshan.calorietracker.services.ai
 
 import com.apoorvdarshan.calorietracker.SharedExample
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.OptionalNutrient
+import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.google.gson.GsonBuilder
 import java.time.LocalDate
@@ -149,9 +151,8 @@ class CoachAppDataTest {
             sodium = 1.0, potassium = 1.0, transFat = 1.0, calcium = 1.0, iron = 1.0, magnesium = 1.0, zinc = 1.0,
             vitaminA = 1.0, vitaminC = 1.0, vitaminD = 1.0, vitaminB12 = 1.0, vitaminE = 1.0, vitaminK = 1.0,
             folate = 1.0, omega3 = 1.0,
-            supplementalNutrients = listOf(
-                "creatine", "beta_alanine", "l_citrulline", "l_carnitine", "l_arginine", "taurine", "betaine", "hmb"
-            ).associateWith { 1.0 }
+            supplementalNutrients = (SupplementalNutrient.entries.map { it.storageKey } + FoodNutrient.traces.map { it.storageKey })
+                .associateWith { 1.0 }
         )
         val known = CoachTools.nutrients(everything).keys
         val missing = OptionalNutrient.entries.map(CoachAppDataSource::goalKey).filterNot { it in known }

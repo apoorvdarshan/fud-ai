@@ -47,19 +47,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AminoAcid
-import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.MealIngredient
+import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
 import com.apoorvdarshan.calorietracker.models.ProductInfoField
 import com.apoorvdarshan.calorietracker.models.RecipeServingSplit
 import com.apoorvdarshan.calorietracker.models.RecipeServings
 import com.apoorvdarshan.calorietracker.models.ServingAmountExpression
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
-import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.allergenAnalysis
 import com.apoorvdarshan.calorietracker.models.applyingIngredientChanges
+import com.apoorvdarshan.calorietracker.models.withMicros
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
+import com.apoorvdarshan.calorietracker.services.ai.MissingNutrients
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
@@ -134,6 +135,9 @@ fun EditFoodEntrySheet(
     }
     var recipeServings by remember(currentBaseEntry) { mutableStateOf(keptRecipeSplit?.servings ?: 1) }
     var name by remember(currentBaseEntry) { mutableStateOf(currentBaseEntry.name) }
+    // Kept beside the entry: an estimate must not reset the other fields the way a new entry does.
+    var nutrients by remember(currentBaseEntry) { mutableStateOf(MealMicronutrientSnapshot.from(currentBaseEntry)) }
+    var supplementsExpanded by remember(currentBaseEntry) { mutableStateOf(nutrients.hasSupplements) }
     var selectedServingUnitId by remember(currentBaseEntry, entryServingUnitOptions, preferGramsByDefault) {
         mutableStateOf(
             keptRecipeSplit?.selectedUnitId
@@ -161,6 +165,7 @@ fun EditFoodEntrySheet(
     val scale = if (baseServing > 0) servingGrams / baseServing else 1.0
     var mealType by remember(entry) { mutableStateOf(currentBaseEntry.mealType) }
     var moreNutritionExpanded by remember { mutableStateOf(false) }
+    var nutritionUnlocked by remember { mutableStateOf(false) }
     var servingMenuExpanded by remember { mutableStateOf(false) }
     val zone = remember { ZoneId.systemDefault() }
     val initialLoggedAt = remember(entry.id, entry.timestamp) { entry.timestamp.atZone(zone) }
@@ -180,9 +185,7 @@ fun EditFoodEntrySheet(
 
     fun scaledInt(v: Int) = (v * scale).roundToInt()
     fun scaledMacro(v: Double) = v * scale
-    fun scaledD(v: Double?) = v?.let {
-        if (scale == 1.0) it else ((it * scale) * 10).roundToInt() / 10.0
-    }
+    fun shownNutrients() = if (scale == 1.0) nutrients else nutrients.scaled(scale).rounded()
     fun scaledIngredients() = currentBaseEntry.withoutImages(removedImageFilenames)
         .ingredients.map { it.scaled(scale) }
     fun applyIngredientChanges(displayedIngredients: List<MealIngredient>) {
@@ -191,7 +194,8 @@ fun EditFoodEntrySheet(
             displayedIngredients, scale, recipeServings, servingUnitOptions, selectedServingUnitId
         )
         keptRecipeSplit = keptSplit?.split
-        currentBaseEntry = currentBaseEntry.applyingIngredientChanges(keptSplit?.ingredients ?: displayedIngredients)
+        currentBaseEntry = currentBaseEntry.withMicros(nutrients)
+            .applyingIngredientChanges(keptSplit?.ingredients ?: displayedIngredients)
     }
     fun applyRecipeServings(servings: Int) {
         val split = RecipeServings.split(servingUnitOptions, baseServing, servings)
@@ -202,7 +206,7 @@ fun EditFoodEntrySheet(
         servingQuantityText = split.quantityText
     }
 
-    fun buildUpdated(): FoodEntry = currentBaseEntry.copy(
+    fun buildUpdated(): FoodEntry = currentBaseEntry.withMicros(shownNutrients()).copy(
         name = name.trim().ifEmpty { currentBaseEntry.name },
         calories = scaledInt(currentBaseEntry.calories),
         protein = scaledMacro(currentBaseEntry.protein),
@@ -214,34 +218,6 @@ fun EditFoodEntrySheet(
         ) entry.timestamp else loggedDate.atTime(loggedTime).atZone(zone).toInstant(),
         mealType = mealType,
         customNote = noteText.trim().takeIf { it.isNotEmpty() },
-        sugar = scaledD(currentBaseEntry.sugar),
-        addedSugar = scaledD(currentBaseEntry.addedSugar),
-        fiber = scaledD(currentBaseEntry.fiber),
-        saturatedFat = scaledD(currentBaseEntry.saturatedFat),
-        monounsaturatedFat = scaledD(currentBaseEntry.monounsaturatedFat),
-        polyunsaturatedFat = scaledD(currentBaseEntry.polyunsaturatedFat),
-        cholesterol = scaledD(currentBaseEntry.cholesterol),
-        caffeine = scaledD(currentBaseEntry.caffeine),
-        supplementalNutrients = if (scale == 1.0) {
-            currentBaseEntry.supplementalNutrients
-        } else {
-            AminoAcidEstimates.roundedSupplementalNutrients(currentBaseEntry.supplementalNutrients, scale)
-        },
-        sodium = scaledD(currentBaseEntry.sodium),
-        potassium = scaledD(currentBaseEntry.potassium),
-        transFat = scaledD(currentBaseEntry.transFat),
-        calcium = scaledD(currentBaseEntry.calcium),
-        iron = scaledD(currentBaseEntry.iron),
-        magnesium = scaledD(currentBaseEntry.magnesium),
-        zinc = scaledD(currentBaseEntry.zinc),
-        vitaminA = scaledD(currentBaseEntry.vitaminA),
-        vitaminC = scaledD(currentBaseEntry.vitaminC),
-        vitaminD = scaledD(currentBaseEntry.vitaminD),
-        vitaminB12 = scaledD(currentBaseEntry.vitaminB12),
-        vitaminE = scaledD(currentBaseEntry.vitaminE),
-        vitaminK = scaledD(currentBaseEntry.vitaminK),
-        folate = scaledD(currentBaseEntry.folate),
-        omega3 = scaledD(currentBaseEntry.omega3),
         servingSizeGrams = servingGrams.takeIf { servingSizeIsKnown },
         servingUnitOptions = if (servingSizeIsKnown) servingUnitOptions else emptyList(),
         selectedServingUnit = if (servingSizeIsKnown) {
@@ -257,6 +233,8 @@ fun EditFoodEntrySheet(
         ingredients = currentBaseEntry.ingredients.map { it.scaled(scale) }
     ).withoutImages(removedImageFilenames)
 
+    val nutrientEstimation = rememberNutrientEstimation(listOf(currentBaseEntry, name), container)
+
     // Re-run the AI on this entry with the edited note and overwrite the fields in
     // place; marking customNote as the current note flips the primary button back to Save.
     fun reprocess() {
@@ -266,36 +244,12 @@ fun EditFoodEntrySheet(
             try {
                 val newAnalysis = onReprocess(buildUpdated(), noteText)
                 keptRecipeSplit = null
-                currentBaseEntry = currentBaseEntry.copy(
+                currentBaseEntry = currentBaseEntry.withMicros(MealMicronutrientSnapshot.from(newAnalysis)).copy(
                     name = newAnalysis.name,
                     calories = newAnalysis.calories,
                     protein = newAnalysis.protein,
                     carbs = newAnalysis.carbs,
                     fat = newAnalysis.fat,
-                    sugar = newAnalysis.sugar,
-                    addedSugar = newAnalysis.addedSugar,
-                    fiber = newAnalysis.fiber,
-                    saturatedFat = newAnalysis.saturatedFat,
-                    monounsaturatedFat = newAnalysis.monounsaturatedFat,
-                    polyunsaturatedFat = newAnalysis.polyunsaturatedFat,
-                    cholesterol = newAnalysis.cholesterol,
-                    caffeine = newAnalysis.caffeine,
-                    supplementalNutrients = newAnalysis.supplementalNutrients,
-                    sodium = newAnalysis.sodium,
-                    potassium = newAnalysis.potassium,
-                    transFat = newAnalysis.transFat,
-                    calcium = newAnalysis.calcium,
-                    iron = newAnalysis.iron,
-                    magnesium = newAnalysis.magnesium,
-                    zinc = newAnalysis.zinc,
-                    vitaminA = newAnalysis.vitaminA,
-                    vitaminC = newAnalysis.vitaminC,
-                    vitaminD = newAnalysis.vitaminD,
-                    vitaminB12 = newAnalysis.vitaminB12,
-                    vitaminE = newAnalysis.vitaminE,
-                    vitaminK = newAnalysis.vitaminK,
-                    folate = newAnalysis.folate,
-                    omega3 = newAnalysis.omega3,
                     servingSizeGrams = newAnalysis.servingSizeGrams.takeIf { newAnalysis.servingSizeIsKnown },
                     servingUnitOptions = if (newAnalysis.servingSizeIsKnown) {
                         newAnalysis.servingUnitOptions
@@ -353,56 +307,6 @@ fun EditFoodEntrySheet(
                 }
             }
         )
-
-        // Hoist string + composition reads above LazyColumn — its lambda has
-        // LazyListScope (not @Composable), so stringResource can't be called
-        // from inside.
-        val gUnit = stringResource(R.string.unit_g)
-        val mgUnit = stringResource(R.string.unit_mg)
-        val mcgUnit = stringResource(R.string.unit_mcg)
-        val micros = listOf(
-            Triple(stringResource(R.string.sheet_micro_sugar), scaledD(currentBaseEntry.sugar), gUnit),
-            Triple(stringResource(R.string.sheet_micro_added_sugar), scaledD(currentBaseEntry.addedSugar), gUnit),
-            Triple(stringResource(R.string.sheet_micro_fiber), scaledD(currentBaseEntry.fiber), gUnit),
-            Triple(stringResource(R.string.sheet_micro_saturated_fat), scaledD(currentBaseEntry.saturatedFat), gUnit),
-            Triple(stringResource(R.string.sheet_micro_mono_fat), scaledD(currentBaseEntry.monounsaturatedFat), gUnit),
-            Triple(stringResource(R.string.sheet_micro_poly_fat), scaledD(currentBaseEntry.polyunsaturatedFat), gUnit),
-            Triple(stringResource(R.string.sheet_micro_cholesterol), scaledD(currentBaseEntry.cholesterol), mgUnit),
-            Triple(stringResource(R.string.nutrition_label_caffeine), scaledD(currentBaseEntry.caffeine), mgUnit),
-            Triple(stringResource(R.string.sheet_micro_sodium), scaledD(currentBaseEntry.sodium), mgUnit),
-            Triple(stringResource(R.string.sheet_micro_potassium), scaledD(currentBaseEntry.potassium), mgUnit),
-            Triple(stringResource(R.string.nutrition_label_trans_fat), scaledD(currentBaseEntry.transFat), gUnit),
-            Triple(stringResource(R.string.nutrition_label_calcium), scaledD(currentBaseEntry.calcium), mgUnit),
-            Triple(stringResource(R.string.nutrition_label_iron), scaledD(currentBaseEntry.iron), mgUnit),
-            Triple(stringResource(R.string.nutrition_label_magnesium), scaledD(currentBaseEntry.magnesium), mgUnit),
-            Triple(stringResource(R.string.nutrition_label_zinc), scaledD(currentBaseEntry.zinc), mgUnit),
-            Triple(stringResource(R.string.nutrition_label_vitamin_a), scaledD(currentBaseEntry.vitaminA), mcgUnit),
-            Triple(stringResource(R.string.nutrition_label_vitamin_c), scaledD(currentBaseEntry.vitaminC), mgUnit),
-            Triple(stringResource(R.string.nutrition_label_vitamin_d), scaledD(currentBaseEntry.vitaminD), mcgUnit),
-            Triple(stringResource(R.string.nutrition_label_vitamin_b12), scaledD(currentBaseEntry.vitaminB12), mcgUnit),
-            Triple(stringResource(R.string.nutrition_label_vitamin_e), scaledD(currentBaseEntry.vitaminE), mgUnit),
-            Triple(stringResource(R.string.nutrition_label_vitamin_k), scaledD(currentBaseEntry.vitaminK), mcgUnit),
-            Triple(stringResource(R.string.nutrition_label_folate), scaledD(currentBaseEntry.folate), mcgUnit),
-            Triple(stringResource(R.string.nutrition_label_omega3), scaledD(currentBaseEntry.omega3), gUnit)
-        ) + SupplementalNutrient.values().map { nutrient ->
-            Triple(
-                stringResource(nutrient.displayNameRes),
-                scaledD(currentBaseEntry.supplementalNutrients[nutrient.storageKey]),
-                gUnit
-            )
-        }
-        val aminoAcidRows = if (aminoAcidsEnabled) {
-            AminoAcid.values().mapNotNull { aminoAcid ->
-                currentBaseEntry.supplementalNutrients[aminoAcid.storageKey]?.let { value ->
-                    val scaled = if (scale == 1.0) value else {
-                        AminoAcidEstimates.roundedSupplementalNutrient(aminoAcid.storageKey, value * scale)
-                    }
-                    stringResource(aminoAcid.displayNameRes) to scaled
-                }
-            }
-        } else {
-            emptyList()
-        }
 
         val visibleFilenames = remember(currentBaseEntry.allImageFilenames, removedImageFilenames) {
             currentBaseEntry.allImageFilenames.filter { it !in removedImageFilenames }
@@ -547,30 +451,42 @@ fun EditFoodEntrySheet(
                 )
             }
 
-            // (gUnit / mgUnit / micros hoisted above the LazyColumn so the
-            // composable reads happen in @Composable scope.)
-            if (micros.any { it.second != null } || aminoAcidRows.isNotEmpty()) {
-                item {
-                    SheetDisclosureCard(
-                        title = stringResource(R.string.sheet_more_nutrition),
-                        expanded = moreNutritionExpanded,
-                        onToggle = { moreNutritionExpanded = !moreNutritionExpanded }
-                    ) {
-                        val present = micros.filter { it.second != null }
-                        present.forEachIndexed { idx, (label, value, unit) ->
-                            if (idx > 0) SheetHairline()
-                            SheetNutritionRow(label, String.format("%.1f", value), unit)
-                        }
-                        if (aminoAcidRows.isNotEmpty()) {
-                            if (present.isNotEmpty()) SheetHairline()
-                            SheetAminoAcidHeader()
-                            aminoAcidRows.forEach { (label, value) ->
-                                SheetHairline()
-                                SheetNutritionRow(label, AminoAcidEstimates.formattedGrams(value), gUnit)
-                            }
+            if (name.isNotBlank() && scale > 0 && MissingNutrients.missingIn(nutrients).isNotEmpty()) {
+                item(key = ESTIMATE_ROW) {
+                    EstimateNutrientsButton(nutrientEstimation, container) {
+                        val food = MissingNutrients(
+                            name = name.trim(),
+                            grams = servingGrams.takeIf { servingSizeIsKnown },
+                            calories = scaledInt(currentBaseEntry.calories),
+                            protein = scaledMacro(currentBaseEntry.protein),
+                            carbs = scaledMacro(currentBaseEntry.carbs),
+                            fat = scaledMacro(currentBaseEntry.fat),
+                            nutrients = shownNutrients()
+                        )
+                        // The answer is for the serving asked about, whatever is chosen when it comes.
+                        nutrientEstimation.start(food) { estimates ->
+                            nutrients = MissingNutrients.adding(estimates, nutrients, scale)
+                            moreNutritionExpanded = true
                         }
                     }
                 }
+            }
+            item(key = NUTRIENTS_ROW) {
+                FoodNutrientsCard(
+                    nutrients = shownNutrients(),
+                    scale = scale,
+                    expanded = moreNutritionExpanded,
+                    onToggle = { moreNutritionExpanded = !moreNutritionExpanded },
+                    supplementsExpanded = supplementsExpanded,
+                    onToggleSupplements = { supplementsExpanded = !supplementsExpanded },
+                    aminoAcids = if (aminoAcidsEnabled) AminoAcid.entries else emptyList(),
+                    unlocked = nutritionUnlocked,
+                    onToggleLock = {
+                        nutritionUnlocked = !nutritionUnlocked
+                        if (!nutritionUnlocked) dismissKeyboard()
+                    },
+                    onEdit = { change -> nutrients = nutrients.change() }
+                )
             }
 
             item { SheetSectionHeader(stringResource(R.string.edit_reprocess_section)) }

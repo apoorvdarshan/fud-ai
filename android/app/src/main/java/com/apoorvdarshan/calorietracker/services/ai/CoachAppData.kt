@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.services.ai
 
 import android.util.Log
 import com.apoorvdarshan.calorietracker.BuildConfig
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import java.time.LocalDate
 import java.util.Locale
 import kotlin.math.abs
@@ -117,7 +118,7 @@ object CoachAppData {
     ) {
         /** [key] has its unit, as in `get_food_entries`: "fiber_g". [isLimit]: a most, like sodium, instead of an aim. */
         @Serializable
-        data class Goal(val key: String, val amount: Int, val isLimit: Boolean)
+        data class Goal(val key: String, val amount: Double, val isLimit: Boolean)
 
         /** [nutrients] has only those known for some food of the day. */
         @Serializable
@@ -234,7 +235,7 @@ object CoachAppData {
             "carbs_g" to nutrition.carbs,
             "fat_g" to nutrition.fat,
             "nutrients" to nutrition.goals.filter { it.amount > 0 || it.isLimit }.associate {
-                it.key to linkedMapOf("amount" to it.amount, "type" to if (it.isLimit) "limit" else "target")
+                it.key to linkedMapOf("amount" to whole(it.amount), "type" to if (it.isLimit) "limit" else "target")
             }
         )
         answer["days_with_food"] = days.size
@@ -248,7 +249,7 @@ object CoachAppData {
                 "fat_g" to tenth(average { it.fat })
             )
             averaged.flatMapTo(sortedSetOf()) { it.nutrients.keys }.forEach { key ->
-                averages[key] = tenth(average { it.nutrients[key] ?: 0.0 })
+                averages[key] = nutrient(key, average { it.nutrients[key] ?: 0.0 })
             }
             answer["average_per_day_with_food"] = averages
             answer["average_leaves_out_today"] = averaged.size < days.size
@@ -261,7 +262,7 @@ object CoachAppData {
                 "protein_g" to tenth(day.protein),
                 "carbs_g" to tenth(day.carbs),
                 "fat_g" to tenth(day.fat)
-            ).apply { if (showsNutrients) day.nutrients.forEach { (key, value) -> putIfAbsent(key, tenth(value)) } }
+            ).apply { if (showsNutrients) day.nutrients.forEach { (key, value) -> putIfAbsent(key, nutrient(key, value)) } }
         }
         return answer
     }
@@ -434,6 +435,15 @@ object CoachAppData {
     private fun rounded(value: Double): Double = floor(abs(value) + 0.5).let { if (value < 0 && it > 0) -it else it }
 
     private fun tenth(value: Double): Double = rounded(value * 10) / 10
+
+    /** 30 rather than 30.0, but 1.2. */
+    private fun whole(value: Double): Number = if (value == floor(value)) value.toInt() else value
+
+    /** Foods have only thousandths of some nutrients, so those keep three decimals. */
+    private fun nutrient(key: String, value: Double): Double =
+        if (key in TENTHS) tenth(value) else rounded(value * 1_000) / 1_000
+
+    private val TENTHS = FoodNutrient.entries.filterNot { it.isTrace }.map { it.exportKey }.toSet()
 
     /** Minutes after midnight as "07:30". */
     fun clock(minuteOfDay: Int): String = String.format(Locale.US, "%02d:%02d", minuteOfDay / 60, minuteOfDay % 60)

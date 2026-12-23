@@ -81,12 +81,21 @@ enum AIErrorKind: String, CaseIterable {
     }
 }
 
+/// The primary and every backup failed.
 struct AnalysisFallbackError: LocalizedError {
     let primaryName: String
     let fallbackName: String
+    var backupCount = 1
     let detail: String
+    /// The kind of the reason in `detail`.
+    var kind: AIErrorKind?
 
     var errorDescription: String? {
+        if backupCount > 1 {
+            let format = NSLocalizedString("ai.error.all_failed", tableName: "AIErrorMessages", bundle: .main,
+                value: "%1$@ and all backups failed. %2$@", comment: "The main AI provider and two or more backups failed; its name and actionable error")
+            return String(format: format, primaryName, detail)
+        }
         let format = NSLocalizedString("ai.error.both_failed", tableName: "AIErrorMessages", bundle: .main,
             value: "%1$@ and fallback %2$@ both failed. %3$@", comment: "Both AI providers failed; provider names and actionable error")
         return String(format: format, primaryName, fallbackName, detail)

@@ -27,7 +27,8 @@ class GoalCalculationParserTest {
         assertEquals(2600, fromMeasured.maintenance)
         assertFalse(fromMeasured.fromLogs)
         assertEquals(profile.tdee.toInt(), GoalCalculation.local(profile, null, null).maintenance)
-        val nutrients = OptionalNutrient.values().associate {
+        // The AI isn't asked for the later nutrients, so an answer without them is complete.
+        val nutrients = OptionalNutrient.values().filter { it.isInGoalCalculation }.associate {
             (if (it == OptionalNutrient.OMEGA3) "omega_3" else it.name.lowercase()) to it.defaultGoal
         }.toMutableMap()
         nutrients["fiber"] = 35
@@ -38,8 +39,11 @@ class GoalCalculationParserTest {
         }
         val result = parse(2550)
         assertEquals(2550, result.appliedTo(profile).planMaintenance)
-        val first = OptionalNutrientGoals.Default.edited(OptionalNutrient.SODIUM, 1200).applying(checkNotNull(result.nutrients))
+        val first = OptionalNutrientGoals.Default.edited(OptionalNutrient.SODIUM, 1200).edited(OptionalNutrient.COPPER, 14)
+            .applying(checkNotNull(result.nutrients))
         assertEquals(35, first.fiber)
+        assertEquals(1.4, first.goalFor(OptionalNutrient.COPPER), 0.0)
+        assertEquals(1.2, first.goalFor(OptionalNutrient.THIAMIN), 0.0)
         val encoded = Json.encodeToString(OptionalNutrientGoals.serializer(), first)
         val second = Json.decodeFromString<OptionalNutrientGoals>(encoded).applying(OptionalNutrientGoals.Default)
         assertEquals(30, second.fiber)

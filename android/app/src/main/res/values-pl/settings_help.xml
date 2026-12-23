@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Dodaje minutnik postu do ekranu głównego i menu +. Podczas postu nie można zapisywać jedzenia. Wyłączenie kończy trwający post i zachowuje poprzednie.</string>
     <string name="settings_help_notifications">Główny przełącznik przypomnień. Włącz go, a potem wybierz poniżej te, które chcesz.</string>
     <string name="settings_help_water_reminder">Przypomina o piciu wody raz dziennie albo co kilka godzin w wybranych przez Ciebie godzinach.</string>
-    <string name="settings_help_photo_models">Model AI, który odczytuje zdjęcia jedzenia i etykiety. Zapasowy działa, gdy główny zawiedzie.</string>
-    <string name="settings_help_text_models">Model AI do wpisywanego jedzenia, Trenera, transkrypcji głosu i celów adaptacyjnych. Zapasowy działa, gdy główny zawiedzie.</string>
+    <string name="settings_help_photo_models">Model AI, który odczytuje zdjęcia jedzenia i etykiety. Gdy zawiedzie lub wyczerpie limit, po kolei wypróbowywane są modele zapasowe.</string>
+    <string name="settings_help_text_models">Model AI do wpisywanego jedzenia, Trenera, transkrypcji głosu i celów adaptacyjnych. Użyj tych samych modeli co do zdjęć lub wybierz inne.</string>
     <string name="settings_help_request_timeout">Jak długo czekać na Ollama lub własny serwer, od 30 do 600 sekund. Zwiększ, jeśli wolny serwer często zawodzi.</string>
     <string name="settings_help_gemini_timeout">Jak długo czekać na Gemini, gdy używasz własnego klucza. Zwiększ, jeśli duże zdjęcia często się nie udają.</string>
     <string name="settings_help_max_tokens">Najdłuższa odpowiedź, jaką może napisać AI. Zwiększ, jeśli odpowiedzi są ucinane. Przy własnym kluczu dłuższe odpowiedzi mogą kosztować więcej.</string>

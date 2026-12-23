@@ -73,14 +73,14 @@ struct AminoAcidTests {
             "creatine": 0.44,
         ]
 
-        let saved = AminoAcidEstimates.roundedSupplementalNutrients(analyzed)
+        let saved = NutrientMap.rounded(analyzed)
         #expect(saved[AminoAcid.tryptophan.storageKey] == 0.04)
         #expect(saved[AminoAcid.methionine.storageKey] == 0.011)
         #expect(saved[AminoAcid.histidine.storageKey] == 0.09)
         #expect(saved[AminoAcid.valine.storageKey] == 0.056)
         #expect(saved["creatine"] == 0.4)
 
-        let halfServing = AminoAcidEstimates.roundedSupplementalNutrients(analyzed, scaledBy: 0.5)
+        let halfServing = NutrientMap.rounded(analyzed, scaledBy: 0.5)
         #expect(halfServing[AminoAcid.tryptophan.storageKey] == 0.02)
         #expect(halfServing[AminoAcid.valine.storageKey] == 0.028)
         #expect(halfServing["creatine"] == 0.2)

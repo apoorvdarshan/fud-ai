@@ -33,7 +33,9 @@ class MealShareTest {
             emoji = "🥣", source = FoodSource.BARCODE, mealType = MealType.BREAKFAST,
             sugar = 14.5, addedSugar = 6.0, fiber = 8.25, saturatedFat = 4.5, monounsaturatedFat = 9.5,
             polyunsaturatedFat = 5.25, cholesterol = 12.0, caffeine = 40.0,
-            supplementalNutrients = mapOf("creatine" to 3.0, "leucine" to 1.8),
+            supplementalNutrients = mapOf(
+                "creatine" to 3.0, "leucine" to 1.8, "copper" to 0.125, "label.mcg.Chromium" to 3.5, "estimated.copper" to 1.0
+            ),
             sodium = 220.0, potassium = 610.0, transFat = 0.1, calcium = 180.0, iron = 3.4, magnesium = 95.0,
             zinc = 2.1, vitaminA = 120.0, vitaminC = 9.5, vitaminD = 2.5, vitaminB12 = 0.9, vitaminE = 3.2,
             vitaminK = 14.0, folate = 60.0, omega3 = 1.2,

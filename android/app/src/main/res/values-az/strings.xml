@@ -485,15 +485,7 @@
     <string name="nutrition_unlock_editing">Qida dəyərlərinin redaktəsinin kilidini aç</string>
     <string name="nutrition_lock_editing">Qida dəyərlərinin redaktəsini kilidlə</string>
 
-    <string name="sheet_micro_sugar">Şəkər</string>
-    <string name="sheet_micro_added_sugar">Əlavə Şəkər</string>
     <string name="sheet_micro_fiber">Lif</string>
-    <string name="sheet_micro_saturated_fat">Doymuş Yağ</string>
-    <string name="sheet_micro_mono_fat">Mono Yağ</string>
-    <string name="sheet_micro_poly_fat">Poli Yağ</string>
-    <string name="sheet_micro_cholesterol">Xolesterin</string>
-    <string name="sheet_micro_sodium">Natrium</string>
-    <string name="sheet_micro_potassium">Kalium</string>
 
     <!-- Context note sheet -->
     <string name="context_note_title">Qeyd əlavə et</string>
@@ -736,7 +728,6 @@
     <string name="model_photos">Fotolar və şəkillər</string>
     <string name="model_text">Mətn və söhbət</string>
     <string name="model_backup">Ehtiyat</string>
-    <string name="model_same">Fotolar üçün əsas modellə eyni</string>
     <string name="model_no_matches">Uyğun model yoxdur</string>
     <string name="model_keys">API açarları</string>
     <string name="model_advanced">Əlavə parametrlər</string>
@@ -1253,6 +1244,7 @@
     <string name="nutrient_custom_amount">Fərdi miqdar</string>
     <string name="nutrient_use_preset_wheel">Hazır dəyərlər çarxından istifadə et</string>
     <string name="nutrient_custom_invalid">0-dan 999 999-a qədər tam ədəd daxil edin.</string>
+    <string name="nutrient_custom_invalid_tenths">0-dan 99 999,9-a qədər ədəd daxil edin.</string>
     <string name="nutrient_custom_upper_warning">Böyüklər üçün ümumi yuxarı qəbul həddindən yuxarıdır. Yalnız səhiyyə mütəxəssisi tövsiyə etdikdə istifadə edin.</string>
     <string name="water_add">Su əlavə et</string>
     <string name="water_progress">%1$d / %2$d ml</string>
@@ -1313,6 +1305,11 @@
     <string name="nutrient_short_vit_a">Vit A</string>
     <string name="nutrient_short_vit_c">Vit C</string>
     <string name="nutrient_short_vit_d">Vit D</string>
+    <string name="nutrient_short_b1">B1</string>
+    <string name="nutrient_short_b2">B2</string>
+    <string name="nutrient_short_b3">B3</string>
+    <string name="nutrient_short_b5">B5</string>
+    <string name="nutrient_short_b6">B6</string>
     <string name="nutrient_short_b12">B12</string>
     <string name="nutrient_short_vit_e">Vit E</string>
     <string name="nutrient_short_vit_k">Vit K</string>
@@ -1432,6 +1429,28 @@
     <string name="nutrition_label_vitamin_k">K vitamini</string>
     <string name="nutrition_label_folate">Folat</string>
     <string name="nutrition_label_omega3">Omeqa-3</string>
+    <string name="nutrition_label_vitamin_b1">B1 vitamini</string>
+    <string name="nutrition_label_vitamin_b2">B2 vitamini</string>
+    <string name="nutrition_label_vitamin_b3">B3 vitamini</string>
+    <string name="nutrition_label_vitamin_b5">B5 vitamini</string>
+    <string name="nutrition_label_vitamin_b6">B6 vitamini</string>
+    <string name="nutrition_label_biotin">Biotin</string>
+    <string name="nutrition_label_choline">Xolin</string>
+    <string name="nutrition_label_phosphorus">Fosfor</string>
+    <string name="nutrition_label_selenium">Selen</string>
+    <string name="nutrition_label_copper">Mis</string>
+    <string name="nutrition_label_manganese">Manqan</string>
+    <string name="nutrition_label_iodine">Yod</string>
+    <string name="nutrition_section_vitamins">Vitaminlər</string>
+    <string name="nutrition_section_minerals">Minerallar</string>
+    <string name="nutrition_section_supplements">Qida əlavələri</string>
+    <string name="nutrition_section_label_extras">Etiketdəki digər qida maddələri</string>
+    <string name="nutrition_estimate_missing">Göstərilməyən qida maddələrini təxmin et</string>
+    <string name="nutrition_estimating">Təxmin edilir…</string>
+    <string name="nutrition_estimated">Təxmini</string>
+    <string name="nutrition_estimate_caption">AI etiketdə və ya barkodda göstərilməyənləri təxmin edir.</string>
+    <string name="nutrition_estimate_uses_scan">Bir AI skanı sərf olunur.</string>
+    <string name="nutrition_estimate_failed">Göstərilməyən qida maddələrini təxmin etmək mümkün olmadı. Yenidən cəhd edin.</string>
     <string name="nutrition_section_home_cards">Ana səhifə kartları</string>
     <string name="home_nutrients_pick_four">Ana səhifənin xülasə sətri üçün birdən dördə qədər qida maddəsi seçin.</string>
     <string name="home_nutrients_pick_three_water">Birdən dördə qədər qida maddəsi seçin. İzləmə aktiv olduqda su onlardan sonra göstərilir.</string>
@@ -1630,7 +1649,6 @@
     <string name="analysis_stage_requesting">AI təminatçısı gözlənilir…</string>
     <string name="analysis_stage_responding">Cavab oxunur…</string>
     <string name="analysis_stage_validating">Qida dəyərləri yoxlanılır…</string>
-    <string name="analysis_stage_fallback_attempt">Ehtiyat model sınanır (cəhd: %1$d)…</string>
     <string name="analysis_elapsed_seconds">%1$d san keçib</string>
     <string name="coach_analyze_image_default">Bu şəkli təhlil et.</string>
     <string name="delete_food_preview">Önbaxış</string>

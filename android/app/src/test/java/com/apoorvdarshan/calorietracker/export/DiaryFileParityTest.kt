@@ -2,10 +2,13 @@ package com.apoorvdarshan.calorietracker.export
 
 import com.apoorvdarshan.calorietracker.SharedExample
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodProductMetadata
 import com.apoorvdarshan.calorietracker.models.FoodSource
+import com.apoorvdarshan.calorietracker.models.LabelNutrient
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.MealType
+import com.apoorvdarshan.calorietracker.models.SupplementalNutrients
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.models.WeightEntry
@@ -135,6 +138,10 @@ class DiaryFileParityTest {
 
     private fun food(row: SharedExample): FoodEntry {
         fun nutrient(key: String) = row["nutrients"].optional(key)?.double
+        val traces = FoodNutrient.traces.mapNotNull { nutrient -> nutrient(nutrient.exportKey)?.let { nutrient.storageKey to it } }
+        val label = row.optional("label")?.list.orEmpty().map { LabelNutrient(it[0].string, it[2].string).storageKey to it[1].double }
+        val estimated = row.optional("estimated")?.strings.orEmpty()
+            .map { key -> SupplementalNutrients.estimatedKey(FoodNutrient.entries.first { it.jsonKey == key }) to 1.0 }
         return FoodEntry(
             id = UUID.fromString(row["id"].string), name = row["name"].string, calories = row["kcal"].int,
             protein = row["protein"].double, carbs = row["carbs"].double, fat = row["fat"].double,
@@ -142,7 +149,7 @@ class DiaryFileParityTest {
             sugar = nutrient("sugar_g"), addedSugar = nutrient("added_sugar_g"), fiber = nutrient("fiber_g"),
             saturatedFat = nutrient("saturated_fat_g"), monounsaturatedFat = nutrient("monounsaturated_fat_g"),
             polyunsaturatedFat = nutrient("polyunsaturated_fat_g"), cholesterol = nutrient("cholesterol_mg"), caffeine = nutrient("caffeine_mg"),
-            supplementalNutrients = row["supplemental"].fields.mapValues { it.value.double },
+            supplementalNutrients = row["supplemental"].fields.mapValues { it.value.double } + traces + label + estimated,
             sodium = nutrient("sodium_mg"), potassium = nutrient("potassium_mg"), transFat = nutrient("trans_fat_g"), calcium = nutrient("calcium_mg"),
             iron = nutrient("iron_mg"), magnesium = nutrient("magnesium_mg"), zinc = nutrient("zinc_mg"), vitaminA = nutrient("vitamin_a_mcg"),
             vitaminC = nutrient("vitamin_c_mg"), vitaminD = nutrient("vitamin_d_mcg"), vitaminB12 = nutrient("vitamin_b12_mcg"),

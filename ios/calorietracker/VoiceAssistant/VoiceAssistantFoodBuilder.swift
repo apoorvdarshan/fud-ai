@@ -62,7 +62,7 @@ enum VoiceAssistantFoodBuilder {
             polyunsaturatedFat: scaled(base.polyunsaturatedFat),
             cholesterol: scaled(base.cholesterol),
             caffeine: scaled(base.caffeine),
-            supplementalNutrients: AminoAcidEstimates.roundedSupplementalNutrients(base.supplementalNutrients, scaledBy: factor),
+            supplementalNutrients: NutrientMap.rounded(base.supplementalNutrients, scaledBy: factor),
             sodium: scaled(base.sodium),
             potassium: scaled(base.potassium),
             transFat: scaled(base.transFat),
@@ -196,7 +196,7 @@ extension FoodEntry {
             caffeine: scaled(caffeine),
             supplementalNutrients: factor == 1
                 ? supplementalNutrients
-                : AminoAcidEstimates.roundedSupplementalNutrients(supplementalNutrients, scaledBy: factor),
+                : NutrientMap.rounded(supplementalNutrients, scaledBy: factor),
             sodium: scaled(sodium),
             potassium: scaled(potassium),
             transFat: scaled(transFat),

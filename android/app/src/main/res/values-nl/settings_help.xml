@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Voegt een vastentimer toe aan Home en het +-menu. Tijdens het vasten kun je geen eten loggen. Uitschakelen beëindigt een lopende vastenperiode en bewaart eerdere.</string>
     <string name="settings_help_notifications">De hoofdschakelaar voor herinneringen. Zet hem aan en kies hieronder welke je wilt.</string>
     <string name="settings_help_water_reminder">Herinnert je één keer per dag aan water drinken, of om de paar uur tussen de tijden die je kiest.</string>
-    <string name="settings_help_photo_models">Het AI-model dat je eetfoto’s en voedingsetiketten leest. De reserve wordt gebruikt als het primaire model uitvalt.</string>
-    <string name="settings_help_text_models">Het AI-model voor getypt eten, Coach, spraaktranscripties en adaptieve doelen. De reserve wordt gebruikt als het primaire model uitvalt.</string>
+    <string name="settings_help_photo_models">Het AI-model dat je eetfoto’s en voedingsetiketten leest. Valt het uit of bereikt het de limiet, dan worden je reserves op volgorde geprobeerd.</string>
+    <string name="settings_help_text_models">Het AI-model voor getypt eten, Coach, spraaktranscripties en adaptieve doelen. Gebruik dezelfde modellen als voor foto’s of kies andere.</string>
     <string name="settings_help_request_timeout">Hoelang er op Ollama of je eigen server wordt gewacht, van 30 tot 600 seconden. Verhoog dit als een trage server vaak mislukt.</string>
     <string name="settings_help_gemini_timeout">Hoelang er op Gemini wordt gewacht als je je eigen sleutel gebruikt. Verhoog dit als grote foto’s vaak mislukken.</string>
     <string name="settings_help_max_tokens">Het langste antwoord dat de AI kan schrijven. Verhoog dit als antwoorden worden afgekapt. Langere antwoorden kunnen met je eigen sleutel meer kosten.</string>

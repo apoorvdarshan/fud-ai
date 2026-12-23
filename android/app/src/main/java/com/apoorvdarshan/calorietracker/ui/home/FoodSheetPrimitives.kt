@@ -84,7 +84,9 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -313,19 +315,33 @@ internal fun SheetDisclosureCard(
     onToggle: () -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) = SheetPillCard {
-    SheetRow(onClick = onToggle) {
-        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-        Icon(
-            if (expanded) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = sheetGrey
-        )
-    }
+    SheetDisclosureRow(title, expanded, onToggle)
     if (expanded) {
         SheetHairline()
         content()
     }
 }
+
+/** The row that opens and closes what is below it. */
+@Composable
+internal fun SheetDisclosureRow(title: String, expanded: Boolean, onToggle: () -> Unit) = SheetRow(onClick = onToggle) {
+    Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+    Icon(
+        if (expanded) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+        contentDescription = null,
+        tint = sheetGrey
+    )
+}
+
+/** Names a group of rows inside a card. */
+@Composable
+internal fun SheetGroupTitle(title: String) = Text(
+    title,
+    fontSize = 16.sp,
+    lineHeight = 22.sp,
+    fontWeight = FontWeight.Bold,
+    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 2.dp).semantics { heading() }
+)
 
 /** A note for the AI on a card of its own. */
 @Composable
@@ -645,6 +661,8 @@ private fun SheetNumber(
     style: TextStyle,
     onEdit: (String) -> Unit,
     modifier: Modifier = Modifier,
+    /** Shown in grey while the field is empty. */
+    placeholder: String = "",
     focus: FocusRequester = remember { FocusRequester() }
 ) {
     if (!unlocked) {
@@ -673,7 +691,15 @@ private fun SheetNumber(
             .widthIn(min = if (style.textAlign == TextAlign.End) 92.dp else 40.dp)
             .focusRequester(focus)
             .onFocusChanged { focused = it.isFocused }
-            .semantics { contentDescription = label }
+            .semantics { contentDescription = label },
+        decorationBox = { field ->
+            Box(propagateMinConstraints = true) {
+                if (draft.text.isEmpty()) {
+                    Text(placeholder, style = style.copy(color = sheetGrey), modifier = Modifier.clearAndSetSemantics {})
+                }
+                field()
+            }
+        }
     )
 }
 
@@ -684,9 +710,16 @@ internal fun SheetNutritionRow(
     value: String,
     unit: String,
     unlocked: Boolean = false,
+    /** The AI filled it in later. */
+    estimated: Boolean = false,
     onEdit: (String) -> Unit = {}
-) = SheetRow {
-    Text(label, fontSize = 16.sp, modifier = Modifier.weight(1f).padding(end = 12.dp))
+) = SheetRow(if (unlocked) Modifier else Modifier.semantics(mergeDescendants = true) {}) {
+    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+        Text(label, fontSize = 16.sp)
+        if (estimated) {
+            Text(stringResource(R.string.nutrition_estimated), fontSize = 12.sp, lineHeight = 16.sp, color = sheetGrey)
+        }
+    }
     SheetNumber(
         label = label,
         value = value,
@@ -698,6 +731,7 @@ internal fun SheetNutritionRow(
             textAlign = TextAlign.End,
             fontFeatureSettings = "tnum"
         ),
+        placeholder = UNKNOWN_AMOUNT,
         onEdit = onEdit
     )
     Text(unit, fontSize = 14.sp, color = sheetGrey, modifier = Modifier.padding(start = 6.dp).widthIn(min = 32.dp))

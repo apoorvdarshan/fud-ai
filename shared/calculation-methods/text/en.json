@@ -30,7 +30,7 @@
 
   "sec_target": "Calorie target for goal",
   "target_name": "Goal and pace",
-  "target_body": "Your weekly pace becomes a daily gap below maintenance to lose weight, or above it to gain. Calculated goals stay between 800 and 6,000 kcal, so progress can be slower than the pace you chose. AI may refine the numbers, but your phone rejects an answer that doesn’t add up or strays too far from the formulas.",
+  "target_body": "Your weekly pace becomes a daily gap below maintenance to lose weight, or above it to gain. Calculated goals stay between 800 and 6,000 kcal, so progress can be slower than the pace you chose. AI may refine the numbers, but only a little: your phone keeps them close to your logs, Energy Burn or the formula, and rejects an answer that doesn’t add up.",
   "target_formula": "Daily gap = weekly pace(kg) × 7,700 ÷ 7\n1 kg ≈ 7,700 kcal · 1 lb ≈ 3,500 kcal",
   "forecast_name": "Weight forecast",
   "forecast_body": "Shows when you could reach your goal weight if you eat your calorie goal from tomorrow, and where your recent pace leads. It needs 7 fully logged days in the last 3 weeks and 2 weigh-ins. A lighter body needs less energy and a heavier one needs more, so progress slows over time. The date range shows how uncertain it is.",

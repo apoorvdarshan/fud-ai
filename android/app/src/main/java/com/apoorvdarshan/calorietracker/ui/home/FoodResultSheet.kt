@@ -53,24 +53,25 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AminoAcid
-import com.apoorvdarshan.calorietracker.models.AminoAcidEstimates
 import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
 import com.apoorvdarshan.calorietracker.models.MealType
+import com.apoorvdarshan.calorietracker.models.NutrientAmount
 import com.apoorvdarshan.calorietracker.models.ProductInfoField
 import com.apoorvdarshan.calorietracker.models.RecipeServings
 import com.apoorvdarshan.calorietracker.models.ServingAmountExpression
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
-import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.allergenAnalysis
 import com.apoorvdarshan.calorietracker.models.totals
+import com.apoorvdarshan.calorietracker.models.withMicros
 import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
+import com.apoorvdarshan.calorietracker.services.ai.MissingNutrients
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.FullScreenImageViewer
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
@@ -207,30 +208,10 @@ fun FoodResultSheet(
     var editableProtein by rememberSaveable(analysis) { mutableStateOf(reviewMacros.protein) }
     var editableCarbs by rememberSaveable(analysis) { mutableStateOf(reviewMacros.carbs) }
     var editableFat by rememberSaveable(analysis) { mutableStateOf(reviewMacros.fat) }
-    var editableSugar by rememberSaveable(analysis) { mutableStateOf(analysis.sugar) }
-    var editableAddedSugar by rememberSaveable(analysis) { mutableStateOf(analysis.addedSugar) }
-    var editableFiber by rememberSaveable(analysis) { mutableStateOf(analysis.fiber) }
-    var editableSaturatedFat by rememberSaveable(analysis) { mutableStateOf(analysis.saturatedFat) }
-    var editableMonounsaturatedFat by rememberSaveable(analysis) { mutableStateOf(analysis.monounsaturatedFat) }
-    var editablePolyunsaturatedFat by rememberSaveable(analysis) { mutableStateOf(analysis.polyunsaturatedFat) }
-    var editableCholesterol by rememberSaveable(analysis) { mutableStateOf(analysis.cholesterol) }
-    var editableCaffeine by rememberSaveable(analysis) { mutableStateOf(analysis.caffeine) }
-    var editableSupplementalNutrients by rememberSaveable(analysis, stateSaver = foodDraftSaver<Map<String, Double>>()) { mutableStateOf(analysis.supplementalNutrients) }
-    var editableSodium by rememberSaveable(analysis) { mutableStateOf(analysis.sodium) }
-    var editablePotassium by rememberSaveable(analysis) { mutableStateOf(analysis.potassium) }
-    var editableTransFat by rememberSaveable(analysis) { mutableStateOf(analysis.transFat) }
-    var editableCalcium by rememberSaveable(analysis) { mutableStateOf(analysis.calcium) }
-    var editableIron by rememberSaveable(analysis) { mutableStateOf(analysis.iron) }
-    var editableMagnesium by rememberSaveable(analysis) { mutableStateOf(analysis.magnesium) }
-    var editableZinc by rememberSaveable(analysis) { mutableStateOf(analysis.zinc) }
-    var editableVitaminA by rememberSaveable(analysis) { mutableStateOf(analysis.vitaminA) }
-    var editableVitaminC by rememberSaveable(analysis) { mutableStateOf(analysis.vitaminC) }
-    var editableVitaminD by rememberSaveable(analysis) { mutableStateOf(analysis.vitaminD) }
-    var editableVitaminB12 by rememberSaveable(analysis) { mutableStateOf(analysis.vitaminB12) }
-    var editableVitaminE by rememberSaveable(analysis) { mutableStateOf(analysis.vitaminE) }
-    var editableVitaminK by rememberSaveable(analysis) { mutableStateOf(analysis.vitaminK) }
-    var editableFolate by rememberSaveable(analysis) { mutableStateOf(analysis.folate) }
-    var editableOmega3 by rememberSaveable(analysis) { mutableStateOf(analysis.omega3) }
+    var editableNutrients by rememberSaveable(analysis, stateSaver = foodDraftSaver<MealMicronutrientSnapshot>()) {
+        mutableStateOf(MealMicronutrientSnapshot.from(analysis))
+    }
+    var supplementsExpanded by rememberSaveable(analysis) { mutableStateOf(editableNutrients.hasSupplements) }
     var editableIngredients by rememberSaveable(analysis, stateSaver = foodDraftSaver<List<MealIngredient>>()) { mutableStateOf(analysis.ingredients) }
     var recipeServings by rememberSaveable(analysis) { mutableStateOf(1) }
     var ingredientEditor by rememberSaveable(stateSaver = foodDraftSaver<IngredientEditorTarget?>()) { mutableStateOf<IngredientEditorTarget?>(null) }
@@ -257,80 +238,22 @@ fun FoodResultSheet(
         focusManager.clearFocus(force = true)
         keyboardController?.hide()
     }
-    val emDashText = stringResource(R.string.nutrition_em_dash)
-
     fun scaledInt(v: Int) = (v * scale).roundToInt()
     // The calorie field shows the energy unit in use; the entry stores kcal.
     val energyUnit = LocalEnergyUnit.current
     fun scaledMacro(v: Double) = v * scale
-    fun scaledD(v: Double?) = v?.let { ((it * scale) * 10).roundToInt() / 10.0 }
-    fun displayD(v: Double?) = v?.let { String.format("%.1f", it) } ?: emDashText
-    fun editD(v: Double?) = v?.let { String.format("%.1f", it) }.orEmpty()
-    fun decimalValue(text: String): Double? =
-        text.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it >= 0.0 }
-    fun baseDoubleFromText(text: String): Double = (decimalValue(text) ?: 0.0) / scale.coerceAtLeast(0.0001)
-    fun baseOptionalFromText(text: String): Double? = decimalValue(text)?.let { it / scale.coerceAtLeast(0.0001) }
+    /** A typed amount is for the serving shown; everything is kept for the base serving. */
+    fun baseDoubleFromText(text: String): Double = (NutrientAmount.parse(text) ?: 0.0) / scale.coerceAtLeast(0.0001)
+    fun shownNutrients() = editableNutrients.scaled(scale).rounded()
     fun scaledIngredients() = editableIngredients.map { it.scaled(scale) }
-    fun applyMicronutrients(snapshot: MealMicronutrientSnapshot) {
-        editableSugar = snapshot.sugar
-        editableAddedSugar = snapshot.addedSugar
-        editableFiber = snapshot.fiber
-        editableSaturatedFat = snapshot.saturatedFat
-        editableMonounsaturatedFat = snapshot.monounsaturatedFat
-        editablePolyunsaturatedFat = snapshot.polyunsaturatedFat
-        editableCholesterol = snapshot.cholesterol
-        editableCaffeine = snapshot.caffeine
-        editableSupplementalNutrients = snapshot.supplementalNutrients
-        editableSodium = snapshot.sodium
-        editablePotassium = snapshot.potassium
-        editableTransFat = snapshot.transFat
-        editableCalcium = snapshot.calcium
-        editableIron = snapshot.iron
-        editableMagnesium = snapshot.magnesium
-        editableZinc = snapshot.zinc
-        editableVitaminA = snapshot.vitaminA
-        editableVitaminC = snapshot.vitaminC
-        editableVitaminD = snapshot.vitaminD
-        editableVitaminB12 = snapshot.vitaminB12
-        editableVitaminE = snapshot.vitaminE
-        editableVitaminK = snapshot.vitaminK
-        editableFolate = snapshot.folate
-        editableOmega3 = snapshot.omega3
-    }
     fun applyIngredientChanges(displayedIngredients: List<MealIngredient>) {
         // While a recipe split is active the edit is to one portion, so the split carries over.
         val keptSplit = RecipeServings.keepingSplit(
             displayedIngredients, scale, recipeServings, servingUnitOptions, selectedServingUnitId
         )
         val nextIngredients = keptSplit?.ingredients ?: displayedIngredients
-        applyMicronutrients(
-            MealMicronutrientSnapshot(
-                sugar = editableSugar,
-                addedSugar = editableAddedSugar,
-                fiber = editableFiber,
-                saturatedFat = editableSaturatedFat,
-                monounsaturatedFat = editableMonounsaturatedFat,
-                polyunsaturatedFat = editablePolyunsaturatedFat,
-                cholesterol = editableCholesterol,
-                caffeine = editableCaffeine,
-                supplementalNutrients = editableSupplementalNutrients,
-                sodium = editableSodium,
-                potassium = editablePotassium,
-                transFat = editableTransFat,
-                calcium = editableCalcium,
-                iron = editableIron,
-                magnesium = editableMagnesium,
-                zinc = editableZinc,
-                vitaminA = editableVitaminA,
-                vitaminC = editableVitaminC,
-                vitaminD = editableVitaminD,
-                vitaminB12 = editableVitaminB12,
-                vitaminE = editableVitaminE,
-                vitaminK = editableVitaminK,
-                folate = editableFolate,
-                omega3 = editableOmega3
-            ).stretched(editableIngredients.totals().grams, nextIngredients.totals().grams)
-        )
+        editableNutrients = editableNutrients
+            .stretched(editableIngredients.totals().grams, nextIngredients.totals().grams)
         editableIngredients = nextIngredients
         val totals = nextIngredients.totals()
         editableCalories = totals.calories
@@ -364,36 +287,12 @@ fun FoodResultSheet(
         servingGrams = split.servingGrams
         servingQuantityText = split.quantityText
     }
-    fun editedAnalysis() = analysis.copy(
+    fun editedAnalysis() = analysis.withMicros(editableNutrients).copy(
         name = name.trim().ifEmpty { analysis.name },
         calories = editableCalories,
         protein = editableProtein,
         carbs = editableCarbs,
         fat = editableFat,
-        sugar = editableSugar,
-        addedSugar = editableAddedSugar,
-        fiber = editableFiber,
-        saturatedFat = editableSaturatedFat,
-        monounsaturatedFat = editableMonounsaturatedFat,
-        polyunsaturatedFat = editablePolyunsaturatedFat,
-        cholesterol = editableCholesterol,
-        caffeine = editableCaffeine,
-        supplementalNutrients = editableSupplementalNutrients,
-        sodium = editableSodium,
-        potassium = editablePotassium,
-        transFat = editableTransFat,
-        calcium = editableCalcium,
-        iron = editableIron,
-        magnesium = editableMagnesium,
-        zinc = editableZinc,
-        vitaminA = editableVitaminA,
-        vitaminC = editableVitaminC,
-        vitaminD = editableVitaminD,
-        vitaminB12 = editableVitaminB12,
-        vitaminE = editableVitaminE,
-        vitaminK = editableVitaminK,
-        folate = editableFolate,
-        omega3 = editableOmega3,
         servingSizeGrams = baseServingGrams,
         servingUnitOptions = if (servingSizeIsKnown) servingUnitOptions else emptyList(),
         selectedServingUnit = if (servingSizeIsKnown) {
@@ -422,30 +321,6 @@ fun FoodResultSheet(
         emoji = analysis.emoji,
         source = source,
         mealType = mealType,
-        sugar = scaledD(editableSugar),
-        addedSugar = scaledD(editableAddedSugar),
-        fiber = scaledD(editableFiber),
-        saturatedFat = scaledD(editableSaturatedFat),
-        monounsaturatedFat = scaledD(editableMonounsaturatedFat),
-        polyunsaturatedFat = scaledD(editablePolyunsaturatedFat),
-        cholesterol = scaledD(editableCholesterol),
-        caffeine = scaledD(editableCaffeine),
-        supplementalNutrients = AminoAcidEstimates.roundedSupplementalNutrients(editableSupplementalNutrients, scale),
-        sodium = scaledD(editableSodium),
-        potassium = scaledD(editablePotassium),
-        transFat = scaledD(editableTransFat),
-        calcium = scaledD(editableCalcium),
-        iron = scaledD(editableIron),
-        magnesium = scaledD(editableMagnesium),
-        zinc = scaledD(editableZinc),
-        vitaminA = scaledD(editableVitaminA),
-        vitaminC = scaledD(editableVitaminC),
-        vitaminD = scaledD(editableVitaminD),
-        vitaminB12 = scaledD(editableVitaminB12),
-        vitaminE = scaledD(editableVitaminE),
-        vitaminK = scaledD(editableVitaminK),
-        folate = scaledD(editableFolate),
-        omega3 = scaledD(editableOmega3),
         servingSizeGrams = servingGrams.takeIf { servingSizeIsKnown },
         servingUnitOptions = if (servingSizeIsKnown) servingUnitOptions else emptyList(),
         selectedServingUnit = if (servingSizeIsKnown) {
@@ -461,6 +336,13 @@ fun FoodResultSheet(
         ingredients = scaledIngredients(),
         productMetadata = analysis.productMetadata,
         aiAllergens = analysis.aiAllergens
+    ).withMicros(shownNutrients())
+    val nutrientEstimation = rememberNutrientEstimation(
+        listOf(
+            analysis, name, editableCalories, editableProtein, editableCarbs, editableFat, editableIngredients,
+            baseServingGrams
+        ),
+        container
     )
     var whatIfEntry by rememberSaveable(stateSaver = foodDraftSaver<FoodEntry?>()) { mutableStateOf<FoodEntry?>(null) }
 
@@ -630,90 +512,38 @@ fun FoodResultSheet(
                 )
             }
 
-            item {
-                SheetDisclosureCard(
-                    title = stringResource(R.string.sheet_more_nutrition),
-                    expanded = moreNutritionExpanded,
-                    onToggle = { moreNutritionExpanded = !moreNutritionExpanded }
-                ) {
-                    val gUnit = stringResource(R.string.unit_g)
-                    val mgUnit = stringResource(R.string.unit_mg)
-                    val mcgUnit = stringResource(R.string.unit_mcg)
-                    val micros = listOf(
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_sugar), scaledD(editableSugar), gUnit, { editableSugar = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_added_sugar), scaledD(editableAddedSugar), gUnit, { editableAddedSugar = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_fiber), scaledD(editableFiber), gUnit, { editableFiber = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_saturated_fat), scaledD(editableSaturatedFat), gUnit, { editableSaturatedFat = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_mono_fat), scaledD(editableMonounsaturatedFat), gUnit, { editableMonounsaturatedFat = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_poly_fat), scaledD(editablePolyunsaturatedFat), gUnit, { editablePolyunsaturatedFat = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_cholesterol), scaledD(editableCholesterol), mgUnit, { editableCholesterol = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_caffeine), scaledD(editableCaffeine), mgUnit, { editableCaffeine = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_sodium), scaledD(editableSodium), mgUnit, { editableSodium = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.sheet_micro_potassium), scaledD(editablePotassium), mgUnit, { editablePotassium = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_trans_fat), scaledD(editableTransFat), gUnit, { editableTransFat = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_calcium), scaledD(editableCalcium), mgUnit, { editableCalcium = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_iron), scaledD(editableIron), mgUnit, { editableIron = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_magnesium), scaledD(editableMagnesium), mgUnit, { editableMagnesium = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_zinc), scaledD(editableZinc), mgUnit, { editableZinc = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_a), scaledD(editableVitaminA), mcgUnit, { editableVitaminA = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_c), scaledD(editableVitaminC), mgUnit, { editableVitaminC = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_d), scaledD(editableVitaminD), mcgUnit, { editableVitaminD = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_b12), scaledD(editableVitaminB12), mcgUnit, { editableVitaminB12 = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_e), scaledD(editableVitaminE), mgUnit, { editableVitaminE = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_vitamin_k), scaledD(editableVitaminK), mcgUnit, { editableVitaminK = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_folate), scaledD(editableFolate), mcgUnit, { editableFolate = baseOptionalFromText(it) }),
-                        ReviewNutrientEditSpec(stringResource(R.string.nutrition_label_omega3), scaledD(editableOmega3), gUnit, { editableOmega3 = baseOptionalFromText(it) })
-                    ) + SupplementalNutrient.values().map { nutrient ->
-                        ReviewNutrientEditSpec(
-                            label = stringResource(nutrient.displayNameRes),
-                            value = scaledD(editableSupplementalNutrients[nutrient.storageKey]),
-                            unit = gUnit,
-                            onEdit = { text ->
-                                val value = baseOptionalFromText(text)
-                                editableSupplementalNutrients = if (value == null) {
-                                    editableSupplementalNutrients - nutrient.storageKey
-                                } else {
-                                    editableSupplementalNutrients + (nutrient.storageKey to value)
-                                }
-                            }
+            if (name.isNotBlank() && scale > 0 && MissingNutrients.missingIn(editableNutrients).isNotEmpty()) {
+                item(key = ESTIMATE_ROW) {
+                    EstimateNutrientsButton(nutrientEstimation, container) {
+                        val food = MissingNutrients(
+                            name = name.trim(),
+                            grams = servingGrams.takeIf { servingSizeIsKnown },
+                            calories = scaledInt(editableCalories),
+                            protein = scaledMacro(editableProtein),
+                            carbs = scaledMacro(editableCarbs),
+                            fat = scaledMacro(editableFat),
+                            nutrients = shownNutrients()
                         )
-                    }
-                    micros.forEachIndexed { idx, spec ->
-                        if (idx > 0) SheetHairline()
-                        SheetNutritionRow(
-                            label = spec.label,
-                            value = if (nutritionUnlocked) editD(spec.value) else displayD(spec.value),
-                            unit = spec.unit,
-                            unlocked = nutritionUnlocked,
-                            onEdit = spec.onEdit
-                        )
-                    }
-                    if (aminoAcidsEnabled) {
-                        SheetHairline()
-                        SheetAminoAcidHeader()
-                        AminoAcid.values().forEach { aminoAcid ->
-                            val value = editableSupplementalNutrients[aminoAcid.storageKey]?.let {
-                                AminoAcidEstimates.roundedSupplementalNutrient(aminoAcid.storageKey, it * scale)
-                            }
-                            SheetHairline()
-                            SheetNutritionRow(
-                                label = stringResource(aminoAcid.displayNameRes),
-                                value = value?.let(AminoAcidEstimates::formattedGrams)
-                                    ?: if (nutritionUnlocked) "" else emDashText,
-                                unit = gUnit,
-                                unlocked = nutritionUnlocked,
-                                onEdit = { text ->
-                                    val base = baseOptionalFromText(text)
-                                    editableSupplementalNutrients = if (base == null) {
-                                        editableSupplementalNutrients - aminoAcid.storageKey
-                                    } else {
-                                        editableSupplementalNutrients + (aminoAcid.storageKey to base)
-                                    }
-                                }
-                            )
+                        // The answer is for the serving asked about, whatever is chosen when it comes.
+                        nutrientEstimation.start(food) { estimates ->
+                            editableNutrients = MissingNutrients.adding(estimates, editableNutrients, scale)
+                            moreNutritionExpanded = true
                         }
                     }
                 }
+            }
+            item(key = NUTRIENTS_ROW) {
+                FoodNutrientsCard(
+                    nutrients = shownNutrients(),
+                    scale = scale,
+                    expanded = moreNutritionExpanded,
+                    onToggle = { moreNutritionExpanded = !moreNutritionExpanded },
+                    supplementsExpanded = supplementsExpanded,
+                    onToggleSupplements = { supplementsExpanded = !supplementsExpanded },
+                    aminoAcids = if (aminoAcidsEnabled) AminoAcid.entries else emptyList(),
+                    unlocked = nutritionUnlocked,
+                    onEdit = { change -> editableNutrients = editableNutrients.change() }
+                )
             }
 
             item { SheetSectionHeader(stringResource(R.string.sheet_meal)) }
@@ -826,13 +656,6 @@ fun FoodResultSheet(
         }
     }
 }
-
-private data class ReviewNutrientEditSpec(
-    val label: String,
-    val value: Double?,
-    val unit: String,
-    val onEdit: (String) -> Unit
-)
 
 private data class WhatIfTotals(
     val calories: Int,

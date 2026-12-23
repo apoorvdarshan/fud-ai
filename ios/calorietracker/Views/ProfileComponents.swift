@@ -54,7 +54,8 @@ extension View {
             .listSectionSpacing(AppLayout.cardSpacing)
             .contentMargins(.top, 12, for: .scrollContent)
             .scrollContentBackground(.hidden)
-            .background(AppColors.appBackground)
+            // As a view it also fills the space behind the keyboard, which is white otherwise.
+            .background(AppColors.appBackground.ignoresSafeArea())
     }
 
     /// The grey line that says what the setting above it means.
@@ -755,6 +756,8 @@ struct NutritionPickerSheet: View {
     let currentValue: Int
     let range: ClosedRange<Int>
     let step: Int
+    /// 10 when every number here is ten times the amount, so that it can have tenths.
+    let scale: Int
     let allowsCustomValue: Bool
     let guidanceUpperLimit: Int?
     let customValueDetail: ((Int) -> String?)?
@@ -781,6 +784,7 @@ struct NutritionPickerSheet: View {
         currentValue: Int,
         range: ClosedRange<Int>,
         step: Int,
+        scale: Int = 1,
         allowsCustomValue: Bool = false,
         guidanceUpperLimit: Int? = nil,
         customValueDetail: ((Int) -> String?)? = nil,
@@ -795,6 +799,7 @@ struct NutritionPickerSheet: View {
         self.currentValue = currentValue
         self.range = range
         self.step = step
+        self.scale = scale
         self.allowsCustomValue = allowsCustomValue
         self.guidanceUpperLimit = guidanceUpperLimit
         self.customValueDetail = customValueDetail
@@ -810,14 +815,40 @@ struct NutritionPickerSheet: View {
         let isPresetValue = range.contains(currentValue)
             && (currentValue - range.lowerBound).isMultiple(of: step)
         _isEnteringCustomValue = State(initialValue: allowsCustomValue && !isPresetValue)
-        _customValueText = State(initialValue: String(currentValue))
+        _customValueText = State(initialValue: Self.text(currentValue, scale: scale))
     }
 
-    private var customValue: Int? {
-        guard let value = Int(customValueText),
-              (0...OptionalNutrientGoals.maximumCustomGoal).contains(value)
-        else { return nil }
-        return value
+    private var customValue: Int? { Self.value(of: customValueText, scale: scale) }
+
+    /// "17", or "1.7" when the numbers are ten times the amount.
+    static func text(_ value: Int, scale: Int, locale: Locale = .current) -> String {
+        guard scale > 1 else { return String(value) }
+        return NutrientAmount.editText(Double(value) / Double(scale), locale: locale)
+    }
+
+    /// What was typed, in the numbers of this sheet; nil when it is no allowed goal.
+    static func value(of text: String, scale: Int, locale: Locale = .current) -> Int? {
+        guard let amount = ServingUnitEditor.parseDecimal(text, locale: locale) else { return nil }
+        let value = (amount * Double(scale)).rounded()
+        guard (0...Double(OptionalNutrientGoals.maximumCustomGoal)).contains(value) else { return nil }
+        return Int(value)
+    }
+
+    /// Keeps the digits, and for an amount with tenths the first separator and one digit after it.
+    static func tidied(_ text: String, scale: Int, locale: Locale = .current) -> String {
+        guard scale > 1 else { return String(text.filter(\.isNumber).prefix(7)) }
+        var result = "", decimals: Int?
+        for character in text {
+            if character.isNumber {
+                guard decimals.map({ $0 < 1 }) ?? (result.count < 5) else { continue }
+                result.append(character)
+                decimals = decimals.map { $0 + 1 }
+            } else if decimals == nil, character == "." || String(character) == locale.decimalSeparator {
+                result.append(character)
+                decimals = 0
+            }
+        }
+        return result
     }
 
     private var valueToSave: Int? {
@@ -836,7 +867,13 @@ struct NutritionPickerSheet: View {
                 HStack(spacing: 0) {
                     WheelColumn(
                         title: Text(LocalizedDisplayText.text(label)), selection: $selectedValue,
-                        values: Array(stride(from: range.lowerBound, through: range.upperBound, by: step)), width: 120
+                        values: Array(stride(from: range.lowerBound, through: range.upperBound, by: step)), width: 120,
+                        label: { value in
+                            // Every row has its tenth: 1.0, 1.1, 1.2.
+                            scale == 1 ? Text("\(value)") : Text(
+                                Double(value) / Double(scale), format: .number.precision(.fractionLength(1))
+                            )
+                        }
                     )
                     .onChange(of: selectedValue) { _, newValue in
                         onValueChange?(newValue)
@@ -850,7 +887,7 @@ struct NutritionPickerSheet: View {
                     withAnimation(.easeInOut(duration: 0.2)) {
                         isEnteringCustomValue.toggle()
                         if isEnteringCustomValue {
-                            customValueText = String(selectedValue)
+                            customValueText = Self.text(selectedValue, scale: scale)
                             customFocusRequest += 1
                         }
                     }
@@ -877,12 +914,12 @@ struct NutritionPickerSheet: View {
                     text: Binding(
                         get: { customValueText },
                         set: { newValue in
-                            customValueText = String(newValue.filter(\.isNumber).prefix(7))
+                            customValueText = Self.tidied(newValue, scale: scale)
                         }
                     ),
                     focusRequest: customFocusRequest,
                     onEditingChanged: { _ in },
-                    keyboardType: .numberPad,
+                    keyboardType: scale == 1 ? .numberPad : .decimalPad,
                     placeholder: "0",
                     accessibilityLabel: String(localized: "Custom \(LocalizedDisplayText.text(label)) goal", comment: "Field for typing your own daily goal. The value is a nutrient, such as Fiber.")
                 )
@@ -906,7 +943,7 @@ struct NutritionPickerSheet: View {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(AppColors.warning)
                     }
-                } else if customValue == nil {
+                } else if customValue == nil, scale == 1 {
                     Text("Enter a whole number from 0 to 999,999.")
                 }
             }

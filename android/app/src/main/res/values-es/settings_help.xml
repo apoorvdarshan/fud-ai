@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Añade un temporizador de ayuno a Inicio y al menú +. Durante un ayuno no se puede registrar comida. Al desactivarlo termina el ayuno en curso y se conservan los anteriores.</string>
     <string name="settings_help_notifications">El interruptor principal de los recordatorios. Actívalo y elige abajo los que quieras.</string>
     <string name="settings_help_water_reminder">Te recuerda beber agua una vez al día, o cada pocas horas entre las horas que elijas.</string>
-    <string name="settings_help_photo_models">El modelo de IA que lee tus fotos de comida y las etiquetas nutricionales. El de respaldo se usa cuando falla el principal.</string>
-    <string name="settings_help_text_models">El modelo de IA para la comida escrita, Coach, las transcripciones de voz y los objetivos adaptativos. El de respaldo se usa cuando falla el principal.</string>
+    <string name="settings_help_photo_models">El modelo de IA que lee tus fotos de comida y las etiquetas nutricionales. Si falla o llega a su límite, se prueban tus respaldos en orden.</string>
+    <string name="settings_help_text_models">El modelo de IA para la comida escrita, Coach, las transcripciones de voz y los objetivos adaptativos. Usa los mismos modelos que para las fotos o elige otros.</string>
     <string name="settings_help_request_timeout">Cuánto se espera a Ollama o a tu propio servidor antes de desistir, entre 30 y 600 segundos. Auméntalo si un servidor lento falla a menudo.</string>
     <string name="settings_help_gemini_timeout">Cuánto se espera a Gemini cuando usas tu propia clave. Auméntalo si las fotos grandes fallan a menudo.</string>
     <string name="settings_help_max_tokens">La respuesta más larga que puede escribir la IA. Auméntalo si las respuestas se cortan. Con tu propia clave, las respuestas más largas pueden costar más.</string>

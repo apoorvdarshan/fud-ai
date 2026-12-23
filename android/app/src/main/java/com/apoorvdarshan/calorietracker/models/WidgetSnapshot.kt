@@ -18,6 +18,11 @@ data class WidgetNutrient(
     val goal: Double
 ) {
     val progress: Double get() = if (goal > 0) minOf(1.0, value / goal) else 0.0
+
+    /** [value] or [goal] as text; small amounts such as copper need two decimals. */
+    fun amountText(amount: Double): String =
+        if (FoodNutrient.fromStorageKey(id)?.isTrace == true) NutrientAmount.text(amount)
+        else MacroValueFormatter.display(amount)
 }
 
 /**

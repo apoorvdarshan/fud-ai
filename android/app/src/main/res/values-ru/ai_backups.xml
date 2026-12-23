@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Как для фото и изображений</string>
+    <string name="model_backup_number">Резервная %1$d</string>
+    <string name="model_add_backup">Добавить резервную модель</string>
+    <string name="model_remove_backup">Удалить резервную модель</string>
+    <string name="model_choose">Выбрать</string>
+    <string name="model_order_note">Пробуются сверху вниз, если предыдущая не сработала или исчерпала лимит.</string>
+    <string name="model_repeated">Уже есть выше, поэтому пропускается</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Бесплатные варианты</string>
+    <string name="free_options_gemini">Бесплатный дневной лимит намного выше, чем у Gemini Flash. Лучше всего начать с неё.</string>
+    <string name="free_options_groq">Её лимит не связан с лимитом Gemini, поэтому это хорошая резервная модель. До 3 фото за сканирование.</string>
+    <string name="free_options_openrouter">Небольшой бесплатный дневной лимит. Хорошо подходит как последняя резервная модель.</string>
+    <string name="free_options_use">Использовать эту модель</string>
+    <string name="free_options_use_primary">Сделать основной</string>
+    <string name="free_options_use_backup">Добавить как резервную</string>
+    <string name="free_options_order">У каждой модели свой лимит, поэтому с несколькими по порядку бесплатных сканирований хватит на дольше.</string>
+    <string name="free_options_limits">Лимиты меняются. Проверьте текущие у провайдера.</string>
+    <string name="free_options_google">На бесплатном тарифе Google может использовать отправленное для улучшения своих продуктов.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Пробуем %1$s…</string>
+    <string name="ai_error_all_failed">Не сработали ни %1$s, ни все резервные модели. %2$s</string>
+    <string name="ai_limit_add_backup">Добавить резервную модель</string>
+    <string name="ai_limit_hosted">Доверить ИИ приложению Fud AI</string>
+    <string name="ai_limit_meal_kept">Ваш приём пищи сохранён</string>
+</resources>

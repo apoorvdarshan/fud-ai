@@ -66,7 +66,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 ### Intelligence
 - **AI Coach tab** — multi-turn chat with memory. Coach can look up your weight, body fat, measurements, nutrients against your goals, water, steps, workouts (from the app or a watch), logged fasts, saved and planned foods, diet quality and health age, then answer questions like "what's my expected weight in 30 days?", "am I getting enough fiber?" or "how did my training go this week?". It also knows where everything is in the app, so you can ask how to do something. It never treats a missing meal log as proof that you fasted. Camera/photo attachments work on both platforms. Memory persists across launches; Reset starts a fresh conversation. Long-press any reply to copy.
 - **AI Access** — free Bring Your Own Key: pick provider, model, custom instructions, and speech language directly on device. Add as many backup models as you like; when one fails or hits its limit, the next one answers. Text and chat use the same models as photos, or their own. (The optional Fud AI Premium proxy from earlier iOS versions has been discontinued.)
-- **Apple Intelligence fallback** — on supported iPhones, food-description analysis for text, voice-transcribed, and Siri food logs can use Apple Intelligence on-device as the final fallback after BYOK provider/fallback attempts fail.
+- **Apple Intelligence** — on supported iPhones, choose it as your model or as one of your backups. It runs on the phone and needs no key. Reading food photos with it needs iOS 27.
 - **AI optional nutrient goals** — estimate detailed nutrient goals from profile data without changing calorie/protein/carbs/fat formulas.
 - **Goal-aware prompt chips** — suggested questions change based on whether your goal is Lose / Gain / Maintain
 - **Thermodynamic weight forecast** — expected weight at 30/60/90 days, predicted vs observed weekly change, days-to-goal, under-logging detection. Surfaced through Coach as live context on every turn.
@@ -171,8 +171,7 @@ Photo(s) / Text / Voice
         ▼
   BYOK provider API
         │
-        ├── BYOK backup models, in your order, if configured
-        └── iOS Apple Intelligence final fallback for text / voice transcript / Siri food descriptions
+        └── Your backup models, in your order, if configured (on iPhone these can include Apple Intelligence)
         │
         ▼
   JSON nutrition response

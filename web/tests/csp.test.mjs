@@ -50,3 +50,23 @@ it("keeps Cloudflare Web Analytics off the page that opens shared meals", () => 
     expect(headersFor(path)["referrer-policy"].at(-1)).toBe("no-referrer");
   }
 });
+
+it("locks down the page people return to after signing in with OpenRouter or Hugging Face", () => {
+  const headers = headersFor("/ai-sign-in");
+  expect(headers["cache-control"]).toEqual(["no-store, no-transform"]);
+  expect(headers["referrer-policy"].at(-1)).toBe("no-referrer");
+  expect(headers["x-robots-tag"]).toEqual(["noindex"]);
+  for (const directive of ["script-src", "style-src", "img-src"]) {
+    expect(allows("/ai-sign-in", directive, "'self'")).toBe(true);
+    for (const source of ["'unsafe-inline'", "https:", "data:", "https://static.cloudflareinsights.com"]) {
+      expect(allows("/ai-sign-in", directive, source)).toBe(false);
+    }
+  }
+  for (const source of ["'self'", "https://cloudflareinsights.com", "https://visits.apoorvdarshan.com"]) {
+    expect(allows("/ai-sign-in", "connect-src", source)).toBe(false);
+  }
+});
+
+it("sends the Hugging Face client file as JSON", () => {
+  expect(headersFor("/.well-known/oauth-cimd")["content-type"]).toEqual(["application/json; charset=utf-8"]);
+});

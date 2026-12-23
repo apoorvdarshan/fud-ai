@@ -7,6 +7,7 @@ const requiredFiles = [
   "_headers",
   "add-meal.html",
   "ai-food-scanner.html",
+  "ai-sign-in.html",
   "assets/voice-demo/conversation.mp3",
   "free-ai-calorie-tracker.html",
   "guides.html",
@@ -21,6 +22,7 @@ const requiredFiles = [
   "vs-cal-ai.html",
   ".well-known/apple-app-site-association",
   ".well-known/assetlinks.json",
+  ".well-known/oauth-cimd",
 ];
 
 await Promise.all(requiredFiles.map((file) => access(file)));

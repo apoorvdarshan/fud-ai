@@ -33,6 +33,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -117,10 +118,17 @@ internal fun BackupRows(group: AiModelGroup, ui: SettingsUiState, vm: SettingsVi
     SettingsDivider()
     SettingRow(
         stringResource(R.string.model_add_backup), "", Icons.Filled.Add, labelColor = AppColors.Calorie, showArrow = false,
-        modifier = Modifier.testTag("settings.ai.${group.tag}.backup.add")
+        modifier = Modifier
+            .testTag("settings.ai.${group.tag}.backup.add")
+            // Half a screen below it puts the row near the middle, with Free Options in view.
+            .settingsAnchor(group.backupsTarget, below = (LocalConfiguration.current.screenHeightDp / 2).dp)
     ) { editing = ModelEdit(group) }
     editing?.let { edit -> ModelEditorSheet(edit, ui, vm, models) { editing = null } }
 }
+
+/** The row that adds a backup to this list. */
+internal val AiModelGroup.backupsTarget
+    get() = if (this == AiModelGroup.TEXT) SettingsTarget.TEXT_BACKUPS else SettingsTarget.PHOTO_BACKUPS
 
 private val AiModelGroup.tag get() = if (this == AiModelGroup.PHOTOS) "photo" else "text"
 

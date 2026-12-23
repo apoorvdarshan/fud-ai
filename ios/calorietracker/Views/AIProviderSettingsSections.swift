@@ -283,10 +283,31 @@ private extension View {
     func keepsKeyOutOfPasswords() -> some View { textContentType(.oneTimeCode) }
 }
 
+/// A key that is being typed.
+struct KeyDraft {
+    var text = ""
+    /// What was typed, while the emptied field is about to go away.
+    fileprivate var leaving: String?
+
+    var value: String { (leaving ?? text).trimmingCharacters(in: .whitespacesAndNewlines) }
+}
+
+extension Binding where Value == KeyDraft {
+    /// Empties the field before `finish` takes it off the screen. iOS offers to save a filled one as a password.
+    func empty(then finish: @escaping () -> Void) {
+        guard !wrappedValue.text.isEmpty else { return finish() }
+        wrappedValue = KeyDraft(leaving: wrappedValue.text)
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(50))
+            finish()
+        }
+    }
+}
+
 /// Asks for the key of a provider that has none yet.
 struct MissingKeyRow: View {
     let provider: AIProvider
-    @Binding var key: String
+    @Binding var key: KeyDraft
     /// Where to get a key, when the person came from Free Options.
     var link: URL?
     /// The person signed in instead, or tried to.
@@ -297,7 +318,7 @@ struct MissingKeyRow: View {
             SettingsRow(title: Text("API Key")) {
                 SettingsIcon(systemImage: "key.fill")
             } trailing: {
-                if key.isEmpty {
+                if key.value.isEmpty {
                     AppStatusTag(
                         text: String(localized: "Missing API key"), systemImage: "exclamationmark.triangle.fill",
                         color: AppColors.warning
@@ -305,7 +326,7 @@ struct MissingKeyRow: View {
                 }
             }
             AISignInRows(provider: provider, changed: signedIn)
-            SecureField(provider.apiKeyPlaceholder, text: $key)
+            SecureField(provider.apiKeyPlaceholder, text: $key.text)
                 .accessibilityLabel("API Key")
                 .textFieldStyle(.plain).textInputAutocapitalization(.never).autocorrectionDisabled()
                 .keepsKeyOutOfPasswords()
@@ -323,7 +344,7 @@ private struct PrimaryModelRows: View {
     let changed: () -> Void
     @State private var pending: ModelChoice?
     @State private var server: String?
-    @State private var key = ""
+    @State private var key = KeyDraft()
     @State private var failed = false
 
     var body: some View {
@@ -357,19 +378,22 @@ private struct PrimaryModelRows: View {
             ConnectionTest(photo: group == .photos, choice: draft, endpoint: endpoint)
                 .id("\(draft.provider.rawValue)-\(draft.model)-\(endpoint)-\(Settings.apiKey(for: provider) ?? "")")
         }
-        if pending != nil || server != nil || (missing && !key.isEmpty) {
+        if pending != nil || server != nil || (missing && !key.value.isEmpty) {
             HStack {
                 Button("Cancel", action: reset)
                 Spacer()
-                Button("Save") { save(draft, endpoint: endpoint) }
-                    .disabled(issue != nil || (missing && key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
+                Button("Save") {
+                    let typed = key
+                    $key.empty { save(draft, endpoint: endpoint, key: typed) }
+                }
+                    .disabled(issue != nil || (missing && key.value.isEmpty))
                     .buttonStyle(SettingsPillButtonStyle())
             }.buttonStyle(.borderless).tint(.secondary)
         }
         if failed { SettingsNotice(text: Text("Couldn't save this change. Try again."), color: .red) }
     }
 
-    private func reset() { pending = nil; server = nil; key = ""; failed = false }
+    private func reset() { pending = nil; server = nil; key = KeyDraft(); failed = false }
 
     private func selectProvider(_ provider: AIProvider) {
         guard provider != (pending ?? group.primary).provider else { return }
@@ -381,13 +405,13 @@ private struct PrimaryModelRows: View {
     /// The key was the last thing missing, so the model is used right away like any other preset.
     private func useSignIn() {
         guard !(pending ?? group.primary).needsKey else { return }
-        key = ""
+        key = KeyDraft()
         if let pending { select(pending) }
     }
 
     private func select(_ draft: ModelChoice) {
         // Presets apply immediately. Keep incomplete setups inline until they can be saved.
-        if server != nil || !key.isEmpty || draft.issue(photos: group == .photos, server: draft.savedServer) != nil ||
+        if server != nil || !key.value.isEmpty || draft.issue(photos: group == .photos, server: draft.savedServer) != nil ||
             (draft.provider != group.primary.provider && draft.needsKey) {
             pending = draft
         } else {
@@ -397,8 +421,9 @@ private struct PrimaryModelRows: View {
         }
     }
 
-    private func save(_ draft: ModelChoice, endpoint: String) {
-        guard Settings.saveMissingKey(key, for: draft.provider) else {
+    private func save(_ draft: ModelChoice, endpoint: String, key typed: KeyDraft) {
+        guard Settings.saveMissingKey(typed.value, for: draft.provider) else {
+            key = typed
             failed = true
             return
         }

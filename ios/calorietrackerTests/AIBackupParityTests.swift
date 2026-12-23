@@ -153,7 +153,7 @@ struct AIBackupParityTests {
         for row in try rows("limits") {
             let kind = try #require(AIErrorKind(rawValue: "ai.error." + row.reason.string!))
             let comment = Comment(rawValue: "\(row.value ?? "")")
-            for (group, target) in [(AIModelGroup.photos, SettingsTarget.top), (.text, .text)] {
+            for (group, target) in [(AIModelGroup.photos, SettingsTarget.photoBackups), (.text, .textBackups)] {
                 let help = AILimitHelp.ways(
                     for: GeminiService.AnalysisError.requestFailed(kind), group: group,
                     isHosted: row.hosted.bool!, hasPlan: row.plan.bool!, canBuyPlans: row.canBuy.bool!

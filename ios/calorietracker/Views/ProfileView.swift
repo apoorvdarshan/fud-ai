@@ -206,8 +206,8 @@ struct ProfileView: View {
             if let settingsCategory {
                 ScrollViewReader { reader in
                     settingsList
-                        .task {
-                            if target != .top { reader.scrollTo(target, anchor: .top) }
+                        .task(id: target) {
+                            if target != .top { reader.scrollTo(target, anchor: target.anchor) }
                         }
                 }
                     .readableWidth()

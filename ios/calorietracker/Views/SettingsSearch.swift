@@ -7,6 +7,19 @@ enum SettingsTarget: Hashable {
     case text, keys, freeOptions, downloads, advanced, instructions, fallback
     case provider, voice, behavior, minutes, launch, mascot, transfer, deletion, storage, scale, allergens
     case products, quickActions, addMenu, tabBar, nutrients, measurements, meals
+    /// The rows that add a backup model.
+    case photoBackups, textBackups
+
+    /// Where on the screen it goes when a page opens at it. A single row goes near the middle,
+    /// with the rows above it still in view.
+    var anchor: UnitPoint {
+        self == .photoBackups || self == .textBackups ? UnitPoint(x: 0.5, y: 0.3) : .top
+    }
+}
+
+extension AIModelGroup {
+    /// The row that adds a backup to this list.
+    var backupsTarget: SettingsTarget { self == .text ? .textBackups : .photoBackups }
 }
 
 private struct SettingsMatch: Identifiable {

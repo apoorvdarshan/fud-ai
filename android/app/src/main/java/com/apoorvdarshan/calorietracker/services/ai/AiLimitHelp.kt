@@ -5,7 +5,7 @@ import com.apoorvdarshan.calorietracker.data.AiModelGroup
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.ui.settings.SettingsCategory
-import com.apoorvdarshan.calorietracker.ui.settings.SettingsTarget
+import com.apoorvdarshan.calorietracker.ui.settings.backupsTarget
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -46,10 +46,9 @@ data class AiLimitHelp(val group: AiModelGroup, val hosted: Hosted?) {
     }
 }
 
-/** "Add a Backup": opens AI Models where the backups are. */
-internal fun AppContainer.openBackups(help: AiLimitHelp) = navigator.showSettings(
-    SettingsCategory.AI_PROVIDERS, if (help.group == AiModelGroup.TEXT) SettingsTarget.TEXT else SettingsTarget.TOP
-)
+/** "Add a Backup": opens AI Models at the row that adds one. */
+internal fun AppContainer.openBackups(help: AiLimitHelp) =
+    navigator.showSettings(SettingsCategory.AI_PROVIDERS, help.group.backupsTarget)
 
 /** "Let Fud AI Run the AI": the plans, or AI Access for someone who has one. */
 internal fun AppContainer.openHostedAi(hosted: AiLimitHelp.Hosted) = when (hosted) {

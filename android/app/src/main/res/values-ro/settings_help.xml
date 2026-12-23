@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Adaugă un cronometru de post în Acasă și în meniul +. În timpul postului nu se poate înregistra mâncare. Dezactivarea încheie postul în curs și le păstrează pe cele anterioare.</string>
     <string name="settings_help_notifications">Comutatorul principal pentru mementouri. Activează-l, apoi alege mai jos ce vrei să primești.</string>
     <string name="settings_help_water_reminder">Îți amintește să bei apă o dată pe zi sau la câteva ore, între orele alese de tine.</string>
-    <string name="settings_help_photo_models">Modelul AI care citește fotografiile cu mâncare și etichetele nutriționale. Rezerva se folosește când modelul principal dă greș.</string>
-    <string name="settings_help_text_models">Modelul AI pentru mâncarea scrisă, Antrenor, transcrierile vocale și obiectivele adaptive. Rezerva se folosește când modelul principal dă greș.</string>
+    <string name="settings_help_photo_models">Modelul AI care citește fotografiile cu mâncare și etichetele nutriționale. Când dă greș sau își atinge limita, rezervele tale se încearcă în ordine.</string>
+    <string name="settings_help_text_models">Modelul AI pentru mâncarea scrisă, Antrenor, transcrierile vocale și obiectivele adaptive. Folosește aceleași modele ca la fotografii sau alege altele.</string>
     <string name="settings_help_request_timeout">Cât să aștepte după Ollama sau după propriul tău server, între 30 și 600 de secunde. Mărește valoarea dacă un server lent dă greș des.</string>
     <string name="settings_help_gemini_timeout">Cât să aștepte după Gemini când folosești propria cheie. Mărește valoarea dacă fotografiile mari dau greș des.</string>
     <string name="settings_help_max_tokens">Cel mai lung răspuns pe care îl poate scrie AI. Mărește valoarea dacă răspunsurile sunt tăiate. Cu propria cheie, răspunsurile mai lungi pot costa mai mult.</string>

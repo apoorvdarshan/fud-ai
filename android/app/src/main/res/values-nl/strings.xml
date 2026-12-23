@@ -728,7 +728,6 @@
     <string name="model_photos">Foto’s en afbeeldingen</string>
     <string name="model_text">Tekst en chat</string>
     <string name="model_backup">Reserve</string>
-    <string name="model_same">Gelijk aan het hoofdmodel voor foto’s</string>
     <string name="model_no_matches">Geen overeenkomende modellen</string>
     <string name="model_keys">API-sleutels</string>
     <string name="model_advanced">Geavanceerde instellingen</string>
@@ -1650,7 +1649,6 @@
     <string name="analysis_stage_requesting">Wachten op de AI-provider…</string>
     <string name="analysis_stage_responding">Het antwoord lezen…</string>
     <string name="analysis_stage_validating">De voedingsgegevens controleren…</string>
-    <string name="analysis_stage_fallback_attempt">Reservemodel proberen (poging %1$d)…</string>
     <string name="analysis_elapsed_seconds">%1$d s verstreken</string>
     <string name="coach_analyze_image_default">Analyseer deze afbeelding.</string>
     <string name="delete_food_preview">Voorbeeld</string>

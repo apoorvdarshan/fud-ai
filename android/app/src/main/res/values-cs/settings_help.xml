@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Přidá časovač půstu na Domů a do nabídky +. Během půstu nejde zapisovat jídlo. Vypnutím se probíhající půst ukončí a dřívější zůstanou.</string>
     <string name="settings_help_notifications">Hlavní přepínač připomenutí. Zapni ho a níže vyber, která chceš.</string>
     <string name="settings_help_water_reminder">Připomene pití vody jednou denně, nebo každých pár hodin mezi časy, které zvolíš.</string>
-    <string name="settings_help_photo_models">Model AI, který čte fotky jídla a nutriční etikety. Záložní se použije, když primární selže.</string>
-    <string name="settings_help_text_models">Model AI pro psané jídlo, Kouče, hlasové přepisy a adaptivní cíle. Záložní se použije, když primární selže.</string>
+    <string name="settings_help_photo_models">Model AI, který čte fotky jídla a nutriční etikety. Když selže nebo vyčerpá limit, zkusí se postupně tvoje záložní modely.</string>
+    <string name="settings_help_text_models">Model AI pro psané jídlo, Kouče, hlasové přepisy a adaptivní cíle. Použij stejné modely jako pro fotky, nebo vyber jiné.</string>
     <string name="settings_help_request_timeout">Jak dlouho čekat na Ollama nebo vlastní server, od 30 do 600 sekund. Zvyš, pokud pomalý server často selhává.</string>
     <string name="settings_help_gemini_timeout">Jak dlouho čekat na Gemini, když používáš vlastní klíč. Zvyš, pokud velké fotky často selhávají.</string>
     <string name="settings_help_max_tokens">Nejdelší odpověď, kterou může AI napsat. Zvyš, pokud jsou odpovědi useknuté. S vlastním klíčem mohou delší odpovědi stát víc.</string>

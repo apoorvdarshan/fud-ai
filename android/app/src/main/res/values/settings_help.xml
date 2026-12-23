@@ -23,8 +23,8 @@
     <string name="settings_help_fasting_tracking">Adds a fasting timer to Home and the + menu. Food can’t be logged during a fast. Turning this off ends a running fast and keeps your past ones.</string>
     <string name="settings_help_notifications">The main switch for reminders. Turn it on, then choose the ones you want below.</string>
     <string name="settings_help_water_reminder">Reminds you to drink water once a day, or every few hours between the times you choose.</string>
-    <string name="settings_help_photo_models">The AI model that reads your food photos and nutrition labels. The backup is used when the primary one fails.</string>
-    <string name="settings_help_text_models">The AI model for typed food, Coach, voice transcripts and Adaptive Goals. The backup is used when the primary one fails.</string>
+    <string name="settings_help_photo_models">The AI model that reads your food photos and nutrition labels. When it fails or hits its limit, your backups are tried in order.</string>
+    <string name="settings_help_text_models">The AI model for typed food, Coach, voice transcripts and Adaptive Goals. Use the same models as for photos, or choose others.</string>
     <string name="settings_help_request_timeout">How long to wait for Ollama or your own server before giving up, from 30 to 600 seconds. Raise it if a slow server often fails.</string>
     <string name="settings_help_gemini_timeout">How long to wait for Gemini when you use your own key. Raise it if large photos often fail.</string>
     <string name="settings_help_max_tokens">The longest answer the AI can write. Raise it if answers get cut off. Longer answers can cost more with your own key.</string>

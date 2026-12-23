@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Fotoğraflar ve görsellerle aynı</string>
+    <string name="model_backup_number">Yedek %1$d</string>
+    <string name="model_add_backup">Yedek model ekle</string>
+    <string name="model_remove_backup">Yedek modeli kaldır</string>
+    <string name="model_choose">Seç</string>
+    <string name="model_order_note">Önceki başarısız olunca veya limiti dolunca yukarıdan aşağıya denenir.</string>
+    <string name="model_repeated">Yukarıda zaten var, bu yüzden atlanır</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Ücretsiz seçenekler</string>
+    <string name="free_options_gemini">Ücretsiz günlük limiti Gemini Flash’tan çok daha yüksek. Başlamak için en iyisi.</string>
+    <string name="free_options_groq">Limiti Gemini’den ayrı olduğu için iyi bir yedek. Tarama başına en fazla 3 fotoğraf.</string>
+    <string name="free_options_openrouter">Küçük bir ücretsiz günlük limit. İyi bir son yedek.</string>
+    <string name="free_options_use">Bu modeli kullan</string>
+    <string name="free_options_use_primary">Birincil olarak kullan</string>
+    <string name="free_options_use_backup">Yedek olarak ekle</string>
+    <string name="free_options_order">Her modelin kendi limiti var; birkaçını sırayla eklemek ücretsiz taramaların daha uzun yetmesini sağlar.</string>
+    <string name="free_options_limits">Limitler değişir. Güncel limitleri sağlayıcıdan kontrol edin.</string>
+    <string name="free_options_google">Ücretsiz katmanda Google, gönderdiklerinizi ürünlerini geliştirmek için kullanabilir.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">%1$s deneniyor…</string>
+    <string name="ai_error_all_failed">%1$s ve tüm yedekler başarısız oldu. %2$s</string>
+    <string name="ai_limit_add_backup">Yedek model ekle</string>
+    <string name="ai_limit_hosted">Yapay zekâyı Fud AI’ye bırak</string>
+    <string name="ai_limit_meal_kept">Öğününüz hâlâ burada</string>
+</resources>

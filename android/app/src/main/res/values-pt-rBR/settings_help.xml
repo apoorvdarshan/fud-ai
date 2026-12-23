@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Adiciona um timer de jejum ao Início e ao menu +. Não dá para registrar comida durante um jejum. Ao desativar, o jejum em andamento termina e os anteriores são mantidos.</string>
     <string name="settings_help_notifications">A chave principal dos lembretes. Ative e escolha abaixo os que você quer.</string>
     <string name="settings_help_water_reminder">Lembra você de beber água uma vez por dia, ou a cada poucas horas entre os horários que você escolher.</string>
-    <string name="settings_help_photo_models">O modelo de IA que lê suas fotos de comida e rótulos nutricionais. O reserva é usado quando o principal falha.</string>
-    <string name="settings_help_text_models">O modelo de IA para comida digitada, Coach, transcrições de voz e metas adaptativas. O reserva é usado quando o principal falha.</string>
+    <string name="settings_help_photo_models">O modelo de IA que lê suas fotos de comida e rótulos nutricionais. Quando ele falha ou atinge o limite, suas reservas são tentadas em ordem.</string>
+    <string name="settings_help_text_models">O modelo de IA para comida digitada, Coach, transcrições de voz e metas adaptativas. Use os mesmos modelos das fotos ou escolha outros.</string>
     <string name="settings_help_request_timeout">Quanto tempo esperar pelo Ollama ou pelo seu próprio servidor antes de desistir, de 30 a 600 segundos. Aumente se um servidor lento falhar com frequência.</string>
     <string name="settings_help_gemini_timeout">Quanto tempo esperar pelo Gemini quando você usa sua própria chave. Aumente se fotos grandes falharem com frequência.</string>
     <string name="settings_help_max_tokens">A resposta mais longa que a IA pode escrever. Aumente se as respostas forem cortadas. Com sua própria chave, respostas mais longas podem custar mais.</string>

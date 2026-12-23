@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">「ホーム」と＋メニューに断食タイマーを追加します。断食中は食事を記録できません。オフにすると進行中の断食は終了し、過去の記録は残ります。</string>
     <string name="settings_help_notifications">リマインダー全体のスイッチです。オンにしてから、下で必要なものを選んでください。</string>
     <string name="settings_help_water_reminder">1日1回、または選んだ時間帯に数時間ごとに、水分補給をお知らせします。</string>
-    <string name="settings_help_photo_models">食事の写真と栄養成分表示を読み取るAIモデルです。メインが失敗したときは予備が使われます。</string>
-    <string name="settings_help_text_models">入力した食事、コーチ、音声の文字起こし、適応型目標に使うAIモデルです。メインが失敗したときは予備が使われます。</string>
+    <string name="settings_help_photo_models">食事の写真と栄養成分表示を読み取るAIモデルです。失敗したり上限に達したりすると、予備を順に試します。</string>
+    <string name="settings_help_text_models">入力した食事、コーチ、音声の文字起こし、適応型目標に使うAIモデルです。写真と同じモデルを使うか、別のモデルを選べます。</string>
     <string name="settings_help_request_timeout">Ollamaや自分のサーバーの応答を待つ時間です（30〜600秒）。遅いサーバーでよく失敗する場合は長くしてください。</string>
     <string name="settings_help_gemini_timeout">自分のキーを使うときにGeminiの応答を待つ時間です。大きな写真でよく失敗する場合は長くしてください。</string>
     <string name="settings_help_max_tokens">AIが書ける回答の最大の長さです。回答が途中で切れる場合は増やしてください。自分のキーでは、長い回答ほど料金が高くなることがあります。</string>

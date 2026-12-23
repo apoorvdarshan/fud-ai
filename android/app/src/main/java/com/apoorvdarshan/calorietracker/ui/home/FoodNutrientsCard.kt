@@ -206,8 +206,9 @@ internal fun rememberNutrientEstimation(food: Any, container: AppContainer): Nut
         NutrientEstimation(scope, container.foodAnalysis::estimateMissingNutrients) { error ->
             when {
                 container.hostedUi.handle(error) -> null
-                // Trying again doesn't help here, so say what does.
-                (error as? AiError)?.kind == AiErrorKind.NO_KEY -> error.userMessage(context)
+                // Trying again doesn't help here, so say what does. No way out of the page: that
+                // would lose the food on it.
+                error is AiError && (error.kind == AiErrorKind.NO_KEY || error.kind.isLimit) -> error.userMessage(context)
                 else -> context.getString(R.string.nutrition_estimate_failed)
             }
         }

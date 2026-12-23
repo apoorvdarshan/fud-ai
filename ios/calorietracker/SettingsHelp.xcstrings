@@ -2802,226 +2802,226 @@
         }
       }
     },
-    "The AI model for typed food, Coach, voice transcripts and Adaptive Goals. The backup is used when the primary one fails." : {
+    "The AI model for typed food, Coach, voice transcripts and Adaptive Goals. Use the same models as for photos, or choose others." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نموذج الذكاء الاصطناعي للطعام المكتوب والمدرب ونصوص الصوت والأهداف التكيفية. يُستخدم الاحتياطي عند فشل الأساسي."
+            "value" : "نموذج الذكاء الاصطناعي للطعام المكتوب والمدرب ونصوص الصوت والأهداف التكيفية. استخدم النماذج نفسها كما في الصور، أو اختر غيرها."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yazılan qidalar, Məşqçi, səs transkriptləri və adaptiv hədəflər üçün süni intellekt modeli. Əsas model işləməyəndə ehtiyat istifadə olunur."
+            "value" : "Yazılan qidalar, Məşqçi, səs transkriptləri və adaptiv hədəflər üçün süni intellekt modeli. Fotolardakı modellərdən istifadə edin və ya başqalarını seçin."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Model AI pro psané jídlo, Kouče, hlasové přepisy a adaptivní cíle. Záložní se použije, když primární selže."
+            "value" : "Model AI pro psané jídlo, Kouče, hlasové přepisy a adaptivní cíle. Použij stejné modely jako pro fotky, nebo vyber jiné."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das KI-Modell für getipptes Essen, Coach, Sprachtranskripte und adaptive Ziele. Der Ersatz springt ein, wenn das primäre Modell ausfällt."
+            "value" : "Das KI-Modell für getipptes Essen, Coach, Sprachtranskripte und adaptive Ziele. Verwende dieselben Modelle wie für Fotos oder wähle andere."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El modelo de IA para la comida escrita, Coach, las transcripciones de voz y los objetivos adaptativos. El de respaldo se usa cuando falla el principal."
+            "value" : "El modelo de IA para la comida escrita, Coach, las transcripciones de voz y los objetivos adaptativos. Usa los mismos modelos que para las fotos o elige otros."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le modèle d’IA pour les repas saisis au clavier, Coach, les transcriptions vocales et les objectifs adaptatifs. Le modèle de secours sert quand le principal échoue."
+            "value" : "Le modèle d’IA pour les repas saisis au clavier, Coach, les transcriptions vocales et les objectifs adaptatifs. Garde les mêmes modèles que pour les photos ou choisis-en d’autres."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "टाइप किए गए खाने, कोच, वॉइस ट्रांसक्रिप्ट और अनुकूली लक्ष्यों के लिए AI मॉडल। मुख्य मॉडल के विफल होने पर बैकअप काम आता है।"
+            "value" : "टाइप किए गए खाने, कोच, वॉइस ट्रांसक्रिप्ट और अनुकूली लक्ष्यों के लिए AI मॉडल। फ़ोटो वाले मॉडल ही इस्तेमाल करें, या दूसरे चुनें।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il modello IA per i pasti scritti, Coach, le trascrizioni vocali e gli obiettivi adattivi. Quello di riserva si usa quando il principale non funziona."
+            "value" : "Il modello IA per i pasti scritti, Coach, le trascrizioni vocali e gli obiettivi adattivi. Usa gli stessi modelli delle foto o scegline altri."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "入力した食事、コーチ、音声の文字起こし、適応型目標に使うAIモデルです。メインが失敗したときは予備が使われます。"
+            "value" : "入力した食事、コーチ、音声の文字起こし、適応型目標に使うAIモデルです。写真と同じモデルを使うか、別のモデルを選べます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "직접 입력한 음식, 코치, 음성 기록, 적응형 목표에 쓰는 AI 모델이에요. 주요 모델이 실패하면 예비 모델을 사용해요."
+            "value" : "직접 입력한 음식, 코치, 음성 기록, 적응형 목표에 쓰는 AI 모델이에요. 사진과 같은 모델을 쓰거나 다른 모델을 고를 수 있어요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het AI-model voor getypt eten, Coach, spraaktranscripties en adaptieve doelen. De reserve wordt gebruikt als het primaire model uitvalt."
+            "value" : "Het AI-model voor getypt eten, Coach, spraaktranscripties en adaptieve doelen. Gebruik dezelfde modellen als voor foto’s of kies andere."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Model AI do wpisywanego jedzenia, Trenera, transkrypcji głosu i celów adaptacyjnych. Zapasowy działa, gdy główny zawiedzie."
+            "value" : "Model AI do wpisywanego jedzenia, Trenera, transkrypcji głosu i celów adaptacyjnych. Użyj tych samych modeli co do zdjęć lub wybierz inne."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O modelo de IA para comida digitada, Coach, transcrições de voz e metas adaptativas. O reserva é usado quando o principal falha."
+            "value" : "O modelo de IA para comida digitada, Coach, transcrições de voz e metas adaptativas. Use os mesmos modelos das fotos ou escolha outros."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelul AI pentru mâncarea scrisă, Antrenor, transcrierile vocale și obiectivele adaptive. Rezerva se folosește când modelul principal dă greș."
+            "value" : "Modelul AI pentru mâncarea scrisă, Antrenor, transcrierile vocale și obiectivele adaptive. Folosește aceleași modele ca la fotografii sau alege altele."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Модель ИИ для еды, введённой текстом, «Тренера», расшифровок голоса и адаптивных целей. Резервная используется, если основная не сработала."
+            "value" : "Модель ИИ для еды, введённой текстом, «Тренера», расшифровок голоса и адаптивных целей. Можно использовать те же модели, что для фото, или выбрать другие."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yazılan yiyecekler, Koç, ses dökümleri ve Uyarlanabilir Hedefler için yapay zekâ modeli. Birincil model başarısız olunca yedek kullanılır."
+            "value" : "Yazılan yiyecekler, Koç, ses dökümleri ve Uyarlanabilir Hedefler için yapay zekâ modeli. Fotoğraflarla aynı modelleri kullanın veya başkalarını seçin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Модель ШІ для їжі, введеної текстом, «Тренера», розшифровок голосу й адаптивних цілей. Резервна використовується, якщо основна не спрацювала."
+            "value" : "Модель ШІ для їжі, введеної текстом, «Тренера», розшифровок голосу й адаптивних цілей. Можна використовувати ті самі моделі, що й для фото, або вибрати інші."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用于文字输入的食物、教练、语音转写和自适应目标的 AI 模型。主要模型失败时使用备用模型。"
+            "value" : "用于文字输入的食物、教练、语音转写和自适应目标的 AI 模型。可使用与照片相同的模型，也可另选模型。"
           }
         }
       }
     },
-    "The AI model that reads your food photos and nutrition labels. The backup is used when the primary one fails." : {
+    "The AI model that reads your food photos and nutrition labels. When it fails or hits its limit, your backups are tried in order." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نموذج الذكاء الاصطناعي الذي يقرأ صور طعامك وملصقات القيم الغذائية. يُستخدم الاحتياطي عند فشل الأساسي."
+            "value" : "نموذج الذكاء الاصطناعي الذي يقرأ صور طعامك وملصقات القيم الغذائية. وعندما يفشل أو يبلغ حدّه، تُجرَّب نماذجك الاحتياطية بالترتيب."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yemək fotolarını və qida etiketlərini oxuyan süni intellekt modeli. Əsas model işləməyəndə ehtiyat istifadə olunur."
+            "value" : "Yemək fotolarını və qida etiketlərini oxuyan süni intellekt modeli. O işləməyəndə və ya limiti bitəndə ehtiyat modelləriniz ardıcıl sınanır."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Model AI, který čte fotky jídla a nutriční etikety. Záložní se použije, když primární selže."
+            "value" : "Model AI, který čte fotky jídla a nutriční etikety. Když selže nebo vyčerpá limit, zkusí se postupně tvoje záložní modely."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das KI-Modell, das deine Essensfotos und Nährwerttabellen liest. Der Ersatz springt ein, wenn das primäre Modell ausfällt."
+            "value" : "Das KI-Modell, das deine Essensfotos und Nährwerttabellen liest. Fällt es aus oder erreicht es sein Limit, werden deine Ersatzmodelle der Reihe nach versucht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El modelo de IA que lee tus fotos de comida y las etiquetas nutricionales. El de respaldo se usa cuando falla el principal."
+            "value" : "El modelo de IA que lee tus fotos de comida y las etiquetas nutricionales. Si falla o llega a su límite, se prueban tus respaldos en orden."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le modèle d’IA qui lit tes photos de repas et les étiquettes nutritionnelles. Le modèle de secours sert quand le principal échoue."
+            "value" : "Le modèle d’IA qui lit tes photos de repas et les étiquettes nutritionnelles. S’il échoue ou atteint sa limite, tes modèles de secours sont essayés dans l’ordre."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "वह AI मॉडल जो आपके खाने की फ़ोटो और पोषण लेबल पढ़ता है। मुख्य मॉडल के विफल होने पर बैकअप काम आता है।"
+            "value" : "वह AI मॉडल जो आपके खाने की फ़ोटो और पोषण लेबल पढ़ता है। उसके विफल होने या उसकी सीमा पूरी होने पर आपके बैकअप क्रम से आज़माए जाते हैं।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il modello IA che legge le foto dei pasti e le etichette nutrizionali. Quello di riserva si usa quando il principale non funziona."
+            "value" : "Il modello IA che legge le foto dei pasti e le etichette nutrizionali. Se non funziona o raggiunge il limite, vengono provate in ordine le tue riserve."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "食事の写真と栄養成分表示を読み取るAIモデルです。メインが失敗したときは予備が使われます。"
+            "value" : "食事の写真と栄養成分表示を読み取るAIモデルです。失敗したり上限に達したりすると、予備を順に試します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음식 사진과 영양 성분표를 읽는 AI 모델이에요. 주요 모델이 실패하면 예비 모델을 사용해요."
+            "value" : "음식 사진과 영양 성분표를 읽는 AI 모델이에요. 실패하거나 한도에 도달하면 예비 모델을 차례로 시도해요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het AI-model dat je eetfoto’s en voedingsetiketten leest. De reserve wordt gebruikt als het primaire model uitvalt."
+            "value" : "Het AI-model dat je eetfoto’s en voedingsetiketten leest. Valt het uit of bereikt het de limiet, dan worden je reserves op volgorde geprobeerd."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Model AI, który odczytuje zdjęcia jedzenia i etykiety. Zapasowy działa, gdy główny zawiedzie."
+            "value" : "Model AI, który odczytuje zdjęcia jedzenia i etykiety. Gdy zawiedzie lub wyczerpie limit, po kolei wypróbowywane są modele zapasowe."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O modelo de IA que lê suas fotos de comida e rótulos nutricionais. O reserva é usado quando o principal falha."
+            "value" : "O modelo de IA que lê suas fotos de comida e rótulos nutricionais. Quando ele falha ou atinge o limite, suas reservas são tentadas em ordem."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelul AI care citește fotografiile cu mâncare și etichetele nutriționale. Rezerva se folosește când modelul principal dă greș."
+            "value" : "Modelul AI care citește fotografiile cu mâncare și etichetele nutriționale. Când dă greș sau își atinge limita, rezervele tale se încearcă în ordine."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Модель ИИ, которая читает фото еды и этикетки. Резервная используется, если основная не сработала."
+            "value" : "Модель ИИ, которая читает фото еды и этикетки. Если она не сработала или исчерпала лимит, по порядку пробуются резервные."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yemek fotoğraflarını ve besin etiketlerini okuyan yapay zekâ modeli. Birincil model başarısız olunca yedek kullanılır."
+            "value" : "Yemek fotoğraflarını ve besin etiketlerini okuyan yapay zekâ modeli. Başarısız olunca veya limiti dolunca yedekleriniz sırayla denenir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Модель ШІ, яка читає фото їжі та етикетки. Резервна використовується, якщо основна не спрацювала."
+            "value" : "Модель ШІ, яка читає фото їжі та етикетки. Якщо вона не спрацювала або вичерпала ліміт, по черзі пробуються резервні."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "读取食物照片和营养标签的 AI 模型。主要模型失败时使用备用模型。"
+            "value" : "读取食物照片和营养标签的 AI 模型。失败或达到限额时，会依次尝试备用模型。"
           }
         }
       }

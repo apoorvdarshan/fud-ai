@@ -133,7 +133,6 @@ struct ChatService {
             appData: appData
         )
 
-        let config = AIProviderSettings.currentConfig(requiresVision: imageData != nil)
         func request(
             provider: AIProvider,
             model: String,
@@ -143,7 +142,7 @@ struct ChatService {
             guard !provider.requiresAPIKey || apiKey != nil else {
                 throw ChatError.noAPIKey
             }
-            // A fallback attempt answers from scratch, so cards from a failed attempt are dropped.
+            // Each backup answers from scratch, so cards from a failed attempt are dropped.
             proposals?.reset()
 
             switch provider.apiFormat {
@@ -187,40 +186,18 @@ struct ChatService {
             }
         }
 
+        let models = AIProviderSettings.requestModels(photos: imageData == nil ? 0 : 1)
         do {
-            return try await request(
-                provider: config.provider,
-                model: config.model,
-                baseURL: config.baseURL,
-                apiKey: config.apiKey
-            )
-        } catch {
-            if error is CancellationError { throw error }
-            let fallback = imageData == nil
-                ? AIProviderSettings.currentTextFallbackConfig(
-                    excludingPrimary: config.provider,
-                    model: config.model
-                )
-                : AIProviderSettings.currentImageFallbackConfig(
-                    excludingPrimary: config.provider,
-                    model: config.model
-                )
-            guard let fallback else { throw error }
-            do {
-                return try await request(
-                    provider: fallback.provider,
-                    model: fallback.model,
-                    baseURL: fallback.baseURL,
-                    apiKey: fallback.apiKey
-                )
-            } catch let fallbackError {
-                if fallbackError is CancellationError { throw fallbackError }
-                throw AIRequestErrorPolicy.errorToSurface(
-                    primaryProvider: config.provider,
-                    primaryError: error,
-                    fallbackError: fallbackError
+            return try await AIBackupPlan.run(models) { _, config in
+                try await request(
+                    provider: config.provider,
+                    model: config.model,
+                    baseURL: config.baseURL,
+                    apiKey: config.apiKey
                 )
             }
+        } catch let failed as AIBackupPlan.AllFailed {
+            throw AIRequestErrorPolicy.coachErrorToSurface(failed.errors, providers: models.map(\.provider))
         }
     }
 
@@ -1041,6 +1018,7 @@ struct ChatService {
         request.httpBody = encoded
 
         // Retry transient overload responses (503/429/529) with exponential backoff: 1s, 2s, 4s.
+        // While a backup is left the wait is shorter; see AIBackupPlan.
         let retryDelaysNs: [UInt64] = [1_000_000_000, 2_000_000_000, 4_000_000_000]
         var lastError: ChatError = .requestFailed(.generic)
 
@@ -1048,6 +1026,10 @@ struct ChatService {
             let (data, response): (Data, URLResponse)
             do {
                 (data, response) = try await URLSession.shared.data(for: request)
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch let error as URLError where error.code == .cancelled {
+                throw CancellationError()
             } catch {
                 throw ChatError.networkError(error)
             }
@@ -1060,11 +1042,8 @@ struct ChatService {
             let parsed = parsedRaw.isEmpty ? "HTTP \(http.statusCode)" : parsedRaw
             lastError = friendlyError(for: http.statusCode, raw: parsed)
 
-            let isRetryable = http.statusCode == 503
-                           || http.statusCode == 529
-                           || http.statusCode == 429
-            if isRetryable && attempt < retryDelaysNs.count {
-                try? await Task.sleep(nanoseconds: retryDelaysNs[attempt])
+            if let wait = AIBackupPlan.retryWait(status: http.statusCode, attempt: attempt, waits: retryDelaysNs) {
+                try await Task.sleep(nanoseconds: wait)
                 continue
             }
             throw lastError

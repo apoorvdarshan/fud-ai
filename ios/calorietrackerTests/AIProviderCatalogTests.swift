@@ -56,6 +56,19 @@ struct AIProviderCatalogTests {
         }
     }
 
+    /// A model that left the catalog, or that can't read photos, must not be offered.
+    @Test func everyFreeOptionIsInTheCatalogAndReadsPhotos() throws {
+        let options = FreeAIOptions.bundled
+        #expect(options.map(\.provider) == [AIProvider.gemini, .groq, .openrouter].map(\.rawValue))
+        for option in options {
+            let provider = try #require(AIProvider(rawValue: option.provider))
+            #expect(AIProvider.visionProviders.contains(provider), "\(option.provider)")
+            #expect(provider.models.contains(option.model), "\(option.model)")
+            #expect(option.keyLink?.scheme == "https", "\(option.provider)")
+            #expect(option.note != nil, "\(option.provider)")
+        }
+    }
+
     @Test func onDeviceModelsMatchTheirDownloads() {
         #expect(AIProvider.gemma4Local.models == [Gemma4LocalModelManager.modelID])
         #expect(AIProvider.gemma4E4BLocal.models == [Gemma4LocalModelManager.Variant.e4b.modelID])

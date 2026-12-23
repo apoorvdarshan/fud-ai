@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Fotolar və şəkillərlə eyni</string>
+    <string name="model_backup_number">Ehtiyat %1$d</string>
+    <string name="model_add_backup">Ehtiyat model əlavə et</string>
+    <string name="model_remove_backup">Ehtiyat modeli sil</string>
+    <string name="model_choose">Seç</string>
+    <string name="model_order_note">Əvvəlki model işləməyəndə və ya limiti bitəndə yuxarıdan aşağıya sınanır.</string>
+    <string name="model_repeated">Yuxarıda artıq var, ona görə ötürülür</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Pulsuz seçimlər</string>
+    <string name="free_options_gemini">Pulsuz gündəlik limiti Gemini Flash-dan xeyli yüksəkdir. Başlamaq üçün ən yaxşısı.</string>
+    <string name="free_options_groq">Limiti Gemini-dən ayrıdır, ona görə yaxşı ehtiyatdır. Hər skanda ən çox 3 foto.</string>
+    <string name="free_options_openrouter">Kiçik pulsuz gündəlik limit. Yaxşı son ehtiyat.</string>
+    <string name="free_options_use">Bu modeli istifadə et</string>
+    <string name="free_options_use_primary">Əsas model kimi istifadə et</string>
+    <string name="free_options_use_backup">Ehtiyat model kimi əlavə et</string>
+    <string name="free_options_order">Hər modelin öz limiti var, ona görə bir neçəsini ardıcıl əlavə etsəniz, pulsuz skanlar daha çox çatar.</string>
+    <string name="free_options_limits">Limitlər dəyişir. Hazırkı limitləri təminatçıdan yoxlayın.</string>
+    <string name="free_options_google">Pulsuz səviyyədə Google göndərdiklərinizdən məhsullarını təkmilləşdirmək üçün istifadə edə bilər.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">%1$s sınanır…</string>
+    <string name="ai_error_all_failed">%1$s və bütün ehtiyat modellər uğursuz oldu. %2$s</string>
+    <string name="ai_limit_add_backup">Ehtiyat model əlavə et</string>
+    <string name="ai_limit_hosted">AI-ni Fud AI işlətsin</string>
+    <string name="ai_limit_meal_kept">Yeməyiniz hələ buradadır</string>
+</resources>

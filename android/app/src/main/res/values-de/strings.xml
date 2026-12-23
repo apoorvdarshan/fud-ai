@@ -431,7 +431,6 @@
     <string name="analysis_stage_on_device">Läuft auf dem Gerät…</string>
     <string name="analysis_stage_responding">Antwort wird gelesen…</string>
     <string name="analysis_stage_validating">Nährwerte werden geprüft…</string>
-    <string name="analysis_stage_fallback_attempt">Ersatzmodell wird versucht (Versuch %1$d)…</string>
     <string name="analysis_stage_barcode">Barcode wird gesucht…</string>
     <string name="analysis_elapsed_seconds">%1$d s vergangen</string>
     <string name="analysis_estimate_range">Dauert meist etwa %1$d–%2$d s</string>
@@ -739,7 +738,6 @@
     <string name="model_photos">Fotos &amp; Bilder</string>
     <string name="model_text">Text &amp; Chat</string>
     <string name="model_backup">Ersatz</string>
-    <string name="model_same">Wie das Hauptmodell für Fotos</string>
     <string name="model_no_matches">Keine passenden Modelle</string>
     <string name="model_keys">API-Schlüssel</string>
     <string name="model_advanced">Erweiterte Einstellungen</string>

@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.services.ai
 import android.content.Context
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import java.net.UnknownHostException
 import java.net.SocketTimeoutException
 import java.util.concurrent.TimeoutException
@@ -40,6 +41,10 @@ enum class AiErrorKind(val messageRes: Int, val defaultMessage: String) {
     HOSTED_AUDIO_TOO_LONG(R.string.hosted_error_audio_too_long, "Recordings for Hosted AI can be up to 2 minutes. Try a shorter one."),
     HOSTED_REJECTED(R.string.hosted_error_rejected, "Hosted AI rejected this request. Please update Fud AI and try again."),
     HOSTED_FAILED(R.string.hosted_error_failed, "The Hosted AI request failed. Please try again.");
+
+    /** The user's own free or paid allowance ran out, so another model would help. */
+    val isLimit: Boolean
+        get() = this == DAILY_QUOTA || this == QUOTA || this == RATE_LIMIT
 
     val isHostedPaywallTrigger: Boolean
         get() = this == HOSTED_SUBSCRIPTION_REQUIRED || this == HOSTED_QUOTA_EXCEEDED
@@ -82,16 +87,42 @@ sealed class AiError(val kind: AiErrorKind) : Exception(kind.defaultMessage) {
     /** The selected provider or image fallback cannot take this many photos; the
      *  app rejects the request instead of analyzing a truncated set. */
     class PhotoLimit(val limit: Int) : AiError(AiErrorKind.PHOTO_LIMIT)
-    class BothProvidersFailed(val primary: AIProvider, val fallback: AIProvider, val failure: Throwable) :
+    /** The primary and every backup failed; [failure] is the reason to show. */
+    class AllProvidersFailed(val primary: AIProvider, val backups: List<AIProvider>, val failure: Throwable) :
         AiError((failure as? AiError)?.kind ?: AiErrorKind.GENERIC)
     /** A Hosted AI Worker error; [code] is the Worker's machine-readable `error` value. */
     class Hosted(kind: AiErrorKind, val code: String? = null, val status: Int = 0) : AiError(kind)
 
     fun userMessage(context: Context): String = when (this) {
-        is BothProvidersFailed -> context.getString(R.string.ai_error_both_failed,
-            context.getString(primary.displayNameRes), context.getString(fallback.displayNameRes),
-            (failure as? AiError)?.userMessage(context) ?: context.getString(R.string.ai_error_generic))
+        is AllProvidersFailed -> {
+            val name = context.getString(primary.displayNameRes)
+            val reason = (failure as? AiError)?.userMessage(context) ?: context.getString(R.string.ai_error_generic)
+            if (backups.size > 1) context.getString(R.string.ai_error_all_failed, name, reason)
+            else context.getString(R.string.ai_error_both_failed, name, context.getString(backups.first().displayNameRes), reason)
+        }
         is PhotoLimit -> context.getString(R.string.ai_error_photo_limit, limit)
         else -> context.getString(kind.messageRes)
+    }
+
+    companion object {
+        /** One error for all the models that were tried, in order. [providers] are theirs. */
+        fun afterAll(errors: List<Throwable>, providers: List<AIProvider>): Throwable =
+            if (errors.size < 2) errors.first()
+            else AllProvidersFailed(providers.first(), providers.drop(1), mostUseful(errors, providers))
+
+        /** Coach shows the plain reason with one backup, as it always did. */
+        fun afterAllForCoach(errors: List<Throwable>, providers: List<AIProvider>): Throwable =
+            if (errors.size == 2) mostUseful(errors, providers) else afterAll(errors, providers)
+
+        /**
+         * A failed remote backup must not hide the actionable failure of a primary on this phone.
+         * Otherwise it is the last error, or with several backups the last one that says what to do.
+         */
+        private fun mostUseful(errors: List<Throwable>, providers: List<AIProvider>): Throwable = errors[
+            AiBackupPlan.reasonToShow(
+                vague = errors.map { (it as? AiError)?.kind in listOf(null, AiErrorKind.GENERIC, AiErrorKind.INVALID_RESPONSE) },
+                primaryIsOnPhone = providers.first().localModelId != null
+            )
+        ]
     }
 }

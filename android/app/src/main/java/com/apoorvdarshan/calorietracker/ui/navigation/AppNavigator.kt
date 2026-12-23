@@ -2,6 +2,8 @@ package com.apoorvdarshan.calorietracker.ui.navigation
 
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsCategory
+import com.apoorvdarshan.calorietracker.ui.settings.SettingsCategory
+import com.apoorvdarshan.calorietracker.ui.settings.SettingsTarget
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -46,6 +48,9 @@ class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
 
     /** A Settings section waiting for the Settings screen to open it. */
     val pendingSettingsSection = MutableStateFlow<VoiceSettingsSection?>(null)
+
+    /** Another Settings page the app opens, and the place on it to scroll to. */
+    internal val pendingSettingsPage = MutableStateFlow<Pair<SettingsCategory, SettingsTarget>?>(null)
 
     /** A food entry waiting for Home to open its edit sheet. */
     val pendingFoodEntry = MutableStateFlow<UUID?>(null)
@@ -104,6 +109,11 @@ class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
     fun showSettings(section: VoiceSettingsSection?) {
         pendingSettingsSection.value = section
         _requests.tryEmit(NavRequest.Settings(section))
+    }
+
+    internal fun showSettings(category: SettingsCategory, target: SettingsTarget = SettingsTarget.TOP) {
+        pendingSettingsPage.value = category to target
+        _requests.tryEmit(NavRequest.Settings(category.voiceSection))
     }
 
     fun showHomeDate(date: LocalDate) {

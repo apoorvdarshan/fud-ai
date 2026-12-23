@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -11,10 +12,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.AltRoute
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Edit
@@ -40,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -47,11 +50,14 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.data.AiModelGroup
+import com.apoorvdarshan.calorietracker.data.AiModelSettings
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import com.apoorvdarshan.calorietracker.models.ModelChoice
-import com.apoorvdarshan.calorietracker.models.ModelServers
-import com.apoorvdarshan.calorietracker.models.ModelSlot
 import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
+import com.apoorvdarshan.calorietracker.services.ai.AiError
+import com.apoorvdarshan.calorietracker.services.ai.AiErrorKind
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalModelId
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
@@ -65,34 +71,11 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
-private val ModelSlot.title get() = if (backup) R.string.model_backup else R.string.label_primary
-private val ModelSlot.group get() = if (photo) R.string.model_photos else R.string.model_text
+internal val AiModelGroup.title get() = if (this == AiModelGroup.PHOTOS) R.string.model_photos else R.string.model_text
 
-internal fun SettingsUiState.choice(slot: ModelSlot) = when (slot) {
-    ModelSlot.PHOTO -> ModelChoice(selectedAI, selectedModel)
-    ModelSlot.TEXT -> ModelChoice(selectedTextAI, selectedTextModel).takeIf { separateTextProviderEnabled }
-    ModelSlot.PHOTO_BACKUP -> ModelChoice(fallbackProvider, fallbackModel).takeIf { fallbackEnabled }
-    ModelSlot.TEXT_BACKUP -> ModelChoice(textFallbackProvider, textFallbackModel).takeIf { textFallbackEnabled }
-}
-
-internal fun SettingsUiState.conflicts(
-    slot: ModelSlot, draft: ModelChoice?, servers: ModelServers, url: String = ""
-): Boolean {
-    fun selected(target: ModelSlot) = if (slot == target) draft else choice(target)
-    val photo = selected(ModelSlot.PHOTO)
-    val text = selected(ModelSlot.TEXT) ?: photo
-    fun duplicate(primary: ModelChoice?, backup: ModelChoice?): Boolean {
-        if (primary == null || primary != backup) return false
-        val editingServer = draft?.provider == primary.provider
-        val main = if (editingServer && !slot.backup) url else servers.endpoint(primary.provider, false)
-        val other = if (editingServer && slot.backup) url else servers.endpoint(primary.provider, true)
-        return main.trimEnd('/') == other.trimEnd('/')
-    }
-    val sharedUrl = draft?.provider?.usesConfigurableRequestTimeout == true
-    return (slot.photo || sharedUrl) && duplicate(photo, selected(ModelSlot.PHOTO_BACKUP)) ||
-        (!slot.photo || sharedUrl || (slot == ModelSlot.PHOTO && !separateTextProviderEnabled)) &&
-        duplicate(text, selected(ModelSlot.TEXT_BACKUP))
-}
+/** Whether an on-device model is downloaded; a remote one always runs. */
+internal fun SettingsUiState.runsHere(provider: AIProvider): Boolean =
+    provider.localModelId?.let { localModelStates[it]?.executable == true } != false
 
 @Composable
 internal fun AiProviderSettings(
@@ -100,8 +83,9 @@ internal fun AiProviderSettings(
     openAccess: () -> Unit, onSheet: (SettingsSheet) -> Unit
 ) {
     val mode by vm.container.prefs.aiAccessMode.collectAsState(initial = null)
-    val servers by vm.container.prefs.modelServers.collectAsState(initial = null)
-    val activeServers = servers ?: return
+    val saved by vm.container.prefs.aiModelSettings.collectAsState(initial = null)
+    val models = saved ?: return
+    val scope = rememberCoroutineScope()
     val target = LocalSettingsTarget.current
     var keys by remember { mutableStateOf(target == SettingsTarget.KEYS) }
     var downloads by remember { mutableStateOf(target == SettingsTarget.DOWNLOADS) }
@@ -112,22 +96,34 @@ internal fun AiProviderSettings(
             SettingRow(stringResource(R.string.model_hosted), "", Icons.Outlined.Cloud, onClick = openAccess)
         }
     }
-    for (primary in listOf(ModelSlot.PHOTO, ModelSlot.TEXT)) {
+    for (group in AiModelGroup.entries) {
+        val isText = group == AiModelGroup.TEXT
+        val same = isText && models.textUsesPhotoModels
+        val notes = listOfNotNull(
+            if (isText) stringResource(R.string.model_text_note) else null,
+            if (!same && models.shownBackups(group).isNotEmpty()) stringResource(R.string.model_order_note) else null
+        )
         SectionCard(
-            title = stringResource(primary.group),
-            target = if (primary.photo) null else SettingsTarget.TEXT,
-            help = if (primary.photo) R.string.settings_help_photo_models else R.string.settings_help_text_models,
-            footer = if (primary.photo) null else stringResource(R.string.model_text_note)
+            title = stringResource(group.title),
+            target = if (isText) SettingsTarget.TEXT else null,
+            help = if (isText) R.string.settings_help_text_models else R.string.settings_help_photo_models,
+            footer = notes.joinToString("\n").ifEmpty { null }
         ) {
-            ModelSlot.entries.filter { it.photo == primary.photo }.forEach { target ->
-                if (target.backup) SettingsDivider()
-                ModelControls(target, ui, vm, activeServers)
+            if (isText) ToggleRow(stringResource(R.string.model_same_as_photos), same, Icons.Outlined.Link) {
+                scope.launch { vm.container.prefs.setTextUsesPhotoModels(it) }
+            }
+            if (!same) {
+                if (isText) SettingsDivider()
+                PrimaryModel(group, ui, vm, models)
+                BackupRows(group, ui, vm, models)
             }
         }
     }
-    SectionCard(target = target.takeIf { it in listOf(SettingsTarget.KEYS, SettingsTarget.DOWNLOADS, SettingsTarget.ADVANCED, SettingsTarget.INSTRUCTIONS) }) {
+    SectionCard(target = target.takeIf { it in listOf(SettingsTarget.KEYS, SettingsTarget.FREE_OPTIONS, SettingsTarget.DOWNLOADS, SettingsTarget.ADVANCED, SettingsTarget.INSTRUCTIONS) }) {
         SettingRow(stringResource(R.string.model_keys), "", Icons.Outlined.Key, expanded = keys) { keys = !keys }
-        if (keys) ProviderKeys(vm, ui.providerKeyRevision, ui.selectedAI)
+        if (keys) ProviderKeys(vm, ui.providerKeyRevision, models.primary(AiModelGroup.PHOTOS).provider)
+        SettingsDivider()
+        FreeOptionsRow(ui, vm, models)
         SettingsDivider()
         SettingRow(stringResource(R.string.settings_on_device_models), "", Icons.Outlined.Download, expanded = downloads) { downloads = !downloads }
         if (downloads) {
@@ -172,189 +168,218 @@ internal fun AiProviderSettings(
 private fun Note(message: Int) = SettingNote(stringResource(message))
 
 @Composable
-private fun Notice(message: Int, color: Color = AppMeaning.Warning) = SettingsNotice(
+internal fun Notice(message: Int, color: Color = AppMeaning.Warning) = SettingsNotice(
     stringResource(message),
     Modifier.padding(start = SettingsTextInset, end = AppLayout.CardPadding, top = 2.dp, bottom = 12.dp),
     color
 )
 
-private fun SettingsUiState.initialChoice(slot: ModelSlot, provider: AIProvider, servers: ModelServers): ModelChoice {
-    val previous = when (slot) {
-        ModelSlot.PHOTO -> servers.lastCustomModel.takeIf { provider == AIProvider.CUSTOM_OPENAI }
-        ModelSlot.PHOTO_BACKUP -> fallbackModel.takeIf { fallbackProvider == provider }
-        ModelSlot.TEXT -> selectedTextModel.takeIf { selectedTextAI == provider }
-        ModelSlot.TEXT_BACKUP -> textFallbackModel.takeIf { textFallbackProvider == provider }
-    }
-    val presets = if (slot.photo) provider.models else provider.textModels
-    val first = ModelChoice(provider, previous ?: presets.firstOrNull().orEmpty())
-    val url = servers.endpoint(provider, slot.backup)
-    if (provider.supportsCustomModelName || !conflicts(slot, first, servers, url)) return first
-    return presets.asSequence().map { ModelChoice(provider, it) }.firstOrNull {
-        !conflicts(slot, it, servers, url)
-    } ?: first
+/** What stops this model from working, apart from a missing key. */
+internal fun SettingsUiState.problem(group: AiModelGroup, draft: ModelChoice, server: String): Int? = when {
+    !runsHere(draft.provider) -> R.string.model_download
+    draft.model.isBlank() -> R.string.model_setup
+    group == AiModelGroup.PHOTOS && AIProvider.isKnownTextOnlyModel(draft.provider, draft.model) -> R.string.ai_error_model_text_only
+    draft.provider.usesConfigurableRequestTimeout && server.toHttpUrlOrNull()?.let {
+        it.username.isEmpty() && it.password.isEmpty() && it.query == null && it.fragment == null
+    } != true -> R.string.model_setup
+    else -> null
 }
 
-private fun SettingsUiState.problem(slot: ModelSlot, draft: ModelChoice, servers: ModelServers, url: String): Int? {
-    val provider = draft.provider
-    if (provider.localModelId?.let { localModelStates[it]?.executable != true } == true) return R.string.model_download
-    if (draft.model.isBlank()) return R.string.model_setup
-    if (slot.photo && AIProvider.isKnownTextOnlyModel(provider, draft.model)) return R.string.ai_error_model_text_only
-    if (provider.usesConfigurableRequestTimeout && url.toHttpUrlOrNull()?.let {
-            it.username.isEmpty() && it.password.isEmpty() && it.query == null && it.fragment == null
-        } != true) return R.string.model_setup
-    return R.string.model_duplicate.takeIf { conflicts(slot, draft, servers, url) }
+/** The menu that picks a provider. Its row is named after what is picked: Primary, or Provider. */
+@Composable
+internal fun ProviderPicker(
+    title: String, group: AiModelGroup, selected: AIProvider?, ui: SettingsUiState, enabled: Boolean = true,
+    pick: (AIProvider) -> Unit
+) = InlinePicker(title, selected?.let { stringResource(it.displayNameRes) } ?: stringResource(R.string.model_choose), {
+    if (selected != null) AIProviderBrandIcon(selected, Modifier.size(19.dp))
+    else Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(20.dp), tint = AppColors.Calorie)
+}) { close ->
+    group.providers.filter { p -> p.localModelId?.let { ui.localModelStates[it]?.eligible == true } ?: true }.forEach { p ->
+        MenuOption(stringResource(p.displayNameRes), p == selected, p, enabled) {
+            close()
+            if (p != selected) pick(p)
+        }
+    }
+}
+
+/**
+ * The model of a provider: from a menu, or typed for providers that take any name.
+ *
+ * @param typing keeps the field open while the typed name happens to be one from the menu.
+ */
+@Composable
+internal fun ModelNameRows(
+    group: AiModelGroup, choice: ModelChoice, typing: Boolean, enabled: Boolean = true,
+    type: (String) -> Unit, pick: (String) -> Unit
+) {
+    val presets = group.models(choice.provider)
+    // A photo model that text took over from the photo setup may not be in the text list.
+    val isCustom = choice.provider.supportsCustomModelName && choice.model !in presets
+    if (presets.isNotEmpty()) {
+        InlinePicker(stringResource(R.string.settings_ai_model), choice.model.ifBlank { stringResource(R.string.export_range_custom) },
+            { Icon(Icons.Outlined.Psychology, null, Modifier.size(20.dp), tint = AppColors.Calorie) }) { close ->
+            presets.forEach { id ->
+                MenuOption(id, choice.model == id, enabled = enabled) {
+                    close()
+                    pick(id)
+                }
+            }
+            if (choice.provider.supportsCustomModelName) {
+                MenuOption(stringResource(R.string.export_range_custom), isCustom, enabled = enabled) {
+                    close()
+                    if (!isCustom) type("")
+                }
+            }
+        }
+    }
+    if (choice.copy(model = choice.model.trim()).retiring) Notice(R.string.model_ends)
+    if (isCustom || (typing && choice.provider.supportsCustomModelName)) {
+        FudGlassTextField(choice.model, { if (enabled) type(it) },
+            Modifier.fillMaxWidth().padding(horizontal = AppLayout.CardPadding, vertical = 6.dp),
+            stringResource(R.string.sheet_any_model_id))
+    }
 }
 
 @Composable
-private fun ModelControls(slot: ModelSlot, ui: SettingsUiState, vm: SettingsViewModel, servers: ModelServers) {
-    val current = ui.choice(slot)
+internal fun ServerRow(server: String, edit: (String) -> Unit) = SettingsFieldRow(
+    stringResource(R.string.settings_server_url), Icons.Outlined.Link
+) {
+    FudGlassTextField(server, edit, Modifier.fillMaxWidth(),
+        stringResource(R.string.settings_server_url), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
+}
+
+/** Asks for the key of a provider that has none yet. */
+@Composable
+internal fun MissingKeyRow(provider: AIProvider, key: String, edit: (String) -> Unit) = SettingsFieldRow(
+    stringResource(R.string.settings_api_key), Icons.Outlined.Key, { if (key.isEmpty()) MissingKeyTag() }
+) {
+    SecretField(key, provider, edit)
+}
+
+/** The primary model of one group, changed in place. */
+@Composable
+private fun PrimaryModel(group: AiModelGroup, ui: SettingsUiState, vm: SettingsViewModel, models: AiModelSettings) {
+    val current = models.primary(group)
     var pending by remember { mutableStateOf<ModelChoice?>(null) }
-    var editingCustom by remember { mutableStateOf(false) }
+    var typing by remember { mutableStateOf(false) }
     var server by remember { mutableStateOf<String?>(null) }
     var newKey by remember { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val choice = pending ?: current
-    val empty = stringResource(if (slot.backup) R.string.hosted_plan_none else R.string.model_same)
+    val provider = choice.provider
+    fun isMissingKey(provider: AIProvider) =
+        provider.requiresApiKey && vm.container.keyStore.apiKey(provider).isNullOrBlank()
     fun reset() {
         pending = null
-        editingCustom = false
+        typing = false
         server = null
         newKey = ""
         failed = false
     }
-    fun save(draft: ModelChoice?, endpoint: String) {
+    fun save(draft: ModelChoice, endpoint: String) {
         if (saving) return
         saving = true
         scope.launch {
             try {
-                val key = if (draft != null && vm.container.keyStore.apiKey(draft.provider).isNullOrBlank()) newKey.trim() else ""
-                vm.saveModel(slot, draft, endpoint, key)
+                vm.savePrimaryModel(group, draft, endpoint, if (isMissingKey(draft.provider)) newKey.trim() else "")
                 reset()
             } catch (e: CancellationException) { throw e }
             catch (_: Exception) { failed = true }
             finally { saving = false }
         }
     }
+    // Presets apply immediately. An incomplete setup stays inline until it can be saved.
     fun select(draft: ModelChoice) {
-        val provider = draft.provider
-        val endpoint = servers.endpoint(provider, slot.backup)
-        if (server != null || newKey.isNotEmpty() || ui.problem(slot, draft, servers, endpoint) != null ||
-            (provider != current?.provider && provider.requiresApiKey && vm.container.keyStore.apiKey(provider).isNullOrBlank())
+        val endpoint = models.server(draft.provider)
+        if (server != null || newKey.isNotEmpty() || ui.problem(group, draft, endpoint) != null ||
+            (draft.provider != current.provider && isMissingKey(draft.provider))
         ) pending = draft else save(draft, endpoint)
     }
-    InlinePicker(stringResource(slot.title), choice?.let { stringResource(it.provider.displayNameRes) } ?: empty, {
-        if (choice != null) AIProviderBrandIcon(choice.provider, Modifier.size(19.dp))
-        else Icon(if (slot.backup) Icons.AutoMirrored.Outlined.AltRoute else Icons.Outlined.Link,
-            null, Modifier.size(20.dp), tint = AppColors.Calorie)
-    }) { close ->
-        if (slot != ModelSlot.PHOTO) {
-            MenuOption(empty, choice == null, enabled = !saving && !ui.conflicts(slot, null, servers)) {
-                close()
-                reset()
-                save(null, "")
+    ProviderPicker(stringResource(R.string.label_primary), group, provider, ui, !saving) { picked ->
+        reset()
+        if (picked != current.provider) {
+            val previous = models.lastCustomModel.takeIf {
+                group == AiModelGroup.PHOTOS && picked == AIProvider.CUSTOM_OPENAI && it.isNotEmpty()
             }
-        }
-        val providers = if (slot.photo) AIProvider.visionProviders else AIProvider.textProviders
-        providers.filter { p -> p.localModelId?.let { ui.localModelStates[it]?.eligible == true } ?: true }.forEach { p ->
-            MenuOption(stringResource(p.displayNameRes), p == choice?.provider, p, !saving) {
-                close()
-                if (p != choice?.provider) {
-                    reset()
-                    if (p != current?.provider) select(ui.initialChoice(slot, p, servers))
-                }
-            }
+            select(ModelChoice(picked, previous ?: group.models(picked).firstOrNull().orEmpty()))
         }
     }
     if (failed) Notice(R.string.coach_proposal_save_failed, MaterialTheme.colorScheme.error)
-    if (choice == null) return
-    val provider = choice.provider
-    val presets = if (slot.photo) provider.models else provider.textModels
-    val url = server ?: servers.endpoint(provider, slot.backup)
-    val endpoint = url.trim().trimEnd('/')
-    val draft = choice.copy(model = choice.model.trim())
-    val problem = ui.problem(slot, draft, servers, endpoint)
-    val missing = provider.requiresApiKey && vm.container.keyStore.apiKey(provider).isNullOrBlank()
-    val edits = pending != null || server != null || (missing && newKey.isNotEmpty())
     SettingsDivider()
-    if (presets.isNotEmpty()) {
-        InlinePicker(stringResource(R.string.settings_ai_model), choice.model.ifBlank { stringResource(R.string.export_range_custom) },
-            { Icon(Icons.Outlined.Psychology, null, Modifier.size(20.dp), tint = AppColors.Calorie) }) { close ->
-            presets.forEach { id ->
-                MenuOption(id, choice.model == id, enabled = !saving) {
-                    close()
-                    editingCustom = false
-                    select(ModelChoice(provider, id))
-                }
-            }
-            if (provider.supportsCustomModelName) {
-                MenuOption(stringResource(R.string.export_range_custom), choice.model !in presets, enabled = !saving) {
-                    close()
-                    editingCustom = true
-                    if (choice.model in presets) pending = ModelChoice(provider, "")
-                }
-            }
-        }
+    ModelNameRows(group, choice, typing, !saving, type = {
+        typing = true
+        pending = choice.copy(model = it)
+    }, pick = {
+        typing = false
+        select(choice.copy(model = it))
+    })
+    val url = server ?: models.server(provider)
+    if (provider.usesConfigurableRequestTimeout) ServerRow(url) { if (!saving) server = it }
+    val missing = isMissingKey(provider)
+    if (missing) MissingKeyRow(provider, newKey) { if (!saving) newKey = it }
+    val endpoint = AiBackupPlan.plainServer(url)
+    val draft = choice.copy(model = choice.model.trim())
+    val problem = ui.problem(group, draft, endpoint)
+    val edits = pending != null || server != null || (missing && newKey.isNotEmpty())
+    if (problem == null && !missing && !edits) {
+        key(draft, endpoint, ui.providerKeyRevision) { ConnectionTest(group, draft, endpoint, vm = vm) }
     }
-    if (draft.retiring) Notice(R.string.model_ends)
-    Column {
-        if (provider.supportsCustomModelName && (editingCustom || choice.model !in presets)) {
-            FudGlassTextField(choice.model, {
-                if (!saving) {
-                    editingCustom = true
-                    pending = choice.copy(model = it)
-                }
-            }, Modifier.fillMaxWidth().padding(horizontal = AppLayout.CardPadding, vertical = 6.dp),
-                stringResource(R.string.sheet_any_model_id))
-        }
-        if (provider.usesConfigurableRequestTimeout) {
-            SettingsFieldRow(stringResource(R.string.settings_server_url), Icons.Outlined.Link) {
-                FudGlassTextField(url, { if (!saving) server = it }, Modifier.fillMaxWidth(),
-                    stringResource(R.string.settings_server_url), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
-            }
-        }
-        if (missing) {
-            SettingsFieldRow(stringResource(R.string.settings_api_key), Icons.Outlined.Key, { MissingKeyTag() }) {
-                SecretField(newKey, provider) { if (!saving) newKey = it }
-            }
-        }
-        if (problem == null && !missing && !edits) {
-            key(draft, endpoint, ui.providerKeyRevision) {
-                ConnectionTest(slot, draft, endpoint, vm)
-            }
-        }
-        if (edits) {
-            EditButtons(::reset, { save(draft, endpoint) }, !saving, !saving && problem == null && (!missing || newKey.isNotBlank()))
-        }
+    if (edits) {
+        EditButtons(::reset, { save(draft, endpoint) }, !saving, !saving && problem == null && (!missing || newKey.isNotBlank()))
     }
-    if (problem != null) Notice(problem)
+    if (problem != null) ProblemNotice(problem, provider, ui, vm)
+}
+
+/** Says what is wrong, with the download when that is what's missing. */
+@Composable
+internal fun ProblemNotice(problem: Int, provider: AIProvider, ui: SettingsUiState, vm: SettingsViewModel) {
+    Notice(problem)
     if (problem == R.string.model_download) provider.localModelId?.let(ui.localModelStates::get)?.let { local ->
         LocalModelRow(local, { vm.downloadLocalModel(local.descriptor.id) }, { vm.deleteLocalModel(local.descriptor.id) })
     }
 }
 
+/** What the connection test shows. "Ready" means not tested yet, so it has no check mark. */
+internal sealed class ConnectionStatus(@StringRes val label: Int, val icon: ImageVector? = null) {
+    data object Ready : ConnectionStatus(R.string.model_ready)
+    data object Connected : ConnectionStatus(R.string.model_connected, Icons.Filled.CheckCircle)
+
+    /** [error] has the same words as any other failed AI request, never the provider's reply. */
+    class Failed(cause: Throwable) : ConnectionStatus(R.string.model_failed, Icons.Filled.Error) {
+        val error = cause as? AiError ?: AiError.Failure(AiErrorKind.GENERIC)
+    }
+}
+
+/**
+ * Wrap it in a `key` of the model, server and key, so it starts at "Ready" again when one changes.
+ * @param newKey a key that was typed but not saved yet.
+ */
 @Composable
-private fun ConnectionTest(slot: ModelSlot, choice: ModelChoice, endpoint: String, vm: SettingsViewModel) {
+internal fun ConnectionTest(
+    group: AiModelGroup, choice: ModelChoice, endpoint: String, newKey: String = "", vm: SettingsViewModel
+) {
     var confirm by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
-    var status by remember { mutableStateOf(R.string.model_ready) }
+    var status by remember { mutableStateOf<ConnectionStatus>(ConnectionStatus.Ready) }
     val scope = rememberCoroutineScope()
-    val failed = status == R.string.model_failed
-    FlowRow(
-        Modifier.fillMaxWidth().padding(start = SettingsTextInset, end = AppLayout.CardPadding, bottom = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        itemVerticalAlignment = Alignment.CenterVertically
-    ) {
-        AppStatusTag(
-            stringResource(status),
-            icon = if (failed) Icons.Filled.Error else Icons.Filled.CheckCircle,
-            color = if (failed) MaterialTheme.colorScheme.error else AppMeaning.Food
+    val shown = status
+    val place = Modifier.fillMaxWidth().padding(start = SettingsTextInset, end = AppLayout.CardPadding, bottom = 4.dp)
+    if (shown is ConnectionStatus.Failed) Column(place.padding(top = 8.dp)) {
+        AppStatusTag(stringResource(shown.label), icon = shown.icon, color = MaterialTheme.colorScheme.error)
+        Text(
+            shown.error.userMessage(LocalContext.current), Modifier.padding(top = 8.dp),
+            color = settingsGrey, fontSize = 15.sp, lineHeight = 20.sp
         )
-        if (busy) CircularProgressIndicator(Modifier.padding(12.dp).size(20.dp), color = AppColors.Calorie, strokeWidth = 2.dp)
-        else TextButton(onClick = { confirm = true }, contentPadding = PaddingValues(0.dp)) {
-            Text(stringResource(R.string.model_test), color = AppColors.Calorie, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        }
+        TestButton { confirm = true }
+    } else FlowRow(place, horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+        AppStatusTag(
+            stringResource(shown.label), icon = shown.icon,
+            color = if (shown == ConnectionStatus.Connected) AppMeaning.Food else settingsGrey
+        )
+        if (busy) CircularProgressIndicator(Modifier.padding(14.dp).size(20.dp), color = AppColors.Calorie, strokeWidth = 2.dp)
+        else TestButton { confirm = true }
     }
     if (confirm) GlassAlertDialog(
         onDismissRequest = { confirm = false },
@@ -365,18 +390,24 @@ private fun ConnectionTest(slot: ModelSlot, choice: ModelChoice, endpoint: Strin
             TextButton(onClick = {
                 confirm = false
                 busy = true
+                status = ConnectionStatus.Ready
                 scope.launch {
-                    try {
+                    status = try {
                         vm.container.foodAnalysis.testConnection(choice.provider, choice.model, endpoint,
-                            vm.container.keyStore.apiKey(choice.provider), slot.photo)
-                        status = R.string.model_connected
+                            newKey.ifEmpty { vm.container.keyStore.apiKey(choice.provider) }, group == AiModelGroup.PHOTOS)
+                        ConnectionStatus.Connected
                     } catch (e: CancellationException) { throw e }
-                    catch (_: Exception) { status = R.string.model_failed }
+                    catch (e: Exception) { ConnectionStatus.Failed(e) }
                     finally { busy = false }
                 }
             }) { Text(stringResource(R.string.model_test)) }
         }
     )
+}
+
+@Composable
+private fun TestButton(onClick: () -> Unit) = TextButton(onClick, contentPadding = PaddingValues(0.dp)) {
+    Text(stringResource(R.string.model_test), color = AppColors.Calorie, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
 }
 
 @Composable

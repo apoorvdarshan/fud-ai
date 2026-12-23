@@ -1,0 +1,7 @@
+{
+  "options": [
+    { "provider": "Google Gemini", "model": "gemini-3.5-flash-lite", "keyURL": "https://aistudio.google.com/apikey" },
+    { "provider": "Groq", "model": "qwen/qwen3.8-27b", "keyURL": "https://console.groq.com/keys" },
+    { "provider": "OpenRouter", "model": "openrouter/free", "keyURL": "https://openrouter.ai/keys" }
+  ]
+}

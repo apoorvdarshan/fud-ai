@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Aggiunge un timer del digiuno a Home e al menu +. Durante un digiuno non si può registrare cibo. Disattivandolo il digiuno in corso termina e quelli passati restano.</string>
     <string name="settings_help_notifications">L’interruttore principale dei promemoria. Attivalo, poi scegli qui sotto quelli che vuoi.</string>
     <string name="settings_help_water_reminder">Ti ricorda di bere acqua una volta al giorno, oppure ogni poche ore tra gli orari che scegli.</string>
-    <string name="settings_help_photo_models">Il modello IA che legge le foto dei pasti e le etichette nutrizionali. Quello di riserva si usa quando il principale non funziona.</string>
-    <string name="settings_help_text_models">Il modello IA per i pasti scritti, Coach, le trascrizioni vocali e gli obiettivi adattivi. Quello di riserva si usa quando il principale non funziona.</string>
+    <string name="settings_help_photo_models">Il modello IA che legge le foto dei pasti e le etichette nutrizionali. Se non funziona o raggiunge il limite, vengono provate in ordine le tue riserve.</string>
+    <string name="settings_help_text_models">Il modello IA per i pasti scritti, Coach, le trascrizioni vocali e gli obiettivi adattivi. Usa gli stessi modelli delle foto o scegline altri.</string>
     <string name="settings_help_request_timeout">Quanto attendere Ollama o il tuo server prima di rinunciare, da 30 a 600 secondi. Aumentalo se un server lento fallisce spesso.</string>
     <string name="settings_help_gemini_timeout">Quanto attendere Gemini quando usi la tua chiave. Aumentalo se le foto grandi falliscono spesso.</string>
     <string name="settings_help_max_tokens">La risposta più lunga che l’IA può scrivere. Aumentala se le risposte vengono tagliate. Con la tua chiave, risposte più lunghe possono costare di più.</string>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Zelfde als Foto’s en afbeeldingen</string>
+    <string name="model_backup_number">Reserve %1$d</string>
+    <string name="model_add_backup">Reserve toevoegen</string>
+    <string name="model_remove_backup">Reserve verwijderen</string>
+    <string name="model_choose">Kiezen</string>
+    <string name="model_order_note">Worden van boven naar beneden geprobeerd als de vorige uitvalt of de limiet bereikt.</string>
+    <string name="model_repeated">Staat hierboven al, dus wordt overgeslagen</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Gratis opties</string>
+    <string name="free_options_gemini">Een veel hogere gratis daglimiet dan Gemini Flash. Het beste om mee te beginnen.</string>
+    <string name="free_options_groq">De limiet staat los van die van Gemini, dus een goede reserve. Tot 3 foto’s per scan.</string>
+    <string name="free_options_openrouter">Een kleine gratis daglimiet. Een goede laatste reserve.</string>
+    <string name="free_options_use">Dit model gebruiken</string>
+    <string name="free_options_use_primary">Als primair gebruiken</string>
+    <string name="free_options_use_backup">Als reserve toevoegen</string>
+    <string name="free_options_order">Elk model heeft een eigen limiet, dus met een paar op volgorde doe je langer met gratis scans.</string>
+    <string name="free_options_limits">Limieten veranderen. Bekijk de huidige bij de provider.</string>
+    <string name="free_options_google">Bij het gratis niveau kan Google wat je verstuurt gebruiken om zijn producten te verbeteren.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">%1$s proberen…</string>
+    <string name="ai_error_all_failed">%1$s en alle reserves zijn mislukt. %2$s</string>
+    <string name="ai_limit_add_backup">Reserve toevoegen</string>
+    <string name="ai_limit_hosted">Laat de AI aan Fud AI over</string>
+    <string name="ai_limit_meal_kept">Je maaltijd staat er nog</string>
+</resources>

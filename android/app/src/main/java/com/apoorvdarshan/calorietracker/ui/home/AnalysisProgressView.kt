@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.ai.AnalysisProgressState
+import com.apoorvdarshan.calorietracker.services.ai.AnalysisStage
 import com.apoorvdarshan.calorietracker.services.ai.analysisClockMillis
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.delay
@@ -70,6 +71,15 @@ fun AnalysisProgressView(
             // second and would spam the screen reader.
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
         )
+        val model = progress.model
+        if (progress.stage == AnalysisStage.FALLBACK && model != null) {
+            Text(
+                text = model,
+                fontSize = 13.sp,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
+            )
+        }
         Text(
             text = stringResource(R.string.analysis_elapsed_seconds, elapsedSeconds.toInt()),
             fontSize = 14.sp,
@@ -98,8 +108,8 @@ fun AnalysisProgressView(
 @Composable
 internal fun stageLabel(progress: AnalysisProgressState): String {
     val labelRes = analysisStageLabelRes(progress)
-    return if (labelRes == R.string.analysis_stage_fallback_attempt) {
-        stringResource(labelRes, progress.attempt)
+    return if (labelRes == R.string.analysis_stage_trying) {
+        stringResource(labelRes, progress.provider?.let { stringResource(it.displayNameRes) }.orEmpty())
     } else {
         stringResource(labelRes)
     }

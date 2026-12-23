@@ -248,7 +248,7 @@ struct ProfileView: View {
     /// The voice assistant opens a Settings section (or the Settings list).
     private func applyAssistantSettingsRequest() {
         guard let request = assistantNavigator.takeSettingsRequest() else { return }
-        searchTarget = .top
+        searchTarget = assistantNavigator.settingsTarget
         settingsPath = request.map { [$0] } ?? []
     }
 

@@ -1,0 +1,161 @@
+{
+  "plans": [
+    {
+      "name": "from top to bottom",
+      "primary": ["gemini", "flash-lite", "g"],
+      "backups": [["gemini", "flash", "g"], ["groq", "qwen", "q"], ["openrouter", "free", "o"]],
+      "photos": 0, "tries": [0, 1, 2, 3], "skipped": [null, null, null]
+    },
+    { "name": "no backup", "primary": ["gemini", "flash-lite", "g"], "backups": [], "photos": 0, "tries": [0], "skipped": [] },
+    {
+      "name": "no key, and a model that isn't on this phone",
+      "primary": ["gemini", "flash-lite", "g"],
+      "backups": [["groq", "qwen", "q"], ["gemma", "e2b", ""], ["openrouter", "free", "o"]],
+      "noKey": ["groq"], "notHere": ["gemma"],
+      "photos": 0, "tries": [0, 3], "skipped": ["noKey", "notOnThisPhone", null]
+    },
+    {
+      "name": "a primary without a key still counts as tried",
+      "primary": ["gemini", "flash-lite", "g"], "backups": [["groq", "qwen", "q"]],
+      "noKey": ["gemini"], "photos": 0, "tries": [0, 1], "skipped": [null]
+    },
+    {
+      "name": "the same as the primary, and the same twice",
+      "primary": ["gemini", "flash-lite", "g/"],
+      "backups": [["gemini", "flash-lite", "g"], ["groq", "qwen", "q"], ["groq", "qwen", "q/"]],
+      "photos": 0, "tries": [0, 2], "skipped": ["sameAsPrimary", null, "repeated"]
+    },
+    {
+      "name": "one model on three servers",
+      "primary": ["custom", "llama", "http://a/v1"],
+      "backups": [["custom", "llama", "http://b/v1"], ["custom", "llama", "http://c/v1"], ["custom", "llama", ""]],
+      "photos": 0, "tries": [0, 1, 2], "skipped": [null, null, "noServer"]
+    },
+    {
+      "name": "too many photos for one of the backups",
+      "primary": ["gemini", "flash-lite", "g"],
+      "backups": [["groq", "qwen", "q"], ["gemini", "flash", "g"]],
+      "limits": { "groq": 3 }, "photos": 4, "tries": [0, 2], "skipped": ["tooManyPhotos", null]
+    },
+    {
+      "name": "exactly as many photos as it takes",
+      "primary": ["gemini", "flash-lite", "g"], "backups": [["groq", "qwen", "q"]],
+      "limits": { "groq": 3 }, "photos": 3, "tries": [0, 1], "skipped": [null]
+    },
+    {
+      "name": "too many photos for the primary",
+      "primary": ["groq", "qwen", "q"], "backups": [["small", "s", "s"], ["gemini", "flash", "g"]],
+      "limits": { "groq": 3, "small": 5 }, "photos": 6, "tries": [2], "skipped": ["tooManyPhotos", null]
+    },
+    {
+      "name": "too many photos for all of them",
+      "primary": ["groq", "qwen", "q"], "backups": [["groq", "other", "q"]],
+      "limits": { "groq": 3 }, "photos": 4, "tries": [], "skipped": ["tooManyPhotos"]
+    },
+    {
+      "name": "a provider from a newer version",
+      "primary": ["gemini", "flash-lite", "g"], "backups": [["future", "x", "f"], ["groq", "qwen", "q"]],
+      "unknown": ["future"], "photos": 0, "tries": [0, 2], "skipped": ["unknownProvider", null]
+    }
+  ],
+  "photoLimits": [
+    { "primary": null, "backups": [], "limit": 10 },
+    { "primary": 3, "backups": [], "limit": 3 },
+    { "primary": null, "backups": [3], "limit": 3 },
+    { "primary": 5, "backups": [3], "limit": 3 },
+    { "primary": 3, "backups": [null], "limit": 3 },
+    { "primary": null, "backups": [null, 3], "limit": 10 },
+    { "primary": null, "backups": [3, 5], "limit": 5 },
+    { "primary": 5, "backups": [3, null], "limit": 5 }
+  ],
+  "retries": [
+    { "status": 429, "attempt": 0, "moreLeft": true, "waits": [1000, 2000, 4000], "wait": null },
+    { "status": 503, "attempt": 0, "moreLeft": true, "waits": [1000, 2000, 4000], "wait": 1000 },
+    { "status": 503, "attempt": 1, "moreLeft": true, "waits": [1000, 2000, 4000], "wait": null },
+    { "status": 529, "attempt": 0, "moreLeft": true, "waits": [1500], "wait": 1000 },
+    { "status": 529, "attempt": 1, "moreLeft": true, "waits": [1500], "wait": null },
+    { "status": 500, "attempt": 0, "moreLeft": true, "waits": [1000, 2000, 4000], "wait": null },
+    { "status": 429, "attempt": 0, "moreLeft": false, "waits": [1000, 2000, 4000], "wait": 1000 },
+    { "status": 429, "attempt": 2, "moreLeft": false, "waits": [1000, 2000, 4000], "wait": 4000 },
+    { "status": 429, "attempt": 3, "moreLeft": false, "waits": [1000, 2000, 4000], "wait": null },
+    { "status": 503, "attempt": 0, "moreLeft": false, "waits": [1500], "wait": 1500 },
+    { "status": 503, "attempt": 1, "moreLeft": false, "waits": [1500], "wait": null },
+    { "status": 401, "attempt": 0, "moreLeft": false, "waits": [1000, 2000, 4000], "wait": null }
+  ],
+  "runs": [
+    { "name": "the primary answers", "answers": ["good", "good"], "tried": 1, "result": "good" },
+    { "name": "two limits, then an answer", "answers": ["failure", "failure", "good", "good"], "tried": 3, "result": "good" },
+    { "name": "bad answers from the primary and the first backup", "answers": ["bad", "bad", "good"], "tried": 3, "result": "good" },
+    { "name": "all answers bad", "answers": ["bad", "bad", "bad"], "tried": 3, "result": "failed" },
+    { "name": "all fail", "answers": ["failure", "bad", "failure"], "tried": 3, "result": "failed" },
+    { "name": "no backup", "answers": ["failure"], "tried": 1, "result": "failed" },
+    { "name": "cancelled at the primary", "answers": ["cancel", "good"], "tried": 1, "result": "cancelled" },
+    { "name": "cancelled at a backup", "answers": ["failure", "cancel", "good"], "tried": 2, "result": "cancelled" },
+    { "name": "a photo that can't be read", "answers": ["photo", "good"], "tried": 1, "result": "photo" }
+  ],
+  "reasons": [
+    { "onPhone": false, "vague": [false], "shown": 0 },
+    { "onPhone": false, "vague": [false, true], "shown": 1 },
+    { "onPhone": true, "vague": [false, false], "shown": 0 },
+    { "onPhone": false, "vague": [false, false, true], "shown": 1 },
+    { "onPhone": false, "vague": [false, true, true, true], "shown": 0 },
+    { "onPhone": false, "vague": [true, true, true], "shown": 2 },
+    { "onPhone": true, "vague": [true, false, false], "shown": 0 }
+  ],
+  "moves": [
+    { "name": "on", "on": true, "provider": "groq", "model": "qwen", "server": null, "sharedServer": null, "list": [["groq", "qwen", ""]] },
+    { "name": "off", "on": false, "provider": "groq", "model": "qwen", "server": null, "sharedServer": null, "list": [] },
+    { "name": "never set", "on": false, "provider": null, "model": null, "server": null, "sharedServer": null, "list": [] },
+    { "name": "its own server", "on": true, "provider": "custom", "model": "llama", "server": "http://b/v1", "sharedServer": "http://a/v1", "list": [["custom", "llama", "http://b/v1"]] },
+    { "name": "a shared server from an old backup", "on": true, "provider": "custom", "model": "llama", "server": null, "sharedServer": "http://a/v1", "list": [["custom", "llama", "http://a/v1"]] },
+    { "name": "on without a provider was Gemini", "on": true, "provider": null, "model": null, "server": null, "sharedServer": null, "list": [["gemini", "", ""]] }
+  ],
+  "saved": [
+    { "name": "nothing saved yet", "text": null, "list": null },
+    { "name": "no backups", "text": "[]", "list": [] },
+    { "name": "not a list", "text": "{oops", "list": [] },
+    {
+      "name": "a newer provider, a broken row and an extra field",
+      "text": "[{\"provider\":\"Future AI\",\"model\":\"x\",\"server\":\"https://f\"},7,{\"model\":\"y\"},{\"provider\":\"Groq\",\"model\":\"qwen\",\"color\":\"red\"}]",
+      "list": [["Future AI", "x", "https://f"], ["Groq", "qwen", ""]]
+    }
+  ],
+  "cleaned": [
+    { "name": "every entry", "list": [["a", "old", ""], ["b", "old", ""], ["b", "new", ""]], "replace": { "old": "new" }, "remove": [], "result": [["a", "new", ""], ["b", "new", ""]] },
+    { "name": "a model deleted from the phone", "list": [["a", "x", ""], ["gemma", "e2b", ""], ["b", "y", ""]], "replace": {}, "remove": ["gemma"], "result": [["a", "x", ""], ["b", "y", ""]] },
+    { "name": "one model on two servers stays", "list": [["a", "x", "1"], ["a", "x", "2"]], "replace": {}, "remove": [], "result": [["a", "x", "1"], ["a", "x", "2"]] }
+  ],
+  "orders": [
+    { "list": ["a", "b", "c"], "unknown": [], "shown": ["c", "a", "b"], "result": ["c", "a", "b"] },
+    { "list": ["a", "future", "b"], "unknown": ["future"], "shown": ["b", "a"], "result": ["b", "future", "a"] },
+    { "list": ["a", "b", "future"], "unknown": ["future"], "shown": ["b"], "result": ["b", "future"] },
+    { "list": ["future"], "unknown": ["future"], "shown": ["a", "b"], "result": ["future", "a", "b"] }
+  ],
+  "texts": [
+    { "name": "a new install", "ownMain": false, "ownBackup": false, "savedList": false, "same": true },
+    { "name": "its own backup keeps its own setup", "ownMain": false, "ownBackup": true, "savedList": false, "same": false },
+    { "name": "its own main model", "ownMain": true, "ownBackup": false, "savedList": false, "same": false },
+    { "name": "its own main model and backup", "ownMain": true, "ownBackup": true, "savedList": false, "same": false },
+    { "name": "an own setup in the new version", "ownMain": true, "ownBackup": false, "savedList": true, "same": false },
+    { "name": "went back to the photo setup", "ownMain": false, "ownBackup": true, "savedList": true, "same": true }
+  ],
+  "limits": [
+    { "reason": "daily_quota", "hosted": false, "plan": false, "canBuy": true, "offers": ["backup", "plans"] },
+    { "reason": "quota", "hosted": false, "plan": false, "canBuy": true, "offers": ["backup", "plans"] },
+    { "reason": "rate_limit", "hosted": false, "plan": false, "canBuy": true, "offers": ["backup", "plans"] },
+    { "reason": "daily_quota", "hosted": false, "plan": true, "canBuy": true, "offers": ["backup", "access"] },
+    { "reason": "daily_quota", "hosted": false, "plan": true, "canBuy": false, "offers": ["backup", "access"] },
+    { "reason": "daily_quota", "hosted": false, "plan": false, "canBuy": false, "offers": ["backup"] },
+    { "reason": "daily_quota", "hosted": true, "plan": true, "canBuy": true, "offers": [] },
+    { "reason": "rate_limit", "hosted": true, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "credits", "hosted": false, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "key_rejected", "hosted": false, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "no_key", "hosted": false, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "overloaded", "hosted": false, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "offline", "hosted": false, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "timeout", "hosted": false, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "model", "hosted": false, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "invalid_response", "hosted": false, "plan": false, "canBuy": true, "offers": [] },
+    { "reason": "generic", "hosted": false, "plan": false, "canBuy": true, "offers": [] }
+  ]
+}

@@ -4,6 +4,7 @@ import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.data.KeyStore
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
@@ -130,43 +131,21 @@ class ChatService(
             }
         }
 
-        val useSeparateTextProvider = imageBytes == null && prefs.separateTextProviderEnabled.first()
-        val provider = if (useSeparateTextProvider) {
-            prefs.selectedTextAIProvider.first()
-        } else {
-            prefs.selectedAIProvider.first()
-        }
-        val model = if (useSeparateTextProvider) {
-            provider.supportedTextModelOrDefault(prefs.selectedTextAIModel.first())
-        } else {
-            provider.supportedModelOrDefault(prefs.selectedAIModel.first())
-        }
-        val baseUrl = prefs.customBaseUrl(provider).first()?.takeIf { it.isNotEmpty() } ?: provider.baseUrl
-        val apiKey = keyStore.apiKey(provider)
         val maxTokens = prefs.maxResponseTokens.first()
         val requestTimeoutSeconds = prefs.aiRequestTimeoutSeconds.first()
-
-        return try {
-            proposals?.reset()
-            runProvider(
-                provider, model, baseUrl, apiKey, systemPrompt, history, newUserMessage,
-                tools, imageBytes, maxTokens, requestTimeoutSeconds, toolFreeSystemPrompt
-            )
-        } catch (primaryError: Throwable) {
-            if (primaryError is kotlinx.coroutines.CancellationException) throw primaryError
-            val fallback = currentFallbackConfig(
-                hasImage = imageBytes != null,
-                primary = provider,
-                primaryModel = model,
-                primaryBaseUrl = baseUrl
-            ) ?: throw primaryError
-            // The fallback answers from scratch, so cards from the failed attempt are dropped.
-            proposals?.reset()
-            runProvider(
-                fallback.provider, fallback.model, fallback.baseUrl, fallback.apiKey,
-                systemPrompt, history, newUserMessage, tools, imageBytes, maxTokens,
-                requestTimeoutSeconds, toolFreeSystemPrompt
-            )
+        val models = prefs.aiModelSettings.first()
+            .requestModels(if (imageBytes == null) 0 else 1, keyStore::apiKey, prefs::runsHere)
+        try {
+            return AiBackupPlan.run(models) { _, config ->
+                // Each backup answers from scratch, so cards from a failed attempt are dropped.
+                proposals?.reset()
+                runProvider(
+                    config.provider, config.model, config.baseUrl, config.apiKey, systemPrompt, history,
+                    newUserMessage, tools, imageBytes, maxTokens, requestTimeoutSeconds, toolFreeSystemPrompt
+                )
+            }
+        } catch (failed: AiBackupPlan.AllFailed) {
+            throw AiError.afterAllForCoach(failed.errors, models.map { it.provider })
         }
     }
 
@@ -237,40 +216,6 @@ class ChatService(
             AIProvider.ApiFormat.LOCAL -> error("Local inference must be dispatched before network setup.")
         }
     }
-
-    private suspend fun currentFallbackConfig(
-        hasImage: Boolean,
-        primary: AIProvider,
-        primaryModel: String,
-        primaryBaseUrl: String
-    ): ChatFallbackConfig? {
-        prefs.migrateFallbackBaseUrls()
-        val enabled = if (hasImage) prefs.fallbackEnabled.first() else prefs.textFallbackEnabled.first()
-        if (!enabled) return null
-        val provider = if (hasImage) {
-            prefs.selectedFallbackProvider.first()
-        } else {
-            prefs.selectedTextFallbackProvider.first()
-        }
-        val model = if (hasImage) {
-            provider.supportedModelOrDefault(prefs.selectedFallbackModel.first())
-        } else {
-            provider.supportedTextModelOrDefault(prefs.selectedTextFallbackModel.first())
-        }
-        val baseUrl = prefs.fallbackCustomBaseUrl(provider).first()?.takeIf { it.isNotEmpty() } ?: provider.baseUrl
-        if (provider == primary && model == primaryModel && baseUrl == primaryBaseUrl) return null
-        val apiKey = keyStore.apiKey(provider)
-        if (provider.requiresApiKey && apiKey.isNullOrEmpty()) return null
-        if (provider.localModelId == null && baseUrl.isEmpty()) return null
-        return ChatFallbackConfig(provider, model, baseUrl, apiKey)
-    }
-
-    private data class ChatFallbackConfig(
-        val provider: AIProvider,
-        val model: String,
-        val baseUrl: String,
-        val apiKey: String?
-    )
 
     // MARK: - Slim system prompt
 

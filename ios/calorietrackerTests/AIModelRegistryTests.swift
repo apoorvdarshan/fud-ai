@@ -97,6 +97,10 @@ struct AIModelRegistryTests {
             defaults.set("MiniMaxAI/MiniMax-M2.7", forKey: "selectedTextFallbackAIModel")
             defaults.set(4, forKey: "aiModelRegistryMigrationVersion")
             defaults.set("preserved", forKey: "unrelatedUserData")
+            let custom = AIBackup(provider: AIProvider.customOpenAI.rawValue, model: migration.old, server: "http://a.local/v1")
+            AIProviderSettings.saveBackups(
+                [custom, AIBackup(provider: migration.provider.rawValue, model: migration.old)], for: .photos, in: defaults
+            )
 
             AIProviderSettings.migrateModelRegistryIfNeeded(defaults: defaults)
 
@@ -105,6 +109,8 @@ struct AIModelRegistryTests {
             #expect(defaults.string(forKey: "selectedTextAIModel") == "openai/gpt-oss-120b")
             #expect(defaults.string(forKey: "selectedTextFallbackAIModel") == "Qwen/Qwen3.5-9B")
             #expect(defaults.string(forKey: "unrelatedUserData") == "preserved")
+            #expect(AIProviderSettings.savedBackups(.photos, in: defaults)
+                == [custom, AIBackup(provider: migration.provider.rawValue, model: migration.new)])
 
             defaults.set(migration.old, forKey: "selectedAIModel")
             defaults.set(migration.old, forKey: "selectedFallbackAIModel")

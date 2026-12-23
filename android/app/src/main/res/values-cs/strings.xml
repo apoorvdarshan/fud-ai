@@ -737,7 +737,6 @@
     <string name="model_photos">Fotky a obrázky</string>
     <string name="model_text">Text a chat</string>
     <string name="model_backup">Záložní</string>
-    <string name="model_same">Stejný jako hlavní pro fotky</string>
     <string name="model_no_matches">Žádné odpovídající modely</string>
     <string name="model_keys">Klíče API</string>
     <string name="model_advanced">Pokročilá nastavení</string>
@@ -1748,7 +1747,6 @@
     <string name="analysis_stage_requesting">Čekám na poskytovatele AI…</string>
     <string name="analysis_stage_responding">Načítám odpověď…</string>
     <string name="analysis_stage_validating">Kontroluji nutriční hodnoty…</string>
-    <string name="analysis_stage_fallback_attempt">Zkouším záložní model (pokus %1$d)…</string>
     <string name="analysis_elapsed_seconds">Uplynulo %1$d s</string>
     <string name="delete_food_preview">Náhled</string>
     <string name="delete_food_scope">Smažou se jen záznamy jídla zobrazené v náhledu. Oblíbené, voda a ostatní záznamy zůstanou.</string>

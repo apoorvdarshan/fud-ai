@@ -10,9 +10,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.data.AiModelGroup
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.ModelChoice
-import com.apoorvdarshan.calorietracker.models.ModelSlot
 import com.apoorvdarshan.calorietracker.models.AddMenuConfig
 import com.apoorvdarshan.calorietracker.models.FoodLogMethod
 import com.apoorvdarshan.calorietracker.models.WorkoutDockAction
@@ -53,10 +53,6 @@ import java.time.LocalDate
 data class SettingsUiState(
     val selectedAI: AIProvider = AIProvider.GEMINI,
     val selectedModel: String = AIProvider.GEMINI.defaultModel,
-    val separateTextProviderEnabled: Boolean = false,
-    val selectedTextAI: AIProvider = AIProvider.GEMINI,
-    val selectedTextModel: String = AIProvider.GEMINI.defaultTextModel,
-    val textApiKeyMasked: String = "",
     val openRouterReasoningEffort: OpenRouterReasoningEffort = OpenRouterReasoningEffort.AUTO,
     val maxResponseTokens: Int = PreferencesStore.DEFAULT_MAX_RESPONSE_TOKENS,
     val aiRequestTimeoutSeconds: Int = AIProvider.DEFAULT_REQUEST_TIMEOUT_SECONDS,
@@ -118,14 +114,6 @@ data class SettingsUiState(
     /** Rest countdown after a logged set, in seconds; 0 = off. */
     val workoutRestTimerSeconds: Int = com.apoorvdarshan.calorietracker.models.WorkoutRestTimerSetting.DEFAULT_SECONDS,
     val userContext: String = "",
-    val fallbackEnabled: Boolean = false,
-    val fallbackProvider: AIProvider = AIProvider.GEMINI,
-    val fallbackModel: String = AIProvider.GEMINI.defaultModel,
-    val fallbackApiKeyMasked: String = "",
-    val textFallbackEnabled: Boolean = false,
-    val textFallbackProvider: AIProvider = AIProvider.GEMINI,
-    val textFallbackModel: String = AIProvider.GEMINI.defaultTextModel,
-    val textFallbackApiKeyMasked: String = "",
     val optionalNutrientGoals: OptionalNutrientGoals = OptionalNutrientGoals.Default,
     val aminoAcidEstimatesEnabled: Boolean = false,
     val quickActions: List<QuickAction> = QuickAction.Defaults,
@@ -254,9 +242,6 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             container.prefs.migrateMatchingSpeechProviderIfNeeded()
             val provider = container.prefs.selectedAIProvider.first()
             val model = provider.supportedModelOrDefault(container.prefs.selectedAIModel.first())
-            val separateTextEnabled = container.prefs.separateTextProviderEnabled.first()
-            val textProvider = container.prefs.selectedTextAIProvider.first()
-            val textModel = textProvider.supportedTextModelOrDefault(container.prefs.selectedTextAIModel.first())
             val speech = container.prefs.selectedSpeechProvider.first()
             val speechLanguage = container.prefs.selectedSpeechLanguage(speech).first()
             val speechFallbackEnabled = container.prefs.speechFallbackEnabled.first()
@@ -292,7 +277,6 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             val energyGoals = container.prefs.healthEnergyGoalsEnabled.first() && storedHealthConnect
             val adaptiveGoals = container.prefs.adaptiveGoalsEnabled.first()
             val masked = maskKey(container.keyStore.apiKey(provider))
-            val textMasked = maskKey(container.keyStore.apiKey(textProvider))
             val speechMasked = maskKey(container.keyStore.speechApiKey(speech))
             val speechFallbackMasked = maskKey(container.keyStore.speechApiKey(speechFallbackProvider))
             val appearance = container.prefs.appearanceMode.first()
@@ -302,14 +286,6 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             val userContext = container.prefs.userContext.first()
             val maxTokens = container.prefs.maxResponseTokens.first()
             val requestTimeoutSeconds = container.prefs.aiRequestTimeoutSeconds.first()
-            val fbEnabled = container.prefs.fallbackEnabled.first()
-            val fbProvider = container.prefs.selectedFallbackProvider.first()
-            val fbModel = fbProvider.supportedModelOrDefault(container.prefs.selectedFallbackModel.first())
-            val fbMasked = maskKey(container.keyStore.apiKey(fbProvider))
-            val textFbEnabled = container.prefs.textFallbackEnabled.first()
-            val textFbProvider = container.prefs.selectedTextFallbackProvider.first()
-            val textFbModel = textFbProvider.supportedTextModelOrDefault(container.prefs.selectedTextFallbackModel.first())
-            val textFbMasked = maskKey(container.keyStore.apiKey(textFbProvider))
             val optionalGoals = container.prefs.optionalNutrientGoals.first()
             val quickActions = listOf(
                 container.prefs.quickAction1.first(),
@@ -333,10 +309,6 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                 _ui.value = SettingsUiState(
                     selectedAI = provider,
                     selectedModel = model,
-                    separateTextProviderEnabled = separateTextEnabled,
-                    selectedTextAI = textProvider,
-                    selectedTextModel = textModel,
-                    textApiKeyMasked = textMasked,
                     maxResponseTokens = maxTokens,
                     openRouterReasoningEffort = openRouterReasoningEffort,
                     aiRequestTimeoutSeconds = requestTimeoutSeconds,
@@ -383,14 +355,6 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                     weekStartsOnMonday = weekMon,
                     mealSchedule = mealSchedule,
                     userContext = userContext,
-                    fallbackEnabled = fbEnabled,
-                    fallbackProvider = fbProvider,
-                    fallbackModel = fbModel,
-                    fallbackApiKeyMasked = fbMasked,
-                    textFallbackEnabled = textFbEnabled,
-                    textFallbackProvider = textFbProvider,
-                    textFallbackModel = textFbModel,
-                    textFallbackApiKeyMasked = textFbMasked,
                     optionalNutrientGoals = optionalGoals,
                     quickActions = quickActions,
                     addMenuConfig = AddMenuConfig.afterSettingsSnapshot(
@@ -485,19 +449,12 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             val provider = container.prefs.selectedAIProvider.first()
             val model = provider.supportedModelOrDefault(container.prefs.selectedAIModel.first())
             val maskedKey = maskKey(container.keyStore.apiKey(provider))
-            val textEnabled = container.prefs.separateTextProviderEnabled.first()
-            val textProvider = container.prefs.selectedTextAIProvider.first()
-            val textModel = textProvider.supportedTextModelOrDefault(container.prefs.selectedTextAIModel.first())
             val speechProvider = container.prefs.selectedSpeechProvider.first()
             val speechFallbackProvider = container.prefs.selectedSpeechFallbackProvider.first()
             _ui.value = _ui.value.copy(
                 selectedAI = provider,
                 selectedModel = model,
                 apiKeyMasked = maskedKey,
-                separateTextProviderEnabled = textEnabled,
-                selectedTextAI = textProvider,
-                selectedTextModel = textModel,
-                textApiKeyMasked = maskKey(container.keyStore.apiKey(textProvider)),
                 selectedSpeech = speechProvider,
                 selectedSpeechLanguage = container.prefs.selectedSpeechLanguage(speechProvider).first(),
                 speechApiKeyMasked = maskKey(container.keyStore.speechApiKey(speechProvider)),
@@ -582,35 +539,19 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         _ui.value = state.copy(
             providerKeyRevision = state.providerKeyRevision + 1,
             apiKeyMasked = maskKey(store.apiKey(state.selectedAI)),
-            textApiKeyMasked = maskKey(store.apiKey(state.selectedTextAI)),
-            fallbackApiKeyMasked = maskKey(store.apiKey(state.fallbackProvider)),
-            textFallbackApiKeyMasked = maskKey(store.apiKey(state.textFallbackProvider)),
             speechApiKeyMasked = maskKey(store.speechApiKey(state.selectedSpeech)),
             speechFallbackApiKeyMasked = maskKey(store.speechApiKey(state.speechFallbackProvider))
         )
     }
 
-    suspend fun saveModel(slot: ModelSlot, choice: ModelChoice?, endpoint: String, newKey: String) {
-        if (choice != null && newKey.isNotBlank()) saveProviderKey(choice.provider, newKey)
-        container.prefs.saveModelChoice(slot, choice, endpoint)
-        val state = _ui.value
-        val masked = choice?.let { maskKey(container.keyStore.apiKey(it.provider)) }
-        _ui.value = when (slot) {
-            ModelSlot.PHOTO -> state.copy(
-                selectedAI = requireNotNull(choice).provider, selectedModel = choice.model, apiKeyMasked = masked.orEmpty()
-            )
-            ModelSlot.TEXT -> state.copy(
-                separateTextProviderEnabled = choice != null, selectedTextAI = choice?.provider ?: state.selectedTextAI,
-                selectedTextModel = choice?.model ?: state.selectedTextModel, textApiKeyMasked = masked ?: state.textApiKeyMasked
-            )
-            ModelSlot.PHOTO_BACKUP -> state.copy(
-                fallbackEnabled = choice != null, fallbackProvider = choice?.provider ?: state.fallbackProvider,
-                fallbackModel = choice?.model ?: state.fallbackModel, fallbackApiKeyMasked = masked ?: state.fallbackApiKeyMasked
-            )
-            ModelSlot.TEXT_BACKUP -> state.copy(
-                textFallbackEnabled = choice != null, textFallbackProvider = choice?.provider ?: state.textFallbackProvider,
-                textFallbackModel = choice?.model ?: state.textFallbackModel,
-                textFallbackApiKeyMasked = masked ?: state.textFallbackApiKeyMasked
+    /** Saves a primary model. [newKey] is a key typed for a provider that had none. */
+    suspend fun savePrimaryModel(group: AiModelGroup, choice: ModelChoice, server: String, newKey: String) {
+        if (newKey.isNotBlank()) saveProviderKey(choice.provider, newKey)
+        container.prefs.savePrimaryModel(group, choice, server)
+        if (group == AiModelGroup.PHOTOS) {
+            _ui.value = _ui.value.copy(
+                selectedAI = choice.provider, selectedModel = choice.model,
+                apiKeyMasked = maskKey(container.keyStore.apiKey(choice.provider))
             )
         }
     }
@@ -809,48 +750,15 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
     }
 
     private suspend fun resetAISelectionsBeforeDelete(id: LocalModelId) {
-        var state = _ui.value
+        container.prefs.forgetLocalModel(id)
+        val state = _ui.value
         if (state.selectedAI.localModelId == id) {
-            container.prefs.setSelectedAIProvider(AIProvider.GEMINI)
-            container.prefs.setSelectedAIModel(AIProvider.GEMINI.defaultModel)
-            state = state.copy(
+            _ui.value = state.copy(
                 selectedAI = AIProvider.GEMINI,
                 selectedModel = AIProvider.GEMINI.defaultModel,
                 apiKeyMasked = maskKey(container.keyStore.apiKey(AIProvider.GEMINI))
             )
         }
-        if (state.selectedTextAI.localModelId == id) {
-            container.prefs.setSelectedTextAIProvider(AIProvider.GEMINI)
-            container.prefs.setSelectedTextAIModel(AIProvider.GEMINI.defaultTextModel)
-            state = state.copy(
-                selectedTextAI = AIProvider.GEMINI,
-                selectedTextModel = AIProvider.GEMINI.defaultTextModel,
-                textApiKeyMasked = maskKey(container.keyStore.apiKey(AIProvider.GEMINI))
-            )
-        }
-        if (state.fallbackProvider.localModelId == id) {
-            container.prefs.setFallbackEnabled(false)
-            container.prefs.setSelectedFallbackProvider(AIProvider.GEMINI)
-            container.prefs.setSelectedFallbackModel(AIProvider.GEMINI.defaultModel)
-            state = state.copy(
-                fallbackEnabled = false,
-                fallbackProvider = AIProvider.GEMINI,
-                fallbackModel = AIProvider.GEMINI.defaultModel,
-                fallbackApiKeyMasked = maskKey(container.keyStore.apiKey(AIProvider.GEMINI))
-            )
-        }
-        if (state.textFallbackProvider.localModelId == id) {
-            container.prefs.setTextFallbackEnabled(false)
-            container.prefs.setSelectedTextFallbackProvider(AIProvider.GEMINI)
-            container.prefs.setSelectedTextFallbackModel(AIProvider.GEMINI.defaultTextModel)
-            state = state.copy(
-                textFallbackEnabled = false,
-                textFallbackProvider = AIProvider.GEMINI,
-                textFallbackModel = AIProvider.GEMINI.defaultTextModel,
-                textFallbackApiKeyMasked = maskKey(container.keyStore.apiKey(AIProvider.GEMINI))
-            )
-        }
-        _ui.value = state
     }
 
     private suspend fun resetSpeechSelectionsBeforeDelete(id: LocalModelId) {

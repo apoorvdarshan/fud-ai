@@ -25,6 +25,12 @@ class ChatStore {
         save()
     }
 
+    /// Takes back a message that was never answered.
+    func remove(_ id: UUID) {
+        messages.removeAll { $0.id == id }
+        save()
+    }
+
     /// Replace the last assistant message. Useful for streaming responses or error-fix retries.
     func replaceLastAssistant(with content: String) {
         guard let idx = messages.lastIndex(where: { $0.role == .assistant }) else { return }

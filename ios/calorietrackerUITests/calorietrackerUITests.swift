@@ -872,7 +872,7 @@ final class calorietrackerUITests: XCTestCase {
         reveal(text, in: app)
         waitForValue("DeepSeek", in: text)
         waitForValue("deepseek-flash", in: app.buttons["settings.ai.text.model"])
-        waitForValue("None", in: app.buttons["settings.ai.photoBackup"])
+        XCTAssertFalse(app.buttons["settings.ai.photo.backup.1"].exists)
         let overview = XCTAttachment(screenshot: app.screenshot())
         overview.name = "AI Models"
         overview.lifetime = .keepAlways
@@ -883,22 +883,8 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertTrue(preset.waitForExistence(timeout: 5))
         preset.tap()
         waitForValue("gemini-3.8-flash", in: model)
-        let backup = app.buttons["settings.ai.photoBackup"]
-        backup.tap()
-        app.buttons["settings.ai.photoBackup.option.Google Gemini"].tap()
-        waitForValue("Google Gemini", in: backup)
-        let backupModel = app.buttons["settings.ai.photoBackup.model"]
-        XCTAssertTrue(backupModel.waitForExistence(timeout: 5))
-        XCTAssertNotEqual(backupModel.value as? String, model.value as? String)
-        XCTAssertFalse(app.sheets.firstMatch.exists)
-        backup.tap()
-        app.buttons["settings.ai.photoBackup.off"].tap()
-        waitForValue("None", in: backup)
         reveal(text, in: app)
         waitForValue("DeepSeek", in: text)
-        let textBackup = app.buttons["settings.ai.textBackup"]
-        reveal(textBackup, in: app)
-        waitForValue("None", in: textBackup)
         let downloads = app.buttons["On-Device Models"]
         reveal(downloads, in: app)
         downloads.tap()
@@ -914,6 +900,90 @@ final class calorietrackerUITests: XCTestCase {
 
     }
 
+    /// Several backups in order, and the text list that starts as a copy of the photo one.
+    @MainActor
+    func testBackupsAreAddedReorderedAndRemoved() {
+        let app = makeApp(defaults: ["-selectedAIProvider", "Google Gemini"])
+        app.launch()
+        openSettingsCategory("aiProviders", in: app)
+
+        func add(server: String) {
+            let button = app.buttons["settings.ai.photo.backup.add"]
+            reveal(button, in: app)
+            button.tap()
+            let provider = app.buttons["settings.ai.editor"]
+            XCTAssertTrue(provider.waitForExistence(timeout: 5))
+            provider.tap()
+            let ollama = app.buttons["settings.ai.editor.option.Ollama (Local)"]
+            XCTAssertTrue(ollama.waitForExistence(timeout: 5))
+            ollama.tap()
+            let field = app.textFields["settings.ai.editor.server"]
+            XCTAssertTrue(field.waitForExistence(timeout: 5))
+            // Far to the right, so the cursor is behind the address.
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            field.typeText(server)
+            app.buttons["settings.ai.editor.save"].tap()
+        }
+        let first = app.buttons["settings.ai.photo.backup.1"], second = app.buttons["settings.ai.photo.backup.2"]
+        add(server: "/a")
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        add(server: "/b")
+        XCTAssertTrue(second.waitForExistence(timeout: 5), "the same model on another server is another backup")
+
+        second.swipeLeft()
+        app.buttons["Delete"].tap()
+        XCTAssertTrue(second.waitForNonExistence(timeout: 5))
+
+        let same = app.switches["settings.ai.text.same"]
+        reveal(same, in: app)
+        same.switches.firstMatch.tap()
+        let copied = app.buttons["settings.ai.text.backup.1"]
+        reveal(copied, in: app)
+        copied.tap()
+        let remove = app.buttons["settings.ai.editor.remove"]
+        XCTAssertTrue(remove.waitForExistence(timeout: 5))
+        remove.tap()
+        XCTAssertTrue(copied.waitForNonExistence(timeout: 5))
+        reveal(first, in: app)
+    }
+
+    /// Nothing listens on this address, so the test fails at once with a reason.
+    @MainActor
+    func testAFailedConnectionTestSaysWhyAndStartsOverAfterAChange() {
+        let app = makeApp(defaults: [
+            "-selectedAIProvider", "Google Gemini",
+            "-customBaseURL_Ollama (Local)", "http://127.0.0.1:9/v1",
+        ])
+        app.launch()
+        openSettingsCategory("aiProviders", in: app)
+
+        let add = app.buttons["settings.ai.photo.backup.add"]
+        reveal(add, in: app)
+        add.tap()
+        let provider = app.buttons["settings.ai.editor"]
+        XCTAssertTrue(provider.waitForExistence(timeout: 5))
+        provider.tap()
+        let ollama = app.buttons["settings.ai.editor.option.Ollama (Local)"]
+        XCTAssertTrue(ollama.waitForExistence(timeout: 5))
+        ollama.tap()
+
+        XCTAssertTrue(app.staticTexts["Ready"].waitForExistence(timeout: 5))
+        app.buttons["Test Connection"].tap()
+        let confirm = app.alerts.buttons["Test Connection"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.staticTexts["Connection failed"].waitForExistence(timeout: 30))
+        let reason = app.staticTexts["settings.ai.test.reason"]
+        XCTAssertTrue(reason.label.hasPrefix("Could not connect to the AI provider."), reason.label)
+
+        let field = app.textFields["settings.ai.editor.server"]
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        field.typeText("/b")
+        XCTAssertTrue(app.staticTexts["Ready"].waitForExistence(timeout: 5))
+        XCTAssertFalse(reason.exists)
+        XCTAssertFalse(app.staticTexts["Connection failed"].exists)
+    }
+
     @MainActor
     func testAppleIntelligenceAppearsAsTextProvider() {
         let app = makeApp()
@@ -921,9 +991,13 @@ final class calorietrackerUITests: XCTestCase {
 
         openSettingsCategory("aiProviders", in: app)
 
+        let same = app.switches["settings.ai.text.same"]
+        reveal(same, in: app)
+        waitForValue("1", in: same)
+        same.switches.firstMatch.tap()
         let provider = app.buttons["settings.ai.text"]
         reveal(provider, in: app)
-        waitForValue("Same as photo primary", in: provider)
+        waitForValue("Google Gemini", in: provider)
         provider.tap()
         let appleIntelligence = app.buttons["settings.ai.text.option.Apple Intelligence (On-Device)"]
         XCTAssertTrue(appleIntelligence.waitForExistence(timeout: 5))

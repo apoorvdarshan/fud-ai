@@ -189,6 +189,15 @@ fun SettingsScreen(
             container.navigator.pendingSettingsSection.value = null
         }
     }
+    val pendingPage by container.navigator.pendingSettingsPage.collectAsState()
+    LaunchedEffect(pendingPage) {
+        pendingPage?.let { (category, target) ->
+            searchTarget = target
+            focus.clearFocus()
+            selectedCategory = category
+            container.navigator.pendingSettingsPage.value = null
+        }
+    }
     LaunchedEffect(selectedCategory) {
         container.navigator.settingsSection.value = selectedCategory?.voiceSection
     }

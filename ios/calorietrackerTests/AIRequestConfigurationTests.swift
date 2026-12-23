@@ -30,26 +30,22 @@ struct AIRequestConfigurationTests {
         #expect(AIProvider.defaultMealPhotoLimit == 10)
     }
 
-    @Test func mealPhotoLimitIncludesTheImageFallback() {
+    @Test func mealPhotoLimitIncludesTheBackups() {
         let originalMode = AIModeSettings.mode
         let originalProvider = AIProviderSettings.selectedProvider
         let originalModel = AIProviderSettings.selectedModel
-        let originalFallbackEnabled = AIProviderSettings.fallbackEnabled
-        let originalFallbackProvider = AIProviderSettings.selectedFallbackProvider
-        let originalFallbackModel = AIProviderSettings.selectedFallbackModel
+        let originalBackups = UserDefaults.standard.string(forKey: AIModelGroup.photos.backupsKey)
         defer {
             AIModeSettings.mode = originalMode
             AIProviderSettings.selectedProvider = originalProvider
             AIProviderSettings.selectedModel = originalModel
-            AIProviderSettings.fallbackEnabled = originalFallbackEnabled
-            AIProviderSettings.selectedFallbackProvider = originalFallbackProvider
-            AIProviderSettings.selectedFallbackModel = originalFallbackModel
+            UserDefaults.standard.set(originalBackups, forKey: AIModelGroup.photos.backupsKey)
         }
 
         // Other suites read shared defaults; force BYOK so a leaked hosted mode
         // cannot turn the capture limit into the hosted cap.
         AIModeSettings.mode = .byok
-        AIProviderSettings.fallbackEnabled = false
+        AIProviderSettings.saveBackups([], for: .photos)
         AIProviderSettings.selectedProvider = .groq
         AIProviderSettings.selectedModel = "qwen/qwen3.8-27b"
         #expect(AIProviderSettings.mealPhotoCaptureLimit == 3)
@@ -58,24 +54,25 @@ struct AIRequestConfigurationTests {
         AIProviderSettings.selectedModel = "gemini-3.5-flash-lite"
         #expect(AIProviderSettings.mealPhotoCaptureLimit == 10)
 
-        // The fallback rule itself is pure and always covered.
-        #expect(AIProviderSettings.mealPhotoLimit(primaryLimit: nil, fallbackLimit: nil) == 10)
-        #expect(AIProviderSettings.mealPhotoLimit(primaryLimit: nil, fallbackLimit: 3) == 3)
-        #expect(AIProviderSettings.mealPhotoLimit(primaryLimit: 5, fallbackLimit: 3) == 3)
-
-        // Groq as the image fallback caps the selection too. Its key lives in the
-        // Keychain; when the host cannot store one the wiring below has nothing to
-        // observe, so run it only when the write actually lands.
+        // Groq as a backup caps the selection too. Its key lives in the Keychain; when the
+        // host cannot store one the wiring below has nothing to observe, so run it only when
+        // the write actually lands.
         let originalGroqKey = AIProviderSettings.apiKey(for: .groq)
         defer { AIProviderSettings.setAPIKey(originalGroqKey, for: .groq) }
         AIProviderSettings.setAPIKey("test-key", for: .groq)
         if AIProviderSettings.apiKey(for: .groq) != nil {
-            AIProviderSettings.fallbackEnabled = true
-            AIProviderSettings.selectedFallbackProvider = .groq
-            AIProviderSettings.selectedFallbackModel = "qwen/qwen3.8-27b"
+            let groq = AIBackup(provider: AIProvider.groq.rawValue, model: "qwen/qwen3.8-27b")
+            let ollama = AIBackup(provider: AIProvider.ollama.rawValue, model: "qwen3-vl")
+            AIProviderSettings.saveBackups([groq], for: .photos)
             #expect(AIProviderSettings.mealPhotoCaptureLimit == 3)
 
-            // Without the key the fallback can't serve requests, so the cap lifts.
+            // Another backup that takes more lifts the cap for everyone.
+            AIProviderSettings.saveBackups([groq, ollama], for: .photos)
+            #expect(AIProviderSettings.mealPhotoCaptureLimit == 10)
+            #expect(AIProviderSettings.requestModels(photos: 4).map(\.provider) == [.gemini, .ollama])
+
+            // Without the key the backup can't serve requests, so the cap lifts.
+            AIProviderSettings.saveBackups([groq], for: .photos)
             AIProviderSettings.setAPIKey(nil, for: .groq)
             #expect(AIProviderSettings.mealPhotoCaptureLimit == 10)
         }
@@ -97,15 +94,15 @@ struct AIRequestConfigurationTests {
         let originalMode = AIModeSettings.mode
         let originalProvider = AIProviderSettings.selectedProvider
         let originalModel = AIProviderSettings.selectedModel
-        let originalFallbackEnabled = AIProviderSettings.fallbackEnabled
+        let originalBackups = UserDefaults.standard.string(forKey: AIModelGroup.photos.backupsKey)
         defer {
             AIModeSettings.mode = originalMode
             AIProviderSettings.selectedProvider = originalProvider
             AIProviderSettings.selectedModel = originalModel
-            AIProviderSettings.fallbackEnabled = originalFallbackEnabled
+            UserDefaults.standard.set(originalBackups, forKey: AIModelGroup.photos.backupsKey)
         }
 
-        AIProviderSettings.fallbackEnabled = false
+        AIProviderSettings.saveBackups([], for: .photos)
         AIProviderSettings.selectedProvider = .gemini
         AIProviderSettings.selectedModel = "gemini-3.5-flash-lite"
         AIModeSettings.mode = .byok
@@ -119,7 +116,7 @@ struct AIRequestConfigurationTests {
 
     /// A hosted set over the limit (a restored draft, say) waits in the review until photos
     /// are removed, rather than being cleared and failing; with the user's own key an
-    /// over-limit set can still reach an image fallback without a limit (#801, #712).
+    /// over-limit set can still reach a backup without a limit (#801, #712).
     @Test func reviewHoldsBackOnlyHostedSetsOverTheLimit() {
         let hosted = HostedAIConstants.freeScanMaxImages
         #expect(AIProviderSettings.canAnalyzeMealPhotos(count: 1, limit: hosted, limitIsHosted: true))
@@ -292,43 +289,6 @@ struct AIRequestConfigurationTests {
         #expect(vision.provider == .openai)
     }
 
-    @Test func imageAndTextFallbacksResolveIndependently() {
-        let originalImageEnabled = AIProviderSettings.fallbackEnabled
-        let originalImageProvider = AIProviderSettings.selectedFallbackProvider
-        let originalImageModel = AIProviderSettings.selectedFallbackModel
-        let originalTextEnabled = AIProviderSettings.textFallbackEnabled
-        let originalTextProvider = AIProviderSettings.selectedTextFallbackProvider
-        let originalTextModel = AIProviderSettings.selectedTextFallbackModel
-        defer {
-            AIProviderSettings.fallbackEnabled = originalImageEnabled
-            AIProviderSettings.selectedFallbackProvider = originalImageProvider
-            AIProviderSettings.selectedFallbackModel = originalImageModel
-            AIProviderSettings.textFallbackEnabled = originalTextEnabled
-            AIProviderSettings.selectedTextFallbackProvider = originalTextProvider
-            AIProviderSettings.selectedTextFallbackModel = originalTextModel
-        }
-
-        AIProviderSettings.fallbackEnabled = true
-        AIProviderSettings.selectedFallbackProvider = .ollama
-        AIProviderSettings.selectedFallbackModel = "qwen3-vl"
-        AIProviderSettings.textFallbackEnabled = true
-        AIProviderSettings.selectedTextFallbackProvider = .appleIntelligence
-        AIProviderSettings.selectedTextFallbackModel = "System Language Model"
-
-        let image = AIProviderSettings.currentImageFallbackConfig(
-            excludingPrimary: .openai,
-            model: "gpt-5.4-mini"
-        )
-        let text = AIProviderSettings.currentTextFallbackConfig(
-            excludingPrimary: .openai,
-            model: "gpt-5.4-mini"
-        )
-        #expect(image?.provider == .ollama)
-        #expect(image?.model == "qwen3-vl")
-        #expect(text?.provider == .appleIntelligence)
-        #expect(text?.model == "System Language Model")
-    }
-
     @Test func settingsHelpIsTranslatedInEveryLanguage() throws {
         let missing = "\u{0}missing"
         // English is the key, so a text without translations would come back unchanged.
@@ -440,77 +400,6 @@ struct AIRequestConfigurationTests {
         #expect(hosted(needsPlan: true, own: false), "with none, the request goes to hosted and the plans are offered")
         #expect(!hosted(isHosted: false, needsPlan: false, own: true))
         #expect(!hosted(local: true, needsPlan: false, own: true), "on-device models never leave the phone")
-    }
-
-    @Test func fallbackBaseURLIsStoredSeparatelyFromPrimary() {
-        let provider = AIProvider.ollama
-        let defaults = UserDefaults.standard
-        let originalShared = AIProviderSettings.customBaseURL(for: provider)
-        let originalFallback = AIProviderSettings.fallbackCustomBaseURL(for: provider)
-        let originalEnabled = AIProviderSettings.fallbackEnabled
-        let originalFallbackProvider = defaults.string(forKey: "selectedFallbackAIProvider")
-        let originalFallbackModel = defaults.string(forKey: "selectedFallbackAIModel")
-        defer {
-            AIProviderSettings.setCustomBaseURL(originalShared, for: provider)
-            AIProviderSettings.setFallbackCustomBaseURL(originalFallback, for: provider)
-            AIProviderSettings.fallbackEnabled = originalEnabled
-            if let originalFallbackProvider {
-                defaults.set(originalFallbackProvider, forKey: "selectedFallbackAIProvider")
-            } else {
-                defaults.removeObject(forKey: "selectedFallbackAIProvider")
-            }
-            if let originalFallbackModel {
-                defaults.set(originalFallbackModel, forKey: "selectedFallbackAIModel")
-            } else {
-                defaults.removeObject(forKey: "selectedFallbackAIModel")
-            }
-        }
-
-        AIProviderSettings.setCustomBaseURL("http://primary.local:8080/v1", for: provider)
-        AIProviderSettings.setFallbackCustomBaseURL("http://fallback.local:9090/v1", for: provider)
-        #expect(AIProviderSettings.customBaseURL(for: provider) == "http://primary.local:8080/v1")
-        #expect(AIProviderSettings.fallbackCustomBaseURL(for: provider) == "http://fallback.local:9090/v1")
-
-        // The resolved fallback config must use the fallback-scoped URL, not the primary's.
-        AIProviderSettings.fallbackEnabled = true
-        AIProviderSettings.selectedFallbackProvider = provider
-        AIProviderSettings.selectedFallbackModel = "llava"
-        let config = AIProviderSettings.currentImageFallbackConfig(
-            excludingPrimary: .gemini,
-            model: AIProviderSettings.selectedModel
-        )
-        #expect(config?.baseURL == "http://fallback.local:9090/v1")
-    }
-
-    @Test func fallbackBaseURLMigrationSeedsSharedValueExactlyOnce() {
-        let provider = AIProvider.customOpenAI
-        let defaults = UserDefaults.standard
-        let markerKey = "fallbackBaseURLMigrationVersion"
-        let originalShared = AIProviderSettings.customBaseURL(for: provider)
-        let originalFallback = AIProviderSettings.fallbackCustomBaseURL(for: provider)
-        let originalMarker = defaults.object(forKey: markerKey)
-        defer {
-            AIProviderSettings.setCustomBaseURL(originalShared, for: provider)
-            AIProviderSettings.setFallbackCustomBaseURL(originalFallback, for: provider)
-            if let originalMarker {
-                defaults.set(originalMarker, forKey: markerKey)
-            } else {
-                defaults.removeObject(forKey: markerKey)
-            }
-        }
-
-        defaults.removeObject(forKey: markerKey)
-        AIProviderSettings.setFallbackCustomBaseURL(nil, for: provider)
-        AIProviderSettings.setCustomBaseURL("http://shared.local:1234/v1", for: provider)
-
-        AIProviderSettings.migrateFallbackBaseURLsIfNeeded()
-        #expect(AIProviderSettings.fallbackCustomBaseURL(for: provider) == "http://shared.local:1234/v1")
-
-        // A deliberate clear after migration must survive the next launch: the marker
-        // prevents the shared value from being re-seeded.
-        AIProviderSettings.setFallbackCustomBaseURL(nil, for: provider)
-        AIProviderSettings.migrateFallbackBaseURLsIfNeeded()
-        #expect(AIProviderSettings.fallbackCustomBaseURL(for: provider) == nil)
     }
 
     @Test func foodPhotosAreDownscaledWithoutUpscaling() throws {

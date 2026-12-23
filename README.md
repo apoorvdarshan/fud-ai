@@ -65,7 +65,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 
 ### Intelligence
 - **AI Coach tab** — multi-turn chat with memory. Coach can look up your weight, body fat, measurements, nutrients against your goals, water, steps, workouts (from the app or a watch), logged fasts, saved and planned foods, diet quality and health age, then answer questions like "what's my expected weight in 30 days?", "am I getting enough fiber?" or "how did my training go this week?". It also knows where everything is in the app, so you can ask how to do something. It never treats a missing meal log as proof that you fasted. Camera/photo attachments work on both platforms. Memory persists across launches; Reset starts a fresh conversation. Long-press any reply to copy.
-- **AI Access** — free Bring Your Own Key: pick provider, model, fallback, custom instructions, and speech language directly on device. (The optional Fud AI Premium proxy from earlier iOS versions has been discontinued.)
+- **AI Access** — free Bring Your Own Key: pick provider, model, custom instructions, and speech language directly on device. Add as many backup models as you like; when one fails or hits its limit, the next one answers. Text and chat use the same models as photos, or their own. (The optional Fud AI Premium proxy from earlier iOS versions has been discontinued.)
 - **Apple Intelligence fallback** — on supported iPhones, food-description analysis for text, voice-transcribed, and Siri food logs can use Apple Intelligence on-device as the final fallback after BYOK provider/fallback attempts fail.
 - **AI optional nutrient goals** — estimate detailed nutrient goals from profile data without changing calorie/protein/carbs/fat formulas.
 - **Goal-aware prompt chips** — suggested questions change based on whether your goal is Lose / Gain / Maintain
@@ -169,7 +169,7 @@ Photo(s) / Text / Voice
         ▼
   BYOK provider API
         │
-        ├── BYOK provider fallback if configured
+        ├── BYOK backup models, in your order, if configured
         └── iOS Apple Intelligence final fallback for text / voice transcript / Siri food descriptions
         │
         ▼
@@ -248,7 +248,7 @@ Nine screens from the restored iOS interface, from Home and Live Voice to Coach,
       <br><br>
       <b>08 · AI Providers · Your Keys</b>
       <br>
-      <sub>Pick any of 18 LLM providers with your own key, or download Gemma 4 to run on device, with separate text and fallback providers.</sub>
+      <sub>Pick any of 18 LLM providers with your own key, or download Gemma 4 to run on device, with any number of backups and separate models for text.</sub>
     </td>
     <td align="center" width="33%">
       <img src="web/assets/screenshots/voice-settings.webp" width="230" alt="Voice Assistant settings with the Classic Orb and optional mascots">

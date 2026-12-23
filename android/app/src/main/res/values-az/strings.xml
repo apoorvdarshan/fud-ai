@@ -728,7 +728,6 @@
     <string name="model_photos">Fotolar və şəkillər</string>
     <string name="model_text">Mətn və söhbət</string>
     <string name="model_backup">Ehtiyat</string>
-    <string name="model_same">Fotolar üçün əsas modellə eyni</string>
     <string name="model_no_matches">Uyğun model yoxdur</string>
     <string name="model_keys">API açarları</string>
     <string name="model_advanced">Əlavə parametrlər</string>
@@ -1650,7 +1649,6 @@
     <string name="analysis_stage_requesting">AI təminatçısı gözlənilir…</string>
     <string name="analysis_stage_responding">Cavab oxunur…</string>
     <string name="analysis_stage_validating">Qida dəyərləri yoxlanılır…</string>
-    <string name="analysis_stage_fallback_attempt">Ehtiyat model sınanır (cəhd: %1$d)…</string>
     <string name="analysis_elapsed_seconds">%1$d san keçib</string>
     <string name="coach_analyze_image_default">Bu şəkli təhlil et.</string>
     <string name="delete_food_preview">Önbaxış</string>

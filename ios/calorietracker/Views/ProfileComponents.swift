@@ -54,7 +54,8 @@ extension View {
             .listSectionSpacing(AppLayout.cardSpacing)
             .contentMargins(.top, 12, for: .scrollContent)
             .scrollContentBackground(.hidden)
-            .background(AppColors.appBackground)
+            // As a view it also fills the space behind the keyboard, which is white otherwise.
+            .background(AppColors.appBackground.ignoresSafeArea())
     }
 
     /// The grey line that says what the setting above it means.

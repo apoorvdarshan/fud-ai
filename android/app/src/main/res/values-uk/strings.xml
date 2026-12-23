@@ -735,7 +735,6 @@
     <string name="model_photos">Фото й зображення</string>
     <string name="model_text">Текст і чат</string>
     <string name="model_backup">Резервна</string>
-    <string name="model_same">Як основна для фото</string>
     <string name="model_no_matches">Відповідних моделей немає</string>
     <string name="model_keys">Ключі API</string>
     <string name="model_advanced">Додаткові параметри</string>
@@ -1691,7 +1690,6 @@
     <string name="analysis_stage_requesting">Очікування відповіді постачальника ШІ…</string>
     <string name="analysis_stage_responding">Читання відповіді…</string>
     <string name="analysis_stage_validating">Перевірка даних про харчування…</string>
-    <string name="analysis_stage_fallback_attempt">Пробуємо резервну модель (спроба %1$d)…</string>
     <string name="analysis_elapsed_seconds">Минуло %1$d с</string>
     <string name="coach_analyze_image_default">Проаналізуй це зображення.</string>
     <string name="delete_food_preview">Попередній перегляд</string>

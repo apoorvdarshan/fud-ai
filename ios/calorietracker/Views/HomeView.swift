@@ -47,6 +47,7 @@ struct HomeView: View {
     @State private var errorMessage = ""
     @State private var showHostedQuotaPaywall = false
     @State private var showHostedPaywall = false
+    @State private var showWaitingMeal = false
     @State private var showHostedCredits = false
     private enum RetryRequest {
         case analysis(images: [UIImage], mode: CameraMode, description: String?, progressiveMeal: Bool, labelBarcode: String?)
@@ -54,6 +55,9 @@ struct HomeView: View {
         case barcode(String)
     }
     @State private var retryRequest: RetryRequest?
+    @State private var limitHelp: AILimitHelp?
+    /// They went to add a backup or see the plans; the meal in `retryRequest` waits for them.
+    @State private var leftForLimitHelp = false
     /// Barcode carried from the "Scan Label" prompt into the next label photo (#485).
     @AppStorage("food.entry.labelBarcode") private var draftLabelBarcode = ""
     @State private var labelScanBarcode = LabelScanBarcodeHandoff()
@@ -1442,10 +1446,30 @@ struct HomeView: View {
                 }
             }
             .alert("Error", isPresented: $showError) {
+                if let limitHelp {
+                    Button("Add a Backup") {
+                        leftForLimitHelp = true
+                        limitHelp.addBackup()
+                    }
+                    if let hosted = limitHelp.hosted {
+                        Button("Let Fud AI Run the AI") {
+                            leftForLimitHelp = true
+                            if hosted == .plans { showHostedPaywall = true }
+                            else { assistantNavigator.show(.settings, settingsSection: .aiAccess) }
+                        }
+                    }
+                }
                 Button("Retry") { retryLastRequest() }
                 Button("Cancel", role: .cancel) { retryRequest = nil }
             } message: {
                 Text(errorMessage)
+            }
+            .alert("Your meal is still here", isPresented: $showWaitingMeal) {
+                Button("Retry") { retryLastRequest() }
+                Button("Cancel", role: .cancel) { retryRequest = nil }
+            }
+            .onChange(of: assistantNavigator.currentScreen) { _, screen in
+                if screen == .home { offerWaitingMeal() }
             }
             .sheet(isPresented: $showHostedQuotaPaywall) {
                 HostedQuotaSoftPaywall(
@@ -1459,7 +1483,7 @@ struct HomeView: View {
                     onSwitchBYOK: {}
                 )
             }
-            .sheet(isPresented: $showHostedPaywall) {
+            .sheet(isPresented: $showHostedPaywall, onDismiss: offerWaitingMeal) {
                 HostedPaywallView()
             }
             .sheet(isPresented: $showHostedCredits) {
@@ -1784,8 +1808,7 @@ struct HomeView: View {
                 // User tapped Cancel on the analyzing sheet; cancelAnalysis already reset the UI.
             } catch {
                 if Task.isCancelled { return }
-                finishAnalysisProgress(.failed, runID: progress.runID)
-                presentAnalysisError(error)
+                await presentAnalysisError(error, runID: progress.runID)
             }
         }
     }
@@ -1998,8 +2021,7 @@ struct HomeView: View {
                 // User tapped Cancel on the analyzing sheet; cancelAnalysis already reset the UI.
             } catch {
                 if Task.isCancelled { return }
-                finishAnalysisProgress(.failed, runID: progress.runID)
-                presentAnalysisError(error)
+                await presentAnalysisError(error, runID: progress.runID)
             }
         }
     }
@@ -2020,7 +2042,14 @@ struct HomeView: View {
     /// animation finishes. Presenting both in the same turn makes SwiftUI flash
     /// or drop the alert.
     @MainActor
-    private func presentAnalysisError(_ error: Error) {
+    private func presentAnalysisError(_ error: Error, runID: Int) async {
+        var photos = 0
+        if case let .analysis(images, _, _, _, _) = retryRequest { photos = images.count }
+        let help = await AILimitHelp.current(for: error, photos: photos)
+        // Cancelled, or another meal started, while asking the store.
+        if Task.isCancelled { return }
+        finishAnalysisProgress(.failed, runID: runID)
+        limitHelp = help
         foodLogPhase = .result
         activeSheet = nil
         if let quotaError = error as? HostedAIQuotaError {
@@ -2042,6 +2071,16 @@ struct HomeView: View {
         errorMessage = GeminiService.analysisErrorMessage(error)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
             showError = true
+        }
+    }
+
+    /// Back from adding a backup or from the plans: the meal that failed can be sent again.
+    private func offerWaitingMeal() {
+        guard leftForLimitHelp else { return }
+        leftForLimitHelp = false
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+            guard retryRequest != nil, activeSheet == nil, !foodLogPhase.isLoading else { return }
+            showWaitingMeal = true
         }
     }
 

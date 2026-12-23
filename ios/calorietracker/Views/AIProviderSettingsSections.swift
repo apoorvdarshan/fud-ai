@@ -2,91 +2,50 @@ import SwiftUI
 
 private typealias Settings = AIProviderSettings
 
-private enum ModelSlot: String {
-    case photo, photoBackup, text, textBackup
-    var backup: Bool { self == .photoBackup || self == .textBackup }
-    var photoInput: Bool { self == .photo || self == .photoBackup }
-    var title: LocalizedStringKey { backup ? "Backup" : "Primary" }
-    var group: String { photoInput ? String(localized: "Photos & Images") : String(localized: "Text & Chat") }
-    var emptyTitle: LocalizedStringKey { backup ? "None" : "Same as photo primary" }
-    var selection: ModelChoice? {
-        switch self {
-        case .photo: ModelChoice(Settings.selectedProvider, Settings.selectedModel)
-        case .photoBackup: Settings.fallbackEnabled ? ModelChoice(Settings.selectedFallbackProvider, Settings.selectedFallbackModel) : nil
-        case .text: Settings.separateTextProviderEnabled ? ModelChoice(Settings.selectedTextProvider, Settings.selectedTextModel) : nil
-        case .textBackup: Settings.textFallbackEnabled ? ModelChoice(Settings.selectedTextFallbackProvider, Settings.selectedTextFallbackModel) : nil
-        }
-    }
+extension AIModelGroup {
+    var title: String { self == .photos ? String(localized: "Photos & Images") : String(localized: "Text & Chat") }
 
-    func models(for provider: AIProvider) -> [String] {
-        photoInput ? provider.models : provider.textModels
-    }
+    /// The start of the test identifiers of this group's rows.
+    var identifier: String { self == .photos ? "settings.ai.photo" : "settings.ai.text" }
 
-    func initialChoice(for provider: AIProvider) -> ModelChoice {
-        // Re-enabling a role should restore its previous model, including a typed ID.
-        let previous: String?
-        switch self {
-        case .photo: previous = provider == .customOpenAI ? Settings.lastCustomModel : nil
-        case .photoBackup: previous = Settings.selectedFallbackProvider == provider ? Settings.selectedFallbackModel : nil
-        case .text: previous = Settings.selectedTextProvider == provider ? Settings.selectedTextModel : nil
-        case .textBackup: previous = Settings.selectedTextFallbackProvider == provider ? Settings.selectedTextFallbackModel : nil
-        }
-        let presets = models(for: provider)
-        let first = ModelChoice(provider, previous ?? presets.first ?? "")
-        let url = first.endpoint(backup: backup)
-        guard conflicts(first, url: url), !provider.supportsCustomModelName else { return first }
-        return presets.lazy.map { ModelChoice(provider, $0) }.first { !conflicts($0, url: url) } ?? first
-    }
-
-    func conflicts(_ choice: ModelChoice?, url: String = "") -> Bool {
-        let image = self == .photo ? choice : ModelSlot.photo.selection
-        let text = (self == .text ? choice : ModelSlot.text.selection) ?? image
-        let photoBackup = self == .photoBackup ? choice : ModelSlot.photoBackup.selection
-        let textBackup = self == .textBackup ? choice : ModelSlot.textBackup.selection
-        func duplicate(_ primary: ModelChoice?, _ fallback: ModelChoice?) -> Bool {
-            guard let primary, primary == fallback else { return false }
-            let editingServer = choice?.provider == primary.provider
-            let main = editingServer && !backup ? url : primary.endpoint(backup: false)
-            let other = editingServer && backup ? url : primary.endpoint(backup: true)
-            return main.trimmingCharacters(in: CharacterSet(charactersIn: "/")) == other.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        }
-        // Server overrides are shared by the two primary (or two backup) slots.
-        let sharedURL = choice?.provider.usesConfigurableRequestTimeout == true
-        return (photoInput || sharedURL) && duplicate(image, photoBackup)
-            || (!photoInput || sharedURL || (self == .photo && !Settings.separateTextProviderEnabled)) && duplicate(text, textBackup)
-    }
-
-    func save(_ choice: ModelChoice?) {
-        guard let choice else {
-            switch self {
-            case .photo: return
-            case .photoBackup: Settings.fallbackEnabled = false
-            case .text: Settings.separateTextProviderEnabled = false
-            case .textBackup: Settings.textFallbackEnabled = false
+    /// The providers to pick from on this phone.
+    var pickable: [AIProvider] {
+        AIProvider.allCases.filter { provider in
+            if let variant = provider.localGemmaVariant {
+                return Gemma4LocalModelManager.isEligible(physicalMemoryBytes: ProcessInfo.processInfo.physicalMemory, variant: variant)
             }
-            return
+            return offers(provider)
         }
-        switch self {
-        case .photo:
-            if Settings.selectedProvider != choice.provider { _ = Settings.switchPrimaryProvider(to: choice.provider) }
-            Settings.selectedModel = choice.model
-        case .photoBackup:
-            Settings.selectedFallbackProvider = choice.provider
-            Settings.selectedFallbackModel = choice.model
-            Settings.fallbackEnabled = true
-        case .text:
-            Settings.selectedTextProvider = choice.provider
-            Settings.selectedTextModel = choice.model
-            Settings.separateTextProviderEnabled = true
-        case .textBackup:
-            Settings.selectedTextFallbackProvider = choice.provider
-            Settings.selectedTextFallbackModel = choice.model
-            Settings.textFallbackEnabled = true
+    }
+
+    func models(for provider: AIProvider) -> [String] { self == .photos ? provider.models : provider.textModels }
+
+    /// The primary model of this group.
+    fileprivate var primary: ModelChoice {
+        self == .photos ? ModelChoice(Settings.selectedProvider, Settings.selectedModel)
+            : ModelChoice(Settings.selectedTextProvider, Settings.selectedTextModel)
+    }
+
+    /// Going back to a provider brings back its previous model, including a typed ID.
+    fileprivate func initialPrimary(for provider: AIProvider) -> ModelChoice {
+        let previous: String? = self == .photos
+            ? provider == .customOpenAI ? Settings.lastCustomModel : nil
+            : Settings.selectedTextProvider == provider ? Settings.selectedTextModel : nil
+        return ModelChoice(provider, previous ?? models(for: provider).first ?? "")
+    }
+
+    func savePrimary(provider: AIProvider, model: String) {
+        if self == .photos {
+            if Settings.selectedProvider != provider { _ = Settings.switchPrimaryProvider(to: provider) }
+            Settings.selectedModel = model
+        } else {
+            Settings.selectedTextProvider = provider
+            Settings.selectedTextModel = model
         }
     }
 }
 
-private struct ModelChoice: Hashable {
+struct ModelChoice: Hashable {
     let provider: AIProvider
     let model: String
     init(_ provider: AIProvider, _ model: String) {
@@ -94,18 +53,25 @@ private struct ModelChoice: Hashable {
         self.model = model
     }
 
-    func endpoint(backup: Bool) -> String {
-        (backup ? Settings.fallbackCustomBaseURL(for: provider) : Settings.customBaseURL(for: provider)) ?? provider.baseURL
-    }
+    /// The server of the primary models, which a new backup starts with.
+    var savedServer: String { AIProviderSettings.customBaseURL(for: provider) ?? provider.baseURL }
     var retiring: Bool { provider.catalog?.retiring?.contains(model) ?? false }
-    var available: Bool {
-        if provider == .appleIntelligence {
-            #if canImport(FoundationModels)
-            if #available(iOS 26, *) { return OnDeviceAIService.isAvailable }
-            #endif
-            return false
+
+    var needsKey: Bool { provider.requiresAPIKey && AIProviderSettings.apiKey(for: provider) == nil }
+
+    /// What stops this model from working, apart from a missing key.
+    func issue(photos: Bool, server: String) -> LocalizedStringKey? {
+        if !provider.runsOnThisPhoneNow { return provider.localGemmaVariant == nil ? "Unavailable" : "Download required" }
+        if model.isEmpty { return "Setup required" }
+        if photos && AIProvider.isKnownTextOnlyModel(provider: provider, model: model) {
+            return LocalizedStringKey(AIErrorKind.modelTextOnly.message)
         }
-        return provider.isAvailableOnCurrentDevice
+        if provider.usesConfigurableRequestTimeout {
+            guard let url = URLComponents(string: server), ["http", "https"].contains(url.scheme),
+                  url.host?.isEmpty == false, url.user == nil, url.password == nil, url.query == nil, url.fragment == nil
+            else { return "Setup required" }
+        }
+        return nil
     }
 }
 
@@ -144,8 +110,8 @@ struct AIProviderSettingsSections: View {
                 .tint(.primary)
             }.listRowBackground(AppColors.appCard)
         }
-        routes(.photo, .photoBackup)
-        routes(.text, .textBackup)
+        models(.photos)
+        models(.text)
         Section {
             SettingsDisclosure(isExpanded: $keys) {
                 ProviderKeys(revision: revision) { revision += 1 }
@@ -153,6 +119,8 @@ struct AIProviderSettingsSections: View {
                 SettingsLabel("API Keys", systemImage: "key.fill")
             }
             .id(SettingsTarget.keys)
+            FreeOptionsRow { revision += 1 }
+                .id(SettingsTarget.freeOptions)
             SettingsDisclosure(isExpanded: $downloads) {
                 Gemma4ModelSettingsView { revision += 1 }
                 Gemma4ModelSettingsView(modelManager: .e4b) { revision += 1 }
@@ -165,24 +133,40 @@ struct AIProviderSettingsSections: View {
         .listRowBackground(AppColors.appCard)
     }
 
-    private func routes(_ primary: ModelSlot, _ backup: ModelSlot) -> some View {
-        Section {
-            ModelControls(slot: primary, revision: revision) { revision += 1 }
-            ModelControls(slot: backup, revision: revision) { revision += 1 }
+    private func models(_ group: AIModelGroup) -> some View {
+        let same = group == .text && Settings.textUsesPhotoModels
+        return Section {
+            if group == .text {
+                Toggle(isOn: Binding(get: { same }, set: { same in
+                    Settings.setTextUsesPhotoModels(same)
+                    withAnimation { revision += 1 }
+                })) {
+                    SettingsLabel("Same as Photos & Images", systemImage: "link")
+                }
+                .accessibilityIdentifier("\(group.identifier).same")
+            }
+            if !same {
+                PrimaryModelRows(group: group, revision: revision) { revision += 1 }
+                BackupRows(group: group, revision: revision) { withAnimation { revision += 1 } }
+            }
         } header: {
-            SettingsHelpHeader(title: primary.group, help: primary.photoInput ? .photoModels : .textModels)
+            SettingsHelpHeader(title: group.title, help: group == .photos ? .photoModels : .textModels)
         } footer: {
-            if primary == .text { Text("Typed food, Coach, voice transcripts and Adaptive Goals") }
+            VStack(alignment: .leading, spacing: 4) {
+                if group == .text { Text("Typed food, Coach, voice transcripts and Adaptive Goals") }
+                if !same, !Settings.shownBackups(group).isEmpty {
+                    Text("Tried from top to bottom when the one before fails or hits its limit.")
+                }
+            }
         }
         .listRowBackground(AppColors.appCard)
-        .id(primary == .text ? SettingsTarget.text : .top)
+        .id(group == .text ? SettingsTarget.text : .top)
     }
-
 }
 
 // A native menu uses the icon's accessibility traits for the entire option.
 // Use the image directly here; the decorative row icon hides itself from VoiceOver.
-private struct ProviderOption: View {
+struct ProviderOption: View {
     let provider: AIProvider
     var body: some View {
         Label {
@@ -194,66 +178,50 @@ private struct ProviderOption: View {
     }
 }
 
-private struct ModelControls: View {
-    let slot: ModelSlot
-    let revision: Int
-    let changed: () -> Void
-    @State private var pending: ModelChoice?
-    @State private var server: String?
-    @State private var key = ""
-    @State private var failed = false
-    private var choice: ModelChoice? { pending ?? slot.selection }
-    private var identifier: String { "settings.ai.\(slot.rawValue)" }
-
-    private var providers: [AIProvider] {
-        AIProvider.allCases.filter { provider in
-            if let variant = provider.localGemmaVariant {
-                return Gemma4LocalModelManager.isEligible(physicalMemoryBytes: ProcessInfo.processInfo.physicalMemory, variant: variant)
-            }
-            return slot.photoInput ? provider.supportsVision : !provider.textModels.isEmpty || provider.requiresCustomModelName
-        }
-    }
+/// The menu that picks a provider. Its row is named after what is picked: Primary, or Provider.
+struct ProviderMenu: View {
+    let title: LocalizedStringKey
+    let group: AIModelGroup
+    let provider: AIProvider?
+    let identifier: String
+    let select: (AIProvider) -> Void
 
     var body: some View {
-        let selected = choice
         Menu {
-            if slot != .photo {
-                Button { selectProvider(nil) } label: {
-                    if selected == nil { Label(slot.emptyTitle, systemImage: "checkmark") }
-                    else { Text(slot.emptyTitle) }
+            ForEach(group.pickable) { option in
+                Button { select(option) } label: {
+                    if provider == option { Label(option.displayName, systemImage: "checkmark") }
+                    else { ProviderOption(provider: option) }
                 }
-                .disabled(slot.conflicts(nil))
-                .accessibilityIdentifier("\(identifier).off")
-            }
-            ForEach(providers) { provider in
-                Button { selectProvider(provider) } label: {
-                    if selected?.provider == provider { Label(provider.displayName, systemImage: "checkmark") }
-                    else { ProviderOption(provider: provider) }
-                }
-                .accessibilityLabel(Text(provider.displayName))
-                .accessibilityIdentifier("\(identifier).option.\(provider.rawValue)")
+                .accessibilityLabel(Text(option.displayName))
+                .accessibilityIdentifier("\(identifier).option.\(option.rawValue)")
             }
         } label: {
-            SettingsRow(title: Text(slot.title)) {
-                if let selected { AIProviderBrandIcon(provider: selected.provider) }
-                else { SettingsIcon(systemImage: slot.backup ? "arrow.triangle.branch" : "link") }
+            SettingsRow(title: Text(title)) {
+                if let provider { AIProviderBrandIcon(provider: provider) } else { SettingsIcon(systemImage: "sparkles") }
             } trailing: {
-                SettingsMenuValue(text: selected.map { Text(verbatim: $0.provider.displayName) } ?? Text(slot.emptyTitle))
+                SettingsMenuValue(text: provider.map { Text(verbatim: $0.displayName) } ?? Text("Choose"))
             }
         }
         .tint(.secondary)
         .accessibilityIdentifier(identifier)
-        .accessibilityValue(selected.map { Text(verbatim: $0.provider.rawValue) } ?? Text(slot.emptyTitle))
-        if let selected {
-            modelRow(selected)
-            configuration(selected)
-        }
+        .accessibilityValue(provider.map { Text(verbatim: $0.rawValue) } ?? Text("Choose"))
     }
+}
 
-    @ViewBuilder private func modelRow(_ selected: ModelChoice) -> some View {
-        let provider = selected.provider
-        let models = slot.models(for: provider)
-        if provider.supportsCustomModelName {
+/// The model of a provider: from a menu, or typed for providers that take any name.
+struct ModelNameRow: View {
+    let group: AIModelGroup
+    let choice: ModelChoice
+    let identifier: String
+    /// While a name is being typed.
+    let edit: (String) -> Void
+    /// A name picked from the menu.
+    let pick: (String) -> Void
+
+    var body: some View {
+        let models = group.models(for: choice.provider)
+        if choice.provider.supportsCustomModelName {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     SettingsLabel("Model", systemImage: "brain")
@@ -261,7 +229,7 @@ private struct ModelControls: View {
                     if !models.isEmpty {
                         Menu {
                             ForEach(models, id: \.self) { model in
-                                Button(model) { select(ModelChoice(provider, model)) }
+                                Button(model) { pick(model) }
                             }
                         } label: {
                             Image(systemName: "list.bullet")
@@ -272,15 +240,16 @@ private struct ModelControls: View {
                         .accessibilityLabel("Model")
                     }
                 }
-                TextField("Model", text: Binding(get: { selected.model }, set: { pending = ModelChoice(provider, $0) }))
+                TextField("Model", text: Binding(get: { choice.model }, set: edit))
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .appField()
+                    .accessibilityIdentifier("\(identifier).model")
             }
             .padding(.vertical, 6)
         } else {
             SettingsMenu(
-                title: "Model", systemImage: "brain", value: selected.model,
-                selection: Binding(get: { selected.model }, set: { select(ModelChoice(provider, $0)) })
+                title: "Model", systemImage: "brain", value: choice.model,
+                selection: Binding(get: { choice.model }, set: pick)
             ) {
                 ForEach(models, id: \.self) { model in
                     Text(verbatim: model).tag(model)
@@ -289,164 +258,256 @@ private struct ModelControls: View {
             }
             .accessibilityIdentifier("\(identifier).model")
         }
-        if selected.retiring { SettingsNotice(text: Text("Ends 2027-01-28")) }
+        if choice.retiring { SettingsNotice(text: Text("Ends 2027-01-28")) }
     }
+}
 
-    @ViewBuilder private func configuration(_ selected: ModelChoice) -> some View {
-        let provider = selected.provider
-        let url = server ?? selected.endpoint(backup: slot.backup)
-        let draft = ModelChoice(provider, selected.model.trimmingCharacters(in: .whitespacesAndNewlines))
-        let endpoint = url.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        let missing = provider.requiresAPIKey && Settings.apiKey(for: provider) == nil
-        if provider.usesConfigurableRequestTimeout {
-            VStack(alignment: .leading, spacing: 8) {
-                SettingsLabel("Server URL", systemImage: "link")
-                TextField("Server URL", text: Binding(get: { url }, set: { server = $0 }))
-                    .textFieldStyle(.plain).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .appField()
-            }
-            .padding(.vertical, 6)
+struct ServerRow: View {
+    @Binding var url: String
+    let identifier: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SettingsLabel("Server URL", systemImage: "link")
+            TextField("Server URL", text: $url)
+                .textFieldStyle(.plain).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                .appField()
+                .accessibilityIdentifier("\(identifier).server")
         }
-        if missing {
-            VStack(alignment: .leading, spacing: 8) {
-                SettingsRow(title: Text("API Key")) {
-                    SettingsIcon(systemImage: "key.fill")
-                } trailing: {
+        .padding(.vertical, 6)
+    }
+}
+
+private extension View {
+    /// Stops iOS from offering to save an API key as a password for a website.
+    func keepsKeyOutOfPasswords() -> some View { textContentType(.oneTimeCode) }
+}
+
+/// Asks for the key of a provider that has none yet.
+struct MissingKeyRow: View {
+    let provider: AIProvider
+    @Binding var key: String
+    /// Where to get a key, when the person came from Free Options.
+    var link: URL?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SettingsRow(title: Text("API Key")) {
+                SettingsIcon(systemImage: "key.fill")
+            } trailing: {
+                if key.isEmpty {
                     AppStatusTag(
                         text: String(localized: "Missing API key"), systemImage: "exclamationmark.triangle.fill",
                         color: AppColors.warning
                     )
                 }
-                SecureField(provider.apiKeyPlaceholder, text: $key)
-                    .accessibilityLabel("API Key")
-                    .textFieldStyle(.plain).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .appField()
             }
-            .padding(.vertical, 6)
+            SecureField(provider.apiKeyPlaceholder, text: $key)
+                .accessibilityLabel("API Key")
+                .textFieldStyle(.plain).textInputAutocapitalization(.never).autocorrectionDisabled()
+                .keepsKeyOutOfPasswords()
+                .appField()
+            if let link { FreeKeyLink(url: link) }
         }
-        if let problem = issue(draft, endpoint: endpoint) {
-            SettingsNotice(text: Text(problem))
-            if provider.localGemmaVariant != nil && !draft.available {
+        .padding(.vertical, 6)
+    }
+}
+
+/// The primary model of one group, changed in place.
+private struct PrimaryModelRows: View {
+    let group: AIModelGroup
+    let revision: Int
+    let changed: () -> Void
+    @State private var pending: ModelChoice?
+    @State private var server: String?
+    @State private var key = ""
+    @State private var failed = false
+
+    var body: some View {
+        let selected = pending ?? group.primary
+        ProviderMenu(title: "Primary", group: group, provider: selected.provider, identifier: group.identifier, select: selectProvider)
+        ModelNameRow(
+            group: group, choice: selected, identifier: group.identifier,
+            edit: { pending = ModelChoice(selected.provider, $0) },
+            pick: { select(ModelChoice(selected.provider, $0)) }
+        )
+        configuration(selected)
+    }
+
+    @ViewBuilder private func configuration(_ selected: ModelChoice) -> some View {
+        let provider = selected.provider
+        let url = server ?? selected.savedServer
+        let draft = ModelChoice(provider, selected.model.trimmingCharacters(in: .whitespacesAndNewlines))
+        let endpoint = AIBackupPlan.Candidate.plain(url)
+        let issue = draft.issue(photos: group == .photos, server: endpoint)
+        let missing = draft.needsKey
+        if provider.usesConfigurableRequestTimeout {
+            ServerRow(url: Binding(get: { url }, set: { server = $0 }), identifier: group.identifier)
+        }
+        if missing { MissingKeyRow(provider: provider, key: $key) }
+        if let issue {
+            SettingsNotice(text: Text(issue))
+            if provider.localGemmaVariant != nil && !provider.runsOnThisPhoneNow {
                 Gemma4ModelSettingsView(modelManager: .manager(for: provider), onAvailabilityChange: changed)
             }
         } else if !missing && pending == nil && server == nil {
-            ConnectionTest(slot: slot, choice: draft, endpoint: endpoint)
-                .id("\(revision)-\(draft.model)-\(endpoint)")
+            ConnectionTest(photo: group == .photos, choice: draft, endpoint: endpoint)
+                .id("\(draft.provider.rawValue)-\(draft.model)-\(endpoint)-\(Settings.apiKey(for: provider) ?? "")")
         }
         if pending != nil || server != nil || (missing && !key.isEmpty) {
             HStack {
                 Button("Cancel", action: reset)
                 Spacer()
                 Button("Save") { save(draft, endpoint: endpoint) }
-                    .disabled(issue(draft, endpoint: endpoint) != nil || (missing && key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
+                    .disabled(issue != nil || (missing && key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
                     .buttonStyle(SettingsPillButtonStyle())
             }.buttonStyle(.borderless).tint(.secondary)
         }
         if failed { SettingsNotice(text: Text("Couldn't save this change. Try again."), color: .red) }
     }
 
-    private func issue(_ draft: ModelChoice, endpoint: String) -> LocalizedStringKey? {
-        if !draft.available { return draft.provider.localGemmaVariant == nil ? "Unavailable" : "Download required" }
-        if draft.model.isEmpty { return "Setup required" }
-        if slot.photoInput && AIProvider.isKnownTextOnlyModel(provider: draft.provider, model: draft.model) {
-            return LocalizedStringKey(AIErrorKind.modelTextOnly.message)
-        }
-        if draft.provider.usesConfigurableRequestTimeout {
-            guard let url = URLComponents(string: endpoint), ["http", "https"].contains(url.scheme),
-                  url.host?.isEmpty == false, url.user == nil, url.password == nil, url.query == nil, url.fragment == nil
-            else { return "Setup required" }
-        }
-        return slot.conflicts(draft, url: endpoint) ? "Choose a different backup" : nil
-    }
-
     private func reset() { pending = nil; server = nil; key = ""; failed = false }
 
-    private func selectProvider(_ provider: AIProvider?) {
-        guard provider != choice?.provider else { return }
+    private func selectProvider(_ provider: AIProvider) {
+        guard provider != (pending ?? group.primary).provider else { return }
         reset()
-        guard provider != slot.selection?.provider else { return }
-        if let provider { select(slot.initialChoice(for: provider)) }
-        else if !slot.conflicts(nil) { slot.save(nil); changed() }
+        guard provider != group.primary.provider else { return }
+        select(group.initialPrimary(for: provider))
     }
 
     private func select(_ draft: ModelChoice) {
         // Presets apply immediately. Keep incomplete setups inline until they can be saved.
-        if server != nil || !key.isEmpty || issue(draft, endpoint: draft.endpoint(backup: slot.backup)) != nil ||
-            (draft.provider != slot.selection?.provider && draft.provider.requiresAPIKey && Settings.apiKey(for: draft.provider) == nil) {
+        if server != nil || !key.isEmpty || draft.issue(photos: group == .photos, server: draft.savedServer) != nil ||
+            (draft.provider != group.primary.provider && draft.needsKey) {
             pending = draft
         } else {
-            slot.save(draft)
+            group.savePrimary(provider: draft.provider, model: draft.model)
             reset()
             changed()
         }
     }
 
     private func save(_ draft: ModelChoice, endpoint: String) {
-        let newKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !newKey.isEmpty && Settings.apiKey(for: draft.provider) == nil && !Settings.setAPIKey(newKey, for: draft.provider) {
+        guard Settings.saveMissingKey(key, for: draft.provider) else {
             failed = true
             return
         }
-        if server != nil {
-            if slot.backup { Settings.setFallbackCustomBaseURL(endpoint, for: draft.provider) }
-            else { Settings.setCustomBaseURL(endpoint, for: draft.provider) }
-        }
-        slot.save(draft)
+        if server != nil { Settings.setCustomBaseURL(endpoint, for: draft.provider) }
+        group.savePrimary(provider: draft.provider, model: draft.model)
         reset()
         changed()
     }
 }
 
-private struct ConnectionTest: View {
-    let slot: ModelSlot
+extension AIProviderSettings {
+    /// Saves a key typed for a provider that has none. False when the Keychain refused it.
+    static func saveMissingKey(_ key: String, for provider: AIProvider) -> Bool {
+        let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        return key.isEmpty || apiKey(for: provider) != nil || setAPIKey(key, for: provider)
+    }
+}
+
+/// What the connection test shows. "Ready" means not tested yet, so it has no check mark.
+enum ConnectionStatus: Equatable {
+    case ready, connected
+    case failed(reason: String)
+
+    /// The same words as any other failed AI request, never the provider's reply.
+    init(failure: Error) { self = .failed(reason: GeminiService.analysisErrorMessage(failure)) }
+
+    var title: String {
+        switch self {
+        case .ready: String(localized: "Ready")
+        case .connected: String(localized: "Connected")
+        case .failed: String(localized: "Connection failed")
+        }
+    }
+
+    var systemImage: String? {
+        switch self {
+        case .ready: nil
+        case .connected: "checkmark.circle.fill"
+        case .failed: "exclamationmark.circle.fill"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .ready: .secondary
+        case .connected: .green
+        case .failed: .red
+        }
+    }
+
+    var reason: String? {
+        if case .failed(let reason) = self { reason } else { nil }
+    }
+}
+
+/// Give it a new `id` when the model, server or key changes, so it starts at "Ready" again.
+struct ConnectionTest: View {
+    let photo: Bool
     let choice: ModelChoice
     let endpoint: String
+    /// A key that was typed but not saved yet.
+    var key = ""
     @State private var testing = false
     @State private var confirm = false
-    @State private var connected: Bool?
+    @State private var status = ConnectionStatus.ready
     @State private var probe: Task<Void, Never>?
 
     var body: some View {
-        let failed = connected == false
-        let status = failed ? String(localized: "Connection failed")
-            : connected == true ? String(localized: "Connected") : String(localized: "Ready")
         Label {
-            FlashAdaptiveStack {
-                AppStatusTag(
-                    text: status, systemImage: failed ? "exclamationmark.circle.fill" : "checkmark.circle.fill",
-                    color: failed ? .red : .green
-                )
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if testing { ProgressView() }
-                else {
-                    Button("Test Connection") { confirm = true }
-                        .buttonStyle(.borderless).tint(AppColors.calorie)
-                        .fontWeight(.semibold)
-                        .frame(minHeight: 44)
-                        .alert("Test Connection", isPresented: $confirm) {
-                            Button("Cancel", role: .cancel) {}
-                            Button("Test Connection", action: test)
-                        } message: { Text("Sends a sample request to this model. Provider charges may apply.") }
+            if let reason = status.reason {
+                VStack(alignment: .leading, spacing: 8) {
+                    tag
+                    Text(verbatim: reason)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("settings.ai.test.reason")
+                    button
+                }
+            } else {
+                FlashAdaptiveStack {
+                    tag.frame(maxWidth: .infinity, alignment: .leading)
+                    if testing { ProgressView().frame(minHeight: 44) } else { button }
                 }
             }
         } icon: {
             Color.clear.frame(width: 1, height: 1)
         }
         .font(.subheadline)
+        .alert("Test Connection", isPresented: $confirm) {
+            Button("Cancel", role: .cancel) {}
+            Button("Test Connection", action: test)
+        } message: { Text("Sends a sample request to this model. Provider charges may apply.") }
         .onDisappear { probe?.cancel() }
+    }
+
+    private var tag: some View {
+        AppStatusTag(text: status.title, systemImage: status.systemImage, color: status.color)
+            // The line below starts at the tag's edge, not at the words inside it.
+            .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+    }
+
+    private var button: some View {
+        Button("Test Connection") { confirm = true }
+            .buttonStyle(.borderless).tint(AppColors.calorie)
+            .fontWeight(.semibold)
+            .frame(minHeight: 44)
     }
 
     private func test() {
         testing = true
-        connected = nil
+        status = .ready
         let config = Settings.RequestConfig(provider: choice.provider, model: choice.model, baseURL: endpoint,
-                                            apiKey: Settings.apiKey(for: choice.provider))
+                                            apiKey: key.isEmpty ? Settings.apiKey(for: choice.provider) : key)
         probe = Task {
             defer { testing = false }
             do {
-                try await GeminiService.testConnection(config, photo: slot.photoInput)
-                connected = true
-            } catch { if !Task.isCancelled { connected = false } }
+                try await GeminiService.testConnection(config, photo: photo)
+                status = .connected
+            } catch { if !Task.isCancelled { status = .init(failure: error) } }
         }
     }
 }
@@ -479,6 +540,7 @@ private struct KeyEditor: View {
             SecureField(saved ? "••••••••" : provider.apiKeyPlaceholder, text: $key)
                 .accessibilityLabel("API Key")
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .keepsKeyOutOfPasswords()
                 .appField()
             HStack {
                 if saved {

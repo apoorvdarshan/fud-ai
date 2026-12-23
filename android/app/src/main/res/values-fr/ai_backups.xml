@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Comme Photos et images</string>
+    <string name="model_backup_number">Secours %1$d</string>
+    <string name="model_add_backup">Ajouter un modèle de secours</string>
+    <string name="model_remove_backup">Retirer ce modèle de secours</string>
+    <string name="model_choose">Choisir</string>
+    <string name="model_order_note">Essayés de haut en bas quand le précédent échoue ou atteint sa limite.</string>
+    <string name="model_repeated">Déjà utilisé plus haut, donc ignoré</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Options gratuites</string>
+    <string name="free_options_gemini">Une limite quotidienne gratuite bien plus élevée que Gemini Flash. Idéal pour commencer.</string>
+    <string name="free_options_groq">Sa limite est distincte de celle de Gemini : un bon modèle de secours. Jusqu’à 3 photos par scan.</string>
+    <string name="free_options_openrouter">Une petite limite quotidienne gratuite. Un bon dernier secours.</string>
+    <string name="free_options_use">Utiliser ce modèle</string>
+    <string name="free_options_use_primary">Utiliser comme modèle principal</string>
+    <string name="free_options_use_backup">Ajouter comme modèle de secours</string>
+    <string name="free_options_order">Chaque modèle a sa propre limite : en ajouter plusieurs à la suite fait durer les scans gratuits plus longtemps.</string>
+    <string name="free_options_limits">Les limites changent. Vérifiez les limites actuelles auprès du fournisseur.</string>
+    <string name="free_options_google">Avec l’offre gratuite, Google peut utiliser ce que vous envoyez pour améliorer ses produits.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Essai de %1$s…</string>
+    <string name="ai_error_all_failed">%1$s et tous les modèles de secours ont échoué. %2$s</string>
+    <string name="ai_limit_add_backup">Ajouter un modèle de secours</string>
+    <string name="ai_limit_hosted">Laisser Fud AI gérer l’IA</string>
+    <string name="ai_limit_meal_kept">Votre repas est toujours là</string>
+</resources>

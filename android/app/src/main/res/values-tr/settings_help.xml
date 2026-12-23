@@ -22,8 +22,8 @@
     <string name="settings_help_fasting_tracking">Ana Sayfa’ya ve + menüsüne oruç sayacı ekler. Oruç sırasında yiyecek kaydedilemez. Kapatmak süren orucu bitirir, geçmiştekileri korur.</string>
     <string name="settings_help_notifications">Hatırlatmaların ana anahtarı. Aç, sonra aşağıdan istediklerini seç.</string>
     <string name="settings_help_water_reminder">Günde bir kez veya seçtiğin saatler arasında birkaç saatte bir su içmeni hatırlatır.</string>
-    <string name="settings_help_photo_models">Yemek fotoğraflarını ve besin etiketlerini okuyan yapay zekâ modeli. Birincil model başarısız olunca yedek kullanılır.</string>
-    <string name="settings_help_text_models">Yazılan yiyecekler, Koç, ses dökümleri ve Uyarlanabilir Hedefler için yapay zekâ modeli. Birincil model başarısız olunca yedek kullanılır.</string>
+    <string name="settings_help_photo_models">Yemek fotoğraflarını ve besin etiketlerini okuyan yapay zekâ modeli. Başarısız olunca veya limiti dolunca yedekleriniz sırayla denenir.</string>
+    <string name="settings_help_text_models">Yazılan yiyecekler, Koç, ses dökümleri ve Uyarlanabilir Hedefler için yapay zekâ modeli. Fotoğraflarla aynı modelleri kullanın veya başkalarını seçin.</string>
     <string name="settings_help_request_timeout">Ollama veya kendi sunucun için bekleme süresi, 30 ile 600 saniye arası. Yavaş bir sunucu sık sık başarısız oluyorsa artır.</string>
     <string name="settings_help_gemini_timeout">Kendi anahtarını kullanırken Gemini için bekleme süresi. Büyük fotoğraflar sık sık başarısız oluyorsa artır.</string>
     <string name="settings_help_max_tokens">Yapay zekânın yazabileceği en uzun yanıt. Yanıtlar yarıda kesiliyorsa artır. Kendi anahtarınla daha uzun yanıtlar daha pahalı olabilir.</string>

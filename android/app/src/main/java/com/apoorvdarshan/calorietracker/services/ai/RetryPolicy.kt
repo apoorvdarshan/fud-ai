@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
@@ -44,9 +45,10 @@ object RetryPolicy {
             val raw = parseErrorMessage(bodyStr)?.takeIf { it.isNotEmpty() } ?: "HTTP $code"
             lastKind = AiErrorKind.fromResponse(code, raw + "\n" + bodyStr)
 
-            val retryable = code == 503 || code == 529 || code == 429
-            if (retryable && attempt < delays.size) {
-                delay(delays[attempt])
+            // While a backup is left the wait is shorter; see AiBackupPlan.
+            val wait = AiBackupPlan.retryWait(code, attempt, AiBackupPlan.moreLeft(), delays)
+            if (wait != null) {
+                delay(wait)
                 continue
             }
             throw AiError.Failure(lastKind)

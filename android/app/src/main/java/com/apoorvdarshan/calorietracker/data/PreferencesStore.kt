@@ -26,9 +26,8 @@ import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences
 import com.apoorvdarshan.calorietracker.models.ImportedHealthWorkout
 import com.apoorvdarshan.calorietracker.models.TabBarSettings
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.AiBackup
 import com.apoorvdarshan.calorietracker.models.ModelChoice
-import com.apoorvdarshan.calorietracker.models.ModelServers
-import com.apoorvdarshan.calorietracker.models.ModelSlot
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.DeletedScaleWeighIn
@@ -67,8 +66,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
@@ -119,9 +116,7 @@ data class VoiceAssistantPreferences(
 data class FoodAiCallSettings(
     val accessMode: AiAccessMode,
     val userContext: String,
-    val provider: AIProvider,
-    val model: String,
-    val baseUrl: String,
+    val models: AiModelSettings,
     val maxTokens: Int,
     val requestTimeoutSeconds: Int,
     val openRouterReasoningEffort: OpenRouterReasoningEffort,
@@ -158,25 +153,6 @@ internal fun executableSpeechProviderOrDefault(
 ): SpeechProvider = provider?.takeUnless {
     it.localModelId?.let { id -> !isExecutable(id) } == true
 } ?: default
-
-/**
- * The photo cap for the meal capture flow. Hosted AI takes the plan's number of photos per
- * request (3 on the free scans, 10 with Plus or Pro; see [HostedAiConstants.maxImages]) and the
- * Worker rejects more, so the camera and picker stop there (#801). With the user's own key it is
- * the smallest limit of the primary vision provider and the image fallback, or the app's normal
- * ten when neither restricts (#712). Pure for tests.
- */
-internal fun mealPhotoCaptureLimitFor(
-    accessMode: AiAccessMode,
-    hasHostedPlan: Boolean,
-    primaryLimit: Int?,
-    fallbackLimit: Int?
-): Int =
-    if (accessMode == AiAccessMode.HOSTED) {
-        HostedAiConstants.maxImages(hasHostedPlan)
-    } else {
-        AIProvider.mealPhotoLimit(primaryLimit, fallbackLimit)
-    }
 
 /**
  * Thin wrapper over DataStore Preferences for all app state except API keys
@@ -323,8 +299,6 @@ class PreferencesStore(
         val raw = prefs[key] ?: return
         if (runCatching { json.decodeFromString(serializer, raw) }.isFailure) preserveRaw(prefs, key, raw)
     }
-    private val fallbackBaseUrlMigrationMutex = Mutex()
-    @Volatile private var fallbackBaseUrlMigrationCompleted = false
 
     // -- User profile -----------------------------------------------------
     private fun decodeProfile(raw: String?): UserProfile? =
@@ -1270,75 +1244,46 @@ class PreferencesStore(
         return updated[Keys.SELECTED_AI_MODEL] ?: resolved.defaultModel
     }
 
-    val separateTextProviderEnabled: Flow<Boolean> = ds.data.map {
-        it[Keys.SEPARATE_TEXT_PROVIDER_ENABLED] ?: false
-    }
-    suspend fun setSeparateTextProviderEnabled(enabled: Boolean) {
-        ds.edit { it[Keys.SEPARATE_TEXT_PROVIDER_ENABLED] = enabled }
+    /** The models chosen for the user's own keys, with their backups. */
+    val aiModelSettings: Flow<AiModelSettings> =
+        ds.data.map { AiModelSettings.read(it, isLocalModelExecutable) }.distinctUntilChanged()
+
+    /** Saves the provider, model and server of a primary together. */
+    suspend fun savePrimaryModel(group: AiModelGroup, choice: ModelChoice, server: String) {
+        require(choice.provider.localModelId?.let(isLocalModelExecutable) != false)
+        ds.edit { AiModelSettings.savePrimary(it, group, choice, server) }
     }
 
-    val selectedTextAIProvider: Flow<AIProvider> = ds.data.map {
-        val raw = it[Keys.SELECTED_TEXT_AI_PROVIDER]
-        executableAIProviderOrDefault(
-            AIProvider.textProviders.firstOrNull { p -> p.name == raw },
-            isLocalModelExecutable
-        )
-    }
-    suspend fun setSelectedTextAIProvider(provider: AIProvider) {
-        val resolved = executableAIProviderOrDefault(
-            provider.takeIf { it in AIProvider.textProviders },
-            isLocalModelExecutable
-        )
-        ds.edit { it[Keys.SELECTED_TEXT_AI_PROVIDER] = resolved.name }
+    suspend fun saveAiBackups(group: AiModelGroup, shown: List<AiBackup>) {
+        ds.edit { AiModelSettings.saveShownBackups(it, group, shown) }
     }
 
-    val selectedTextAIModel: Flow<String?> = ds.data.map {
-        executableAIModelOrDefault(
-            storedAIProvider(it[Keys.SELECTED_TEXT_AI_PROVIDER]),
-            it[Keys.SELECTED_TEXT_AI_MODEL],
-            isLocalModelExecutable,
-            AIProvider.GEMINI.defaultTextModel
-        )
-    }
-    suspend fun setSelectedTextAIModel(model: String) {
-        ds.edit { it[Keys.SELECTED_TEXT_AI_MODEL] = model }
+    suspend fun setTextUsesPhotoModels(same: Boolean) {
+        ds.edit { AiModelSettings.setTextUsesPhotoModels(it, same) }
     }
 
-    val modelServers = ds.data.map { prefs ->
-        val urls = buildMap {
-            for (provider in AIProvider.entries) {
-                prefs[stringPreferencesKey(CUSTOM_BASE_URL_PREFIX + provider.name)]?.let { put(provider to false, it) }
-                prefs[stringPreferencesKey(FALLBACK_BASE_URL_PREFIX + provider.name)]?.let { put(provider to true, it) }
-            }
-        }
-        ModelServers(urls, prefs[Keys.LAST_PRIMARY_CUSTOM_MODEL].orEmpty())
-    }.distinctUntilChanged()
+    /** Runs at launch and after a restore; see [AiModelSettings.moveBackupsToLists]. */
+    suspend fun moveAiBackupsToLists() {
+        ds.edit { AiModelSettings.moveBackupsToLists(it, isLocalModelExecutable) }
+    }
 
-    /** Commit the route together. None and inheritance keep the old selection for later. */
-    suspend fun saveModelChoice(slot: ModelSlot, choice: ModelChoice?, endpoint: String) {
-        val (providerKey, modelKey, enabledKey) = when (slot) {
-            ModelSlot.PHOTO -> Triple(Keys.SELECTED_AI_PROVIDER, Keys.SELECTED_AI_MODEL, null)
-            ModelSlot.PHOTO_BACKUP -> Triple(Keys.FALLBACK_PROVIDER, Keys.FALLBACK_MODEL, Keys.FALLBACK_ENABLED)
-            ModelSlot.TEXT -> Triple(Keys.SELECTED_TEXT_AI_PROVIDER, Keys.SELECTED_TEXT_AI_MODEL, Keys.SEPARATE_TEXT_PROVIDER_ENABLED)
-            ModelSlot.TEXT_BACKUP -> Triple(Keys.TEXT_FALLBACK_PROVIDER, Keys.TEXT_FALLBACK_MODEL, Keys.TEXT_FALLBACK_ENABLED)
-        }
-        require(choice != null || enabledKey != null)
+    /** Before an on-device model is deleted: a primary that uses it goes back to Gemini, its backups go. */
+    suspend fun forgetLocalModel(id: LocalModelId) {
         ds.edit { prefs ->
-            if (enabledKey != null) prefs[enabledKey] = choice != null
-            if (choice == null) return@edit
-            val provider = choice.provider
-            require(provider.localModelId?.let(isLocalModelExecutable) != false)
-            if (slot == ModelSlot.PHOTO && prefs[providerKey] == AIProvider.CUSTOM_OPENAI.name) {
-                prefs[modelKey]?.let { prefs[Keys.LAST_PRIMARY_CUSTOM_MODEL] = it }
+            if (storedAIProvider(prefs[Keys.SELECTED_AI_PROVIDER])?.localModelId == id) {
+                prefs[Keys.SELECTED_AI_PROVIDER] = AIProvider.GEMINI.name
+                prefs[Keys.SELECTED_AI_MODEL] = AIProvider.GEMINI.defaultModel
             }
-            if (provider.usesConfigurableRequestTimeout) {
-                val prefix = if (slot.backup) FALLBACK_BASE_URL_PREFIX else CUSTOM_BASE_URL_PREFIX
-                prefs[stringPreferencesKey(prefix + provider.name)] = endpoint
+            if (storedAIProvider(prefs[Keys.SELECTED_TEXT_AI_PROVIDER])?.localModelId == id) {
+                prefs[Keys.SELECTED_TEXT_AI_PROVIDER] = AIProvider.GEMINI.name
+                prefs[Keys.SELECTED_TEXT_AI_MODEL] = AIProvider.GEMINI.defaultTextModel
             }
-            prefs[providerKey] = provider.name
-            prefs[modelKey] = choice.model
+            AiModelSettings.changeBackups(prefs) { _, provider, backup -> backup.takeIf { provider.localModelId != id } }
         }
     }
+
+    /** Whether [provider] can run here: always for a remote one, once downloaded for an on-device one. */
+    fun runsHere(provider: AIProvider): Boolean = provider.localModelId?.let(isLocalModelExecutable) != false
 
     /** Upgrade removed AI model presets exactly once, including the fallback model. */
     suspend fun migrateAIModelSelections() {
@@ -1378,6 +1323,11 @@ class PreferencesStore(
                     AIProvider.upgradedLegacyModel(provider, prefs[modelKey], text)?.let {
                         prefs[modelKey] = it
                     }
+                }
+
+                AiModelSettings.changeBackups(prefs) { group, provider, backup ->
+                    val replacement = AIProvider.upgradedLegacyModel(provider, backup.model, group == AiModelGroup.TEXT)
+                    if (replacement == null) backup else backup.copy(model = replacement)
                 }
 
                 prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = 5
@@ -1444,55 +1394,12 @@ class PreferencesStore(
         ds.edit { prefs -> applyInitialSpeechProvider(provider, prefs) }
     }
 
-    /** Splits the fallback role's base URL off the shared per-provider key exactly once.
-     *  The fallback config historically read the same `customBaseURL_` entry as the primary,
-     *  so two configurations of the same provider type could never point at different servers.
-     *  Seeding the role-scoped key from the shared value keeps existing fallback setups
-     *  working after the split (Custom endpoints have no default URL to fall back to).
-     *  Idempotent and mutex-guarded so AI request paths can await completion before reading
-     *  fallback URLs on the first launch after upgrading. */
-    suspend fun migrateFallbackBaseUrls() {
-        if (fallbackBaseUrlMigrationCompleted) return
-        fallbackBaseUrlMigrationMutex.withLock {
-            if (fallbackBaseUrlMigrationCompleted) return
-            if ((ds.data.first()[Keys.FALLBACK_BASE_URL_MIGRATION_VERSION] ?: 0) >= 1) {
-                fallbackBaseUrlMigrationCompleted = true
-                return
-            }
-            ds.edit { prefs ->
-                AIProvider.values().forEach { provider ->
-                    val fallbackKey = stringPreferencesKey(FALLBACK_BASE_URL_PREFIX + provider.name)
-                    if (prefs[fallbackKey] == null) {
-                        prefs[stringPreferencesKey(CUSTOM_BASE_URL_PREFIX + provider.name)]
-                            ?.let { prefs[fallbackKey] = it }
-                    }
-                }
-                prefs[Keys.FALLBACK_BASE_URL_MIGRATION_VERSION] = 1
-            }
-            fallbackBaseUrlMigrationCompleted = true
-        }
-    }
-
     fun customBaseUrl(provider: AIProvider): Flow<String?> = ds.data.map {
         it[stringPreferencesKey(CUSTOM_BASE_URL_PREFIX + provider.name)]
     }
 
     suspend fun setCustomBaseUrl(provider: AIProvider, url: String?) {
         val key = stringPreferencesKey(CUSTOM_BASE_URL_PREFIX + provider.name)
-        ds.edit {
-            if (url.isNullOrEmpty()) it.remove(key) else it[key] = url
-        }
-    }
-
-    /** Base URL override used when the provider runs in the fallback role. Stored separately
-     *  from [customBaseUrl] so a primary and fallback of the same provider type can point at
-     *  different servers. */
-    fun fallbackCustomBaseUrl(provider: AIProvider): Flow<String?> = ds.data.map {
-        it[stringPreferencesKey(FALLBACK_BASE_URL_PREFIX + provider.name)]
-    }
-
-    suspend fun setFallbackCustomBaseUrl(provider: AIProvider, url: String?) {
-        val key = stringPreferencesKey(FALLBACK_BASE_URL_PREFIX + provider.name)
         ds.edit {
             if (url.isNullOrEmpty()) it.remove(key) else it[key] = url
         }
@@ -1580,23 +1487,14 @@ class PreferencesStore(
     }
 
     /**
-     * The photo cap for the meal capture flow under the current AI Access (#712, #801):
-     * hosted AI's per-request maximum for the plan ([hasHostedPlan]: RevenueCat reports Plus or
-     * Pro), or the smallest limit of the BYOK primary vision provider and the image fallback.
-     * See [mealPhotoCaptureLimitFor].
+     * The photo cap for the meal capture flow (#712, #801). Hosted AI takes the plan's number of
+     * photos per request ([hasHostedPlan]: Plus or Pro; see [HostedAiConstants.maxImages]) and the
+     * Worker rejects more, so the camera and picker stop there. With the user's own key it follows
+     * the primary and its usable backups; see [AiModelSettings.photoLimit].
      */
     suspend fun mealPhotoCaptureLimit(keyStore: KeyStore, hasHostedPlan: Boolean): Int {
-        val settings = foodAiCallSettings(forImages = true)
-        val primaryLimit = AIProvider.requestImageLimit(settings.provider, settings.model)
-        var fallbackLimit: Int? = null
-        // Hosted requests never reach the BYOK fallback, so its settings aren't read then.
-        if (settings.accessMode != AiAccessMode.HOSTED && fallbackEnabled.first()) {
-            val provider = selectedFallbackProvider.first()
-            val model = provider.supportedModelOrDefault(selectedFallbackModel.first())
-            val hasKey = !provider.requiresApiKey || !keyStore.apiKey(provider).isNullOrEmpty()
-            if (hasKey) fallbackLimit = AIProvider.requestImageLimit(provider, model)
-        }
-        return mealPhotoCaptureLimitFor(settings.accessMode, hasHostedPlan, primaryLimit, fallbackLimit)
+        if (aiAccessMode.first() == AiAccessMode.HOSTED) return HostedAiConstants.maxImages(hasHostedPlan)
+        return aiModelSettings.first().photoLimit({ !keyStore.apiKey(it).isNullOrEmpty() }, ::runsHere)
     }
 
     /**
@@ -1604,42 +1502,12 @@ class PreferencesStore(
      * issue ~8 sequential `.first()` calls that queued behind startup migrations and left the
      * analyzing overlay up with no network activity.
      */
-    suspend fun foodAiCallSettings(forImages: Boolean): FoodAiCallSettings {
+    suspend fun foodAiCallSettings(): FoodAiCallSettings {
         val prefs = ds.data.first()
-        val useSeparateText = !forImages && (prefs[Keys.SEPARATE_TEXT_PROVIDER_ENABLED] ?: false)
-        val primary = if (useSeparateText) {
-            executableAIProviderOrDefault(
-                storedAIProvider(prefs[Keys.SELECTED_TEXT_AI_PROVIDER]),
-                isLocalModelExecutable
-            )
-        } else {
-            executableAIProviderOrDefault(
-                AIProvider.visionProviders.firstOrNull { it.name == prefs[Keys.SELECTED_AI_PROVIDER] },
-                isLocalModelExecutable
-            )
-        }
-        val storedModel = if (useSeparateText) {
-            prefs[Keys.SELECTED_TEXT_AI_MODEL]
-        } else {
-            prefs[Keys.SELECTED_AI_MODEL]
-        }
-        val model = if (useSeparateText) {
-            primary.supportedTextModelOrDefault(
-                executableAIModelOrDefault(primary, storedModel, isLocalModelExecutable, primary.defaultTextModel)
-            )
-        } else {
-            primary.supportedModelOrDefault(
-                executableAIModelOrDefault(primary, storedModel, isLocalModelExecutable, primary.defaultModel)
-            )
-        }
-        val custom = prefs[stringPreferencesKey(CUSTOM_BASE_URL_PREFIX + primary.name)]
-            ?.takeIf { it.isNotEmpty() }
         return FoodAiCallSettings(
             accessMode = AiAccessMode.fromStorage(prefs[Keys.AI_ACCESS_MODE]),
             userContext = prefs[Keys.USER_CONTEXT].orEmpty(),
-            provider = primary,
-            model = model,
-            baseUrl = custom ?: primary.baseUrl,
+            models = AiModelSettings.read(prefs, isLocalModelExecutable),
             maxTokens = prefs[Keys.MAX_RESPONSE_TOKENS] ?: DEFAULT_MAX_RESPONSE_TOKENS,
             requestTimeoutSeconds = AIProvider.normalizedRequestTimeoutSeconds(
                 prefs[Keys.AI_REQUEST_TIMEOUT_SECONDS] ?: AIProvider.DEFAULT_REQUEST_TIMEOUT_SECONDS
@@ -1669,75 +1537,6 @@ class PreferencesStore(
     val lastRecalcGoalSignature: Flow<String?> = ds.data.map { it[Keys.LAST_RECALC_GOAL_SIGNATURE] }
     suspend fun setLastRecalcGoalSignature(value: String) {
         ds.edit { it[Keys.LAST_RECALC_GOAL_SIGNATURE] = value }
-    }
-
-    // -- Image AI fallback ------------------------------------------------
-    // Keep the original storage keys so existing users retain their configured fallback.
-    val fallbackEnabled: Flow<Boolean> = ds.data.map {
-        (it[Keys.FALLBACK_ENABLED] ?: false) &&
-            (storedAIProvider(it[Keys.FALLBACK_PROVIDER])?.localModelId?.let(isLocalModelExecutable) != false)
-    }
-    suspend fun setFallbackEnabled(v: Boolean) { ds.edit { it[Keys.FALLBACK_ENABLED] = v } }
-
-    val selectedFallbackProvider: Flow<AIProvider> = ds.data.map {
-        val raw = it[Keys.FALLBACK_PROVIDER]
-        executableAIProviderOrDefault(
-            AIProvider.visionProviders.firstOrNull { p -> p.name == raw },
-            isLocalModelExecutable
-        )
-    }
-    suspend fun setSelectedFallbackProvider(p: AIProvider) {
-        val resolved = executableAIProviderOrDefault(
-            p.takeIf { it.supportsVision },
-            isLocalModelExecutable
-        )
-        ds.edit { it[Keys.FALLBACK_PROVIDER] = resolved.name }
-    }
-
-    val selectedFallbackModel: Flow<String?> = ds.data.map {
-        executableAIModelOrDefault(
-            storedAIProvider(it[Keys.FALLBACK_PROVIDER]),
-            it[Keys.FALLBACK_MODEL],
-            isLocalModelExecutable,
-            AIProvider.GEMINI.defaultModel
-        )
-    }
-    suspend fun setSelectedFallbackModel(model: String) {
-        ds.edit { it[Keys.FALLBACK_MODEL] = model }
-    }
-
-    // -- Text AI fallback -------------------------------------------------
-    val textFallbackEnabled: Flow<Boolean> = ds.data.map {
-        (it[Keys.TEXT_FALLBACK_ENABLED] ?: false) &&
-            (storedAIProvider(it[Keys.TEXT_FALLBACK_PROVIDER])?.localModelId?.let(isLocalModelExecutable) != false)
-    }
-    suspend fun setTextFallbackEnabled(v: Boolean) { ds.edit { it[Keys.TEXT_FALLBACK_ENABLED] = v } }
-
-    val selectedTextFallbackProvider: Flow<AIProvider> = ds.data.map {
-        val raw = it[Keys.TEXT_FALLBACK_PROVIDER]
-        executableAIProviderOrDefault(
-            AIProvider.textProviders.firstOrNull { provider -> provider.name == raw },
-            isLocalModelExecutable
-        )
-    }
-    suspend fun setSelectedTextFallbackProvider(provider: AIProvider) {
-        val resolved = executableAIProviderOrDefault(
-            provider.takeIf { it in AIProvider.textProviders },
-            isLocalModelExecutable
-        )
-        ds.edit { it[Keys.TEXT_FALLBACK_PROVIDER] = resolved.name }
-    }
-
-    val selectedTextFallbackModel: Flow<String?> = ds.data.map {
-        executableAIModelOrDefault(
-            storedAIProvider(it[Keys.TEXT_FALLBACK_PROVIDER]),
-            it[Keys.TEXT_FALLBACK_MODEL],
-            isLocalModelExecutable,
-            AIProvider.GEMINI.defaultTextModel
-        )
-    }
-    suspend fun setSelectedTextFallbackModel(model: String) {
-        ds.edit { it[Keys.TEXT_FALLBACK_MODEL] = model }
     }
 
     // -- Speech Provider selection ---------------------------------------
@@ -2425,7 +2224,6 @@ class PreferencesStore(
         val SELECTED_AI_PROVIDER = stringPreferencesKey("selectedAIProvider")
         val SELECTED_AI_MODEL = stringPreferencesKey("selectedAIModel")
         val LAST_PRIMARY_CUSTOM_MODEL = stringPreferencesKey("lastPrimaryCustomAIModel")
-        val SEPARATE_TEXT_PROVIDER_ENABLED = booleanPreferencesKey("separateTextProviderEnabled")
         val SELECTED_TEXT_AI_PROVIDER = stringPreferencesKey("selectedTextAIProvider")
         val SELECTED_TEXT_AI_MODEL = stringPreferencesKey("selectedTextAIModel")
         val GEMINI_MODEL_MIGRATION_VERSION = intPreferencesKey("geminiModelMigrationVersion")
@@ -2441,7 +2239,6 @@ class PreferencesStore(
         val TEXT_FALLBACK_ENABLED = booleanPreferencesKey("textAIFallbackEnabled")
         val TEXT_FALLBACK_PROVIDER = stringPreferencesKey("selectedTextFallbackAIProvider")
         val TEXT_FALLBACK_MODEL = stringPreferencesKey("selectedTextFallbackAIModel")
-        val FALLBACK_BASE_URL_MIGRATION_VERSION = intPreferencesKey("fallbackBaseURLMigrationVersion")
         val SELECTED_SPEECH_PROVIDER = stringPreferencesKey("selectedSpeechProvider")
         val SPEECH_FALLBACK_ENABLED = booleanPreferencesKey("speechFallbackEnabled")
         val SPEECH_FALLBACK_PROVIDER = stringPreferencesKey("selectedSpeechFallbackProvider")
@@ -2555,7 +2352,6 @@ class PreferencesStore(
 
         private const val TAG = "PreferencesStore"
         private const val CUSTOM_BASE_URL_PREFIX = "customBaseURL_"
-        private const val FALLBACK_BASE_URL_PREFIX = "fallbackCustomBaseURL_"
         private const val MATCHING_SPEECH_PROVIDER_MIGRATION_VERSION = 1
     }
 }

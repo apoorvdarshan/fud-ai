@@ -45,6 +45,8 @@ final class VoiceAssistantNavigator {
     private(set) var screenRequest: VoiceAssistantNavigationRequest<VoiceAssistantScreen>?
     /// Settings section to push; a nil value shows the Settings list itself.
     private(set) var settingsRequest: VoiceAssistantNavigationRequest<ProfileSettingsCategory?>?
+    /// The place in that section to scroll to.
+    @ObservationIgnored private(set) var settingsTarget = SettingsTarget.top
     private(set) var diaryDateRequest: VoiceAssistantNavigationRequest<Date>?
     private(set) var workoutDateRequest: VoiceAssistantNavigationRequest<Date>?
     private(set) var foodEntryRequest: VoiceAssistantNavigationRequest<UUID>?
@@ -85,7 +87,10 @@ final class VoiceAssistantNavigator {
         return workoutDateRequest?.value ?? (currentScreen == .workouts ? workoutDiaryDate : clock())
     }
 
-    func show(_ screen: VoiceAssistantScreen, settingsSection: ProfileSettingsCategory? = nil) {
+    func show(
+        _ screen: VoiceAssistantScreen, settingsSection: ProfileSettingsCategory? = nil, settingsTarget: SettingsTarget = .top
+    ) {
+        self.settingsTarget = settingsTarget
         screenRequest = VoiceAssistantNavigationRequest(value: screen)
         weightForecastRequested = false
         let target: ProfileSettingsCategory? = switch screen {

@@ -49,10 +49,24 @@ class AiErrorTest {
         assertFalse(AiError.Api("sensitive raw provider text").message!!.contains("sensitive"))
     }
 
-    @Test fun combinedFailureRetainsProviderIdentityAndActionableKind() {
-        val failure = AiError.BothProvidersFailed(AIProvider.GEMINI, AIProvider.OPENROUTER, AiError.Failure(AiErrorKind.CREDITS))
-        assertEquals(AIProvider.GEMINI, failure.primary)
-        assertEquals(AIProvider.OPENROUTER, failure.fallback)
-        assertEquals(AiErrorKind.CREDITS, failure.kind)
+    @Test fun whenEverythingFailsTheMostUsefulReasonIsKept() {
+        val credits = AiError.Failure(AiErrorKind.CREDITS)
+        val vague = AiError.InvalidResponse
+        val limit = AiError.Failure(AiErrorKind.RATE_LIMIT)
+
+        assertSame("no backup", limit, AiError.afterAll(listOf(limit), listOf(AIProvider.GEMINI)))
+
+        val two = listOf(AIProvider.GEMINI, AIProvider.OPENROUTER)
+        val one = AiError.afterAll(listOf(limit, credits), two) as AiError.AllProvidersFailed
+        assertEquals(AIProvider.GEMINI, one.primary)
+        assertEquals(listOf(AIProvider.OPENROUTER), one.backups)
+        assertEquals(AiErrorKind.CREDITS, one.kind)
+        assertSame("Coach shows the plain reason", credits, AiError.afterAllForCoach(listOf(limit, credits), two))
+
+        val three = two + AIProvider.GROQ
+        val several = AiError.afterAllForCoach(listOf(limit, credits, vague), three) as AiError.AllProvidersFailed
+        assertEquals(AiErrorKind.CREDITS, several.kind)
+        assertTrue(!several.kind.isLimit)
+        assertTrue(AiError.afterAll(listOf(credits, limit, vague), three).let { (it as AiError).kind.isLimit })
     }
 }

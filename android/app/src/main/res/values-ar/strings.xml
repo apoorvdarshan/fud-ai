@@ -760,7 +760,6 @@
     <string name="model_photos">الصور واللقطات</string>
     <string name="model_text">النص والمحادثة</string>
     <string name="model_backup">احتياطي</string>
-    <string name="model_same">نفس النموذج الأساسي للصور</string>
     <string name="model_no_matches">لا توجد نماذج مطابقة</string>
     <string name="model_keys">مفاتيح API</string>
     <string name="model_advanced">إعدادات متقدمة</string>
@@ -1714,7 +1713,6 @@
     <string name="analysis_stage_requesting">في انتظار مزود الذكاء الاصطناعي…</string>
     <string name="analysis_stage_responding">جارٍ قراءة الرد…</string>
     <string name="analysis_stage_validating">جارٍ التحقق من بيانات التغذية…</string>
-    <string name="analysis_stage_fallback_attempt">جارٍ تجربة النموذج الاحتياطي (المحاولة %1$d)…</string>
     <string name="analysis_elapsed_seconds">الوقت المنقضي: %1$d ث</string>
     <string name="coach_analyze_image_default">حلّل هذه الصورة.</string>
     <string name="delete_food_preview">معاينة</string>

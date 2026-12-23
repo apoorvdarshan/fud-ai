@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">사진 및 이미지와 동일</string>
+    <string name="model_backup_number">예비 %1$d</string>
+    <string name="model_add_backup">예비 모델 추가</string>
+    <string name="model_remove_backup">예비 모델 제거</string>
+    <string name="model_choose">선택</string>
+    <string name="model_order_note">앞 모델이 실패하거나 한도에 도달하면 위에서부터 차례로 시도해요.</string>
+    <string name="model_repeated">위에서 이미 사용 중이라 건너뛰어요</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">무료 옵션</string>
+    <string name="free_options_gemini">무료 일일 한도가 Gemini Flash보다 훨씬 높아요. 처음 시작하기에 가장 좋아요.</string>
+    <string name="free_options_groq">한도가 Gemini와 별개라 예비 모델로 좋아요. 스캔당 사진 최대 3장.</string>
+    <string name="free_options_openrouter">무료 일일 한도가 작아요. 마지막 예비 모델로 좋아요.</string>
+    <string name="free_options_use">이 모델 사용</string>
+    <string name="free_options_use_primary">주요 모델로 사용</string>
+    <string name="free_options_use_backup">예비 모델로 추가</string>
+    <string name="free_options_order">모델마다 한도가 따로 있어서 몇 개를 순서대로 추가하면 무료 스캔을 더 오래 쓸 수 있어요.</string>
+    <string name="free_options_limits">한도는 바뀔 수 있어요. 현재 한도는 제공자에게서 확인하세요.</string>
+    <string name="free_options_google">무료 등급에서는 보낸 내용을 Google이 제품 개선에 사용할 수 있어요.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">%1$s(으)로 시도하는 중…</string>
+    <string name="ai_error_all_failed">%1$s 및 모든 예비 모델이 실패했습니다. %2$s</string>
+    <string name="ai_limit_add_backup">예비 모델 추가</string>
+    <string name="ai_limit_hosted">AI는 Fud AI에 맡기기</string>
+    <string name="ai_limit_meal_kept">식사가 그대로 남아 있어요</string>
+</resources>

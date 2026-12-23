@@ -241,6 +241,8 @@ final class MissingNutrientsEstimator {
         case HostedAIQuotaError.quotaExceeded: showsQuotaPaywall = true
         case HostedAIQuotaError.noActiveSubscription: showsPlans = true
         case GeminiService.AnalysisError.noAPIKey: errorMessage = GeminiService.analysisErrorMessage(error)
+        // Says what helps, without a way out of the page: that would lose the food on it.
+        case _ where AIErrorKind(error)?.isLimit == true: errorMessage = GeminiService.analysisErrorMessage(error)
         default: errorMessage = String(localized: "Couldn't estimate the missing nutrients. Try again.")
         }
     }

@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">Bir bilgisayar bir şeyi silmeden veya hedeflerini, profilini ya da ayarlarını değiştirmeden önce Fud AI bu telefonda sorar.</string>
     <string name="computer_link_failed">Başlatılamadı. Kapatıp yeniden aç.</string>
     <string name="computer_link_no_wifi">Bilgisayarının kullandığı Wi-Fi ağına bağlan.</string>
+    <string name="computer_link_tailscale">Tailscale’i de Kullan</string>
+    <string name="computer_link_tailscale_footer">Tailscale bu telefonda ve bilgisayarında açıkken, farklı ağlarda olsalar bile kendiliğinden bağlanırlar. Fud AI yine de ekranda açık kalmalı.</string>
+    <string name="computer_link_tailscale_address">Bu telefonun Tailscale adresi: %1$s</string>
+    <string name="computer_link_tailscale_off">Bu telefonda Tailscale’i aç.</string>
     <string name="computer_link_ready">Bu sayfayı açık tut ve bilgisayarındaki yapay zekâya şunu söyle: “Telefonumdaki Fud AI’a bağlan.”</string>
     <string name="computer_link_address">Bu telefonu bulamazsa ona şu adresi ver: %1$s</string>
     <string name="computer_link_connected">Şu an bağlı</string>

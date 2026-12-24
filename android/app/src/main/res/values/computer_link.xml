@@ -9,6 +9,11 @@
     <string name="computer_link_asks_first_footer">Fud AI asks on this phone before a computer deletes something or changes your goals, profile or settings.</string>
     <string name="computer_link_failed">This couldn\'t start. Turn it off and on again.</string>
     <string name="computer_link_no_wifi">Join the Wi-Fi your computer uses.</string>
+    <string name="computer_link_tailscale">Also Use Tailscale</string>
+    <string name="computer_link_tailscale_footer">When Tailscale is on for this phone and your computer, they connect by themselves, even on different networks. Fud AI still has to be open on screen.</string>
+    <!-- An address such as 100.100.1.2 -->
+    <string name="computer_link_tailscale_address">This phone\'s Tailscale address: %1$s</string>
+    <string name="computer_link_tailscale_off">Turn on Tailscale on this phone.</string>
     <string name="computer_link_ready">Keep this page open and tell the AI on your computer: “Connect to Fud AI on my phone.”</string>
     <string name="computer_link_address">If it can\'t find this phone, give it this address: %1$s</string>
     <string name="computer_link_connected">Connected now</string>

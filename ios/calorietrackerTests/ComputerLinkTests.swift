@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import Network
 import Testing
 @testable import calorietracker
 
@@ -52,6 +53,15 @@ struct ComputerLinkTests {
         #expect(ComputerLink.cleanName("  Zoë’s\nMacBook\u{202E} ") == "Zoë’sMacBook")
         #expect(ComputerLink.cleanName(String(repeating: "a", count: 90)).count == 40)
         #expect(!ComputerLink.cleanName("\u{200B}\n").isEmpty)
+    }
+
+    @Test func tailscaleAddressesAreTold() throws {
+        for (text, isTailscale) in [
+            ("100.64.0.1", true), ("100.127.255.254", true), ("::ffff:100.100.1.2", true), ("fd7a:115c:a1e0::ca33:8f36", true),
+            ("100.63.0.1", false), ("100.128.0.1", false), ("192.168.1.4", false), ("fd7a:115c:a1e1::1", false),
+        ] {
+            #expect(ComputerLinkAddress.isTailscale(NWEndpoint.Host(text)) == isTailscale, "\(text)")
+        }
     }
 
     // MARK: Actions

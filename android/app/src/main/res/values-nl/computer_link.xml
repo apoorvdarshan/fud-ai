@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">Fud AI vraagt het op deze telefoon voordat een computer iets verwijdert of je doelen, profiel of instellingen wijzigt.</string>
     <string name="computer_link_failed">Dit kon niet starten. Zet het uit en weer aan.</string>
     <string name="computer_link_no_wifi">Maak verbinding met de wifi die je computer gebruikt.</string>
+    <string name="computer_link_tailscale">Ook Tailscale gebruiken</string>
+    <string name="computer_link_tailscale_footer">Als Tailscale aanstaat op deze telefoon en je computer, maken ze vanzelf verbinding, ook op verschillende netwerken. Fud AI moet nog steeds open op het scherm staan.</string>
+    <string name="computer_link_tailscale_address">Tailscale-adres van deze telefoon: %1$s</string>
+    <string name="computer_link_tailscale_off">Zet Tailscale aan op deze telefoon.</string>
     <string name="computer_link_ready">Houd deze pagina open en zeg tegen de AI op je computer: “Maak verbinding met Fud AI op mijn telefoon.”</string>
     <string name="computer_link_address">Als die deze telefoon niet kan vinden, geef dan dit adres: %1$s</string>
     <string name="computer_link_connected">Nu verbonden</string>

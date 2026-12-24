@@ -3,10 +3,9 @@ import { chmodSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "n
 import { connect } from "node:net";
 import { homedir, hostname } from "node:os";
 import { join } from "node:path";
-import { findPhones, isBlocked } from "./discover.mjs";
+import { DEFAULT_PORT, findPhones, findTailscalePhones, isBlocked, isTailscale } from "./discover.mjs";
 import { LinkError, startPairing, startSession, Wire } from "./secure.mjs";
 
-export const DEFAULT_PORT = 47820;
 /** A little longer than the phone waits for the person to answer. */
 const CALL_TIMEOUT = 55_000;
 
@@ -61,7 +60,8 @@ export function parseAddress(text) {
 function openWire({ host, port }) {
   return new Promise((resolve, reject) => {
     const socket = connect({ host, port });
-    const timer = setTimeout(() => socket.destroy(new Error("No answer")), 2000);
+    // Tailscale may first have to find a way between two networks.
+    const timer = setTimeout(() => socket.destroy(new Error("No answer")), isTailscale(host) ? 5000 : 2000);
     const fail = (error) => (clearTimeout(timer), reject(new LinkError("unreachable", error.message)));
     socket.once("error", fail);
     socket.once("connect", () => {
@@ -76,7 +76,8 @@ function openWire({ host, port }) {
 const noPhone = async (error) =>
   ["not_found", "unreachable"].includes(error.code) && await isBlocked() ? new LinkError("blocked") : error;
 
-const sameAddress = (a, b) => a.host === b.host && a.port === b.port;
+/** Phones on this network first, then those in the person's Tailscale network. */
+const findEverywhere = async () => (await Promise.all([findPhones(), findTailscalePhones()])).flat();
 
 export class PhoneLink {
   book = new PhoneBook();
@@ -96,7 +97,7 @@ export class PhoneLink {
   /** Starts approval on the phone that has its Connect to Computer page open. Resolves with the code. */
   async pair(address) {
     this.#pairing = null;
-    const places = address ? [parseAddress(address)] : await findPhones();
+    const places = address ? [parseAddress(address)] : await findEverywhere();
     let failure = new LinkError("not_found");
     for (const place of places) {
       let wire;
@@ -168,8 +169,9 @@ export class PhoneLink {
           await startSession(wire, phone);
           this.#wire = wire;
           const hello = await this.#request("hello", undefined, 4000);
-          this.#phone = { ...phone, phone: hello.phone ?? phone.phone, address: place };
-          if (this.book.all()[0]?.id !== phone.id || !sameAddress(phone.address, place)) this.book.putFirst(this.#phone);
+          const tailscale = typeof hello.tailscale === "string" ? parseAddress(hello.tailscale) : null;
+          this.#phone = { ...phone, phone: hello.phone ?? phone.phone, address: place, tailscale };
+          if (JSON.stringify(this.book.all()[0]) !== JSON.stringify(this.#phone)) this.book.putFirst(this.#phone);
           this.onTools(hello.tools);
           return true;
         } catch (error) {
@@ -181,8 +183,10 @@ export class PhoneLink {
       }
       return false;
     };
-    for (const phone of phones) if (phone.address && await attempt(phone.address, [phone])) return;
-    for (const place of await findPhones()) if (await attempt(place, phones)) return;
+    for (const phone of phones) {
+      for (const place of [phone.address, phone.tailscale]) if (place && await attempt(place, [phone])) return;
+    }
+    for (const place of await findEverywhere()) if (await attempt(place, phones)) return;
     throw await noPhone(failure);
   }
 

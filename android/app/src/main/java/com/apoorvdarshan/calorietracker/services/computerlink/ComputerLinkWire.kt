@@ -6,6 +6,7 @@ import kotlinx.serialization.json.jsonObject
 import java.io.Closeable
 import java.io.DataInputStream
 import java.io.IOException
+import java.net.InetAddress
 import java.net.Socket
 import java.nio.ByteBuffer
 
@@ -21,6 +22,9 @@ internal class ComputerLinkWire(private val socket: Socket) : Closeable {
     private var received = 0L
 
     val plainMessages = mutableListOf<ByteArray>()
+
+    /** The address on this phone the computer connected to. */
+    val localAddress: InetAddress get() = socket.localAddress
 
     fun secure(keys: ComputerLinkCrypto.Keys) {
         this.keys = keys

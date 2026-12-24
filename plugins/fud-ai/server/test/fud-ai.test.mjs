@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { encodeQuery, readAnswers } from "../lib/discover.mjs";
+import { encodeQuery, isTailscale, readAnswers, readTailscale } from "../lib/discover.mjs";
 import { parseAddress } from "../lib/phone.mjs";
 import * as secure from "../lib/secure.mjs";
 import { fakePhone } from "./fake-phone.mjs";
@@ -16,7 +16,7 @@ const program = fileURLToPath(new URL("../fud-ai.mjs", import.meta.url));
 /** The program as an AI app runs it. */
 function start(t) {
   const home = mkdtempSync(join(tmpdir(), "fud-ai-test-"));
-  const child = spawn(process.execPath, [program], { env: { ...process.env, FUD_AI_HOME: home }, stdio: ["pipe", "pipe", "inherit"] });
+  const child = spawn(process.execPath, [program], { env: { ...process.env, FUD_AI_HOME: home, FUD_AI_TAILSCALE: join(home, "none") }, stdio: ["pipe", "pipe", "inherit"] });
   const waiting = new Map();
   const notes = [];
   createInterface({ input: child.stdout }).on("line", (line) => {
@@ -116,4 +116,36 @@ test("addresses and network announcements", () => {
   // One A record whose name is a pointer to itself must not loop forever.
   const loop = Buffer.from("000084000000000100000000c00c00010001000000780004c0a80114", "hex");
   assert.deepEqual(readAnswers(loop), []);
+});
+
+test("a phone that left the Wi-Fi is reached at its Tailscale address", async (t) => {
+  const phone = await fakePhone({ onCall: () => ({ ok: true }) });
+  t.after(phone.close);
+  phone.tailscale = phone.address;
+  const { call, home } = start(t);
+  await call("connect_phone", { address: phone.address });
+  await call("finish_connecting");
+
+  const file = join(home, "phones.json");
+  const saved = JSON.parse(readFileSync(file, "utf8")).phones[0];
+  assert.deepEqual(saved.tailscale, parseAddress(phone.address));
+  // Port 1 on this computer refuses, like an address the phone no longer has.
+  writeFileSync(file, JSON.stringify({ phones: [{ ...saved, address: { host: "127.0.0.1", port: 1 } }] }));
+  phone.drop();
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.equal((await call("log_water", { amount: 1, unit: "l" })).isError, false);
+  assert.deepEqual(JSON.parse(readFileSync(file, "utf8")).phones[0].address, saved.tailscale);
+});
+
+test("only phones that are on in the Tailscale network are tried", () => {
+  const status = { Peer: {
+    a: { OS: "iOS", Online: true, TailscaleIPs: ["fd7a:115c:a1e0::1", "100.100.1.2"] },
+    b: { OS: "android", Online: false, TailscaleIPs: ["100.100.1.3"] },
+    c: { OS: "linux", Online: true, TailscaleIPs: ["100.100.1.4"] },
+    d: { OS: "android", Online: true, TailscaleIPs: ["100.127.1.5"] },
+    e: { OS: "iOS", Online: true },
+  } };
+  assert.deepEqual(readTailscale(JSON.stringify(status)).map(({ host }) => host), ["100.100.1.2", "100.127.1.5"]);
+  assert.deepEqual(readTailscale("Tailscale is stopped."), []);
+  assert.deepEqual(["100.63.0.1", "100.64.0.1", "100.127.0.1", "100.128.0.1", "192.168.1.4"].map(isTailscale), [false, true, true, false, false]);
 });

@@ -26,10 +26,12 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.net.InetAddress
 import java.math.BigInteger
 import java.security.KeyFactory
 import java.security.interfaces.ECPublicKey
@@ -85,6 +87,16 @@ class ComputerLinkTest {
         // A point that isn't on the curve.
         val bad = computerKey.copyOf().also { it[64] = (it[64] + 1).toByte() }
         assertThrows(Exception::class.java) { ComputerLinkCrypto.sharedSecret(phone, bad) }
+    }
+
+    @Test
+    fun tailscaleAddressesAreTold() {
+        for (address in listOf("100.64.0.1", "100.127.255.254", "::ffff:100.100.1.2", "fd7a:115c:a1e0::ca33:8f36")) {
+            assertTrue(address, ComputerLink.isTailscale(InetAddress.getByName(address)))
+        }
+        for (address in listOf("100.63.0.1", "100.128.0.1", "192.168.1.4", "fd7a:115c:a1e1::1")) {
+            assertFalse(address, ComputerLink.isTailscale(InetAddress.getByName(address)))
+        }
     }
 
     @Test

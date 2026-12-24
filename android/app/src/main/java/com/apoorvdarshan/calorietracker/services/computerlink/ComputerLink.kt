@@ -40,6 +40,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import java.io.IOException
 import java.net.Inet4Address
+import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.net.Socket
@@ -63,7 +64,7 @@ sealed interface ComputerLinkQuestion {
 
 /**
  * Settings → Connect to Computer: lets the AI on a computer the person approved use the app over
- * the local network, while Fud AI is on screen. Off until it is turned on, and nothing listens
+ * the local network or the person's Tailscale network, while Fud AI is on screen. Off until it is turned on, and nothing listens
  * while it is off. shared/computer-link/README.md describes the messages.
  *
  * Everything here runs on [scope]'s main thread; only the blocking socket calls leave it.
@@ -81,6 +82,8 @@ class ComputerLink internal constructor(
         val port: Int = PREFERRED_PORT,
         val enabled: Boolean = false,
         val asksFirst: Boolean = true,
+        /** Computers in the person's Tailscale network can connect too. */
+        val usesTailscale: Boolean = false,
         val computers: List<LinkedComputer> = emptyList(),
         /** The computers connected right now. */
         val connectedIds: Set<String> = emptySet()
@@ -123,6 +126,11 @@ class ComputerLink internal constructor(
 
     fun setAsksFirst(asksFirst: Boolean) = change { it.copy(asksFirst = asksFirst) }
 
+    fun setUsesTailscale(uses: Boolean) {
+        change { it.copy(usesTailscale = uses) }
+        if (!uses) connections.filter { isFromTailscale(it.wire.localAddress) }.forEach { it.wire.close() }
+    }
+
     fun remove(computer: LinkedComputer) {
         change { saved -> saved.copy(computers = saved.computers.filterNot { it.id == computer.id }) }
         connections.filter { it.computerId == computer.id }.forEach { it.wire.close() }
@@ -140,7 +148,7 @@ class ComputerLink internal constructor(
         val saved = withContext(Dispatchers.IO) { store.load() }
         if (isLoaded) return
         isLoaded = true
-        _state.update { it.copy(enabled = saved.enabled, asksFirst = saved.asksFirst, computers = saved.computers) }
+        _state.update { it.copy(enabled = saved.enabled, asksFirst = saved.asksFirst, usesTailscale = saved.usesTailscale, computers = saved.computers) }
     }
 
     private fun change(transform: (State) -> State) {
@@ -154,7 +162,7 @@ class ComputerLink internal constructor(
 
     private suspend fun save() {
         val state = _state.value
-        withContext(Dispatchers.IO) { store.save(ComputerLinkStore.Saved(state.enabled, state.asksFirst, state.computers)) }
+        withContext(Dispatchers.IO) { store.save(ComputerLinkStore.Saved(state.enabled, state.asksFirst, state.usesTailscale, state.computers)) }
     }
 
     // MARK: - Listening
@@ -190,7 +198,7 @@ class ComputerLink internal constructor(
                 announce(socket.localPort)
                 while (true) {
                     val client = withContext(Dispatchers.IO) { socket.accept() }
-                    if (connections.size >= MAXIMUM_CONNECTIONS || arrivedOverCellular(client)) client.close()
+                    if (connections.size >= MAXIMUM_CONNECTIONS || !mayConnect(client.localAddress)) client.close()
                     else scope.launch { serve(client) }
                 }
             }
@@ -348,6 +356,7 @@ class ComputerLink internal constructor(
             put("platform", "android")
             put("phone", phoneName())
             put("tools", JsonArray(currentActions().availableTools().map { it.mcp }))
+            if (_state.value.usesTailscale) tailscaleAddress()?.let { put("tailscale", "$it:${_state.value.port}") }
         }
         "call" -> {
             val params = request["params"] as? JsonObject ?: JsonObject(emptyMap())
@@ -421,16 +430,25 @@ class ComputerLink internal constructor(
         addresses(NetworkCapabilities.TRANSPORT_WIFI, NetworkCapabilities.TRANSPORT_ETHERNET)
             .firstOrNull { it is Inet4Address }?.hostAddress
 
-    /** A mobile network must not reach the app, only the local one. */
-    private fun arrivedOverCellular(socket: Socket): Boolean =
-        socket.localAddress in addresses(NetworkCapabilities.TRANSPORT_CELLULAR)
+    /** This phone's address in the person's Tailscale network, while the Tailscale app is on. */
+    fun tailscaleAddress(): String? =
+        addresses(NetworkCapabilities.TRANSPORT_VPN).firstOrNull { it is Inet4Address && isTailscale(it) }?.hostAddress
+
+    /** [address] is the one on this phone the computer connected to. A mobile network must not reach the app. */
+    private fun mayConnect(address: InetAddress): Boolean =
+        address !in addresses(NetworkCapabilities.TRANSPORT_CELLULAR) && (_state.value.usesTailscale || !isFromTailscale(address))
+
+    private fun isFromTailscale(address: InetAddress): Boolean =
+        isTailscale(address) && address in addresses(NetworkCapabilities.TRANSPORT_VPN)
 
     @Suppress("DEPRECATION") // The one way to list networks without following every change.
     private fun addresses(vararg transports: Int) = runCatching {
         val manager = context.getSystemService(ConnectivityManager::class.java)
         manager.allNetworks.filter { network ->
             manager.getNetworkCapabilities(network)?.let { can ->
-                !can.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && transports.any(can::hasTransport)
+                // A VPN also has the transports it runs over.
+                can.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == (NetworkCapabilities.TRANSPORT_VPN in transports) &&
+                    transports.any(can::hasTransport)
             } == true
         }.flatMap { network -> manager.getLinkProperties(network)?.linkAddresses.orEmpty().map { it.address } }
     }.getOrDefault(emptyList())
@@ -442,6 +460,15 @@ class ComputerLink internal constructor(
         private const val MAXIMUM_CONNECTIONS = 8
         private const val HANDSHAKE_MILLIS = 10_000L
         private const val ANSWER_MILLIS = 45_000L
+
+        private val TAILSCALE_IPV6 = listOf(0xFD, 0x7A, 0x11, 0x5C, 0xA1, 0xE0).map { it.toByte() }
+
+        /** Tailscale gives every device an address from 100.64.0.0/10 and fd7a:115c:a1e0::/48. */
+        internal fun isTailscale(address: InetAddress): Boolean {
+            val bytes = address.address
+            return if (bytes.size == 4) bytes[0].toInt() == 100 && bytes[1].toInt() and 0xC0 == 0x40
+            else bytes.take(TAILSCALE_IPV6.size) == TAILSCALE_IPV6
+        }
 
         /** The computer chose this text, so it is one short line before a person sees it. */
         internal fun cleanName(name: String?, unnamed: String): String {

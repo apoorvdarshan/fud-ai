@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lets the AI on this computer use the Fud AI app on your phone, over your own Wi-Fi.
+// Lets the AI on this computer use the Fud AI app on your phone, over your own Wi-Fi or Tailscale.
 // An MCP server over standard input and output. No packages, no account, no server of ours.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -9,7 +9,7 @@ import { configFolder, PhoneLink, writePrivately } from "./lib/phone.mjs";
 const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const GUIDE = "https://www.fud-ai.app/guides/connect-computer";
-const OPEN_APP = "Ask the user to open Fud AI on their phone and keep it on screen, on the same Wi-Fi as this computer, with Settings → Connect to Computer turned on. Then try again.";
+const OPEN_APP = "Ask the user to open Fud AI on their phone and keep it on screen, with Settings → Connect to Computer turned on. The phone has to be on the same Wi-Fi as this computer, or Tailscale has to be on for both, with Also Use Tailscale turned on on that page. Then try again.";
 
 const INSTRUCTIONS = `These tools use the real Fud AI calorie tracker on the user's phone: their diary, goals, weight, water, fasts, workouts and settings.
 Fud AI has to be open on the phone's screen. If no phone is connected yet, call connect_phone.
@@ -40,7 +40,7 @@ const OWN_TOOLS = [
 
 const REASONS = {
   not_paired: "No phone is connected yet. Call connect_phone.",
-  not_found: `Fud AI wasn't found on this network. ${OPEN_APP} If it still isn't found, use the address shown on that page with connect_phone.`,
+  not_found: `Fud AI wasn't found. ${OPEN_APP} If it still isn't found, use the address shown on that page with connect_phone.`,
   blocked: "This Mac doesn't let the app you run in use the local network, so the phone can't be reached. Ask the user to open System Settings → Privacy & Security → Local Network, turn on the app this runs in (such as Claude, Codex, OpenCode or the terminal), quit and reopen that app, and try again.",
   unreachable: `Fud AI didn't answer. ${OPEN_APP}`,
   disconnected: `The phone closed the connection. ${OPEN_APP}`,

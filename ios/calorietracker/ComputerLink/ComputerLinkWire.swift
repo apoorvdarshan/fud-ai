@@ -25,6 +25,12 @@ final class ComputerLinkWire {
         self.connection = connection
     }
 
+    /// The address on this phone the computer connected to.
+    var localHost: NWEndpoint.Host? {
+        guard case .hostPort(let host, _) = connection.currentPath?.localEndpoint else { return nil }
+        return host
+    }
+
     func start() {
         connection.stateUpdateHandler = { [weak self] state in
             MainActor.assumeIsolated {

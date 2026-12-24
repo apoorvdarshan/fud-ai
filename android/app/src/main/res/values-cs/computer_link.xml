@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">Fud AI se na tomto telefonu zeptá, než počítač něco smaže nebo změní vaše cíle, profil či nastavení.</string>
     <string name="computer_link_failed">Nepodařilo se to spustit. Vypněte to a znovu zapněte.</string>
     <string name="computer_link_no_wifi">Připojte se k Wi-Fi, kterou používá váš počítač.</string>
+    <string name="computer_link_tailscale">Používat i Tailscale</string>
+    <string name="computer_link_tailscale_footer">Když je Tailscale zapnutý v tomto telefonu i v počítači, připojí se samy, i když jsou v různých sítích. Fud AI musí být i tak otevřená na obrazovce.</string>
+    <string name="computer_link_tailscale_address">Adresa tohoto telefonu v Tailscale: %1$s</string>
+    <string name="computer_link_tailscale_off">Zapněte v tomto telefonu Tailscale.</string>
     <string name="computer_link_ready">Nechte tuto stránku otevřenou a řekněte AI ve svém počítači: „Připoj se k Fud AI v mém telefonu.“</string>
     <string name="computer_link_address">Pokud tento telefon nenajde, zadejte jí tuto adresu: %1$s</string>
     <string name="computer_link_connected">Právě připojeno</string>

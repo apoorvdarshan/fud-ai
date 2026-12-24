@@ -6,7 +6,7 @@ license: MIT
 
 # Use Fud AI on the user's phone
 
-The Fud AI tools work in the real app on the user's phone, over their own Wi-Fi. Fud AI has to be open on the phone's screen.
+The Fud AI tools work in the real app on the user's phone, over their own Wi-Fi or Tailscale. Fud AI has to be open on the phone's screen.
 
 ## First time
 

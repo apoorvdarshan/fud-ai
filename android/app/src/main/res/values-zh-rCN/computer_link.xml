@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">电脑删除内容或更改你的目标、个人资料或设置之前，Fud AI 会在这部手机上询问。</string>
     <string name="computer_link_failed">无法启动。请关闭后重新打开。</string>
     <string name="computer_link_no_wifi">请连接电脑所用的 Wi-Fi。</string>
+    <string name="computer_link_tailscale">同时使用 Tailscale</string>
+    <string name="computer_link_tailscale_footer">当这部手机和您的电脑都开启 Tailscale 时，即使在不同网络下也会自动连接。Fud AI 仍需在屏幕上打开。</string>
+    <string name="computer_link_tailscale_address">这部手机的 Tailscale 地址：%1$s</string>
+    <string name="computer_link_tailscale_off">请在这部手机上开启 Tailscale。</string>
     <string name="computer_link_ready">保持此页面打开，并对电脑上的 AI 说：“连接我手机上的 Fud AI。”</string>
     <string name="computer_link_address">如果找不到这部手机，请提供此地址：%1$s</string>
     <string name="computer_link_connected">当前已连接</string>

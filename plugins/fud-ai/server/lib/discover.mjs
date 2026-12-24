@@ -1,6 +1,11 @@
-// Finds phones announcing Fud AI on the local network (Bonjour, also called mDNS).
+// Finds phones: on the local network, where Fud AI announces itself (Bonjour, also called mDNS), and
+// in the person's Tailscale network.
+import { execFile } from "node:child_process";
 import { createSocket } from "node:dgram";
 import { networkInterfaces } from "node:os";
+
+/** The port Fud AI listens on, unless something else on the phone has it. */
+export const DEFAULT_PORT = 47820;
 
 const GROUP = "224.0.0.251";
 const PORT = 5353;
@@ -138,4 +143,35 @@ export async function findPhones(timeout = 4000) {
       });
     }
   });
+}
+
+/** Tailscale gives every device an address from 100.64.0.0/10. */
+export const isTailscale = (host) => /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+$/.test(host);
+
+// Windows would also run a program of that name from the current folder, so only its full path is used there.
+const TAILSCALE = process.env.FUD_AI_TAILSCALE ? [process.env.FUD_AI_TAILSCALE]
+  : process.platform === "win32" ? [`${process.env.ProgramFiles ?? "C:\\Program Files"}\\Tailscale\\tailscale.exe`]
+  : ["tailscale", "/Applications/Tailscale.app/Contents/MacOS/Tailscale", "/opt/homebrew/bin/tailscale", "/usr/local/bin/tailscale"];
+
+/** Phones that are on in the person's Tailscale network, when this computer is in one. Same shape as `findPhones`. */
+export async function findTailscalePhones() {
+  for (const program of TAILSCALE) {
+    const status = await new Promise((resolve) => {
+      const options = { timeout: 3000, maxBuffer: 32 * 1024 * 1024, windowsHide: true, env: { ...process.env, TAILSCALE_BE_CLI: "1" } };
+      execFile(program, ["status", "--json"], options, (error, output) => resolve(error ? null : output));
+    });
+    if (status) return readTailscale(status);
+  }
+  return [];
+}
+
+export function readTailscale(status) {
+  try {
+    return Object.values(JSON.parse(status).Peer ?? {})
+      .filter(({ Online, OS }) => Online && ["ios", "android"].includes(OS?.toLowerCase()))
+      .flatMap(({ TailscaleIPs }) => (TailscaleIPs ?? []).filter(isTailscale).slice(0, 1))
+      .map((host) => ({ host, port: DEFAULT_PORT }));
+  } catch {
+    return [];
+  }
 }

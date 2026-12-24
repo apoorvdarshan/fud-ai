@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
+import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.PanTool
 import androidx.compose.material3.CircularProgressIndicator
@@ -67,6 +68,18 @@ internal fun ComputerLinkSettings(link: ComputerLink) {
             Status(link, state)
         }
     }
+    if (state.enabled) {
+        SectionCard(footer = stringResource(R.string.computer_link_tailscale_footer)) {
+            ToggleRow(
+                stringResource(R.string.computer_link_tailscale), state.usesTailscale, icon = Icons.Outlined.Hub,
+                switchModifier = Modifier.testTag("settings.computerLink.tailscale"), onChange = link::setUsesTailscale
+            )
+            if (state.usesTailscale) {
+                SettingsDivider()
+                TailscaleStatus(link, state)
+            }
+        }
+    }
     SectionCard {
         SettingRow(stringResource(R.string.computer_link_set_up), "", icon = Icons.Outlined.MenuBook) {
             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, GUIDE_URL.toUri())) }
@@ -87,12 +100,31 @@ internal fun ComputerLinkSettings(link: ComputerLink) {
     }
 }
 
+/** The address as a person types it: the port only when it isn't the usual one. */
+private fun ComputerLink.State.typed(address: String) = if (port == ComputerLink.PREFERRED_PORT) address else "$address:$port"
+
+@Composable
+private fun TailscaleStatus(link: ComputerLink, state: ComputerLink.State) = Column(
+    Modifier.padding(horizontal = AppLayout.CardPadding, vertical = 12.dp)
+) {
+    val address = remember(state.status) { link.tailscaleAddress() }
+    if (address == null) SettingsNotice(stringResource(R.string.computer_link_tailscale_off))
+    else SelectionContainer {
+        Text(
+            stringResource(R.string.computer_link_tailscale_address, state.typed(address)),
+            fontSize = 15.sp, lineHeight = 20.sp, color = settingsGrey
+        )
+    }
+}
+
 @Composable
 private fun Status(link: ComputerLink, state: ComputerLink.State) = Column(
     Modifier.padding(horizontal = AppLayout.CardPadding, vertical = 12.dp),
     verticalArrangement = Arrangement.spacedBy(6.dp)
 ) {
-    val address = remember(state.status) { link.wifiAddress() }
+    val address = remember(state.status, state.usesTailscale) {
+        link.wifiAddress() ?: if (state.usesTailscale) link.tailscaleAddress() else null
+    }
     when {
         state.status == ComputerLink.Status.FAILED -> SettingsNotice(stringResource(R.string.computer_link_failed))
         state.status != ComputerLink.Status.READY -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = AppColors.Calorie)
@@ -101,10 +133,7 @@ private fun Status(link: ComputerLink, state: ComputerLink.State) = Column(
             Text(stringResource(R.string.computer_link_ready), fontSize = 15.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurface)
             SelectionContainer {
                 Text(
-                    stringResource(
-                        R.string.computer_link_address,
-                        if (state.port == ComputerLink.PREFERRED_PORT) address else "$address:${state.port}"
-                    ),
+                    stringResource(R.string.computer_link_address, state.typed(address)),
                     fontSize = 15.sp, lineHeight = 20.sp, color = settingsGrey
                 )
             }

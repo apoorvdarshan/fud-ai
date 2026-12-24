@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">컴퓨터가 무언가를 삭제하거나 목표, 프로필, 설정을 바꾸기 전에 Fud AI가 이 휴대폰에서 묻습니다.</string>
     <string name="computer_link_failed">시작할 수 없습니다. 껐다가 다시 켜세요.</string>
     <string name="computer_link_no_wifi">컴퓨터가 사용하는 Wi-Fi에 연결하세요.</string>
+    <string name="computer_link_tailscale">Tailscale도 사용</string>
+    <string name="computer_link_tailscale_footer">이 휴대폰과 컴퓨터에서 모두 Tailscale이 켜져 있으면 서로 다른 네트워크에서도 자동으로 연결됩니다. Fud AI는 여전히 화면에 열려 있어야 합니다.</string>
+    <string name="computer_link_tailscale_address">이 휴대폰의 Tailscale 주소: %1$s</string>
+    <string name="computer_link_tailscale_off">이 휴대폰에서 Tailscale을 켜세요.</string>
     <string name="computer_link_ready">이 페이지를 열어 둔 채 컴퓨터의 AI에게 “내 휴대폰의 Fud AI에 연결해 줘.”라고 말하세요.</string>
     <string name="computer_link_address">이 휴대폰을 찾지 못하면 이 주소를 알려 주세요: %1$s</string>
     <string name="computer_link_connected">지금 연결됨</string>

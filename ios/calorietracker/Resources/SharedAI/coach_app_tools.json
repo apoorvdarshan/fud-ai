@@ -152,7 +152,7 @@
     },
     {
       "topic": "Use the app from the AI on a computer, such as Claude or Codex",
-      "how": "Settings → Connect to Computer: turn it on, tap Set Up Your Computer for the steps, and approve the computer once. The computer has to be on the same Wi-Fi, with Fud AI open on the phone."
+      "how": "Settings → Connect to Computer: turn it on, tap Set Up Your Computer for the steps, and approve the computer once. The computer has to be on the same Wi-Fi, with Fud AI open on the phone. On other networks it works with Tailscale on both: turn on Also Use Tailscale there."
     },
     {
       "topic": "Hide the assistant button on Home and Workouts",

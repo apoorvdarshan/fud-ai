@@ -1,7 +1,7 @@
 {
   "name": "fud-ai",
-  "version": "1.0.0",
-  "description": "Lets the AI on your computer use the Fud AI calorie tracker on your phone, over your own Wi-Fi.",
+  "version": "1.1.0",
+  "description": "Lets the AI on your computer use the Fud AI calorie tracker on your phone, over your own Wi-Fi or Tailscale.",
   "type": "module",
   "bin": { "fud-ai": "fud-ai.mjs" },
   "files": ["fud-ai.mjs", "lib", "tools.json"],

@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">يسألك Fud AI على هذا الهاتف قبل أن يحذف الكمبيوتر شيئًا أو يغيّر أهدافك أو ملفك الشخصي أو إعداداتك.</string>
     <string name="computer_link_failed">تعذّر التشغيل. أوقفه ثم شغّله من جديد.</string>
     <string name="computer_link_no_wifi">اتصل بشبكة Wi-Fi التي يستخدمها الكمبيوتر.</string>
+    <string name="computer_link_tailscale">استخدام Tailscale أيضًا</string>
+    <string name="computer_link_tailscale_footer">عند تشغيل Tailscale على هذا الهاتف وعلى الكمبيوتر، يتصلان تلقائيًا حتى لو كانا على شبكتين مختلفتين. ويجب أن يبقى Fud AI مفتوحًا على الشاشة.</string>
+    <string name="computer_link_tailscale_address">عنوان Tailscale لهذا الهاتف: %1$s</string>
+    <string name="computer_link_tailscale_off">شغّل Tailscale على هذا الهاتف.</string>
     <string name="computer_link_ready">أبقِ هذه الصفحة مفتوحة وقل للذكاء الاصطناعي على الكمبيوتر: «اتصل بتطبيق Fud AI على هاتفي».</string>
     <string name="computer_link_address">إذا لم يعثر على هذا الهاتف، فأعطه هذا العنوان: %1$s</string>
     <string name="computer_link_connected">متصل الآن</string>

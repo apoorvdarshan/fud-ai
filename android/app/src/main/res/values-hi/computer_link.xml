@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">कंप्यूटर के कुछ हटाने या आपके लक्ष्य, प्रोफ़ाइल या सेटिंग्स बदलने से पहले Fud AI इस फ़ोन पर पूछता है।</string>
     <string name="computer_link_failed">यह शुरू नहीं हो सका। इसे बंद करके फिर चालू करें।</string>
     <string name="computer_link_no_wifi">उसी वाई-फ़ाई से जुड़ें जिसे आपका कंप्यूटर इस्तेमाल करता है।</string>
+    <string name="computer_link_tailscale">Tailscale भी इस्तेमाल करें</string>
+    <string name="computer_link_tailscale_footer">जब इस फ़ोन और आपके कंप्यूटर दोनों पर Tailscale चालू हो, तो वे अलग-अलग नेटवर्क पर भी अपने आप कनेक्ट हो जाते हैं। Fud AI फिर भी स्क्रीन पर खुला होना चाहिए।</string>
+    <string name="computer_link_tailscale_address">इस फ़ोन का Tailscale पता: %1$s</string>
+    <string name="computer_link_tailscale_off">इस फ़ोन पर Tailscale चालू करें।</string>
     <string name="computer_link_ready">यह पेज खुला रखें और अपने कंप्यूटर के AI से कहें: “मेरे फ़ोन पर Fud AI से कनेक्ट करो।”</string>
     <string name="computer_link_address">अगर उसे यह फ़ोन न मिले, तो उसे यह पता दें: %1$s</string>
     <string name="computer_link_connected">अभी कनेक्ट है</string>

@@ -5,7 +5,7 @@ import Observation
 import UIKit
 
 /// Settings → Connect to Computer: lets the AI on a computer the person approved use the app over
-/// the local network, while Fud AI is on screen. Off until it is turned on, and nothing listens
+/// the local network or the person's Tailscale network, while Fud AI is on screen. Off until it is turned on, and nothing listens
 /// while it is off. shared/computer-link/README.md describes the messages.
 @MainActor
 @Observable
@@ -31,13 +31,10 @@ final class ComputerLink {
     private(set) var computers = ComputerLinkStore.load()
     /// How many computers are connected right now.
     private(set) var connectedIDs: Set<String> = []
+    /// The settings pages on screen. A new one can appear before the old one is gone.
+    @ObservationIgnored private var openPages: Set<UUID> = []
     /// A new computer can ask only while the settings page is open.
-    var isPageOpen = false {
-        didSet {
-            guard isPageOpen != oldValue else { return }
-            UIApplication.shared.isIdleTimerDisabled = isPageOpen && isEnabled
-        }
-    }
+    private var isPageOpen: Bool { !openPages.isEmpty }
 
     @ObservationIgnored var makeActions: (() -> ComputerLinkActions)?
     @ObservationIgnored private let defaults: UserDefaults
@@ -58,10 +55,29 @@ final class ComputerLink {
     var isEnabled: Bool { defaults.bool(forKey: ComputerLinkStore.enabledKey) }
     var asksFirst: Bool { defaults.object(forKey: ComputerLinkStore.asksFirstKey) as? Bool ?? true }
 
+    /// Computers in the person's Tailscale network can connect too.
+    var usesTailscale: Bool { defaults.bool(forKey: ComputerLinkStore.tailscaleKey) }
+
     func setEnabled(_ enabled: Bool) {
         defaults.set(enabled, forKey: ComputerLinkStore.enabledKey)
-        UIApplication.shared.isIdleTimerDisabled = isPageOpen && enabled
+        keepAwake()
         update()
+    }
+
+    func setUsesTailscale(_ uses: Bool) {
+        defaults.set(uses, forKey: ComputerLinkStore.tailscaleKey)
+        // The listener is made for one or the other.
+        stop()
+        update()
+    }
+
+    func setPage(_ id: UUID, isOpen: Bool) {
+        if isOpen { openPages.insert(id) } else { openPages.remove(id) }
+        keepAwake()
+    }
+
+    private func keepAwake() {
+        UIApplication.shared.isIdleTimerDisabled = isPageOpen && isEnabled
     }
 
     /// iOS stops the app's connections in the background, so nothing listens there.
@@ -81,6 +97,7 @@ final class ComputerLink {
         computers = []
         ComputerLinkStore.save([])
         defaults.removeObject(forKey: ComputerLinkStore.asksFirstKey)
+        defaults.removeObject(forKey: ComputerLinkStore.tailscaleKey)
         setEnabled(false)
     }
 
@@ -101,16 +118,17 @@ final class ComputerLink {
         status = .off
     }
 
-    private func listen(on port: NWEndpoint.Port) {
+    private func listen(on port: NWEndpoint.Port, isAnnounced: Bool = true) {
         status = .starting
         let parameters = NWParameters.tcp
         parameters.allowLocalEndpointReuse = true
-        parameters.prohibitedInterfaceTypes = [.cellular]
+        // Tailscale also runs over mobile data. `serve` then turns away the mobile network itself.
+        if !usesTailscale { parameters.prohibitedInterfaceTypes = [.cellular] }
         guard let listener = try? NWListener(using: parameters, on: port) else {
             status = .failed
             return
         }
-        listener.service = NWListener.Service(name: "Fud AI on \(Self.phoneName)", type: Self.serviceType)
+        if isAnnounced { listener.service = NWListener.Service(name: "Fud AI on \(Self.phoneName)", type: Self.serviceType) }
         listener.stateUpdateHandler = { [weak self, weak listener] state in
             MainActor.assumeIsolated {
                 guard let self, let listener, listener === self.listener else { return }
@@ -121,7 +139,12 @@ final class ComputerLink {
                     if case .posix(.EADDRINUSE) = error, port != .any {
                         listener.cancel()
                         self.listener = nil
-                        self.listen(on: .any)
+                        self.listen(on: .any, isAnnounced: isAnnounced)
+                    } else if case .dns = error, isAnnounced, self.usesTailscale {
+                        // Tailscale doesn't need the local network permission.
+                        listener.cancel()
+                        self.listener = nil
+                        self.listen(on: port, isAnnounced: false)
                     } else if case .dns = error {
                         self.status = .notAllowed
                     } else {
@@ -139,7 +162,7 @@ final class ComputerLink {
     }
 
     private func accept(_ connection: NWConnection) {
-        guard wires.count < Self.maximumConnections else {
+        guard wires.count < Self.maximumConnections, usesTailscale || !Self.isFromTailscale(connection) else {
             connection.cancel()
             return
         }
@@ -161,6 +184,11 @@ final class ComputerLink {
         }
     }
 
+    private static func isFromTailscale(_ connection: NWConnection) -> Bool {
+        guard case .hostPort(let host, _) = connection.endpoint else { return false }
+        return ComputerLinkAddress.isTailscale(host)
+    }
+
     private func refreshConnected() {
         connectedIDs = Set(wires.values.compactMap(\.computerID))
     }
@@ -174,6 +202,9 @@ final class ComputerLink {
         }
         defer { tooSlow.cancel() }
         let first = try await wire.receive()
+        if usesTailscale {
+            guard let host = wire.localHost, !ComputerLinkAddress.isCellular(host) else { return wire.close() }
+        }
         guard first["v"] as? Int == ComputerLinkCrypto.version else {
             return try wire.send(["error": "version"])
         }
@@ -244,11 +275,15 @@ final class ComputerLink {
     private func answer(_ request: [String: Any], from computer: LinkedComputer) async -> [String: Any] {
         switch request["method"] as? String {
         case "hello":
-            return [
+            var hello: [String: Any] = [
                 "app": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
                 "platform": "ios", "phone": Self.phoneName,
                 "tools": currentActions()?.availableTools.map(\.mcp) ?? [],
             ]
+            if usesTailscale, case .ready(let port) = status, let address = ComputerLinkAddress.tailscale {
+                hello["tailscale"] = "\(address):\(port)"
+            }
+            return hello
         case "call":
             let params = request["params"] as? [String: Any] ?? [:]
             let previous = lastCall
@@ -304,19 +339,4 @@ final class ComputerLink {
 
     /// Bonjour separates names with dots.
     static var phoneName: String { UIDevice.current.name.replacingOccurrences(of: ".", with: " ") }
-
-    /// This phone's address on the Wi-Fi, for when the computer can't find it.
-    static func wifiAddress() -> String? {
-        var list: UnsafeMutablePointer<ifaddrs>?
-        guard getifaddrs(&list) == 0 else { return nil }
-        defer { freeifaddrs(list) }
-        for item in sequence(first: list, next: { $0?.pointee.ifa_next }) {
-            guard let item = item?.pointee, let address = item.ifa_addr, address.pointee.sa_family == sa_family_t(AF_INET),
-                  String(cString: item.ifa_name) == "en0" else { continue }
-            var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-            guard getnameinfo(address, socklen_t(address.pointee.sa_len), &host, socklen_t(host.count), nil, 0, NI_NUMERICHOST) == 0 else { continue }
-            return String(cString: host)
-        }
-        return nil
-    }
 }

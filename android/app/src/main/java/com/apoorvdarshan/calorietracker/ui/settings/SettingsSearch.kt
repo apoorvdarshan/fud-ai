@@ -182,7 +182,7 @@ private class SettingsIndex(res: Resources) {
             add(S.voice_settings_minutes_left, target = SettingsTarget.MINUTES, aliases = "credits plus pro")
             add(S.voice_settings_open_title, S.voice_settings_add_tile, S.voice_settings_add_widget, target = SettingsTarget.LAUNCH)
         }
-        SettingsCategory.COMPUTER_LINK.add(S.computer_link_computers, S.computer_link_asks_first,
+        SettingsCategory.COMPUTER_LINK.add(S.computer_link_computers, S.computer_link_asks_first, S.computer_link_tailscale,
             aliases = "MCP Claude Code Codex agent remote control mac PC laptop desktop")
         with(SettingsCategory.APP_PREFERENCES) {
             add(S.settings_hide_voice_shortcut, S.settings_hide_barcode_photo, S.settings_haptics,

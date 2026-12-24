@@ -2,7 +2,7 @@
 
 Lets any AI app that supports MCP use [Fud AI](https://www.fud-ai.app) on your phone: log and correct food, water, weight and workouts, read your diary, and change goals and settings.
 
-It connects straight to your phone over your own Wi-Fi, encrypted. There is no account and no server in between. Fud AI has to be open on the phone's screen.
+It connects straight to your phone over your own Wi-Fi, encrypted. With [Tailscale](https://tailscale.com) on for both, it also works on different networks. There is no account and no server in between. Fud AI has to be open on the phone's screen.
 
 ## Add it to your AI app
 
@@ -32,6 +32,8 @@ All except Claude Desktop need Node.js 18.17 or newer. npm 12 only runs a packag
 1. In Fud AI, open Settings → Connect to Computer, turn it on and keep the page open.
 2. Tell your AI: "Connect to Fud AI on my phone."
 3. If both screens show the same code, tap Allow.
+
+To use it away from home, have Tailscale on for the phone and the computer, and turn on Also Use Tailscale on that same page.
 
 Deletes and changes to goals or settings ask on the phone first. [Full guide and help](https://www.fud-ai.app/guides/connect-computer).
 

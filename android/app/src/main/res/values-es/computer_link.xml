@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">Fud AI pregunta en este teléfono antes de que un ordenador elimine algo o cambie tus objetivos, tu perfil o tus ajustes.</string>
     <string name="computer_link_failed">No se pudo iniciar. Desactívalo y vuelve a activarlo.</string>
     <string name="computer_link_no_wifi">Conéctate a la red wifi que usa tu ordenador.</string>
+    <string name="computer_link_tailscale">Usar también Tailscale</string>
+    <string name="computer_link_tailscale_footer">Si Tailscale está activado en este teléfono y en tu ordenador, se conectan solos, aunque estén en redes distintas. Fud AI debe seguir abierto en pantalla.</string>
+    <string name="computer_link_tailscale_address">Dirección de Tailscale de este teléfono: %1$s</string>
+    <string name="computer_link_tailscale_off">Activa Tailscale en este teléfono.</string>
     <string name="computer_link_ready">Deja esta página abierta y dile a la IA de tu ordenador: “Conéctate a Fud AI en mi teléfono”.</string>
     <string name="computer_link_address">Si no encuentra este teléfono, dale esta dirección: %1$s</string>
     <string name="computer_link_connected">Conectado ahora</string>

@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">O Fud AI pergunta neste celular antes que um computador exclua algo ou mude suas metas, seu perfil ou seus ajustes.</string>
     <string name="computer_link_failed">Não foi possível iniciar. Desative e ative novamente.</string>
     <string name="computer_link_no_wifi">Conecte-se ao Wi-Fi que seu computador usa.</string>
+    <string name="computer_link_tailscale">Usar também o Tailscale</string>
+    <string name="computer_link_tailscale_footer">Quando o Tailscale está ativado neste celular e no seu computador, eles se conectam sozinhos, mesmo em redes diferentes. O Fud AI ainda precisa estar aberto na tela.</string>
+    <string name="computer_link_tailscale_address">Endereço Tailscale deste celular: %1$s</string>
+    <string name="computer_link_tailscale_off">Ative o Tailscale neste celular.</string>
     <string name="computer_link_ready">Deixe esta página aberta e diga à IA do seu computador: “Conecte-se ao Fud AI no meu celular.”</string>
     <string name="computer_link_address">Se ela não encontrar este celular, informe este endereço: %1$s</string>
     <string name="computer_link_connected">Conectado agora</string>

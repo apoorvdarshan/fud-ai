@@ -337,6 +337,118 @@
         }
       }
     },
+    "Also Use Tailscale": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام Tailscale أيضًا"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale-dən də istifadə et"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Používat i Tailscale"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch Tailscale nutzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar también Tailscale"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser aussi Tailscale"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale भी इस्तेमाल करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa anche Tailscale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscaleも使う"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale도 사용"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ook Tailscale gebruiken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Używaj też Tailscale"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar também o Tailscale"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosește și Tailscale"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать и Tailscale"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale’i de Kullan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовувати й Tailscale"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时使用 Tailscale"
+          }
+        }
+      }
+    },
     "Ask Before Deletes and Settings": {
       "localizations": {
         "ar": {
@@ -2349,6 +2461,342 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法启动。请关闭后重新打开。"
+          }
+        }
+      }
+    },
+    "This phone's Tailscale address: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عنوان Tailscale لهذا الهاتف: %@"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun Tailscale ünvanı: %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresa tohoto telefonu v Tailscale: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale-Adresse dieses Telefons: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección de Tailscale de este teléfono: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse Tailscale de ce téléphone : %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस फ़ोन का Tailscale पता: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo Tailscale di questo telefono: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このスマートフォンのTailscaleアドレス：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 휴대폰의 Tailscale 주소: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale-adres van deze telefoon: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres Tailscale tego telefonu: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endereço Tailscale deste celular: %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresa Tailscale a acestui telefon: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адрес этого телефона в Tailscale: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun Tailscale adresi: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адреса цього телефону в Tailscale: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这部手机的 Tailscale 地址：%@"
+          }
+        }
+      }
+    },
+    "Turn on Tailscale on this phone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شغّل Tailscale على هذا الهاتف."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda Tailscale-i açın."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapněte v tomto telefonu Tailscale."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte Tailscale auf diesem Telefon ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa Tailscale en este teléfono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez Tailscale sur ce téléphone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस फ़ोन पर Tailscale चालू करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva Tailscale su questo telefono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このスマートフォンでTailscaleをオンにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 휴대폰에서 Tailscale을 켜세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet Tailscale aan op deze telefoon."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz Tailscale na tym telefonie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative o Tailscale neste celular."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pornește Tailscale pe acest telefon."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите Tailscale на этом телефоне."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda Tailscale’i aç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкніть Tailscale на цьому телефоні."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在这部手机上开启 Tailscale。"
+          }
+        }
+      }
+    },
+    "When Tailscale is on for this phone and your computer, they connect by themselves, even on different networks. Fud AI still has to be open on screen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند تشغيل Tailscale على هذا الهاتف وعلى الكمبيوتر، يتصلان تلقائيًا حتى لو كانا على شبكتين مختلفتين. ويجب أن يبقى Fud AI مفتوحًا على الشاشة."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda və kompüterinizdə Tailscale açıq olanda onlar müxtəlif şəbəkələrdə olsalar belə, avtomatik qoşulur. Fud AI yenə də ekranda açıq qalmalıdır."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Když je Tailscale zapnutý v tomto telefonu i v počítači, připojí se samy, i když jsou v různých sítích. Fud AI musí být i tak otevřená na obrazovce."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn Tailscale auf diesem Telefon und deinem Computer eingeschaltet ist, verbinden sie sich von selbst, auch in verschiedenen Netzwerken. Fud AI muss trotzdem auf dem Bildschirm geöffnet sein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si Tailscale está activado en este teléfono y en tu ordenador, se conectan solos, aunque estén en redes distintas. Fud AI debe seguir abierto en pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand Tailscale est activé sur ce téléphone et sur votre ordinateur, ils se connectent tout seuls, même sur des réseaux différents. Fud AI doit quand même rester ouvert à l’écran."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब इस फ़ोन और आपके कंप्यूटर दोनों पर Tailscale चालू हो, तो वे अलग-अलग नेटवर्क पर भी अपने आप कनेक्ट हो जाते हैं। Fud AI फिर भी स्क्रीन पर खुला होना चाहिए।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando Tailscale è attivo su questo telefono e sul tuo computer, si collegano da soli, anche su reti diverse. Fud AI deve comunque restare aperta sullo schermo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このスマートフォンとコンピュータの両方でTailscaleがオンのとき、別々のネットワークでも自動的に接続します。Fud AIは画面に表示しておく必要があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 휴대폰과 컴퓨터에서 모두 Tailscale이 켜져 있으면 서로 다른 네트워크에서도 자동으로 연결됩니다. Fud AI는 여전히 화면에 열려 있어야 합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Tailscale aanstaat op deze telefoon en je computer, maken ze vanzelf verbinding, ook op verschillende netwerken. Fud AI moet nog steeds open op het scherm staan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy Tailscale jest włączony na tym telefonie i na komputerze, łączą się same, nawet w różnych sieciach. Fud AI nadal musi być otwarta na ekranie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando o Tailscale está ativado neste celular e no seu computador, eles se conectam sozinhos, mesmo em redes diferentes. O Fud AI ainda precisa estar aberto na tela."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când Tailscale este pornit pe acest telefon și pe computerul tău, acestea se conectează singure, chiar și în rețele diferite. Fud AI trebuie să fie în continuare deschis pe ecran."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если Tailscale включён на этом телефоне и на компьютере, они подключаются сами, даже в разных сетях. Fud AI всё равно должен быть открыт на экране."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale bu telefonda ve bilgisayarında açıkken, farklı ağlarda olsalar bile kendiliğinden bağlanırlar. Fud AI yine de ekranda açık kalmalı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо Tailscale увімкнено на цьому телефоні й на комп’ютері, вони підключаються самі, навіть у різних мережах. Fud AI усе одно має бути відкритий на екрані."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当这部手机和您的电脑都开启 Tailscale 时，即使在不同网络下也会自动连接。Fud AI 仍需在屏幕上打开。"
           }
         }
       }

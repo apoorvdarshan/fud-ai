@@ -12,6 +12,7 @@ nonisolated struct LinkedComputer: Codable, Identifiable, Equatable {
 enum ComputerLinkStore {
     static let enabledKey = "computerLinkEnabled"
     static let asksFirstKey = "computerLinkAsksFirst"
+    static let tailscaleKey = "computerLinkTailscale"
     private static let keychainKey = "computerLink.computers"
 
     static func load() -> [LinkedComputer] {

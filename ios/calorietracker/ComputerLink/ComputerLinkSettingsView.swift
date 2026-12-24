@@ -8,9 +8,12 @@ struct ComputerLinkSettingsView: View {
     @State private var link = ComputerLink.shared
     @AppStorage(ComputerLinkStore.enabledKey) private var isEnabled = false
     @AppStorage(ComputerLinkStore.asksFirstKey) private var asksFirst = true
+    @AppStorage(ComputerLinkStore.tailscaleKey) private var usesTailscale = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
-    @State private var address: String?
+    @State private var pageID = UUID()
+    @State private var wifiAddress: String?
+    @State private var tailscaleAddress: String?
 
     var body: some View {
         List {
@@ -25,6 +28,20 @@ struct ComputerLinkSettingsView: View {
                 text("Lets the AI on your computer, such as Claude Code or Codex, use Fud AI on this phone. It can read your diary, log, edit and delete, and change goals and settings. Both must be on the same Wi-Fi, with Fud AI open on screen. Nothing goes through our servers, but what your AI reads is sent to that AI's company.")
             }
             .listRowBackground(AppColors.appCard)
+
+            if isEnabled {
+                Section {
+                    Toggle(isOn: Binding(get: { usesTailscale }, set: { link.setUsesTailscale($0) })) {
+                        SettingsLabel(text("Also Use Tailscale"), systemImage: "network")
+                    }
+                    .tint(AppColors.calorie)
+                    .accessibilityIdentifier("settings.computerLink.tailscale")
+                    if usesTailscale { tailscaleStatus }
+                } footer: {
+                    text("When Tailscale is on for this phone and your computer, they connect by themselves, even on different networks. Fud AI still has to be open on screen.")
+                }
+                .listRowBackground(AppColors.appCard)
+            }
 
             Section {
                 Link(destination: Self.guideURL) {
@@ -65,12 +82,35 @@ struct ComputerLinkSettingsView: View {
         .navigationTitle(text("Connect to Computer"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            link.isPageOpen = true
-            address = ComputerLink.wifiAddress()
+            link.setPage(pageID, isOpen: true)
+            findAddresses()
         }
-        .onDisappear { link.isPageOpen = false }
+        .onDisappear { link.setPage(pageID, isOpen: false) }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { address = ComputerLink.wifiAddress() }
+            if phase == .active { findAddresses() }
+        }
+        .onChange(of: usesTailscale) { findAddresses() }
+    }
+
+    private func findAddresses() {
+        wifiAddress = ComputerLinkAddress.wifi
+        tailscaleAddress = ComputerLinkAddress.tailscale
+    }
+
+    /// The address as a person types it: the port only when it isn't the usual one.
+    private func typed(_ address: String) -> String {
+        guard case .ready(let port) = link.status, port != ComputerLink.preferredPort.rawValue else { return address }
+        return "\(address):\(port)"
+    }
+
+    @ViewBuilder private var tailscaleStatus: some View {
+        if let tailscaleAddress {
+            text("This phone's Tailscale address: \(typed(tailscaleAddress))")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+        } else {
+            SettingsNotice(text: text("Turn on Tailscale on this phone."))
         }
     }
 
@@ -85,11 +125,11 @@ struct ComputerLinkSettingsView: View {
             }
         case .failed:
             SettingsNotice(text: text("This couldn't start. Turn it off and on again."))
-        case .ready(let port):
-            if let address {
+        case .ready:
+            if let address = wifiAddress ?? (usesTailscale ? tailscaleAddress : nil) {
                 VStack(alignment: .leading, spacing: 6) {
                     text("Keep this page open and tell the AI on your computer: “Connect to Fud AI on my phone.”")
-                    text("If it can't find this phone, give it this address: \(port == ComputerLink.preferredPort.rawValue ? address : "\(address):\(port)")")
+                    text("If it can't find this phone, give it this address: \(typed(address))")
                         .foregroundStyle(.secondary)
                         .textSelection(.enabled)
                 }

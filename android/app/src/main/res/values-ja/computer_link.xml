@@ -8,6 +8,10 @@
     <string name="computer_link_asks_first_footer">コンピュータが何かを削除したり、目標、プロフィール、設定を変更したりする前に、Fud AIがこのスマートフォンで確認します。</string>
     <string name="computer_link_failed">開始できませんでした。オフにしてから、もう一度オンにしてください。</string>
     <string name="computer_link_no_wifi">コンピュータと同じWi-Fiに接続してください。</string>
+    <string name="computer_link_tailscale">Tailscaleも使う</string>
+    <string name="computer_link_tailscale_footer">このスマートフォンとコンピュータの両方でTailscaleがオンのとき、別々のネットワークでも自動的に接続します。Fud AIは画面に表示しておく必要があります。</string>
+    <string name="computer_link_tailscale_address">このスマートフォンのTailscaleアドレス：%1$s</string>
+    <string name="computer_link_tailscale_off">このスマートフォンでTailscaleをオンにしてください。</string>
     <string name="computer_link_ready">このページを開いたまま、コンピュータのAIに「スマートフォンのFud AIに接続して」と伝えてください。</string>
     <string name="computer_link_address">このスマートフォンが見つからない場合は、このアドレスを伝えてください：%1$s</string>
     <string name="computer_link_connected">接続中</string>

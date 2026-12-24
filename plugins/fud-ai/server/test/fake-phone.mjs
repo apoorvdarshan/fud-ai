@@ -38,7 +38,7 @@ export async function fakePhone({ tools = [], onCall = () => ({ ok: true }), app
       wire.secure(toComputer, fromComputer);
       for (;;) {
         const { id, method, params } = await wire.receive();
-        const result = method === "hello" ? { app: "0", platform: "test", phone: name, tools } : method === "call" ? await onCall(params) : {};
+        const result = method === "hello" ? { app: "0", platform: "test", phone: name, tools, tailscale: phone.tailscale } : method === "call" ? await onCall(params) : {};
         wire.send({ id, result });
       }
     } catch { wire.close(); }

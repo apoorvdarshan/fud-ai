@@ -30,6 +30,7 @@ internal class ComputerLinkStore(private val keyStore: () -> KeyStore) {
         val enabled: Boolean = false,
         /** Deletes and changes to settings wait for a tap on the phone. */
         val asksFirst: Boolean = true,
+        val usesTailscale: Boolean = false,
         val computers: List<LinkedComputer> = emptyList()
     )
 

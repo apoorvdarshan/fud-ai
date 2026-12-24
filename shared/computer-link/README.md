@@ -2,7 +2,8 @@
 
 Lets the AI on a person's own computer (Claude Code, Codex, Claude Desktop, or any app that
 runs local MCP servers) use the Fud AI app on their phone. The computer talks straight to the
-phone over the local network. Nothing passes through a Fud AI server.
+phone over the local network, or over the person's own Tailscale network. Nothing passes through a
+Fud AI server.
 
 - Off until the person turns on **Settings → Connect to Computer**.
 - The phone answers only while Fud AI is open on screen.
@@ -22,6 +23,21 @@ phone over the local network. Nothing passes through a Fud AI server.
 The phone listens on TCP port 47820, or any free port when that one is taken, and announces
 `_fudai._tcp` over Bonjour. The computer tries the last address that worked, then looks for the
 announcement. A person can also type the address shown on the phone.
+
+### Tailscale
+
+**Also Use Tailscale** on the same page is off at first. While it is off, the phone closes
+connections that arrive from a Tailscale address (100.64.0.0/10 or fd7a:115c:a1e0::/48). While it
+is on:
+
+- `hello` tells the computer the phone's Tailscale address, and the computer keeps it. It tries the
+  last address that worked, then this one, then looks around.
+- When looking around, the computer also asks the Tailscale app on it (`tailscale status --json`)
+  which iPhones and Android phones are online, and tries port 47820 on each. So the first approval
+  works without typing an address too.
+
+The phone always turns away connections to its address on the mobile network. Approval, codes and
+encryption are the same as on Wi-Fi.
 
 ## Messages
 
@@ -76,6 +92,7 @@ mean a leaked secret can't open older recordings.
 ### Requests
 
 `{"id":1,"method":"hello"}` → `{"id":1,"result":{"app":"9.3.0","platform":"ios","phone":"iPhone","tools":[…]}}`.
+`tailscale` (`"100.100.1.2:47820"`) is there only while Also Use Tailscale and Tailscale are on.
 `tools` are MCP tools (`name`, `description`, `inputSchema`, `annotations`).
 
 `{"id":2,"method":"call","params":{"name":"log_water","arguments":{…}}}` → `{"id":2,"result":{…}}`.

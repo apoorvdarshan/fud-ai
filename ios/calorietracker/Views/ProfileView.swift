@@ -269,6 +269,8 @@ struct ProfileView: View {
                 HostedAISettingsView().readableWidth().background(AppColors.appBackground)
             } else if category == .voiceAssistant {
                 VoiceAssistantSettingsView(target: target).readableWidth().background(AppColors.appBackground)
+            } else if category == .computerLink {
+                ComputerLinkSettingsView().readableWidth().background(AppColors.appBackground)
             } else {
                 let page = ProfileView(updateState: $updateState, unreadUpdate: unreadUpdate,
                                        refreshUpdateState: refreshUpdateState, settingsCategory: category, target: target)
@@ -1137,6 +1139,7 @@ struct ProfileView: View {
                         // emptied phone over the user's iCloud backup.
                         cloudBackupService.turnOffAfterDeleteAllData()
                         bluetoothScaleManager?.resetAfterDeleteAllData()
+                        ComputerLink.shared.reset()
                         AIProviderSettings.deleteAllData()
                         SpeechSettings.deleteAllData()
                         FoodDataCentralSettings.setAPIKey(nil)

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">الاتصال بالكمبيوتر</string>
+    <string name="computer_link_footer">يتيح للذكاء الاصطناعي على الكمبيوتر، مثل Claude Code أو Codex، استخدام Fud AI على هذا الهاتف. يمكنه قراءة يومياتك والتسجيل والتعديل والحذف وتغيير الأهداف والإعدادات. يجب أن يكون الجهازان على شبكة Wi-Fi نفسها وأن يكون Fud AI مفتوحًا على الشاشة. لا يمر شيء عبر خوادمنا، لكن ما يقرؤه الذكاء الاصطناعي يُرسل إلى الشركة المقدمة له.</string>
+    <string name="computer_link_set_up">إعداد الكمبيوتر</string>
+    <string name="computer_link_computers">أجهزة الكمبيوتر المتصلة</string>
+    <string name="computer_link_asks_first">السؤال قبل الحذف وتغيير الإعدادات</string>
+    <string name="computer_link_asks_first_footer">يسألك Fud AI على هذا الهاتف قبل أن يحذف الكمبيوتر شيئًا أو يغيّر أهدافك أو ملفك الشخصي أو إعداداتك.</string>
+    <string name="computer_link_failed">تعذّر التشغيل. أوقفه ثم شغّله من جديد.</string>
+    <string name="computer_link_no_wifi">اتصل بشبكة Wi-Fi التي يستخدمها الكمبيوتر.</string>
+    <string name="computer_link_ready">أبقِ هذه الصفحة مفتوحة وقل للذكاء الاصطناعي على الكمبيوتر: «اتصل بتطبيق Fud AI على هاتفي».</string>
+    <string name="computer_link_address">إذا لم يعثر على هذا الهاتف، فأعطه هذا العنوان: %1$s</string>
+    <string name="computer_link_connected">متصل الآن</string>
+    <string name="computer_link_last_used">آخر استخدام: %1$s</string>
+    <string name="computer_link_remove">إزالة %1$s</string>
+    <string name="computer_link_unnamed">كمبيوتر</string>
+    <string name="computer_link_ask_connect">هل تسمح لـ %1$s باستخدام Fud AI؟</string>
+    <string name="computer_link_code">يجب أن يعرض الكمبيوتر هذا الرمز:</string>
+    <string name="computer_link_code_footer">سيتمكن من قراءة كل شيء في Fud AI وتغييره. إذا كان الرمز مختلفًا، فلا تسمح بذلك.</string>
+    <string name="computer_link_ask_change">يريد %1$s إجراء تغيير</string>
+    <string name="computer_link_allow">السماح</string>
+    <string name="computer_link_dont_allow">عدم السماح</string>
+    <string name="computer_link_delete">حذف %1$s · %2$s</string>
+    <string name="computer_link_delete_food">حذف %1$s</string>
+    <string name="computer_link_water">الماء</string>
+    <string name="computer_link_fasting">الصيام</string>
+    <string name="computer_link_name">اسمك</string>
+</resources>

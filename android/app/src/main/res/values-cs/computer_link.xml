@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Připojit k počítači</string>
+    <string name="computer_link_footer">Umožní AI ve vašem počítači, například Claude Code nebo Codexu, používat Fud AI v tomto telefonu. Může číst váš deník, zapisovat, upravovat a mazat a měnit cíle i nastavení. Obě zařízení musí být na stejné Wi-Fi a Fud AI musí být otevřená na obrazovce. Přes naše servery nic neprochází, ale to, co vaše AI přečte, se odešle společnosti, která ji provozuje.</string>
+    <string name="computer_link_set_up">Nastavit počítač</string>
+    <string name="computer_link_computers">Připojené počítače</string>
+    <string name="computer_link_asks_first">Ptát se před mazáním a změnou nastavení</string>
+    <string name="computer_link_asks_first_footer">Fud AI se na tomto telefonu zeptá, než počítač něco smaže nebo změní vaše cíle, profil či nastavení.</string>
+    <string name="computer_link_failed">Nepodařilo se to spustit. Vypněte to a znovu zapněte.</string>
+    <string name="computer_link_no_wifi">Připojte se k Wi-Fi, kterou používá váš počítač.</string>
+    <string name="computer_link_ready">Nechte tuto stránku otevřenou a řekněte AI ve svém počítači: „Připoj se k Fud AI v mém telefonu.“</string>
+    <string name="computer_link_address">Pokud tento telefon nenajde, zadejte jí tuto adresu: %1$s</string>
+    <string name="computer_link_connected">Právě připojeno</string>
+    <string name="computer_link_last_used">Naposledy použito %1$s</string>
+    <string name="computer_link_remove">Odebrat %1$s</string>
+    <string name="computer_link_unnamed">Počítač</string>
+    <string name="computer_link_ask_connect">Povolit, aby %1$s používal Fud AI?</string>
+    <string name="computer_link_code">Váš počítač by měl zobrazit tento kód:</string>
+    <string name="computer_link_code_footer">Bude moci číst a měnit vše ve Fud AI. Pokud se kód liší, nepovolujte to.</string>
+    <string name="computer_link_ask_change">%1$s chce provést změnu</string>
+    <string name="computer_link_allow">Povolit</string>
+    <string name="computer_link_dont_allow">Nepovolit</string>
+    <string name="computer_link_delete">Smazat %1$s · %2$s</string>
+    <string name="computer_link_delete_food">Smazat %1$s</string>
+    <string name="computer_link_water">Voda</string>
+    <string name="computer_link_fasting">Půst</string>
+    <string name="computer_link_name">Vaše jméno</string>
+</resources>

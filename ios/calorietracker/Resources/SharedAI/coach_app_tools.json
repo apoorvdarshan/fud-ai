@@ -151,6 +151,10 @@
       "android": "Tap the assistant button on Home. Settings → Voice Assistant has the provider, voice, language, mascot, saving conversations to Coach, and Open It Faster for the Quick Settings tile and Home Screen widget."
     },
     {
+      "topic": "Use the app from the AI on a computer, such as Claude or Codex",
+      "how": "Settings → Connect to Computer: turn it on, tap Set Up Your Computer for the steps, and approve the computer once. The computer has to be on the same Wi-Fi, with Fud AI open on the phone."
+    },
+    {
       "topic": "Hide the assistant button on Home and Workouts",
       "how": "Turn on Settings → App Settings → Hide in-app voice shortcut."
     },

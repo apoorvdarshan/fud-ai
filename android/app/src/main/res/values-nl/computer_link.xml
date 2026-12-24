@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Verbinden met computer</string>
+    <string name="computer_link_footer">Laat de AI op je computer, zoals Claude Code of Codex, Fud AI op deze telefoon gebruiken. Die kan je dagboek lezen, loggen, bewerken en verwijderen, en doelen en instellingen wijzigen. Beide moeten op hetzelfde wifi-netwerk zitten, met Fud AI open op het scherm. Er gaat niets via onze servers, maar wat je AI leest, wordt naar het bedrijf achter die AI gestuurd.</string>
+    <string name="computer_link_set_up">Je computer instellen</string>
+    <string name="computer_link_computers">Verbonden computers</string>
+    <string name="computer_link_asks_first">Vragen vóór verwijderen en instellingen</string>
+    <string name="computer_link_asks_first_footer">Fud AI vraagt het op deze telefoon voordat een computer iets verwijdert of je doelen, profiel of instellingen wijzigt.</string>
+    <string name="computer_link_failed">Dit kon niet starten. Zet het uit en weer aan.</string>
+    <string name="computer_link_no_wifi">Maak verbinding met de wifi die je computer gebruikt.</string>
+    <string name="computer_link_ready">Houd deze pagina open en zeg tegen de AI op je computer: “Maak verbinding met Fud AI op mijn telefoon.”</string>
+    <string name="computer_link_address">Als die deze telefoon niet kan vinden, geef dan dit adres: %1$s</string>
+    <string name="computer_link_connected">Nu verbonden</string>
+    <string name="computer_link_last_used">Laatst gebruikt: %1$s</string>
+    <string name="computer_link_remove">%1$s verwijderen</string>
+    <string name="computer_link_unnamed">Computer</string>
+    <string name="computer_link_ask_connect">%1$s toestaan om Fud AI te gebruiken?</string>
+    <string name="computer_link_code">Je computer moet deze code tonen:</string>
+    <string name="computer_link_code_footer">Die kan dan alles in Fud AI lezen en wijzigen. Is de code anders, sta het dan niet toe.</string>
+    <string name="computer_link_ask_change">%1$s wil iets wijzigen</string>
+    <string name="computer_link_allow">Sta toe</string>
+    <string name="computer_link_dont_allow">Sta niet toe</string>
+    <string name="computer_link_delete">%1$s · %2$s verwijderen</string>
+    <string name="computer_link_delete_food">%1$s verwijderen</string>
+    <string name="computer_link_water">Water</string>
+    <string name="computer_link_fasting">Vasten</string>
+    <string name="computer_link_name">Je naam</string>
+</resources>

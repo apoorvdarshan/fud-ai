@@ -476,6 +476,119 @@
           }
         }
       }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للاتصال بالكمبيوتر الخاص بك أو بخادم Ollama على شبكة Wi-Fi لديك عندما تُعدّ ذلك."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quraşdırdığınız zaman Wi-Fi şəbəkənizdəki öz kompüterinizə və ya Ollama serverinə qoşulmaq üçün."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojení k vašemu počítači nebo k serveru Ollama ve vaší Wi-Fi, když si to nastavíte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung zu deinem eigenen Computer oder zu einem Ollama-Server in deinem WLAN, wenn du das einrichtest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar con tu propio ordenador o con un servidor de Ollama en tu red wifi cuando lo configures."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter à votre propre ordinateur ou à un serveur Ollama sur votre Wi-Fi, lorsque vous le configurez."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब आप इसे सेट अप करें, तब आपके वाई-फ़ाई पर आपके अपने कंप्यूटर या Ollama सर्वर से कनेक्ट करने के लिए।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per collegarsi al tuo computer o a un server Ollama sulla tua rete Wi-Fi, quando lo configuri."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定したときに、Wi-Fi上のお使いのコンピュータまたはOllamaサーバーに接続します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 설정한 경우 Wi-Fi에 있는 내 컴퓨터 또는 Ollama 서버에 연결합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding maken met je eigen computer of met een Ollama-server op je wifi, als je dat instelt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łączenie z twoim komputerem lub serwerem Ollama w twojej sieci Wi-Fi, gdy to skonfigurujesz."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar ao seu próprio computador ou a um servidor Ollama no seu Wi-Fi, quando você configurar isso."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectare la propriul computer sau la un server Ollama din rețeaua ta Wi-Fi, când configurezi asta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключение к вашему компьютеру или серверу Ollama в вашей сети Wi-Fi, если вы это настроите."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarladığında Wi-Fi ağındaki kendi bilgisayarına veya bir Ollama sunucusuna bağlanmak için."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключення до вашого комп’ютера або сервера Ollama у вашій мережі Wi-Fi, якщо ви це налаштуєте."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你完成设置后，连接 Wi-Fi 上你自己的电脑或 Ollama 服务器。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

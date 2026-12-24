@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Bilgisayara Bağlan</string>
+    <string name="computer_link_footer">Bilgisayarındaki yapay zekânın, örneğin Claude Code veya Codex’in, bu telefondaki Fud AI’ı kullanmasını sağlar. Günlüğünü okuyabilir, kayıt ekleyebilir, düzenleyip silebilir, hedefleri ve ayarları değiştirebilir. İkisi de aynı Wi-Fi’da olmalı ve Fud AI ekranda açık kalmalı. Hiçbir şey sunucularımızdan geçmez, ama yapay zekânın okudukları onu sunan şirkete gönderilir.</string>
+    <string name="computer_link_set_up">Bilgisayarını Ayarla</string>
+    <string name="computer_link_computers">Bağlı Bilgisayarlar</string>
+    <string name="computer_link_asks_first">Silme ve Ayarlardan Önce Sor</string>
+    <string name="computer_link_asks_first_footer">Bir bilgisayar bir şeyi silmeden veya hedeflerini, profilini ya da ayarlarını değiştirmeden önce Fud AI bu telefonda sorar.</string>
+    <string name="computer_link_failed">Başlatılamadı. Kapatıp yeniden aç.</string>
+    <string name="computer_link_no_wifi">Bilgisayarının kullandığı Wi-Fi ağına bağlan.</string>
+    <string name="computer_link_ready">Bu sayfayı açık tut ve bilgisayarındaki yapay zekâya şunu söyle: “Telefonumdaki Fud AI’a bağlan.”</string>
+    <string name="computer_link_address">Bu telefonu bulamazsa ona şu adresi ver: %1$s</string>
+    <string name="computer_link_connected">Şu an bağlı</string>
+    <string name="computer_link_last_used">Son kullanım: %1$s</string>
+    <string name="computer_link_remove">%1$s öğesini kaldır</string>
+    <string name="computer_link_unnamed">Bilgisayar</string>
+    <string name="computer_link_ask_connect">%1$s Fud AI’ı kullansın mı?</string>
+    <string name="computer_link_code">Bilgisayarında şu kod görünmeli:</string>
+    <string name="computer_link_code_footer">Fud AI’daki her şeyi okuyup değiştirebilecek. Kod farklıysa izin verme.</string>
+    <string name="computer_link_ask_change">%1$s bir değişiklik yapmak istiyor</string>
+    <string name="computer_link_allow">İzin Ver</string>
+    <string name="computer_link_dont_allow">İzin Verme</string>
+    <string name="computer_link_delete">Sil: %1$s · %2$s</string>
+    <string name="computer_link_delete_food">Sil: %1$s</string>
+    <string name="computer_link_water">Su</string>
+    <string name="computer_link_fasting">Oruç</string>
+    <string name="computer_link_name">Adın</string>
+</resources>

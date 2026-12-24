@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Collega al computer</string>
+    <string name="computer_link_footer">Permette all’IA sul tuo computer, come Claude Code o Codex, di usare Fud AI su questo telefono. Può leggere il tuo diario, registrare, modificare ed eliminare, e cambiare obiettivi e impostazioni. Entrambi devono essere sulla stessa rete Wi-Fi, con Fud AI aperta sullo schermo. Nulla passa dai nostri server, ma ciò che la tua IA legge viene inviato all’azienda che la fornisce.</string>
+    <string name="computer_link_set_up">Configura il computer</string>
+    <string name="computer_link_computers">Computer collegati</string>
+    <string name="computer_link_asks_first">Chiedi prima di eliminare o cambiare impostazioni</string>
+    <string name="computer_link_asks_first_footer">Fud AI chiede conferma su questo telefono prima che un computer elimini qualcosa o cambi i tuoi obiettivi, il profilo o le impostazioni.</string>
+    <string name="computer_link_failed">Non è stato possibile avviarlo. Disattivalo e riattivalo.</string>
+    <string name="computer_link_no_wifi">Collegati alla rete Wi-Fi usata dal tuo computer.</string>
+    <string name="computer_link_ready">Tieni aperta questa pagina e di’ all’IA sul tuo computer: “Collegati a Fud AI sul mio telefono”.</string>
+    <string name="computer_link_address">Se non trova questo telefono, dalle questo indirizzo: %1$s</string>
+    <string name="computer_link_connected">Collegato ora</string>
+    <string name="computer_link_last_used">Ultimo utilizzo: %1$s</string>
+    <string name="computer_link_remove">Rimuovi %1$s</string>
+    <string name="computer_link_unnamed">Computer</string>
+    <string name="computer_link_ask_connect">Consentire a %1$s di usare Fud AI?</string>
+    <string name="computer_link_code">Il tuo computer dovrebbe mostrare questo codice:</string>
+    <string name="computer_link_code_footer">Potrà leggere e modificare tutto in Fud AI. Se il codice è diverso, non consentire.</string>
+    <string name="computer_link_ask_change">%1$s vuole fare una modifica</string>
+    <string name="computer_link_allow">Consenti</string>
+    <string name="computer_link_dont_allow">Non consentire</string>
+    <string name="computer_link_delete">Elimina %1$s · %2$s</string>
+    <string name="computer_link_delete_food">Elimina %1$s</string>
+    <string name="computer_link_water">Acqua</string>
+    <string name="computer_link_fasting">Digiuno</string>
+    <string name="computer_link_name">Il tuo nome</string>
+</resources>

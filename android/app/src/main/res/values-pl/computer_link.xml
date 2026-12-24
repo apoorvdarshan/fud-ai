@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Połącz z komputerem</string>
+    <string name="computer_link_footer">Pozwala AI na twoim komputerze, na przykład Claude Code lub Codex, korzystać z Fud AI na tym telefonie. Może czytać dziennik, zapisywać, edytować i usuwać oraz zmieniać cele i ustawienia. Oba urządzenia muszą być w tej samej sieci Wi-Fi, a Fud AI musi być otwarta na ekranie. Nic nie przechodzi przez nasze serwery, ale to, co czyta AI, trafia do firmy, która ją udostępnia.</string>
+    <string name="computer_link_set_up">Skonfiguruj komputer</string>
+    <string name="computer_link_computers">Połączone komputery</string>
+    <string name="computer_link_asks_first">Pytaj przed usuwaniem i zmianą ustawień</string>
+    <string name="computer_link_asks_first_footer">Fud AI pyta na tym telefonie, zanim komputer coś usunie albo zmieni twoje cele, profil lub ustawienia.</string>
+    <string name="computer_link_failed">Nie udało się uruchomić. Wyłącz to i włącz ponownie.</string>
+    <string name="computer_link_no_wifi">Połącz się z siecią Wi-Fi, z której korzysta komputer.</string>
+    <string name="computer_link_ready">Zostaw tę stronę otwartą i powiedz AI na komputerze: „Połącz się z Fud AI na moim telefonie”.</string>
+    <string name="computer_link_address">Jeśli nie znajdzie tego telefonu, podaj jej ten adres: %1$s</string>
+    <string name="computer_link_connected">Połączono teraz</string>
+    <string name="computer_link_last_used">Ostatnio użyto: %1$s</string>
+    <string name="computer_link_remove">Usuń %1$s</string>
+    <string name="computer_link_unnamed">Komputer</string>
+    <string name="computer_link_ask_connect">Zezwolić %1$s na korzystanie z Fud AI?</string>
+    <string name="computer_link_code">Na komputerze powinien być widoczny ten kod:</string>
+    <string name="computer_link_code_footer">Będzie można z niego czytać i zmieniać wszystko w Fud AI. Jeśli kod jest inny, nie zezwalaj.</string>
+    <string name="computer_link_ask_change">%1$s chce coś zmienić</string>
+    <string name="computer_link_allow">Zezwól</string>
+    <string name="computer_link_dont_allow">Nie zezwalaj</string>
+    <string name="computer_link_delete">Usuń %1$s · %2$s</string>
+    <string name="computer_link_delete_food">Usuń %1$s</string>
+    <string name="computer_link_water">Woda</string>
+    <string name="computer_link_fasting">Post</string>
+    <string name="computer_link_name">Twoje imię</string>
+</resources>

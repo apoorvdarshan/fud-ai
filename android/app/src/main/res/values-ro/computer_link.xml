@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Conectare la computer</string>
+    <string name="computer_link_footer">Permite AI-ului de pe computerul tău, precum Claude Code sau Codex, să folosească Fud AI pe acest telefon. Poate citi jurnalul, înregistra, edita și șterge și poate schimba obiectivele și setările. Ambele trebuie să fie pe același Wi-Fi, cu Fud AI deschis pe ecran. Nimic nu trece prin serverele noastre, dar ce citește AI-ul tău este trimis companiei care îl oferă.</string>
+    <string name="computer_link_set_up">Configurează computerul</string>
+    <string name="computer_link_computers">Computere conectate</string>
+    <string name="computer_link_asks_first">Întreabă înainte de ștergeri și setări</string>
+    <string name="computer_link_asks_first_footer">Fud AI întreabă pe acest telefon înainte ca un computer să șteargă ceva sau să îți schimbe obiectivele, profilul ori setările.</string>
+    <string name="computer_link_failed">Nu a putut porni. Oprește și pornește din nou.</string>
+    <string name="computer_link_no_wifi">Conectează-te la rețeaua Wi-Fi folosită de computer.</string>
+    <string name="computer_link_ready">Ține această pagină deschisă și spune-i AI-ului de pe computer: „Conectează-te la Fud AI pe telefonul meu.”</string>
+    <string name="computer_link_address">Dacă nu găsește acest telefon, dă-i această adresă: %1$s</string>
+    <string name="computer_link_connected">Conectat acum</string>
+    <string name="computer_link_last_used">Ultima utilizare: %1$s</string>
+    <string name="computer_link_remove">Elimină %1$s</string>
+    <string name="computer_link_unnamed">Computer</string>
+    <string name="computer_link_ask_connect">Permiți ca %1$s să folosească Fud AI?</string>
+    <string name="computer_link_code">Computerul ar trebui să afișeze acest cod:</string>
+    <string name="computer_link_code_footer">Va putea citi și schimba totul în Fud AI. Dacă diferă codul, nu permite.</string>
+    <string name="computer_link_ask_change">%1$s vrea să facă o modificare</string>
+    <string name="computer_link_allow">Permite</string>
+    <string name="computer_link_dont_allow">Nu permite</string>
+    <string name="computer_link_delete">Șterge %1$s · %2$s</string>
+    <string name="computer_link_delete_food">Șterge %1$s</string>
+    <string name="computer_link_water">Apă</string>
+    <string name="computer_link_fasting">Post</string>
+    <string name="computer_link_name">Numele tău</string>
+</resources>

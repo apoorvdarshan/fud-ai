@@ -9,9 +9,9 @@ import org.junit.Test
 class SettingsCategoryTest {
     @Test
     fun hubKeepsEveryFocusedCategory() {
-        assertEquals(16, SettingsCategory.entries.size)
-        assertEquals(16, SettingsCategory.entries.map { it.titleRes }.toSet().size)
-        assertEquals(11, SettingsCategory.preferenceEntries.size)
+        assertEquals(17, SettingsCategory.entries.size)
+        assertEquals(17, SettingsCategory.entries.map { it.titleRes }.toSet().size)
+        assertEquals(12, SettingsCategory.preferenceEntries.size)
         // Tracking and notifications are one category (#432).
         assertTrue(SettingsCategory.TRACKING_NOTIFICATIONS in SettingsCategory.preferenceEntries)
         assertTrue(SettingsCategory.entries.none { it.name == "NOTIFICATIONS" || it.name == "TRACKING_REMINDERS" })

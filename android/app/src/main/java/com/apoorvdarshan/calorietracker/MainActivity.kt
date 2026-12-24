@@ -39,6 +39,7 @@ import com.apoorvdarshan.calorietracker.services.ReviewPrompter
 import com.apoorvdarshan.calorietracker.services.signin.AiSignInReturnActivity
 import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateChecker
 import com.apoorvdarshan.calorietracker.services.voice.VoiceEntryPoints
+import com.apoorvdarshan.calorietracker.ui.computerlink.ComputerLinkPrompt
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.MascotCafeIntro
 import com.apoorvdarshan.calorietracker.ui.components.PostUpdatePromptRules
@@ -172,6 +173,7 @@ open class MainActivity : AppCompatActivity() {
         (application as FudAIApp).container.workoutRestTimer.setAppInForeground(true)
         // The Bluetooth scale is only listened to while the app is on screen.
         (application as FudAIApp).container.bluetoothScale.setForeground(true)
+        (application as FudAIApp).container.computerLink.setOnScreen(true)
         // Repeating foods that came due while the app was away are logged now (#805).
         (application as FudAIApp).container.repeatingFoods.logDueInBackground()
         // Water reminder slots that ended without notification permission come back with it (#815).
@@ -212,6 +214,7 @@ open class MainActivity : AppCompatActivity() {
         if (!isChangingConfigurations) returningFromBackground = true
         (application as FudAIApp).container.workoutRestTimer.setAppInForeground(false)
         (application as FudAIApp).container.bluetoothScale.setForeground(false)
+        if (!isChangingConfigurations) (application as FudAIApp).container.computerLink.setOnScreen(false)
         if (!(application as FudAIApp).backgroundServicesEnabled) return
         lifecycleScope.launch {
             runCatching { (application as FudAIApp).container.cloudBackup.autoBackupIfNeeded() }
@@ -380,6 +383,8 @@ open class MainActivity : AppCompatActivity() {
                                 if (pendingVoiceLaunch == requestID) pendingVoiceLaunch = null
                             }
                         )
+
+                        ComputerLinkPrompt(container)
 
                         if (pendingSharedMeals.isNotEmpty()) {
                             ImportSharedMealSheet(

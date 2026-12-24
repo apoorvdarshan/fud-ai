@@ -198,7 +198,7 @@ extension ProfileSettingsCategory {
         case .helpFeedback: "help_feedback"
         case .community: "community"
         case .legal: "legal"
-        case .support: nil
+        case .support, .computerLink: nil
         }
     }
 }

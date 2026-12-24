@@ -76,6 +76,7 @@ private struct SettingsIndex {
         add(.voiceAssistant, ["Mascot"], "character", table: "VoiceMascot")
         add(.voiceAssistant, ["Color", "Personality"], "mascot", .mascot, table: "VoiceMascot",
             choices: [String(localized: "Name"), String(localized: "Customize")])
+        add(.computerLink, ["Connected Computers", "Ask Before Deletes and Settings"], "MCP Claude Code Codex agent remote control mac PC laptop desktop", table: "ComputerLink")
         add(.appPreferences, ["Appearance", "Theme Color", "Hide in-app voice shortcut", "Hide barcode product photos"], "light dark mode")
         add(.appPreferences, ["Haptics"], "vibration", table: "Haptics")
         add(.appPreferences, ["AR portion mode", "Auto-detect barcodes"], "camera", table: "FudCamera")

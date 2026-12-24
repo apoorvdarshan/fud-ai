@@ -62,6 +62,7 @@ struct ContentView: View {
             .background(VoiceAssistantWindowInstaller(controller: voiceAssistant))
             .task {
                 attachVoiceAssistant()
+                attachComputerLink()
                 consumePendingLaunchRoutes()
                 #if DEBUG && targetEnvironment(simulator)
                 if let scene = ScreenshotMode.scene {
@@ -106,6 +107,7 @@ struct ContentView: View {
                 consumePendingLaunchRoutes()
             }
             .onChange(of: scenePhase) { _, newPhase in
+                ComputerLink.shared.setOnScreen(newPhase != .background)
                 if newPhase == .active {
                     maintenanceDay = Calendar.current.startOfDay(for: .now)
                     assistantNavigator.refreshDiaryDates()
@@ -162,22 +164,53 @@ struct ContentView: View {
 
     /// Hands the app's stores to the voice assistant.
     private func attachVoiceAssistant() {
-        let profileStore = profileStore
         voiceAssistant.attach(VoiceAssistantController.AppData(
-            stores: VoiceAssistantStores(
-                food: foodStore,
-                water: waterStore,
-                fasting: fastingStore,
-                weight: weightStore,
-                bodyFat: bodyFatStore,
-                workouts: strengthWorkoutStore,
-                profile: { profileStore.profile },
-                saveProfile: { $0.save() },
-                appData: coachAppData
-            ),
+            stores: assistantStores,
             chat: chatStore,
             bodyMeasurements: bodyMeasurementStore
         ))
+    }
+
+    private var assistantStores: VoiceAssistantStores {
+        let profileStore = profileStore
+        return VoiceAssistantStores(
+            food: foodStore,
+            water: waterStore,
+            fasting: fastingStore,
+            weight: weightStore,
+            bodyFat: bodyFatStore,
+            workouts: strengthWorkoutStore,
+            profile: { profileStore.profile },
+            saveProfile: { $0.save() },
+            appData: coachAppData
+        )
+    }
+
+    /// Lets approved computers use the app while it is on screen (Settings → Connect to Computer).
+    private func attachComputerLink() {
+        let stores = assistantStores, measurements = bodyMeasurementStore
+        let profileStore = profileStore, foodStore = foodStore, fastingStore = fastingStore, notificationManager = notificationManager
+        ComputerLink.shared.makeActions = {
+            ComputerLinkActions(
+                stores: stores, measurements: measurements,
+                workoutDiaryEnabled: { !profileStore.profile.trainsOutsideApp },
+                trackingChanged: { key, isOn in
+                    // The same tidying up as the switches in Settings.
+                    if key == WaterSettings.enabledKey {
+                        if !isOn {
+                            notificationManager.scheduleWaterReminder(enabled: false, hour: 14, minute: 0)
+                            UserDefaults.standard.set(false, forKey: WaterSettings.reminderEnabledKey)
+                            WidgetWaterQuickAdd.removeAll()
+                        }
+                        WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profileStore.profile)
+                    } else if !isOn {
+                        fastingStore.endActive()
+                        notificationManager.cancelFastingGoal()
+                    }
+                }
+            )
+        }
+        ComputerLink.shared.setOnScreen(scenePhase != .background)
     }
 
     /// The voice assistant moves between tabs like the user would.

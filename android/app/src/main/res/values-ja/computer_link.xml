@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">コンピュータに接続</string>
+    <string name="computer_link_footer">Claude CodeやCodexなど、コンピュータのAIがこのスマートフォンのFud AIを使えるようにします。日記の閲覧、記録、編集、削除、目標や設定の変更ができます。両方を同じWi-Fiに接続し、Fud AIを画面に表示しておいてください。当社のサーバーは経由しませんが、AIが読み取った内容はそのAIの提供会社に送信されます。</string>
+    <string name="computer_link_set_up">コンピュータを設定</string>
+    <string name="computer_link_computers">接続したコンピュータ</string>
+    <string name="computer_link_asks_first">削除や設定変更の前に確認</string>
+    <string name="computer_link_asks_first_footer">コンピュータが何かを削除したり、目標、プロフィール、設定を変更したりする前に、Fud AIがこのスマートフォンで確認します。</string>
+    <string name="computer_link_failed">開始できませんでした。オフにしてから、もう一度オンにしてください。</string>
+    <string name="computer_link_no_wifi">コンピュータと同じWi-Fiに接続してください。</string>
+    <string name="computer_link_ready">このページを開いたまま、コンピュータのAIに「スマートフォンのFud AIに接続して」と伝えてください。</string>
+    <string name="computer_link_address">このスマートフォンが見つからない場合は、このアドレスを伝えてください：%1$s</string>
+    <string name="computer_link_connected">接続中</string>
+    <string name="computer_link_last_used">最終使用：%1$s</string>
+    <string name="computer_link_remove">%1$sを削除</string>
+    <string name="computer_link_unnamed">コンピュータ</string>
+    <string name="computer_link_ask_connect">%1$sにFud AIの使用を許可しますか？</string>
+    <string name="computer_link_code">コンピュータに次のコードが表示されるはずです：</string>
+    <string name="computer_link_code_footer">Fud AIのすべての内容を読み取り、変更できるようになります。コードが違う場合は許可しないでください。</string>
+    <string name="computer_link_ask_change">%1$sが変更を求めています</string>
+    <string name="computer_link_allow">許可</string>
+    <string name="computer_link_dont_allow">許可しない</string>
+    <string name="computer_link_delete">%1$s · %2$sを削除</string>
+    <string name="computer_link_delete_food">%1$sを削除</string>
+    <string name="computer_link_water">水分</string>
+    <string name="computer_link_fasting">断食</string>
+    <string name="computer_link_name">あなたの名前</string>
+</resources>

@@ -1,0 +1,14 @@
+{
+  "name": "fud-ai",
+  "version": "1.0.0",
+  "description": "Lets the AI on your computer use the Fud AI calorie tracker on your phone, over your own Wi-Fi.",
+  "type": "module",
+  "bin": { "fud-ai": "fud-ai.mjs" },
+  "files": ["fud-ai.mjs", "lib", "tools.json"],
+  "scripts": { "test": "node --test test/fud-ai.test.mjs" },
+  "engines": { "node": ">=18.17" },
+  "license": "MIT",
+  "homepage": "https://www.fud-ai.app/guides/connect-computer",
+  "repository": { "type": "git", "url": "git+https://github.com/apoorvdarshan/fud-ai.git", "directory": "plugins/fud-ai/server" },
+  "keywords": ["mcp", "calorie-tracker", "nutrition", "fud-ai"]
+}

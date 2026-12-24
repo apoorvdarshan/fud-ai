@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Se connecter à l’ordinateur</string>
+    <string name="computer_link_footer">Permet à l’IA de votre ordinateur, comme Claude Code ou Codex, d’utiliser Fud AI sur ce téléphone. Elle peut lire votre journal, enregistrer, modifier et supprimer, et changer vos objectifs et réglages. Les deux appareils doivent être sur le même Wi-Fi, avec Fud AI ouvert à l’écran. Rien ne passe par nos serveurs, mais ce que lit votre IA est envoyé à l’entreprise qui la fournit.</string>
+    <string name="computer_link_set_up">Configurer votre ordinateur</string>
+    <string name="computer_link_computers">Ordinateurs connectés</string>
+    <string name="computer_link_asks_first">Demander avant de supprimer ou de régler</string>
+    <string name="computer_link_asks_first_footer">Fud AI demande votre accord sur ce téléphone avant qu’un ordinateur supprime quelque chose ou change vos objectifs, votre profil ou vos réglages.</string>
+    <string name="computer_link_failed">Impossible de démarrer. Désactivez puis réactivez l’option.</string>
+    <string name="computer_link_no_wifi">Rejoignez le Wi-Fi utilisé par votre ordinateur.</string>
+    <string name="computer_link_ready">Gardez cette page ouverte et dites à l’IA de votre ordinateur : « Connecte-toi à Fud AI sur mon téléphone. »</string>
+    <string name="computer_link_address">Si elle ne trouve pas ce téléphone, donnez-lui cette adresse : %1$s</string>
+    <string name="computer_link_connected">Connecté</string>
+    <string name="computer_link_last_used">Dernière utilisation : %1$s</string>
+    <string name="computer_link_remove">Retirer %1$s</string>
+    <string name="computer_link_unnamed">Ordinateur</string>
+    <string name="computer_link_ask_connect">Autoriser %1$s à utiliser Fud AI ?</string>
+    <string name="computer_link_code">Votre ordinateur devrait afficher ce code :</string>
+    <string name="computer_link_code_footer">Il pourra tout lire et tout modifier dans Fud AI. Si le code est différent, n’autorisez pas.</string>
+    <string name="computer_link_ask_change">%1$s veut faire une modification</string>
+    <string name="computer_link_allow">Autoriser</string>
+    <string name="computer_link_dont_allow">Ne pas autoriser</string>
+    <string name="computer_link_delete">Supprimer %1$s · %2$s</string>
+    <string name="computer_link_delete_food">Supprimer %1$s</string>
+    <string name="computer_link_water">Eau</string>
+    <string name="computer_link_fasting">Jeûne</string>
+    <string name="computer_link_name">Votre nom</string>
+</resources>

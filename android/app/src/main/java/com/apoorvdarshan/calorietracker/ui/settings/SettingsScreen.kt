@@ -639,6 +639,10 @@ fun SettingsScreen(
                 )
             }
 
+            if (selectedCategory == SettingsCategory.COMPUTER_LINK) {
+                ComputerLinkSettings(container.computerLink)
+            }
+
             // Section 6 — Health & Data (matches iOS Section "Health & Data")
             if (selectedCategory == SettingsCategory.HEALTH_DATA) {
             SectionCard {

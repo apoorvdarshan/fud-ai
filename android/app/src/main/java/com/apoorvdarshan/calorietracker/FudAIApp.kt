@@ -26,6 +26,13 @@ import com.apoorvdarshan.calorietracker.data.WorkoutRepository
 import com.apoorvdarshan.calorietracker.backup.CloudBackupCoordinator
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeRepository
 import com.apoorvdarshan.calorietracker.data.endOfLocalDay
+import com.apoorvdarshan.calorietracker.services.computerlink.AndroidComputerLinkPorts
+import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLink
+import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLinkActions
+import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLinkCatalog
+import com.apoorvdarshan.calorietracker.services.computerlink.NoVoiceUi
+import com.apoorvdarshan.calorietracker.services.voice.AndroidVoiceAppPorts
+import com.apoorvdarshan.calorietracker.services.voice.VoiceToolCatalog
 import com.apoorvdarshan.calorietracker.services.challenge.sendWeeklyChallengeScoreIfChanged
 import com.apoorvdarshan.calorietracker.data.localDayEnds
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
@@ -621,6 +628,18 @@ class AppContainer(app: FudAIApp) {
 
     /** The live voice assistant (the orb). Created on first use. */
     val voiceAssistant: VoiceAssistantController by lazy { VoiceAssistantController(this) }
+    /** Settings → Connect to Computer: approved computers use the app while it is on screen. */
+    val computerLink: ComputerLink by lazy {
+        ComputerLink(appContext, interactionScope, keyStore = { keyStore }, makeActions = {
+            ComputerLinkActions(
+                app = AndroidVoiceAppPorts(this, NoVoiceUi),
+                extra = AndroidComputerLinkPorts(this),
+                catalog = ComputerLinkCatalog.bundled(appContext),
+                assistantCatalog = VoiceToolCatalog.bundled(appContext)
+            )
+        })
+    }
+
     /** Settings sample playback; never starts a conversation or microphone. */
     val voicePreview by lazy { createVoicePreviewController(this) }
     /**
@@ -630,6 +649,27 @@ class AppContainer(app: FudAIApp) {
      * tab bar).
      */
     val analyzingFood: MutableStateFlow<Boolean> = MutableStateFlow(false)
+
+    /** Switches water tracking; turning it off also ends its reminder. */
+    suspend fun setWaterTracking(on: Boolean) {
+        prefs.setWaterTrackingEnabled(on)
+        if (!on) {
+            prefs.setWaterReminderEnabled(false)
+            notifications.cancelWaterReminder()
+        }
+    }
+
+    suspend fun setFastingTracking(on: Boolean) {
+        prefs.setFastingTrackingEnabled(on)
+        if (on) {
+            notifications.ensureFastingChannel()
+        } else {
+            // End rather than cancel so disabling the feature never deletes
+            // an in-progress fast. The completed session remains in history.
+            fastingRepository.endActive()
+            notifications.removeFastingChannel()
+        }
+    }
 
     /** Water reminder slots end while Android won't show notifications (#815). Once it will
      *  again, this arms the reminders as a cold start would. */

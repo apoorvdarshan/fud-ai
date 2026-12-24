@@ -1,0 +1,41 @@
+{
+  "computerPrivateKey": "hUonJnqUh3N+R4PqAzUW7+K6DSnS//W7HjKjWUpXlVg=",
+  "phonePrivateKey": "uffMsFZ7WJrT1Eh4gO8zSuyroYWoPmZ2UFmpYSPtQc0=",
+  "computerKey": "BJw73RMP5rTcrEe17JcR0Fl0llnjrSLxy8PYiSn9aXR8y+kVSOONfmUuHIUgSutoeJz6HV0enGCfYpR2R+Ea/Zk=",
+  "phoneKey": "BB1vIE8rHwykc7w6GykHaxXVI3rXLp1S+lNtfvwooIcmjCLTWtQn+8eM6uOlBYzYq7jPc3soOS18cLkNUVZX1Y0=",
+  "pair": {
+    "computerNonce": "S5aALCi4f8emPVTEcjYs9DdNxXuN8dGDDFjwx8KNTo8=",
+    "phoneNonce": "UcZHTPOPirqeXovLUwM9RXVD1ooEmaOJy/XbOVYV6jM=",
+    "commit": "F1qWLAqg+HlTmse5N96Z35TI0+kz+4g1XAiV31JXccI=",
+    "code": "808943",
+    "plain": [
+      "{\"v\":1,\"mode\":\"pair\",\"key\":\"BJw73RMP5rTcrEe17JcR0Fl0llnjrSLxy8PYiSn9aXR8y+kVSOONfmUuHIUgSutoeJz6HV0enGCfYpR2R+Ea/Zk=\",\"name\":\"Zoë’s MacBook\"}",
+      "{\"v\":1,\"key\":\"BB1vIE8rHwykc7w6GykHaxXVI3rXLp1S+lNtfvwooIcmjCLTWtQn+8eM6uOlBYzYq7jPc3soOS18cLkNUVZX1Y0=\",\"commit\":\"F1qWLAqg+HlTmse5N96Z35TI0+kz+4g1XAiV31JXccI=\"}",
+      "{\"nonce\":\"S5aALCi4f8emPVTEcjYs9DdNxXuN8dGDDFjwx8KNTo8=\"}",
+      "{\"nonce\":\"UcZHTPOPirqeXovLUwM9RXVD1ooEmaOJy/XbOVYV6jM=\"}"
+    ],
+    "toPhone": "lemaFnIvgw8euFwfKVreot4EX/rFWwO3DR62IbpbyLg=",
+    "toComputer": "6554khiRlVbkKPOET566NzQ2raFMnFiaUCE6kkYfLH8="
+  },
+  "session": {
+    "secret": "VlvWkOk8ALHm/SW4zR38eNziSG1RvNBAaBa0tIXrGco=",
+    "plain": [
+      "{\"v\":1,\"mode\":\"session\",\"id\":\"example\",\"key\":\"BJw73RMP5rTcrEe17JcR0Fl0llnjrSLxy8PYiSn9aXR8y+kVSOONfmUuHIUgSutoeJz6HV0enGCfYpR2R+Ea/Zk=\",\"nonce\":\"S5aALCi4f8emPVTEcjYs9DdNxXuN8dGDDFjwx8KNTo8=\"}",
+      "{\"v\":1,\"key\":\"BB1vIE8rHwykc7w6GykHaxXVI3rXLp1S+lNtfvwooIcmjCLTWtQn+8eM6uOlBYzYq7jPc3soOS18cLkNUVZX1Y0=\",\"nonce\":\"UcZHTPOPirqeXovLUwM9RXVD1ooEmaOJy/XbOVYV6jM=\"}"
+    ],
+    "toPhone": "yLuajw4cwCFClhdSQ30y7eY0lqzdOX0zV431ucf9Aog=",
+    "toComputer": "nRCJhQMGfnZTjNyzqMF3cDhsp7Sfwd6HP7Bn3cm7WXw=",
+    "sealed": [
+      {
+        "counter": 0,
+        "plain": "{\"id\":1,\"method\":\"hello\"}",
+        "sealed": "hbG6EZPLJX/uS0sgHzejS8PGRdFSujD9UcUDSp2YGMN0GS51rE5wqpM="
+      },
+      {
+        "counter": 1,
+        "plain": "{\"id\":2,\"method\":\"ping\"}",
+        "sealed": "08AgUG5M7TV1O/v3tJrWINCEL3UCRPPnMlcp/vzZIcvnRqM8veKGUA=="
+      }
+    ]
+  }
+}

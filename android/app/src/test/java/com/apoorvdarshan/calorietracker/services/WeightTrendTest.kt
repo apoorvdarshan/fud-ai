@@ -7,6 +7,7 @@ import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.services.WeightPrediction.forecast
 import com.apoorvdarshan.calorietracker.services.ai.CoachForecast
+import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
 import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
@@ -21,6 +22,10 @@ import org.junit.Test
 
 /** shared/weight-trend/examples.json, worked out by its reference script, and what Coach is told. */
 class WeightTrendTest {
+    init {
+        SharedAiPrompts.install()
+    }
+
     @Serializable
     private data class Trend(
         val name: String,

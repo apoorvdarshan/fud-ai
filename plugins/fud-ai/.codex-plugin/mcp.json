@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "fud-ai": { "command": "node", "args": ["./server/fud-ai.mjs"], "cwd": "." }
+  }
+}

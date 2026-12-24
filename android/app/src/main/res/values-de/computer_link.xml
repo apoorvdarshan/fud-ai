@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Mit Computer verbinden</string>
+    <string name="computer_link_footer">Lässt die KI auf deinem Computer, zum Beispiel Claude Code oder Codex, Fud AI auf diesem Telefon nutzen. Sie kann dein Tagebuch lesen, eintragen, bearbeiten und löschen sowie Ziele und Einstellungen ändern. Beide Geräte müssen im selben WLAN sein und Fud AI muss auf dem Bildschirm geöffnet sein. Nichts läuft über unsere Server, aber was deine KI liest, geht an ihren Anbieter.</string>
+    <string name="computer_link_set_up">Computer einrichten</string>
+    <string name="computer_link_computers">Verbundene Computer</string>
+    <string name="computer_link_asks_first">Vor Löschen und Einstellungen fragen</string>
+    <string name="computer_link_asks_first_footer">Fud AI fragt auf diesem Telefon nach, bevor ein Computer etwas löscht oder deine Ziele, dein Profil oder deine Einstellungen ändert.</string>
+    <string name="computer_link_failed">Das konnte nicht gestartet werden. Schalte es aus und wieder ein.</string>
+    <string name="computer_link_no_wifi">Verbinde dich mit dem WLAN, das dein Computer nutzt.</string>
+    <string name="computer_link_ready">Lass diese Seite geöffnet und sag der KI auf deinem Computer: „Verbinde dich mit Fud AI auf meinem Telefon.“</string>
+    <string name="computer_link_address">Falls sie dieses Telefon nicht findet, gib ihr diese Adresse: %1$s</string>
+    <string name="computer_link_connected">Jetzt verbunden</string>
+    <string name="computer_link_last_used">Zuletzt verwendet: %1$s</string>
+    <string name="computer_link_remove">%1$s entfernen</string>
+    <string name="computer_link_unnamed">Computer</string>
+    <string name="computer_link_ask_connect">Darf %1$s Fud AI nutzen?</string>
+    <string name="computer_link_code">Dein Computer sollte diesen Code anzeigen:</string>
+    <string name="computer_link_code_footer">Er kann dann alles in Fud AI lesen und ändern. Wenn der Code abweicht, erlaube es nicht.</string>
+    <string name="computer_link_ask_change">%1$s möchte etwas ändern</string>
+    <string name="computer_link_allow">Erlauben</string>
+    <string name="computer_link_dont_allow">Nicht erlauben</string>
+    <string name="computer_link_delete">%1$s · %2$s löschen</string>
+    <string name="computer_link_delete_food">%1$s löschen</string>
+    <string name="computer_link_water">Wasser</string>
+    <string name="computer_link_fasting">Fasten</string>
+    <string name="computer_link_name">Dein Name</string>
+</resources>

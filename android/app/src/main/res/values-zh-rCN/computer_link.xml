@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">连接电脑</string>
+    <string name="computer_link_footer">让电脑上的 AI（例如 Claude Code 或 Codex）使用这部手机上的 Fud AI。它可以读取日记、记录、编辑和删除内容，并更改目标和设置。两台设备必须在同一 Wi-Fi 下，并且 Fud AI 要在屏幕上打开。内容不会经过我们的服务器，但 AI 读取的内容会发送给该 AI 的提供商。</string>
+    <string name="computer_link_set_up">设置电脑</string>
+    <string name="computer_link_computers">已连接的电脑</string>
+    <string name="computer_link_asks_first">删除和更改设置前询问</string>
+    <string name="computer_link_asks_first_footer">电脑删除内容或更改你的目标、个人资料或设置之前，Fud AI 会在这部手机上询问。</string>
+    <string name="computer_link_failed">无法启动。请关闭后重新打开。</string>
+    <string name="computer_link_no_wifi">请连接电脑所用的 Wi-Fi。</string>
+    <string name="computer_link_ready">保持此页面打开，并对电脑上的 AI 说：“连接我手机上的 Fud AI。”</string>
+    <string name="computer_link_address">如果找不到这部手机，请提供此地址：%1$s</string>
+    <string name="computer_link_connected">当前已连接</string>
+    <string name="computer_link_last_used">上次使用：%1$s</string>
+    <string name="computer_link_remove">移除%1$s</string>
+    <string name="computer_link_unnamed">电脑</string>
+    <string name="computer_link_ask_connect">允许“%1$s”使用 Fud AI 吗？</string>
+    <string name="computer_link_code">电脑上应显示此代码：</string>
+    <string name="computer_link_code_footer">它将能够读取和更改 Fud AI 中的所有内容。如果代码不同，请不要允许。</string>
+    <string name="computer_link_ask_change">“%1$s”想要进行更改</string>
+    <string name="computer_link_allow">允许</string>
+    <string name="computer_link_dont_allow">不允许</string>
+    <string name="computer_link_delete">删除 %1$s · %2$s</string>
+    <string name="computer_link_delete_food">删除%1$s</string>
+    <string name="computer_link_water">饮水</string>
+    <string name="computer_link_fasting">禁食</string>
+    <string name="computer_link_name">你的姓名</string>
+</resources>

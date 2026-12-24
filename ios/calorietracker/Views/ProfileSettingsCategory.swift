@@ -8,6 +8,7 @@ enum ProfileSettingsCategory: String, CaseIterable, Identifiable, Hashable {
     case aiProviders
     case speechToText
     case voiceAssistant
+    case computerLink
     case appPreferences
     case workout
     case healthData
@@ -26,6 +27,7 @@ enum ProfileSettingsCategory: String, CaseIterable, Identifiable, Hashable {
         .aiProviders,
         .speechToText,
         .voiceAssistant,
+        .computerLink,
         .appPreferences,
         .workout,
         .healthData,
@@ -51,6 +53,7 @@ enum ProfileSettingsCategory: String, CaseIterable, Identifiable, Hashable {
         case .aiProviders: "AI Models"
         case .speechToText: "Speech-to-Text"
         case .voiceAssistant: "Voice Assistant"
+        case .computerLink: LocalizedStringResource("Connect to Computer", table: "ComputerLink")
         case .appPreferences: "App Settings"
         case .workout: "Workout"
         case .healthData: "Health & Data"
@@ -72,6 +75,7 @@ enum ProfileSettingsCategory: String, CaseIterable, Identifiable, Hashable {
         case .aiProviders: "sparkles"
         case .speechToText: "waveform"
         case .voiceAssistant: "person.wave.2.fill"
+        case .computerLink: "laptopcomputer.and.iphone"
         case .appPreferences: "slider.horizontal.3"
         case .workout: "dumbbell.fill"
         case .healthData: "heart.fill"
@@ -90,7 +94,7 @@ enum ProfileSettingsCategory: String, CaseIterable, Identifiable, Hashable {
         case .personalInfo, .healthData: AppColors.body
         case .trackingNotifications: AppColors.food
         case .workout: AppColors.energyBurn
-        case .goalsNutrition, .aiAccess, .aiProviders, .speechToText, .voiceAssistant, .support: AppColors.calorie
+        case .goalsNutrition, .aiAccess, .aiProviders, .speechToText, .voiceAssistant, .computerLink, .support: AppColors.calorie
         case .appPreferences, .dataManagement, .appUpdates, .helpFeedback, .community, .legal: .secondary
         }
     }

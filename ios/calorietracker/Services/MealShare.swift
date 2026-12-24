@@ -187,7 +187,7 @@ enum MealShare {
         return entries.isEmpty ? nil : entries
     }
 
-    private nonisolated static func entry(from d: [String: Any]) -> FoodEntry? {
+    nonisolated static func entry(from d: [String: Any]) -> FoodEntry? {
         guard let name = (d["name"] as? String), !name.isEmpty,
               let calories = (d["calories"] as? NSNumber)?.intValue else { return nil }
         func dbl(_ k: String) -> Double? { (d[k] as? NSNumber)?.doubleValue }

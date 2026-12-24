@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings → Connect to Computer, and what the phone asks when a computer wants something. -->
+<resources>
+    <string name="computer_link_title">Connect to Computer</string>
+    <string name="computer_link_footer">Lets the AI on your computer, such as Claude Code or Codex, use Fud AI on this phone. It can read your diary, log, edit and delete, and change goals and settings. Both must be on the same Wi-Fi, with Fud AI open on screen. Nothing goes through our servers, but what your AI reads is sent to that AI\'s company.</string>
+    <string name="computer_link_set_up">Set Up Your Computer</string>
+    <string name="computer_link_computers">Connected Computers</string>
+    <string name="computer_link_asks_first">Ask Before Deletes and Settings</string>
+    <string name="computer_link_asks_first_footer">Fud AI asks on this phone before a computer deletes something or changes your goals, profile or settings.</string>
+    <string name="computer_link_failed">This couldn\'t start. Turn it off and on again.</string>
+    <string name="computer_link_no_wifi">Join the Wi-Fi your computer uses.</string>
+    <string name="computer_link_ready">Keep this page open and tell the AI on your computer: “Connect to Fud AI on my phone.”</string>
+    <string name="computer_link_address">If it can\'t find this phone, give it this address: %1$s</string>
+    <string name="computer_link_connected">Connected now</string>
+    <!-- %1$s is a date and time. -->
+    <string name="computer_link_last_used">Last used %1$s</string>
+    <!-- Read by TalkBack. %1$s is the computer's name. -->
+    <string name="computer_link_remove">Remove %1$s</string>
+    <!-- A computer that gave no name. -->
+    <string name="computer_link_unnamed">Computer</string>
+
+    <!-- %1$s is the computer's name. -->
+    <string name="computer_link_ask_connect">Allow %1$s to use Fud AI?</string>
+    <string name="computer_link_code">Your computer should show this code:</string>
+    <string name="computer_link_code_footer">It will be able to read and change everything in Fud AI. If the code is different, don\'t allow it.</string>
+    <string name="computer_link_ask_change">%1$s wants to make a change</string>
+    <string name="computer_link_allow">Allow</string>
+    <string name="computer_link_dont_allow">Don\'t Allow</string>
+    <!-- What is deleted, then its date. -->
+    <string name="computer_link_delete">Delete %1$s · %2$s</string>
+    <!-- %1$s is a food. -->
+    <string name="computer_link_delete_food">Delete %1$s</string>
+    <string name="computer_link_water">Water</string>
+    <string name="computer_link_fasting">Fasting</string>
+    <string name="computer_link_name">Your Name</string>
+</resources>

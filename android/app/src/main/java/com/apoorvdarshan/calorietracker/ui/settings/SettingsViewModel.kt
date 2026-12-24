@@ -407,8 +407,8 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
     }
 
     /**
-     * The voice assistant can change appearance, theme colour, units and the water goal
-     * while Settings holds the snapshot above; follow them so the rows stay current.
+     * The voice assistant or a connected computer can change these while Settings holds the
+     * snapshot above; follow them so the rows stay current.
      * Started after the snapshot so a change made meanwhile is applied on top of it.
      */
     private fun followAssistantSettings() {
@@ -429,6 +429,14 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         }
         viewModelScope.launch {
             prefs.waterDailyGoalMl.distinctUntilChanged().collect { _ui.value = _ui.value.copy(waterDailyGoalMl = it) }
+        }
+        viewModelScope.launch {
+            prefs.waterTrackingEnabled.distinctUntilChanged().collect { on ->
+                _ui.value = _ui.value.copy(waterTrackingEnabled = on, waterReminderEnabled = on && prefs.waterReminderEnabled.first())
+            }
+        }
+        viewModelScope.launch {
+            prefs.fastingTrackingEnabled.distinctUntilChanged().collect { _ui.value = _ui.value.copy(fastingTrackingEnabled = it) }
         }
         viewModelScope.launch {
             prefs.waterUnit.distinctUntilChanged().collect { _ui.value = _ui.value.copy(waterUnit = it) }
@@ -882,11 +890,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
 
     fun setWaterTrackingEnabled(v: Boolean) {
         viewModelScope.launch {
-            container.prefs.setWaterTrackingEnabled(v)
-            if (!v) {
-                container.prefs.setWaterReminderEnabled(false)
-                container.notifications.cancelWaterReminder()
-            }
+            container.setWaterTracking(v)
             _ui.value = _ui.value.copy(
                 waterTrackingEnabled = v,
                 waterReminderEnabled = if (v) _ui.value.waterReminderEnabled else false
@@ -939,15 +943,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
 
     fun setFastingTrackingEnabled(v: Boolean) {
         viewModelScope.launch {
-            container.prefs.setFastingTrackingEnabled(v)
-            if (v) {
-                container.notifications.ensureFastingChannel()
-            } else {
-                // End rather than cancel so disabling the feature never deletes
-                // an in-progress fast. The completed session remains in history.
-                container.fastingRepository.endActive()
-                container.notifications.removeFastingChannel()
-            }
+            container.setFastingTracking(v)
             _ui.value = _ui.value.copy(fastingTrackingEnabled = v)
         }
     }
@@ -1283,6 +1279,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             // The switch and the chosen scale went with the rest; so does what is on screen about them.
             container.bluetoothScale.resetAfterDeleteAllData()
             container.keyStore.clearAll(preserveWeeklyChallengeToken = !challengeDeleted)
+            container.computerLink.reset()
             container.imageStore.clearAll()
             onComplete()
         }

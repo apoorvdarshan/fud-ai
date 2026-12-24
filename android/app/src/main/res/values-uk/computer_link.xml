@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_link_title">Підключення до комп’ютера</string>
+    <string name="computer_link_footer">Дозволяє ШІ на вашому комп’ютері, наприклад Claude Code або Codex, користуватися Fud AI на цьому телефоні. Він може читати щоденник, додавати, змінювати й видаляти записи, змінювати цілі та налаштування. Обидва пристрої мають бути в одній мережі Wi-Fi, а Fud AI — відкритий на екрані. Ніщо не проходить через наші сервери, але те, що читає ШІ, надсилається компанії, яка його надає.</string>
+    <string name="computer_link_set_up">Налаштувати комп’ютер</string>
+    <string name="computer_link_computers">Підключені комп’ютери</string>
+    <string name="computer_link_asks_first">Питати перед видаленням і зміною налаштувань</string>
+    <string name="computer_link_asks_first_footer">Fud AI питає на цьому телефоні, перш ніж комп’ютер щось видалить або змінить ваші цілі, профіль чи налаштування.</string>
+    <string name="computer_link_failed">Не вдалося запустити. Вимкніть і ввімкніть знову.</string>
+    <string name="computer_link_no_wifi">Підключіться до тієї самої мережі Wi-Fi, що й комп’ютер.</string>
+    <string name="computer_link_ready">Не закривайте цю сторінку й скажіть ШІ на комп’ютері: «Підключись до Fud AI на моєму телефоні».</string>
+    <string name="computer_link_address">Якщо він не знайде цей телефон, повідомте йому цю адресу: %1$s</string>
+    <string name="computer_link_connected">Зараз підключено</string>
+    <string name="computer_link_last_used">Останнє використання: %1$s</string>
+    <string name="computer_link_remove">Видалити %1$s</string>
+    <string name="computer_link_unnamed">Комп’ютер</string>
+    <string name="computer_link_ask_connect">Дозволити %1$s користуватися Fud AI?</string>
+    <string name="computer_link_code">На комп’ютері має з’явитися цей код:</string>
+    <string name="computer_link_code_footer">Він зможе читати й змінювати все у Fud AI. Якщо код відрізняється, не дозволяйте.</string>
+    <string name="computer_link_ask_change">%1$s хоче внести зміну</string>
+    <string name="computer_link_allow">Дозволити</string>
+    <string name="computer_link_dont_allow">Заборонити</string>
+    <string name="computer_link_delete">Видалити: %1$s · %2$s</string>
+    <string name="computer_link_delete_food">Видалити: %1$s</string>
+    <string name="computer_link_water">Вода</string>
+    <string name="computer_link_fasting">Голодування</string>
+    <string name="computer_link_name">Ваше ім’я</string>
+</resources>

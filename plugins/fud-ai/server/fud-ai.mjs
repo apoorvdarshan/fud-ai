@@ -10,10 +10,10 @@ import { PhoneLink } from "./lib/phone.mjs";
 const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const GUIDE = "https://www.fud-ai.app/guides/connect-computer";
-const OPEN_APP = "Ask the user to open Fud AI on their phone and keep it on screen, with Settings → Connect to Computer turned on. The phone has to be on the same Wi-Fi as this computer, or Tailscale has to be on for both, with Also Use Tailscale turned on on that page. Then try again. On Android, Work in the Background on that page keeps it working while Fud AI is closed. On both, Save for Later there makes this computer keep what is logged while the phone is away.";
+const OPEN_APP = "Ask the user to open Fud AI on their phone and keep it on screen, with Settings → Connect to Computer turned on. The phone has to be on the same Wi-Fi as this computer, or Tailscale has to be on for both, with Also Use Tailscale turned on on that page. Then try again. Save for Later on that page makes this computer keep what is logged while the phone is away.";
 
 const INSTRUCTIONS = `These tools use the real Fud AI calorie tracker on the user's phone: their diary, goals, weight, water, fasts, workouts and settings.
-Fud AI has to be open on the phone's screen, unless Work in the Background is on (Android only). If no phone is connected yet, call connect_phone.
+Fud AI has to be open on the phone's screen. If no phone is connected yet, call connect_phone.
 Work out calories and nutrients yourself, for the portion eaten, and log them with log_meal. Say what you assumed. Read the diary before answering questions about it.
 Deletes and changes to settings, goals or the profile ask the user on the phone, so tell them to look at it.
 Say something is saved only after the tool says ok. When it says saved_for_later, it isn't in the diary yet: say it will be added when Fud AI is next open on the phone. Don't log it again.`;
@@ -104,7 +104,7 @@ async function connectPhone({ address }) {
 
 async function finishConnecting() {
   const { phone } = await link.finishPairing();
-  return `Connected to Fud AI on ${phone}. The user can leave the Connect to Computer page, but Fud AI has to stay open on screen while you use it, unless Work in the Background is on (Android only).`;
+  return `Connected to Fud AI on ${phone}. The user can leave the Connect to Computer page, but Fud AI has to stay open on screen while you use it.`;
 }
 
 async function phones({ use, forget }) {

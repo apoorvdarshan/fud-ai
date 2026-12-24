@@ -9,13 +9,9 @@
     <string name="computer_link_failed">시작할 수 없습니다. 껐다가 다시 켜세요.</string>
     <string name="computer_link_no_wifi">컴퓨터가 사용하는 Wi-Fi에 연결하세요.</string>
     <string name="computer_link_tailscale">Tailscale도 사용</string>
-    <string name="computer_link_tailscale_footer">이 휴대폰과 컴퓨터에서 모두 Tailscale이 켜져 있으면 서로 다른 네트워크에서도 자동으로 연결됩니다.</string>
+    <string name="computer_link_tailscale_footer">이 휴대폰과 컴퓨터에서 모두 Tailscale이 켜져 있으면 서로 다른 네트워크에서도 자동으로 연결됩니다. Fud AI는 여전히 화면에 열려 있어야 합니다.</string>
     <string name="computer_link_tailscale_address">이 휴대폰의 Tailscale 주소: %1$s</string>
     <string name="computer_link_tailscale_off">이 휴대폰에서 Tailscale을 켜세요.</string>
-    <string name="computer_link_background">백그라운드에서 작동</string>
-    <string name="computer_link_background_footer">Fud AI가 닫혀 있어도 컴퓨터에서 사용할 수 있습니다. 그동안 Android가 계속 알림을 표시하고 배터리를 조금 사용합니다. Fud AI에 허락이 필요하면 알림이 옵니다.</string>
-    <string name="computer_link_running">컴퓨터에서 Fud AI를 사용할 수 있음</string>
-    <string name="computer_link_turn_off">끄기</string>
     <string name="computer_link_later">나중에 추가</string>
     <string name="computer_link_later_footer">컴퓨터가 이 휴대폰에 연결할 수 없으면 기록한 내용을 보관했다가 Fud AI가 다시 열리면 추가합니다. 그때 컴퓨터에서 AI 앱이 실행 중이어야 합니다.</string>
     <string name="computer_link_ready">이 페이지를 열어 둔 채 컴퓨터의 AI에게 “내 휴대폰의 Fud AI에 연결해 줘.”라고 말하세요.</string>
@@ -28,7 +24,6 @@
     <string name="computer_link_code">컴퓨터에 이 코드가 표시되어야 합니다:</string>
     <string name="computer_link_code_footer">Fud AI의 모든 내용을 읽고 변경할 수 있게 됩니다. 코드가 다르면 허용하지 마세요.</string>
     <string name="computer_link_ask_change">%1$s에서 변경하려고 합니다</string>
-    <string name="computer_link_open_to_answer">답하려면 Fud AI를 여세요.</string>
     <string name="computer_link_allow">허용</string>
     <string name="computer_link_dont_allow">허용 안 함</string>
     <string name="computer_link_delete">%1$s · %2$s 삭제</string>

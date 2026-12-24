@@ -9,13 +9,9 @@
     <string name="computer_link_failed">Nepodařilo se to spustit. Vypněte to a znovu zapněte.</string>
     <string name="computer_link_no_wifi">Připojte se k Wi-Fi, kterou používá váš počítač.</string>
     <string name="computer_link_tailscale">Používat i Tailscale</string>
-    <string name="computer_link_tailscale_footer">Když je Tailscale zapnutý v tomto telefonu i v počítači, připojí se samy, i když jsou v různých sítích.</string>
+    <string name="computer_link_tailscale_footer">Když je Tailscale zapnutý v tomto telefonu i v počítači, připojí se samy, i když jsou v různých sítích. Fud AI musí být i tak otevřená na obrazovce.</string>
     <string name="computer_link_tailscale_address">Adresa tohoto telefonu v Tailscale: %1$s</string>
     <string name="computer_link_tailscale_off">Zapněte v tomto telefonu Tailscale.</string>
-    <string name="computer_link_background">Pracovat na pozadí</string>
-    <string name="computer_link_background_footer">Počítač může používat Fud AI, i když je zavřená. Android po celou dobu zobrazuje oznámení a spotřebuje to trochu baterie. Když Fud AI potřebuje váš souhlas, přijde vám oznámení.</string>
-    <string name="computer_link_running">Počítač může používat Fud AI</string>
-    <string name="computer_link_turn_off">Vypnout</string>
     <string name="computer_link_later">Uložit na později</string>
     <string name="computer_link_later_footer">Když se počítač k tomuto telefonu nedostane, uchová, co zapíšete, a přidá to, jakmile Fud AI znovu otevřete. Aplikace s AI musí v tu chvíli na počítači běžet.</string>
     <string name="computer_link_ready">Nechte tuto stránku otevřenou a řekněte AI ve svém počítači: „Připoj se k Fud AI v mém telefonu.“</string>
@@ -28,7 +24,6 @@
     <string name="computer_link_code">Váš počítač by měl zobrazit tento kód:</string>
     <string name="computer_link_code_footer">Bude moci číst a měnit vše ve Fud AI. Pokud se kód liší, nepovolujte to.</string>
     <string name="computer_link_ask_change">%1$s chce provést změnu</string>
-    <string name="computer_link_open_to_answer">Odpovíte po otevření Fud AI.</string>
     <string name="computer_link_allow">Povolit</string>
     <string name="computer_link_dont_allow">Nepovolit</string>
     <string name="computer_link_delete">Smazat %1$s · %2$s</string>

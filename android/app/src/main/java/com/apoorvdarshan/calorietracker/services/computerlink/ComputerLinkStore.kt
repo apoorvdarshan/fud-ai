@@ -32,7 +32,6 @@ internal class ComputerLinkStore(private val keyStore: () -> KeyStore) {
         val asksFirst: Boolean = true,
         val usesTailscale: Boolean = false,
         val savesForLater: Boolean = false,
-        val runsInBackground: Boolean = false,
         val computers: List<LinkedComputer> = emptyList(),
         /** Keys of what computers saved last, so sending one again saves nothing twice. */
         val savedCalls: List<String> = emptyList()

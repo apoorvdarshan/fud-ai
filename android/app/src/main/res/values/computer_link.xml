@@ -10,15 +10,10 @@
     <string name="computer_link_failed">This couldn\'t start. Turn it off and on again.</string>
     <string name="computer_link_no_wifi">Join the Wi-Fi your computer uses.</string>
     <string name="computer_link_tailscale">Also Use Tailscale</string>
-    <string name="computer_link_tailscale_footer">When Tailscale is on for this phone and your computer, they connect by themselves, even on different networks.</string>
+    <string name="computer_link_tailscale_footer">When Tailscale is on for this phone and your computer, they connect by themselves, even on different networks. Fud AI still has to be open on screen.</string>
     <!-- An address such as 100.100.1.2 -->
     <string name="computer_link_tailscale_address">This phone\'s Tailscale address: %1$s</string>
     <string name="computer_link_tailscale_off">Turn on Tailscale on this phone.</string>
-    <string name="computer_link_background">Work in the Background</string>
-    <string name="computer_link_background_footer">Your computer can use Fud AI while it\'s closed. Android shows a notification the whole time, and it uses some battery. If Fud AI needs your OK, you get a notification.</string>
-    <!-- The title of the notification while this is on. -->
-    <string name="computer_link_running">Your computer can use Fud AI</string>
-    <string name="computer_link_turn_off">Turn Off</string>
     <string name="computer_link_later">Save for Later</string>
     <string name="computer_link_later_footer">When your computer can\'t reach this phone, it keeps what you log and adds it once Fud AI is open again. The AI app has to be running on your computer then.</string>
     <string name="computer_link_ready">Keep this page open and tell the AI on your computer: “Connect to Fud AI on my phone.”</string>
@@ -36,8 +31,6 @@
     <string name="computer_link_code">Your computer should show this code:</string>
     <string name="computer_link_code_footer">It will be able to read and change everything in Fud AI. If the code is different, don\'t allow it.</string>
     <string name="computer_link_ask_change">%1$s wants to make a change</string>
-    <!-- Below it, in a notification. -->
-    <string name="computer_link_open_to_answer">Open Fud AI to answer.</string>
     <string name="computer_link_allow">Allow</string>
     <string name="computer_link_dont_allow">Don\'t Allow</string>
     <!-- What is deleted, then its date. -->

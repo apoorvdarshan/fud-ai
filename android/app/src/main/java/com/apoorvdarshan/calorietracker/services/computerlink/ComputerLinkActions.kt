@@ -112,9 +112,6 @@ class ComputerLinkActions internal constructor(
         return catalog.tools.filter { hasWorkouts || !it.needsWorkoutDiary }
     }
 
-    /** Whether a tool only shows something. */
-    internal fun needsScreen(name: String): Boolean = catalog.tools.any { it.name == name && it.kind == ComputerLinkCatalog.Kind.SHOW }
-
     internal suspend fun run(name: String, arguments: JsonObject, ask: ComputerLinkAsk): JsonObject {
         val tool = catalog.tools.firstOrNull { it.name == name }
             ?: return ToolResults.error(ToolError.UNSUPPORTED, "Unknown tool $name.")

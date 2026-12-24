@@ -6,8 +6,7 @@ phone over the local network, or over the person's own Tailscale network. Nothin
 Fud AI server.
 
 - Off until the person turns on **Settings → Connect to Computer**.
-- The phone answers only while Fud AI is open on screen. On Android, **Work in the Background** changes
-  that. It is off at first.
+- The phone answers only while Fud AI is open on screen.
 - A computer has to be approved once on the phone.
 - Deletes, settings and profile changes ask on the phone first, unless the person turned that off.
 
@@ -39,18 +38,6 @@ is on:
 
 The phone always turns away connections to its address on the mobile network. Approval, codes and
 encryption are the same as on Wi-Fi.
-
-### Work in the Background (Android)
-
-A `connectedDevice` foreground service with a permanent notification keeps the app running and
-listening. It starts again after the phone restarts. Everything works the same, except:
-
-- A new computer can still be approved only on the open Connect to Computer page.
-- A question shows a notification, which opens the app. Only a tap in the app answers it.
-- `open_screen`, `set_diary_date` and `open_food_entry` answer `unsupported` while the app isn't on
-  screen.
-
-iOS has nothing like it.
 
 ### Save for Later
 

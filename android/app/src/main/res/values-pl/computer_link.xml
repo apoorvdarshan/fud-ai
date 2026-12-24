@@ -9,13 +9,9 @@
     <string name="computer_link_failed">Nie udało się uruchomić. Wyłącz to i włącz ponownie.</string>
     <string name="computer_link_no_wifi">Połącz się z siecią Wi-Fi, z której korzysta komputer.</string>
     <string name="computer_link_tailscale">Używaj też Tailscale</string>
-    <string name="computer_link_tailscale_footer">Gdy Tailscale jest włączony na tym telefonie i na komputerze, łączą się same, nawet w różnych sieciach.</string>
+    <string name="computer_link_tailscale_footer">Gdy Tailscale jest włączony na tym telefonie i na komputerze, łączą się same, nawet w różnych sieciach. Fud AI nadal musi być otwarta na ekranie.</string>
     <string name="computer_link_tailscale_address">Adres Tailscale tego telefonu: %1$s</string>
     <string name="computer_link_tailscale_off">Włącz Tailscale na tym telefonie.</string>
-    <string name="computer_link_background">Działaj w tle</string>
-    <string name="computer_link_background_footer">Komputer może korzystać z Fud AI, nawet gdy jest zamknięta. Android przez cały czas pokazuje powiadomienie i zużywa to trochę baterii. Gdy Fud AI potrzebuje twojej zgody, dostaniesz powiadomienie.</string>
-    <string name="computer_link_running">Komputer może korzystać z Fud AI</string>
-    <string name="computer_link_turn_off">Wyłącz</string>
     <string name="computer_link_later">Zachowaj na później</string>
     <string name="computer_link_later_footer">Gdy komputer nie może połączyć się z tym telefonem, zachowuje to, co zapisujesz, i dodaje to, gdy Fud AI znów będzie otwarta. Aplikacja AI musi wtedy działać na komputerze.</string>
     <string name="computer_link_ready">Zostaw tę stronę otwartą i powiedz AI na komputerze: „Połącz się z Fud AI na moim telefonie”.</string>
@@ -28,7 +24,6 @@
     <string name="computer_link_code">Na komputerze powinien być widoczny ten kod:</string>
     <string name="computer_link_code_footer">Będzie można z niego czytać i zmieniać wszystko w Fud AI. Jeśli kod jest inny, nie zezwalaj.</string>
     <string name="computer_link_ask_change">%1$s chce coś zmienić</string>
-    <string name="computer_link_open_to_answer">Otwórz Fud AI, aby odpowiedzieć.</string>
     <string name="computer_link_allow">Zezwól</string>
     <string name="computer_link_dont_allow">Nie zezwalaj</string>
     <string name="computer_link_delete">Usuń %1$s · %2$s</string>

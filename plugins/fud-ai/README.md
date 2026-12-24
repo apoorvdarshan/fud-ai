@@ -2,7 +2,7 @@
 
 Lets any AI app that supports MCP use [Fud AI](https://www.fud-ai.app) on your phone: log and correct food, water, weight and workouts, read your diary, and change goals and settings.
 
-It connects straight to your phone over your own Wi-Fi, encrypted. With [Tailscale](https://tailscale.com) on for both, it also works on different networks. There is no account and no server in between. Fud AI has to be open on the phone's screen. On Android, **Work in the Background** keeps it working while the app is closed. **Save for Later** keeps what you log while the phone can't be reached, and adds it when Fud AI is open again.
+It connects straight to your phone over your own Wi-Fi, encrypted. With [Tailscale](https://tailscale.com) on for both, it also works on different networks. There is no account and no server in between. Fud AI has to be open on the phone's screen. **Save for Later** keeps what you log while the phone can't be reached, and adds it when Fud AI is open again.
 
 ## Add it to your AI app
 

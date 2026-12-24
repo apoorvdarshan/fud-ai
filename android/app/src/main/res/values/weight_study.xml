@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Help build a better weight formula</string>
+    <string name="weight_study_intro">Your weight can jump from one day to the next, often because of water. Share your daily numbers and help us try to build a formula for your true weight.</string>
+    <string name="weight_study_share_title">What you share</string>
+    <string name="weight_study_share_text">Daily weight, food totals, water and workouts, plus your age range, sex, height and activity level.</string>
+    <string name="weight_study_never_title">Never shared</string>
+    <string name="weight_study_never_text">Your name, email, photos, food names, notes or location, or weights read from Health Connect.</string>
+    <string name="weight_study_stop_title">Stop anytime</string>
+    <string name="weight_study_stop_text">Turn it off in Settings. What you\'ve already shared stays in the study unless you delete it. It\'s never sold or used for ads.</string>
+    <string name="weight_study_past">Past and future logs</string>
+    <string name="weight_study_today">Only from today</string>
+    <string name="weight_study_agree">By sharing, you confirm that you\'re 18 or older and agree to take part.</string>
+    <string name="weight_study_button">Share My Numbers</string>
+    <string name="weight_study_people">People sharing now: %1$s</string>
+    <string name="weight_study_section">Weight Study</string>
+    <string name="weight_study_toggle">Share My Daily Numbers</string>
+    <string name="weight_study_footer">Sent about once a week, without your name. Turning this off keeps what you\'ve already shared in the study.</string>
+    <string name="weight_study_delete">Delete What I Shared</string>
+    <string name="weight_study_delete_message">This removes everything you\'ve shared from the study and stops sharing. A formula that\'s already published doesn\'t change.</string>
+    <string name="weight_study_failed">Couldn\'t connect. Try again.</string>
+</resources>

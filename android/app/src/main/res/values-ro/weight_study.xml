@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Ajută la crearea unei formule mai bune pentru greutate</string>
+    <string name="weight_study_intro">Greutatea ta poate varia de la o zi la alta, adesea din cauza apei. Partajează cifrele tale zilnice și ajută-ne să încercăm să creăm o formulă pentru greutatea ta reală.</string>
+    <string name="weight_study_share_title">Ce partajezi</string>
+    <string name="weight_study_share_text">Greutatea zilnică, totalurile alimentare, apa și antrenamentele, plus intervalul de vârstă, sexul, înălțimea și nivelul de activitate.</string>
+    <string name="weight_study_never_title">Niciodată partajate</string>
+    <string name="weight_study_never_text">Numele, e-mailul, fotografiile, numele alimentelor, notele, locația sau greutățile citite din Health Connect.</string>
+    <string name="weight_study_stop_title">Oprește oricând</string>
+    <string name="weight_study_stop_text">Dezactivează din Setări. Ce ai partajat deja rămâne în studiu, dacă nu ștergi. Nu se vinde și nu se folosește niciodată pentru reclame.</string>
+    <string name="weight_study_past">Înregistrări trecute și viitoare</string>
+    <string name="weight_study_today">Doar de astăzi</string>
+    <string name="weight_study_agree">Prin partajare, confirmi că ai cel puțin 18 ani și ești de acord să participi.</string>
+    <string name="weight_study_button">Partajează cifrele mele</string>
+    <string name="weight_study_people">Persoane care partajează acum: %1$s</string>
+    <string name="weight_study_section">Studiu despre greutate</string>
+    <string name="weight_study_toggle">Partajează cifrele mele zilnice</string>
+    <string name="weight_study_footer">Se trimite cam o dată pe săptămână, fără numele tău. Dacă dezactivezi, ce ai partajat deja rămâne în studiu.</string>
+    <string name="weight_study_delete">Șterge ce am partajat</string>
+    <string name="weight_study_delete_message">Elimină din studiu tot ce ai partajat și oprește partajarea. O formulă deja publicată nu se schimbă.</string>
+    <string name="weight_study_failed">Conectarea nu a reușit. Încearcă din nou.</string>
+</resources>

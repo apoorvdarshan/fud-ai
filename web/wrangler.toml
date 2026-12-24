@@ -43,6 +43,8 @@ DISCORD_APPLICATION_ID = "1548469419922038845"
 DISCORD_GUILD_ID = "1548469034570354709"
 DISCORD_MODERATION_ENABLED = "true"
 DISCORD_MODERATION_LOG_CHANNEL_ID = "1565585935792472084"
+# The weight study takes nobody's data until this is "true". Not before ethics approval: WEIGHT_STUDY_API.md.
+WEIGHT_STUDY_OPEN = "false"
 
 [[durable_objects.bindings]]
 name = "DISCORD_MODERATION"
@@ -66,6 +68,21 @@ binding = "CHALLENGE_DB"
 database_name = "fud-ai-challenge"
 database_id = "767c0604-d776-47be-9d58-5c7b43a1e16e"
 migrations_dir = "migrations"
+
+# The opt-in weight study, apart from everything else. See WEIGHT_STUDY_API.md.
+[[d1_databases]]
+binding = "WEIGHT_STUDY_DB"
+database_name = "fud-ai-weight-study"
+database_id = "87314db3-8fde-4324-a031-836250c81b4d"
+migrations_dir = "study-migrations"
+
+[[ratelimits]]
+name = "WEIGHT_STUDY_RATE_LIMITER"
+namespace_id = "61007"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60
 
 # Namespace IDs only need to be unique within the Cloudflare account.
 [[ratelimits]]

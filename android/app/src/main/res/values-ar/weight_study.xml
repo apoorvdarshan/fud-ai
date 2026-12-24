@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">ساعد في بناء معادلة أفضل للوزن</string>
+    <string name="weight_study_intro">قد يقفز وزنك من يوم إلى آخر، وغالبًا بسبب الماء. شارك أرقامك اليومية وساعدنا في محاولة بناء معادلة لوزنك الحقيقي.</string>
+    <string name="weight_study_share_title">ما الذي تشاركه</string>
+    <string name="weight_study_share_text">الوزن اليومي وإجمالي الطعام والماء والتمارين، إضافة إلى فئتك العمرية وجنسك وطولك ومستوى نشاطك.</string>
+    <string name="weight_study_never_title">لا تتم مشاركته أبدًا</string>
+    <string name="weight_study_never_text">اسمك أو بريدك الإلكتروني أو صورك أو أسماء الأطعمة أو الملاحظات أو الموقع، أو الأوزان المقروءة من Health Connect.</string>
+    <string name="weight_study_stop_title">توقف في أي وقت</string>
+    <string name="weight_study_stop_text">أوقفها من الإعدادات. ما شاركته من قبل يبقى في الدراسة ما لم تحذفه. لا يُباع أبدًا ولا يُستخدم للإعلانات.</string>
+    <string name="weight_study_past">السجلات السابقة والقادمة</string>
+    <string name="weight_study_today">من اليوم فقط</string>
+    <string name="weight_study_agree">بالمشاركة، تؤكد أن عمرك 18 عامًا أو أكثر وأنك توافق على المشاركة في الدراسة.</string>
+    <string name="weight_study_button">مشاركة أرقامي</string>
+    <string name="weight_study_people">عدد المشاركين الآن: %1$s</string>
+    <string name="weight_study_section">دراسة الوزن</string>
+    <string name="weight_study_toggle">مشاركة أرقامي اليومية</string>
+    <string name="weight_study_footer">تُرسل مرة في الأسبوع تقريبًا، بدون اسمك. إيقافها يُبقي ما شاركته من قبل في الدراسة.</string>
+    <string name="weight_study_delete">حذف ما شاركته</string>
+    <string name="weight_study_delete_message">يزيل هذا كل ما شاركته من الدراسة ويوقف المشاركة. لا تتغير المعادلة إذا كانت قد نُشرت.</string>
+    <string name="weight_study_failed">تعذر الاتصال. حاول مرة أخرى.</string>
+</resources>

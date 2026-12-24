@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">帮助打造更好的体重公式</string>
+    <string name="weight_study_intro">体重可能一天之间就有明显变化，通常是因为水分。分享你的每日数据，帮助我们尝试建立计算真实体重的公式。</string>
+    <string name="weight_study_share_title">你会分享</string>
+    <string name="weight_study_share_text">每日体重、食物总量、饮水和锻炼，以及你的年龄段、性别、身高和活动水平。</string>
+    <string name="weight_study_never_title">绝不分享</string>
+    <string name="weight_study_never_text">你的姓名、邮箱、照片、食物名称、备注、位置，以及从Health Connect读取的体重。</string>
+    <string name="weight_study_stop_title">随时停止</string>
+    <string name="weight_study_stop_text">可在设置中关闭。已分享的内容会保留在研究中，除非你将其删除。数据绝不会出售或用于广告。</string>
+    <string name="weight_study_past">过去和以后的记录</string>
+    <string name="weight_study_today">仅从今天开始</string>
+    <string name="weight_study_agree">分享即表示你确认自己已年满 18 岁并同意参与。</string>
+    <string name="weight_study_button">分享我的数据</string>
+    <string name="weight_study_people">正在分享的人数：%1$s</string>
+    <string name="weight_study_section">体重研究</string>
+    <string name="weight_study_toggle">分享我的每日数据</string>
+    <string name="weight_study_footer">大约每周发送一次，不含你的姓名。关闭后，已分享的内容仍保留在研究中。</string>
+    <string name="weight_study_delete">删除我分享的内容</string>
+    <string name="weight_study_delete_message">这会从研究中移除你分享的所有内容并停止分享。已发布的公式不会改变。</string>
+    <string name="weight_study_failed">无法连接。请重试。</string>
+</resources>

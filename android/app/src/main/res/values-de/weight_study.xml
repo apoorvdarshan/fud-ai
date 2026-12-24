@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Hilf mit, eine bessere Gewichtsformel zu entwickeln</string>
+    <string name="weight_study_intro">Dein Gewicht kann von einem Tag auf den anderen springen, oft wegen Wasser. Teile deine täglichen Werte und hilf uns, eine Formel für dein wahres Gewicht zu suchen.</string>
+    <string name="weight_study_share_title">Was du teilst</string>
+    <string name="weight_study_share_text">Tägliches Gewicht, Essenssummen, Wasser und Workouts sowie Altersgruppe, Geschlecht, Größe und Aktivitätsniveau.</string>
+    <string name="weight_study_never_title">Wird nie geteilt</string>
+    <string name="weight_study_never_text">Dein Name, deine E-Mail, Fotos, Namen von Lebensmitteln, Notizen, dein Standort oder aus Health Connect gelesene Gewichte.</string>
+    <string name="weight_study_stop_title">Jederzeit aufhören</string>
+    <string name="weight_study_stop_text">Schalte es in den Einstellungen aus. Was du schon geteilt hast, bleibt in der Studie, außer du löschst es. Es wird nie verkauft oder für Werbung genutzt.</string>
+    <string name="weight_study_past">Frühere und künftige Einträge</string>
+    <string name="weight_study_today">Erst ab heute</string>
+    <string name="weight_study_agree">Mit dem Teilen bestätigst du, dass du mindestens 18 Jahre alt bist und teilnehmen möchtest.</string>
+    <string name="weight_study_button">Meine Werte teilen</string>
+    <string name="weight_study_people">So viele teilen gerade: %1$s</string>
+    <string name="weight_study_section">Gewichtsstudie</string>
+    <string name="weight_study_toggle">Meine täglichen Werte teilen</string>
+    <string name="weight_study_footer">Wird etwa einmal pro Woche ohne deinen Namen gesendet. Nach dem Ausschalten bleibt in der Studie, was du schon geteilt hast.</string>
+    <string name="weight_study_delete">Geteilte Daten löschen</string>
+    <string name="weight_study_delete_message">Das entfernt alles, was du geteilt hast, aus der Studie und beendet das Teilen. Eine bereits veröffentlichte Formel ändert sich nicht.</string>
+    <string name="weight_study_failed">Keine Verbindung. Versuche es noch einmal.</string>
+</resources>

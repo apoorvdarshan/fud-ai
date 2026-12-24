@@ -45,13 +45,16 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FudAILinks
 import com.apoorvdarshan.calorietracker.models.UpdateAsk
+import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WorkoutDate
 import com.apoorvdarshan.calorietracker.models.WorkoutPersistedState
 import com.apoorvdarshan.calorietracker.services.ProductHuntLaunchReminder
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
+import com.apoorvdarshan.calorietracker.services.study.WeightStudy
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleIntroDialog
+import com.apoorvdarshan.calorietracker.ui.study.WeightStudyDialog
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedData
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebugHost
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedFollowUp
@@ -187,6 +190,7 @@ fun PostUpdatePromptsHost(
     var showBluetoothScaleIntro by remember { mutableStateOf(false) }
     var showPlusIntro by remember { mutableStateOf(false) }
     var plusIntroAccess by remember { mutableStateOf<WhatsNewAccess?>(null) }
+    var weightStudyProfile by remember { mutableStateOf<UserProfile?>(null) }
     var showYearlyOffer by remember { mutableStateOf(false) }
     // What of Wrapped is on screen, and on which card, is saved: rotating, a theme change or
     // Android ending the app in the background brings it back where it was. Only Close on the
@@ -441,6 +445,17 @@ fun PostUpdatePromptsHost(
                 WhatsNewPages.PlusLaunch.DONE -> prefs.setHasSeenPlusIntro(true)
             }
         }
+        // The weight study comes once the introductions are done, also alone on its launch.
+        val profile = container.profileRepository.current()
+        if (WeightStudy.isShown && profile != null && WeightStudy.canTakePart(profile) &&
+            !prefs.hasSeenWeightStudyIntro.first() && !container.weightStudy.state.value.isSharing
+        ) {
+            container.weightStudy.refreshPeople()
+            if (container.weightStudy.state.value.isTakingPeople) {
+                if (canInterrupt()) weightStudyProfile = profile
+                return@LaunchedEffect
+            }
+        }
         val endingPlanExpiry = endingPlanToMention()
         if (endingPlanExpiry != null) {
             if (canInterrupt()) {
@@ -552,6 +567,13 @@ fun PostUpdatePromptsHost(
                 scope.launch { prefs.setHasSeenBluetoothScaleIntro(true) }
             }
         )
+    }
+
+    weightStudyProfile?.let { profile ->
+        WeightStudyDialog(container.weightStudy, profile) {
+            weightStudyProfile = null
+            scope.launch { prefs.setHasSeenWeightStudyIntro(true) }
+        }
     }
 
     if (showPlusIntro) {

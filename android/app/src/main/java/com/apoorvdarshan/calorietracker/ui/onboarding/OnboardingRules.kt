@@ -9,18 +9,22 @@ internal object OnboardingRules {
 
     // -- Page order ---------------------------------------------------------------------
 
-    /** Maintaining has no target to reach, so it has no target weight and no pace. */
-    fun isSkipped(step: OnboardingStep, goal: WeightGoal): Boolean =
-        goal == WeightGoal.MAINTAIN && (step == OnboardingStep.GOAL_WEIGHT || step == OnboardingStep.GOAL_SPEED)
+    /**
+     * Maintaining has no target to reach, so it has no target weight and no pace. The weight study is
+     * shown only while it takes people, and to adults (WeightStudy).
+     */
+    fun isSkipped(step: OnboardingStep, goal: WeightGoal, offersStudy: Boolean = false): Boolean =
+        if (step == OnboardingStep.WEIGHT_STUDY) !offersStudy
+        else goal == WeightGoal.MAINTAIN && (step == OnboardingStep.GOAL_WEIGHT || step == OnboardingStep.GOAL_SPEED)
 
-    fun next(after: OnboardingStep, goal: WeightGoal): OnboardingStep? =
-        OnboardingStep.entries.firstOrNull { it > after && !isSkipped(it, goal) }
+    fun next(after: OnboardingStep, goal: WeightGoal, offersStudy: Boolean = false): OnboardingStep? =
+        OnboardingStep.entries.firstOrNull { it > after && !isSkipped(it, goal, offersStudy) }
 
     /** Null where there is no way back. The plan goes back to the AI page, not to the building page. */
-    fun previous(before: OnboardingStep, goal: WeightGoal): OnboardingStep? = when (before) {
+    fun previous(before: OnboardingStep, goal: WeightGoal, offersStudy: Boolean = false): OnboardingStep? = when (before) {
         OnboardingStep.WELCOME, OnboardingStep.BUILDING_PLAN -> null
         OnboardingStep.PLAN_READY -> OnboardingStep.PROVIDER
-        else -> OnboardingStep.entries.lastOrNull { it < before && !isSkipped(it, goal) }
+        else -> OnboardingStep.entries.lastOrNull { it < before && !isSkipped(it, goal, offersStudy) }
     }
 
     fun progress(step: OnboardingStep): Float =

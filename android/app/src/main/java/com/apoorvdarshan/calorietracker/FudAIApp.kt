@@ -30,6 +30,8 @@ import com.apoorvdarshan.calorietracker.services.computerlink.AndroidComputerLin
 import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLink
 import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLinkActions
 import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLinkCatalog
+import com.apoorvdarshan.calorietracker.services.study.WeightStudyLogs
+import com.apoorvdarshan.calorietracker.services.study.WeightStudyStore
 import com.apoorvdarshan.calorietracker.services.computerlink.NoVoiceUi
 import com.apoorvdarshan.calorietracker.services.voice.AndroidVoiceAppPorts
 import com.apoorvdarshan.calorietracker.services.voice.VoiceToolCatalog
@@ -640,6 +642,20 @@ class AppContainer(app: FudAIApp) {
         })
     }
 
+    /** The opt-in weight study. Nothing is sent for anyone who didn't join. */
+    val weightStudy: WeightStudyStore by lazy {
+        WeightStudyStore(
+            logs = {
+                WeightStudyLogs(
+                    foodRepository.loggedEntries.first(), weightRepository.entries.first(),
+                    waterRepository.entries.first(), workoutRepository.state.first().completedSessions
+                )
+            },
+            load = { keyStore.load(WEIGHT_STUDY_KEY) },
+            save = { if (it == null) keyStore.delete(WEIGHT_STUDY_KEY) else keyStore.save(WEIGHT_STUDY_KEY, it) }
+        )
+    }
+
     /** Settings sample playback; never starts a conversation or microphone. */
     val voicePreview by lazy { createVoicePreviewController(this) }
     /**
@@ -1096,3 +1112,5 @@ class AppContainer(app: FudAIApp) {
 object FirstFrame {
     val drawn = kotlinx.coroutines.flow.MutableStateFlow(false)
 }
+
+private const val WEIGHT_STUDY_KEY = "weight_study_participation"

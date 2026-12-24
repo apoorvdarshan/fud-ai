@@ -1927,6 +1927,10 @@ class PreferencesStore(
     val hasSeenBluetoothScaleIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] ?: false }
     suspend fun setHasSeenBluetoothScaleIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = v } }
 
+    /// Whether the weight study was answered, in its pop-up or in onboarding.
+    val hasSeenWeightStudyIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_WEIGHT_STUDY_INTRO] ?: false }
+    suspend fun setHasSeenWeightStudyIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_WEIGHT_STUDY_INTRO] = v } }
+
     /// The one-time Plus introduction (free scans, support, follow). Set only when it is
     /// finished with its own buttons, so a killed app shows it again on the next launch.
     val hasSeenPlusIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_PLUS_INTRO] ?: false }
@@ -2145,6 +2149,7 @@ class PreferencesStore(
         val BLUETOOTH_SCALE_ENABLED = booleanPreferencesKey("bluetoothScaleEnabled")
         val BLUETOOTH_SCALE_PAIRED = stringPreferencesKey(BLUETOOTH_SCALE_PAIRED_KEY)
         val HAS_SEEN_BLUETOOTH_SCALE_INTRO = booleanPreferencesKey("updateIntro.bluetoothScale.seen")
+        val HAS_SEEN_WEIGHT_STUDY_INTRO = booleanPreferencesKey("weightStudy.introSeen")
         val HAS_SEEN_PLUS_INTRO = booleanPreferencesKey("updateIntro.plus.seen")
         val HAS_SEEN_OUTSIDE_WORKOUTS_INTRO = booleanPreferencesKey("updateIntro.outsideWorkouts.seen")
         val LAST_FREE_SCAN_HANDLED = booleanPreferencesKey("hostedAI.lastFreeScanHandled")

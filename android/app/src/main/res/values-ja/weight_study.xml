@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">より良い体重の計算式づくりに協力する</string>
+    <string name="weight_study_intro">体重は日によって急に変わることがあり、多くは水分が原因です。毎日の数値を共有して、本当の体重を求める計算式づくりへの挑戦にご協力ください。</string>
+    <string name="weight_study_share_title">共有するもの</string>
+    <string name="weight_study_share_text">毎日の体重、食事の合計、水分、ワークアウトと、年齢層、性別、身長、活動レベル。</string>
+    <string name="weight_study_never_title">共有しないもの</string>
+    <string name="weight_study_never_text">名前、メールアドレス、写真、食品名、メモ、位置情報、Health Connectから読み取った体重。</string>
+    <string name="weight_study_stop_title">いつでも停止</string>
+    <string name="weight_study_stop_text">設定でオフにできます。共有済みのデータは、削除しない限り研究に残ります。販売や広告に使われることはありません。</string>
+    <string name="weight_study_past">過去と今後の記録</string>
+    <string name="weight_study_today">今日からのみ</string>
+    <string name="weight_study_agree">共有すると、18歳以上であり、参加に同意することを確認したものとみなされます。</string>
+    <string name="weight_study_button">数値を共有</string>
+    <string name="weight_study_people">現在共有中の人数: %1$s</string>
+    <string name="weight_study_section">体重の研究</string>
+    <string name="weight_study_toggle">毎日の数値を共有</string>
+    <string name="weight_study_footer">週に1回ほど、名前なしで送信されます。オフにしても、共有済みのデータは研究に残ります。</string>
+    <string name="weight_study_delete">共有したデータを削除</string>
+    <string name="weight_study_delete_message">共有したすべてのデータを研究から削除し、共有を停止します。すでに公開された計算式は変わりません。</string>
+    <string name="weight_study_failed">接続できませんでした。もう一度お試しください。</string>
+</resources>

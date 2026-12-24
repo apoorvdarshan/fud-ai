@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Ajude a criar uma fórmula de peso melhor</string>
+    <string name="weight_study_intro">Seu peso pode mudar de um dia para o outro, muitas vezes por causa da água. Compartilhe seus números diários e nos ajude a tentar criar uma fórmula para o seu peso real.</string>
+    <string name="weight_study_share_title">O que você compartilha</string>
+    <string name="weight_study_share_text">Peso diário, totais de comida, água e treinos, além de faixa etária, sexo, altura e nível de atividade.</string>
+    <string name="weight_study_never_title">Nunca compartilhado</string>
+    <string name="weight_study_never_text">Seu nome, e-mail, fotos, nomes de alimentos, notas ou localização, nem pesos lidos do Health Connect.</string>
+    <string name="weight_study_stop_title">Pare quando quiser</string>
+    <string name="weight_study_stop_text">Desative nos Ajustes. O que você já compartilhou fica no estudo, a menos que você apague. Nunca é vendido nem usado para anúncios.</string>
+    <string name="weight_study_past">Registros passados e futuros</string>
+    <string name="weight_study_today">Só a partir de hoje</string>
+    <string name="weight_study_agree">Ao compartilhar, você confirma que tem 18 anos ou mais e aceita participar.</string>
+    <string name="weight_study_button">Compartilhar meus números</string>
+    <string name="weight_study_people">Pessoas compartilhando agora: %1$s</string>
+    <string name="weight_study_section">Estudo de peso</string>
+    <string name="weight_study_toggle">Compartilhar meus números diários</string>
+    <string name="weight_study_footer">Enviado cerca de uma vez por semana, sem o seu nome. Ao desativar, o que você já compartilhou fica no estudo.</string>
+    <string name="weight_study_delete">Apagar o que compartilhei</string>
+    <string name="weight_study_delete_message">Isso remove do estudo tudo o que você compartilhou e para de compartilhar. Uma fórmula já publicada não muda.</string>
+    <string name="weight_study_failed">Não foi possível conectar. Tente de novo.</string>
+</resources>

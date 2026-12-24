@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">वज़न का बेहतर फ़ॉर्मूला बनाने में मदद करें</string>
+    <string name="weight_study_intro">आपका वज़न एक दिन से दूसरे दिन में अचानक बदल सकता है, अक्सर पानी की वजह से। अपने रोज़ के आँकड़े शेयर करें और आपके असली वज़न का फ़ॉर्मूला बनाने की कोशिश में हमारी मदद करें।</string>
+    <string name="weight_study_share_title">आप क्या शेयर करते हैं</string>
+    <string name="weight_study_share_text">रोज़ का वज़न, खाने का कुल जोड़, पानी और वर्कआउट, साथ में आपकी उम्र का दायरा, लिंग, लंबाई और एक्टिविटी लेवल।</string>
+    <string name="weight_study_never_title">कभी शेयर नहीं होता</string>
+    <string name="weight_study_never_text">आपका नाम, ईमेल, फ़ोटो, खाने के नाम, नोट्स या लोकेशन, या Health Connect से पढ़ा गया वज़न।</string>
+    <string name="weight_study_stop_title">कभी भी रोकें</string>
+    <string name="weight_study_stop_text">इसे सेटिंग्स में बंद करें। जो आप पहले शेयर कर चुके हैं, वह स्टडी में रहता है, जब तक आप उसे डिलीट न करें। इसे कभी बेचा नहीं जाता और न ही विज्ञापनों में इस्तेमाल किया जाता है।</string>
+    <string name="weight_study_past">पुराने और आने वाले लॉग</string>
+    <string name="weight_study_today">सिर्फ़ आज से</string>
+    <string name="weight_study_agree">शेयर करके आप पुष्टि करते हैं कि आपकी उम्र 18 साल या उससे ज़्यादा है और आप हिस्सा लेने के लिए सहमत हैं।</string>
+    <string name="weight_study_button">मेरे आँकड़े शेयर करें</string>
+    <string name="weight_study_people">अभी शेयर कर रहे लोग: %1$s</string>
+    <string name="weight_study_section">वज़न स्टडी</string>
+    <string name="weight_study_toggle">मेरे रोज़ के आँकड़े शेयर करें</string>
+    <string name="weight_study_footer">हफ़्ते में लगभग एक बार, आपके नाम के बिना भेजा जाता है। इसे बंद करने पर पहले शेयर किया गया डेटा स्टडी में रहता है।</string>
+    <string name="weight_study_delete">मेरा शेयर किया डेटा डिलीट करें</string>
+    <string name="weight_study_delete_message">इससे आपका शेयर किया सब कुछ स्टडी से हट जाता है और शेयर करना बंद हो जाता है। पहले से प्रकाशित फ़ॉर्मूला नहीं बदलता।</string>
+    <string name="weight_study_failed">कनेक्ट नहीं हो पाया। फिर कोशिश करें।</string>
+</resources>

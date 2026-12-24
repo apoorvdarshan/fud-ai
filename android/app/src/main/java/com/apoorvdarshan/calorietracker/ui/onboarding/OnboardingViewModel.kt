@@ -14,6 +14,7 @@ import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.UnitRegion
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightGoal
+import com.apoorvdarshan.calorietracker.services.study.WeightStudy
 import com.apoorvdarshan.calorietracker.services.AndroidAppIconManager
 import com.apoorvdarshan.calorietracker.services.ai.GoalCalculation
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
@@ -38,7 +39,7 @@ import java.time.ZoneId
 enum class OnboardingStep {
     WELCOME, GENDER, BIRTHDAY, HEIGHT_WEIGHT, BODY_FAT,
     ACTIVITY, GOAL, GOAL_WEIGHT, GOAL_SPEED,
-    NOTIFICATIONS, HEALTH_CONNECT, PROVIDER,
+    NOTIFICATIONS, HEALTH_CONNECT, WEIGHT_STUDY, PROVIDER,
     BUILDING_PLAN, PLAN_READY
 }
 
@@ -372,10 +373,23 @@ class OnboardingViewModel(internal val container: AppContainer) : ViewModel() {
 
     /** Leaves [from] for the next page. A second tap, or an answer that comes after the page
      *  was left (a permission), does nothing. */
+    /** Not again to someone who already joined on this phone. */
+    private fun offersStudy(state: OnboardingState): Boolean {
+        if (!WeightStudy.isShown || state.gender == null) return false
+        val study = container.weightStudy.state.value
+        return study.isTakingPeople && !study.isSharing && WeightStudy.canTakePart(state.buildProfile())
+    }
+
+    /** Answered here, so the pop-up for existing users doesn't ask again. */
+    fun answerWeightStudy() {
+        viewModelScope.launch { container.prefs.setHasSeenWeightStudyIntro(true) }
+        next(OnboardingStep.WEIGHT_STUDY)
+    }
+
     fun next(from: OnboardingStep = _ui.value.step) {
         val state = _ui.value
         if (state.step != from || !state.canAdvance) return
-        val nextStep = OnboardingRules.next(from, state.goal) ?: return
+        val nextStep = OnboardingRules.next(from, state.goal, offersStudy(state)) ?: return
         when (nextStep) {
             OnboardingStep.GOAL_WEIGHT -> {
                 val seed = state.goal to state.weightKg
@@ -402,7 +416,7 @@ class OnboardingViewModel(internal val container: AppContainer) : ViewModel() {
             _ui.value = state.copy(aiPhase = OnboardingAiPhase.CHOICE)
             return
         }
-        val previous = OnboardingRules.previous(state.step, state.goal) ?: return
+        val previous = OnboardingRules.previous(state.step, state.goal, offersStudy(state)) ?: return
         _ui.value = state.copy(
             step = previous,
             aiPhase = if (previous == OnboardingStep.PROVIDER) state.aiPhaseForProviderStep() else state.aiPhase

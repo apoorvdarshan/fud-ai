@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Daha iyi bir kilo formülü oluşturmaya yardım edin</string>
+    <string name="weight_study_intro">Kilonuz bir günden diğerine değişebilir, çoğu zaman su yüzünden. Günlük sayılarınızı paylaşın ve gerçek kilonuz için bir formül oluşturmayı denememize yardım edin.</string>
+    <string name="weight_study_share_title">Ne paylaşırsınız</string>
+    <string name="weight_study_share_text">Günlük kilo, yemek toplamları, su ve antrenmanlar ile yaş aralığınız, cinsiyetiniz, boyunuz ve aktivite düzeyiniz.</string>
+    <string name="weight_study_never_title">Asla paylaşılmaz</string>
+    <string name="weight_study_never_text">Adınız, e-postanız, fotoğraflarınız, yemek adları, notlar, konum veya Health Connect uygulamasından okunan kilolar.</string>
+    <string name="weight_study_stop_title">İstediğiniz zaman durdurun</string>
+    <string name="weight_study_stop_text">Ayarlar\'dan kapatın. Daha önce paylaştıklarınız, silmediğiniz sürece araştırmada kalır. Asla satılmaz veya reklam için kullanılmaz.</string>
+    <string name="weight_study_past">Geçmiş ve gelecek kayıtlar</string>
+    <string name="weight_study_today">Yalnızca bugünden itibaren</string>
+    <string name="weight_study_agree">Paylaşarak 18 yaşında veya daha büyük olduğunuzu ve katılmayı kabul ettiğinizi onaylarsınız.</string>
+    <string name="weight_study_button">Sayılarımı Paylaş</string>
+    <string name="weight_study_people">Şu anda paylaşan kişi: %1$s</string>
+    <string name="weight_study_section">Kilo Araştırması</string>
+    <string name="weight_study_toggle">Günlük Sayılarımı Paylaş</string>
+    <string name="weight_study_footer">Yaklaşık haftada bir, adınız olmadan gönderilir. Kapatırsanız daha önce paylaştıklarınız araştırmada kalır.</string>
+    <string name="weight_study_delete">Paylaştıklarımı Sil</string>
+    <string name="weight_study_delete_message">Paylaştığınız her şeyi araştırmadan kaldırır ve paylaşımı durdurur. Yayımlanmış bir formül değişmez.</string>
+    <string name="weight_study_failed">Bağlanılamadı. Tekrar deneyin.</string>
+</resources>

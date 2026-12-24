@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Aidez à créer une meilleure formule de poids</string>
+    <string name="weight_study_intro">Votre poids peut varier d\'un jour à l\'autre, souvent à cause de l\'eau. Partagez vos chiffres quotidiens et aidez-nous à essayer de créer une formule pour votre vrai poids.</string>
+    <string name="weight_study_share_title">Ce que vous partagez</string>
+    <string name="weight_study_share_text">Poids quotidien, totaux alimentaires, eau et entraînements, ainsi que votre tranche d\'âge, sexe, taille et niveau d\'activité.</string>
+    <string name="weight_study_never_title">Jamais partagé</string>
+    <string name="weight_study_never_text">Votre nom, e-mail, photos, noms d\'aliments, notes ou position, ni les poids lus dans Health Connect.</string>
+    <string name="weight_study_stop_title">Arrêtez quand vous voulez</string>
+    <string name="weight_study_stop_text">Désactivez-le dans les Réglages. Ce que vous avez déjà partagé reste dans l\'étude, sauf si vous le supprimez. Rien n\'est jamais vendu ni utilisé pour la publicité.</string>
+    <string name="weight_study_past">Données passées et futures</string>
+    <string name="weight_study_today">Seulement à partir d\'aujourd\'hui</string>
+    <string name="weight_study_agree">En partageant, vous confirmez avoir 18 ans ou plus et acceptez de participer.</string>
+    <string name="weight_study_button">Partager mes chiffres</string>
+    <string name="weight_study_people">Personnes qui partagent : %1$s</string>
+    <string name="weight_study_section">Étude sur le poids</string>
+    <string name="weight_study_toggle">Partager mes chiffres quotidiens</string>
+    <string name="weight_study_footer">Envoyé environ une fois par semaine, sans votre nom. Si vous désactivez, ce que vous avez déjà partagé reste dans l\'étude.</string>
+    <string name="weight_study_delete">Supprimer ce que j\'ai partagé</string>
+    <string name="weight_study_delete_message">Cela retire de l\'étude tout ce que vous avez partagé et arrête le partage. Une formule déjà publiée ne change pas.</string>
+    <string name="weight_study_failed">Connexion impossible. Réessayez.</string>
+</resources>

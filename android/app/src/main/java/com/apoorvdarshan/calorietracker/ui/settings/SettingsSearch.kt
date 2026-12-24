@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
+import com.apoorvdarshan.calorietracker.services.study.WeightStudy
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import android.content.res.Resources
 import androidx.compose.foundation.layout.*
@@ -210,6 +211,9 @@ private class SettingsIndex(res: Resources) {
             S.settings_manage_health_access, S.settings_permissions)
         SettingsCategory.HEALTH_DATA.add(S.bluetooth_scale_title, target = SettingsTarget.SCALE, aliases = "weight pairing")
         with(SettingsCategory.DATA_MANAGEMENT) {
+            if (WeightStudy.isShown) {
+                add(S.weight_study_section, S.weight_study_toggle, aliases = "research formula opt in")
+            }
             add(S.cloud_backup_title, S.cloud_backup_now, S.cloud_backup_restore_now, S.cloud_backup_delete,
                 S.cloud_backup_sign_out, S.cloud_backup_switch_account, aliases = "sync")
             add(S.export_diary_title, S.import_diary_title, target = SettingsTarget.TRANSFER, aliases = "json transfer")

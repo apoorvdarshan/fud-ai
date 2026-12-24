@@ -1,6 +1,7 @@
 import { runDiscordModeration } from "./discord-moderation.mjs";
 export { DiscordModeration } from "./discord-moderation.mjs";
 import { GITHUB_ISSUES_WEBHOOK_PATH, handleGitHubIssueClosure, retryDiscordIssueClosures } from "./discord-issue-closures";
+import { WEIGHT_STUDY_PREFIX, handleWeightStudyRequest } from "./weight-study";
 import { MEAL_SHARE_API, handleMealShareRequest } from "./meal-shares";
 import { handleAISignInReturn, isAISignInReturn } from "./ai-sign-in-return";
 import {
@@ -52,6 +53,10 @@ export default {
 
     if (url.pathname === MEAL_SHARE_API || url.pathname.startsWith("/m/")) {
       return handleMealShareRequest(request, env);
+    }
+
+    if (url.pathname.startsWith(`${WEIGHT_STUDY_PREFIX}/`)) {
+      return handleWeightStudyRequest(request, env);
     }
 
     if (isAISignInReturn(url.pathname)) {

@@ -34,6 +34,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.services.study.WeightStudy
+import com.apoorvdarshan.calorietracker.ui.study.WeightStudyStep
 import com.apoorvdarshan.calorietracker.services.hosted.HostedPlan
 import com.apoorvdarshan.calorietracker.ui.settings.CalculationMethodsScreen
 
@@ -70,6 +72,7 @@ fun OnboardingScreen(container: AppContainer, onComplete: () -> Unit) {
         // After the first frame: the check is Health Connect IPC and must never hold the splash.
         withFrameNanos { }
         vm.checkReturningUserSignal()
+        if (WeightStudy.isShown) container.weightStudy.refreshPeople()
     }
     // The plans are offered once, as onboarding ends. Closing them, bought or not, goes on
     // into the app with the free scans.
@@ -182,6 +185,7 @@ private fun OnboardingPageContent(
             onToggle = vm::setHealthConnectEnabled,
             onContinue = goOn
         )
+        OnboardingStep.WEIGHT_STUDY -> WeightStudyStep(container.weightStudy, ui::buildProfile, vm::answerWeightStudy)
         OnboardingStep.PROVIDER -> ProviderStep(
             phase = page.aiPhase,
             state = ui,

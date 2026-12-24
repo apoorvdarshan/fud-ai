@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Допоможіть створити точнішу формулу ваги</string>
+    <string name="weight_study_intro">Вага може помітно змінюватися з дня на день, часто через воду. Поділіться своїми щоденними цифрами й допоможіть нам спробувати створити формулу вашої справжньої ваги.</string>
+    <string name="weight_study_share_title">Чим ви ділитеся</string>
+    <string name="weight_study_share_text">Щоденна вага, підсумки їжі, вода й тренування, а також вікова група, стать, зріст і рівень активності.</string>
+    <string name="weight_study_never_title">Ніколи не передається</string>
+    <string name="weight_study_never_text">Ваше ім\'я, пошта, фото, назви їжі, нотатки, місцезнаходження та вага, отримана з Health Connect.</string>
+    <string name="weight_study_stop_title">Зупиніть будь-коли</string>
+    <string name="weight_study_stop_text">Вимкніть у Налаштуваннях. Те, чим ви вже поділилися, залишиться в дослідженні, якщо ви це не видалите. Дані ніколи не продаються й не використовуються для реклами.</string>
+    <string name="weight_study_past">Минулі й майбутні записи</string>
+    <string name="weight_study_today">Лише від сьогодні</string>
+    <string name="weight_study_agree">Ділячись даними, ви підтверджуєте, що вам є 18 років і ви згодні взяти участь.</string>
+    <string name="weight_study_button">Поділитися моїми цифрами</string>
+    <string name="weight_study_people">Зараз діляться: %1$s</string>
+    <string name="weight_study_section">Дослідження ваги</string>
+    <string name="weight_study_toggle">Ділитися щоденними цифрами</string>
+    <string name="weight_study_footer">Надсилається приблизно раз на тиждень, без вашого імені. Після вимкнення те, чим ви вже поділилися, залишиться в дослідженні.</string>
+    <string name="weight_study_delete">Видалити те, чим я ділюся</string>
+    <string name="weight_study_delete_message">Усе, чим ви поділилися, буде видалено з дослідження, а надсилання припиниться. Уже опублікована формула не зміниться.</string>
+    <string name="weight_study_failed">Не вдалося підключитися. Спробуйте ще раз.</string>
+</resources>

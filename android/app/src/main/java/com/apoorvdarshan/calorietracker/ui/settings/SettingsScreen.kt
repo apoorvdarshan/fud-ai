@@ -744,6 +744,7 @@ fun SettingsScreen(
             }
 
             if (selectedCategory == SettingsCategory.DATA_MANAGEMENT) {
+            WeightStudySettings(container.weightStudy, ui.profile)
             SectionCard(footer = stringResource(R.string.cloud_backup_footer)) {
                 ToggleRow(
                     label = stringResource(R.string.cloud_backup_title),

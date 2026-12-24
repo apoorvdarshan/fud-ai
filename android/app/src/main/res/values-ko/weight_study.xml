@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">더 나은 체중 공식 만들기에 참여하세요</string>
+    <string name="weight_study_intro">체중은 하루 사이에도 크게 변할 수 있으며, 주로 수분 때문입니다. 매일의 수치를 공유해 실제 체중을 구하는 공식을 만들어 보려는 저희를 도와주세요.</string>
+    <string name="weight_study_share_title">공유하는 정보</string>
+    <string name="weight_study_share_text">매일의 체중, 음식 합계, 물, 운동과 연령대, 성별, 키, 활동 수준.</string>
+    <string name="weight_study_never_title">절대 공유하지 않는 정보</string>
+    <string name="weight_study_never_text">이름, 이메일, 사진, 음식 이름, 메모, 위치, Health Connect에서 읽은 체중.</string>
+    <string name="weight_study_stop_title">언제든지 중단</string>
+    <string name="weight_study_stop_text">설정에서 끌 수 있습니다. 이미 공유한 내용은 삭제하지 않는 한 연구에 남습니다. 판매하거나 광고에 사용하지 않습니다.</string>
+    <string name="weight_study_past">과거와 앞으로의 기록</string>
+    <string name="weight_study_today">오늘부터만</string>
+    <string name="weight_study_agree">공유하면 만 18세 이상이며 참여에 동의함을 확인하는 것입니다.</string>
+    <string name="weight_study_button">내 수치 공유</string>
+    <string name="weight_study_people">지금 공유 중인 사람: %1$s</string>
+    <string name="weight_study_section">체중 연구</string>
+    <string name="weight_study_toggle">매일의 수치 공유</string>
+    <string name="weight_study_footer">일주일에 한 번 정도 이름 없이 전송됩니다. 꺼도 이미 공유한 내용은 연구에 남습니다.</string>
+    <string name="weight_study_delete">공유한 내용 삭제</string>
+    <string name="weight_study_delete_message">공유한 모든 내용을 연구에서 삭제하고 공유를 중단합니다. 이미 발표된 공식은 바뀌지 않습니다.</string>
+    <string name="weight_study_failed">연결할 수 없습니다. 다시 시도하세요.</string>
+</resources>

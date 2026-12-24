@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Pomóż stworzyć lepszy wzór na wagę</string>
+    <string name="weight_study_intro">Twoja waga może skoczyć z dnia na dzień, często przez wodę. Udostępnij swoje codzienne liczby i pomóż nam spróbować stworzyć wzór na Twoją prawdziwą wagę.</string>
+    <string name="weight_study_share_title">Co udostępniasz</string>
+    <string name="weight_study_share_text">Codzienną wagę, sumy z jedzenia, wodę i treningi, a także przedział wieku, płeć, wzrost i poziom aktywności.</string>
+    <string name="weight_study_never_title">Nigdy nieudostępniane</string>
+    <string name="weight_study_never_text">Imię i nazwisko, e-mail, zdjęcia, nazwy jedzenia, notatki, lokalizacja ani wagi odczytane z Health Connect.</string>
+    <string name="weight_study_stop_title">Przerwij w każdej chwili</string>
+    <string name="weight_study_stop_text">Wyłącz to w Ustawieniach. To, co już udostępniono, zostaje w badaniu, chyba że to usuniesz. Nigdy nie jest sprzedawane ani używane do reklam.</string>
+    <string name="weight_study_past">Wcześniejsze i przyszłe wpisy</string>
+    <string name="weight_study_today">Tylko od dziś</string>
+    <string name="weight_study_agree">Udostępniając, potwierdzasz, że masz co najmniej 18 lat i zgadzasz się wziąć udział.</string>
+    <string name="weight_study_button">Udostępnij moje liczby</string>
+    <string name="weight_study_people">Osoby udostępniające teraz: %1$s</string>
+    <string name="weight_study_section">Badanie wagi</string>
+    <string name="weight_study_toggle">Udostępniaj moje codzienne liczby</string>
+    <string name="weight_study_footer">Wysyłane mniej więcej raz w tygodniu, bez Twojego nazwiska. Po wyłączeniu to, co już udostępniono, zostaje w badaniu.</string>
+    <string name="weight_study_delete">Usuń to, co udostępniono</string>
+    <string name="weight_study_delete_message">Usuwa z badania wszystko, co udostępniono, i kończy udostępnianie. Opublikowany już wzór się nie zmieni.</string>
+    <string name="weight_study_failed">Nie udało się połączyć. Spróbuj ponownie.</string>
+</resources>

@@ -1264,6 +1264,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
 
     fun deleteAllData(onComplete: () -> Unit = {}) {
         viewModelScope.launch {
+            container.weightStudy.deleteShared()
             val challengeDeleted = container.weeklyChallengeRepository.prepareForDeleteEverything()
             // Stops the countdown and clears its saved state and alarm, which live outside DataStore.
             container.workoutRestTimer.skip()
@@ -1279,6 +1280,8 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
             // The switch and the chosen scale went with the rest; so does what is on screen about them.
             container.bluetoothScale.resetAfterDeleteAllData()
             container.keyStore.clearAll(preserveWeeklyChallengeToken = !challengeDeleted)
+            // A deletion that couldn't reach the study is tried again on the next launch.
+            container.weightStudy.saveAgain()
             container.computerLink.reset()
             container.imageStore.clearAll()
             onComplete()

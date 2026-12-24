@@ -156,11 +156,12 @@ class WeightRepository(
 
     private fun toEntries(manager: HealthConnectManager, external: List<ExternalWeight>): List<WeightEntry> =
         external.map {
+            val ownId = manager.ownRecordId(it.clientRecordId)
             WeightEntry(
-                id = manager.ownRecordId(it.clientRecordId)
-                    ?: externalId(it.clientRecordId, it.recordId, it.time),
+                id = ownId ?: externalId(it.clientRecordId, it.recordId, it.time),
                 date = it.time,
-                weightKg = it.weightKg
+                weightKg = it.weightKg,
+                source = if (ownId == null) WeightEntry.HEALTH_SOURCE else null
             )
         }
 

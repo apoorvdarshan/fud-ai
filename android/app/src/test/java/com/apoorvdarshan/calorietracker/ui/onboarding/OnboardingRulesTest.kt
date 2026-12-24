@@ -10,8 +10,15 @@ import org.junit.Test
 
 class OnboardingRulesTest {
 
-    private fun walk(goal: WeightGoal): List<OnboardingStep> =
-        generateSequence(OnboardingStep.WELCOME) { OnboardingRules.next(it, goal) }.toList()
+    private fun walk(goal: WeightGoal, offersStudy: Boolean = true): List<OnboardingStep> =
+        generateSequence(OnboardingStep.WELCOME) { OnboardingRules.next(it, goal, offersStudy) }.toList()
+
+    @Test
+    fun theWeightStudyIsSkippedUnlessItTakesPeople() {
+        assertFalse(OnboardingStep.WEIGHT_STUDY in walk(WeightGoal.LOSE, offersStudy = false))
+        assertEquals(OnboardingStep.HEALTH_CONNECT, OnboardingRules.previous(OnboardingStep.PROVIDER, WeightGoal.LOSE))
+        assertEquals(OnboardingStep.WEIGHT_STUDY, OnboardingRules.previous(OnboardingStep.PROVIDER, WeightGoal.LOSE, true))
+    }
 
     @Test
     fun losingAndGainingSeeEveryPage() {

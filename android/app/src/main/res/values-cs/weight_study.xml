@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Pomozte vytvořit lepší vzorec pro váhu</string>
+    <string name="weight_study_intro">Vaše váha může ze dne na den poskočit, často kvůli vodě. Sdílejte svá denní čísla a pomozte nám zkusit vytvořit vzorec pro vaši skutečnou váhu.</string>
+    <string name="weight_study_share_title">Co sdílíte</string>
+    <string name="weight_study_share_text">Denní váhu, součty jídla, vodu a cvičení a také věkové rozmezí, pohlaví, výšku a úroveň aktivity.</string>
+    <string name="weight_study_never_title">Nikdy se nesdílí</string>
+    <string name="weight_study_never_text">Vaše jméno, e-mail, fotky, názvy jídel, poznámky, poloha ani váhy načtené z Health Connect.</string>
+    <string name="weight_study_stop_title">Kdykoli přestaňte</string>
+    <string name="weight_study_stop_text">Vypněte to v Nastavení. Co jste už sdíleli, zůstane ve studii, dokud to nesmažete. Nikdy se to neprodává ani nepoužívá pro reklamy.</string>
+    <string name="weight_study_past">Minulé i budoucí záznamy</string>
+    <string name="weight_study_today">Jen ode dneška</string>
+    <string name="weight_study_agree">Sdílením potvrzujete, že je vám 18 nebo více let, a souhlasíte s účastí.</string>
+    <string name="weight_study_button">Sdílet moje čísla</string>
+    <string name="weight_study_people">Právě sdílí: %1$s</string>
+    <string name="weight_study_section">Studie váhy</string>
+    <string name="weight_study_toggle">Sdílet moje denní čísla</string>
+    <string name="weight_study_footer">Odesílá se asi jednou týdně, bez vašeho jména. Po vypnutí zůstane ve studii to, co jste už sdíleli.</string>
+    <string name="weight_study_delete">Smazat, co jsem sdílel(a)</string>
+    <string name="weight_study_delete_message">Odstraní ze studie vše, co jste sdíleli, a ukončí sdílení. Už zveřejněný vzorec se nezmění.</string>
+    <string name="weight_study_failed">Nepodařilo se připojit. Zkuste to znovu.</string>
+</resources>

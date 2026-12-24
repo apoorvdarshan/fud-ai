@@ -43,6 +43,8 @@ object CloudBackupPolicy {
         "hasSeenProductHuntLaunchPrompt.2026-09-29",
         // Whether this install already posted its one "What's new" notification.
         "hasNotifiedWhatsNew.liveVoice",
+        // Joining the weight study is an answer given on this phone.
+        "weightStudy.introSeen",
         // Local analysis timing history (#635). It is measured on this device only and
         // must not leave it, so it is never part of a cloud backup.
         "aiAnalysisDurations",

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Daha yaxşı çəki düsturu qurmağa kömək edin</string>
+    <string name="weight_study_intro">Çəkiniz bir gündən digərinə dəyişə bilər, çox vaxt su səbəbindən. Gündəlik rəqəmlərinizi paylaşın və həqiqi çəkiniz üçün düstur qurmağa çalışmağımıza kömək edin.</string>
+    <string name="weight_study_share_title">Nə paylaşırsınız</string>
+    <string name="weight_study_share_text">Gündəlik çəki, ümumi qida göstəriciləri, su və məşqlər, həmçinin yaş aralığınız, cinsiniz, boyunuz və aktivlik səviyyəniz.</string>
+    <string name="weight_study_never_title">Heç vaxt paylaşılmır</string>
+    <string name="weight_study_never_text">Adınız, e-poçtunuz, fotolarınız, qida adları, qeydlər, məkan və ya Health Connect tətbiqindən oxunan çəkilər.</string>
+    <string name="weight_study_stop_title">İstənilən vaxt dayandırın</string>
+    <string name="weight_study_stop_text">Ayarlarda söndürün. Artıq paylaşdıqlarınız siz silməsəniz araşdırmada qalır. Heç vaxt satılmır və reklam üçün istifadə edilmir.</string>
+    <string name="weight_study_past">Keçmiş və gələcək qeydlər</string>
+    <string name="weight_study_today">Yalnız bu gündən</string>
+    <string name="weight_study_agree">Paylaşmaqla 18 və ya daha yuxarı yaşda olduğunuzu təsdiqləyir və iştirak etməyə razılaşırsınız.</string>
+    <string name="weight_study_button">Rəqəmlərimi Paylaş</string>
+    <string name="weight_study_people">Hazırda paylaşanlar: %1$s</string>
+    <string name="weight_study_section">Çəki Araşdırması</string>
+    <string name="weight_study_toggle">Gündəlik Rəqəmlərimi Paylaş</string>
+    <string name="weight_study_footer">Təxminən həftədə bir dəfə, adınız olmadan göndərilir. Bunu söndürsəniz, artıq paylaşdıqlarınız araşdırmada qalır.</string>
+    <string name="weight_study_delete">Paylaşdıqlarımı Sil</string>
+    <string name="weight_study_delete_message">Bu, paylaşdığınız hər şeyi araşdırmadan silir və paylaşımı dayandırır. Artıq dərc olunmuş düstur dəyişmir.</string>
+    <string name="weight_study_failed">Qoşulmaq alınmadı. Yenidən cəhd edin.</string>
+</resources>

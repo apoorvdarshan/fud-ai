@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Help mee aan een betere gewichtsformule</string>
+    <string name="weight_study_intro">Je gewicht kan van dag tot dag verspringen, vaak door water. Deel je dagelijkse cijfers en help ons een formule voor je echte gewicht te proberen te maken.</string>
+    <string name="weight_study_share_title">Wat je deelt</string>
+    <string name="weight_study_share_text">Dagelijks gewicht, totalen van eten, water en trainingen, plus je leeftijdsgroep, geslacht, lengte en activiteitsniveau.</string>
+    <string name="weight_study_never_title">Nooit gedeeld</string>
+    <string name="weight_study_never_text">Je naam, e-mail, foto\'s, namen van eten, notities of locatie, of gewichten uit Health Connect.</string>
+    <string name="weight_study_stop_title">Stop wanneer je wilt</string>
+    <string name="weight_study_stop_text">Zet het uit in Instellingen. Wat je al hebt gedeeld, blijft in het onderzoek tenzij je het verwijdert. Het wordt nooit verkocht of gebruikt voor advertenties.</string>
+    <string name="weight_study_past">Eerdere en toekomstige gegevens</string>
+    <string name="weight_study_today">Alleen vanaf vandaag</string>
+    <string name="weight_study_agree">Door te delen bevestig je dat je 18 jaar of ouder bent en wilt meedoen.</string>
+    <string name="weight_study_button">Mijn cijfers delen</string>
+    <string name="weight_study_people">Aantal mensen dat nu deelt: %1$s</string>
+    <string name="weight_study_section">Gewichtsonderzoek</string>
+    <string name="weight_study_toggle">Mijn dagelijkse cijfers delen</string>
+    <string name="weight_study_footer">Wordt ongeveer eens per week verstuurd, zonder je naam. Als je dit uitzet, blijft wat je al hebt gedeeld in het onderzoek.</string>
+    <string name="weight_study_delete">Verwijderen wat ik heb gedeeld</string>
+    <string name="weight_study_delete_message">Dit verwijdert alles wat je hebt gedeeld uit het onderzoek en stopt het delen. Een formule die al is gepubliceerd, verandert niet.</string>
+    <string name="weight_study_failed">Verbinden lukt niet. Probeer het opnieuw.</string>
+</resources>

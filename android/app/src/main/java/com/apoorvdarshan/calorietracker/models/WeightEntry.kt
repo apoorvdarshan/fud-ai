@@ -12,11 +12,12 @@ data class WeightEntry(
     val date: Instant = Instant.now(),
     val weightKg: Double,
     /**
-     * Where the reading came from, for the one case that matters afterwards: a weigh-in
+     * Where the reading came from, when that matters afterwards: a weigh-in
      * read from a Bluetooth scale carries [BLUETOOTH_SCALE_SOURCE], because the scale's own
      * app usually mirrors the same weigh-in into Health Connect with its own rounding and
-     * the import has to recognise that copy. Null for everything else, and then not written,
-     * so entries without one are stored exactly as before.
+     * the import has to recognise that copy. One imported from another app in Health Connect
+     * carries [HEALTH_SOURCE]; those imported before 24 December 2026 don't, but their ids are
+     * made from the record (UUID version 3). Null for everything else, and then not written.
      */
     val source: String? = null
 ) {
@@ -24,6 +25,7 @@ data class WeightEntry(
 
     companion object {
         const val BLUETOOTH_SCALE_SOURCE = "bluetoothScale"
+        const val HEALTH_SOURCE = "health"
     }
 }
 

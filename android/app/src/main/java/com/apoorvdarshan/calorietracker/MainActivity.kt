@@ -195,6 +195,7 @@ open class MainActivity : AppCompatActivity() {
             // Pull any new external weight / body-fat readings (e.g. a Withings scale)
             // from Health Connect into the app on every foreground (issue #91).
             container.syncHealthConnectReads()
+            container.weightStudy.sync()
             // After that sync, so a workout it brought in counts.
             container.sendChallengeScoreInBackground()
         }

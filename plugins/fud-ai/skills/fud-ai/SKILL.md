@@ -21,7 +21,7 @@ This is needed once for each phone.
 
 1. List the foods. Keep a mixed dish, such as a burrito bowl, as one food.
 2. Work out the grams, then calories, protein, carbs and fat **for the portion eaten**, not per 100 g. Copy a label's numbers exactly. Ask a question only when the answer would change the calories a lot. Otherwise make a sensible guess.
-3. If they eat something often, `get_saved_foods` may already have it. Log that with `log_saved_food`.
+3. If they may have eaten it before, look with `search_foods`. When the food and portion match, log it with `log_saved_food` and its `saved_food_id`.
 4. Otherwise use one `log_meal` for the whole meal. Add nutrients such as fiber and sodium when you can estimate them.
 5. Say what was logged, what you assumed, and what is left today from `day_totals`.
 

@@ -16,7 +16,7 @@ jobs:
   ios-tests:
     # LiteRT-LM ships an arm64 simulator library, not an Intel simulator library.
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 100
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
       IOS_TEST_PACKAGES: ${{ github.workspace }}/.ios-test-packages

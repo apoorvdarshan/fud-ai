@@ -19,7 +19,10 @@ class DebugSeedDataActivity : ComponentActivity() {
             runCatching {
                 withContext(Dispatchers.IO) {
                     val seeder = DebugDemoDataSeeder(application as FudAIApp)
-                    if (intent.getBooleanExtra("home_only", false)) {
+                    val screenshots = intent.getStringExtra("screenshots")
+                    if (screenshots != null) {
+                        ScreenshotDemo(application as FudAIApp).run(screenshots)
+                    } else if (intent.getBooleanExtra("home_only", false)) {
                         seeder.seedHomeWeek()
                     } else {
                         val report = seeder.seed(futureDays = intent.getIntExtra("future_days", 0))

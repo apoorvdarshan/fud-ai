@@ -11,7 +11,7 @@ It connects straight to your phone over your own Wi-Fi, encrypted. There is no a
 | Claude Desktop | Open [fud-ai.mcpb](https://www.fud-ai.app/downloads/fud-ai.mcpb) and choose Install |
 | Claude Code | `claude plugin marketplace add apoorvdarshan/fud-ai --sparse .claude-plugin plugins`<br>`claude plugin install fud-ai@fud-ai` |
 | Codex | `codex plugin marketplace add apoorvdarshan/fud-ai --sparse .claude-plugin --sparse plugins`<br>`codex plugin add fud-ai@fud-ai` |
-| OpenCode | `opencode mcp add fud-ai --global -- npx -y https://www.fud-ai.app/downloads/fud-ai.tgz` |
+| OpenCode | `opencode mcp add fud-ai --global -- npx -y --allow-remote=all https://www.fud-ai.app/downloads/fud-ai.tgz` |
 | Anything else | Add a local (stdio) MCP server with the settings below |
 
 ```json
@@ -19,13 +19,13 @@ It connects straight to your phone over your own Wi-Fi, encrypted. There is no a
   "mcpServers": {
     "fud-ai": {
       "command": "npx",
-      "args": ["-y", "https://www.fud-ai.app/downloads/fud-ai.tgz"]
+      "args": ["-y", "--allow-remote=all", "https://www.fud-ai.app/downloads/fud-ai.tgz"]
     }
   }
 }
 ```
 
-All except Claude Desktop need Node.js 18.17 or newer.
+All except Claude Desktop need Node.js 18.17 or newer. npm 12 only runs a package from a web address when `--allow-remote=all` is there; it applies to this command alone.
 
 ## Connect your phone
 

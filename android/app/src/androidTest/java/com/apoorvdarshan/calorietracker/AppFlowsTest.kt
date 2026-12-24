@@ -285,7 +285,7 @@ class AppFlowsTest {
         pressBack()
         compose.onNodeWithTag("settings.category.LEGAL").assertExists()
 
-        compose.onNodeWithTag("settings.category.SUPPORT").performScrollTo().performClick()
+        openSettingsCategory("SUPPORT")
         compose.onNodeWithText(string(R.string.about_rate)).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("nav.voice").assertDoesNotExist()
     }
@@ -923,7 +923,7 @@ class AppFlowsTest {
         // The former separate rows are gone (#432).
         compose.onNodeWithTag("settings.category.TRACKING_REMINDERS").assertDoesNotExist()
         compose.onNodeWithTag("settings.category.NOTIFICATIONS").assertDoesNotExist()
-        compose.onNodeWithTag("settings.category.TRACKING_NOTIFICATIONS").performScrollTo().performClick()
+        openSettingsCategory("TRACKING_NOTIFICATIONS")
 
         waitFor(hasTestTag("settings.water.enabled"))
         compose.onNodeWithText(string(R.string.settings_section_tracking_notifications)).assertIsDisplayed()
@@ -945,7 +945,7 @@ class AppFlowsTest {
         openTab("settings")
         compose.onNodeWithTag("nav.settings").performClick()
         waitFor(hasTestTag("settings.category.HEALTH_DATA"))
-        compose.onNodeWithTag("settings.category.HEALTH_DATA").performScrollTo().performClick()
+        openSettingsCategory("HEALTH_DATA")
         val row = hasText(string(R.string.bluetooth_scale_title)) and hasClickAction()
         waitFor(row)
         // No scale chosen yet: the row says so.
@@ -1034,7 +1034,7 @@ class AppFlowsTest {
         compose.onNodeWithText(string(R.string.settings_no_matches)).assertIsDisplayed()
         compose.onNodeWithContentDescription(string(R.string.clear_search)).performClick()
         compose.onNodeWithTag("settings.category.VOICE_ASSISTANT").assertExists()
-        compose.onNodeWithTag("settings.category.VOICE_ASSISTANT").performClick()
+        openSettingsCategory("VOICE_ASSISTANT")
         waitFor(hasTestTag("voiceSettings.autoCapture"))
     }
 
@@ -1042,7 +1042,7 @@ class AppFlowsTest {
     fun speechDropdownsKeepModelsAndExcludeThePrimaryFromBackup() {
         launchFresh()
         openTab("settings")
-        compose.onNodeWithTag("settings.category.SPEECH_TO_TEXT").performScrollTo().performClick()
+        openSettingsCategory("SPEECH_TO_TEXT")
         fun select(label: String) {
             val item = hasText(label) and hasAnyAncestor(isPopup())
             waitFor(item)
@@ -1242,7 +1242,7 @@ class AppFlowsTest {
         // Re-tapping the real tab returns to the hub, just as a user would.
         compose.onNodeWithTag("nav.settings").performClick()
         waitFor(hasTestTag("settings.category.TRACKING_NOTIFICATIONS"))
-        compose.onNodeWithTag("settings.category.TRACKING_NOTIFICATIONS").performScrollTo().performClick()
+        openSettingsCategory("TRACKING_NOTIFICATIONS")
         waitFor(hasTestTag("settings.water.enabled"))
         compose.onNodeWithTag("settings.water.enabled").performScrollTo()
     }
@@ -1251,7 +1251,7 @@ class AppFlowsTest {
         openTab("settings")
         compose.onNodeWithTag("nav.settings").performClick()
         waitFor(hasTestTag("settings.category.VOICE_ASSISTANT"))
-        compose.onNodeWithTag("settings.category.VOICE_ASSISTANT").performScrollTo().performClick()
+        openSettingsCategory("VOICE_ASSISTANT")
         waitFor(hasTestTag("voiceSettings.autoCapture"))
     }
 
@@ -1307,6 +1307,14 @@ class AppFlowsTest {
         // The diary also runs behind the assistant and Log Food buttons. A swipe that starts on
         // one of them never reaches the row, and which rows they cover depends on the screen.
         scrollAbove(matcher, hasTestTag("voiceAssistantButton") or hasTestTag("home.add"))
+    }
+
+    /** The tab bar floats over the list, so a row at the bottom has to come out from under it. */
+    private fun openSettingsCategory(name: String) {
+        val row = hasTestTag("settings.category.$name")
+        compose.onNode(row).performScrollTo()
+        scrollAboveTabs(row)
+        compose.onNode(row).performClick()
     }
 
     private fun scrollAboveTabs(matcher: SemanticsMatcher) = scrollAbove(matcher, hasTestTag("nav.home"))

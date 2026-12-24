@@ -96,6 +96,9 @@ class HostedPaywallUiTest {
         // No screen is up in these tests, so the paywall offers no way out to Settings.
         every { container.navigator } returns AppNavigator()
         every { container.keyStore } returns actual.keyStore
+        // Onboarding also offers the provider sign-ins and, in debug builds, the weight study.
+        every { container.aiSignIn } returns actual.aiSignIn
+        every { container.weightStudy } returns actual.weightStudy
         every { container.voiceAssistant.isActive } returns false
         catalog()
     }

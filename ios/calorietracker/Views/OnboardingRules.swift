@@ -3,7 +3,7 @@ import Foundation
 /// The onboarding pages, in order. The raw value drives the progress bar.
 enum OnboardingStep: Int, CaseIterable {
     case welcome, sex, birthday, heightWeight, bodyFat, activity, goal
-    case targetWeight, pace, notifications, health, ai, building, plan
+    case targetWeight, pace, notifications, health, weightStudy, ai, building, plan
 }
 
 /// The onboarding rules that need no screen. Android follows the same ones.
@@ -11,20 +11,22 @@ enum OnboardingRules {
     // MARK: - Page order
 
     /// Maintaining has no target to reach, so it has no target weight and no pace.
-    static func isSkipped(_ step: OnboardingStep, goal: WeightGoal) -> Bool {
-        goal == .maintain && (step == .targetWeight || step == .pace)
+    /// The weight study is shown only while it takes people, and to adults (`WeightStudy`).
+    static func isSkipped(_ step: OnboardingStep, goal: WeightGoal, offersStudy: Bool = false) -> Bool {
+        if step == .weightStudy { return !offersStudy }
+        return goal == .maintain && (step == .targetWeight || step == .pace)
     }
 
-    static func next(after step: OnboardingStep, goal: WeightGoal) -> OnboardingStep? {
-        OnboardingStep.allCases.first { $0.rawValue > step.rawValue && !isSkipped($0, goal: goal) }
+    static func next(after step: OnboardingStep, goal: WeightGoal, offersStudy: Bool = false) -> OnboardingStep? {
+        OnboardingStep.allCases.first { $0.rawValue > step.rawValue && !isSkipped($0, goal: goal, offersStudy: offersStudy) }
     }
 
     /// Nil where there is no way back. The plan goes back to the AI page, not to the building page.
-    static func previous(before step: OnboardingStep, goal: WeightGoal) -> OnboardingStep? {
+    static func previous(before step: OnboardingStep, goal: WeightGoal, offersStudy: Bool = false) -> OnboardingStep? {
         switch step {
         case .welcome, .building: nil
         case .plan: .ai
-        default: OnboardingStep.allCases.last { $0.rawValue < step.rawValue && !isSkipped($0, goal: goal) }
+        default: OnboardingStep.allCases.last { $0.rawValue < step.rawValue && !isSkipped($0, goal: goal, offersStudy: offersStudy) }
         }
     }
 

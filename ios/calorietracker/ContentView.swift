@@ -63,6 +63,7 @@ struct ContentView: View {
             .task {
                 attachVoiceAssistant()
                 attachComputerLink()
+                syncWeightStudy()
                 consumePendingLaunchRoutes()
                 #if DEBUG && targetEnvironment(simulator)
                 if let scene = ScreenshotMode.scene {
@@ -112,6 +113,7 @@ struct ContentView: View {
                     maintenanceDay = Calendar.current.startOfDay(for: .now)
                     assistantNavigator.refreshDiaryDates()
                     consumePendingLaunchRoutes()
+                    syncWeightStudy()
                 }
             }
             .onChange(of: fastingStore.activeSession == nil) { _, noFast in
@@ -184,6 +186,19 @@ struct ContentView: View {
             saveProfile: { $0.save() },
             appData: coachAppData
         )
+    }
+
+    /// Sends the weight study's numbers when they are due. Does nothing for anyone who didn't join.
+    private func syncWeightStudy() {
+        guard !SimulatorTestEnvironment.isRunningTests else { return }
+        let food = foodStore, weight = weightStore, water = waterStore, workouts = strengthWorkoutStore
+        WeightStudyStore.shared.logs = {
+            .init(foods: food.loggedEntries, weights: weight.entries, water: water.entries, workouts: workouts.completedSessions)
+        }
+        Task {
+            await WeightStudyStore.shared.sync()
+            if WeightStudy.isShown, WeightStudyStore.shared.people == nil { await WeightStudyStore.shared.refreshPeople() }
+        }
     }
 
     /// Lets approved computers use the app while it is on screen (Settings → Connect to Computer).

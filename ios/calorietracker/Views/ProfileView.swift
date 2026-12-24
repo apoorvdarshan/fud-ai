@@ -841,6 +841,9 @@ struct ProfileView: View {
                     .id(SettingsTarget.scale)
                 }
 
+                if settingsCategory == .dataManagement, WeightStudy.isShown {
+                    WeightStudySettingsSection(profile: profile)
+                }
                 if settingsCategory == .dataManagement {
                 CloudBackupSettingsSection()
 
@@ -1119,6 +1122,8 @@ struct ProfileView: View {
                         // Try the server first. On failure, only the deletion marker
                         // and bearer survive in Keychain so deletion can retry later.
                         await weeklyChallengeStore.deleteRemoteProfileForFullReset()
+                        // The same for the weight study: a failed deletion is tried again on the next launch.
+                        await WeightStudyStore.shared.deleteShared()
 
                         // Apple Health samples remain untouched; users manage those
                         // from the Health app's Sources > Fud AI screen.
@@ -1134,6 +1139,7 @@ struct ProfileView: View {
                         notificationManager.cancelAllNotifications()
                         let domain = Bundle.main.bundleIdentifier ?? ""
                         UserDefaults.standard.removePersistentDomain(forName: domain)
+                        WeightStudy.startMarkingSources()
                         // The backup service still has backup on in memory; left
                         // alone, the next background auto-backup would upload this
                         // emptied phone over the user's iCloud backup.

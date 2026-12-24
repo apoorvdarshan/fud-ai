@@ -173,6 +173,7 @@ struct WeightHistoryTests {
             samples, existing: existing, tombstones: [], restoringOwnHistory: false
         )
         #expect(fresh.map(\.weightKg) == [79.5])
+        #expect(fresh.first?.source == WeightEntry.healthSource)
 
         let ownID = UUID()
         let restored = WeightStore.healthImportCandidates(

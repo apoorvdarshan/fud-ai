@@ -60,6 +60,8 @@ struct OnboardingView: View {
     @State private var aiGoal: GeminiService.GoalCalculation?
     /// The numbers on the plan page. Set when the building page finishes.
     @State private var plan: OnboardingRules.PlanValues?
+    @State private var weightStudy = WeightStudyStore.shared
+    @State private var weightStudyFailed = false
     @State private var showFinalPlans = false
     @State private var didOfferPlans = false
     @State private var rc = RevenueCatManager.shared
@@ -161,7 +163,7 @@ struct OnboardingView: View {
     /// was left, does nothing.
     private func advance(from page: OnboardingStep) {
         guard step == page, answers.canLeave(page),
-              let next = OnboardingRules.next(after: page, goal: goal) else { return }
+              let next = OnboardingRules.next(after: page, goal: goal, offersStudy: offersStudy) else { return }
         if next == .targetWeight { seedTargetIfNeeded() }
         // Everything the plan needs is known here, with or without a target and a pace.
         if next == .notifications { profile.save() }
@@ -171,7 +173,7 @@ struct OnboardingView: View {
     /// Nil on the pages without a way back.
     private var backAction: (() -> Void)? {
         if step == .ai, aiSubstep != .choice { return { move(back: true) { aiSubstep = .choice } } }
-        guard let previous = OnboardingRules.previous(before: step, goal: goal) else { return nil }
+        guard let previous = OnboardingRules.previous(before: step, goal: goal, offersStudy: offersStudy) else { return nil }
         return {
             if step == .plan { discardPlan() }
             move(back: true) { step = previous }
@@ -202,6 +204,7 @@ struct OnboardingView: View {
         // Consent is mode-specific (BYOK vs hosted disclosures differ), so an earlier
         // acceptance doesn't carry over when the user switches paths.
         .onChange(of: aiSubstep) { hasAcceptedTerms = false }
+        .task { if WeightStudy.isShown { await weightStudy.refreshPeople() } }
         .onChange(of: step) { AccessibilityNotification.ScreenChanged().post() }
     }
 
@@ -219,6 +222,7 @@ struct OnboardingView: View {
         case .pace: pacePage
         case .notifications: notificationsPage
         case .health: healthPage
+        case .weightStudy: weightStudyPage
         case .ai: aiPage
         case .building: buildingPage
         case .plan: planPage
@@ -920,6 +924,48 @@ struct OnboardingView: View {
             isAskingPermission = false
             advance(from: .health)
         }
+    }
+
+    // MARK: - Weight study
+
+    /// Not again to someone who already joined on this phone.
+    private var offersStudy: Bool {
+        WeightStudy.isShown && weightStudy.isTakingPeople && WeightStudy.canTakePart(profile)
+            && (!weightStudy.isSharing || step == .weightStudy)
+    }
+
+    private var weightStudyPage: some View {
+        OnboardingPage(
+            title: WeightStudyText.string("Help build a better weight formula"),
+            subtitle: WeightStudyText.string("Your weight can jump from one day to the next, often because of water. Share your daily numbers and help us try to build a formula for your true weight.")
+        ) {
+            VStack(alignment: .leading, spacing: 20) {
+                WeightStudyPeople()
+                WeightStudyFacts().onboardingCard(padding: 20)
+            }
+        } footer: {
+            OnboardingFooter(
+                title: WeightStudyText.string("Share My Numbers"), isBusy: weightStudy.isBusy, action: joinWeightStudy,
+                accessory: { WeightStudyAgreement(failed: weightStudyFailed) },
+                quiet: {
+                    OnboardingQuietButton(title: String(localized: "Not now"), action: leaveWeightStudy)
+                        .disabled(weightStudy.isBusy)
+                }
+            )
+        }
+    }
+
+    private func joinWeightStudy() {
+        weightStudyFailed = false
+        Task {
+            if await weightStudy.start(includesPast: true, profile: profile) { leaveWeightStudy() } else { weightStudyFailed = true }
+        }
+    }
+
+    private func leaveWeightStudy() {
+        // Answered here, so the popup for existing users doesn't ask again.
+        UserDefaults.standard.set(true, forKey: WeightStudyStore.introSeenKey)
+        advance(from: .weightStudy)
     }
 
     // MARK: - 11: AI

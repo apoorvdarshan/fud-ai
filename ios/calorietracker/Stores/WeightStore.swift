@@ -272,7 +272,7 @@ class WeightStore {
                 // restored entry still finds its HK sample by metadata.
                 fresh.append(WeightEntry(id: fudaiID, date: sample.date, weightKg: sample.weightKg))
             } else {
-                fresh.append(WeightEntry(date: sample.date, weightKg: sample.weightKg))
+                fresh.append(WeightEntry(date: sample.date, weightKg: sample.weightKg, source: WeightEntry.healthSource))
             }
             loggedByDay[day, default: []].append(sample.weightKg)
         }

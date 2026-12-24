@@ -4,16 +4,17 @@ struct WeightEntry: Identifiable, Codable {
     let id: UUID
     let date: Date
     var weightKg: Double
-    /// Where the reading came from, for the one case that matters afterwards:
-    /// a weigh-in read from a Bluetooth scale carries `bluetoothScaleSource`,
+    /// Where the reading came from, when that matters afterwards: a weigh-in read from a Bluetooth scale carries `bluetoothScaleSource`,
     /// because the scale's own app usually mirrors the same weigh-in into Apple
     /// Health with its own rounding and the import has to recognise that copy
     /// (see `ScaleEcho`).
-    /// Nil for everything else. A plain string rather than an enum, so entries
+    /// One imported from another source in Apple Health carries `healthSource`; those
+    /// imported before 24 December 2026 are nil. Nil for everything else. A plain string rather than an enum, so entries
     /// saved by a newer build still decode on an older one.
     var source: String?
 
     static let bluetoothScaleSource = "bluetoothScale"
+    static let healthSource = "health"
 
     init(id: UUID = UUID(), date: Date = .now, weightKg: Double, source: String? = nil) {
         self.id = id

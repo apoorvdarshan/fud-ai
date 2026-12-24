@@ -7,9 +7,9 @@ import Testing
 struct OnboardingRulesTests {
     // MARK: - Page order
 
-    private func pages(for goal: WeightGoal) -> [OnboardingStep] {
+    private func pages(for goal: WeightGoal, offersStudy: Bool = true) -> [OnboardingStep] {
         var pages: [OnboardingStep] = [.welcome]
-        while let next = OnboardingRules.next(after: pages[pages.count - 1], goal: goal) { pages.append(next) }
+        while let next = OnboardingRules.next(after: pages[pages.count - 1], goal: goal, offersStudy: offersStudy) { pages.append(next) }
         return pages
     }
 
@@ -23,6 +23,13 @@ struct OnboardingRulesTests {
         #expect(OnboardingRules.next(after: .goal, goal: .maintain) == .notifications)
         #expect(OnboardingRules.previous(before: .notifications, goal: .maintain) == .goal)
         #expect(OnboardingRules.previous(before: .notifications, goal: .lose) == .pace)
+    }
+
+    @Test func theWeightStudyIsSkippedUnlessItTakesPeople() {
+        #expect(!pages(for: .lose, offersStudy: false).contains(.weightStudy))
+        #expect(OnboardingRules.next(after: .health, goal: .lose) == .ai)
+        #expect(OnboardingRules.previous(before: .ai, goal: .lose) == .health)
+        #expect(OnboardingRules.previous(before: .ai, goal: .lose, offersStudy: true) == .weightStudy)
     }
 
     @Test func thereIsNoWayBackWhileThePlanIsWorkedOut() {

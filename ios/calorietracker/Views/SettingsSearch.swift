@@ -93,6 +93,9 @@ private struct SettingsIndex {
         add(.workout, ["Walk & Run", "Training Split", "RPE Scale", "Rest Timer"], "running walking exercise sets strength")
         add(.healthData, ["Apple Health", "Write Water to Apple Health"], "healthkit sync permissions watch workouts")
         add(.healthData, ["Bluetooth Scale", "Find My Scale", "Supported Scales"], "weight pairing", .scale, table: "BluetoothScale")
+        if WeightStudy.isShown {
+            add(.dataManagement, ["Weight Study", "Share My Daily Numbers"], "research formula opt in", table: WeightStudyText.table)
+        }
         add(.dataManagement, ["iCloud Backup", "Back up now", "Restore now", "Delete cloud backup"], "sync")
         add(.dataManagement, ["Export Food Diary", "Import Food Diary"], "json transfer", .transfer)
         add(.dataManagement, ["Delete Food by Date", "Clear Food Log", "Delete All Data"], "reset erase", .deletion)

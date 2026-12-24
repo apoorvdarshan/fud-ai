@@ -32,6 +32,8 @@ struct calorietrackerApp: App {
     @State private var showPlusIntro = false
     @State private var plusIntroAccess: WhatsNewAccess?
     @State private var plusIntroPage = 0
+    @AppStorage(WeightStudyStore.introSeenKey) private var weightStudyIntroSeen = false
+    @State private var showWeightStudyIntro = false
     @AppStorage(PostUpdatePrompts.renewalOfferShownForKey) private var renewalOfferShownFor = 0.0
     @State private var showYearlyOffer = false
     @State private var showYearlyPlans = false
@@ -98,6 +100,7 @@ struct calorietrackerApp: App {
         // Derive the split height/weight unit prefs from the legacy useMetric flag
         // before any view reads them.
         UnitPreferenceMigration.runIfNeeded()
+        WeightStudy.startMarkingSources()
         AIProviderSettings.migrateLegacyGeminiModelsIfNeeded()
         SpeechSettings.migrateMatchingPrimaryProviderIfNeeded()
         AIProviderSettings.migrateFallbackBaseURLsIfNeeded()
@@ -256,6 +259,15 @@ struct calorietrackerApp: App {
                 plusIntroSeen = true
             }
         }
+        // One popup a launch: the weight study comes once the others are done.
+        if WeightStudy.isShown, !weightStudyIntroSeen, WeightStudy.canTakePart(profileStore.profile),
+           !WeightStudyStore.shared.isSharing {
+            await WeightStudyStore.shared.refreshPeople()
+            if WeightStudyStore.shared.isTakingPeople {
+                if VoiceAssistantController.shared.presentation == .hidden, !shortcutLaunchHasPriority { showWeightStudyIntro = true }
+                return
+            }
+        }
         guard await RevenueCatManager.shared.refreshCustomerInfo() else { return }
         let ending = RevenueCatManager.shared.endingMonthlyPlanExpiry
         if PostUpdatePrompts.shouldOfferYearly(endingExpiry: ending, shownFor: renewalOfferShownFor), let ending {
@@ -337,6 +349,7 @@ struct calorietrackerApp: App {
                 showShortcutIntro = false
                 showBluetoothScaleIntro = false
                 showPlusIntro = false
+                showWeightStudyIntro = false
                 if WrappedLaunchRules.yieldsToShortcut(onScreen: wrappedPresenter.isOnScreen) {
                     wrappedPresentation = nil
                 }
@@ -387,6 +400,12 @@ struct calorietrackerApp: App {
                 }
                 // This sheet hangs off the window, outside the main content's environment.
                 .environment(bluetoothScaleManager)
+            }
+            .sheet(isPresented: $showWeightStudyIntro) {
+                WeightStudyInvite(profile: profileStore.profile) {
+                    weightStudyIntroSeen = true
+                    showWeightStudyIntro = false
+                }
             }
             .sheet(isPresented: $showPlusIntro) {
                 WhatsNewSheet(

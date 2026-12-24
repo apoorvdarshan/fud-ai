@@ -1564,7 +1564,7 @@
     <string name="import_error_invalid_meal">日记中包含未知的餐次类型：%1$s。</string>
     <string name="import_error_invalid_water">日记中包含无效的饮水记录。</string>
     <string name="import_error_invalid_entry">日记中包含无效的食物记录：%1$s。</string>
-    <string name="body_measurements_intro">可选。Fud AI 会将这些数据换算为腰臀比、腰高比、体脂率和体型，并在重新计算目标和教练功能中使用。</string>
+    <string name="body_measurements_intro" formatted="false">可选。Fud AI 会将这些数据换算为腰臀比、腰高比、体脂率和体型，并在重新计算目标和教练功能中使用。</string>
     <string name="barcode_fallback_name">条形码 %1$s</string>
     <string name="exercise_database_metadata">数据库元数据</string>
     <string name="workout_all_exercises">全部动作</string>

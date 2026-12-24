@@ -1581,7 +1581,7 @@
     <string name="import_error_invalid_meal">Le journal contient un type de repas inconnu : %1$s.</string>
     <string name="import_error_invalid_water">Le journal contient une entrée d’eau non valide.</string>
     <string name="import_error_invalid_entry">Le journal contient une entrée d’aliment non valide : %1$s.</string>
-    <string name="body_measurements_intro">Facultatif. Fud AI en déduit les ratios taille-hanches et taille-hauteur, le % de masse grasse et la corpulence, et les utilise lors du recalcul de vos objectifs et dans Coach.</string>
+    <string name="body_measurements_intro" formatted="false">Facultatif. Fud AI en déduit les ratios taille-hanches et taille-hauteur, le % de masse grasse et la corpulence, et les utilise lors du recalcul de vos objectifs et dans Coach.</string>
     <string name="barcode_fallback_name">Code-barres %1$s</string>
     <string name="exercise_database_metadata">Métadonnées de la base de données</string>
     <string name="workout_all_exercises">Tous les exercices</string>

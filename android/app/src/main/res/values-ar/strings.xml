@@ -1631,7 +1631,7 @@
     <string name="import_error_invalid_meal">تحتوي اليوميات على نوع وجبة غير معروف: %1$s.</string>
     <string name="import_error_invalid_water">تحتوي اليوميات على إدخال ماء غير صالح.</string>
     <string name="import_error_invalid_entry">تحتوي اليوميات على إدخال طعام غير صالح: %1$s.</string>
-    <string name="body_measurements_intro">اختياري. يحوّل Fud AI هذه القياسات إلى نسبة الخصر إلى الورك، ونسبة الخصر إلى الطول، ونسبة دهون الجسم، وحجم البنية، ويقرأها عند إعادة حساب أهدافك وفي المدرب.</string>
+    <string name="body_measurements_intro" formatted="false">اختياري. يحوّل Fud AI هذه القياسات إلى نسبة الخصر إلى الورك، ونسبة الخصر إلى الطول، ونسبة دهون الجسم، وحجم البنية، ويقرأها عند إعادة حساب أهدافك وفي المدرب.</string>
     <string name="barcode_fallback_name">الرمز الشريطي %1$s</string>
     <string name="exercise_database_metadata">بيانات وصفية لقاعدة البيانات</string>
     <string name="workout_all_exercises">كل التمارين</string>

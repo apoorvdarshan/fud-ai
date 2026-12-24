@@ -1564,7 +1564,7 @@
     <string name="import_error_invalid_meal">日記に不明な食事の種類が含まれています: %1$s。</string>
     <string name="import_error_invalid_water">日記に無効な水の記録が含まれています。</string>
     <string name="import_error_invalid_entry">日記に無効な食事の記録が含まれています: %1$s。</string>
-    <string name="body_measurements_intro">任意。Fud AIはこれらをウエスト/ヒップ比、ウエスト/身長比、体脂肪率、体格に変換し、目標の再計算時やコーチで参照します。</string>
+    <string name="body_measurements_intro" formatted="false">任意。Fud AIはこれらをウエスト/ヒップ比、ウエスト/身長比、体脂肪率、体格に変換し、目標の再計算時やコーチで参照します。</string>
     <string name="barcode_fallback_name">バーコード %1$s</string>
     <string name="exercise_database_metadata">データベースのメタデータ</string>
     <string name="workout_all_exercises">すべての種目</string>

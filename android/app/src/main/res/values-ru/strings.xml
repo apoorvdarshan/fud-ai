@@ -1604,7 +1604,7 @@
     <string name="import_error_invalid_meal">В дневнике указан неизвестный приём пищи: %1$s.</string>
     <string name="import_error_invalid_water">В дневнике есть некорректная запись о воде.</string>
     <string name="import_error_invalid_entry">В дневнике есть некорректная запись о еде: %1$s.</string>
-    <string name="body_measurements_intro">Необязательно. Fud AI превращает эти данные в соотношения талия/бёдра и талия/рост, процент жира и тип телосложения и использует их при пересчёте целей и в Коуче.</string>
+    <string name="body_measurements_intro" formatted="false">Необязательно. Fud AI превращает эти данные в соотношения талия/бёдра и талия/рост, процент жира и тип телосложения и использует их при пересчёте целей и в Коуче.</string>
     <string name="barcode_fallback_name">Штрихкод %1$s</string>
     <string name="exercise_database_metadata">Метаданные базы данных</string>
     <string name="workout_all_exercises">Все упражнения</string>

@@ -827,7 +827,7 @@ class ReminderReceiver : BroadcastReceiver() {
             )
         } else {
             context.resources.getQuantityString(
-                energyUnit.pick(R.plurals.notif_summary_remaining, R.plurals.notif_summary_remaining_kj),
+                if (energyUnit == EnergyUnit.KJ) R.plurals.notif_summary_remaining_kj else R.plurals.notif_summary_remaining,
                 left.energyLeft,
                 left.eatenEnergy,
                 left.energyGoal,

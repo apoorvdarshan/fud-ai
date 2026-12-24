@@ -1575,7 +1575,7 @@
     <string name="import_error_invalid_meal">Het dagboek bevat een onbekend maaltijdtype: %1$s.</string>
     <string name="import_error_invalid_water">Het dagboek bevat een ongeldige waterregistratie.</string>
     <string name="import_error_invalid_entry">Het dagboek bevat een ongeldige voedingsregistratie: %1$s.</string>
-    <string name="body_measurements_intro">Optioneel. Fud AI zet deze om in taille-heupverhouding, taille-lengteverhouding, vetpercentage en lichaamsbouw, en gebruikt ze bij het herberekenen van je doelen en in Coach.</string>
+    <string name="body_measurements_intro" formatted="false">Optioneel. Fud AI zet deze om in taille-heupverhouding, taille-lengteverhouding, vetpercentage en lichaamsbouw, en gebruikt ze bij het herberekenen van je doelen en in Coach.</string>
     <string name="barcode_fallback_name">Barcode %1$s</string>
     <string name="exercise_database_metadata">Databasemetadata</string>
     <string name="workout_all_exercises">Alle oefeningen</string>

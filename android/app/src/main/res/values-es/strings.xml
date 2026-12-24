@@ -1581,7 +1581,7 @@
     <string name="import_error_invalid_meal">El diario contiene un tipo de comida desconocido: %1$s.</string>
     <string name="import_error_invalid_water">El diario contiene un registro de agua no válido.</string>
     <string name="import_error_invalid_entry">El diario contiene un registro de comida no válido: %1$s.</string>
-    <string name="body_measurements_intro">Opcional. Fud AI los convierte en cintura-cadera, cintura-altura, % de grasa corporal y complexión, y los usa al recalcular tus objetivos y en el Coach.</string>
+    <string name="body_measurements_intro" formatted="false">Opcional. Fud AI los convierte en cintura-cadera, cintura-altura, % de grasa corporal y complexión, y los usa al recalcular tus objetivos y en el Coach.</string>
     <string name="barcode_fallback_name">Código de barras %1$s</string>
     <string name="exercise_database_metadata">Metadatos de la base de datos</string>
     <string name="workout_all_exercises">Todos los ejercicios</string>

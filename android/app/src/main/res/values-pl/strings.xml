@@ -1605,7 +1605,7 @@
     <string name="import_error_invalid_meal">Dziennik zawiera nieznany rodzaj posiłku: %1$s.</string>
     <string name="import_error_invalid_water">Dziennik zawiera nieprawidłowy wpis wody.</string>
     <string name="import_error_invalid_entry">Dziennik zawiera nieprawidłowy wpis posiłku: %1$s.</string>
-    <string name="body_measurements_intro">Opcjonalne. Fud AI przelicza je na stosunek talia-biodra, talia-wzrost, % tkanki tłuszczowej i budowę ciała oraz korzysta z nich przy ponownym obliczaniu celów i w Trenerze.</string>
+    <string name="body_measurements_intro" formatted="false">Opcjonalne. Fud AI przelicza je na stosunek talia-biodra, talia-wzrost, % tkanki tłuszczowej i budowę ciała oraz korzysta z nich przy ponownym obliczaniu celów i w Trenerze.</string>
     <string name="barcode_fallback_name">Kod kreskowy %1$s</string>
     <string name="exercise_database_metadata">Metadane bazy danych</string>
     <string name="workout_all_exercises">Wszystkie ćwiczenia</string>

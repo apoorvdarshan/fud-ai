@@ -1669,7 +1669,7 @@
     <string name="import_error_invalid_meal">Deník obsahuje neznámý typ jídla: %1$s.</string>
     <string name="import_error_invalid_water">Deník obsahuje neplatný záznam vody.</string>
     <string name="import_error_invalid_entry">Deník obsahuje neplatný záznam jídla: %1$s.</string>
-    <string name="body_measurements_intro">Volitelné. Fud AI z nich odvodí poměr pas/boky, pas/výška, tělesný tuk a konstituci a čte je při přepočtu cílů a v Kouči.</string>
+    <string name="body_measurements_intro" formatted="false">Volitelné. Fud AI z nich odvodí poměr pas/boky, pas/výška, tělesný tuk a konstituci a čte je při přepočtu cílů a v Kouči.</string>
     <string name="barcode_fallback_name">Čárový kód %1$s</string>
     <string name="exercise_database_metadata">Metadata databáze</string>
     <string name="workout_all_exercises">Všechny cviky</string>

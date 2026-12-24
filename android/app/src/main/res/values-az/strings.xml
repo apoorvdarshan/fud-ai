@@ -1575,7 +1575,7 @@
     <string name="import_error_invalid_meal">Gündəlikdə naməlum yemək növü var: %1$s.</string>
     <string name="import_error_invalid_water">Gündəlikdə yanlış su qeydi var.</string>
     <string name="import_error_invalid_entry">Gündəlikdə yanlış qida qeydi var: %1$s.</string>
-    <string name="body_measurements_intro">İstəyə bağlı. Fud AI bunları bel-omba, bel-boy nisbətlərinə, bədən yağı faizinə və bədən quruluşu ölçüsünə çevirir, hədəflərinizi yenidən hesablayanda və Məşqçidə onlardan istifadə edir.</string>
+    <string name="body_measurements_intro" formatted="false">İstəyə bağlı. Fud AI bunları bel-omba, bel-boy nisbətlərinə, bədən yağı faizinə və bədən quruluşu ölçüsünə çevirir, hədəflərinizi yenidən hesablayanda və Məşqçidə onlardan istifadə edir.</string>
     <string name="barcode_fallback_name">Barkod %1$s</string>
     <string name="exercise_database_metadata">Verilənlər bazası metadatası</string>
     <string name="workout_all_exercises">Bütün hərəkətlər</string>

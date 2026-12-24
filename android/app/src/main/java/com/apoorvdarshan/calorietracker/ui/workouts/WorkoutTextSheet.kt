@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.offset
@@ -83,6 +84,7 @@ internal fun WorkoutTextSheet(
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val labels = LocalExerciseLabels.current
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     var started by rememberSaveable { mutableStateOf(false) }
@@ -104,12 +106,12 @@ internal fun WorkoutTextSheet(
             } catch (e: CancellationException) { throw e }
             catch (e: WorkoutClarification) {
                 if (generation == requestGeneration) {
-                    question = e.questionRes?.let { context.getString(it, labels.name(e.exerciseId.orEmpty(), e.exerciseName)) } ?: e.message
+                    question = e.questionRes?.let { resources.getString(it, labels.name(e.exerciseId.orEmpty(), e.exerciseName)) } ?: e.message
                     options = e.options; reply = ""
                 }
             }
             catch (e: Exception) {
-                if (generation == requestGeneration) error = e.userText(context) ?: context.getString(R.string.workout_text_prepare_failed)
+                if (generation == requestGeneration) error = e.userText(context) ?: resources.getString(R.string.workout_text_prepare_failed)
             }
             finally { if (generation == requestGeneration) busy = false }
         }
@@ -292,7 +294,7 @@ internal fun WorkoutTextSheet(
                                 saveWorkout(draft)
                                 onAdded(LocalDate.parse(draft.date))
                             } catch (e: CancellationException) { throw e }
-                            catch (e: Exception) { error = e.userText(context) ?: context.getString(R.string.workout_text_save_failed) }
+                            catch (e: Exception) { error = e.userText(context) ?: resources.getString(R.string.workout_text_save_failed) }
                             finally { saving = false }
                         }
                     },

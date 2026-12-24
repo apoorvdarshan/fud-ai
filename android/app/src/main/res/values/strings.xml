@@ -1691,7 +1691,7 @@
     <string name="import_error_invalid_meal">The diary contains an unknown meal type: %1$s.</string>
     <string name="import_error_invalid_water">The diary contains an invalid water entry.</string>
     <string name="import_error_invalid_entry">The diary contains an invalid food entry: %1$s.</string>
-    <string name="body_measurements_intro">Optional. Fud AI turns these into waist-to-hip, waist-to-height, body-fat %, and frame size, and reads them when it recalculates your goals and in Coach.</string>
+    <string name="body_measurements_intro" formatted="false">Optional. Fud AI turns these into waist-to-hip, waist-to-height, body-fat %, and frame size, and reads them when it recalculates your goals and in Coach.</string>
     <string name="barcode_fallback_name">Barcode %1$s</string>
     <string name="exercise_database_metadata">Database metadata</string>
     <string name="workout_all_exercises">All exercises</string>

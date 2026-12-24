@@ -1575,7 +1575,7 @@
     <string name="import_error_invalid_meal">डायरी में अज्ञात भोजन प्रकार है: %1$s।</string>
     <string name="import_error_invalid_water">डायरी में पानी की एक अमान्य एंट्री है।</string>
     <string name="import_error_invalid_entry">डायरी में भोजन की एक अमान्य एंट्री है: %1$s।</string>
-    <string name="body_measurements_intro">वैकल्पिक। Fud AI इन्हें कमर-कूल्हा, कमर-लंबाई, बॉडी-फ़ैट % और शारीरिक बनावट में बदलता है, और आपके लक्ष्य दोबारा कैलकुलेट करते समय व Coach में इन्हें पढ़ता है।</string>
+    <string name="body_measurements_intro" formatted="false">वैकल्पिक। Fud AI इन्हें कमर-कूल्हा, कमर-लंबाई, बॉडी-फ़ैट % और शारीरिक बनावट में बदलता है, और आपके लक्ष्य दोबारा कैलकुलेट करते समय व Coach में इन्हें पढ़ता है।</string>
     <string name="barcode_fallback_name">बारकोड %1$s</string>
     <string name="exercise_database_metadata">डेटाबेस मेटाडेटा</string>
     <string name="workout_all_exercises">सभी एक्सरसाइज़</string>

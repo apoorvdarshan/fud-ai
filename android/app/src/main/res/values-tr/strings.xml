@@ -1588,7 +1588,7 @@
     <string name="import_error_invalid_meal">Günlükte bilinmeyen bir öğün türü var: %1$s.</string>
     <string name="import_error_invalid_water">Günlükte geçersiz bir su kaydı var.</string>
     <string name="import_error_invalid_entry">Günlükte geçersiz bir yemek kaydı var: %1$s.</string>
-    <string name="body_measurements_intro">İsteğe bağlıdır. Fud AI bunları bel-kalça oranı, bel-boy oranı, vücut yağı yüzdesi ve vücut çerçevesi ölçüsüne dönüştürür; hedeflerinizi yeniden hesaplarken ve Koç bölümünde kullanır.</string>
+    <string name="body_measurements_intro" formatted="false">İsteğe bağlıdır. Fud AI bunları bel-kalça oranı, bel-boy oranı, vücut yağı yüzdesi ve vücut çerçevesi ölçüsüne dönüştürür; hedeflerinizi yeniden hesaplarken ve Koç bölümünde kullanır.</string>
     <string name="barcode_fallback_name">Barkod %1$s</string>
     <string name="exercise_database_metadata">Veritabanı meta verileri</string>
     <string name="workout_all_exercises">Tüm egzersizler</string>

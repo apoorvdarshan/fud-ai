@@ -1589,7 +1589,7 @@
     <string name="import_error_invalid_meal">Jurnalul conține un tip de masă necunoscut: %1$s.</string>
     <string name="import_error_invalid_water">Jurnalul conține o înregistrare de apă nevalidă.</string>
     <string name="import_error_invalid_entry">Jurnalul conține o înregistrare de aliment nevalidă: %1$s.</string>
-    <string name="body_measurements_intro">Opțional. Fud AI le transformă în raport talie-șold, talie-înălțime, % grăsime corporală și constituție și le folosește când îți recalculează obiectivele și în Coach.</string>
+    <string name="body_measurements_intro" formatted="false">Opțional. Fud AI le transformă în raport talie-șold, talie-înălțime, % grăsime corporală și constituție și le folosește când îți recalculează obiectivele și în Coach.</string>
     <string name="barcode_fallback_name">Cod de bare %1$s</string>
     <string name="exercise_database_metadata">Metadate din baza de date</string>
     <string name="workout_all_exercises">Toate exercițiile</string>

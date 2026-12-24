@@ -26,6 +26,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -202,6 +203,7 @@ internal class NutrientEstimation(
 internal fun rememberNutrientEstimation(food: Any, container: AppContainer): NutrientEstimation {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val estimation = remember(food) {
         NutrientEstimation(scope, container.foodAnalysis::estimateMissingNutrients) { error ->
             when {
@@ -209,7 +211,7 @@ internal fun rememberNutrientEstimation(food: Any, container: AppContainer): Nut
                 // Trying again doesn't help here, so say what does. No way out of the page: that
                 // would lose the food on it.
                 error is AiError && (error.kind == AiErrorKind.NO_KEY || error.kind.isLimit) -> error.userMessage(context)
-                else -> context.getString(R.string.nutrition_estimate_failed)
+                else -> resources.getString(R.string.nutrition_estimate_failed)
             }
         }
     }

@@ -15,9 +15,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # store/catalog: the hosted AI tests check the Worker's credit packs against it.
+          # shared/challenge: the points both apps and the server are held to.
           sparse-checkout: |
             web
             store/catalog
+            shared/challenge
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

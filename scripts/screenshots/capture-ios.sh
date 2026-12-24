@@ -88,10 +88,12 @@ launch() {
   # The Challenge page needs its own sample people, which replace the demo diary.
   local extra=()
   if [ "$1" = weeklyChallenge ]; then extra=(--ui-testing-challenge-samples -challengeSample first); fi
+  # The library downloads its pictures; everywhere else the bundled photos are enough.
+  if [ "$1" != exerciseLibrary ]; then extra+=(-WorkoutVectorsBaseURL none); fi
   xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
   xcrun simctl launch "$UDID" "$BUNDLE" --ui-testing --ui-testing-reset --ui-testing-onboarded --screenshot-demo \
     -screenshotScene "$1" -AppleLanguages "(en)" -AppleLocale en_US \
-    -didPromptReviewAfterFirstLog YES -WorkoutVectorsBaseURL none ${extra[@]+"${extra[@]}"} ${SCREENSHOT_ARGS:-} >/dev/null
+    -didPromptReviewAfterFirstLog YES ${extra[@]+"${extra[@]}"} ${SCREENSHOT_ARGS:-} >/dev/null
 }
 
 # The first launch after an install is slow; warm up so the first capture isn't blank.

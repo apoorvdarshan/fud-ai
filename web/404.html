@@ -8,9 +8,9 @@
   <title>Page not found · Fud AI</title>
   <link rel="icon" href="/assets/fud-app-icon-180.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/fud-app-icon-180.png">
-  <link rel="stylesheet" href="/flash.css?v=14">
+  <link rel="stylesheet" href="/flash.css?v=15">
 </head>
-<body>
+<body class="sheet">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="site-head">
     <div class="shell masthead">
@@ -24,13 +24,21 @@
       <a class="button compact" href="/#get">Get the app</a>
     </div>
   </header>
-  <main class="shell doc" id="main">
-    <div class="legal-content">
-      <p class="edition"><span aria-hidden="true"></span> Error 404</p>
-      <h1>Page not found</h1>
-      <p class="lede">The link may be old or mistyped.</p>
-      <a class="button primary" href="/">Go to the home page</a>
-    </div>
+  <main id="main">
+    <section class="lead lost">
+      <div class="shell lead-grid">
+        <div>
+          <p class="crumbs">Error 404</p>
+          <h1>Page not found</h1>
+          <p class="lead-text">The link may be old or mistyped.</p>
+          <div class="actions"><a class="button" href="/">Go to the home page</a><a class="button" href="/guides">Browse the guides</a></div>
+        </div>
+        <div class="lead-visual">
+          <p class="bubble-note">Someone already ate this page.</p>
+          <img class="sticker" src="/assets/mascots/jam.webp" width="392" height="386" alt="Jam, one of the app’s voice characters">
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="shell site-footer">
     <div><a class="brand" href="/"><img src="/assets/fud-app-icon-180.png" alt="" width="38" height="38">Fud AI</a><p id="ownership">Fud AI is the sole proprietorship of Apoorv Darshan. <a href="https://verceltics.com/#ownership">Verceltics</a> is a software product developed and operated under Fud AI.</p></div>

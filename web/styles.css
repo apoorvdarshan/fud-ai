@@ -100,17 +100,6 @@
 .demo-foot #hear-demo { background: var(--pink); border-color: var(--pink); color: #1a1310; }
 .demo-foot :focus-visible { outline-color: #fdf8f0; }
 
-/* A photo print, held by two strips of tape. */
-.print { position: relative; width: 100%; max-width: 34rem; justify-self: center; padding: .8rem .8rem 0; background: #fffdf9; color: #1a1310; transform: rotate(1.6deg); box-shadow: 0 .1rem .2rem #2a120a33, 0 .8rem 1.4rem -.8rem #2a120a66; }
-.print::before, .print::after { content: ""; position: absolute; z-index: 1; width: 6.6rem; height: 1.9rem; background: #ff8ca3d9; clip-path: polygon(0 0, 3% 14%, 0 28%, 3% 42%, 0 56%, 3% 70%, 0 84%, 3% 100%, 97% 100%, 100% 86%, 97% 72%, 100% 58%, 97% 44%, 100% 30%, 97% 16%, 100% 0); }
-.print::before { top: -.9rem; left: -1.6rem; transform: rotate(-32deg); }
-.print::after { top: -.8rem; right: -1.7rem; transform: rotate(29deg); }
-.print > img { width: 100%; height: auto; }
-.print ul { position: absolute; inset: .8rem .8rem auto; aspect-ratio: 4 / 3; margin: 0; padding: 0; list-style: none; }
-.print li { position: absolute; left: var(--x); top: var(--y); padding: .22rem .65rem .28rem; border-radius: .55rem; background: #fffdf9; font-weight: 600; font-size: .95rem; white-space: nowrap; box-shadow: 0 .1rem .3rem #0006; }
-.print li b { font-weight: 800; color: #c4173f; font-variant-numeric: tabular-nums; }
-.print figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .85rem .3rem 1rem; }
-
 .whatif { position: relative; margin-bottom: 2.4rem; width: min(100%, 24rem); justify-self: center; padding: 1.4rem 1.6rem 3.6rem; border-radius: 1.5rem; background: var(--card); transform: rotate(-1.4deg); }
 .whatif-title { font: 400 1.55rem/1.1 var(--display); padding-bottom: .5rem; }
 .whatif dl > div { display: flex; justify-content: space-between; align-items: center; padding-block: .7rem; border-top: 1px solid var(--line); }
@@ -133,9 +122,6 @@
 .weeks li:nth-child(10) img { rotate: -5deg; width: 4.8rem; }
 .weeks li:nth-child(13) img { rotate: 5deg; width: 4.7rem; }
 
-.phone { justify-self: center; width: min(100%, 17rem); padding: .55rem; border-radius: 2.75rem; background: #14100e; }
-.phone img { width: 100%; height: auto; border-radius: 2.25rem; }
-@media (prefers-color-scheme: dark) { .phone { background: #3a3639; } }
 .moment > .phone { width: min(100%, 14.6rem); transform: rotate(-1.8deg); }
 .moment > .phone--pair { display: flex; width: min(100%, 28.5rem); padding: 0; background: none; border-radius: 0; transform: none; }
 .phone--pair img { width: 52%; padding: .5rem; border-radius: 2.6rem; background: #14100e; }
@@ -237,12 +223,6 @@
 .faq-layout { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.6rem 4rem; padding-block: clamp(4rem, 8vw, 7rem); }
 .faq-layout > div:first-child p { margin-top: .9rem; color: var(--soft); max-width: 30ch; }
 .faq-layout code { padding: .1em .35em; border-radius: .4em; background: var(--well); font-size: .9em; }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; gap: 1rem; cursor: pointer; padding: 1.05rem 0; font-weight: 700; font-size: 1.1rem; list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font: 400 1.6rem/1 var(--display); color: var(--pink); transition: rotate .2s; }
-.faq details[open] summary::after { rotate: 45deg; }
-.faq details p { padding: 0 2.5rem 1.3rem 0; max-width: 62ch; color: var(--soft); }
 
 .home .download { padding-block: 6.4rem 5.4rem; overflow: clip; }
 .home .download h2 { font-size: clamp(2.7rem, 7.2vw, 6rem); line-height: .95; color: #fffaf3; max-width: 9ch; }
@@ -272,11 +252,8 @@
   .moment { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .moment > :last-child { margin-top: .9rem; }
   .hero .actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .store { padding-inline: .8rem; }
-  .store span { font-size: 1.05rem; }
   .cast ul { gap: 1.8rem .8rem; }
   .cast li { font-size: .92rem; }
-  .print li { font-size: .82rem; padding-inline: .5rem; }
   .extras dl { gap: 1.7rem 1.4rem; }
   .note ul { columns: 1; }
   .facts-title { font-size: 2.6rem; }
@@ -303,7 +280,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .js .tray img, .diary li.new, .voice-demo[data-step] :is(.voice-mascot, .mascot-blink) { animation: none; }
-  .tray img, .cast img, #gauge-arc, .macros i, .faq summary::after { transition: none; }
+  .tray img, .cast img, #gauge-arc, .macros i { transition: none; }
   .voice-mascot[data-mouth="open"] .mascot-smile { opacity: 1; }
   .voice-mascot[data-mouth="open"] .mascot-speaking { opacity: 0; }
 }

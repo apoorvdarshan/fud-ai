@@ -107,9 +107,9 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="/flash.css?v=14">
+  <link rel="stylesheet" href="/flash.css?v=15">
 </head>
-<body>
+<body class="sheet">
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -126,22 +126,37 @@
     </div>
   </header>
 
-<main id="main" class="doc">
-  <div class="shell">
-    <div class="legal-content">
-      <h1>Free AI Food and Calorie Scanner</h1>
-      <span class="legal-date">Photo · Voice · Barcode · Text · Updated December 24, 2026</span>
-
-      <p><strong>Fud AI</strong> is a free, open-source AI food and calorie scanner for iPhone, iPad, and Android. Start with a photo, barcode, or meal description, then review the calories, macros, and nutrients before logging them. Fud AI has no ads or required account. Use your own key without a Fud AI subscription, try 3 free hosted AI scans with no key, or choose the optional paid Plus plan.</p>
-
-      <div class="actions">
-        <a href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726" class="button primary"><span>Download on the App Store</span>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker" class="button"><span>Download on Google Play</span>
-        </a>
+<main id="main">
+  <section class="lead torn">
+    <div class="shell lead-grid">
+      <div>
+          <h1>Free AI Food and Calorie Scanner</h1>
+          <p class="lead-text"><strong>Fud AI</strong> is a free, open-source AI food and calorie scanner for iPhone, iPad, and Android. Start with a photo, barcode, or meal description, then review the calories, macros, and nutrients before logging them. Fud AI has no ads or required account. Use your own key without a Fud AI subscription, try 3 free hosted AI scans with no key, or choose the optional paid Plus plan.</p>
+          <div class="actions">
+            <a class="button store" href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span></a>
+            <a class="button store" href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.998.998 0 0 1-.61-.92V2.734c0-.39.222-.732.61-.92zM14.91 13.117l2.605 2.605-12.232 6.86 9.627-9.465zm3.978-3.205l2.74 1.535c.733.41.733 1.475 0 1.886l-2.741 1.536-2.969-2.969 2.97-2.988zM5.282 1.349l12.232 6.86-2.605 2.605L5.282 1.35z"/></svg><span><small>Get it on</small>Google Play</span></a>
+          </div>
+          <p class="lead-facts">Photo · Voice · Barcode · Text · Updated December 24, 2026</p>
       </div>
-
-      <h2>How the AI meal scanner works</h2>
+      <div class="lead-visual">
+          <figure class="print">
+          <img src="/assets/food/ramen-photo.webp" width="1120" height="840" loading="lazy" alt="A bowl of ramen with noodles, two egg halves, seaweed, corn and spring onion, with a calorie estimate on each part">
+          <ul aria-label="Example estimate for this photo">
+            <li style="--x:52%;--y:26%">Corn <b>35</b></li>
+            <li style="--x:10%;--y:22%">Seaweed <b>5</b></li>
+            <li style="--x:70%;--y:76%">Eggs <b>140</b></li>
+            <li style="--x:14%;--y:70%">Noodles <b>380</b></li>
+          </ul>
+          <figcaption><strong>Ramen with egg</strong><span>720 kcal, 34 g protein</span></figcaption>
+        </figure>
+          <img class="sticker lead-sticker" src="/assets/food/pancakes.webp" width="634" height="485" alt="">
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>How the AI meal scanner works</h2><figure class="shot"><div class="phone"><img src="/assets/screenshots/food.webp" width="660" height="1435" loading="lazy" alt="A yogurt bowl entry with its photo, calories, macros and serving"></div></figure></div>
+      <div class="part-body">
       <p>Every logging path in Fud AI follows the same four steps, so you always get a chance to correct the AI before anything is saved:</p>
       <ul>
         <li><strong>Capture.</strong> Take or import up to 10 photos, add an optional note, scan a barcode, speak, type, or share a photo from another iOS app.</li>
@@ -149,56 +164,83 @@
         <li><strong>Review.</strong> Rename the food, change grams or a visible unit such as slices, pieces, cups, or ml, unlock and correct calories or nutrients, and preview the day's macro impact with <em>What if?</em>.</li>
         <li><strong>Log.</strong> The entry is saved locally on your device. Nutrition syncs to Apple Health or Health Connect only if you turned that on.</li>
       </ul>
-
-      <h2>Photo scanning: up to 10 images in one analysis</h2>
+      </div>
+    </div>
+  </section>
+  <section class="sun torn torn-top">
+    <div class="shell part">
+      <div class="part-head"><h2>Photo scanning: up to 10 images in one analysis</h2><img class="sticker" src="/assets/food/avocado-eggs.webp" width="550" height="594" loading="lazy" alt=""></div>
+      <div class="part-body">
       <p>Real meals rarely fit in one frame. Fud AI lets you take or select up to 10 photos in a single capture session — the plate, the side, the drink, the label on the sauce — and sends them together as separate images in one request, so the model sees the whole meal rather than a stitched collage. With your own key or Plus, all of them go to the model in one request (a few of your own models take fewer); the free hosted AI scans take up to 3. An optional note ("half portion", "cooked in olive oil", "shared with two people") gives the AI the context a photo cannot. If an analysis fails, Retry and Cancel stay available so you never have to rebuild the selection.</p>
       <p>Smart serving units show slices, pieces, cups, or ml when the AI can infer them, and changing the amount recalculates every nutrient live.</p>
-
-      <h2>Example: scan a meal with sides</h2>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>Example: scan a meal with sides</h2></div>
+      <div class="part-body">
       <p>For a rice bowl with sauce and a side, take one overhead photo of the full meal and a closer photo if the ingredients are hard to see. If only half the rice is yours, add that in the note. On Review Food, check the portion and any ingredients the estimate missed before saving. A photo cannot reliably show the amount of oil, dressing, or sauce already mixed into a dish.</p>
       <p>For a packaged side, try its barcode first. When a matching label is available, the lookup uses the product’s recorded nutrition rather than guessing from a photo. Fud AI’s scanner runs in the iPhone or Android app; this website doesn’t accept food photo uploads.</p>
-
-      <h2>Barcode scanning for packaged food</h2>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>Barcode scanning for packaged food</h2></div>
+      <div class="part-body">
       <p>For anything with a label, scan the barcode. Fud AI looks the product up in the public <strong>Open Food Facts</strong> database and pulls the product name, brand, serving size, and nutriments when they are available — no AI key involved. If the product is missing or incomplete, you can photograph the packaging instead and let the AI read the label. See how to <a href="/guides/scan-packaged-food-barcode">scan a food barcode for calories</a> and <a href="/guides/barcode-not-found">what to do when a barcode isn’t found</a>.</p>
-
-      <h2>Voice and text logging</h2>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>Voice and text logging</h2><figure class="shot"><div class="phone"><img src="/assets/screenshots/live-voice.webp" width="660" height="1435" loading="lazy" alt="Live Voice confirming eggs and a latte, with an Undo button"></div></figure></div>
+      <div class="part-body">
       <p>Describe your meal out loud with native on-device speech recognition on iPhone or Android, or pick one of six speech-to-text options (Gemini Audio, OpenAI Whisper, Groq, Deepgram, AssemblyAI) with per-provider language selection. Typing works too, and saved meals let you re-log a regular breakfast in two taps. On iPhone, Siri Shortcuts can log food and read today's calories hands-free, and on supported iPhones you can choose Apple Intelligence to analyze descriptions on the phone.</p>
-
-      <h2>Choose the AI that does the scanning</h2>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>Choose the AI that does the scanning</h2></div>
+      <div class="part-body">
       <p>Choose an image-capable model from a provider such as Google Gemini, OpenAI, or Anthropic, or use a compatible on-device model where supported. A configured fallback can retry failed requests. Custom AI instructions can include context such as your region or preferred brands.</p>
       <p>Use <a href="/free-ai-calorie-tracker">Bring Your Own Key</a> without a Fud AI subscription; provider rates and limits may apply. New to API keys? <a href="/guides/gemini-api-key">Get a free Gemini API key</a> and paste it in Settings → AI Providers &amp; Fallbacks. If you’d rather not manage a key, the app offers 3 free hosted AI scans when you have no plan, and the optional paid <a href="/#plans">Plus plan</a> on iOS and Android after that.</p>
-
-      <h2>Private by design</h2>
-      <p>Your photos, food log, and nutrition history are stored locally on your phone. In BYOK mode, a scan goes directly from your device to the AI provider you configured — Fud AI has no server in the middle and never sees your API key, which lives in the iOS Keychain or Android <code>EncryptedSharedPreferences</code>. There is no in-app analytics or tracking, and the whole app is <a href="/open-source-calorie-tracker">open source</a> so you can verify that. The <a href="/privacy">Privacy Policy</a> lists every request the app can make.</p>
-
-      <h2>Frequently asked questions</h2>
-
-      <h3>Is the Fud AI food scanner free?</h3>
-      <p>Yes. Barcode lookup does not need an AI key. For AI photo estimates, Fud AI does not charge for Bring Your Own Key, although your provider may. Without a plan, you can try 3 free hosted AI scans with no key; the <a href="/#plans">Plus plan</a> is an optional paid alternative.</p>
-
-      <h3>Which AI does the food scanner use?</h3>
-      <p>It uses the image-capable model you choose under AI Providers &amp; Fallbacks. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback.</p>
-
-      <h3>Can the AI meal scanner handle a whole plate or several dishes?</h3>
-      <p>Yes. You can take or import up to 10 photos in one session and add a note such as "shared the fries". With your own key or Plus, the photos are sent together as separate images in a single analysis (the free hosted AI scans take up to 3), and the AI returns a nutrition estimate you can adjust on the Review Food screen before logging.</p>
-
-      <h3>How accurate is an AI food scanner?</h3>
-      <p>AI estimates are approximations and vary with the model, the photo, and portion cues. Fud AI treats every result as a draft: you can rename the food, change grams or a visible serving unit, unlock and edit calories or individual nutrients, and preview the effect on your day before you log. For packaged foods, barcode lookup uses Open Food Facts label data where available. The <a href="/terms">Terms of Service</a> explain the estimate disclaimer in full.</p>
-
-      <h3>Does the food scanner work without internet?</h3>
-      <p>Manual entry, saved meals, and native on-device speech recognition work offline. AI photo analysis needs a connection to your chosen provider unless you run Ollama on your own network, and barcode lookup needs a connection to Open Food Facts. On supported iPhones, you can also choose Apple Intelligence, which analyzes food descriptions on the phone, and food photos on iOS 27.</p>
-
-      <h2>Try the free AI food scanner</h2>
-      <p>Install Fud AI, add a free key or start with barcodes and manual entry, and scan your next meal. Comparing options? See <a href="/vs-cal-ai">Fud AI vs Cal AI</a>.</p>
-      <div class="actions">
-        <a href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726" class="button primary"><span>Download on the App Store</span>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker" class="button"><span>Download on Google Play</span>
-        </a>
       </div>
-
-      <h3>Explore</h3>
-      <ul>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>Private by design</h2></div>
+      <div class="part-body">
+      <p>Your photos, food log, and nutrition history are stored locally on your phone. In BYOK mode, a scan goes directly from your device to the AI provider you configured — Fud AI has no server in the middle and never sees your API key, which lives in the iOS Keychain or Android <code>EncryptedSharedPreferences</code>. There is no in-app analytics or tracking, and the whole app is <a href="/open-source-calorie-tracker">open source</a> so you can verify that. The <a href="/privacy">Privacy Policy</a> lists every request the app can make.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>Frequently asked questions</h2></div>
+      <div class="part-body"><div class="faq"><details><summary><h3>Is the Fud AI food scanner free?</h3></summary><p>Yes. Barcode lookup does not need an AI key. For AI photo estimates, Fud AI does not charge for Bring Your Own Key, although your provider may. Without a plan, you can try 3 free hosted AI scans with no key; the <a href="/#plans">Plus plan</a> is an optional paid alternative.</p></details>
+        <details><summary><h3>Which AI does the food scanner use?</h3></summary><p>It uses the image-capable model you choose under AI Providers &amp; Fallbacks. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback.</p></details>
+        <details><summary><h3>Can the AI meal scanner handle a whole plate or several dishes?</h3></summary><p>Yes. You can take or import up to 10 photos in one session and add a note such as "shared the fries". With your own key or Plus, the photos are sent together as separate images in a single analysis (the free hosted AI scans take up to 3), and the AI returns a nutrition estimate you can adjust on the Review Food screen before logging.</p></details>
+        <details><summary><h3>How accurate is an AI food scanner?</h3></summary><p>AI estimates are approximations and vary with the model, the photo, and portion cues. Fud AI treats every result as a draft: you can rename the food, change grams or a visible serving unit, unlock and edit calories or individual nutrients, and preview the effect on your day before you log. For packaged foods, barcode lookup uses Open Food Facts label data where available. The <a href="/terms">Terms of Service</a> explain the estimate disclaimer in full.</p></details>
+        <details><summary><h3>Does the food scanner work without internet?</h3></summary><p>Manual entry, saved meals, and native on-device speech recognition work offline. AI photo analysis needs a connection to your chosen provider unless you run Ollama on your own network, and barcode lookup needs a connection to Open Food Facts. On supported iPhones, you can also choose Apple Intelligence, which analyzes food descriptions on the phone, and food photos on iOS 27.</p></details></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>Try the free AI food scanner</h2></div>
+      <div class="part-body">
+      <p>Install Fud AI, add a free key or start with barcodes and manual entry, and scan your next meal. Comparing options? See <a href="/vs-cal-ai">Fud AI vs Cal AI</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="shell part">
+      <div class="part-head"><h2>Keep reading</h2></div>
+      <div class="part-body more-links"><ul>
         <li><a href="/guides/scan-multiple-meal-photos">Take and review multiple meal photos</a></li>
         <li><a href="/guides/scan-packaged-food-barcode">Scan and verify a packaged-food barcode</a></li>
         <li><a href="/">Fud AI home</a> — features, screenshots, and FAQ</li>
@@ -206,10 +248,10 @@
         <li><a href="/open-source-calorie-tracker">Open-source calorie tracker</a> — MIT-licensed, auditable code</li>
         <li><a href="/vs-cal-ai">Fud AI vs Cal AI</a> — how it compares to paid AI calorie apps</li>
         <li><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></li>
-      </ul>
+      </ul></div>
     </div>
-  </div>
-    <section class="download" id="get" aria-labelledby="get-title">
+  </section>
+<section class="download" id="get" aria-labelledby="get-title">
       <div class="shell download-inner">
         <div><h2 id="get-title">Start with your next meal.</h2><p>For iPhone and iPad on iOS 17.6 or later, and Android 8.0 or later.</p></div>
         <div class="actions">

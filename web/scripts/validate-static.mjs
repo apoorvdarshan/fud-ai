@@ -8,6 +8,7 @@ const requiredFiles = [
   "add-meal.html",
   "ai-food-scanner.html",
   "ai-sign-in.html",
+  "assets/shared-meal.jpg",
   "assets/voice-demo/conversation.mp3",
   "free-ai-calorie-tracker.html",
   "guides.html",

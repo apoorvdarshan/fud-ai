@@ -39,7 +39,7 @@ Normal updates preserve existing local and Health data.
 
 ## Screenshots
 
-Real screens from the iPhone app, captured on a simulator with made-up data using [`scripts/screenshots/capture-ios.sh`](scripts/screenshots/capture-ios.sh). Android has the same pages, and both have a dark mode.
+Real screens from the iPhone app, captured on a simulator with made-up data using [`scripts/screenshots/capture-ios.sh`](scripts/screenshots/capture-ios.sh). Android has the same pages, and both have a light mode too.
 
 <table>
   <tr>

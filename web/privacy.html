@@ -51,9 +51,9 @@
   }
 }
 </script>
-  <link rel="stylesheet" href="/flash.css?v=14">
+  <link rel="stylesheet" href="/flash.css?v=15">
 </head>
-<body>
+<body class="sheet">
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -70,25 +70,26 @@
     </div>
   </header>
 
-<main id="main" class="doc">
-  <div class="shell">
-    <div class="legal-content">
-      <h1>Privacy Policy</h1>
-      <span class="legal-date">Last updated: December 24, 2026</span>
-      <nav class="legal-jumps" aria-label="On this page">
-        <a href="#purchases">Hosted AI and billing</a>
-        <a href="#voice-assistant">Live Voice</a>
-        <a href="#meal-sharing">Meal sharing</a>
-        <a href="#delete-data">Delete your data</a>
-      </nav>
+<main id="main">
+  <section class="lead lead--guide torn">
+    <div class="shell">
+      <div class="has-sticker">
+        <h1>Privacy Policy</h1>
+        <p class="lead-text">Last updated: December 24, 2026</p>
+      </div>
+      <img class="sticker" src="/assets/mascots/alien.webp" width="392" height="368" alt="">
+    </div>
+  </section>
+  <div class="shell guide-grid guide-grid--toc">
+    <article class="guide legal">
 
       <p>Fud AI is an open-source iOS and Android app developed by Apoorv Darshan. The core tracker has no required account, in-app analytics, behavioral tracking, general Fud AI cloud sync, or ads. Your diary is stored locally. Data can leave the app for specific features such as AI processing, health integrations, sharing, optional backup, and the separately opt-in Challenge boards. Hosted AI is optional: the app offers 3 free hosted scans to try it and a paid Plus plan after that; you may keep using your own API key. The homepage voice example uses fictional data and does not request microphone access or send any input.</p>
 
-      <h3 id="discord">Discord support</h3>
+      <h2 id="discord">Discord support</h2>
       <p>For community moderation, Fuddy also checks new messages in accessible server text channels and active threads approximately once a minute. Deterministic spam rules run on Cloudflare; moderation messages are not sent to an AI provider. We store Discord identifiers, message fingerprints, strike counts and timestamps in a private Durable Object, but do not persist message text there. Member records are eligible for deletion after 30 days without a scanned message; strikes reset after 30 days without a new strike. Warnings appear in the affected channel. Moderation outcomes and uncertain-promotion flags, including identifiers and message links, appear in a private staff log and remain in Discord until removed. Automatic timeouts and third-strike bans follow the server rules. Contact support to appeal or request removal of moderation records.</p>
       <p>When you submit /ask, /bug, or /feature, our Discord bot processes your command through Cloudflare. Questions and reports may be sent to Google Gemini. Bug reports and feature requests become public GitHub issues; do not include credentials, private logs, or personal information. New reports do not add your Discord username or ID to GitHub. To notify you when an issue closes, we privately store its number and your Discord user, channel, and bot-response IDs for up to two years. The bot replies in the original channel and mentions you with the closure outcome, which does not imply an app release. Unsent notifications expire after seven days; closure deduplication records expire after two years. Request removal of a report's notification mapping through our support contact.</p>
 
-      <h3>Information You Provide</h3>
+      <h2 id="information-you-provide">Information You Provide</h2>
       <ul>
         <li>Sex, date of birth, height, weight, and body fat percentage (entered during onboarding; body fat can be used locally for BMR and lean-mass protein target display)</li>
         <li>Activity level, weight goal, target weight, weekly weight-change rate, and custom meal-time boundaries</li>
@@ -110,7 +111,7 @@
         <li>App preferences: appearance mode, theme color, units (metric / imperial), week-start day, meal-time boundaries, notification times, speech-language preferences, Home nutrient-card choices, default grams, optional nutrient goals, Energy Burn Goals, Adaptive Goals, optional water tracking, and optional fasting tracking</li>
       </ul>
 
-      <h3>How We Use Your Information</h3>
+      <h2 id="how-we-use-your-information">How We Use Your Information</h2>
       <ul>
         <li><strong>AI Food Analysis:</strong> When you choose to analyze a meal, the app processes the selected food photos, notes, or description, including descriptions produced from voice input. Multiple images can be sent separately in the same request. In Bring Your Own Key mode, requests go directly to the provider or endpoint you configure. A configured fallback can receive the request if the first attempt fails. OpenRouter’s <code>openrouter/free</code> option lets OpenRouter choose the upstream provider. Custom AI Instructions stay local except when included in an AI request. Manual logging does not require AI processing.</li>
         <li><strong>On-device AI:</strong> Supported devices can process eligible photos or food descriptions locally using downloadable Gemma models. On supported iPhones, you can choose Apple Intelligence as your AI model or as a backup. It then processes food descriptions and Coach messages on the phone, and food photos on iOS 27. It is used only if you choose it. If it can't answer, the request, including any photos, can go to the other models you set up. Downloading a model requires a network request but does not send the meal you later analyze.</li>
@@ -138,7 +139,7 @@
         <li><strong>Website Hosting and Assets:</strong> Cloudflare serves the website, the optional challenge and Hosted AI services, and short meal links. It may process standard request metadata to deliver and protect them. Fonts, pictures and icons come from our own site, not from a third party. The homepage demo uses local assets and fixed examples and does not request microphone access. Shared-meal preview pages use a no-referrer policy. Analytics and the footer's visitor count are covered under <a href="#website-analytics">Website Analytics</a>.</li>
       </ul>
 
-      <h3>Information We Do NOT Collect</h3>
+      <h2 id="information-we-do-not-collect">Information We Do NOT Collect</h2>
       <ul>
         <li>We do <strong>not</strong> use any in-app third-party analytics, advertising, or crash-reporting SDKs</li>
         <li>We do <strong>not</strong> track your behavior, location, or browsing activity in the app</li>
@@ -148,24 +149,24 @@
         <li>We do <strong>not</strong> see your BYOK API keys or the tokens from signing in to a provider. BYOK requests go directly to your chosen provider. In Hosted AI mode on iOS or Android, Fud AI and its upstream providers process the request content described above. Supported on-device analysis does not upload its input, but a configured remote fallback can receive the request if on-device analysis fails.</li>
       </ul>
 
-      <h3 id="website-analytics">Website Analytics</h3>
+      <h2 id="website-analytics">Website Analytics</h2>
       <p>This website uses <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> to see how many people visit and which pages they view. It sets no cookies, stores nothing on your device, and does not follow you to other sites. We only see totals, such as page views, referring sites, countries, browser and device types, and page load times. It doesn't run on the pages that open a shared meal, so the meals in a share link never reach it.</p>
       <p>The visitor count in the footer comes from visits.apoorvdarshan.com and sets no cookies: your browser keeps only the date of its last counted visit in local storage, and the counter keeps a running total for the site plus a salted hash of your IP address and browser, used only to avoid counting the same visitor twice within six hours.</p>
 
 
-      <h3 id="purchases">Tips &amp; Hosted Plans (App Store and Google Play)</h3>
+      <h2 id="purchases">Tips &amp; Hosted Plans (App Store and Google Play)</h2>
       <p>The iOS and Android apps offer optional Tip Jar purchases that support development and unlock nothing, plus optional Plus/Pro subscriptions and consumable credit packs for hosted AI convenience. Payment is processed entirely by Apple under your Apple&nbsp;ID or by Google Play under your Google account; we never see your payment details. The apps use <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat</a> to fetch products, validate purchases, and identify the anonymous subscriber used for hosted quota — RevenueCat receives an anonymous app-generated identifier and the App Store receipt or Google Play purchase token, never your food, health, or profile data. Hosted quota and credit balances are stored as a hashed ledger on Cloudflare D1 and verified against RevenueCat on the server. In Hosted AI mode, the photos, text, audio, and Coach messages of each request you make are forwarded through Fud AI's server to Gemini or Deepgram and are not stored by Fud AI.</p>
 
-      <h3 id="voice-assistant">Voice assistant</h3>
+      <h2 id="voice-assistant">Voice assistant</h2>
       <p>The optional voice assistant is a live spoken conversation that you start and can end at any time. While a session is open, your voice audio, the live captions of what you and the assistant say, camera frames while you have the assistant's camera open, and the results of the in-app actions it performs for you (for example a draft meal's items and nutrition, or the totals, steps, workouts, and other data Coach can look up when you ask about them) are streamed to the provider you chose: Google (Gemini Live) when you use Fud AI Plus/Pro hosting, or Google Gemini, OpenAI, xAI, or Alibaba Qwen (Alibaba Cloud Model Studio, international region) directly from your device when you use your own API key. Hosted sessions pass through Fud AI's Cloudflare Worker, which relays them without storing their content and records voice allowance and credit use in a hashed usage ledger. Random billing receipts also record the charge source and timestamp and are removed after 30 days; they contain no conversation content. Resumption handles are authenticated for your subscriber identity, expire after two hours, and are not stored or logged by Fud AI. Deleting anything always needs your confirmation, and finished turns are added to your on-device Coach history only when Save conversations to Coach is on. The chosen provider's privacy policy applies to what it receives.</p>
 
-      <h3 id="computer-link">Connect to Computer</h3>
+      <h2 id="computer-link">Connect to Computer</h2>
       <p>Connect to Computer is off until you turn it on in Settings. It lets AI software on a computer you approve, such as Claude Code or Codex, use Fud AI while the app is open on your phone. On Android, you can also turn on Work in the Background, which keeps this working while the app is closed and shows a notification the whole time. That software can read your diary, body data, workouts, goals, and settings, and can add, change, and delete them. By default, Fud AI asks you on the phone before a computer deletes something or changes your goals, profile, or settings. The computer connects directly to your phone over your local network with an encrypted connection; nothing passes through Fud AI's servers. If you turn on Also Use Tailscale, computers in your own Tailscale network can connect too; that traffic is encrypted by Fud AI and carried by Tailscale under its privacy policy. If you turn on Save for Later, your computer keeps what you log while it cannot reach your phone, in a folder only your user account on that computer can read, and deletes it once it is added to the app. What the software reads is handled by its provider, such as Anthropic or OpenAI, under that provider's privacy policy. The list of approved computers and their keys stays on your phone in the iOS Keychain or Android Keystore-backed storage, and you can remove a computer at any time. While this is on, the app announces itself on your local network under your phone's name.</p>
 
-      <h3 id="meal-sharing">Optional Meal Sharing</h3>
+      <h2 id="meal-sharing">Optional Meal Sharing</h2>
       <p>The first time you share a meal, the app asks which link to send, and you can change it later in Settings → App Settings. With Short Link (the default) while online, the app sends the selected meals (names, nutrition, ingredients, serving details, barcode product details, and any custom notes; no photos, API keys, or profile) to Cloudflare Workers KV to create a short link. Links expire automatically after approximately seven days. Anyone with the link, including a messaging service generating a preview, can read and copy the shared meals. Expiry does not remove copies already imported or saved by recipients or messaging services. Cloudflare processes request metadata for delivery and rate limiting. If creation fails or you are offline, sharing falls back to the existing link containing the meal payload. With Direct Link, the app sends nothing to Fud AI: the meals are carried in the link itself, which opens Fud AI directly and does not expire. Share pages use a no-referrer policy.</p>
 
-      <h3>Data Storage &amp; Security</h3>
+      <h2 id="data-storage-security">Data Storage &amp; Security</h2>
       <div class="legal-table-scroll">
       <table class="legal-table">
         <thead>
@@ -199,7 +200,7 @@
       </table>
       </div>
 
-      <h3>Third-Party AI Providers</h3>
+      <h2 id="third-party-ai-providers">Third-Party AI Providers</h2>
       <p>When you send a request to an AI or STT provider, including food analysis, optional nutrient-goal estimation, Coach chat, or remote voice transcription, you are subject to <strong>that provider's</strong> privacy policy. Each provider handles data differently — some log prompts, some don't; some train on inputs, some don't. We recommend reviewing the policy of whichever provider you choose:</p>
       <ul>
         <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gemini</a></li>
@@ -223,7 +224,7 @@
       </ul>
       <p>If you use Ollama or a custom OpenAI-compatible endpoint, requests go to whatever URL you configure — typically your own machine or a self-hosted server.</p>
 
-      <h3>Barcode/Product Data Provider</h3>
+      <h2 id="barcode-product-data-provider">Barcode/Product Data Provider</h2>
       <p>Barcode lookup uses the public Open Food Facts API. When you scan a barcode, the barcode value is sent to Open Food Facts so the app can retrieve public product and nutrition data when available. Open Food Facts' own policies apply to that lookup.</p>
       <p>USDA FoodData Central is an optional second source that is off by default. Only when you add your own free FoodData Central API key, and Open Food Facts and your saved labels have no nutrition for a scanned barcode, the barcode value is sent with your key to the USDA FoodData Central API (operated by the U.S. Department of Agriculture through api.data.gov). USDA's own policies apply to that lookup and to the key you registered with them.</p>
       <ul>
@@ -231,12 +232,12 @@
         <li><a href="https://www.usda.gov/privacy-policy" target="_blank" rel="noopener">USDA Privacy Policy</a></li>
       </ul>
 
-      <h3>Website Service Providers</h3>
+      <h2 id="website-service-providers">Website Service Providers</h2>
       <ul>
         <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a> — static hosting, web analytics, Weekly Challenge API/database protection and rate limiting</li>
       </ul>
 
-      <h3>Permissions Requested</h3>
+      <h2 id="permissions-requested">Permissions Requested</h2>
       <ul>
         <li><strong>Camera</strong> — for snapping food photos, scanning barcodes, and showing food to the voice assistant. Prompted on first use.</li>
         <li><strong>Microphone / Speech Recognition</strong> — for voice meal input and the voice assistant. Prompted on first use.</li>
@@ -248,10 +249,10 @@
         <li><strong>Battery Optimization (Android, optional)</strong> — Settings exposes a deep-link to whitelist Fud AI in Android's battery-optimization list. This is needed on aggressive OEM skins (OriginOS, MIUI/HyperOS, One UI) where exact alarms are killed otherwise. Whitelisting only affects local reminder reliability — it does not change anything about data handling.</li>
       </ul>
 
-      <h3>Open Source</h3>
+      <h2 id="open-source">Open Source</h2>
       <p>Fud AI is open source under the MIT License. You can review exactly what the app does — including every network call — at <a href="https://github.com/apoorvdarshan/fud-ai" target="_blank">github.com/apoorvdarshan/fud-ai</a>.</p>
 
-      <h3 id="delete-data">Data Retention &amp; Deletion</h3>
+      <h2 id="delete-data">Data Retention &amp; Deletion</h2>
       <ul>
         <li>Short meal-share payloads expire from Cloudflare Workers KV after approximately seven days; recipients may retain their own copies.</li>
         <li>Local app data remains on your device until you delete it in the app or remove the app, subject to operating-system backup and restore behavior.</li>
@@ -262,17 +263,18 @@
         <li>Uninstalling removes the app sandbox, but Apple Health / Health Connect samples persist unless deleted separately. On iOS, Keychain items can also survive an uninstall by platform design; use <strong>Delete All Data</strong> before uninstalling if you want Fud AI to explicitly remove its saved API keys.</li>
       </ul>
 
-      <h3>Children's Privacy</h3>
+      <h2 id="children-s-privacy">Children's Privacy</h2>
       <p>Fud AI is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. The optional Weekly Challenge is restricted to people who confirm they are 18 or older; we store that confirmation timestamp/version and never send or store the locally held date of birth for this purpose. If you believe a child has provided us with personal data, please contact us so we can assist.</p>
 
-      <h3>Changes to This Policy</h3>
+      <h2 id="changes-to-this-policy">Changes to This Policy</h2>
       <p>We may update this privacy policy from time to time as the app evolves. Changes will be reflected in the "Last updated" date above. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
 
-      <h3>Contact</h3>
+      <h2 id="contact">Contact</h2>
       <p>For privacy questions or deletion requests, contact either of: <strong><a href="mailto:apoorv@fud-ai.app">apoorv@fud-ai.app</a></strong> or <strong><a href="mailto:ad13dtu@gmail.com">ad13dtu@gmail.com</a></strong></p>
-    </div>
+    </article>
+    <nav class="beside toc" aria-label="On this page"><ul><li><a href="#discord">Discord support</a></li><li><a href="#information-you-provide">Information You Provide</a></li><li><a href="#how-we-use-your-information">How We Use Your Information</a></li><li><a href="#information-we-do-not-collect">Information We Do NOT Collect</a></li><li><a href="#website-analytics">Website Analytics</a></li><li><a href="#purchases">Tips &amp; Hosted Plans (App Store and Google Play)</a></li><li><a href="#voice-assistant">Voice assistant</a></li><li><a href="#computer-link">Connect to Computer</a></li><li><a href="#meal-sharing">Optional Meal Sharing</a></li><li><a href="#data-storage-security">Data Storage &amp; Security</a></li><li><a href="#third-party-ai-providers">Third-Party AI Providers</a></li><li><a href="#barcode-product-data-provider">Barcode/Product Data Provider</a></li><li><a href="#website-service-providers">Website Service Providers</a></li><li><a href="#permissions-requested">Permissions Requested</a></li><li><a href="#open-source">Open Source</a></li><li><a href="#delete-data">Data Retention &amp; Deletion</a></li><li><a href="#children-s-privacy">Children's Privacy</a></li><li><a href="#changes-to-this-policy">Changes to This Policy</a></li><li><a href="#contact">Contact</a></li></ul></nav>
   </div>
-    <section class="download" id="get" aria-labelledby="get-title">
+<section class="download" id="get" aria-labelledby="get-title">
       <div class="shell download-inner">
         <div><h2 id="get-title">Start with your next meal.</h2><p>For iPhone and iPad on iOS 17.6 or later, and Android 8.0 or later.</p></div>
         <div class="actions">

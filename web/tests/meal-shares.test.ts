@@ -39,6 +39,8 @@ describe("short meal shares", () => {
     expect(html).not.toContain('<script>');
     expect(html).toContain('href="https://www.fud-ai.app/flash.css?');
     expect(html).toContain('class="utility-card"');
+    // Chat apps show this picture beside a shared meal.
+    expect(html).toContain('property="og:image" content="https://www.fud-ai.app/assets/shared-meal.jpg?');
     const encoded = html.match(/fudai:\/\/add-meal\?d=([A-Za-z0-9_-]+)/)![1];
     const bytes = Uint8Array.from(atob(encoded.replace(/-/g, "+").replace(/_/g, "/")), char => char.charCodeAt(0));
     expect(JSON.parse(new TextDecoder().decode(bytes))).toEqual(payload);

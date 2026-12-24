@@ -12,6 +12,44 @@ const link = ([label, href]) => `<a href="${checkedHref(href)}">${escapeHtml(lab
 const links = (items) => `<ul>${items.map((entry) => `<li>${link(entry)}</li>`).join("\n")}</ul>`;
 const publication = "2026-11-26";
 
+// One sticker per topic, on the torn edge of its pages: [file, width, height].
+const stickers = {
+  "ai-setup": ["mascots/star", 392, 365], voice: ["mascots/brulee", 298, 392], "meal-logging": ["food/ramen", 674, 517],
+  nutrition: ["food/yogurt", 594, 594], workouts: ["mascots/teddy", 392, 372], "devices-and-sync": ["mascots/jam", 392, 386],
+  "privacy-and-data": ["mascots/alien", 392, 368], comparisons: ["food/apple", 434, 402], "install-and-support": ["mascots/cherry", 391, 374],
+};
+const sticker = (id) => {
+  if (!stickers[id]) throw new Error(`No sticker for the topic ${id}`);
+  const [file, width, height] = stickers[id];
+  return `<img class="sticker" src="/assets/${file}.webp" width="${width}" height="${height}" alt="">`;
+};
+// The app screen a guide is about: screenshot, alt text and an optional caption.
+const models = ["ai-models", "AI settings with a provider, model, key and backup", "Version 9.2.0 calls this page AI Providers & Fallbacks. From the next update it’s AI Models."];
+const voice = ["live-voice", "Live Voice confirming eggs and a latte, with an Undo button"];
+const food = ["food", "A yogurt bowl entry with its photo, calories, macros and serving"];
+const home = ["home", "Home with the calorie gauge, macro bars, water and today’s diary"];
+const progress = ["progress", "Progress with a weight chart, goal line and forecast"];
+const workouts = ["workouts", "Workout diary with sets, reps, weight and the calorie burn button"];
+const screens = {
+  "bring-your-own-ai-key": models, "gemini-api-key": models, "openai-api-key": models, "openrouter-food-logging": models,
+  "ollama-local-food-analysis": models, "on-device-gemma": models, "pick-a-vision-model": models, "ai-provider-fallback": models,
+  "provider-quota-errors": models, "use-live-voice": voice, "dictation-vs-live-voice": voice,
+  "voice-reply-language": ["voice-settings", "Voice Assistant settings with the orb and eight characters"],
+  "correct-ai-nutrition": food, "serving-size-and-grams": food, "manual-meal-entry": food, "scan-multiple-meal-photos": food,
+  "move-or-copy-diary-meal": home, "custom-meal-times": home, "nutrition-targets": home, "water-tracking-and-reminders": home,
+  "nutrient-cards": ["nutrition", "Nutrition Details with water, macros and other nutrients"],
+  "adaptive-goals": progress, "record-weight-and-body-fat": progress, "weekly-recap-and-progress": progress,
+  "ask-ai-coach": ["coach", "Coach suggesting dinners that fit the calories and protein left"],
+  "log-workout-sets": workouts, "workout-routines": workouts, "understand-workout-calories": workouts,
+  "find-an-exercise": ["exercise-library", "Exercise library with search, filters and photos"],
+  "join-or-leave-challenges": ["weekly-challenge", "Weekly Challenge with rank, points and a bar for each day"],
+};
+const screen = (slug) => {
+  if (!screens[slug]) return "";
+  const [file, alt, caption] = screens[slug];
+  return `<figure class="shot"><div class="phone"><img src="/assets/screenshots/${file}.webp" width="660" height="1435" loading="lazy" alt="${escapeHtml(alt)}"></div>${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""}</figure>`;
+};
+
 const [style, header, footer] = await readChrome();
 const social = (await readFile(new URL("index.html", root), "utf8"))
   .match(/<meta name="twitter:site" content="(@[a-z0-9_]+)">/i)?.[1];
@@ -32,7 +70,7 @@ for (const group of collections) {
   }
 }
 
-function page({ title, description, path, updated, published = publication, crumbs, body, article }) {
+function page({ title, description, path, updated, published = publication, crumbs, lead = "", topic, body, article }) {
   const url = `${origin}${path}`;
   const fullTitle = `${title} | Fud AI`;
   const image = `${origin}/assets/opengraph.jpg?v=20261224`;
@@ -81,18 +119,22 @@ ${marker}
   ${social ? `<meta name="twitter:site" content="${social}">` : ""}
   <script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>
 </head>
-<body>
+<body class="sheet">
   <a class="skip" href="#main">Skip to content</a>
 ${header}
-  <main id="main" class="doc">
-    <div class="shell">
-      <article class="legal-content">
-        <nav class="legal-jumps" aria-label="Breadcrumbs">${crumbs.slice(0, -1).map(link).join(" ")}</nav>
+  <main id="main">
+    <section class="lead lead--guide torn">
+      <div class="shell">
+        <div class="has-sticker">
+        <nav class="crumbs" aria-label="Breadcrumbs">${crumbs.slice(0, -1).map(link).join(" ")}</nav>
         <h1>${escapeHtml(title)}</h1>
-        <p class="lede">${escapeHtml(description)}</p>
+        <p class="lead-text">${escapeHtml(description)}</p>
+${lead}
+        </div>
+        ${sticker(topic)}
+      </div>
+    </section>
 ${body}
-      </article>
-    </div>
   </main>
 ${footer}
 </body>
@@ -100,8 +142,21 @@ ${footer}
 `;
 }
 
+/** Links to each part of a long guide. */
+const contents = (sections) => `<nav class="contents" aria-labelledby="contents"><h2 id="contents">On this page</h2><ul>${sections.map(([title]) =>
+  `<li><a href="#${anchor(title)}">${escapeHtml(title)}</a></li>`).join("")}</ul></nav>`;
+
+/** One topic on the guides page: its name and sticker, then a card per guide. */
+function shelf(id, title, intro, items) {
+  return `<section class="shell part shelf" id="${id}"><div class="part-head"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(intro)}</p>${stickers[id] ? sticker(id).replace("<img", '<img loading="lazy"') : ""}</div>
+<div class="part-body cards">${items.map(([label, href, detail]) =>
+    `<a href="${checkedHref(href)}"><strong>${escapeHtml(label)}</strong>${detail ? `<span>${escapeHtml(detail)}</span>` : ""}</a>`).join("\n")}</div></section>`;
+}
+
+const anchor = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 function section([title, ...blocks]) {
-  return `<h2>${escapeHtml(title)}</h2>\n${blocks.map(renderBlock).join("\n")}`;
+  return `<h2 id="${anchor(title)}">${escapeHtml(title)}</h2>\n${blocks.map(renderBlock).join("\n")}`;
 }
 
 async function writeOwned(file, html) {
@@ -126,10 +181,14 @@ for (const [slug, guide] of bySlug) {
   await writeOwned(new URL(`${slug}.html`, output), page({
     title, description: summary, path, updated, published, article: true,
     crumbs: [["Home", "/"], ["Guides", "/guides"], [title, path]],
+    topic: group.id,
     body: [
+      '<div class="shell guide-grid">', '<article class="guide">',
       ...sections.map(section),
-      ...(refs.length ? ["<h2>Sources and further reading</h2>", links(refs)] : []),
-      "<h2>Related guides</h2>", links([...recommendations, [`All ${group.title.toLowerCase()} guides`, `/guides#${group.id}`]]),
+      ...(refs.length ? ['<div class="sources"><h2>Sources and further reading</h2>', `${links(refs)}</div>`] : []),
+      "</article>", '<aside class="beside">', screen(slug), sections.length > 5 ? contents(sections) : "",
+      `<nav aria-labelledby="related"><h2 id="related">Related guides</h2>${links([...recommendations, [`All guides in ${group.title}`, `/guides#${group.id}`]])}</nav>`,
+      "</aside>", "</div>",
     ].join("\n"),
   }));
 }
@@ -145,13 +204,15 @@ await writeOwned(new URL("guides.html", root), page({
   title: "Guides and comparisons", path: "/guides",
   description: "Learn how to log meals, set up AI, track nutrition, sync health data, and choose a calorie tracker that fits how you work.",
   updated: [...bySlug.values()].map(({ updated }) => updated).sort().at(-1),
-  crumbs: [["Home", "/"], ["Guides", "/guides"]],
+  crumbs: [["Home", "/"], ["Guides", "/guides"]], topic: "meal-logging",
+  // The search box only appears once guides.js runs; the list works without it.
+  lead: `<label class="finder" id="finder" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="visually-hidden">Search the guides</span><input type="search" placeholder="Search ${bySlug.size} guides" autocomplete="off"><output></output></label>
+<nav class="topics" aria-label="Guide topics">${collections.map(({ title, id }) => link([title, `/guides#${id}`])).join(" ")}</nav>`,
   body: [
-    `<nav class="legal-jumps" aria-label="Guide topics">${collections.map(({ title, id }) => link([title, `/guides#${id}`])).join(" ")}</nav>`,
-    ...collections.map(({ id, title, intro, guides }) =>
-      `<h2 id="${id}">${escapeHtml(title)}</h2>\n<p>${escapeHtml(intro)}</p>\n<ul>${guides.map(([slug, label, detail]) =>
-        `<li>${link([label, `/guides/${slug}`])} — ${escapeHtml(detail)}</li>`).join("\n")}</ul>`),
-    "<h2>Product overview and alternatives</h2>", links(Object.values(established)),
+    ...collections.map(({ id, title, intro, guides }) => shelf(id, title, intro, guides.map(([slug, label, detail]) => [label, `/guides/${slug}`, detail]))),
+    shelf("overview", "Product overview and alternatives", "What Fud AI does, what’s free, and how it compares.", Object.values(established)),
+    '<p class="shell no-match" id="no-match" hidden>No guide matches that. Try a shorter word, or ask in the <a href="https://discord.gg/Py4VrFctP3">Discord</a>.</p>',
+    '<script src="/guides.js?v=1" defer></script>',
   ].join("\n"),
 }));
 console.log(`Built ${bySlug.size} guides and the guides hub.`);

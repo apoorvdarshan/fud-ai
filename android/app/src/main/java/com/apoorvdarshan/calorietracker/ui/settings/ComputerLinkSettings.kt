@@ -1,6 +1,10 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import android.Manifest
 import android.content.Intent
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -10,7 +14,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.MoveToInbox
 import androidx.compose.material.icons.outlined.PanTool
+import androidx.compose.material.icons.outlined.PhonelinkRing
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -78,6 +84,28 @@ internal fun ComputerLinkSettings(link: ComputerLink) {
                 SettingsDivider()
                 TailscaleStatus(link, state)
             }
+        }
+        // The notification can be missing, but questions reach a phone in a pocket only with it.
+        val askForNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+            if (allowed) link.onNotificationsAllowed()
+        }
+        SectionCard(footer = stringResource(R.string.computer_link_background_footer)) {
+            ToggleRow(
+                stringResource(R.string.computer_link_background), state.runsInBackground, icon = Icons.Outlined.PhonelinkRing,
+                switchModifier = Modifier.testTag("settings.computerLink.background"),
+                onChange = { runs ->
+                    link.setRunsInBackground(runs)
+                    if (runs && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        askForNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                }
+            )
+        }
+        SectionCard(footer = stringResource(R.string.computer_link_later_footer)) {
+            ToggleRow(
+                stringResource(R.string.computer_link_later), state.savesForLater, icon = Icons.Outlined.MoveToInbox,
+                switchModifier = Modifier.testTag("settings.computerLink.later"), onChange = link::setSavesForLater
+            )
         }
     }
     SectionCard {

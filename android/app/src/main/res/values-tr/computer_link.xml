@@ -9,9 +9,15 @@
     <string name="computer_link_failed">Başlatılamadı. Kapatıp yeniden aç.</string>
     <string name="computer_link_no_wifi">Bilgisayarının kullandığı Wi-Fi ağına bağlan.</string>
     <string name="computer_link_tailscale">Tailscale’i de Kullan</string>
-    <string name="computer_link_tailscale_footer">Tailscale bu telefonda ve bilgisayarında açıkken, farklı ağlarda olsalar bile kendiliğinden bağlanırlar. Fud AI yine de ekranda açık kalmalı.</string>
+    <string name="computer_link_tailscale_footer">Tailscale bu telefonda ve bilgisayarında açıkken, farklı ağlarda olsalar bile kendiliğinden bağlanırlar.</string>
     <string name="computer_link_tailscale_address">Bu telefonun Tailscale adresi: %1$s</string>
     <string name="computer_link_tailscale_off">Bu telefonda Tailscale’i aç.</string>
+    <string name="computer_link_background">Arka Planda Çalış</string>
+    <string name="computer_link_background_footer">Bilgisayarın, Fud AI kapalıyken de onu kullanabilir. Android bu sırada sürekli bir bildirim gösterir ve biraz pil harcanır. Fud AI’ın onayına ihtiyacı olursa bildirim alırsın.</string>
+    <string name="computer_link_running">Bilgisayarın Fud AI’ı kullanabilir</string>
+    <string name="computer_link_turn_off">Kapat</string>
+    <string name="computer_link_later">Sonrası İçin Sakla</string>
+    <string name="computer_link_later_footer">Bilgisayarın bu telefona ulaşamadığında kaydettiklerini saklar ve Fud AI yeniden açılınca ekler. O sırada yapay zekâ uygulaması bilgisayarında çalışıyor olmalı.</string>
     <string name="computer_link_ready">Bu sayfayı açık tut ve bilgisayarındaki yapay zekâya şunu söyle: “Telefonumdaki Fud AI’a bağlan.”</string>
     <string name="computer_link_address">Bu telefonu bulamazsa ona şu adresi ver: %1$s</string>
     <string name="computer_link_connected">Şu an bağlı</string>
@@ -22,6 +28,7 @@
     <string name="computer_link_code">Bilgisayarında şu kod görünmeli:</string>
     <string name="computer_link_code_footer">Fud AI’daki her şeyi okuyup değiştirebilecek. Kod farklıysa izin verme.</string>
     <string name="computer_link_ask_change">%1$s bir değişiklik yapmak istiyor</string>
+    <string name="computer_link_open_to_answer">Yanıtlamak için Fud AI’ı aç.</string>
     <string name="computer_link_allow">İzin Ver</string>
     <string name="computer_link_dont_allow">İzin Verme</string>
     <string name="computer_link_delete">Sil: %1$s · %2$s</string>

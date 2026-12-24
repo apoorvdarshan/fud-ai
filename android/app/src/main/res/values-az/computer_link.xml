@@ -9,9 +9,15 @@
     <string name="computer_link_failed">Başlatmaq alınmadı. Söndürüb yenidən yandırın.</string>
     <string name="computer_link_no_wifi">Kompüterinizin istifadə etdiyi Wi-Fi şəbəkəsinə qoşulun.</string>
     <string name="computer_link_tailscale">Tailscale-dən də istifadə et</string>
-    <string name="computer_link_tailscale_footer">Bu telefonda və kompüterinizdə Tailscale açıq olanda onlar müxtəlif şəbəkələrdə olsalar belə, avtomatik qoşulur. Fud AI yenə də ekranda açıq qalmalıdır.</string>
+    <string name="computer_link_tailscale_footer">Bu telefonda və kompüterinizdə Tailscale açıq olanda onlar müxtəlif şəbəkələrdə olsalar belə, avtomatik qoşulur.</string>
     <string name="computer_link_tailscale_address">Bu telefonun Tailscale ünvanı: %1$s</string>
     <string name="computer_link_tailscale_off">Bu telefonda Tailscale-i açın.</string>
+    <string name="computer_link_background">Arxa fonda işlə</string>
+    <string name="computer_link_background_footer">Fud AI bağlı olanda da kompüteriniz ondan istifadə edə bilər. Android bu müddətdə daim bildiriş göstərir və bu, bir az batareya işlədir. Fud AI-a razılığınız lazım olsa, bildiriş alacaqsınız.</string>
+    <string name="computer_link_running">Kompüteriniz Fud AI-dan istifadə edə bilər</string>
+    <string name="computer_link_turn_off">Söndür</string>
+    <string name="computer_link_later">Sonra əlavə etmək üçün saxla</string>
+    <string name="computer_link_later_footer">Kompüteriniz bu telefona çata bilməyəndə qeyd etdiklərinizi saxlayır və Fud AI yenidən açılanda əlavə edir. Həmin vaxt süni intellekt tətbiqi kompüterinizdə işləməlidir.</string>
     <string name="computer_link_ready">Bu səhifəni açıq saxlayın və kompüterinizdəki süni intellektə deyin: “Telefonumdakı Fud AI-a qoşul.”</string>
     <string name="computer_link_address">Bu telefonu tapa bilməsə, ona bu ünvanı verin: %1$s</string>
     <string name="computer_link_connected">İndi qoşulub</string>
@@ -22,6 +28,7 @@
     <string name="computer_link_code">Kompüterinizdə bu kod görünməlidir:</string>
     <string name="computer_link_code_footer">O, Fud AI-da hər şeyi oxuya və dəyişə biləcək. Kod fərqlidirsə, icazə verməyin.</string>
     <string name="computer_link_ask_change">%1$s dəyişiklik etmək istəyir</string>
+    <string name="computer_link_open_to_answer">Cavab vermək üçün Fud AI-ı açın.</string>
     <string name="computer_link_allow">İcazə Ver</string>
     <string name="computer_link_dont_allow">İcazə Vermə</string>
     <string name="computer_link_delete">Sil: %1$s · %2$s</string>

@@ -4,18 +4,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { configFolder, PhoneLink, writePrivately } from "./lib/phone.mjs";
+import { configFolder, writePrivately } from "./lib/files.mjs";
+import { PhoneLink } from "./lib/phone.mjs";
 
 const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const GUIDE = "https://www.fud-ai.app/guides/connect-computer";
-const OPEN_APP = "Ask the user to open Fud AI on their phone and keep it on screen, with Settings → Connect to Computer turned on. The phone has to be on the same Wi-Fi as this computer, or Tailscale has to be on for both, with Also Use Tailscale turned on on that page. Then try again.";
+const OPEN_APP = "Ask the user to open Fud AI on their phone and keep it on screen, with Settings → Connect to Computer turned on. The phone has to be on the same Wi-Fi as this computer, or Tailscale has to be on for both, with Also Use Tailscale turned on on that page. Then try again. On Android, Work in the Background on that page keeps it working while Fud AI is closed. On both, Save for Later there makes this computer keep what is logged while the phone is away.";
 
 const INSTRUCTIONS = `These tools use the real Fud AI calorie tracker on the user's phone: their diary, goals, weight, water, fasts, workouts and settings.
-Fud AI has to be open on the phone's screen. If no phone is connected yet, call connect_phone.
+Fud AI has to be open on the phone's screen, unless Work in the Background is on (Android only). If no phone is connected yet, call connect_phone.
 Work out calories and nutrients yourself, for the portion eaten, and log them with log_meal. Say what you assumed. Read the diary before answering questions about it.
 Deletes and changes to settings, goals or the profile ask the user on the phone, so tell them to look at it.
-Say something is saved only after the tool says ok.`;
+Say something is saved only after the tool says ok. When it says saved_for_later, it isn't in the diary yet: say it will be added when Fud AI is next open on the phone. Don't log it again.`;
 
 const OWN_TOOLS = [
   {
@@ -35,6 +36,12 @@ const OWN_TOOLS = [
     description: "The phones this computer is connected to, and which one is in use. Give use to switch to another phone, or forget to remove one from this computer.",
     inputSchema: { type: "object", properties: { use: { type: "string", description: "Name of the phone to use" }, forget: { type: "string", description: "Name of the phone to remove" } } },
     annotations: { title: "Phones", openWorldHint: false },
+  },
+  {
+    name: "saved_for_later",
+    description: "What was logged while Fud AI wasn't open on the phone and still waits on this computer. It is added by itself when Fud AI is open again. Give remove to drop something before that.",
+    inputSchema: { type: "object", properties: { remove: { type: "string", description: "The id of one of them, or all" } } },
+    annotations: { title: "Saved for later", openWorldHint: false },
   },
 ];
 
@@ -97,7 +104,7 @@ async function connectPhone({ address }) {
 
 async function finishConnecting() {
   const { phone } = await link.finishPairing();
-  return `Connected to Fud AI on ${phone}. The user can leave the Connect to Computer page, but Fud AI has to stay open on screen while you use it.`;
+  return `Connected to Fud AI on ${phone}. The user can leave the Connect to Computer page, but Fud AI has to stay open on screen while you use it, unless Work in the Background is on (Android only).`;
 }
 
 async function phones({ use, forget }) {
@@ -108,7 +115,9 @@ async function phones({ use, forget }) {
   };
   if (forget) {
     link.disconnect();
-    link.book.remove(named(forget).id);
+    const { id } = named(forget);
+    link.book.remove(id);
+    link.later.all(id).forEach((item) => link.later.remove(item));
   }
   if (use) {
     link.disconnect();
@@ -120,17 +129,39 @@ async function phones({ use, forget }) {
   try {
     return `Using ${(await link.connect()).phone}. Connected phones: ${list}.`;
   } catch (error) {
-    return `Connected phones: ${list}. None can be reached now. ${explain(error)}`;
+    return `Connected phones: ${list}. ${known[0].phone} is the one in use, and it can't be reached now. ${explain(error)}`;
   }
 }
 
-const OWN = { connect_phone: connectPhone, finish_connecting: finishConnecting, phones };
+async function savedForLater({ remove }) {
+  if (remove) {
+    const chosen = link.later.all().filter(({ key }) => remove === "all" || key === remove);
+    if (!chosen.length) throw new Error("nothing here has that id");
+    chosen.forEach((item) => link.later.remove(item));
+  }
+  const phones = new Map(link.book.all().map(({ id, phone }) => [id, phone]));
+  return JSON.stringify(link.later.all().map((item) => ({
+    id: item.key, tool: item.name, arguments: item.arguments, phone: phones.get(item.phone), saved_at: new Date(item.savedAt).toString(),
+    ...(item.problem && { not_added: item.problem }),
+  })));
+}
+
+/** Told once: things the phone turned down when it was open again. */
+function problems() {
+  const failed = link.later.all().filter(({ problem }) => problem);
+  failed.forEach((item) => link.later.remove(item));
+  if (!failed.length) return [];
+  const list = failed.map(({ name, arguments: args, problem }) => `${name} ${JSON.stringify(args)}: ${problem}`).join("\n");
+  return [{ type: "text", text: `Tell the user: this was saved for later, but Fud AI couldn't add it.\n${list}` }];
+}
+
+const OWN = { connect_phone: connectPhone, finish_connecting: finishConnecting, phones, saved_for_later: savedForLater };
 
 async function callTool(name, args) {
   try {
     if (Object.hasOwn(OWN, name)) return { content: [{ type: "text", text: await OWN[name](args) }] };
-    const result = await link.call(name, args);
-    return { content: [{ type: "text", text: JSON.stringify(result) }], ...(result.ok === false && { isError: true }) };
+    const result = await link.call(name, args, phoneTools.find((tool) => tool.name === name)?.inputSchema?.properties);
+    return { content: [{ type: "text", text: JSON.stringify(result) }, ...problems()], ...(result.ok === false && { isError: true }) };
   } catch (error) {
     return { content: [{ type: "text", text: explain(error) }], isError: true };
   }
@@ -156,6 +187,7 @@ async function answer({ method, params }) {
 
 function serve() {
   isServing = true;
+  link.watch();
   const lines = createInterface({ input: process.stdin });
   lines.on("line", async (line) => {
     let message;

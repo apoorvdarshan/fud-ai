@@ -9,9 +9,15 @@
     <string name="computer_link_failed">无法启动。请关闭后重新打开。</string>
     <string name="computer_link_no_wifi">请连接电脑所用的 Wi-Fi。</string>
     <string name="computer_link_tailscale">同时使用 Tailscale</string>
-    <string name="computer_link_tailscale_footer">当这部手机和您的电脑都开启 Tailscale 时，即使在不同网络下也会自动连接。Fud AI 仍需在屏幕上打开。</string>
+    <string name="computer_link_tailscale_footer">当这部手机和您的电脑都开启 Tailscale 时，即使在不同网络下也会自动连接。</string>
     <string name="computer_link_tailscale_address">这部手机的 Tailscale 地址：%1$s</string>
     <string name="computer_link_tailscale_off">请在这部手机上开启 Tailscale。</string>
+    <string name="computer_link_background">在后台运行</string>
+    <string name="computer_link_background_footer">Fud AI 关闭时，电脑也能使用它。Android 会一直显示一条通知，并消耗少量电量。如果 Fud AI 需要你同意，你会收到通知。</string>
+    <string name="computer_link_running">电脑可以使用 Fud AI</string>
+    <string name="computer_link_turn_off">关闭</string>
+    <string name="computer_link_later">稍后添加</string>
+    <string name="computer_link_later_footer">当电脑无法连接这部手机时，它会保存你记录的内容，并在 Fud AI 再次打开后添加。届时 AI 应用必须在电脑上运行。</string>
     <string name="computer_link_ready">保持此页面打开，并对电脑上的 AI 说：“连接我手机上的 Fud AI。”</string>
     <string name="computer_link_address">如果找不到这部手机，请提供此地址：%1$s</string>
     <string name="computer_link_connected">当前已连接</string>
@@ -22,6 +28,7 @@
     <string name="computer_link_code">电脑上应显示此代码：</string>
     <string name="computer_link_code_footer">它将能够读取和更改 Fud AI 中的所有内容。如果代码不同，请不要允许。</string>
     <string name="computer_link_ask_change">“%1$s”想要进行更改</string>
+    <string name="computer_link_open_to_answer">打开 Fud AI 进行回答。</string>
     <string name="computer_link_allow">允许</string>
     <string name="computer_link_dont_allow">不允许</string>
     <string name="computer_link_delete">删除 %1$s · %2$s</string>

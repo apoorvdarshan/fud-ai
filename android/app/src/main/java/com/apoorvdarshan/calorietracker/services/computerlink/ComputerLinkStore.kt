@@ -31,7 +31,11 @@ internal class ComputerLinkStore(private val keyStore: () -> KeyStore) {
         /** Deletes and changes to settings wait for a tap on the phone. */
         val asksFirst: Boolean = true,
         val usesTailscale: Boolean = false,
-        val computers: List<LinkedComputer> = emptyList()
+        val savesForLater: Boolean = false,
+        val runsInBackground: Boolean = false,
+        val computers: List<LinkedComputer> = emptyList(),
+        /** Keys of what computers saved last, so sending one again saves nothing twice. */
+        val savedCalls: List<String> = emptyList()
     )
 
     fun load(): Saved = keyStore().load(KEY)

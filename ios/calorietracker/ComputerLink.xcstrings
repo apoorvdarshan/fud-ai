@@ -2241,6 +2241,118 @@
         }
       }
     },
+    "Save for Later": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحفظ لوقت لاحق"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonra əlavə etmək üçün saxla"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložit na později"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für später speichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar para más tarde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder pour plus tard"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाद के लिए सहेजें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva per dopo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あとで追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중에 추가"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaren voor later"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zachowaj na później"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar para depois"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrează pentru mai târziu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить на потом"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonrası İçin Sakla"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберегти на потім"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稍后添加"
+          }
+        }
+      }
+    },
     "Set Up Your Computer": {
       "localizations": {
         "ar": {
@@ -2797,6 +2909,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "当这部手机和您的电脑都开启 Tailscale 时，即使在不同网络下也会自动连接。Fud AI 仍需在屏幕上打开。"
+          }
+        }
+      }
+    },
+    "When your computer can't reach this phone, it keeps what you log and adds it once Fud AI is open again. The AI app has to be running on your computer then.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عندما لا يستطيع الكمبيوتر الوصول إلى هذا الهاتف، يحتفظ بما تسجّله ويضيفه عند فتح Fud AI من جديد. ويجب أن يكون تطبيق الذكاء الاصطناعي قيد التشغيل على الكمبيوتر حينها."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kompüteriniz bu telefona çata bilməyəndə qeyd etdiklərinizi saxlayır və Fud AI yenidən açılanda əlavə edir. Həmin vaxt süni intellekt tətbiqi kompüterinizdə işləməlidir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Když se počítač k tomuto telefonu nedostane, uchová, co zapíšete, a přidá to, jakmile Fud AI znovu otevřete. Aplikace s AI musí v tu chvíli na počítači běžet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn dein Computer dieses Telefon nicht erreicht, merkt er sich, was du einträgst, und fügt es hinzu, sobald Fud AI wieder geöffnet ist. Die KI-App muss dann auf deinem Computer laufen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando tu ordenador no puede acceder a este teléfono, guarda lo que registras y lo añade cuando Fud AI vuelve a estar abierto. La app de IA debe estar en marcha en tu ordenador en ese momento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand votre ordinateur ne peut pas joindre ce téléphone, il garde ce que vous enregistrez et l’ajoute dès que Fud AI est de nouveau ouvert. L’app d’IA doit alors être lancée sur votre ordinateur."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब आपका कंप्यूटर इस फ़ोन तक नहीं पहुँच पाता, तो वह आपका लॉग किया हुआ अपने पास रखता है और Fud AI दोबारा खुलने पर जोड़ देता है। उस समय आपके कंप्यूटर पर AI ऐप चल रहा होना चाहिए।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando il tuo computer non riesce a raggiungere questo telefono, conserva ciò che registri e lo aggiunge appena Fud AI è di nuovo aperta. In quel momento l’app di IA deve essere in esecuzione sul tuo computer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンピュータがこのスマートフォンに接続できないとき、記録した内容をコンピュータが預かり、Fud AIを次に開いたときに追加します。そのときコンピュータでAIアプリが起動している必要があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "컴퓨터가 이 휴대폰에 연결할 수 없으면 기록한 내용을 보관했다가 Fud AI가 다시 열리면 추가합니다. 그때 컴퓨터에서 AI 앱이 실행 중이어야 합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je computer deze telefoon niet kan bereiken, bewaart hij wat je logt en voegt hij het toe zodra Fud AI weer open is. De AI-app moet dan op je computer draaien."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy komputer nie może połączyć się z tym telefonem, zachowuje to, co zapisujesz, i dodaje to, gdy Fud AI znów będzie otwarta. Aplikacja AI musi wtedy działać na komputerze."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando seu computador não consegue acessar este celular, ele guarda o que você registra e adiciona assim que o Fud AI for aberto de novo. O app de IA precisa estar em execução no computador nesse momento."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Când computerul nu poate ajunge la acest telefon, păstrează ce înregistrezi și adaugă totul când Fud AI este deschis din nou. Aplicația AI trebuie să ruleze atunci pe computer."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если компьютер не может связаться с этим телефоном, он хранит ваши записи и добавляет их, когда Fud AI снова открыт. Приложение с ИИ в это время должно работать на компьютере."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarın bu telefona ulaşamadığında kaydettiklerini saklar ve Fud AI yeniden açılınca ekler. O sırada yapay zekâ uygulaması bilgisayarında çalışıyor olmalı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо комп’ютер не може зв’язатися з цим телефоном, він зберігає ваші записи й додає їх, коли Fud AI знову відкрито. Застосунок зі ШІ в цей час має працювати на комп’ютері."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当电脑无法连接这部手机时，它会保存你记录的内容，并在 Fud AI 再次打开后添加。届时 AI 应用必须在电脑上运行。"
           }
         }
       }

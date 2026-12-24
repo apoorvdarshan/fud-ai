@@ -9,9 +9,15 @@
     <string name="computer_link_failed">यह शुरू नहीं हो सका। इसे बंद करके फिर चालू करें।</string>
     <string name="computer_link_no_wifi">उसी वाई-फ़ाई से जुड़ें जिसे आपका कंप्यूटर इस्तेमाल करता है।</string>
     <string name="computer_link_tailscale">Tailscale भी इस्तेमाल करें</string>
-    <string name="computer_link_tailscale_footer">जब इस फ़ोन और आपके कंप्यूटर दोनों पर Tailscale चालू हो, तो वे अलग-अलग नेटवर्क पर भी अपने आप कनेक्ट हो जाते हैं। Fud AI फिर भी स्क्रीन पर खुला होना चाहिए।</string>
+    <string name="computer_link_tailscale_footer">जब इस फ़ोन और आपके कंप्यूटर दोनों पर Tailscale चालू हो, तो वे अलग-अलग नेटवर्क पर भी अपने आप कनेक्ट हो जाते हैं।</string>
     <string name="computer_link_tailscale_address">इस फ़ोन का Tailscale पता: %1$s</string>
     <string name="computer_link_tailscale_off">इस फ़ोन पर Tailscale चालू करें।</string>
+    <string name="computer_link_background">बैकग्राउंड में काम करें</string>
+    <string name="computer_link_background_footer">Fud AI बंद होने पर भी आपका कंप्यूटर इसे इस्तेमाल कर सकता है। Android पूरे समय एक सूचना दिखाता है और इसमें थोड़ी बैटरी खर्च होती है। Fud AI को आपकी अनुमति चाहिए हो, तो आपको सूचना मिलेगी।</string>
+    <string name="computer_link_running">आपका कंप्यूटर Fud AI इस्तेमाल कर सकता है</string>
+    <string name="computer_link_turn_off">बंद करें</string>
+    <string name="computer_link_later">बाद के लिए सहेजें</string>
+    <string name="computer_link_later_footer">जब आपका कंप्यूटर इस फ़ोन तक नहीं पहुँच पाता, तो वह आपका लॉग किया हुआ अपने पास रखता है और Fud AI दोबारा खुलने पर जोड़ देता है। उस समय आपके कंप्यूटर पर AI ऐप चल रहा होना चाहिए।</string>
     <string name="computer_link_ready">यह पेज खुला रखें और अपने कंप्यूटर के AI से कहें: “मेरे फ़ोन पर Fud AI से कनेक्ट करो।”</string>
     <string name="computer_link_address">अगर उसे यह फ़ोन न मिले, तो उसे यह पता दें: %1$s</string>
     <string name="computer_link_connected">अभी कनेक्ट है</string>
@@ -22,6 +28,7 @@
     <string name="computer_link_code">आपके कंप्यूटर पर यह कोड दिखना चाहिए:</string>
     <string name="computer_link_code_footer">वह Fud AI में सब कुछ पढ़ और बदल सकेगा। अगर कोड अलग है, तो अनुमति न दें।</string>
     <string name="computer_link_ask_change">%1$s एक बदलाव करना चाहता है</string>
+    <string name="computer_link_open_to_answer">जवाब देने के लिए Fud AI खोलें।</string>
     <string name="computer_link_allow">अनुमति दें</string>
     <string name="computer_link_dont_allow">अनुमति न दें</string>
     <string name="computer_link_delete">%1$s · %2$s हटाएं</string>

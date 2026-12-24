@@ -13,6 +13,8 @@ enum ComputerLinkStore {
     static let enabledKey = "computerLinkEnabled"
     static let asksFirstKey = "computerLinkAsksFirst"
     static let tailscaleKey = "computerLinkTailscale"
+    static let laterKey = "computerLinkLater"
+    static let savedCallsKey = "computerLinkSavedCalls"
     private static let keychainKey = "computerLink.computers"
 
     static func load() -> [LinkedComputer] {

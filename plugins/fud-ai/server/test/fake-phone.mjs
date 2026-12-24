@@ -4,7 +4,14 @@ import { createServer } from "node:net";
 import { b64, bytes, commitment, directionKeys, newKey, pairingCode, Wire } from "../lib/secure.mjs";
 
 export async function fakePhone({ tools = [], onCall = () => ({ ok: true }), approve = () => true, name = "Test phone" } = {}) {
-  const phone = { pairing: true, computers: new Map(), codes: [], names: [], open: new Set() };
+  const phone = { pairing: true, computers: new Map(), codes: [], names: [], open: new Set(), saved: new Set(), later: false };
+  /** Like the apps, a call with a key that was saved before isn't saved twice. */
+  const run = async (params) => {
+    if (phone.saved.has(params.key)) return { ok: true, already_saved: true };
+    const result = await onCall(params);
+    if (params.key && result.ok) phone.saved.add(params.key);
+    return result;
+  };
   const server = createServer(async (socket) => {
     const wire = new Wire(socket);
     phone.open.add(wire);
@@ -38,7 +45,7 @@ export async function fakePhone({ tools = [], onCall = () => ({ ok: true }), app
       wire.secure(toComputer, fromComputer);
       for (;;) {
         const { id, method, params } = await wire.receive();
-        const result = method === "hello" ? { app: "0", platform: "test", phone: name, tools, tailscale: phone.tailscale } : method === "call" ? await onCall(params) : {};
+        const result = method === "hello" ? { app: "0", platform: "test", phone: name, tools, tailscale: phone.tailscale, later: phone.later } : method === "call" ? await run(params) : {};
         wire.send({ id, result });
       }
     } catch { wire.close(); }
@@ -47,5 +54,8 @@ export async function fakePhone({ tools = [], onCall = () => ({ ok: true }), app
   phone.address = `127.0.0.1:${server.address().port}`;
   phone.drop = () => { for (const wire of phone.open) wire.close(); };
   phone.close = () => { phone.drop(); server.close(); };
+  /** Locked, and opened again. */
+  phone.lock = () => new Promise((resolve) => { server.close(resolve); phone.drop(); });
+  phone.unlock = () => new Promise((resolve) => server.listen(Number(phone.address.split(":")[1]), "127.0.0.1", resolve));
   return phone;
 }

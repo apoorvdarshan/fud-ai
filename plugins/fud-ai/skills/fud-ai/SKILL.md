@@ -6,7 +6,7 @@ license: MIT
 
 # Use Fud AI on the user's phone
 
-The Fud AI tools work in the real app on the user's phone, over their own Wi-Fi or Tailscale. Fud AI has to be open on the phone's screen.
+The Fud AI tools work in the real app on the user's phone, over their own Wi-Fi or Tailscale. Fud AI has to be open on the phone's screen. On Android it also works while the app is closed, if they turned on Work in the Background.
 
 ## First time
 
@@ -32,6 +32,7 @@ To correct something, find it with `get_food_entries` and use `update_food_entry
 - Read before you answer: use the `get_` tools for questions about their diary, weight, workouts or goals. Don't guess.
 - For workouts, find exercises with `search_exercise_library` and pass their `catalog_id` to `log_workout`.
 - For water, weight, body fat, tape measurements, fasts and workouts, `list_entries` gives the IDs that `delete_entry` needs.
-- Deletes and changes to settings, goals or the profile show a question on the phone. Tell the user to look at it. If they decline, stop there.
+- Deletes and changes to settings, goals or the profile show a question on the phone, or a notification while Fud AI is closed. Tell the user to look at it. If they decline, stop there.
 - Say something is saved only after the tool says `ok`.
+- `saved_for_later` in an answer means Fud AI wasn't open, and this computer keeps the entry until it is. Say so, and don't log it again. The `saved_for_later` tool lists what still waits and can drop it. To correct an entry that waits, drop it and log it again.
 - Your numbers are estimates. Don't give medical advice.

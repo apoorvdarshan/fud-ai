@@ -9,9 +9,15 @@
     <string name="computer_link_failed">開始できませんでした。オフにしてから、もう一度オンにしてください。</string>
     <string name="computer_link_no_wifi">コンピュータと同じWi-Fiに接続してください。</string>
     <string name="computer_link_tailscale">Tailscaleも使う</string>
-    <string name="computer_link_tailscale_footer">このスマートフォンとコンピュータの両方でTailscaleがオンのとき、別々のネットワークでも自動的に接続します。Fud AIは画面に表示しておく必要があります。</string>
+    <string name="computer_link_tailscale_footer">このスマートフォンとコンピュータの両方でTailscaleがオンのとき、別々のネットワークでも自動的に接続します。</string>
     <string name="computer_link_tailscale_address">このスマートフォンのTailscaleアドレス：%1$s</string>
     <string name="computer_link_tailscale_off">このスマートフォンでTailscaleをオンにしてください。</string>
+    <string name="computer_link_background">バックグラウンドで動作</string>
+    <string name="computer_link_background_footer">Fud AIを閉じていても、コンピュータから使えます。その間Androidは通知を表示し続け、バッテリーを少し消費します。Fud AIに許可が必要なときは通知が届きます。</string>
+    <string name="computer_link_running">コンピュータからFud AIを使えます</string>
+    <string name="computer_link_turn_off">オフにする</string>
+    <string name="computer_link_later">あとで追加</string>
+    <string name="computer_link_later_footer">コンピュータがこのスマートフォンに接続できないとき、記録した内容をコンピュータが預かり、Fud AIを次に開いたときに追加します。そのときコンピュータでAIアプリが起動している必要があります。</string>
     <string name="computer_link_ready">このページを開いたまま、コンピュータのAIに「スマートフォンのFud AIに接続して」と伝えてください。</string>
     <string name="computer_link_address">このスマートフォンが見つからない場合は、このアドレスを伝えてください：%1$s</string>
     <string name="computer_link_connected">接続中</string>
@@ -22,6 +28,7 @@
     <string name="computer_link_code">コンピュータに次のコードが表示されるはずです：</string>
     <string name="computer_link_code_footer">Fud AIのすべての内容を読み取り、変更できるようになります。コードが違う場合は許可しないでください。</string>
     <string name="computer_link_ask_change">%1$sが変更を求めています</string>
+    <string name="computer_link_open_to_answer">Fud AIを開いて回答してください。</string>
     <string name="computer_link_allow">許可</string>
     <string name="computer_link_dont_allow">許可しない</string>
     <string name="computer_link_delete">%1$s · %2$sを削除</string>

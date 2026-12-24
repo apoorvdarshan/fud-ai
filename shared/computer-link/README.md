@@ -6,7 +6,8 @@ phone over the local network, or over the person's own Tailscale network. Nothin
 Fud AI server.
 
 - Off until the person turns on **Settings → Connect to Computer**.
-- The phone answers only while Fud AI is open on screen.
+- The phone answers only while Fud AI is open on screen. On Android, **Work in the Background** changes
+  that. It is off at first.
 - A computer has to be approved once on the phone.
 - Deletes, settings and profile changes ask on the phone first, unless the person turned that off.
 
@@ -38,6 +39,28 @@ is on:
 
 The phone always turns away connections to its address on the mobile network. Approval, codes and
 encryption are the same as on Wi-Fi.
+
+### Work in the Background (Android)
+
+A `connectedDevice` foreground service with a permanent notification keeps the app running and
+listening. It starts again after the phone restarts. Everything works the same, except:
+
+- A new computer can still be approved only on the open Connect to Computer page.
+- A question shows a notification, which opens the app. Only a tap in the app answers it.
+- `open_screen`, `set_diary_date` and `open_food_entry` answer `unsupported` while the app isn't on
+  screen.
+
+iOS has nothing like it.
+
+### Save for Later
+
+Off at first, on the same page, and kept by the computer. `hello` tells it with `later`. While it is
+on and the phone can't be reached, the computer keeps `log_…` calls as files in its own folder, with
+the day and time they were made. It looks for the phone every 5 seconds while the AI app runs, and
+sends them in order before anything else. Reads, corrections, deletes and settings never wait.
+
+Every `log_…` call has a `key`. The phone remembers the last 300 it saved and answers
+`already_saved` to one of them, so nothing is logged twice when an answer got lost.
 
 ## Messages
 
@@ -93,11 +116,11 @@ mean a leaked secret can't open older recordings.
 
 `{"id":1,"method":"hello"}` → `{"id":1,"result":{"app":"9.3.0","platform":"ios","phone":"iPhone","tools":[…]}}`.
 `tailscale` (`"100.100.1.2:47820"`) is there only while Also Use Tailscale and Tailscale are on.
-`tools` are MCP tools (`name`, `description`, `inputSchema`, `annotations`).
+`later` is whether Save for Later is on. `tools` are MCP tools (`name`, `description`, `inputSchema`, `annotations`).
 
 `{"id":2,"method":"call","params":{"name":"log_water","arguments":{…}}}` → `{"id":2,"result":{…}}`.
 Results follow the voice assistant's convention: `{"ok":true,…}` or
-`{"ok":false,"error":code,"message":text}`. `declined` means the person said no on the phone,
+`{"ok":false,"error":code,"message":text}`. `params.key` is explained under Save for Later. `declined` means the person said no on the phone,
 `timeout` that they didn't answer within 45 seconds.
 
 `{"id":3,"method":"ping"}` → `{"id":3,"result":{}}`.

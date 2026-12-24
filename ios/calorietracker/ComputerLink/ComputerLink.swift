@@ -5,7 +5,8 @@ import Observation
 import UIKit
 
 /// Settings → Connect to Computer: lets the AI on a computer the person approved use the app over
-/// the local network or the person's Tailscale network, while Fud AI is on screen. Off until it is turned on, and nothing listens
+/// the local network or the person's Tailscale network, while Fud AI is on screen. Off until it is
+/// turned on, and nothing listens
 /// while it is off. shared/computer-link/README.md describes the messages.
 @MainActor
 @Observable
@@ -25,6 +26,7 @@ final class ComputerLink {
     static let serviceType = "_fudai._tcp"
     static let preferredPort: NWEndpoint.Port = 47820
     private static let maximumConnections = 8
+    private static let keptCalls = 300
     private static let handshakeTime: Duration = .seconds(10)
 
     private(set) var status = Status.off
@@ -58,6 +60,9 @@ final class ComputerLink {
     /// Computers in the person's Tailscale network can connect too.
     var usesTailscale: Bool { defaults.bool(forKey: ComputerLinkStore.tailscaleKey) }
 
+    /// A computer keeps what it logs while the phone is away, and sends it later.
+    var savesForLater: Bool { defaults.bool(forKey: ComputerLinkStore.laterKey) }
+
     func setEnabled(_ enabled: Bool) {
         defaults.set(enabled, forKey: ComputerLinkStore.enabledKey)
         keepAwake()
@@ -69,6 +74,12 @@ final class ComputerLink {
         // The listener is made for one or the other.
         stop()
         update()
+    }
+
+    func setSavesForLater(_ saves: Bool) {
+        defaults.set(saves, forKey: ComputerLinkStore.laterKey)
+        // Connected computers come straight back, and `hello` tells them.
+        for entry in wires.values where entry.computerID != nil { entry.wire.close() }
     }
 
     func setPage(_ id: UUID, isOpen: Bool) {
@@ -96,8 +107,9 @@ final class ComputerLink {
     func reset() {
         computers = []
         ComputerLinkStore.save([])
-        defaults.removeObject(forKey: ComputerLinkStore.asksFirstKey)
-        defaults.removeObject(forKey: ComputerLinkStore.tailscaleKey)
+        for key in [ComputerLinkStore.asksFirstKey, ComputerLinkStore.tailscaleKey, ComputerLinkStore.laterKey, ComputerLinkStore.savedCallsKey] {
+            defaults.removeObject(forKey: key)
+        }
         setEnabled(false)
     }
 
@@ -277,7 +289,7 @@ final class ComputerLink {
         case "hello":
             var hello: [String: Any] = [
                 "app": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
-                "platform": "ios", "phone": Self.phoneName,
+                "platform": "ios", "phone": Self.phoneName, "later": savesForLater,
                 "tools": currentActions()?.availableTools.map(\.mcp) ?? [],
             ]
             if usesTailscale, case .ready(let port) = status, let address = ComputerLinkAddress.tailscale {
@@ -293,11 +305,15 @@ final class ComputerLink {
                 guard isEnabled, computers.contains(where: { $0.id == computer.id }), let actions = currentActions() else {
                     return VoiceAssistantToolExecutor.failure(.cancelled, "Connect to Computer was turned off.")
                 }
-                return await actions.run(
+                let key = params["key"] as? String
+                if let key, isSaved(key) { return ["ok": true, "already_saved": true] }
+                let result = await actions.run(
                     params["name"] as? String ?? "", params["arguments"] as? [String: Any] ?? [:]
                 ) { [prompt, asksFirst] text, isDelete in
                     asksFirst ? await prompt.askToChange(computer: computer.name, change: text, isDelete: isDelete) : .allowed
                 }
+                if let key, result["ok"] as? Bool == true { markSaved(key) }
+                return result
             }
             lastCall = task
             let result = await task.value
@@ -306,6 +322,16 @@ final class ComputerLink {
         default:
             return [:]
         }
+    }
+
+    /// A computer that didn't hear back sends the same thing again, with the same key.
+    private func isSaved(_ key: String) -> Bool {
+        defaults.stringArray(forKey: ComputerLinkStore.savedCallsKey)?.contains(key) == true
+    }
+
+    private func markSaved(_ key: String) {
+        let keys = (defaults.stringArray(forKey: ComputerLinkStore.savedCallsKey) ?? []) + [String(key.prefix(64))]
+        defaults.set(Array(keys.suffix(Self.keptCalls)), forKey: ComputerLinkStore.savedCallsKey)
     }
 
     private func currentActions() -> ComputerLinkActions? {

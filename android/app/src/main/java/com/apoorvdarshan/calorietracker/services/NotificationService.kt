@@ -631,13 +631,15 @@ class FastingGoalReceiver : BroadcastReceiver() {
 }
 
 /**
- * Restores an active fast's one-shot goal alarm after reboot or app replacement.
+ * Restores an active fast's one-shot goal alarm after reboot or app replacement, and
+ * Connect to Computer's Work in the Background.
  */
 class FastingBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         val pendingResult = goAsync()
         val app = context.applicationContext as FudAIApp
+        app.container.computerLink.resume()
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val enabled = app.container.prefs.notificationsEnabled.first() &&

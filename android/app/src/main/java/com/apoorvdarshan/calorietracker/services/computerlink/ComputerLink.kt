@@ -6,6 +6,7 @@ import android.net.NetworkCapabilities
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import com.apoorvdarshan.calorietracker.BuildConfig
@@ -64,8 +65,9 @@ sealed interface ComputerLinkQuestion {
 
 /**
  * Settings → Connect to Computer: lets the AI on a computer the person approved use the app over
- * the local network or the person's Tailscale network, while Fud AI is on screen. Off until it is turned on, and nothing listens
- * while it is off. shared/computer-link/README.md describes the messages.
+ * the local network or the person's Tailscale network, while Fud AI is on screen, or always with
+ * Work in the Background. Off until it is turned on, and nothing listens while it is off.
+ * shared/computer-link/README.md describes the messages.
  *
  * Everything here runs on [scope]'s main thread; only the blocking socket calls leave it.
  */
@@ -84,6 +86,10 @@ class ComputerLink internal constructor(
         val asksFirst: Boolean = true,
         /** Computers in the person's Tailscale network can connect too. */
         val usesTailscale: Boolean = false,
+        /** A computer keeps what it logs while the phone is away, and sends it later. */
+        val savesForLater: Boolean = false,
+        /** Computers can use the app while it isn't on screen, with [ComputerLinkService] running. */
+        val runsInBackground: Boolean = false,
         val computers: List<LinkedComputer> = emptyList(),
         /** The computers connected right now. */
         val connectedIds: Set<String> = emptySet()
@@ -102,6 +108,13 @@ class ComputerLink internal constructor(
 
     private class Connection(val wire: ComputerLinkWire, var computerId: String? = null)
 
+    private var savedCalls = emptyList<String>()
+    /** Keeps the phone from going back to sleep in the middle of an answer. */
+    private val wakeLock by lazy {
+        context.getSystemService(PowerManager::class.java)
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FudAI:ComputerLink").apply { setReferenceCounted(false) }
+    }
+
     private var isLoaded = false
     private var isOnScreen = false
     private var isPairing = false
@@ -113,9 +126,15 @@ class ComputerLink internal constructor(
     /** Calls run one at a time, in the order they came. */
     private val calls = Mutex()
 
-    /** Android may stop the app's network in the background, so nothing listens there. */
+    /** Nothing listens in the background, unless the person turned that on. */
     fun setOnScreen(onScreen: Boolean) {
         isOnScreen = onScreen
+        if (onScreen) ComputerLinkService.hideQuestion(context)
+        resume()
+    }
+
+    /** After a restart of the phone or the app, too. */
+    fun resume() {
         scope.launch {
             load()
             update()
@@ -131,13 +150,29 @@ class ComputerLink internal constructor(
         if (!uses) connections.filter { isFromTailscale(it.wire.localAddress) }.forEach { it.wire.close() }
     }
 
+    fun setSavesForLater(saves: Boolean) {
+        change { it.copy(savesForLater = saves) }
+        // Connected computers come straight back, and `hello` tells them.
+        connections.filter { it.computerId != null }.forEach { it.wire.close() }
+    }
+
+    fun setRunsInBackground(runs: Boolean) = change { it.copy(runsInBackground = runs) }
+
+    /** Android dropped the notification that was shown before the person allowed them. */
+    fun onNotificationsAllowed() {
+        if (_state.value.runsInBackground) ComputerLinkService.start(context, isOnScreen, showAgain = true)
+    }
+
     fun remove(computer: LinkedComputer) {
         change { saved -> saved.copy(computers = saved.computers.filterNot { it.id == computer.id }) }
         connections.filter { it.computerId == computer.id }.forEach { it.wire.close() }
     }
 
     /** Delete All Data emptied the encrypted store; forget what is still in memory. */
-    fun reset() = change { State() }
+    fun reset() {
+        savedCalls = emptyList()
+        change { State() }
+    }
 
     fun answer(answer: ComputerLinkAnswer) {
         this.answer?.complete(answer)
@@ -148,7 +183,13 @@ class ComputerLink internal constructor(
         val saved = withContext(Dispatchers.IO) { store.load() }
         if (isLoaded) return
         isLoaded = true
-        _state.update { it.copy(enabled = saved.enabled, asksFirst = saved.asksFirst, usesTailscale = saved.usesTailscale, computers = saved.computers) }
+        savedCalls = saved.savedCalls
+        _state.update {
+            it.copy(
+                enabled = saved.enabled, asksFirst = saved.asksFirst, usesTailscale = saved.usesTailscale,
+                savesForLater = saved.savesForLater, runsInBackground = saved.runsInBackground, computers = saved.computers
+            )
+        }
     }
 
     private fun change(transform: (State) -> State) {
@@ -162,13 +203,18 @@ class ComputerLink internal constructor(
 
     private suspend fun save() {
         val state = _state.value
-        withContext(Dispatchers.IO) { store.save(ComputerLinkStore.Saved(state.enabled, state.asksFirst, state.usesTailscale, state.computers)) }
+        val saved = ComputerLinkStore.Saved(
+            state.enabled, state.asksFirst, state.usesTailscale, state.savesForLater, state.runsInBackground, state.computers, savedCalls
+        )
+        withContext(Dispatchers.IO) { store.save(saved) }
     }
 
     // MARK: - Listening
 
     private fun update() {
-        val shouldListen = _state.value.enabled && isOnScreen
+        val runsInBackground = _state.value.enabled && _state.value.runsInBackground
+        if (runsInBackground) ComputerLinkService.start(context, isOnScreen) else ComputerLinkService.stop(context)
+        val shouldListen = _state.value.enabled && isOnScreen || runsInBackground
         if (shouldListen && listening == null) listening = scope.launch { listen() }
         if (!shouldListen) stop()
     }
@@ -249,6 +295,7 @@ class ComputerLink internal constructor(
             runCatching { socket.close() }
             return
         }
+        stayAwake(HANDSHAKE_MILLIS)
         val connection = Connection(wire)
         connections += connection
         val tooSlow = scope.launch {
@@ -308,7 +355,7 @@ class ComputerLink internal constructor(
 
     private suspend fun pair(connection: Connection, first: JsonObject, tooSlow: Job) {
         val wire = connection.wire
-        if (!isPageOpen) return wire.refuse("not_pairing")
+        if (!isPageOpen || !isOnScreen) return wire.refuse("not_pairing")
         if (isPairing) return wire.refuse("busy")
         isPairing = true
         try {
@@ -355,20 +402,29 @@ class ComputerLink internal constructor(
             put("app", BuildConfig.VERSION_NAME)
             put("platform", "android")
             put("phone", phoneName())
+            put("later", _state.value.savesForLater)
             put("tools", JsonArray(currentActions().availableTools().map { it.mcp }))
             if (_state.value.usesTailscale) tailscaleAddress()?.let { put("tailscale", "$it:${_state.value.port}") }
         }
         "call" -> {
             val params = request["params"] as? JsonObject ?: JsonObject(emptyMap())
+            val name = params.text("name").orEmpty()
+            val key = params.text("key")?.take(64)
             calls.withLock {
+                stayAwake(ANSWER_MILLIS + HANDSHAKE_MILLIS)
                 // The person may have removed the computer or turned this off while it waited.
-                if (!_state.value.enabled || !isOnScreen || computer(computer.id) == null) {
+                if (!_state.value.enabled || listening == null || computer(computer.id) == null) {
                     ToolResults.error(ToolError.CANCELLED, "Connect to Computer was turned off.")
+                } else if (key != null && key in savedCalls) {
+                    // The computer didn't hear back the first time.
+                    ToolResults.ok { put("already_saved", true) }
+                } else if (!isOnScreen && currentActions().needsScreen(name)) {
+                    ToolResults.error(ToolError.UNSUPPORTED, "Fud AI isn't open on the phone's screen. Ask the user to open it first.")
                 } else {
-                    currentActions().run(params.text("name").orEmpty(), params["arguments"] as? JsonObject ?: JsonObject(emptyMap())) { change ->
+                    currentActions().run(name, params["arguments"] as? JsonObject ?: JsonObject(emptyMap())) { change ->
                         if (_state.value.asksFirst) ask(ComputerLinkQuestion.Change(computer.name, change)) else ComputerLinkAnswer.ALLOWED
-                    }
-                }
+                    }.also { if (key != null && ToolResults.isOk(it)) markSaved(key) }
+                }.also { stayAwake(AFTERWARDS_MILLIS) }
             }.also { markUsed(computer.id) }
         }
         else -> JsonObject(emptyMap())
@@ -376,16 +432,27 @@ class ComputerLink internal constructor(
 
     /** One question at a time; a second one meanwhile isn't answered. */
     private suspend fun ask(question: ComputerLinkQuestion): ComputerLinkAnswer {
-        if (answer != null || !isOnScreen) return ComputerLinkAnswer.NO_ANSWER
+        if (answer != null || listening == null) return ComputerLinkAnswer.NO_ANSWER
         val waiting = CompletableDeferred<ComputerLinkAnswer>()
         answer = waiting
         _question.value = question
+        if (!isOnScreen) ComputerLinkService.showQuestion(context, question.computer)
         return try {
             withTimeoutOrNull(ANSWER_MILLIS) { waiting.await() } ?: ComputerLinkAnswer.NO_ANSWER
         } finally {
             answer = null
             _question.value = null
+            ComputerLinkService.hideQuestion(context)
         }
+    }
+
+    private suspend fun markSaved(key: String) {
+        savedCalls = (savedCalls + key).takeLast(KEPT_CALLS)
+        save()
+    }
+
+    private fun stayAwake(millis: Long) {
+        if (!isOnScreen) wakeLock.acquire(millis)
     }
 
     private fun currentActions(): ComputerLinkActions = actions ?: makeActions().also { actions = it }
@@ -460,6 +527,8 @@ class ComputerLink internal constructor(
         private const val MAXIMUM_CONNECTIONS = 8
         private const val HANDSHAKE_MILLIS = 10_000L
         private const val ANSWER_MILLIS = 45_000L
+        private const val AFTERWARDS_MILLIS = 3_000L
+        private const val KEPT_CALLS = 300
 
         private val TAILSCALE_IPV6 = listOf(0xFD, 0x7A, 0x11, 0x5C, 0xA1, 0xE0).map { it.toByte() }
 

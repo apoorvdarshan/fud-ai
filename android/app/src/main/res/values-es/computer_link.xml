@@ -9,9 +9,15 @@
     <string name="computer_link_failed">No se pudo iniciar. Desactívalo y vuelve a activarlo.</string>
     <string name="computer_link_no_wifi">Conéctate a la red wifi que usa tu ordenador.</string>
     <string name="computer_link_tailscale">Usar también Tailscale</string>
-    <string name="computer_link_tailscale_footer">Si Tailscale está activado en este teléfono y en tu ordenador, se conectan solos, aunque estén en redes distintas. Fud AI debe seguir abierto en pantalla.</string>
+    <string name="computer_link_tailscale_footer">Si Tailscale está activado en este teléfono y en tu ordenador, se conectan solos, aunque estén en redes distintas.</string>
     <string name="computer_link_tailscale_address">Dirección de Tailscale de este teléfono: %1$s</string>
     <string name="computer_link_tailscale_off">Activa Tailscale en este teléfono.</string>
+    <string name="computer_link_background">Funcionar en segundo plano</string>
+    <string name="computer_link_background_footer">Tu ordenador puede usar Fud AI aunque esté cerrado. Android muestra una notificación todo el tiempo y gasta algo de batería. Si Fud AI necesita tu permiso, recibirás una notificación.</string>
+    <string name="computer_link_running">Tu ordenador puede usar Fud AI</string>
+    <string name="computer_link_turn_off">Desactivar</string>
+    <string name="computer_link_later">Guardar para más tarde</string>
+    <string name="computer_link_later_footer">Cuando tu ordenador no puede acceder a este teléfono, guarda lo que registras y lo añade cuando Fud AI vuelve a estar abierto. La app de IA debe estar en marcha en tu ordenador en ese momento.</string>
     <string name="computer_link_ready">Deja esta página abierta y dile a la IA de tu ordenador: “Conéctate a Fud AI en mi teléfono”.</string>
     <string name="computer_link_address">Si no encuentra este teléfono, dale esta dirección: %1$s</string>
     <string name="computer_link_connected">Conectado ahora</string>
@@ -22,6 +28,7 @@
     <string name="computer_link_code">Tu ordenador debería mostrar este código:</string>
     <string name="computer_link_code_footer">Podrá leer y cambiar todo en Fud AI. Si el código es distinto, no lo permitas.</string>
     <string name="computer_link_ask_change">%1$s quiere hacer un cambio</string>
+    <string name="computer_link_open_to_answer">Abre Fud AI para responder.</string>
     <string name="computer_link_allow">Permitir</string>
     <string name="computer_link_dont_allow">No permitir</string>
     <string name="computer_link_delete">Eliminar %1$s · %2$s</string>

@@ -75,13 +75,18 @@ export class Wire {
   #keys = null;
   #sent = 0n;
   #received = 0n;
+  /** Called when the phone closes the connection. */
+  onClose = () => {};
 
   constructor(socket) {
     this.#socket = socket;
     socket.setNoDelay(true);
     socket.on("data", (chunk) => this.#take(chunk));
     socket.on("error", (error) => this.#fail(new LinkError("disconnected", error.message)));
-    socket.on("close", () => this.#fail(new LinkError("disconnected")));
+    socket.on("close", () => {
+      this.#fail(new LinkError("disconnected"));
+      this.onClose();
+    });
   }
 
   get isOpen() {

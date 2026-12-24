@@ -7,6 +7,7 @@ import { createInterface } from "node:readline";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { encodeQuery, isTailscale, readAnswers, readTailscale } from "../lib/discover.mjs";
+import { dated } from "../lib/later.mjs";
 import { parseAddress } from "../lib/phone.mjs";
 import * as secure from "../lib/secure.mjs";
 import { fakePhone } from "./fake-phone.mjs";
@@ -78,10 +79,12 @@ test("an AI app connects a phone, uses it, and keeps the approval", async (t) =>
   assert.ok(started.text.includes(`${code.slice(0, 3)} ${code.slice(3)}`), "both sides show the same code");
   assert.match((await call("finish_connecting")).text, /Connected to Fud AI on Test phone/);
   assert.deepEqual(notes, ["notifications/tools/list_changed"]);
-  assert.deepEqual((await ask("tools/list")).result.tools.slice(3).map((tool) => tool.name), ["log_water"]);
+  assert.deepEqual((await ask("tools/list")).result.tools.slice(4).map((tool) => tool.name), ["log_water"]);
 
   assert.deepEqual(JSON.parse((await call("log_water", { amount: 500, unit: "ml" })).text), { ok: true, day_total_ml: 500 });
-  assert.deepEqual(calls[0], { name: "log_water", arguments: { amount: 500, unit: "ml" } });
+  const { key, ...sent } = calls[0];
+  assert.ok(key);
+  assert.deepEqual(sent, { name: "log_water", arguments: { amount: 500, unit: "ml" } });
   assert.equal((await call("delete_entry")).isError, true);
   if (process.platform !== "win32") assert.equal(statSync(join(home, "phones.json")).mode & 0o777, 0o600);
 
@@ -148,4 +151,55 @@ test("only phones that are on in the Tailscale network are tried", () => {
   assert.deepEqual(readTailscale(JSON.stringify(status)).map(({ host }) => host), ["100.100.1.2", "100.127.1.5"]);
   assert.deepEqual(readTailscale("Tailscale is stopped."), []);
   assert.deepEqual(["100.63.0.1", "100.64.0.1", "100.127.0.1", "100.128.0.1", "192.168.1.4"].map(isTailscale), [false, true, true, false, false]);
+});
+
+test("Save for Later keeps what is logged while the phone is locked, and adds it once", async (t) => {
+  const calls = [];
+  const phone = await fakePhone({
+    tools: ["log_water", "log_weight", "get_diary"].map((name) => ({ name, description: name, inputSchema: { type: "object", properties: { date: {} } } })),
+    onCall: (params) => (calls.push(params), params.name === "log_weight" ? { ok: false, error: "invalid_arguments", message: "Too heavy." } : { ok: true }),
+  });
+  t.after(phone.close);
+  const { call } = start(t);
+  await call("connect_phone", { address: phone.address });
+  await call("finish_connecting");
+
+  // Off until the person turns it on.
+  await phone.lock();
+  assert.equal((await call("log_water", { amount: 1 })).isError, true);
+  assert.equal((await call("saved_for_later")).text, "[]");
+
+  phone.later = true;
+  await phone.unlock();
+  await call("get_diary");
+  await phone.lock();
+  const kept = await call("log_water", { amount: 2 });
+  assert.equal(JSON.parse(kept.text).saved_for_later, true);
+  await call("log_water", { amount: 3 });
+  await call("log_weight", { value: 900 });
+  assert.equal((await call("get_diary")).isError, true, "only logging waits");
+  const waiting = JSON.parse((await call("saved_for_later")).text);
+  assert.deepEqual(waiting.map((item) => item.arguments.amount), [2, 3, undefined]);
+  assert.match(waiting[0].arguments.date, /^\d{4}-\d\d-\d\d$/);
+  await call("saved_for_later", { remove: waiting[1].id });
+
+  // The phone had saved the first one before it was locked. Nobody asks for anything now.
+  phone.saved.add(waiting[0].id);
+  calls.length = 0;
+  await phone.unlock();
+  await new Promise((resolve) => setTimeout(resolve, 8000));
+  assert.deepEqual(calls.map(({ name }) => name), ["log_weight"]);
+  assert.equal(phone.open.size, 0, "a connection made only for this is closed");
+  assert.match((await call("get_diary")).text, /ok/);
+  assert.equal((await call("saved_for_later")).text, "[]", "a problem is told once");
+});
+
+test("something saved for later keeps the day and time it was said", () => {
+  const now = new Date(2026, 11, 24, 6, 5);
+  const both = { date: {}, time: {} };
+  assert.deepEqual(dated({ a: 1 }, both, now), { a: 1, date: "2026-12-24", time: "06:05" });
+  assert.deepEqual(dated({ a: 1 }, { date: {} }, now), { a: 1, date: "2026-12-24" });
+  assert.deepEqual(dated({ date: "2026-12-23" }, both, now), { date: "2026-12-23" });
+  assert.deepEqual(dated({ time: "05:00" }, both, now), { time: "05:00", date: "2026-12-24" });
+  assert.deepEqual(dated({ a: 1 }, undefined, now), { a: 1 });
 });

@@ -9,6 +9,7 @@ struct ComputerLinkSettingsView: View {
     @AppStorage(ComputerLinkStore.enabledKey) private var isEnabled = false
     @AppStorage(ComputerLinkStore.asksFirstKey) private var asksFirst = true
     @AppStorage(ComputerLinkStore.tailscaleKey) private var usesTailscale = false
+    @AppStorage(ComputerLinkStore.laterKey) private var savesForLater = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
     @State private var pageID = UUID()
@@ -39,6 +40,17 @@ struct ComputerLinkSettingsView: View {
                     if usesTailscale { tailscaleStatus }
                 } footer: {
                     text("When Tailscale is on for this phone and your computer, they connect by themselves, even on different networks. Fud AI still has to be open on screen.")
+                }
+                .listRowBackground(AppColors.appCard)
+
+                Section {
+                    Toggle(isOn: Binding(get: { savesForLater }, set: { link.setSavesForLater($0) })) {
+                        SettingsLabel(text("Save for Later"), systemImage: "tray.and.arrow.down.fill")
+                    }
+                    .tint(AppColors.calorie)
+                    .accessibilityIdentifier("settings.computerLink.later")
+                } footer: {
+                    text("When your computer can't reach this phone, it keeps what you log and adds it once Fud AI is open again. The AI app has to be running on your computer then.")
                 }
                 .listRowBackground(AppColors.appCard)
             }

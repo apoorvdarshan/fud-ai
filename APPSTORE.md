@@ -1,6 +1,6 @@
 # App Store Listing
 
-App Store listing source for Fud AI 9.2.0 on iPhone, iPad, and Apple Watch. App Store Connect is the source of truth for submission status.
+App Store listing source for Fud AI 9.3.0 on iPhone, iPad, and Apple Watch. App Store Connect is the source of truth for submission status.
 
 ## App Name
 ```
@@ -14,7 +14,7 @@ Food Scanner & Macro Counter
 
 ## Promotional Text (170 chars max)
 ```
-New: up to 3 free AI scans, no key needed. Snap a meal to get calories and macros. Your own AI key stays free and unlimited, and yearly Plus now costs less.
+New look, a weight forecast, meals planned ahead and your 2026 Wrapped. Snap a meal to get calories and macros. 3 free AI scans, or use your own key free.
 ```
 
 ## Keywords (100 chars max)
@@ -33,7 +33,7 @@ Secondary: Food & Drink
 Track calories and macros by taking a photo, scanning a barcode, typing, or talking to Brulee. Review the nutrition estimates before saving a meal.
 
 HOME AND PROGRESS
-Choose a day from the week strip or calendar and tap + to log food. Open Weekly Challenge in Progress to join the optional leaderboard.
+See calories, maintenance and your deficit on Home. Tap + to log food or plan it up to two weeks ahead. Progress shows trends, a weight forecast, diet quality and the optional Weekly Challenge.
 
 LIVE VOICE
 Tap the orb on Home and tell Brulee what you ate or ask how you're tracking against your goals. Start Live Voice from Siri, the Action Button, or Control Center on supported devices. The food camera can use AR to help estimate portion sizes.
@@ -46,7 +46,10 @@ LOG MEALS
 Use Camera or Photos (up to 10 images and a note), Barcode, Voice, Text, Manual Entry, Saved Meals, Copy from Day, Siri, or the Log Food widget. Choose which food actions appear in Home +.
 
 AI ACCESS
-Bring Your Own Key supports Gemini, OpenAI, Claude, Grok, Meta Muse, Groq, OpenRouter, Together AI, Hugging Face, Fireworks AI, DeepInfra, Mistral, Alibaba Qwen, Z.ai GLM, Ollama, or any OpenAI-compatible endpoint. Keys stay in iOS Keychain. Or start with up to 3 free AI scans, then optional Plus, with no key.
+Bring Your Own Key supports Gemini, OpenAI, Claude, Grok, Meta, Groq, OpenRouter, Hugging Face, Mistral, Qwen, Z.ai, Ollama, any OpenAI-compatible endpoint, and more. Add backup models. Or start with up to 3 free AI scans, then optional Plus, with no key.
+
+CONNECT TO COMPUTER
+Off by default. Let AI apps on your computer, such as Claude Code or Codex, use your diary over your own network.
 
 6 SPEECH-TO-TEXT OPTIONS
 Native iOS, Gemini Audio, OpenAI Whisper, Groq, Deepgram, and AssemblyAI, with selectable language handling.
@@ -55,7 +58,7 @@ REVIEW BEFORE LOGGING
 Unlock Nutrition to correct calories, macros, and detailed nutrients. What if? previews daily macro impact before saving.
 
 COACH
-Multi-turn chat can access your profile, targets, forecast, food log, workouts, and explicitly logged fasts when requested. It never assumes a missing meal means you fasted.
+Ask about your targets, forecast, food log, workouts, and logged fasts.
 
 WORKOUTS
 Plan by day and log sets, reps, weight, and RPE without a timer. Create custom exercises, autofill sets from lift history, and quick-log Walk/Run. The 877-exercise library includes filters, search, sorting, and details.
@@ -73,13 +76,13 @@ OPTIONAL WATER TRACKING
 Off by default. Set a daily goal, quick-log glasses or a custom amount, schedule a reminder, and use the Water widget. Optionally write water logs to Apple Health.
 
 OPTIONAL FASTING TRACKING
-Off by default. Choose a 1–168 hour goal, start/end/cancel from Home +, keep the timer across restarts, optional local alerts, and edit completed sessions. Fasting stays on-device and is not written to Apple Health.
+Off by default. Choose a 1–168 hour goal, start or end from Home +, get optional alerts, and edit completed sessions. Not written to Apple Health.
 
 PRIVACY
 No account required for core tracking, and no ads or behavioral tracking. Your own AI keys stay in Keychain. Challenges are optional and use a display name and aggregate scores, not raw food, water, workout, Health, or weight records. If you use Hosted AI, request content passes through Fud AI's proxy. MIT licensed.
 
 APPLE HEALTH
-Optional sync for nutrition, weight, height, body fat, and calculated workout calories, and optional water writes. Daily steps can appear on Home. External samples can auto-import. Apple Watch workouts can import as read-only history. Energy Burn Goals can use active/total energy. Fasting is local-only.
+Optional sync for nutrition, weight, height, body fat, and calculated workout calories, and optional water writes. Daily steps can appear on Home. External samples can auto-import. Apple Watch workouts can import as read-only history. Energy Burn Goals can use active/total energy.
 
 Fud AI is not medical advice — consult a healthcare professional before significant diet changes.
 
@@ -89,9 +92,25 @@ Source: https://github.com/apoorvdarshan/fud-ai
 
 ```
 
-## What's New (v9.2.0)
+## What's New (v9.3.0)
 ```
-Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. Drag across the Total Deficit chart in Progress to read any day's running total. Water you log can now be written to Apple Health (Settings → Health & Data). A new Supporter tip joins the tip jar.
+A big update: Fud AI looks new and does more.
+
+• Your 2026 Wrapped: look back at your year of logging. Open it from Progress until January 31.
+• A new Home, with your estimated maintenance and your deficit beside the calorie gauge.
+• A new food camera for photos and barcodes, with a flashlight button.
+• Weight forecast: see when you may reach your goal weight, a smoother trend line, and a note when a sudden change is probably water.
+• Plan meals up to two weeks ahead, or let a food log itself on the days you choose.
+• 12 more vitamins and minerals, your own serving units, and optional USDA values for AI estimates.
+• A new Health page in Progress, with a diet quality score and a health age estimate.
+• Weekly Challenge is fairer: up to 100 points a day for food, calories and protein, a workout, and water.
+• Connect to Computer: let Claude Code, Codex or another AI app on your computer use Fud AI. It's off until you turn it on. Save for Later keeps what you log while your phone is away.
+• Add several backup AI models, or sign in with OpenRouter or Hugging Face instead of pasting a key. Meta and Z.ai are new.
+• Coach and Live Voice can look up more of what's in your app, including your forecast.
+• The Daily Summary tells you the calories and protein you have left.
+• New Shortcuts actions, water reminders that repeat, and a water button on the widget.
+
+The app is also faster with a long diary, and more of it is translated.
 ```
 
 ## Privacy URL
@@ -151,17 +170,19 @@ Free forever = full app + BYOK. Hosted AI is optional: up to 3 free hosted scans
 
 ## Reviewer Notes
 ```
-Fud AI 9.2.0 supports iPhone and iPad, with a companion Apple Watch app. The app uses bottom tabs and a shared diary date for its week strip and calendar.
+Fud AI 9.3.0 supports iPhone and iPad, with a companion Apple Watch app. The app uses bottom tabs and a shared diary date for its week strip and calendar.
 
-Onboarding: There is no Fud AI account or required purchase. The AI setup step offers Start Free (up to 3 free AI scans on Fud AI's hosted service with no key, while that day's shared free allowance lasts; after them the app offers the Plus plan or your own key) and Bring Your Own Key. To review with your own key, choose Bring Your Own Key and Google Gemini, keep the default model, and paste the review key from App Review Information into the in-app API Key field before continuing. This is a provider key, not a Fud AI account password. If the app is already set up, choose Bring Your Own Key in Settings → AI Access, then select Google Gemini and paste the key in Settings → AI Providers & Fallbacks.
+Onboarding: There is no Fud AI account or required purchase. The AI setup step offers Start Free (up to 3 free AI scans on Fud AI's hosted service with no key, while that day's shared free allowance lasts; after them the app offers the Plus plan or your own key) and Bring Your Own Key. To review with your own key, choose Bring Your Own Key and Google Gemini, keep the default model, and paste the review key from App Review Information into the in-app API Key field before continuing. This is a provider key, not a Fud AI account password. If the app is already set up, choose Bring Your Own Key in Settings → AI Access, then select Google Gemini and paste the key in Settings → AI Models.
 
 Core review path: After onboarding, use Home → + → Manual Entry or Barcode to log a meal. Neither feature sends an AI request. Open the food diary and Progress to see the result. The app has no ads and does not request tracking.
 
 AI review path: Try photo or text meal analysis, or open the orb on Home to try Brulee Live Voice after granting microphone access. Live Voice uses a separate live model and requires provider access to that model. For example, say “I had a bowl of oatmeal and a banana.”
 
-Optional purchases: the Plus Hosted AI subscription is available from AI Access, the end of onboarding, or after the free scans, and credit packs from AI Access once a plan is active; the Tip Jar (Snack, Protein Shake, Lunch, Feast and the new Supporter tip in Settings → Support Fud AI) is optional and unlocks nothing. Core tracking and the bring-your-own-key option do not require a subscription.
+Optional purchases: the Plus Hosted AI subscription is available from AI Access, the end of onboarding, or after the free scans, and credit packs from AI Access once a plan is active; the Tip Jar (Snack, Protein Shake, Lunch, Feast and Supporter in Settings → Support Fud AI) is optional and unlocks nothing. Core tracking and the bring-your-own-key option do not require a subscription.
 
 Optional Weekly Challenge: Open Progress and select Weekly Challenge. Participation requires confirming age 18+ and accepting the Community Rules. Leaderboards receive a public display name and aggregate scores, not raw meal, workout, or Apple Health records. Participants can report or block other users and leave to delete their remote challenge data.
+
+Optional Connect to Computer (Settings): off by default. It lets AI software on a computer the person approves use the app's diary over the local network while Fud AI is open, which is why the app asks for Local Network access and lists a Bonjour service. Nothing passes through our servers. No computer is needed to review the rest of the app.
 
 Optional Health and fasting: Apple Health is opt-in. Fasting can be enabled in Settings and started from Home → +. Fasting is local-only and can be ended or cancelled.
 ```

@@ -63,7 +63,7 @@ This file keeps only Fud AI's own facts.
 ## Current switches
 
 Repository **Variables** (Settings → Secrets and variables → Actions → Variables),
-as read with `gh variable list` on 2026-12-20. This is a snapshot: the live variables
+as read with `gh variable list` on 2026-12-24. This is a snapshot: the live variables
 always win, so re-check them before tagging. Missing means off; any value other than
 `true/false/yes/no/on/off/1/0` fails the run.
 
@@ -79,7 +79,7 @@ always win, so re-check them before tagging. Missing means off; any value other 
 | `IOS_BUILD_POLL_SECONDS`, `IOS_BUILD_WAIT_MINUTES` | not set (30 s, 120 min) |
 | `ANDROID_RELEASE_AUTOMATION` | `true` |
 | `ANDROID_UPLOAD_LISTING`, `ANDROID_UPLOAD_WHATS_NEW` | `true` |
-| `ANDROID_UPLOAD_SCREENSHOTS` | `false` |
+| `ANDROID_UPLOAD_SCREENSHOTS` | `true` |
 | `ANDROID_PRODUCTION_ROLLOUT` | `true` |
 | `ANDROID_INTERNAL_TESTING`, `ANDROID_CLOSED_TESTING` | `false` |
 | `STORE_SYNC_REVENUECAT` | not set (off; on fails the run, since RevenueCat sync is not implemented) |
@@ -99,7 +99,7 @@ With these values, a matching tag starts a production release once checks pass:
   updates the Play title, short and full description from `PLAYSTORE.md`, **uploads
   the build to the Play production track** with What's New from `PLAYSTORE.md`, and
   creates the GitHub Release marked Latest (when it is the highest version). Play
-  screenshots are left alone. Confirm availability separately after Google Play review.
+  phone screenshots are replaced too. Confirm availability separately after Google Play review.
 
 Each **Run workflow** prints this plan for the switches as they are at that moment
 (the `store-plan` job's summary). For an upload-only or testing release, turn the

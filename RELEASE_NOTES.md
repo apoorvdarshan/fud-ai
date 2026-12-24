@@ -5,6 +5,39 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## android-v9.3.0
+
+• Your 2026 Wrapped, in Progress until January 31
+• New look, Home and food camera
+• Weight forecast and trend line
+• Plan meals 2 weeks ahead, or let foods log themselves
+• 12 more vitamins and minerals, and your own units
+• Health page: diet quality and health age
+• Fairer Weekly Challenge
+• Connect to Computer: use Fud AI from Claude Code or Codex
+• Several backup AI models, and sign in with OpenRouter or Hugging Face
+• Faster, with fixes for crashes and freezes
+
+## ios-v9.3.0
+
+A big update: Fud AI looks new and does more.
+
+• Your 2026 Wrapped: look back at your year of logging. Open it from Progress until January 31.
+• A new Home, with your estimated maintenance and your deficit beside the calorie gauge.
+• A new food camera for photos and barcodes, with a flashlight button.
+• Weight forecast: see when you may reach your goal weight, a smoother trend line, and a note when a sudden change is probably water.
+• Plan meals up to two weeks ahead, or let a food log itself on the days you choose.
+• 12 more vitamins and minerals, your own serving units, and optional USDA values for AI estimates.
+• A new Health page in Progress, with a diet quality score and a health age estimate.
+• Weekly Challenge is fairer: up to 100 points a day for food, calories and protein, a workout, and water.
+• Connect to Computer: let Claude Code, Codex or another AI app on your computer use Fud AI. It's off until you turn it on. Save for Later keeps what you log while your phone is away.
+• Add several backup AI models, or sign in with OpenRouter or Hugging Face instead of pasting a key. Meta and Z.ai are new.
+• Coach and Live Voice can look up more of what's in your app, including your forecast.
+• The Daily Summary tells you the calories and protein you have left.
+• New Shortcuts actions, water reminders that repeat, and a water button on the widget.
+
+The app is also faster with a long diary, and more of it is translated.
+
 ## android-v9.2.0
 
 Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. The Total Deficit chart in Progress now shows dates and values, and you can drag across it to read any day's total. A new Supporter tip joins the tip jar.

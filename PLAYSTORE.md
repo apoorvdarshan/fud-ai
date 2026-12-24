@@ -1,6 +1,6 @@
 # Play Store Listing
 
-Google Play Console listing copy prepared for Fud AI Android v9.2.0 / versionCode 55. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
+Google Play Console listing copy prepared for Fud AI Android v9.3.0 / versionCode 56. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
 
 **Pending Play Console updates**
 - [x] Health Connect declaration includes **Exercise (READ)** with the §7 `READ_EXERCISE` rationale (submitted with 8.0, 2026-10-24). Play lists a new health permission in the declaration only once a release containing it is uploaded, and a store-release upload that adds one fails until the declaration is updated, so upload such a release through Play Console first.
@@ -47,13 +47,14 @@ LOG MEALS YOUR WAY
 • Scan a barcode to look up nutrition from Open Food Facts, type a meal description, or enter the details manually.
 • Talk to Brulee in Live Voice to describe a meal or check your progress. Open it from Home, Quick Settings, or a home-screen widget.
 • Reuse saved meals, copy meals from another day, or share a meal link.
+• Plan meals up to two weeks ahead, or let a food log itself on the days you choose.
 
 REVIEW BEFORE YOU LOG
 Change the serving size or correct calories and individual nutrients before saving. Use What if? to see how a meal would change your day’s totals. Barcode lookup and manual logging don’t require an AI key.
 
 TRACK WHAT MATTERS TO YOU
 • Set calorie and macro targets, choose nutrient cards, and track fiber, sugar, sodium, vitamins, and other nutrients.
-• Review nutrition, weight, steps, and trends. Display energy in kcal or kJ.
+• Review nutrition, weight, steps, and trends, with a weight forecast and a diet quality score. Display energy in kcal or kJ.
 • Use optional water tracking and reminders, or keep a private fasting timer with editable history.
 • Add home-screen widgets for calories, protein, water, or other daily totals. Choose an accent that fits your home screen.
 
@@ -62,6 +63,9 @@ Build routines or log a workout as you go. Record sets, reps, weight, and effort
 
 CHOOSE HOW AI RUNS
 Try up to 3 free AI scans with no key, then choose the optional paid Plus plan for Hosted AI, or bring your own API key for a supported provider, free and unlimited. AI Coach can answer questions about your goals and relevant diary or workout history when you ask. Estimates and coaching are informational, not medical advice.
+
+CONNECT YOUR COMPUTER
+Optionally let AI apps on your computer, such as Claude Code or Codex, use your diary over your own network. It’s off until you turn it on, and the phone asks before anything is deleted.
 
 OPEN SOURCE, NO ADS
 Core tracking has no required Fud AI account. Your diary is stored on your device unless you choose a feature such as backup, sharing, or health sync. AI requests use the provider or Hosted AI service you choose. The optional Weekly Challenge is 18+ and uses aggregate scores, not raw meal or workout logs.
@@ -76,13 +80,22 @@ English-only on Play Console — non-English Play Store browsers (ar, az-AZ, cs-
 
 ---
 
-## 4. What's New (v9.2.0 / versionCode 55)
+## 4. What's New (v9.3.0 / versionCode 56)
 
 **500 char hard cap per language.** English is the fallback for other store locales.
 
 ```
 <en-US>
-Try Fud AI with no key: up to 3 free AI scans while that day's free allowance lasts, then the Plus plan runs the AI for you. Your own key stays free and unlimited, and yearly Plus now costs less. The Total Deficit chart in Progress now shows dates and values, and you can drag across it to read any day's total. A new Supporter tip joins the tip jar.
+• Your 2026 Wrapped, in Progress until January 31
+• New look, Home and food camera
+• Weight forecast and trend line
+• Plan meals 2 weeks ahead, or let foods log themselves
+• 12 more vitamins and minerals, and your own units
+• Health page: diet quality and health age
+• Fairer Weekly Challenge
+• Connect to Computer: use Fud AI from Claude Code or Codex
+• Several backup AI models, and sign in with OpenRouter or Hugging Face
+• Faster, with fixes for crashes and freezes
 </en-US>
 ```
 

@@ -41,7 +41,7 @@ const OWN_TOOLS = [
 const REASONS = {
   not_paired: "No phone is connected yet. Call connect_phone.",
   not_found: `Fud AI wasn't found on this network. ${OPEN_APP} If it still isn't found, use the address shown on that page with connect_phone.`,
-  blocked: "This Mac doesn't let the app you run in use the local network, so the phone can't be reached. Ask the user to open System Settings → Privacy & Security → Local Network, turn on the app this runs in (such as Claude, Codex or their terminal), quit and reopen that app, and try again.",
+  blocked: "This Mac doesn't let the app you run in use the local network, so the phone can't be reached. Ask the user to open System Settings → Privacy & Security → Local Network, turn on the app this runs in (such as Claude, Codex, OpenCode or the terminal), quit and reopen that app, and try again.",
   unreachable: `Fud AI didn't answer. ${OPEN_APP}`,
   disconnected: `The phone closed the connection. ${OPEN_APP}`,
   not_pairing: "Fud AI was found, but its Connect to Computer page isn't open. Ask the user to open Fud AI → Settings → Connect to Computer and keep that page open, then try again.",

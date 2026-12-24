@@ -52,7 +52,7 @@ jobs:
             /scripts/check_computer_link_tools.py
             /ios/calorietracker/Resources/SharedAI/computer_link_tools.json
             /plugins/
-            /scripts/build_claude_desktop_extension.py
+            /scripts/build_computer_downloads.py
             /web/downloads/
             /scripts/health_insights_reference.py
             /ios/calorietrackerTests/HealthInsightsVectors.json
@@ -63,10 +63,10 @@ jobs:
       - name: Check the voice assistant tool catalog copies
         run: python3 scripts/check_voice_assistant_tools.py
       # The computer program and both apps list what a computer can do.
-      - name: Check the computer program's action list and its Claude Desktop file
+      - name: Check the computer program's action list and its downloads
         run: |
           python3 scripts/check_computer_link_tools.py
-          python3 scripts/build_claude_desktop_extension.py --check
+          python3 scripts/build_computer_downloads.py --check
       # Both apps test their diet quality and health age math against a copy of the same vectors.
       - name: Check the health insights vectors and their copies
         run: python3 scripts/health_insights_reference.py --check

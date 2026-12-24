@@ -226,7 +226,7 @@ selection recheck. Only products listed in `products.json` are ever submitted.
 store/screenshots/     # listing images used for uploads
   ios/                 # 8 App Store iPhone screenshots, 1320×2868, NN-name.png (APP_IPHONE_67)
   ipad/                # 8 App Store 13" iPad screenshots, 2064×2752 (APP_IPAD_PRO_3GEN_129)
-  iphone-duo/          # 10 App Store iPhone Duo screenshots (APP_IPHONE_DUO): 5 inner 2007×2853, 5 outer 1398×2034
+  iphone-duo/          # 10 App Store iPhone Duo screenshots (APP_IPHONE_DUO): 5 outer 1398×2034 and 5 inner 2007×2853, alternating
   watch/               # 1 Apple Watch screenshot, 422×514 (WATCH)
   play/                # 8 Play phone screenshots, 1080×1920 (already 9:16; pad_to_9_16 is on)
 store/creative/ios/    # App Store product page images (Asset Library)
@@ -245,9 +245,9 @@ promo, social and launch graphics do not belong in the repository.
 
 ## Header and search results images (iOS)
 
-The 9.0.1 product-page header (`classic-9-apple-header.png`) and search-results image
-(`classic-9-apple-search.png`) were staged in App Store Connect's Asset Library.
-Store-release matches the staged assets by file name and byte size, so
+The product-page header (`fud-ai-header-2026-12.png`) and search-results image
+(`fud-ai-search-2026-12.png`) go up with the first iOS release after 9.2.0.
+Store-release matches assets in App Store Connect's Asset Library by file name and byte size, so
 `ios.creative.sizes` in [`store-release.toml`](store-release.toml) pins both.
 Update the pin in the same change when replacing either file.
 

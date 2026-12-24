@@ -35,8 +35,8 @@ for (const group of collections) {
 function page({ title, description, path, updated, published = publication, crumbs, body, article }) {
   const url = `${origin}${path}`;
   const fullTitle = `${title} | Fud AI`;
-  const image = `${origin}/assets/opengraph.jpg?v=20261020`;
-  const imageAlt = "Fud AI: Just say what you ate. A chicken burrito bowl logged at 620 kcal beside the app's glowing pink voice orb.";
+  const image = `${origin}/assets/opengraph.jpg?v=20261224`;
+  const imageAlt = "Fud AI: Just say what you ate. Brulee, a pink ice-cream character, says egg on toast and a latte is 454 calories, above cut-out photos of ramen, egg on toast, a latte and an apple.";
   const graph = [{
     "@type": "WebPage", "@id": `${url}#webpage`, url, name: fullTitle, description,
     inLanguage: "en", dateModified: updated, isPartOf: { "@id": `${origin}/#website` },
@@ -64,8 +64,7 @@ ${marker}
   <link rel="icon" href="/assets/fud-app-icon-180.png">
   <link rel="apple-touch-icon" href="/assets/fud-app-icon-180.png">
   ${style}
-  <meta name="theme-color" content="#fffdfc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ff375f">
   <meta property="og:type" content="${article ? "article" : "website"}">
   <meta property="og:site_name" content="Fud AI">
   <meta property="og:title" content="${escapeHtml(fullTitle)}">

@@ -9,25 +9,25 @@
   <link rel="canonical" href="https://www.fud-ai.app/">
   <link rel="icon" href="/assets/fud-app-icon-180.png">
   <link rel="apple-touch-icon" href="/assets/fud-app-icon-180.png">
-  <link rel="stylesheet" href="/flash.css?v=13">
-  <link rel="stylesheet" href="/styles.css?v=13">
-  <meta name="theme-color" content="#fffdfc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="/flash.css?v=14">
+  <link rel="stylesheet" href="/styles.css?v=14">
+  <meta name="theme-color" content="#ff375f">
+  <link rel="preload" href="/assets/fonts/paytone-one.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="apple-itunes-app" content="app-id=6758935726">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fud AI">
   <meta property="og:title" content="Fud AI — Free, Open-Source AI Calorie Tracker">
   <meta property="og:description" content="Free AI calorie counter and food scanner for iPhone and Android. Log meals by photo, barcode, voice, or text. Use your own AI key or try 3 free scans. No ads.">
   <meta property="og:url" content="https://www.fud-ai.app/">
-  <meta property="og:image" content="https://www.fud-ai.app/assets/opengraph.jpg?v=20261020">
+  <meta property="og:image" content="https://www.fud-ai.app/assets/opengraph.jpg?v=20261224">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Fud AI: Just say what you ate. A chicken burrito bowl logged at 620 kcal beside the app's glowing pink voice orb.">
+  <meta property="og:image:alt" content="Fud AI: Just say what you ate. Brulee, a pink ice-cream character, says egg on toast and a latte is 454 calories, above cut-out photos of ramen, egg on toast, a latte and an apple.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fudaiapp">
-  <meta name="twitter:image" content="https://www.fud-ai.app/assets/opengraph.jpg?v=20261020">
-  <meta name="twitter:image:alt" content="Fud AI: Just say what you ate. A chicken burrito bowl logged at 620 kcal beside the app's glowing pink voice orb.">
+  <meta name="twitter:image" content="https://www.fud-ai.app/assets/opengraph.jpg?v=20261224">
+  <meta name="twitter:image:alt" content="Fud AI: Just say what you ate. Brulee, a pink ice-cream character, says egg on toast and a latte is 454 calories, above cut-out photos of ramen, egg on toast, a latte and an apple.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,7 +43,7 @@
         "@id": "https://www.fud-ai.app/#webpage",
         "name": "Fud AI — Free, Open-Source AI Calorie Tracker",
         "url": "https://www.fud-ai.app/",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-24",
         "isPartOf": { "@id": "https://www.fud-ai.app/#website" },
         "mainEntity": { "@id": "https://www.fud-ai.app/#software" }
       }
@@ -64,7 +64,7 @@
     "isAccessibleForFree": true,
     "license": "https://github.com/apoorvdarshan/fud-ai/blob/main/LICENSE",
     "author": { "@type": "Person", "name": "Apoorv Darshan", "url": "https://apoorvdarshan.com/" },
-    "screenshot": ["https://www.fud-ai.app/assets/screenshots/home.webp", "https://www.fud-ai.app/assets/screenshots/live-voice.webp"],
+    "screenshot": ["https://www.fud-ai.app/assets/screenshots/home.webp", "https://www.fud-ai.app/assets/screenshots/progress.webp"],
     "releaseNotes": "https://github.com/apoorvdarshan/fud-ai/releases",
     "sameAs": [
       "https://github.com/apoorvdarshan/fud-ai",
@@ -79,17 +79,18 @@
     ]
   }
   </script>
-  <script src="/flash-demo.js?v=11" defer></script>
+  <script src="/flash-demo.js?v=12" defer></script>
+  <script src="/home.js?v=1" defer></script>
 </head>
-<body class="classic-home">
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="site-head">
     <div class="shell masthead">
-      <a class="brand" href="/" aria-label="Fud AI home"><img src="/assets/fud-app-icon-180.png" alt="" width="34" height="34">Fud AI</a>
+      <a class="brand" href="/" aria-label="Fud AI home"><img src="/assets/fud-app-icon-180.png" alt="" width="38" height="38">Fud AI</a>
       <nav aria-label="Main navigation">
         <a href="/#features">Features</a>
-        <a href="/#screens">Screens</a>
         <a href="/#plans">AI options</a>
+        <a href="/guides">Guides</a>
         <a href="/#faq">FAQ</a>
       </nav>
       <a class="button compact" href="/#get">Get the app</a>
@@ -97,204 +98,345 @@
   </header>
 
   <main id="main">
-<section class="hero" id="hero" aria-labelledby="hero-title">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <h1 class="display hero__title intro" id="hero-title">Just say what you ate.</h1>
-    <p class="lede hero__sub intro" style="--d:120">Fud AI is the free, open-source AI calorie tracker for iPhone and Android.<br class="hero__br"> Describe a meal, snap a photo, or scan a barcode. Review the estimate before saving it to your diary.</p>
-    <div class="voice-choice" role="group" aria-label="Live Voice appearance" hidden>
-      <button type="button" data-look="orb" aria-pressed="true">Classic Orb</button>
-      <button type="button" data-look="brulee" aria-pressed="false">Brulee</button>
-    </div>
-    <div class="orb intro" id="orb" style="--d:220">
-      <canvas aria-hidden="true"></canvas>
-      <img class="hero-brulee" src="/assets/flash-voice-mascot.webp" alt="Brulee, an optional pink Live Voice mascot" width="360" height="360" hidden>
-      <div class="orb__fallback" aria-hidden="true"></div>
-      <button class="pause pause--orb" type="button" aria-pressed="false" aria-label="Pause the demo" data-pause="hero"><svg class="pause__off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg><svg class="pause__on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 6.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L9.7 5.5a.8.8 0 0 0-1.2.7z"/></svg></button>
-    </div>
-    <div class="live intro" style="--d:420" aria-hidden="true">
-      <p class="live__status" id="live-status"></p>
-      <p class="live__said" id="live-said"><span class="w on">Log</span> <span class="w on">two</span> <span class="w on">eggs</span> <span class="w on">and</span> <span class="w on">a</span> <span class="w on">latte</span> <span class="w on">for</span> <span class="w on">breakfast.</span></p>
-      <p class="live__reply" id="live-reply">Done. Logged to breakfast: 290&nbsp;calories with 20&nbsp;grams of protein.</p>
-      <div class="live__card" id="live-card">
-        <span class="live__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21v-8h-3V8c0-2.8 1.3-5 3-5z"/></svg></span>
-        <span class="live__meal"><span class="live__name" id="live-name">Eggs &amp; latte</span><br><span class="live__macros" id="live-macros">Breakfast · 20P · 11C · 18F</span></span>
-        <span class="live__kcal"><span id="live-kcal">290&nbsp;kcal</span><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-4.9"/></svg>Logged</small></span>
-      </div>
-    </div>
-    <p class="visually-hidden">For example, say “Log two eggs and a latte for breakfast,” and Fud AI logs 290 calories with 20 grams of protein.</p>
-    <div class="hero__ctas intro" style="--d:560">
-      <div class="stores">
-        <a class="store store--light" href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="store__text"><small>Download on the</small>App Store</span></a>
-        <a class="store store--light" href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.998.998 0 0 1-.61-.92V2.734c0-.39.222-.732.61-.92zM14.91 13.117l2.605 2.605-12.232 6.86 9.627-9.465zm3.978-3.205l2.74 1.535c.733.41.733 1.475 0 1.886l-2.741 1.536-2.969-2.969 2.97-2.988zM5.282 1.349l12.232 6.86-2.605 2.605L5.282 1.35z"/></svg><span class="store__text"><small>Get it on</small>Google Play</span></a>
-      </div>
-      <ul class="hero__facts">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No subscription needed</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No account, no ads</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Open source</li>
-      </ul>
-    </div>
-  </div>
-</section>
+    <section class="hero torn on-pink" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Just say what you ate.</h1>
+          <p class="hero-sub">Fud AI is a free calorie tracker for iPhone and Android. Talk to it, snap a photo, scan a barcode or type. You check the numbers, then they go in your diary.</p>
+          <div class="actions">
+            <a class="button store" data-store="ios" href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span></a>
+            <a class="button store" data-store="android" href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.998.998 0 0 1-.61-.92V2.734c0-.39.222-.732.61-.92zM14.91 13.117l2.605 2.605-12.232 6.86 9.627-9.465zm3.978-3.205l2.74 1.535c.733.41.733 1.475 0 1.886l-2.741 1.536-2.969-2.969 2.97-2.988zM5.282 1.349l12.232 6.86-2.605 2.605L5.282 1.35z"/></svg><span><small>Get it on</small>Google Play</span></a>
+          </div>
+          <p class="hero-facts">No account, no ads, no subscription needed. Open source.</p>
+        </div>
 
-<section class="shell mascot-feature" aria-labelledby="mascot-title">
-      <div>
-        <p class="edition">LIVE VOICE</p>
-        <h2 id="mascot-title">Meet Brulee.</h2>
-        <p class="lede">Prefer a little company while you log lunch? Keep the Classic Orb or choose a saved mascot in Voice Assistant settings. Brulee is one of your options.</p>
-        <a class="button" href="#voice-settings-screen">See the mascot settings</a>
-      </div>
-      <figure class="voice-demo" aria-labelledby="demo-title">
-        <figcaption class="demo-head"><strong id="demo-title">Live Voice</strong><span>Recorded example</span></figcaption>
-        <div class="demo-stage">
-          <div class="voice-signal">
-            <div class="voice-mascot">
-              <img src="/assets/flash-voice-mascot.webp" width="360" height="360" alt="Brulee, the pink Live Voice mascot">
-              <img class="mascot-blink" src="/assets/voice-demo/brulee-blink.webp" width="360" height="360" alt="">
-              <svg class="mascot-mouth" viewBox="0 0 360 360" aria-hidden="true">
-                <path class="mascot-smile" d="M161 283 Q172 291 183 283"/>
-                <path class="mascot-speaking" d="M157 283 Q172 275 187 283 Q172 301 157 283Z"/>
+        <div class="day" id="day">
+          <div class="helper">
+            <p class="bubble" id="day-says" aria-live="polite">Egg on toast and a latte. That’s 454 calories. What else?</p>
+            <img src="/assets/mascots/brulee.webp" alt="Brulee, one of the app’s voice characters" width="298" height="392">
+          </div>
+          <div class="day-card">
+            <div class="gauge">
+              <svg viewBox="0 0 220 138" aria-hidden="true">
+                <mask id="gauge-fill" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="138"><path id="gauge-arc" d="M20 131.1A92 92 0 1 1 200 131.1" pathLength="100"/></mask>
+                <path class="ticks" d="M20 131.1A92 92 0 1 1 200 131.1" pathLength="100"/>
+                <path class="ticks ticks--on" d="M20 131.1A92 92 0 1 1 200 131.1" pathLength="100" mask="url(#gauge-fill)"/>
               </svg>
+              <p><span>Calories</span><strong id="day-kcal">454</strong><span id="day-left">1,470 left of 1,924</span></p>
+            </div>
+            <dl class="macros" id="day-macros">
+              <div data-goal="141"><dt>Protein</dt><dd>23 g</dd><i style="--p:16%"></i></div>
+              <div data-goal="234"><dt>Carbs</dt><dd>38 g</dd><i style="--p:16%"></i></div>
+              <div data-goal="47"><dt>Fat</dt><dd>23 g</dd><i style="--p:49%"></i></div>
+              <div data-goal="30"><dt>Fiber</dt><dd>3 g</dd><i style="--p:10%"></i></div>
+            </dl>
+            <ul class="diary" id="diary" aria-label="Foods in the example diary"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tray-wrap" aria-labelledby="tray-title">
+      <div class="shell">
+        <h2 class="tray-title" id="tray-title">Tap what you ate</h2>
+        <div class="tray" id="tray">
+          <button type="button" data-food="toast" aria-pressed="true"><img src="/assets/food/egg-toast.webp" alt="" width="572" height="634"><b>Egg on toast</b><span>320 kcal</span></button>
+          <button type="button" data-food="latte" aria-pressed="true"><img src="/assets/food/latte.webp" alt="" width="474" height="318"><b>Latte</b><span>134 kcal</span></button>
+          <button type="button" data-food="pancakes" aria-pressed="false"><img src="/assets/food/pancakes.webp" alt="" width="634" height="485"><b>Berry pancakes</b><span>590 kcal</span></button>
+          <button type="button" data-food="ramen" aria-pressed="false"><img src="/assets/food/ramen.webp" alt="" width="674" height="517"><b>Ramen</b><span>720 kcal</span></button>
+          <button type="button" data-food="apple" aria-pressed="false"><img src="/assets/food/apple.webp" alt="" width="434" height="402"><b>Apple</b><span>95 kcal</span></button>
+          <button type="button" data-food="yogurt" aria-pressed="false"><img src="/assets/food/yogurt.webp" alt="" width="594" height="594"><b>Yogurt bowl</b><span>375 kcal</span></button>
+        </div>
+        <p class="tray-note">Example numbers. In the app they come from your own words, photos or barcodes.</p>
+      </div>
+    </section>
+
+    <section class="shell timeline" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">One day with it, breakfast to bedtime</h2>
+
+      <article class="moment">
+        <p class="clock">8:12</p>
+        <div class="moment-copy">
+          <h3>Say it on your way out</h3>
+          <p>Start Live Voice and talk like you would to a friend. It logs breakfast, changes it when you say “make that two eggs”, answers questions about your day and undoes the last thing if you ask.</p>
+          <p>Siri, Control Center and the Android Quick Settings tile all open it. Not in the mood to talk? Type the same sentence.</p>
+        </div>
+        <figure class="voice-demo" aria-labelledby="demo-title">
+          <figcaption class="demo-head"><strong id="demo-title">Live Voice</strong><span>Recorded example</span></figcaption>
+          <div class="demo-stage">
+            <div class="voice-mascot">
+              <img src="/assets/flash-voice-mascot.webp" width="360" height="360" loading="lazy" alt="Brulee, the pink Live Voice mascot">
+              <img class="mascot-blink" src="/assets/voice-demo/brulee-blink.webp" width="360" height="360" loading="lazy" alt="">
+              <svg class="mascot-mouth" viewBox="0 0 360 360" aria-hidden="true"><path class="mascot-smile" d="M161 283 Q172 291 183 283"/><path class="mascot-speaking" d="M157 283 Q172 275 187 283 Q172 301 157 283Z"/></svg>
             </div>
           </div>
-          <span class="demo-status"><span aria-hidden="true"></span><span id="demo-status">Ready</span></span>
-        </div>
-        <div class="demo-caption" aria-live="polite" aria-atomic="true">
-          <p id="demo-caption">“I had Greek yogurt with a banana and granola.”</p>
-          <div class="demo-result" id="demo-result"><strong>Yogurt &amp; granola bowl</strong><span>≈ 375 kcal</span></div>
-        </div>
-        <div class="demo-foot">
-          <div class="actions">
-            <button type="button" class="button compact primary" id="hear-demo" hidden>Play with sound</button>
-            <button type="button" class="button compact" id="play-demo" hidden>Run silently</button>
+          <div class="demo-caption" aria-live="polite" aria-atomic="true">
+            <span class="demo-status" id="demo-status">Ready</span>
+            <p id="demo-caption">“I had Greek yogurt with a banana and granola.”</p>
+            <div class="demo-result" id="demo-result"><strong>Yogurt &amp; granola bowl</strong><span>≈ 375 kcal</span></div>
           </div>
-          <audio id="demo-audio" preload="none" src="/assets/voice-demo/conversation.mp3"></audio>
-          <small id="demo-note" role="status">No microphone or AI requests.</small>
+          <div class="demo-foot">
+            <button type="button" class="button compact" id="hear-demo" hidden>Play with sound</button>
+            <button type="button" class="button compact" id="play-demo" hidden>Run silently</button>
+            <audio id="demo-audio" preload="none" src="/assets/voice-demo/conversation.mp3"></audio>
+            <small id="demo-note" role="status">No microphone or AI requests.</small>
+          </div>
+        </figure>
+      </article>
+
+      <article class="moment">
+        <p class="clock">1:05</p>
+        <div class="moment-copy">
+          <h3>Photograph lunch</h3>
+          <p>One photo, or up to 10 of the same table. You get calories, protein, carbs, fat and dozens of other nutrients, split by ingredient. Wrong portion? Change the grams and everything recalculates before you save.</p>
+          <p>Packaged food needs no AI at all. <a href="/guides/scan-packaged-food-barcode">Scan the barcode</a> and the label comes from Open Food Facts.</p>
         </div>
-      </figure>
+        <figure class="print">
+          <img src="/assets/food/ramen-photo.webp" width="1120" height="840" loading="lazy" alt="A bowl of ramen with noodles, two egg halves, seaweed, corn and spring onion, with a calorie estimate on each part">
+          <ul aria-label="Example estimate for this photo">
+            <li style="--x:52%;--y:26%">Corn <b>35</b></li>
+            <li style="--x:10%;--y:22%">Seaweed <b>5</b></li>
+            <li style="--x:70%;--y:76%">Eggs <b>140</b></li>
+            <li style="--x:14%;--y:70%">Noodles <b>380</b></li>
+          </ul>
+          <figcaption><strong>Ramen with egg</strong><span>720 kcal, 34 g protein</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="moment">
+        <p class="clock">4:30</p>
+        <div class="moment-copy">
+          <h3>Check the snack before you eat it</h3>
+          <p>Tap What if? and see what a food would do to the rest of your day, without logging it. Then log it, or don’t.</p>
+          <p>The things you eat all the time are two taps away in Recent, Frequent and Favorites. A daily vitamin or the same morning coffee can log itself on the days you pick.</p>
+        </div>
+        <div class="whatif" role="group" aria-label="Example What if? result for an apple">
+          <p class="whatif-title">What if I eat an apple?</p>
+          <dl>
+            <div><dt>Calories</dt><dd>+95 kcal<small>680 left</small></dd></div>
+            <div><dt>Carbs</dt><dd>+25 g<small>112 g left</small></dd></div>
+            <div><dt>Fiber</dt><dd>+4 g<small>15 g left</small></dd></div>
+          </dl>
+          <img src="/assets/food/apple.webp" width="434" height="402" loading="lazy" alt="Red apple">
+        </div>
+      </article>
+
+      <article class="moment">
+        <p class="clock">6:10</p>
+        <div class="moment-copy">
+          <h3>Train, and it counts</h3>
+          <p>Pick from 877 exercises with pictures, log sets, reps, weight and effort, and get a calorie burn worked out from what you lifted.</p>
+          <p>Runs, watch workouts and steps come in from Apple Health or Health Connect if you allow it.</p>
+        </div>
+        <div class="phone phone--pair"><img src="/assets/screenshots/exercise-library.webp" width="660" height="1435" loading="lazy" alt="Exercise library with 877 exercises and body part filters"><img src="/assets/screenshots/workouts.webp" width="660" height="1435" loading="lazy" alt="Workout diary with bench press sets, reps and weights"></div>
+      </article>
+
+      <article class="moment">
+        <p class="clock">9:00</p>
+        <div class="moment-copy">
+          <h3>Ask how it went</h3>
+          <p>Coach reads your own diary, weight, workouts, water and steps, so the answer is about you. Ask what to cook with the protein you have left, why the scale jumped, or when you’ll reach your goal.</p>
+        </div>
+        <div class="chat" role="group" aria-label="Example conversation with Coach">
+          <p class="me">What should I eat for dinner to hit my protein?</p>
+          <div class="coach"><p>You have 775 kcal and 55 g of protein left today. Options that fit:</p><ul><li>Grilled salmon with rice and greens: about 560 kcal, 44 g protein</li><li>Chicken stir-fry with vegetables: about 520 kcal, 46 g protein</li></ul></div>
+          <p class="me">And how was my week?</p>
+          <div class="coach"><p>You averaged 1,926 kcal a day, right on your 1,924 target, and logged every day. Your weight trend is down about 0.3 kg.</p></div>
+        </div>
+      </article>
+
+      <article class="moment">
+        <p class="clock clock--word">Tomorrow</p>
+        <div class="moment-copy">
+          <h3>Plan it tonight</h3>
+          <p>Open any day up to two weeks ahead and add food as usual. It waits there and starts counting when the day comes.</p>
+          <p class="soon">In the next update</p>
+        </div>
+        <ol class="weeks" aria-label="Example two-week plan">
+          <li class="today"><span>Thu</span><b>24</b></li>
+          <li><span>Fri</span><b>25</b><img src="/assets/food/ramen.webp" width="674" height="517" loading="lazy" alt="Ramen"></li>
+          <li><span>Sat</span><b>26</b></li>
+          <li><span>Sun</span><b>27</b><img src="/assets/food/pancakes.webp" width="634" height="485" loading="lazy" alt="Berry pancakes"></li>
+          <li><span>Mon</span><b>28</b></li>
+          <li><span>Tue</span><b>29</b></li>
+          <li><span>Wed</span><b>30</b><img src="/assets/food/yogurt.webp" width="594" height="594" loading="lazy" alt="Yogurt bowl"></li>
+          <li><span>Thu</span><b>31</b></li>
+          <li><span>Fri</span><b>1</b></li>
+          <li><span>Sat</span><b>2</b><img src="/assets/food/avocado-eggs.webp" width="550" height="594" loading="lazy" alt="Eggs on avocado toast"></li>
+          <li><span>Sun</span><b>3</b></li>
+          <li><span>Mon</span><b>4</b></li>
+          <li><span>Tue</span><b>5</b><img src="/assets/food/egg-toast.webp" width="572" height="634" loading="lazy" alt="Egg on toast"></li>
+          <li><span>Wed</span><b>6</b></li>
+        </ol>
+      </article>
     </section>
-<section class="section snap" id="features" aria-labelledby="snap-title">
-  <div class="wrap snap__grid">
-    <div class="snap__device reveal">
-      <div class="phone"><img src="/assets/screenshots/food.webp" alt="Fud AI reviewing a photographed meal of Greek yogurt with blueberries and granola" width="900" height="1310" loading="lazy" decoding="async"></div>
-    </div>
-    <div>
-      <h2 class="section-title reveal" id="snap-title">Snap a photo.<br> Get the whole label.</h2>
-      <p class="lede reveal" style="--d:100">Point your camera at a meal, or choose up to 10 photos of it. Fud AI estimates calories, macros, and the nutrients most apps skip, and you check every number before it’s logged.</p>
-      <dl class="readout" data-observe>
-          <div class="readout__row readout__row--big" style="--i:0"><dt>Greek yogurt bowl</dt><dd><span data-to="375">375</span><small>kcal</small></dd></div>
-          <div class="readout__row" style="--i:1"><dt>Protein</dt><dd><span data-to="17">17</span><small>g</small></dd></div>
-          <div class="readout__row" style="--i:2"><dt>Carbs</dt><dd><span data-to="52">52</span><small>g</small></dd></div>
-          <div class="readout__row" style="--i:3"><dt>Fat</dt><dd><span data-to="11">11</span><small>g</small></dd></div>
-          <div class="readout__row" style="--i:4"><dt>Fiber</dt><dd><span data-to="4">4</span><small>g</small></dd></div>
-          <div class="readout__row" style="--i:5"><dt>Sugar</dt><dd><span data-to="31">31</span><small>g</small></dd></div>
-          <div class="readout__row" style="--i:6"><dt>Calcium</dt><dd><span data-to="260">260</span><small>mg</small></dd></div>
-          <div class="readout__row" style="--i:7"><dt>Potassium</dt><dd><span data-to="420">420</span><small>mg</small></dd></div>
+
+    <section class="label-section torn torn-top" aria-labelledby="label-title">
+      <div class="shell label-grid">
+        <div>
+          <h2 id="label-title">The whole label, even when there isn’t one</h2>
+          <p class="lede">A bowl you made yourself doesn’t come with a packet. Fud AI fills in one for it, from fiber and added sugar to iron, B12 and selenium.</p>
+          <p>Set a goal or a limit for any of them and keep the ones you care about on your Home screen. Plain foods can take their numbers from the USDA table stored inside the app, which works offline.</p>
+          <img class="label-food" src="/assets/food/yogurt.webp" width="594" height="594" loading="lazy" alt="Yogurt bowl with blueberries, granola and mint">
+        </div>
+        <div class="facts">
+          <p class="facts-title">What’s in it</p>
+          <p class="facts-serving"><span>Greek yogurt, blueberries, granola, honey</span><b>330 g</b></p>
+          <p class="facts-kcal"><span>Calories</span><b>375</b></p>
+          <dl>
+            <div class="big"><dt>Fat</dt><dd>11 g</dd></div><div class="in"><dt>Saturated</dt><dd>4.8 g</dd></div>
+            <div class="big"><dt>Cholesterol</dt><dd>15 mg</dd></div>
+            <div class="big"><dt>Sodium</dt><dd>95 mg</dd></div>
+            <div class="big"><dt>Carbs</dt><dd>52 g</dd></div><div class="in"><dt>Fiber</dt><dd>4 g</dd></div><div class="in"><dt>Sugar</dt><dd>31 g</dd></div><div class="in"><dt>Added sugar</dt><dd>9 g</dd></div>
+            <div class="big"><dt>Protein</dt><dd>17 g</dd></div>
+          </dl>
+          <dl class="facts-small">
+            <div><dt>Calcium</dt><dd>260 mg</dd></div><div><dt>Iron</dt><dd>1.4 mg</dd></div>
+            <div><dt>Potassium</dt><dd>420 mg</dd></div><div><dt>Magnesium</dt><dd>52 mg</dd></div>
+            <div><dt>Zinc</dt><dd>1.9 mg</dd></div><div><dt>Folate</dt><dd>34 mcg</dd></div>
+            <div><dt>Vitamin A</dt><dd>45 mcg</dd></div><div><dt>Vitamin C</dt><dd>9 mg</dd></div>
+            <div><dt>Vitamin E</dt><dd>1.6 mg</dd></div><div><dt>Vitamin K</dt><dd>16 mcg</dd></div>
+            <div><dt>Vitamin B12</dt><dd>1.1 mcg</dd></div><div><dt>Omega-3</dt><dd>0.2 g</dd></div>
+          </dl>
+          <p class="facts-foot">An example entry. AI numbers are estimates, so check them before you save.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell cast" aria-labelledby="cast-title">
+      <div class="cast-head">
+        <h2 id="cast-title">Pick who you talk to</h2>
+        <p class="lede">Live Voice can be a plain orb or one of these eight. Give yours a name, a color and a personality.</p>
+      </div>
+      <ul>
+        <li><img src="/assets/mascots/brulee.webp" width="298" height="392" loading="lazy" alt="">Brulee</li>
+        <li><img src="/assets/mascots/jam.webp" width="392" height="386" loading="lazy" alt="">Jam</li>
+        <li><img src="/assets/mascots/star.webp" width="392" height="365" loading="lazy" alt="">Star</li>
+        <li><img src="/assets/mascots/teddy.webp" width="392" height="372" loading="lazy" alt="">Teddy</li>
+        <li><img src="/assets/mascots/alien.webp" width="392" height="368" loading="lazy" alt="">Alien</li>
+        <li><img src="/assets/mascots/croissant.webp" width="392" height="215" loading="lazy" alt="">Croissant</li>
+        <li><img src="/assets/mascots/cherry.webp" width="391" height="374" loading="lazy" alt="">Cherry</li>
+        <li><img src="/assets/mascots/bomboloni.webp" width="392" height="226" loading="lazy" alt="">Bomboloni</li>
+      </ul>
+    </section>
+
+    <section class="screens" id="screens" aria-labelledby="screens-title">
+      <div class="shell screens-head">
+        <h2 id="screens-title">Have a look around</h2>
+        <p>Real screens from the iPhone app, with made-up data. Android has the same pages.</p>
+      </div>
+      <div class="reel" tabindex="0" role="region" aria-label="App screens, scrolls sideways">
+        <figure><div class="phone"><img src="/assets/screenshots/home.webp" width="660" height="1435" loading="lazy" alt="Home with a calorie gauge, macro bars, water and today’s diary"></div><figcaption><strong>Home</strong>What you’ve had and what’s left</figcaption></figure>
+        <figure><div class="phone"><img src="/assets/screenshots/progress.webp" width="660" height="1435" loading="lazy" alt="Progress with a weight chart, goal line and weight forecast"></div><figcaption><strong>Progress</strong>Your trend, and when you could reach your goal</figcaption></figure>
+        <figure><div class="phone"><img src="/assets/screenshots/weekly-challenge.webp" width="660" height="1435" loading="lazy" alt="Weekly Challenge with rank, points and a bar for each day"></div><figcaption><strong>Weekly Challenge</strong>Optional points for logging, water and training</figcaption></figure>
+        <figure><div class="phone"><img src="/assets/screenshots/food.webp" width="660" height="1435" loading="lazy" alt="A yogurt bowl entry with its photo, calories and serving size"></div><figcaption><strong>Food</strong>Every entry stays editable</figcaption></figure>
+        <figure><div class="phone"><img src="/assets/screenshots/nutrition.webp" width="660" height="1435" loading="lazy" alt="Nutrition Details with water, macros and other nutrients against goals"></div><figcaption><strong>Nutrition Details</strong>The day’s nutrients against your goals</figcaption></figure>
+        <figure><div class="phone"><img src="/assets/screenshots/health.webp" width="660" height="1435" loading="lazy" alt="Health page with an estimated health age and diet quality"></div><figcaption><strong>Health</strong>Health age and diet quality, worked out on the phone</figcaption></figure>
+        <figure><div class="phone"><img src="/assets/screenshots/coach.webp" width="660" height="1435" loading="lazy" alt="Coach suggesting dinners that fit the calories and protein left"></div><figcaption><strong>Coach</strong>Answers from your own diary</figcaption></figure>
+        <figure><div class="phone"><img src="/assets/screenshots/voice-settings.webp" width="660" height="1435" loading="lazy" alt="Voice Assistant settings with a gallery of mascots"></div><figcaption><strong>Voice Assistant</strong>Orb, mascot, voice and language</figcaption></figure>
+        <figure><div class="phone"><img src="/assets/screenshots/ai-models.webp" width="660" height="1435" loading="lazy" alt="AI Models settings with a provider, model, key and backups"></div><figcaption><strong>AI Models</strong>Your provider, plus backups</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="shell computer" id="computer" aria-labelledby="computer-title">
+      <div>
+        <h2 id="computer-title">Or tell the AI on your computer</h2>
+        <p class="lede">Turn on Connect to Computer and Claude, Codex, OpenCode or any other app that speaks MCP can use Fud AI on your phone.</p>
+        <p>It can log a meal, look something up in your diary, plan a day or change a goal. It works over your own Wi-Fi, or your Tailscale network when you’re out, and never through our servers. Deleting and changing settings always ask on the phone first.</p>
+        <p class="computer-links"><a href="/guides/connect-computer">How to set it up</a></p>
+        <p class="soon">In the next update</p>
+      </div>
+      <div class="desk">
+        <div class="window" role="group" aria-label="Example chat with an AI on a computer">
+          <p class="window-bar"><i></i><i></i><i></i></p>
+          <p class="me">I just had the berry pancakes. Log them and tell me what’s left for today.</p>
+          <p class="tool">Used Fud AI on your phone</p>
+          <p class="reply">Logged to breakfast: 590 kcal with 14 g of protein. You have 1,334 kcal and 127 g of protein left, so a bigger lunch would fit well.</p>
+        </div>
+        <img src="/assets/food/pancakes.webp" width="634" height="485" loading="lazy" alt="Berry pancakes">
+      </div>
+    </section>
+
+    <section class="shell plans" id="plans" aria-labelledby="plans-title">
+      <h2 id="plans-title">Three ways to run the AI</h2>
+      <p class="lede" id="privacy">Logging by hand and scanning barcodes need no AI. For the rest, choose what suits you, and switch whenever you like.</p>
+      <div class="legal-table-scroll" tabindex="0" role="region" aria-label="Ways to run the AI">
+        <table class="legal-table plans-table">
+          <thead><tr><td></td><th scope="col">Your own key</th><th scope="col">On your phone</th><th scope="col">Plus or Pro</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cost</th><td data-way="Your own key">Fud AI charges nothing and sets no limit. The provider may, though Google Gemini and others have free tiers.</td><td data-way="On your phone">Free.</td><td data-way="Plus or Pro">3 free scans to try, once. Then an optional paid plan, with no free trial.</td></tr>
+            <tr><th scope="row">Set up</th><td data-way="Your own key">Paste a key from one of 18 providers. <a href="/guides/gemini-api-key">Get a free Gemini key</a>.</td><td data-way="On your phone">Apple Intelligence, or download a Gemma model, on phones that support them.</td><td data-way="Plus or Pro">Nothing. The app sends requests through our service.</td></tr>
+            <tr><th scope="row">Where it goes</th><td data-way="Your own key">Straight from your phone to the provider you chose.</td><td data-way="On your phone">Nowhere.</td><td data-way="Plus or Pro">To our service and its AI provider, to answer you.</td></tr>
+            <tr><th scope="row">Good for</th><td data-way="Your own key">Most people.</td><td data-way="On your phone">Privacy, and logging offline.</td><td data-way="Plus or Pro">Not wanting to think about keys.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="plans-more">Add backup models and the next one answers when the first is busy or out of its daily limit. The free scans cover photo and text analysis while that day’s shared allowance lasts. See <a href="/free-ai-calorie-tracker">what’s free in Fud AI</a>, or the <a href="/terms#hosted-plans">subscription terms</a>. Prices and usage limits are shown in the app before you subscribe.</p>
+      <p class="providers"><b>Works with</b> Google Gemini, OpenAI, Anthropic Claude, xAI Grok, Meta Muse, Mistral, DeepSeek, Alibaba Qwen, Z.ai GLM, Groq, Cerebras, OpenRouter, Together AI, Fireworks AI, DeepInfra, Hugging Face, Ollama and any OpenAI-compatible server.</p>
+    </section>
+
+    <section class="shell extras" aria-labelledby="extras-title">
+      <h2 id="extras-title">Also in the app</h2>
+      <dl>
+        <div style="--c:#0a84ff"><dt>Water</dt><dd>Your own goal, quick amounts and reminders.</dd></div>
+        <div style="--c:#5e5ce6"><dt>Fasting</dt><dd>A timer you start and stop, with a history you can edit.</dd></div>
+        <div style="--c:#14a3b8"><dt>Body</dt><dd>Weight and body fat with a smooth trend. Bluetooth scales can log for you.</dd></div>
+        <div style="--c:#ff375f"><dt>Goals that adapt</dt><dd>Calories adjust to how your weight really moves. Lock any number you want to keep.</dd></div>
+        <div style="--c:#ff9500"><dt>Widgets and Apple Watch</dt><dd>Totals at a glance, and water from your wrist.</dd></div>
+        <div style="--c:#30a46c"><dt>Apple Health and Health Connect</dt><dd>You choose what syncs. See the <a href="/privacy">privacy details</a>.</dd></div>
+        <div style="--c:#ff9500"><dt>Siri and sharing</dt><dd>Log by Siri phrase, or send photos over from the iPhone share sheet.</dd></div>
+        <div style="--c:#14a3b8"><dt>Backup and export</dt><dd>iCloud or Google Drive if you turn it on, plus CSV and JSON files.</dd></div>
+        <div style="--c:#5e5ce6"><dt>19 languages</dt><dd>On iPhone, iPad and Android.</dd></div>
       </dl>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="section left" aria-labelledby="left-title">
-  <div class="wrap">
-    <div class="section-head section-head--center">
-      <h2 class="section-title reveal" id="left-title">Always know what’s left.</h2>
-      <p class="lede reveal" style="--d:100">The ring counts down today’s calories and the pillars track protein, carbs, fat, fiber, and water. Widgets put the same numbers on your Home Screen, Lock Screen, and Apple Watch.</p>
-    </div>
-    <div class="dash reveal" data-observe>
-      <div class="gauge">
-        <svg viewBox="0 0 320 245" aria-hidden="true"><g class="glow"><line class="tick fill" style="--i:0" x1="47.4" y1="225.0" x2="30.1" y2="235.0"/><line class="tick fill" style="--i:1" x1="42.1" y1="214.7" x2="23.9" y2="223.1"/><line class="tick fill" style="--i:2" x1="37.7" y1="204.0" x2="18.9" y2="210.8"/><line class="tick fill" style="--i:3" x1="34.2" y1="192.9" x2="14.9" y2="198.0"/><line class="tick fill" style="--i:4" x1="31.8" y1="181.6" x2="12.1" y2="184.9"/><line class="tick fill" style="--i:5" x1="30.4" y1="170.1" x2="10.5" y2="171.7"/><line class="tick fill" style="--i:6" x1="30.0" y1="158.6" x2="10.0" y2="158.3"/><line class="tick fill" style="--i:7" x1="30.7" y1="147.0" x2="10.8" y2="145.0"/><line class="tick fill" style="--i:8" x1="32.3" y1="135.5" x2="12.7" y2="131.8"/><line class="tick fill" style="--i:9" x1="35.0" y1="124.3" x2="15.8" y2="118.8"/><line class="tick fill" style="--i:10" x1="38.7" y1="113.3" x2="20.0" y2="106.1"/><line class="tick fill" style="--i:11" x1="43.3" y1="102.7" x2="25.4" y2="93.8"/><line class="tick fill" style="--i:12" x1="48.9" y1="92.5" x2="31.8" y2="82.1"/><line class="tick fill" style="--i:13" x1="55.3" y1="82.9" x2="39.2" y2="71.0"/><line class="tick fill" style="--i:14" x1="62.6" y1="73.9" x2="47.6" y2="60.6"/><line class="tick fill" style="--i:15" x1="70.7" y1="65.6" x2="56.9" y2="51.0"/><line class="tick fill" style="--i:16" x1="79.4" y1="58.0" x2="67.0" y2="42.3"/><line class="tick fill" style="--i:17" x1="88.8" y1="51.2" x2="77.9" y2="34.5"/><line class="tick fill" style="--i:18" x1="98.8" y1="45.3" x2="89.4" y2="27.7"/><line class="tick fill" style="--i:19" x1="109.2" y1="40.3" x2="101.4" y2="21.9"/><line class="tick fill" style="--i:20" x1="120.1" y1="36.3" x2="114.0" y2="17.2"/><line class="tick fill" style="--i:21" x1="131.3" y1="33.2" x2="126.9" y2="13.7"/><line class="tick fill" style="--i:22" x1="142.7" y1="31.2" x2="140.0" y2="11.3"/><line class="tick fill" style="--i:23" x1="154.2" y1="30.1" x2="153.3" y2="10.1"/><line class="tick fill" style="--i:24" x1="165.8" y1="30.1" x2="166.7" y2="10.1"/><line class="tick fill" style="--i:25" x1="177.3" y1="31.2" x2="180.0" y2="11.3"/><line class="tick fill" style="--i:26" x1="188.7" y1="33.2" x2="193.1" y2="13.7"/><line class="tick fill" style="--i:27" x1="199.9" y1="36.3" x2="206.0" y2="17.2"/><line class="tick fill" style="--i:28" x1="210.8" y1="40.3" x2="218.6" y2="21.9"/></g><line class="tick" style="--i:29" x1="221.2" y1="45.3" x2="230.6" y2="27.7"/><line class="tick" style="--i:30" x1="231.2" y1="51.2" x2="242.1" y2="34.5"/><line class="tick" style="--i:31" x1="240.6" y1="58.0" x2="253.0" y2="42.3"/><line class="tick" style="--i:32" x1="249.3" y1="65.6" x2="263.1" y2="51.0"/><line class="tick" style="--i:33" x1="257.4" y1="73.9" x2="272.4" y2="60.6"/><line class="tick" style="--i:34" x1="264.7" y1="82.9" x2="280.8" y2="71.0"/><line class="tick" style="--i:35" x1="271.1" y1="92.5" x2="288.2" y2="82.1"/><line class="tick" style="--i:36" x1="276.7" y1="102.7" x2="294.6" y2="93.8"/><line class="tick" style="--i:37" x1="281.3" y1="113.3" x2="300.0" y2="106.1"/><line class="tick" style="--i:38" x1="285.0" y1="124.3" x2="304.2" y2="118.8"/><line class="tick" style="--i:39" x1="287.7" y1="135.5" x2="307.3" y2="131.8"/><line class="tick" style="--i:40" x1="289.3" y1="147.0" x2="309.2" y2="145.0"/><line class="tick" style="--i:41" x1="290.0" y1="158.6" x2="310.0" y2="158.3"/><line class="tick" style="--i:42" x1="289.6" y1="170.1" x2="309.5" y2="171.7"/><line class="tick" style="--i:43" x1="288.2" y1="181.6" x2="307.9" y2="184.9"/><line class="tick" style="--i:44" x1="285.8" y1="192.9" x2="305.1" y2="198.0"/><line class="tick" style="--i:45" x1="282.3" y1="204.0" x2="301.1" y2="210.8"/><line class="tick" style="--i:46" x1="277.9" y1="214.7" x2="296.1" y2="223.1"/><line class="tick" style="--i:47" x1="272.6" y1="225.0" x2="289.9" y2="235.0"/></svg>
-        <div class="gauge__center">
-          <div class="gauge__label">Calories</div>
-          <div class="gauge__value" data-to="1149">1,149</div>
-          <div class="gauge__left"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c1.2 3.2 4.8 5 4.8 9.6a4.8 4.8 0 0 1-9.6 0c0-1.9.8-3.3 1.8-4.3.2 1.6 1.1 2.5 2.1 2.5 0-3.4-.3-5.6.9-7.8z"/></svg>775 left</div>
-        </div>
-      </div>
-      <div class="pillars">
-        <div class="pillar"><span class="pillar__value" data-to="86">86</span><span class="pillar__track"><span class="pillar__fill" style="--p:61%;--i:0"></span></span><span class="pillar__name">Protein<small>55 g left</small></span></div>
-        <div class="pillar"><span class="pillar__value" data-to="97">97</span><span class="pillar__track"><span class="pillar__fill" style="--p:41%;--i:1"></span></span><span class="pillar__name">Carbs<small>137 g left</small></span></div>
-        <div class="pillar"><span class="pillar__value" data-to="46">46</span><span class="pillar__track"><span class="pillar__fill" style="--p:98%;--i:2"></span></span><span class="pillar__name">Fat<small>1 g left</small></span></div>
-        <div class="pillar"><span class="pillar__value" data-to="11">11</span><span class="pillar__track"><span class="pillar__fill" style="--p:37%;--i:3"></span></span><span class="pillar__name">Fiber<small>19 g left</small></span></div>
-        <div class="pillar"><span class="pillar__value" data-to="1750">1,750</span><span class="pillar__track"><span class="pillar__fill" style="--p:70%;--i:4"></span></span><span class="pillar__name">Water<small>750 ml left</small></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section coach" aria-labelledby="coach-title">
-  <div class="wrap coach__grid">
-    <div class="section-head">
-      <h2 class="section-title reveal" id="coach-title">A coach that has read your log.</h2>
-      <p class="lede reveal" style="--d:100">Ask how your week went or what to eat for dinner. Coach answers from your own meals, weight trend, and workouts, so the advice fits the day you’re actually having.</p>
-    </div>
-    <div class="chat reveal" data-observe data-chat role="group" aria-label="Example conversation with Coach">
-      <div class="bubble bubble--me">How am I doing this week?</div>
-      <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="bubble">Nice week. You averaged 1,926&nbsp;kcal a day, right on your 1,924 target, and you logged every day. Your weight trend is down about 0.3&nbsp;kg.</div>
-      <div class="bubble bubble--me">What should I eat for dinner to hit my protein?</div>
-      <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="bubble">You have 775&nbsp;kcal and 55&nbsp;g of protein left. Options that fit:<ul><li>Grilled salmon with rice and greens: about 560&nbsp;kcal, 44&nbsp;g protein</li><li>Chicken stir-fry with vegetables: about 520&nbsp;kcal, 46&nbsp;g protein</li></ul></div>
-    </div>
-  </div>
-</section>
-
-    <section class="screen-section" id="screens" aria-labelledby="screens-title">
-      <div id="plates"></div>
-      <div class="shell section">
-        <div class="section-intro">
-          <h2 id="screens-title">Inside the food diary</h2>
-          <p>Pick a day from the week strip or calendar, then use + to log a meal. These iPhone simulator screenshots show the restored interface with fictional data.</p>
-        </div>
-        <div class="screen-grid">
-          <figure><a href="/assets/screenshots/home.webp?v=12"><img src="/assets/screenshots/home.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="Home diary with calorie totals, nutrient progress, and diary"></a><figcaption><strong>Home</strong><span>Today’s targets and meals</span></figcaption></figure>
-          <figure id="voice-screen"><a href="/assets/screenshots/live-voice.webp?v=12"><img src="/assets/screenshots/live-voice.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="Live Voice session with a sample logged meal"></a><figcaption><strong>Live Voice</strong><span>Talk through a meal</span></figcaption></figure>
-          <figure><a href="/assets/screenshots/food.webp?v=12"><img src="/assets/screenshots/food.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="A Greek yogurt and blueberries food entry with serving size and nutrients"></a><figcaption><strong>Food details</strong><span>Review photos, portions, and estimates</span></figcaption></figure>
-          <figure><a href="/assets/screenshots/nutrition.webp?v=12"><img src="/assets/screenshots/nutrition.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="Nutrition details showing water, macros, and additional nutrients"></a><figcaption><strong>Nutrition</strong><span>Track macros, water, and more</span></figcaption></figure>
-          <figure id="progress-screen"><a href="/assets/screenshots/progress.webp?v=12"><img src="/assets/screenshots/progress.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="Progress view with sample nutrition and weight trends"></a><figcaption><strong>Progress</strong><span>Review your trends</span></figcaption></figure>
-          <figure><a href="/assets/screenshots/coach.webp?v=12"><img src="/assets/screenshots/coach.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="Sample AI Coach chat answering a question about food and protein goals"></a><figcaption><strong>AI Coach</strong><span>Ask questions about your log</span></figcaption></figure>
-          <figure><a href="/assets/screenshots/workouts.webp?v=12"><img src="/assets/screenshots/workouts.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="Workout diary with the calendar and daily totals"></a><figcaption><strong>Workouts</strong><span>Keep your set-by-set log</span></figcaption></figure>
-          <figure><a href="/assets/screenshots/ai-providers.webp?v=12"><img src="/assets/screenshots/ai-providers.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="Fud AI Settings showing cloud and on-device provider options"></a><figcaption><strong>AI providers</strong><span>Choose how your AI runs</span></figcaption></figure>
-          <figure id="voice-settings-screen"><a href="/assets/screenshots/voice-settings.webp?v=12"><img src="/assets/screenshots/voice-settings.webp?v=12" width="900" height="1310" loading="lazy" decoding="async" alt="Voice Assistant settings with Classic Orb selected in the mascot gallery"></a><figcaption><strong>Voice settings</strong><span>Choose your orb or mascot</span></figcaption></figure>
-        </div>
-        <p class="screen-note">The same diary feeds the iOS and Android widgets and the Apple Watch dashboard. Open Progress in the app for trends and the optional Weekly Challenge.</p>
+    <section class="shell next" id="next" aria-labelledby="next-title">
+      <div class="note">
+        <h2 id="next-title">Coming in the next update</h2>
+        <ul>
+          <li>Plan food up to 14 days ahead</li>
+          <li>Connect to Computer, on Wi-Fi or Tailscale</li>
+          <li>Foods that log themselves on the days you pick</li>
+          <li>12 more vitamins and minerals, and limits as well as goals</li>
+          <li>USDA numbers for plain foods, stored in the app</li>
+          <li>A Health page with a health age and diet quality score</li>
+          <li>A smoother weight trend, and a note when a jump is probably water</li>
+          <li>Your own serving units, such as “one yogurt”</li>
+          <li>Coach and Live Voice know your water, steps, saved foods and where everything is in the app</li>
+          <li>As many backup AI models as you like, with a list of free ones</li>
+          <li>Meta Muse and Z.ai, and sign-in for OpenRouter and Hugging Face</li>
+          <li>A new Weekly Challenge page, and a fresh look across both apps</li>
+        </ul>
+        <p>Everything else on this page is in the App Store and Google Play today. <a href="https://github.com/apoorvdarshan/fud-ai/releases">Past releases</a></p>
       </div>
     </section>
 
-    <section class="shell section" id="plans" aria-labelledby="plans-title">
-      <div class="section-intro" id="privacy"><h2 id="plans-title">Your diary. Your choice of AI.</h2><p>Manual logging doesn’t need AI. When you want help estimating or logging a meal, choose the setup that fits you.</p></div>
-      <div class="plan-grid">
-        <article><p class="plan-type">Use your own key</p><h3>Bring your provider.</h3><p>Fud AI doesn’t charge for BYOK or cap how often you use it. Supported requests go to the provider you configure, which may set its own limits or charges. Google Gemini offers a free tier for eligible models and regions, and supported on-device models are available for specific tasks and devices.</p><a href="/guides/gemini-api-key">Get a free Gemini API key</a> · <a href="/free-ai-calorie-tracker">What’s free in Fud AI</a></article>
-        <article><p class="plan-type">Try it, then Plus</p><h3>Let us handle the keys.</h3><p>Without a plan, the app offers 3 free hosted AI scans once, for photo and text analysis, with no key, while that day’s shared free allowance lasts. After that, the optional paid Plus plan runs the AI through Fud AI’s service; new subscriptions have no free trial. Review local prices and usage limits in the app before subscribing.</p><a href="/terms#hosted-plans">Read the subscription terms</a></article>
+    <section class="open torn torn-top on-pink" aria-labelledby="open-title">
+      <div class="shell">
+        <h2 id="open-title">Your diary lives on your phone. The code lives on GitHub.</h2>
+        <div class="open-copy">
+          <p>There’s no Fud AI account to make and no diary on our servers. AI requests carry only what the task needs. Anyone can read how it works, because the whole app is <a href="/open-source-calorie-tracker">open source</a> under the MIT License.</p>
+          <p class="actions"><a class="button" href="https://github.com/apoorvdarshan/fud-ai">Star it on GitHub<span data-stars hidden></span></a><a class="button" href="https://discord.gg/Py4VrFctP3">Join the Discord</a></p>
+        </div>
       </div>
     </section>
 
-    <section class="shell section extra-features" aria-labelledby="extra-title">
-      <div class="section-intro">
-        <h2 id="extra-title">Small things that add up.</h2>
-        <p>Use the parts that fit your routine. You can change goals, shortcuts, and health permissions whenever you need to.</p>
+    <section class="shell faq-layout" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title">Good to know</h2>
+        <p>The <a href="/guides">guides and comparisons</a> cover setup, troubleshooting and tips.</p>
+        <p>Stuck? Ask with <code>/ask</code> in the <a href="https://discord.gg/Py4VrFctP3">Fud AI Discord</a>.</p>
       </div>
-      <dl class="extra-grid">
-        <div><dt>Barcode lookup</dt><dd>Find packaged foods through Open Food Facts when label data is available, with no AI key. See how to <a href="/guides/scan-packaged-food-barcode">scan a food barcode</a>.</dd></div>
-        <div><dt>Saved meals</dt><dd>Reuse meals and compare how a portion would affect your day before adding it.</dd></div>
-        <div><dt>Water and fasting</dt><dd>Log water against your own goal or start an optional fasting timer with editable history.</dd></div>
-        <div><dt>Widgets and Apple Watch</dt><dd>Check your totals at a glance. Log water from the Watch when water tracking is on.</dd></div>
-        <div><dt>Apple Health and Health Connect</dt><dd>Choose which supported data you want to sync. See the <a href="/privacy">privacy details</a>.</dd></div>
-        <div><dt>Siri and iOS Share</dt><dd>Log a meal with a Siri shortcut or send selected food photos to Fud AI from an iOS share sheet.</dd></div>
-        <div><dt>19 languages</dt><dd>The iOS and Android apps are available in 19 languages, English included.</dd></div>
-        <div><dt>Make it yours</dt><dd>Choose your accent and the nutrient cards you want to see on Home.</dd></div>
-        <div><dt>Weekly Challenge</dt><dd>Adults can choose to join the weekly leaderboard under the <a href="/terms#community-rules">challenge rules</a>.</dd></div>
-      </dl>
-    </section>
-
-    <section class="shell section faq-layout" id="faq" aria-labelledby="faq-title">
-      <div><h2 id="faq-title">Good to know.</h2><p>Browse the <a href="/guides">Fud AI guides and comparisons</a> for setup, troubleshooting, and how to use the app.</p><p>Need more help? Join Discord and use <code>/ask</code> with the Fud AI bot.</p><a href="https://discord.gg/Py4VrFctP3">Join the Fud AI Discord</a></div>
       <div class="faq">
         <details><summary>Is Fud AI free?</summary><p>Yes. The app is free on iPhone and Android, with no ads and no Fud AI account. Manual logging, tracking, and using your own AI key don’t require a subscription, and Fud AI doesn’t cap how often you use your own key. Without a plan, you can also try 3 free hosted AI scans with no key. The Plus plan is optional and paid. See <a href="/free-ai-calorie-tracker">what’s free in Fud AI</a>.</p></details>
+        <details><summary>How accurate are the AI numbers?</summary><p>They’re estimates, and they depend on the photo, your description and the model. That’s why you see every number before it’s saved and can change any of them. Barcodes use label data instead, and plain foods can use USDA reference values.</p></details>
+        <details><summary>What can I use without an AI key?</summary><p>Manual logging, barcode lookup, food and workout history, water, and fasting don’t need an AI key. For supported devices and tasks, you can also use an on-device model. When you want AI estimates, a <a href="/guides/gemini-api-key">free Gemini API key</a> is a common place to start.</p></details>
         <details><summary>Does my whole diary go to an AI provider?</summary><p>No automatic diary upload happens. What is sent depends on the action you choose. Food analysis can send your selected photos or description, and Coach can request relevant history for an answer. See the <a href="/privacy">Privacy Policy</a>.</p></details>
+        <details><summary>Can Claude or Codex log food for me?</summary><p>Yes, from the next update. Turn on Connect to Computer in the app’s Settings and approve your computer once. The <a href="/guides/connect-computer">setup guide</a> has the steps for Claude, Codex and other apps.</p></details>
         <details><summary>Can I use it without an internet connection?</summary><p>You can use local features such as manual logging and viewing your diary offline. Remote AI and barcode lookups need a connection. Supported on-device models can handle certain tasks once downloaded.</p></details>
         <details><summary>Can I see my totals without opening the app?</summary><p>Yes. Add a home-screen widget on iOS or Android. The Apple Watch app shows nutrition totals and can log water when enabled; supported watch faces can show nutrition complications.</p></details>
-        <details><summary>What can I use without an AI key?</summary><p>Manual logging, barcode lookup, food and workout history, water, and fasting don't need an AI key. For supported devices and tasks, you can also use an on-device model. When you want AI estimates, a <a href="/guides/gemini-api-key">free Gemini API key</a> is a common place to start.</p></details>
         <details><summary>How does the fasting timer work?</summary><p>You choose when to start, stop, or edit a fast. Fud AI doesn’t infer fasting from a skipped meal or recommend how long to fast.</p></details>
+        <details><summary>Who can join the Weekly Challenge?</summary><p>Adults who choose to. Joining shares a public name and your points, never your diary. See the <a href="/terms#community-rules">challenge rules</a>.</p></details>
         <details><summary>Is there an Android APK?</summary><p><a href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker">Google Play</a> is the usual install. Signed Android release files and verification instructions are linked from <a href="https://github.com/apoorvdarshan/fud-ai/releases">GitHub Releases</a>.</p></details>
         <details><summary>Is Fud AI the same as the Fud app?</summary><p>No. Fud AI is the open-source nutrition and workout tracker by Apoorv Darshan. Use the App Store and Google Play links on this site to find the correct app.</p></details>
         <details><summary>How does Fud AI compare with Cal AI?</summary><p>Both can estimate nutrition from meal photos. Fud AI is open source and keeps your diary on your device by default. See the <a href="/vs-cal-ai">Fud AI vs Cal AI comparison</a> for differences in subscriptions, AI setup, and privacy.</p></details>
@@ -304,20 +446,22 @@
 
     <section class="download" id="get" aria-labelledby="get-title">
       <div class="shell download-inner">
-        <div><h2 id="get-title">Start with your next meal.</h2><p>For iPhone and iPad on iOS 17.6 or later, and Android 8.0 or later.</p><p><a href="https://github.com/apoorvdarshan/fud-ai">Star Fud AI on GitHub</a></p></div>
+        <div><h2 id="get-title">Start with your next meal.</h2><p>For iPhone and iPad on iOS 17.6 or later, and Android 8.0 or later.</p></div>
         <div class="actions">
           <a class="button" href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726">App Store</a>
           <a class="button" href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker">Google Play</a>
         </div>
       </div>
+      <div class="pile" aria-hidden="true"><img src="/assets/food/apple.webp" width="434" height="402" loading="lazy" alt=""><img src="/assets/mascots/jam.webp" width="392" height="386" loading="lazy" alt=""><img src="/assets/food/egg-toast.webp" width="572" height="634" loading="lazy" alt=""></div>
     </section>
   </main>
 
   <footer class="shell site-footer">
-    <div><a class="brand" href="/"><img src="/assets/fud-app-icon-180.png" alt="" width="30" height="30">Fud AI</a><p id="ownership">Fud AI is the sole proprietorship of Apoorv Darshan. <a href="https://verceltics.com/#ownership">Verceltics</a> is a software product developed and operated under Fud AI.</p></div>
+    <div><a class="brand" href="/"><img src="/assets/fud-app-icon-180.png" alt="" width="38" height="38">Fud AI</a><p id="ownership">Fud AI is the sole proprietorship of Apoorv Darshan. <a href="https://verceltics.com/#ownership">Verceltics</a> is a software product developed and operated under Fud AI.</p></div>
     <nav aria-label="App">
       <span class="footer-heading" aria-hidden="true">App</span>
-      <a href="/#features">Features</a><a href="/#faq">Questions</a>
+      <a href="/#features">Features</a><a href="/#screens">Screens</a>
+      <a href="/guides/connect-computer">Use it from your computer</a><a href="/#faq">Questions</a>
       <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a>
     </nav>
     <nav aria-label="Guides">
@@ -345,6 +489,5 @@
     <div class="footer-base"><span>© 2026 Apoorv Darshan</span><a href="https://github.com/apoorvdarshan/fud-ai/blob/main/LICENSE">MIT License</a><a href="/sitemap.xml">Sitemap</a><span id="visits" hidden></span></div>
     <script src="/visits.js?v=1" defer></script>
   </footer>
-<script src="/classic-home.js?v=1" defer></script>
 </body>
 </html>

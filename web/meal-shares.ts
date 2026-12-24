@@ -8,7 +8,7 @@ const headers = {
   "Referrer-Policy": "no-referrer",
   "X-Content-Type-Options": "nosniff",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
-  "Content-Security-Policy": `default-src 'none'; style-src ${ORIGIN}/flash.css; img-src ${ORIGIN}/assets/fud-app-icon-180.png; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
+  "Content-Security-Policy": `default-src 'none'; style-src ${ORIGIN}/flash.css; font-src ${ORIGIN}/assets/fonts/; img-src ${ORIGIN}/assets/fud-app-icon-180.png; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
 };
 interface Meal { name: string; calories: number; protein: number; carbs: number; fat: number; }
 interface Payload { v: 1; meals: Meal[]; }
@@ -124,7 +124,7 @@ function page(title: string, body: string, status: number, head: boolean): Respo
     <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
     <title>${escapeHtml(title)} · Fud AI</title><meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="Open in Fud AI to add these shared meals to your diary."><meta property="og:type" content="website">
-    <link rel="stylesheet" href="${ORIGIN}/flash.css?v=11"><link rel="icon" href="${ORIGIN}/assets/fud-app-icon-180.png">
+    <link rel="stylesheet" href="${ORIGIN}/flash.css?v=14"><link rel="icon" href="${ORIGIN}/assets/fud-app-icon-180.png">
     </head><body class="utility"><main class="utility-card">
     <a class="brand" href="/" aria-label="Fud AI home"><img src="${ORIGIN}/assets/fud-app-icon-180.png" alt="" width="34" height="34">Fud AI</a>
     <h1>${status === 200 ? "Shared meals" : escapeHtml(title)}</h1>${body}<p class="note"><a href="/privacy">Privacy</a></p></main></body></html>`, {

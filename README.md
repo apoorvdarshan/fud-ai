@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="web/assets/calorie%20logo%20transparent.png" width="120" height="120" alt="Fud AI Logo">
+  <a href="https://fud-ai.app"><img src="web/assets/opengraph.jpg" width="100%" alt="Fud AI: Just say what you ate. Brulee, a pink ice-cream character, says egg on toast and a latte is 454 calories, above photos of ramen, egg on toast, a latte and an apple."></a>
 </p>
 
 <h1 align="center">Fud AI</h1>
 
 <p align="center">
-  <strong>Eat Smart, Live Better</strong><br>
-  Snap, speak, or type your food — AI handles the rest.
+  <strong>A free, open-source calorie tracker for iPhone and Android.</strong><br>
+  Talk to it, snap a photo, scan a barcode or type. You check the numbers, then they go in your diary.
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 Open-source calorie and nutrition tracker for iPhone, iPad, and Android. Log food by voice, photo, barcode, text, or manual entry; review the estimate before saving; and track macros, water, progress, and workouts. Use your own AI key, choose a supported on-device option, or subscribe to optional Hosted Plus/Pro without managing a key. The core tracker has no required account, general Fud AI-operated cloud sync, analytics, or ads. The optional 18+ Weekly Challenge shares a display profile and aggregate scores, not your raw diary.
 
-**In this build:** Home has the seven-day diary strip, a calendar popup, and a round **+** for logging food or finding Favorites. Open Weekly Challenge inside Progress, or switch between your workout diary and exercise library inside Workouts. Live Voice starts from the orb; you can choose a mascot in Settings, and the Talk to Fud AI control on the Lock Screen and in Control Center (the Quick Settings tile and voice widget on Android) shows the one you pick. [Release notes](RELEASE_NOTES.md)
+**In this build:** Home has the calorie gauge with maintenance and deficit beside it, and Camera and Voice sit next to the round **+**, with your voice assistant above it. Progress has three pages: Progress, Challenge and Health. New since 9.2.0: planning food up to 14 days ahead, foods that log themselves, Connect to Computer, 12 more vitamins and minerals, nutrient limits, USDA numbers, your own serving units, a smoother weight trend, and any number of backup AI models. These reach the App Store and Google Play with the next update. [Release notes](RELEASE_NOTES.md)
 
 Normal updates preserve existing local and Health data.
 
@@ -37,11 +37,104 @@ Normal updates preserve existing local and Health data.
 
 ---
 
-## Business Registration
+## Screenshots
 
-Fud AI is a Udyam-registered micro enterprise in India, operating as a sole proprietorship in Services. Registration number: **UDYAM-DL-06-0225072**, registered on **9 September 2026**.
+Real screens from the iPhone app, captured on a simulator with made-up data using [`scripts/screenshots/capture-ios.sh`](scripts/screenshots/capture-ios.sh). Android has the same pages, and both have a dark mode.
 
-Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 2026**.
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/home.webp" width="230" alt="Home with the calorie gauge, macro bars, water and today's diary">
+      <br><br>
+      <b>Home</b>
+      <br>
+      <sub>What you've had and what's left, with maintenance and your deficit beside the gauge. Meals, water and fasts share one diary.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/live-voice.webp" width="230" alt="Live Voice confirming eggs and a latte, with an Undo button">
+      <br><br>
+      <b>Live Voice</b>
+      <br>
+      <sub>Talk to log meals, scan food and ask about your day, with an Undo for every change. Runs on Plus or Pro, or your own Gemini, OpenAI, xAI or Qwen key.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/food.webp" width="230" alt="A yogurt bowl entry with its photo, calories, macros and serving">
+      <br><br>
+      <b>Edit Food</b>
+      <br>
+      <sub>Every entry keeps its photo, serving and full nutrition. Change any value and the day's totals update.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/nutrition.webp" width="230" alt="Nutrition Details with water, macros and other nutrients">
+      <br><br>
+      <b>Nutrition Details</b>
+      <br>
+      <sub>Everything you've had today against your goals, from water and macros to vitamins and minerals.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/progress.webp" width="230" alt="Progress with the weight chart, trend line and forecast">
+      <br><br>
+      <b>Progress</b>
+      <br>
+      <sub>Weight, body fat and calories over any dates, with a smooth trend and a forecast for your goal.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/weekly-challenge.webp" width="230" alt="Weekly Challenge with rank, points and a bar for each day">
+      <br><br>
+      <b>Weekly Challenge</b>
+      <br>
+      <sub>Optional, 18+. Earn points for logging and hitting your goals, and see where you rank this week.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/health.webp" width="230" alt="Health page with an estimated health age and diet quality">
+      <br><br>
+      <b>Health</b>
+      <br>
+      <sub>An estimated health age and a diet quality score, worked out on your phone. Not a medical assessment.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/coach.webp" width="230" alt="Coach suggesting dinners that fit the calories and protein left">
+      <br><br>
+      <b>Coach</b>
+      <br>
+      <sub>Ask about your own numbers. Coach looks up your diary, weight, workouts, water and steps to answer.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/workouts.webp" width="230" alt="Workout diary with sets, reps, weight and the calorie burn button">
+      <br><br>
+      <b>Workouts</b>
+      <br>
+      <sub>Log sets, reps, weight and effort, then work out the calories you burned.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/exercise-library.webp" width="230" alt="Exercise library with search, filters and photos">
+      <br><br>
+      <b>Exercise Library</b>
+      <br>
+      <sub>877 exercises with photos, filters by muscle and equipment, and a page for each one.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/ai-models.webp" width="230" alt="AI Models settings with a provider, model, key and backup">
+      <br><br>
+      <b>AI Models</b>
+      <br>
+      <sub>Use any of 18 providers with your own key, or a model on your phone. Add backups, and see the free options.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="web/assets/screenshots/voice-settings.webp" width="230" alt="Voice Assistant settings with the orb and eight characters">
+      <br><br>
+      <b>Voice Assistant</b>
+      <br>
+      <sub>Talk to the plain orb or one of eight characters, and give yours a name, a color and a personality.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Features
 
@@ -52,11 +145,12 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Barcode lookup** — scan packaged foods on iOS and Android and fill nutrition from Open Food Facts when product data is available
 - **USDA reference values (optional)** — when the AI names a generic food that matches the USDA database bundled in the app, its calorie and macro estimate is replaced with USDA values for the estimated weight. Matched ingredients are marked USDA; it works offline, needs no key and is off by default
 - **Multi-photo library import** — select up to 10 existing images, add an optional note, and analyze them together
+- **Plan ahead** — add food to any day up to 14 days from now; it waits there and starts counting when the day comes
 - **Text input** — type food descriptions
 - **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)
 - **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases. Shortcuts actions also log water, read a day's diary, edit or delete an entry, and export the diary as JSON or CSV
 - **Manual Entry** — log known calories and macros without AI
-- **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth
+- **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth. You can also name your own, such as “one yogurt”
 - **Review nutrition unlock** — correct calories, macros, and detailed nutrients before logging, then lock again so serving changes scale from your edits
 - **Meal What if?** — preview how a reviewed meal changes today's calories and macros, then ask AI for a practical suggestion before logging
 - **Saved Meals** — Recents, Frequent, and Favorites with safer swipe actions, search, and drag-to-reorder
@@ -75,7 +169,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 ### Tracking
 - **Expanded nutrients** per entry — macros plus sugar, fiber, fats, cholesterol, sodium, potassium, calcium, iron, magnesium, zinc, vitamins, folate, omega-3, and more when available
 - **Custom Home nutrient cards** — swap the top cards from protein/carbs/fat to fiber, sodium, vitamin D, calcium, or other tracked nutrients
-- **Optional nutrient goals** — set or AI-estimate goals for the non-macro nutrients; these stay separate from the calorie and macro calculator
+- **Optional nutrient goals and limits** — set or AI-estimate a goal, or an upper limit, for the non-macro nutrients; these stay separate from the calorie and macro calculator
 - **Scrollable week calendar** — swipe to any past week, configurable start day
 - **Food log sorting** — keep the default grouped view, or sort meal sections by latest logging order from the Home screen
 - **Progress charts** — switch between weight, optional body fat, and calculated workout burn, alongside calorie history and macro averages (1W to All Time, or a custom range with your own start and end dates)
@@ -186,82 +280,6 @@ Photo(s) / Text / Voice
 
 For the Coach chat, every turn builds a slim system prompt from your live profile, BMR formula in use, weight forecast, today's date/timezone, and a one-line snapshot of available data. Coach then pulls relevant ranges of weight, body fat, measurements, nutrient totals, food entries, water, steps, workouts, or explicitly logged fasting sessions on demand via tool calling — ask "what was my weight in March?" or "how did my completed fasts line up with training this week?" and it fetches only the slice it needs. Coach never infers fasting from gaps in the food log.
 
-## Screenshots
-
-Nine screens from the restored iOS interface, from Home and Live Voice to Coach, Workouts, and AI settings. Captured on an iPhone simulator with fictional data using [`scripts/screenshots/capture-ios.sh`](scripts/screenshots/capture-ios.sh).
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/home.webp" width="230" alt="Home diary with calorie totals, nutrient progress, and the food diary">
-      <br><br>
-      <b>01 · Home · Dashboard</b>
-      <br>
-      <sub>Calorie ring, macro and water pillars, and one diary for meals, water and fasts. The orb next to + starts Live Voice.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/live-voice.webp" width="230" alt="Live Voice with a sample breakfast Undo card">
-      <br><br>
-      <b>02 · Live Voice · Talk to Log</b>
-      <br>
-      <sub>Talk to log meals, scan food and barcodes, and ask about your progress, with an Undo for every change. Runs on Plus or Pro, or your own Gemini, OpenAI, xAI or Qwen key.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/food.webp" width="230" alt="Food entry with its photo, serving and nutrition">
-      <br><br>
-      <b>03 · Food · Edit</b>
-      <br>
-      <sub>Every entry keeps its photo, serving and full nutrition. Change any value and the day's totals update.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/nutrition.webp" width="230" alt="Nutrition details with macros, water and micronutrients">
-      <br><br>
-      <b>04 · Nutrition · Details</b>
-      <br>
-      <sub>Today's macros against your goals, water, and detailed nutrients from sugar and fiber to vitamins and minerals.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/progress.webp" width="230" alt="Progress tab with nutrition and weight trends">
-      <br><br>
-      <b>05 · Progress · Trends</b>
-      <br>
-      <sub>Choose a date range to review nutrition, weight, and body-fat trends.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/coach.webp" width="230" alt="AI Coach chat answering from the user's data">
-      <br><br>
-      <b>06 · Coach · AI Chat</b>
-      <br>
-      <sub>Coach reads your profile, logs and trends through tool calls, so answers use your real numbers.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/workouts.webp" width="230" alt="Workout diary with the calendar, calorie estimate, and daily totals">
-      <br><br>
-      <b>07 · Workouts · Log</b>
-      <br>
-      <sub>Log sets and reps from 877 exercises with photos, routines and a rest timer, and estimate the calorie burn.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/ai-providers.webp" width="230" alt="AI provider settings with Gemini and the on-device Gemma model">
-      <br><br>
-      <b>08 · AI Providers · Your Keys</b>
-      <br>
-      <sub>Pick any of 18 LLM providers with your own key, or download Gemma 4 to run on device, with any number of backups and separate models for text.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="web/assets/screenshots/voice-settings.webp" width="230" alt="Voice Assistant settings with the Classic Orb and optional mascots">
-      <br><br>
-      <b>09 · Voice Assistant · Settings</b>
-      <br>
-      <sub>Choose the Live Voice provider, reply language, automatic photo capture, and whether to confirm before anything is saved.</sub>
-    </td>
-  </tr>
-</table>
-
 ## Calorie & Macro Calculation
 
 The app calculates personalized daily targets using established nutrition science formulas:
@@ -295,8 +313,8 @@ All values can be manually overridden in Settings, with a **Recalculate Goals** 
 
 ```
 fud-ai/
-├── ios/          # SwiftUI iOS app (v8.0 build 40)
-├── android/      # Kotlin + Jetpack Compose app (Android 8.0+, 9.0 / versionCode 50)
+├── ios/          # SwiftUI iOS app (iOS 17.6+)
+├── android/      # Kotlin + Jetpack Compose app (Android 8.0+)
 ├── web/          # Marketing site — https://fud-ai.app (static HTML/CSS, Cloudflare Workers)
 ├── APPSTORE.md   # App Store Connect listing copy (iOS)
 ├── PLAYSTORE.md  # Google Play Console listing copy (Android)
@@ -403,6 +421,12 @@ See [SECURITY.md](SECURITY.md). Use [private vulnerability reporting](https://gi
 The core tracker has no required account, general Fud AI-operated cloud sync, or analytics. BYOK keys are protected by iOS Keychain or Android EncryptedSharedPreferences, and AI requests go directly to the provider you choose. Hosted Plus/Pro requests go through Fud AI's service. Eligible data stays on the device unless you use a feature that sends it elsewhere, such as AI analysis, optional health sync or cloud backup, or sharing. Fud AI also makes service requests such as downloading exercise illustrations and checking for updates.
 
 The optional 18+ Weekly Challenge shares a display name, optional social handle, participant ID, and bounded weekly totals; no raw food logs, workouts, body measurements, or photos are sent to the challenge service. Share links can be opened by anyone who has them. **Delete All Data** clears the current app installation and requests challenge deletion when applicable; it does not remove Apple Health, Health Connect, or older backups. See the [Privacy Policy](https://fud-ai.app/privacy) and [Terms](https://fud-ai.app/terms).
+
+## Business Registration
+
+Fud AI is a Udyam-registered micro enterprise in India, operating as a sole proprietorship in Services. Registration number: **UDYAM-DL-06-0225072**, registered on **9 September 2026**.
+
+Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 2026**.
 
 ## License
 

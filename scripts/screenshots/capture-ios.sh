@@ -6,7 +6,8 @@
 #
 # Uses a dedicated headless simulator, preferring iPhone 17 Pro and falling back to
 # iPhone Duo (its outer display) if that is the only installed iOS runtime.
-# Output: one PNG per scene. Set SCREENSHOT_UDID to use a dedicated existing simulator.
+# Output: one PNG per scene. Set SCREENSHOT_UDID to use a dedicated existing simulator and
+# SCREENSHOT_APPEARANCE=light for the light theme. SCREENSHOT_ARGS adds launch arguments.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -24,6 +25,8 @@ SCENES=(
   progress:progress
   coach:coach
   workouts:workouts
+  exerciseLibrary:exercise-library
+  weeklyChallenge:weekly-challenge
   aiProviders:ai-providers
   voiceSettings:voice-settings
 )
@@ -67,7 +70,7 @@ DISPLAY_ARGS=()
 if xcrun simctl io "$UDID" enumerate | grep -q 'LCD-1'; then
   DISPLAY_ARGS=(--display=1)
 fi
-xcrun simctl ui "$UDID" appearance dark
+xcrun simctl ui "$UDID" appearance "${SCREENSHOT_APPEARANCE:-dark}"
 xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
   --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
 
@@ -82,10 +85,13 @@ mkdir -p "$DATA/Documents/ScreenshotDemo"
 cp "$ROOT/scripts/screenshots/demo-photos/"*.jpg "$DATA/Documents/ScreenshotDemo/"
 
 launch() {
+  # The Challenge page needs its own sample people, which replace the demo diary.
+  local extra=()
+  if [ "$1" = weeklyChallenge ]; then extra=(--ui-testing-challenge-samples -challengeSample first); fi
   xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
   xcrun simctl launch "$UDID" "$BUNDLE" --ui-testing --ui-testing-reset --ui-testing-onboarded --screenshot-demo \
     -screenshotScene "$1" -AppleLanguages "(en)" -AppleLocale en_US \
-    -didPromptReviewAfterFirstLog YES -WorkoutVectorsBaseURL none >/dev/null
+    -didPromptReviewAfterFirstLog YES -WorkoutVectorsBaseURL none ${extra[@]+"${extra[@]}"} ${SCREENSHOT_ARGS:-} >/dev/null
 }
 
 # The first launch after an install is slow; warm up so the first capture isn't blank.

@@ -6,8 +6,8 @@ import UIKit
 
 /// Settings → Connect to Computer: lets the AI on a computer the person approved use the app over
 /// the local network or the person's Tailscale network, while Fud AI is on screen. Off until it is
-/// turned on, and nothing listens
-/// while it is off. shared/computer-link/README.md describes the messages.
+/// turned on, and nothing listens while it is off. shared/computer-link/README.md describes the
+/// messages.
 @MainActor
 @Observable
 final class ComputerLink {

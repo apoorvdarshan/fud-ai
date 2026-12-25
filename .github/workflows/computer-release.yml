@@ -178,12 +178,20 @@ jobs:
           python3 computer/release/release.py npm archives npm
           python3 computer/release/release.py manifests archives manifests
           tar czf npm.tar.gz npm
+      # The whole repository is far too big for those who build it themselves, such as Homebrew.
+      - name: Pack the source
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          mkdir source
+          git archive --format=tar --prefix="fud-ai-$VERSION/" --add-file=LICENSE HEAD:computer | gzip -n9 > "source/fud-ai-$VERSION-source.tar.gz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: packages
           path: |
             npm.tar.gz
             manifests
+            source
           if-no-files-found: error
 
   github:
@@ -222,7 +230,7 @@ jobs:
             if [[ -f packages/manifests/NOTES.md ]]; then notes=(--notes-file packages/manifests/NOTES.md); fi
             gh release create "$GITHUB_REF_NAME" --draft --verify-tag "${notes[@]}" --title "Fud AI on the computer $VERSION"
           fi
-          gh release upload "$GITHUB_REF_NAME" archives/* packages/manifests/SHA256SUMS --clobber
+          gh release upload "$GITHUB_REF_NAME" archives/* packages/source/* packages/manifests/SHA256SUMS --clobber
           gh release edit "$GITHUB_REF_NAME" --draft=false --latest=false
 
   npm:

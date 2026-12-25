@@ -13,7 +13,7 @@ Every step can run again after a failure. What is public already is left alone.
 
 | Where | How | Switch (repository variable) |
 | --- | --- | --- |
-| GitHub Releases | six archives and `SHA256SUMS` | `COMPUTER_RELEASE` (main switch) |
+| GitHub Releases | six archives, `SHA256SUMS` and the source of this folder | `COMPUTER_RELEASE` (main switch) |
 | npm | `fud-ai` and six `fud-ai-<system>-<cpu>` packages (Windows on ARM: `@apoorvdarshan/fud-ai-win32-arm64`) | `COMPUTER_PUBLISH_NPM` |
 | crates.io | `fud-ai` and `fud-ai-*` | `COMPUTER_PUBLISH_CRATES` |
 | Homebrew tap | `Formula/fud-ai.rb` | `COMPUTER_UPDATE_TAP` |

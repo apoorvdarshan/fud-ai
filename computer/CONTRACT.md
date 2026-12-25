@@ -36,6 +36,12 @@ People bring their own AI. Support means Ko-fi and GitHub Sponsors links.
 - `fud_link::PhoneDiary` (owner link) is the same trait backed by the phone's actions; what the phone can't answer is `null` or `unsupported`.
 - `fud_link::open_current(folder) -> Arc<dyn Diary>` (owner link) forwards to the computer's or the phone's diary by the setting `diary: "computer" | "phone"`, switches live, and adds `act("link_*")`. **Web, TUI, commands and MCP get only this one.**
 
+### Which diary is used (decided by the user)
+- A phone is connected (also earlier, through Connect to Computer) and nothing was chosen: the **phone's diary, straight away**, in web, terminal, commands and MCP. Onboarding is skipped, since the phone has the profile.
+- Linking a phone the first time ends with one choice: **Use my phone's diary** (preselected) or **Keep this computer separate**. If the computer's diary already has entries and the phone's is chosen, ask once whether to add them to the phone (`link_move`). Never merge without asking.
+- No phone: the computer's own diary.
+- The choice is `act("link_use", {diary:"phone"|"computer", phone?})`, can be changed any time in Settings, applies everywhere at once, and never deletes either diary. The shell always shows which diary is open.
+
 ### Views (`view(name, args)`)
 - `state` → `{ onboarded, today, name, units:{weight:"kg"|"lb",height:"cm"|"ftin",water:"ml"|"oz",energy:"kcal"|"kJ"}, theme:{color:"fudPink",start:"#FF375F",end:"#FF6B8A",appearance:"dark"|"darkGray"|"light"|"system"}, features:{water,fasting,workouts}, diary:"computer"|"phone", phone:{name,connected}|null, ai:{ready,provider,model}, weekStartsOn:1 }`
 - `home {date}` → `{ date, isToday, isFuture, week:[{date,weekday,day,logged,calories,goal}], calories:{eaten,goal,left,maintenance,balance,balanceKind:"deficit"|"surplus"|null}, weight:{kg,date}|null, macros:{protein|carbs|fat|fiber:{eaten,goal,left}}, water:{ml,goal,left}|null, fast:{active,startedAt,goalHours,elapsedMinutes}|null, streak, meals:[{key:"breakfast"|"lunch"|"dinner"|"snack",title,totals:{calories,protein,carbs,fat},items:[Item]}] }`

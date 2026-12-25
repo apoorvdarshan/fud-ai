@@ -1,0 +1,1135 @@
+//! The whole part against a local server and made-up programs. No real key, service or keychain.
+use std::{
+    collections::HashMap,
+    path::Path,
+    sync::{Arc, Mutex},
+    time::Duration,
+};
+
+use async_trait::async_trait;
+use base64::{Engine, prelude::BASE64_STANDARD};
+use fud_types::{AiEvent, Assistant, Diary, DiaryKind, FoodRequest, Photo, Value, json};
+use tokio::{
+    io::{AsyncReadExt, AsyncWriteExt},
+    net::TcpListener,
+    sync::{broadcast, mpsc},
+};
+
+use crate::{
+    assistant::{Ai, Options},
+    programs::Places,
+};
+
+#[derive(Clone, Debug)]
+struct Asked {
+    /// Such as `POST /v1/chat/completions?x=1`.
+    line: String,
+    head: String,
+    raw: Vec<u8>,
+}
+
+impl Asked {
+    fn body(&self) -> Value {
+        serde_json::from_slice(&self.raw).unwrap_or_default()
+    }
+
+    fn header(&self, name: &str) -> Option<&str> {
+        self.head
+            .lines()
+            .filter_map(|line| line.split_once(": "))
+            .find(|(key, _)| key.eq_ignore_ascii_case(name))
+            .map(|(_, value)| value)
+    }
+}
+
+type Answer = (u16, &'static str, String);
+
+struct Server {
+    url: String,
+    asked: Arc<Mutex<Vec<Asked>>>,
+}
+
+impl Server {
+    async fn start(answer: impl Fn(&Asked) -> Answer + Send + Sync + 'static) -> Server {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        let asked: Arc<Mutex<Vec<Asked>>> = Arc::default();
+        let (seen, answer) = (asked.clone(), Arc::new(answer));
+        tokio::spawn(async move {
+            while let Ok((mut stream, _)) = listener.accept().await {
+                let (seen, answer) = (seen.clone(), answer.clone());
+                tokio::spawn(async move {
+                    let mut data = Vec::new();
+                    let mut part = [0; 65536];
+                    let request = loop {
+                        let size = stream.read(&mut part).await.unwrap_or(0);
+                        if size == 0 {
+                            return;
+                        }
+                        data.extend_from_slice(&part[..size]);
+                        let Some(end) = data.windows(4).position(|end| end == b"\r\n\r\n") else {
+                            continue;
+                        };
+                        let head = String::from_utf8_lossy(&data[..end]).into_owned();
+                        let line = head
+                            .lines()
+                            .next()
+                            .unwrap()
+                            .trim_end_matches(" HTTP/1.1")
+                            .to_owned();
+                        let request = Asked {
+                            line,
+                            head,
+                            raw: data[end + 4..].to_vec(),
+                        };
+                        if request.raw.len()
+                            >= request
+                                .header("content-length")
+                                .map_or(0, |size| size.parse().unwrap())
+                        {
+                            break request;
+                        }
+                    };
+                    let (status, kind, body) = answer(&request);
+                    seen.lock().unwrap().push(request);
+                    let head = format!(
+                        "HTTP/1.1 {status} X\r\ncontent-type: {kind}\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+                        body.len()
+                    );
+                    let _ = stream.write_all((head + &body).as_bytes()).await;
+                });
+            }
+        });
+        Server { url, asked }
+    }
+
+    fn asked(&self) -> Vec<Asked> {
+        self.asked.lock().unwrap().clone()
+    }
+}
+
+const JSON: &str = "application/json";
+
+fn chat(text: &str) -> Answer {
+    (200, JSON, json!({ "choices": [{ "message": { "role": "assistant", "content": text }, "finish_reason": "stop" }] }).to_string())
+}
+
+fn stream(events: &[Value]) -> Answer {
+    let body = events
+        .iter()
+        .map(|event| format!("data: {event}\n\n"))
+        .collect::<String>()
+        + "data: [DONE]\n\n";
+    (200, "text/event-stream", body)
+}
+
+fn egg() -> String {
+    json!({ "name": "Egg", "emoji": "🥚", "calories": 72, "protein": 6.3, "carbs": 0.4, "fat": 4.8, "serving_size_grams": 50, "sodium": 71 }).to_string()
+}
+
+struct Setup {
+    folder: tempfile::TempDir,
+    env: HashMap<String, String>,
+    addresses: HashMap<String, String>,
+}
+
+impl Setup {
+    fn new() -> Self {
+        // Nothing listens there, so servers on the real computer are never asked.
+        let nowhere = "http://127.0.0.1:9/v1";
+        let addresses = ["ollama", "lmstudio", "llamacpp", "vllm", "jan"]
+            .map(|id| (id.to_owned(), nowhere.to_owned()))
+            .into();
+        Setup {
+            folder: tempfile::tempdir().unwrap(),
+            env: HashMap::from([("LANG".into(), "en_US.UTF-8".into())]),
+            addresses,
+        }
+    }
+
+    fn at(mut self, provider: &str, url: impl Into<String>) -> Self {
+        self.addresses.insert(provider.into(), url.into());
+        self
+    }
+
+    fn env(mut self, name: &str, value: &str) -> Self {
+        self.env.insert(name.into(), value.into());
+        self
+    }
+
+    fn bin(&self) -> std::path::PathBuf {
+        let bin = self.folder.path().join("bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        bin
+    }
+
+    #[cfg(unix)]
+    fn program(self, name: &str, script: &str) -> Self {
+        use std::os::unix::fs::PermissionsExt;
+        let file = self.bin().join(name);
+        std::fs::write(
+            &file,
+            format!(
+                "#!/bin/sh\nDIR='{}'\n{script}\n",
+                self.folder.path().display()
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o755)).unwrap();
+        self
+    }
+
+    fn home(&self) -> std::path::PathBuf {
+        self.folder.path().join("home")
+    }
+
+    fn open(&self) -> Ai {
+        let folders = vec![self.bin(), "/bin".into(), "/usr/bin".into()];
+        let places = Places::new(folders, self.env.clone());
+        Ai::new(
+            &self.home(),
+            Options {
+                places,
+                keychain: false,
+                addresses: self.addresses.clone(),
+                browser: false,
+            },
+        )
+    }
+}
+
+fn say(text: &str) -> FoodRequest {
+    FoodRequest {
+        text: Some(text.into()),
+        kind: "auto".into(),
+        ..FoodRequest::default()
+    }
+}
+
+fn photo() -> Photo {
+    let mut data = std::io::Cursor::new(Vec::new());
+    image::DynamicImage::new_rgb8(8, 8)
+        .write_to(&mut data, image::ImageFormat::Png)
+        .unwrap();
+    Photo {
+        data: data.into_inner(),
+        mime: "image/png".into(),
+    }
+}
+
+fn with_photo() -> FoodRequest {
+    FoodRequest {
+        photos: vec![photo()],
+        kind: "auto".into(),
+        ..FoodRequest::default()
+    }
+}
+
+fn everything_in(folder: &Path) -> String {
+    let files = std::fs::read_dir(folder)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|file| file.is_file());
+    files
+        .map(|file| String::from_utf8_lossy(&std::fs::read(file).unwrap()).into_owned())
+        .collect()
+}
+
+// MARK: Keys
+
+#[tokio::test]
+async fn a_key_is_checked_saved_and_only_sent_in_a_header() {
+    let server = Server::start(|asked| match asked.header("x-goog-api-key") {
+        Some("good-key") if asked.line.contains("generateContent") => {
+            (200, JSON, json!({ "candidates": [{ "content": { "parts": [{ "text": egg() }] }, "finishReason": "STOP" }] }).to_string())
+        }
+        Some("good-key") => (200, JSON, json!({ "models": [{ "name": "models/gemini-9-flash", "supportedGenerationMethods": ["generateContent"] }] }).to_string()),
+        _ => (400, JSON, "{\"error\":{\"message\":\"API key not valid: bad-key\"}}".into()),
+    })
+    .await;
+    let setup = Setup::new().at("gemini", format!("{}/v1beta", server.url));
+    let ai = setup.open();
+    assert_eq!(ai.status().await["ready"], false);
+    assert_eq!(ai.analyze_food(say("an egg"), None).await["error"], "no_ai");
+
+    let refused = ai
+        .connect(json!({ "provider": "gemini", "key": "bad-key" }))
+        .await;
+    assert_eq!(refused["error"], "bad_key");
+    assert!(!refused.to_string().contains("bad-key"));
+    assert_eq!(ai.status().await["ready"], false);
+    assert_eq!(
+        ai.connect(json!({ "provider": "gemini" })).await["error"],
+        "no_key"
+    );
+    assert_eq!(
+        ai.connect(json!({ "provider": "gemini", "key": "two words" }))
+            .await["error"],
+        "bad_key"
+    );
+
+    let connected = ai
+        .connect(json!({ "provider": "gemini", "key": " good-key " }))
+        .await;
+    assert_eq!(
+        (&connected["ok"], &connected["model"]),
+        (&json!(true), &json!("gemini-flash-lite-latest"))
+    );
+    let config = std::fs::read_to_string(setup.home().join("ai.json")).unwrap();
+    assert!(!config.contains("good-key"));
+
+    // Another process sees the same.
+    let again = setup.open();
+    assert_eq!(again.status().await["ready"], true);
+    let food = again.analyze_food(say("an egg"), None).await;
+    assert_eq!(
+        (
+            &food["foods"][0]["name"],
+            &food["foods"][0]["nutrients"]["sodium"],
+            &food["provider"]
+        ),
+        (&json!("Egg"), &json!(71.0), &json!("gemini"))
+    );
+    let providers = again.providers().await;
+    let gemini = providers["providers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|provider| provider["id"] == "gemini")
+        .unwrap();
+    assert_eq!(gemini["ready"], true);
+    assert!(
+        gemini["models"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|model| model["id"] == "gemini-9-flash")
+    );
+    assert!(!providers.to_string().contains("good-key"));
+
+    for asked in server.asked() {
+        assert!(!asked.line.contains("key"), "{}", asked.line);
+        assert!(!String::from_utf8_lossy(&asked.raw).contains("good-key"));
+    }
+    again.disconnect("gemini").await;
+    assert_eq!(again.status().await["ready"], false);
+    assert!(!everything_in(&setup.home()).contains("good-key"));
+}
+
+#[tokio::test]
+async fn keys_of_the_environment_are_offered_but_not_copied() {
+    let server = Server::start(|asked| {
+        if asked.header("authorization") == Some("Bearer from-env") {
+            chat("OK")
+        } else {
+            (401, JSON, String::new())
+        }
+    })
+    .await;
+    let setup = Setup::new()
+        .at("groq", &server.url)
+        .env("GROQ_API_KEY", "from-env");
+    let ai = setup.open();
+    let groq = |list: Value| {
+        list["providers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|provider| provider["id"] == "groq")
+            .unwrap()
+            .clone()
+    };
+    let offered = groq(ai.providers().await);
+    assert_eq!(
+        (&offered["ready"], &offered["env"]),
+        (&json!(false), &json!("GROQ_API_KEY"))
+    );
+    assert_eq!(ai.connect(json!({ "provider": "groq" })).await["ok"], true);
+    assert_eq!(groq(ai.providers().await)["ready"], true);
+    assert!(!everything_in(&setup.home()).contains("from-env"));
+}
+
+#[tokio::test]
+async fn sign_in_with_openrouter() {
+    let server = Server::start(|asked| {
+        if asked.line.ends_with("/auth/keys") {
+            let body = asked.body();
+            let good = body["code"] == "the-code"
+                && body["code_challenge_method"] == "S256"
+                && body["code_verifier"].as_str().unwrap().len() >= 43;
+            return if good {
+                (200, JSON, "{\"key\":\"sk-or-new\"}".into())
+            } else {
+                (403, JSON, String::new())
+            };
+        }
+        if asked.header("authorization") == Some("Bearer sk-or-new") {
+            chat("OK")
+        } else {
+            (401, JSON, String::new())
+        }
+    })
+    .await;
+    let setup = Setup::new().at("openrouter", format!("{}/api/v1", server.url));
+    let ai = Arc::new(setup.open());
+    let started = ai
+        .connect(json!({ "provider": "openrouter", "signIn": "start" }))
+        .await;
+    let url = reqwest::Url::parse(started["signIn"]["url"].as_str().unwrap()).unwrap();
+    let part = |name: &str| {
+        url.query_pairs()
+            .find(|(key, _)| key == name)
+            .unwrap()
+            .1
+            .into_owned()
+    };
+    assert_eq!(
+        (url.path(), part("code_challenge_method")),
+        ("/auth", "S256".into())
+    );
+
+    let waiting = tokio::spawn({
+        let ai = ai.clone();
+        async move {
+            ai.connect(json!({ "provider": "openrouter", "signIn": "wait" }))
+                .await
+        }
+    });
+    let back = part("callback_url").replace("localhost", "127.0.0.1");
+    let other = reqwest::get(format!("{back}?code=evil&state=wrong"))
+        .await
+        .unwrap();
+    assert_eq!(other.status().as_u16(), 404);
+    let page = reqwest::get(format!("{back}?code=the-code&state={}", part("state")))
+        .await
+        .unwrap()
+        .text()
+        .await
+        .unwrap();
+    assert!(page.contains("signed in") && !page.contains("the-code"));
+    let answer = waiting.await.unwrap();
+    assert_eq!(
+        (&answer["ok"], &answer["model"]),
+        (&json!(true), &json!("openrouter/free"))
+    );
+    assert!(!answer.to_string().contains("sk-or-new"));
+}
+
+#[tokio::test]
+async fn local_servers_are_found_and_any_address_works() {
+    let server = Server::start(|asked| match asked.line.as_str() {
+        "GET /v1/models" => (200, JSON, json!({ "data": [{ "id": "tiny" }, { "id": "seer:4b" }] }).to_string()),
+        "POST /api/show" => (200, JSON, json!({ "capabilities": if asked.body()["model"] == "tiny" { vec!["completion"] } else { vec!["completion", "vision"] } }).to_string()),
+        _ => chat(&egg()),
+    })
+    .await;
+    let setup = Setup::new().at("ollama", format!("{}/v1", server.url));
+    let ai = setup.open();
+    let list = ai.providers().await;
+    let ollama = list["providers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|provider| provider["id"] == "ollama")
+        .unwrap();
+    assert_eq!(
+        (&ollama["ready"], &ollama["defaultModel"]),
+        (&json!(true), &json!("seer:4b"))
+    );
+    assert_eq!(
+        ai.connect(json!({ "provider": "ollama" })).await["model"],
+        "seer:4b"
+    );
+    assert_eq!(ai.analyze_food(with_photo(), None).await["ok"], true);
+
+    let address = server.url.trim_start_matches("http://");
+    assert_eq!(
+        ai.connect(json!({ "provider": "custom", "baseUrl": address }))
+            .await["model"],
+        "tiny"
+    );
+    for bad in [
+        "",
+        "ftp://x",
+        "http://user:pass@host/v1",
+        "file:///etc/passwd",
+    ] {
+        assert_eq!(
+            setup_custom(&Setup::new().open(), bad).await["error"],
+            "bad_address",
+            "{bad}"
+        );
+    }
+    assert_eq!(
+        ai.connect(json!({ "provider": "vllm" })).await["error"],
+        "connection"
+    );
+}
+
+async fn setup_custom(ai: &Ai, address: &str) -> Value {
+    ai.connect(json!({ "provider": "custom", "baseUrl": address }))
+        .await
+}
+
+// MARK: Answers
+
+/// Two services that answer as told, connected as primary and backup.
+async fn pair(
+    first: impl Fn(&Asked) -> Answer + Send + Sync + 'static,
+    second: impl Fn(&Asked) -> Answer + Send + Sync + 'static,
+) -> (Ai, Server, Server, Setup) {
+    let is_check = |asked: &Asked| String::from_utf8_lossy(&asked.raw).contains("only the word OK");
+    let one = Server::start(move |asked| {
+        if is_check(asked) {
+            chat("OK")
+        } else {
+            first(asked)
+        }
+    })
+    .await;
+    let two = Server::start(move |asked| {
+        if is_check(asked) {
+            chat("OK")
+        } else {
+            second(asked)
+        }
+    })
+    .await;
+    let setup = Setup::new().at("groq", &one.url).at("mistral", &two.url);
+    let ai = setup.open();
+    for provider in ["groq", "mistral"] {
+        assert_eq!(
+            ai.connect(json!({ "provider": provider, "key": "k" }))
+                .await["ok"],
+            true
+        );
+    }
+    assert_eq!(
+        ai.choose(json!({ "backups": [{ "provider": "mistral" }] }))
+            .await["backups"][0]["ready"],
+        true
+    );
+    one.asked.lock().unwrap().clear();
+    two.asked.lock().unwrap().clear();
+    (ai, one, two, setup)
+}
+
+#[tokio::test]
+async fn a_backup_takes_over_at_a_limit_and_after_a_bad_answer() {
+    let limit = |_: &Asked| -> Answer {
+        (
+            429,
+            JSON,
+            "{\"error\":{\"message\":\"Rate limit reached\"}}".into(),
+        )
+    };
+    let (ai, one, two, _setup) = pair(limit, |_| chat(&egg())).await;
+    let (events, mut heard) = mpsc::channel(8);
+    let answer = ai.analyze_food(say("an egg"), Some(events)).await;
+    assert_eq!(
+        (&answer["ok"], &answer["provider"]),
+        (&json!(true), &json!("mistral"))
+    );
+    assert_eq!((one.asked().len(), two.asked().len()), (1, 1));
+    let mut texts = Vec::new();
+    while let Some(AiEvent::Progress { text }) = heard.recv().await {
+        texts.push(text);
+    }
+    assert_eq!(texts, ["Working out the nutrition", "Asking Mistral"]);
+
+    let (ai, _one, _two, _setup) = pair(|_| chat("I'm sorry, I can't."), |_| chat(&egg())).await;
+    assert_eq!(
+        ai.analyze_food(say("an egg"), None).await["provider"],
+        "mistral"
+    );
+
+    let (ai, _one, _two, _setup) = pair(limit, |_| (402, JSON, "secret account data".into())).await;
+    let answer = ai.analyze_food(say("an egg"), None).await;
+    assert_eq!(answer["error"], "no_credit");
+    assert!(
+        answer["message"].as_str().unwrap().contains("Mistral")
+            && !answer.to_string().contains("secret")
+    );
+}
+
+#[tokio::test]
+async fn a_cut_off_answer_is_asked_for_once_more() {
+    let server = Server::start(|asked| {
+        if String::from_utf8_lossy(&asked.raw).contains("previous response") {
+            return chat(&egg());
+        }
+        if String::from_utf8_lossy(&asked.raw).contains("only the word OK") {
+            return chat("OK");
+        }
+        (200, JSON, json!({ "choices": [{ "message": { "content": "{\"name\":\"Eg" }, "finish_reason": "length" }] }).to_string())
+    })
+    .await;
+    let setup = Setup::new().at("groq", &server.url);
+    let ai = setup.open();
+    ai.connect(json!({ "provider": "groq", "key": "k" })).await;
+    assert_eq!(
+        ai.analyze_food(say("an egg"), None).await["foods"][0]["name"],
+        "Egg"
+    );
+}
+
+#[tokio::test]
+async fn photos_need_a_model_that_can_see() {
+    let server = Server::start(|asked| {
+        if asked.line.contains("models") {
+            (404, JSON, String::new())
+        } else {
+            chat(&egg())
+        }
+    })
+    .await;
+    let setup = Setup::new()
+        .at("groq", &server.url)
+        .at("deepseek", &server.url);
+    let ai = setup.open();
+    ai.connect(json!({ "provider": "groq", "key": "k", "model": "openai/gpt-oss-20b" }))
+        .await;
+    assert_eq!(ai.status().await["vision"], false);
+    let before = server.asked().len();
+    assert_eq!(
+        ai.analyze_food(with_photo(), None).await["error"],
+        "no_vision"
+    );
+    assert_eq!(server.asked().len(), before);
+    ai.choose(json!({ "provider": "groq", "model": "qwen/qwen3.8-27b" }))
+        .await;
+    let food = ai
+        .analyze_food(
+            FoodRequest {
+                text: Some("half of it".into()),
+                ..with_photo()
+            },
+            None,
+        )
+        .await;
+    assert_eq!(food["ok"], true, "{food}");
+    let sent = server.asked().pop().unwrap().body();
+    let content = sent["messages"][1]["content"].as_array().unwrap();
+    assert!(
+        content[0]["image_url"]["url"]
+            .as_str()
+            .unwrap()
+            .starts_with("data:image/jpeg;base64,")
+    );
+    assert!(content[1]["text"].as_str().unwrap().contains("half of it"));
+    let broken = FoodRequest {
+        photos: vec![Photo {
+            data: vec![1, 2, 3],
+            mime: "image/jpeg".into(),
+        }],
+        ..FoodRequest::default()
+    };
+    assert_eq!(ai.analyze_food(broken, None).await["error"], "photo");
+}
+
+#[tokio::test]
+async fn a_correction_keeps_what_it_does_not_know() {
+    let server = Server::start(|_| chat(&json!({ "name": "Eggs", "calories": 144, "protein": 12.6, "carbs": 0.8, "fat": 9.6, "serving_size_grams": 100 }).to_string())).await;
+    let setup = Setup::new().at("groq", &server.url);
+    let ai = setup.open();
+    ai.connect(json!({ "provider": "groq", "key": "k" })).await;
+    let old = json!({ "id": "7", "name": "Egg", "brand": "Farm", "photo": "p", "calories": 72, "protein": 6.3, "carbs": 0.4, "fat": 4.8 });
+    let food = ai.refine_food(old, "there were two").await["food"].clone();
+    assert_eq!(
+        (
+            &food["id"],
+            &food["name"],
+            &food["brand"],
+            &food["calories"]
+        ),
+        (&json!("7"), &json!("Eggs"), &json!("Farm"), &json!(144))
+    );
+    let sent = server.asked().pop().unwrap().body().to_string();
+    assert!(sent.contains("there were two") && !sent.contains("\\\"id\\\""));
+}
+
+#[tokio::test]
+async fn workouts_and_barcodes() {
+    let server = Server::start(|asked| {
+        if asked.line.starts_with("GET /api/v2/product/4006381333931") {
+            return (200, JSON, json!({ "status": 1, "product": { "product_name": "Oats", "nutriments": { "energy-kcal_100g": 370, "proteins_100g": 13 } } }).to_string());
+        }
+        if asked.line.starts_with("GET /api") { (404, JSON, String::new()) } else { chat("{\"calories\": 210, \"minutes\": 30}") }
+    })
+    .await;
+    let setup = Setup::new()
+        .at("groq", &server.url)
+        .at("openfoodfacts", &server.url);
+    let ai = setup.open();
+    assert_eq!(
+        ai.lookup_barcode("4006381 333931").await["food"]["calories"],
+        370
+    );
+    assert_eq!(ai.lookup_barcode("40063813").await["error"], "not_found");
+    assert_eq!(ai.lookup_barcode("../../x").await["error"], "bad_barcode");
+    ai.connect(json!({ "provider": "groq", "key": "k" })).await;
+    let burned = ai
+        .estimate_workout(
+            json!("30 min run"),
+            json!({ "weightKg": 70, "name": "Sam" }),
+        )
+        .await;
+    assert_eq!(burned["calories"], 210);
+    assert!(!String::from_utf8_lossy(&server.asked().pop().unwrap().raw).contains("Sam"));
+}
+
+#[tokio::test]
+async fn speech_goes_to_the_next_service_when_one_fails() {
+    let failing = Server::start(|asked| {
+        if asked.line.contains("chat") {
+            chat("OK")
+        } else {
+            (429, JSON, String::new())
+        }
+    })
+    .await;
+    let working = Server::start(|asked| {
+        if asked.line.contains("chat") {
+            chat("OK")
+        } else {
+            (200, JSON, "{\"text\":\" two eggs \"}".into())
+        }
+    })
+    .await;
+    let setup = Setup::new()
+        .at("groq", &failing.url)
+        .at("openai", &working.url);
+    let ai = setup.open();
+    assert_eq!(
+        ai.transcribe(vec![1], "audio/webm", None).await["error"],
+        "no_speech_ai"
+    );
+    for provider in ["groq", "openai"] {
+        ai.connect(json!({ "provider": provider, "key": "k" }))
+            .await;
+    }
+    let heard = ai
+        .transcribe(vec![1; 10], "audio/webm;codecs=opus", Some("pt-BR"))
+        .await;
+    assert_eq!(
+        (&heard["text"], &heard["provider"]),
+        (&json!("two eggs"), &json!("openai"))
+    );
+    let sent = String::from_utf8_lossy(&working.asked().pop().unwrap().raw).into_owned();
+    assert!(
+        sent.contains("recording.webm")
+            && sent.contains("\r\n\r\npt\r\n")
+            && sent.contains("audio/webm")
+    );
+}
+
+// MARK: Coach
+
+#[derive(Default)]
+struct Notes {
+    called: Mutex<Vec<String>>,
+}
+
+#[async_trait]
+impl Diary for Notes {
+    fn kind(&self) -> DiaryKind {
+        DiaryKind::Computer
+    }
+    async fn call(&self, name: &str, _: Value) -> Value {
+        self.called.lock().unwrap().push(name.into());
+        json!({ "ok": true, "entries": [{ "steps": 4321 }] })
+    }
+    async fn view(&self, _: &str, _: Value) -> Value {
+        json!({ "ok": true, "forecast": null })
+    }
+    async fn act(&self, name: &str, _: Value) -> Value {
+        panic!("Coach ran {name}")
+    }
+    async fn add_photo(&self, _: Photo) -> Value {
+        panic!("Coach added a photo")
+    }
+    async fn photo(&self, _: &str) -> Option<Photo> {
+        None
+    }
+    fn changes(&self) -> broadcast::Receiver<()> {
+        broadcast::channel(1).1
+    }
+}
+
+async fn talk(ai: &Ai, diary: Arc<Notes>, messages: Value) -> (Value, Vec<AiEvent>) {
+    let (events, mut heard) = mpsc::channel(100);
+    let gather = async {
+        let mut all = Vec::new();
+        while let Some(event) = heard.recv().await {
+            all.push(event);
+        }
+        all
+    };
+    tokio::join!(ai.coach(diary, messages, events), gather)
+}
+
+fn words(events: &[AiEvent]) -> String {
+    events
+        .iter()
+        .filter_map(|event| {
+            if let AiEvent::Text { delta } = event {
+                Some(delta.as_str())
+            } else {
+                None
+            }
+        })
+        .collect()
+}
+
+fn check_coach(diary: &Notes, answer: &Value, events: &[AiEvent], text: &str) {
+    assert_eq!(answer["ok"], true, "{answer}");
+    assert_eq!(answer["text"], text);
+    assert_eq!(words(events), text);
+    let called = diary.called.lock().unwrap();
+    assert!(called.iter().any(|name| name == "get_steps"));
+    // The change is only proposed.
+    assert!(!called.iter().any(|name| name == "log_water"), "{called:?}");
+    assert_eq!(
+        (
+            &answer["proposals"][0]["name"],
+            &answer["proposals"][0]["summary"]
+        ),
+        (&json!("log_water"), &json!("Log 250 ml of water"))
+    );
+    let proposals = events
+        .iter()
+        .filter(|event| matches!(event, AiEvent::Proposal { .. }))
+        .count();
+    assert_eq!(proposals, 1);
+    assert!(
+        events
+            .iter()
+            .any(|event| matches!(event, AiEvent::Tool { name, .. } if name == "get_steps"))
+    );
+    assert!(matches!(events.last(), Some(AiEvent::Done { .. })));
+}
+
+#[tokio::test]
+async fn coach_reads_the_diary_and_only_proposes_changes() {
+    let server = Server::start(|asked| {
+        let body = asked.body();
+        let messages = body["messages"].as_array().cloned().unwrap_or_default();
+        if body["stream"] != true {
+            return chat("OK");
+        }
+        let results: Vec<&Value> = messages.iter().filter(|message| message["role"] == "tool").collect();
+        if results.is_empty() {
+            let call = |index: u8, name: &str, args: &str| json!({ "index": index, "id": format!("c{index}"), "type": "function", "function": { "name": name, "arguments": args } });
+            return stream(&[
+                json!({ "choices": [{ "delta": { "content": "Let me look." } }] }),
+                json!({ "choices": [{ "delta": { "tool_calls": [call(0, "get_steps", "{\"from\":\"2026-01-01\",\"to\":\"2026-01-02\"}"), call(1, "log_water", "{\"amount\":250,\"unit\":\"ml\"}"), call(2, "erase_all", "{}")] } }] }),
+                json!({ "choices": [{ "delta": {}, "finish_reason": "tool_calls" }] }),
+            ]);
+        }
+        assert_eq!((results.len(), &results[0]["tool_call_id"]), (3, &json!("c0")));
+        assert!(results[0]["content"].as_str().unwrap().contains("4321"));
+        assert!(results[1]["content"].as_str().unwrap().contains("Nothing is saved"));
+        assert!(results[2]["content"].as_str().unwrap().contains("no such function"));
+        stream(&[json!({ "choices": [{ "delta": { "content": "You walked " } }] }), json!({ "choices": [{ "delta": { "content": "4321 steps." }, "finish_reason": "stop" }] })])
+    })
+    .await;
+    let setup = Setup::new().at("groq", &server.url);
+    let ai = setup.open();
+    ai.connect(json!({ "provider": "groq", "key": "k" })).await;
+    ai.choose(json!({ "context": "I'm vegan." })).await;
+    let diary = Arc::new(Notes::default());
+    let (answer, events) = talk(
+        &ai,
+        diary.clone(),
+        json!([{ "role": "user", "content": "How far did I walk? And log 250 ml" }]),
+    )
+    .await;
+    check_coach(
+        &diary,
+        &answer,
+        &events,
+        "Let me look.\n\nYou walked 4321 steps.",
+    );
+    let sent = server.asked().pop().unwrap().body();
+    assert!(
+        sent["messages"][0]["content"]
+            .as_str()
+            .unwrap()
+            .contains("I'm vegan.")
+    );
+    // Showing screens is for the phone.
+    assert!(
+        sent["tools"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|tool| tool["function"]["name"] != "show_screen")
+    );
+    let (nothing, _) = talk(&ai, diary, json!([])).await;
+    assert_eq!(nothing["error"], "bad_request");
+}
+
+#[tokio::test]
+async fn coach_works_with_a_model_that_knows_no_functions() {
+    let server = Server::start(|asked| {
+        let body = asked.body();
+        if body["tools"].is_array() {
+            return (400, JSON, "{\"error\":\"tiny does not support tools\"}".into());
+        }
+        let all = body.to_string();
+        if all.contains("Result of get_steps") {
+            return chat("You walked 4321 steps.");
+        }
+        if all.contains("Calling a function") {
+            return chat("```json\n{\"calls\":[{\"name\":\"get_steps\",\"args\":{\"from\":\"a\",\"to\":\"b\"}},{\"name\":\"log_water\",\"args\":{\"amount\":250,\"unit\":\"ml\"}}]}\n```");
+        }
+        chat("OK")
+    })
+    .await;
+    let setup = Setup::new();
+    let ai = setup.open();
+    ai.connect(
+        json!({ "provider": "custom", "baseUrl": format!("{}/v1", server.url), "model": "tiny" }),
+    )
+    .await;
+    let diary = Arc::new(Notes::default());
+    let (answer, events) = talk(
+        &ai,
+        diary.clone(),
+        json!({ "messages": [{ "role": "user", "content": "Steps?" }] }),
+    )
+    .await;
+    check_coach(&diary, &answer, &events, "You walked 4321 steps.");
+}
+
+// MARK: Programs
+
+#[cfg(unix)]
+mod with_programs {
+    use super::*;
+
+    /// Like Claude Code: remembers what it got and answers in its format.
+    const CLAUDE: &str = r#"
+if [ "$1" = "--version" ]; then echo "2.1.358 (Claude Code)"; exit 0; fi
+if [ "$1" = "auth" ]; then echo '{"loggedIn": true, "email": "sam@example.com"}'; exit 0; fi
+cat > "$DIR/stdin"
+printf '%s\n' "$@" > "$DIR/args"
+cp system.txt "$DIR/system"
+ls -a > "$DIR/files"
+if grep -q "Result of get_steps" "$DIR/stdin"; then TEXT='You walked 4321 steps.'
+elif grep -q "Calling a function" system.txt; then TEXT='{\"calls\":[{\"name\":\"get_steps\",\"args\":{\"from\":\"a\",\"to\":\"b\"}},{\"name\":\"log_water\",\"args\":{\"amount\":250,\"unit\":\"ml\"}}]}'
+else TEXT='{\"name\":\"Egg\",\"calories\":72,\"protein\":6.3,\"carbs\":0.4,\"fat\":4.8}'; fi
+echo '{"type":"system","subtype":"init"}'
+echo "{\"type\":\"stream_event\",\"event\":{\"type\":\"content_block_delta\",\"delta\":{\"type\":\"text_delta\",\"text\":\"$TEXT\"}}}"
+echo "{\"type\":\"result\",\"is_error\":false,\"result\":\"$TEXT\"}"
+"#;
+
+    #[tokio::test]
+    async fn claude_code() {
+        let setup = Setup::new().program("claude", CLAUDE);
+        let ai = setup.open();
+        let list = ai.providers().await;
+        let claude = &list["providers"][0];
+        assert_eq!(
+            (
+                &claude["id"],
+                &claude["ready"],
+                &claude["version"],
+                &claude["signedIn"]
+            ),
+            (
+                &json!("claude-code"),
+                &json!(true),
+                &json!("2.1.358"),
+                &json!(true)
+            )
+        );
+        assert!(!list.to_string().contains("sam@example.com"));
+        assert_eq!(
+            ai.connect(json!({ "provider": "claude-code" })).await["model"],
+            "haiku"
+        );
+
+        let words = "an egg; $(touch /tmp/pwned) \"quoted\" `x` %PATH%";
+        let food = ai
+            .analyze_food(
+                FoodRequest {
+                    text: Some(words.into()),
+                    ..with_photo()
+                },
+                None,
+            )
+            .await;
+        assert_eq!(food["foods"][0]["name"], "Egg", "{food}");
+        let read = |name: &str| std::fs::read_to_string(setup.folder.path().join(name)).unwrap();
+        // What the person wrote never gets near a command line.
+        assert!(!read("args").contains("egg"));
+        let message: Value = serde_json::from_str(&read("stdin")).unwrap();
+        assert!(
+            message["message"]["content"][1]["text"]
+                .as_str()
+                .unwrap()
+                .contains(words)
+        );
+        assert!(
+            BASE64_STANDARD
+                .decode(
+                    message["message"]["content"][0]["source"]["data"]
+                        .as_str()
+                        .unwrap()
+                )
+                .is_ok()
+        );
+        assert_eq!(
+            read("files").split_whitespace().collect::<Vec<_>>(),
+            [".", "..", "system.txt"]
+        );
+        assert!(read("args").contains("--tools\n\n"));
+
+        let diary = Arc::new(Notes::default());
+        let (answer, events) = talk(&ai, diary.clone(), json!([{ "role": "user", "content": "Steps?" }, { "role": "assistant", "content": "When?" }, { "role": "user", "content": "Today" }])).await;
+        check_coach(&diary, &answer, &events, "You walked 4321 steps.");
+    }
+
+    #[tokio::test]
+    async fn problems_of_programs() {
+        let limit = r#"[ "$1" = "--version" ] && echo "codex-cli 0.180.0" && exit 0
+            [ "$1" = "login" ] && echo "Logged in using ChatGPT" && exit 0
+            cat > /dev/null; echo '{"type":"error","message":"You’ve hit your usage limit. Upgrade or try again at Dec 27th, 2026 10:00 AM."}'; exit 1"#;
+        let signed_out = "[ \"$1\" = --version ] && echo 1.0.0 && exit 0\ncat > /dev/null; echo 'Error: No authentication information found.' >&2; exit 1";
+        let ai = Setup::new()
+            .program("codex", limit)
+            .program("copilot", signed_out);
+        let opened = ai.open();
+        let codex = opened.connect(json!({ "provider": "codex" })).await;
+        assert_eq!(codex["error"], "quota");
+        assert!(
+            codex["message"]
+                .as_str()
+                .unwrap()
+                .contains("Dec 27th, 2026 10:00 AM")
+        );
+        let copilot = opened.connect(json!({ "provider": "copilot" })).await;
+        assert_eq!(
+            (&copilot["error"], &copilot["signIn"]),
+            (&json!("signed_out"), &json!("copilot login"))
+        );
+        let goose = opened.connect(json!({ "provider": "goose" })).await;
+        assert_eq!(goose["error"], "not_installed");
+        assert!(
+            goose["installHint"]
+                .as_str()
+                .unwrap()
+                .starts_with("https://")
+        );
+        assert_eq!(
+            opened
+                .connect(json!({ "provider": "codex", "model": "x --yolo" }))
+                .await["error"],
+            "model_gone"
+        );
+    }
+
+    #[tokio::test]
+    async fn cancelling_ends_the_program_and_its_children() {
+        let setup = Setup::new().program(
+            "goose",
+            "cat > /dev/null\nsleep 60 &\necho $! > \"$DIR/child\"\nwait",
+        );
+        let ai = setup.open();
+        let asked = tokio::time::timeout(
+            Duration::from_millis(1500),
+            ai.connect(json!({ "provider": "goose" })),
+        )
+        .await;
+        assert!(asked.is_err());
+        let child = std::fs::read_to_string(setup.folder.path().join("child")).unwrap();
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        let alive = std::process::Command::new("kill")
+            .args(["-0", child.trim()])
+            .stderr(std::process::Stdio::null())
+            .status()
+            .unwrap()
+            .success();
+        assert!(!alive);
+    }
+
+    #[tokio::test]
+    async fn whisper_on_this_computer() {
+        let whisper = "printf '%s\\n' \"$@\" > \"$DIR/args\"\necho ' Two eggs'\necho ' and toast.'";
+        let setup = Setup::new().program("whisper-cli", whisper);
+        let model = setup.folder.path().join("ggml-base.bin");
+        std::fs::write(&model, "x").unwrap();
+        let setup = setup.env("WHISPER_MODEL", model.to_str().unwrap());
+        let ai = setup.open();
+        assert_eq!(ai.status().await["speech"]["provider"], "whisper");
+        let heard = ai.transcribe(vec![1], "audio/wav", Some("de")).await;
+        assert_eq!(heard["text"], "Two eggs and toast.");
+        assert!(
+            std::fs::read_to_string(setup.folder.path().join("args"))
+                .unwrap()
+                .contains("-l\nde\n")
+        );
+    }
+}
+
+/// Asks a real program one small thing, only by hand:
+/// `FUD_AI_REAL=claude-code FUD_AI_REAL_PHOTO=egg.webp cargo test -p fud-assistant real_program -- --ignored --nocapture`
+#[tokio::test]
+#[ignore = "uses the person's own plan"]
+async fn real_program() {
+    let provider = std::env::var("FUD_AI_REAL").unwrap();
+    let model = std::env::var("FUD_AI_REAL_MODEL").unwrap_or_else(|_| "haiku".into());
+    let home = tempfile::tempdir().unwrap();
+    let ai = Ai::new(
+        home.path(),
+        Options {
+            places: Places::system(),
+            keychain: false,
+            addresses: HashMap::new(),
+            browser: false,
+        },
+    );
+    let account = json!({ "selected": { "provider": provider, "model": model }, "accounts": { &provider: { "key": "none", "model": model } } });
+    std::fs::write(home.path().join("ai.json"), account.to_string()).unwrap();
+    let started = std::time::Instant::now();
+    if provider == "list" {
+        // Asks no AI anything.
+        for about in ai.providers().await["providers"].as_array().unwrap() {
+            let models = about["models"].as_array().unwrap().len();
+            println!(
+                "{} | {} | {} | {models} models | {}",
+                about["name"], about["status"], about["version"], about["ready"]
+            );
+        }
+        return println!("{:?}", started.elapsed());
+    }
+    if let Ok(file) = std::env::var("FUD_AI_REAL_PHOTO") {
+        let photos = vec![Photo {
+            data: std::fs::read(file).unwrap(),
+            mime: "image/webp".into(),
+        }];
+        println!(
+            "{:#}",
+            ai.analyze_food(
+                FoodRequest {
+                    photos,
+                    kind: "food".into(),
+                    ..FoodRequest::default()
+                },
+                None
+            )
+            .await
+        );
+    } else {
+        let diary = Arc::new(Notes::default());
+        let (answer, events) = talk(&ai, diary.clone(), json!([{ "role": "user", "content": "Look up my steps of today, then log 250 ml of water. Answer in one short sentence." }])).await;
+        println!(
+            "{answer:#}\n{events:#?}\n{:?}",
+            diary.called.lock().unwrap()
+        );
+    }
+    println!("{:?}", started.elapsed());
+}

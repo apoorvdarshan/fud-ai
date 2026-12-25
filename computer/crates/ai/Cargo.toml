@@ -11,6 +11,22 @@ description = "The AI providers of Fud AI on the computer"
 fud-types.workspace = true
 anyhow.workspace = true
 async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+futures.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+tempfile.workspace = true
 tokio.workspace = true
+uuid.workspace = true
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "http2", "system-proxy", "json", "multipart", "stream", "query"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+sha2 = "0.10"
+keyring = "4.2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[lints.rust]
+unsafe_code = "forbid"

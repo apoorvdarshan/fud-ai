@@ -994,6 +994,43 @@ echo "{\"type\":\"result\",\"is_error\":false,\"result\":\"$TEXT\"}"
     }
 
     #[tokio::test]
+    async fn a_key_that_pays_instead_of_the_plan_is_named() {
+        let codex = "[ \"$1\" = login ] && echo 'Not logged in' && exit 1\necho 'codex-cli 1.0.0'";
+        let setup = Setup::new()
+            .program("claude", CLAUDE)
+            .program("codex", codex)
+            .env("ANTHROPIC_API_KEY", "sk-ant-1")
+            .env("OPENAI_API_KEY", "sk-1");
+        let list = setup.open().providers().await;
+        let (claude, other) = (&list["providers"][0], &list["providers"][1]);
+        assert_eq!(
+            (&claude["billsKey"], &claude["status"]),
+            (
+                &json!("ANTHROPIC_API_KEY"),
+                &json!("Installed, bills ANTHROPIC_API_KEY")
+            )
+        );
+        assert!(
+            claude["note"]
+                .as_str()
+                .unwrap()
+                .contains("instead of your plan")
+        );
+        assert!(!list.to_string().contains("sk-ant-1"));
+        // Codex doesn't use this one when it runs without a window.
+        assert_eq!(
+            (&other["billsKey"], &other["ready"]),
+            (&Value::Null, &json!(false))
+        );
+
+        let setup = setup.env("CODEX_API_KEY", "sk-2");
+        let ai = setup.open();
+        assert_eq!(ai.providers().await["providers"][1]["ready"], true);
+        ai.connect(json!({ "provider": "claude-code" })).await;
+        assert_eq!(ai.status().await["billsKey"], "ANTHROPIC_API_KEY");
+    }
+
+    #[tokio::test]
     async fn problems_of_programs() {
         let limit = r#"[ "$1" = "--version" ] && echo "codex-cli 0.180.0" && exit 0
             [ "$1" = "login" ] && echo "Logged in using ChatGPT" && exit 0

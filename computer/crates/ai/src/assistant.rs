@@ -346,8 +346,13 @@ impl Ai {
         }
         let connected = config.accounts.contains_key(program.id);
         let installed = file.is_some();
+        let billed = program.billed_key(&self.options.places);
         let status = match (installed, state.signed_in, connected) {
             (false, ..) => t!("Not installed"),
+            (true, _, true) if billed.is_some() => {
+                t!("Connected, bills {}", billed.unwrap_or_default())
+            }
+            (true, ..) if billed.is_some() => t!("Installed, bills {}", billed.unwrap_or_default()),
             (true, Some(false), _) => t!("Installed, but not signed in"),
             (true, _, true) => t!("Connected"),
             (true, Some(true), _) => t!("Installed and signed in"),
@@ -356,7 +361,8 @@ impl Ai {
         json!({
             "id": program.id, "name": program.name, "kind": "program", "needsKey": false, "keyUrl": null, "free": false,
             "models": models, "defaultModel": program.models[0].0, "model": config.accounts.get(program.id).map(|account| &account.model),
-            "ready": installed && state.signed_in != Some(false), "status": status, "installHint": program.install, "note": program.note,
+            "ready": installed && (state.signed_in != Some(false) || billed.is_some()), "status": status, "installHint": program.install,
+            "note": program.note(&self.options.places), "billsKey": billed,
             "installed": installed, "signedIn": state.signed_in, "version": state.version, "signIn": program.sign_in, "speech": false, "chat": true,
         })
     }
@@ -1059,6 +1065,7 @@ impl Assistant for Ai {
             "ready": ready, "provider": config.selected.as_ref().map(|choice| &choice.provider), "name": config.selected.as_ref().map(name),
             "model": config.selected.as_ref().map(|choice| &choice.model),
             "vision": ready && config.selected.iter().chain(&config.backups).any(|choice| self.usable(choice, &config) && self.sees(choice) != Some(false)),
+            "billsKey": config.selected.as_ref().and_then(|choice| programs::find(&choice.provider)?.billed_key(&self.options.places)),
             "backups": backups, "speech": speech, "context": config.context, "referenceFoods": config.reference_foods,
             "signIn": lock(&self.sign_in).as_ref().map(|pending| json!({ "provider": "openrouter", "url": pending.url })),
         }))

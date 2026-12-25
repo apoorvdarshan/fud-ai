@@ -11,7 +11,7 @@ use std::{
 };
 
 use base64::{Engine, prelude::BASE64_STANDARD};
-use fud_types::Photo;
+use fud_types::{Photo, t};
 use serde_json::{Value, json};
 use tokio::{
     io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
@@ -49,7 +49,7 @@ pub struct Program {
     check: &'static [&'static str],
     pub models: &'static [(&'static str, &'static str)],
     pub vision: bool,
-    pub note: &'static str,
+    note: &'static str,
 }
 
 /// The program's own choice.
@@ -205,6 +205,34 @@ pub fn all() -> &'static [Program] {
 }
 
 impl Program {
+    /// The variable whose key pays instead of the person's plan. Claude Code and Codex prefer it
+    /// to their sign-in when they run without a window; Codex ignores `OPENAI_API_KEY` there.
+    pub fn billed_key(&self, places: &Places) -> Option<&'static str> {
+        let names: &[&str] = match self.sort {
+            Sort::Claude => &["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY"],
+            Sort::Codex => &["CODEX_API_KEY"],
+            _ => &[],
+        };
+        names.iter().copied().find(|name| places.has(name))
+    }
+
+    pub fn note(&self, places: &Places) -> String {
+        match self.billed_key(places) {
+            Some(key) => t!(
+                "{key} is set, so {} bills that key instead of your plan. Unset it to use your plan.",
+                self.name
+            ),
+            // Grok prefers its sign-in.
+            None if self.sort == Sort::Grok && places.has("XAI_API_KEY") => {
+                t!(
+                    "{} XAI_API_KEY is set, so without a sign-in it bills that key.",
+                    self.note
+                )
+            }
+            None => self.note.to_owned(),
+        }
+    }
+
     pub fn file(&self, places: &Places) -> Option<PathBuf> {
         places.find(self.command)
     }
@@ -281,6 +309,12 @@ impl Places {
             folders: unique,
             env,
         }
+    }
+
+    fn has(&self, name: &str) -> bool {
+        self.env
+            .get(name)
+            .is_some_and(|value| !value.trim().is_empty())
     }
 
     pub fn find(&self, command: &str) -> Option<PathBuf> {

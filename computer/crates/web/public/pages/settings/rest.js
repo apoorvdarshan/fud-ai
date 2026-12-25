@@ -1,5 +1,5 @@
 // The phone, AI apps, appearance and units, data, about and support.
-import { html, useState, api, attempt, openSheet, useAppState, applyLook, t, format, today, addDays, THEMES } from "/lib.js";
+import { html, useState, api, attempt, openSheet, useAppState, applyLook, desktop, useUpdate, t, format, today, addDays, THEMES } from "/lib.js";
 import { Button, Card, Empty, Field, Icon, IconTile, List, Notice, Row, Segmented, Select, Sheet, Spinner, confirm, toast } from "/ui.js";
 import { Waiting, moment, phoneName, usesPhone } from "/pages/progress/parts.js";
 import { Code, PhoneSays, Switch, Title, save, useSettings } from "/pages/settings/bits.js";
@@ -43,14 +43,20 @@ export function PhoneSection() {
 
 // MARK: AI apps
 
-const JSON_TEXT = JSON.stringify({ mcpServers: { "fud-ai": { command: "fud-ai", args: ["mcp"] } } }, null, 2);
-export const AppsSection = () => html`
+// The desktop app is its own MCP server, since there may be no `fud-ai` command.
+const PROGRAM = desktop?.program || "fud-ai", WINDOWS = desktop?.system === "windows";
+const JSON_TEXT = JSON.stringify({ mcpServers: { "fud-ai": { command: PROGRAM, args: ["mcp"] } } }, null, 2);
+/** The same for a terminal. PowerShell drops a bare -- on its way to programs that npm installed. */
+const START = desktop ? `${WINDOWS ? `"--" "${PROGRAM}"` : `-- "${PROGRAM.replace(/["\\$`]/g, "\\$&")}"`} mcp` : "-- fud-ai mcp";
+/** Opened on the disk image, or from the hidden place macOS puts an app that was never moved: gone later. */
+const WONT_LAST = desktop?.system === "macos" && /^\/Volumes\/|\/AppTranslocation\//.test(PROGRAM);
+export const AppsSection = () => (WONT_LAST ? html`<${Card}><${Empty} icon="move" title=${t("Move Fud AI to Applications first")} text=${t("AI apps have to find Fud AI in a place that stays. Close it, drag it to your Applications folder and open it from there. Then come back to this page.")} /><//>` : html`
   <p class="muted st-says">${t("Add Fud AI to the AI you already talk to. Then say “I had two eggs and toast” there, and it lands in the diary in use here.")}</p>
   <div class="st-groups">
-    ${[["Claude Code", "claude mcp add --scope user fud-ai -- fud-ai mcp"], ["Codex", "codex mcp add fud-ai -- fud-ai mcp"], ["OpenCode", "opencode mcp add fud-ai --global -- fud-ai mcp"]].map(([name, command]) => html`<${Card} key=${name}><div class="stack"><div class="line"><${IconTile} icon="computer" size=${40} /><h3>${name}</h3></div><p class="muted small">${t("Run this once in a terminal:")}</p><${Code} label=${t("Copy the command for {name}", { name })}>${command}<//></div><//>`)}
+    ${[["Claude Code", `claude mcp add --scope user fud-ai ${START}`], ["Codex", `codex mcp add fud-ai ${START}`], ["OpenCode", `opencode mcp add fud-ai --global ${START}`]].map(([name, command]) => html`<${Card} key=${name}><div class="stack"><div class="line"><${IconTile} icon="computer" size=${40} /><h3>${name}</h3></div><p class="muted small">${t("Run this once in a terminal:")}</p><${Code} label=${t("Copy the command for {name}", { name })}>${command}<//></div><//>`)}
     <${Card}><div class="stack"><div class="line"><${IconTile} icon="computer" size=${40} /><h3>${t("Claude Desktop and others")}</h3></div><p class="muted small">${t("Add this to the app's MCP settings:")}</p><${Code} label=${t("Copy the settings")}>${JSON_TEXT}<//></div><//>
   </div>
-  <${Notice}>${t("Start a new chat in the app afterwards. It can read your diary and add to it, so only add it to an AI you trust.")}<//>`;
+  <${Notice}>${t("Start a new chat in the app afterwards. It can read your diary and add to it, so only add it to an AI you trust.")}<//>`);
 
 // MARK: Appearance and units
 
@@ -82,7 +88,11 @@ const textOf = (answer) => { const text = answer.text ?? answer.content ?? answe
 const FORMATS = { json: ["application/json", "JSON"], csv: ["text/csv", "CSV"], md: ["text/markdown", "Markdown"] };
 
 function pickFile(accept) {
-  return new Promise((resolve) => { const input = document.createElement("input"); input.type = "file"; input.accept = accept; input.onchange = () => resolve(input.files[0] || null); input.oncancel = () => resolve(null); input.click(); });
+  return new Promise((resolve) => { const input = document.createElement("input"); input.type = "file"; input.accept = accept; input.hidden = true;
+    const done = (file) => { input.remove(); resolve(file); };
+    input.onchange = () => done(input.files[0] || null); input.oncancel = () => done(null);
+    // Safari's engine only tells about Cancel when the field is in the page.
+    document.body.append(input); input.click(); });
 }
 
 function EraseSheet({ onClose }) {
@@ -140,9 +150,10 @@ export function DataSection() {
 const Links = ({ label, rows }) => html`<${List} label=${label}>${rows.map(([icon, title, href, subtitle, color]) => html`<${Row} key=${href} icon=${icon} color=${color} title=${title} subtitle=${subtitle} href=${href} />`)}<//>`;
 
 export function AboutSection() {
-  const state = useAppState();
+  const state = useAppState(), update = useUpdate(), version = desktop?.version || state.version;
   return html`
-    <${Card}><div class="line st-now"><img src="/img/icon-192.png" alt="" width="64" height="64" /><div class="grow"><h2>Fud AI</h2><p class="muted">${state.version ? t("Version {n} on this computer", { n: state.version }) : t("On this computer")}</p><p class="muted small">${t("Free and open source. No account, no ads, nothing to buy.")}</p></div></div><//>
+    <${Card}><div class="line st-now"><img src="/img/icon-192.png" alt="" width="64" height="64" /><div class="grow"><h2>Fud AI</h2><p class="muted">${version ? t("Version {n} on this computer", { n: version }) : t("On this computer")}</p><p class="muted small">${t("Free and open source. No account, no ads, nothing to buy.")}</p></div></div>
+      ${update && html`<div class="st-update"><b>${t("Fud AI {version} is out", { version: update.version })}</b><${Button} small icon="download" href=${update.url}>${t("Download")}<//></div>`}<//>
     <div class="st-groups">
       <${Links} label=${t("Help")} rows=${[["warning", t("Report a bug"), LINKS.bug, t("On GitHub"), "burn"], ["plus-circle", t("Request a feature"), LINKS.feature, t("On GitHub"), "food"], ["support", "Discord", LINKS.discord, t("Ask questions and meet others"), "fast"], ["text", t("Contact"), LINKS.contact, "apoorv@fud-ai.app", "water"]]} />
       <${Links} label=${t("Phone apps")} rows=${[["phone", t("Fud AI for iPhone"), LINKS.ios, "App Store"], ["phone", t("Fud AI for Android"), LINKS.android, "Google Play", "food"], ["star", t("Star Fud AI on GitHub"), LINKS.source, t("The source code is there too"), "burn"]]} />

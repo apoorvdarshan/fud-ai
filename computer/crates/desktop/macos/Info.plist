@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Fud AI</string>
+	<key>CFBundleDisplayName</key>
+	<string>Fud AI</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.fud-ai.computer</string>
+	<key>CFBundleExecutable</key>
+	<string>fud-ai-desktop</string>
+	<key>CFBundleIconFile</key>
+	<string>app</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>MacOSX</string>
+	</array>
+	<key>LSMinimumSystemVersion</key>
+	<string>12.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.healthcare-fitness</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Free and open source under the MIT license.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Fud AI uses the camera to take photos of your food and to scan barcodes.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Fud AI uses the microphone so you can say what you ate.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Fud AI looks for your phone on your Wi-Fi when you connect it, or for an AI on another computer at home when you set that up.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_fudai._tcp</string>
+	</array>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Fud AI saves your exports and backups in your Downloads folder.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

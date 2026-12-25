@@ -30,7 +30,7 @@ fn instructions(kind: Option<DiaryKind>) -> String {
     const COMPUTER_ASKS: &str = "Before deleting something or changing settings, goals or the profile, say exactly what will change and ask the user. Send confirmed: true only after they said yes.\nSay something is saved only after the tool says ok.";
     match kind {
         Some(DiaryKind::Computer) => format!(
-            "These tools use the user's Fud AI calorie diary on this computer: their food, goals, weight, water, fasts, workouts and settings.\n{LOGGING}\n{COMPUTER_ASKS}\nThe user can see the diary with fud-ai web or fud-ai tui. choose_diary switches to the diary on their phone."
+            "These tools use the user's Fud AI calorie diary on this computer: their food, goals, weight, water, fasts, workouts and settings.\n{LOGGING}\n{COMPUTER_ASKS}\nThe user can see the diary in the Fud AI app on this computer, or with fud-ai web or fud-ai tui. choose_diary switches to the diary on their phone."
         ),
         Some(DiaryKind::Phone) => format!(
             "These tools use the real Fud AI calorie tracker on the user's phone: their diary, goals, weight, water, fasts, workouts and settings.\n{PHONE}\n{LOGGING}\n{ASKS}"
@@ -43,7 +43,7 @@ fn instructions(kind: Option<DiaryKind>) -> String {
 
 fn not_set_up() -> String {
     t!(
-        "Fud AI isn't set up yet. Ask the user which diary they want:\n1. The Fud AI app on their phone. {} Once it is on the phone, call connect_phone.\n2. A diary on this computer, without a phone. Call choose_diary with diary: computer, or the user can run fud-ai web in a terminal to set it up in the browser.",
+        "Fud AI isn't set up yet. Ask the user which diary they want:\n1. The Fud AI app on their phone. {} Once it is on the phone, call connect_phone.\n2. A diary on this computer, without a phone. Call choose_diary with diary: computer, or the user can set it up in the Fud AI app for Mac and Windows (https://www.fud-ai.app/download) or in the browser with fud-ai web.",
         get_app()
     )
 }
@@ -393,7 +393,7 @@ impl Server {
         }
         let next = if state["onboarded"] == false {
             t!(
-                " It is new, so its goals aren't theirs yet: the user can set them with fud-ai web, or you can ask for sex, birthday, height, weight, activity and goal and save them with update_profile and log_weight."
+                " It is new, so its goals aren't theirs yet: the user can set them in the Fud AI app on this computer or with fud-ai web, or you can ask for sex, birthday, height, weight, activity and goal and save them with update_profile and log_weight."
             )
         } else {
             String::new()

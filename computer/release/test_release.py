@@ -1,5 +1,6 @@
 """python3 -m unittest discover computer/release — uses no network and changes nothing in the checkout."""
 
+import hashlib
 import json
 import os
 import shutil
@@ -23,6 +24,8 @@ class Release(unittest.TestCase):
         self.archives = self.folder / "archives"
         for target, about in release.TARGETS.items():
             release.write(self.archives / about["archive"], release.make_archive(target, PROGRAM))
+        for name in release.INSTALLERS:
+            release.write(self.archives / name, name)
 
     def test_a_tag_must_fit_the_version(self):
         release.check_tag(f"computer-v{release.version()}")
@@ -41,10 +44,12 @@ class Release(unittest.TestCase):
             self.assertEqual(release.read_program(target, self.archives), PROGRAM)
 
     def test_a_missing_download_stops_everything(self):
-        (self.archives / "fud-ai-linux-x64.tar.gz").unlink()
-        for make in [release.npm, release.manifests]:
-            with self.assertRaises(SystemExit):
-                make(self.archives, self.folder / "out")
+        for name in ["fud-ai-linux-x64.tar.gz", *release.INSTALLERS]:
+            (self.archives / name).rename(self.folder / name)
+            for make in [release.npm, release.manifests]:
+                with self.assertRaises(SystemExit):
+                    make(self.archives, self.folder / "out")
+            (self.folder / name).rename(self.archives / name)
 
     def test_npm_packages(self):
         out = self.folder / "npm"
@@ -93,6 +98,8 @@ class Release(unittest.TestCase):
         out = self.folder / "out"
         release.manifests(self.archives, out)
         sums = dict(reversed(line.split()) for line in (out / "SHA256SUMS").read_text().splitlines())
+        self.assertEqual(set(sums), {file.name for file in self.archives.iterdir()})
+        self.assertEqual(sums["Fud-AI.dmg"], hashlib.sha256(b"Fud-AI.dmg").hexdigest())
         formula = (out / "homebrew/fud-ai.rb").read_text()
         self.assertNotIn("@", formula)
         for system in ["macos", "linux"]:
@@ -118,6 +125,7 @@ class Release(unittest.TestCase):
         core = tomllib.loads((copy / "crates/core/Cargo.toml").read_text())
         self.assertEqual((core["package"]["name"], core["lib"]["name"]), ("fud-ai-core", "fud_core"))
         self.assertEqual(tomllib.loads((copy / "crates/cli/Cargo.toml").read_text())["package"]["name"], "fud-ai")
+        self.assertIs(tomllib.loads((copy / "crates/desktop/Cargo.toml").read_text())["package"]["publish"], False)
 
 
 if __name__ == "__main__":

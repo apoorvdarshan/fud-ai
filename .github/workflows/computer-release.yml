@@ -2,11 +2,12 @@
 # A tag such as computer-v2.0.0 releases. Started by hand it only builds and checks.
 #
 # Repository variables, off unless "true":
-#   COMPUTER_RELEASE         the main switch: without it a tag only builds and checks
+#   COMPUTER_RELEASE         the main switch: without it a tag only builds and checks. The app for
+#                            Mac and Windows (Fud-AI.dmg, Fud-AI-Setup.exe) belongs to it
 #   COMPUTER_PUBLISH_NPM     npm (trusted publishing, no secret)
 #   COMPUTER_PUBLISH_CRATES  crates.io (trusted publishing, no secret)
-#   COMPUTER_SIGN_MACOS      signs the macOS programs and has Apple check them, also when started by
-#                            hand (secrets DEVELOPER_ID_APPLICATION_* and APP_STORE_CONNECT_*)
+#   COMPUTER_SIGN_MACOS      signs the macOS programs and the app and has Apple check them, also when
+#                            started by hand (secrets DEVELOPER_ID_APPLICATION_* and APP_STORE_CONNECT_*)
 #   COMPUTER_UPDATE_TAP      the Homebrew tap (secret HOMEBREW_TAP_TOKEN: contents of the tap only)
 name: Computer release
 
@@ -111,14 +112,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: aarch64-apple-darwin, runner: macos-latest }
-          - { target: x86_64-apple-darwin, runner: macos-15-intel }
+          - { target: aarch64-apple-darwin, runner: macos-latest, desktop: true }
+          - { target: x86_64-apple-darwin, runner: macos-15-intel, desktop: true }
           - { target: x86_64-unknown-linux-musl, runner: ubuntu-latest }
           - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm }
-          - { target: x86_64-pc-windows-msvc, runner: windows-latest }
-          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm }
+          - { target: x86_64-pc-windows-msvc, runner: windows-latest, desktop: true }
+          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm, desktop: true }
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: read
     env:
@@ -141,10 +142,13 @@ jobs:
           # Windows then needs no Visual C++ package either.
           CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
           CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+          DESKTOP: ${{ matrix.desktop }}
         run: |
           rustup toolchain install "$RUST" --profile minimal --target "$TARGET"
           rustup default "$RUST"
           cargo build --locked --release --package fud-ai --target "$TARGET"
+          # On its own, so the command-line program stays the same with and without it.
+          if [[ "$DESKTOP" == true ]]; then cargo build --locked --release --package fud-desktop --target "$TARGET"; fi
 
       - name: Start it once and pack it
         run: |
@@ -155,31 +159,59 @@ jobs:
           if [[ "$RUNNER_OS" == Windows ]]; then python=python; fi
           "$python" computer/release/release.py archive "$TARGET" "$program" archives
 
+      - name: Start the app's program once
+        if: matrix.desktop
+        run: |
+          program=fud-ai-desktop
+          if [[ "$RUNNER_OS" == Windows ]]; then program+=.exe; fi
+          mkdir desktop
+          cp "computer/target/$TARGET/release/$program" desktop/
+          bash computer/release/smoke.sh "desktop/$program" "$VERSION"
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: archive-${{ matrix.target }}
           path: archives/*
           if-no-files-found: error
 
-  # In a job of its own, so no code of others runs next to the certificate.
-  sign:
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.desktop
+        with:
+          name: desktop-${{ matrix.target }}
+          path: desktop/*
+          if-no-files-found: error
+
+  # Makes the app for Mac, and signs everything for macOS when that is switched on. In a job of its
+  # own, so no code of others runs next to the certificate.
+  mac:
     needs: [check, build]
     runs-on: macos-latest
-    timeout-minutes: 60
+    # Apple is asked twice, and each answer may take a while.
+    timeout-minutes: 100
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: vars.COMPUTER_SIGN_MACOS == 'true'
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: desktop-*-apple-darwin
+          path: programs
+      - name: Make the app
+        run: |
+          bash computer/release/desktop/make-app.sh programs/desktop-aarch64-apple-darwin/fud-ai-desktop \
+            programs/desktop-x86_64-apple-darwin/fud-ai-desktop "app/Fud AI.app"
+      - name: Pack it unsigned
+        if: vars.COMPUTER_SIGN_MACOS != 'true'
+        run: bash computer/release/desktop/make-dmg.sh "app/Fud AI.app" installer/Fud-AI.dmg
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: vars.COMPUTER_SIGN_MACOS == 'true'
         with:
           pattern: archive-*-apple-darwin
           path: archives
           merge-multiple: true
-      - name: Sign the macOS programs and have Apple check them
+      - name: Sign everything for macOS, pack it and have Apple check it
         if: vars.COMPUTER_SIGN_MACOS == 'true'
         env:
           CERTIFICATE_P12: ${{ secrets.DEVELOPER_ID_APPLICATION_P12 }}
@@ -187,7 +219,7 @@ jobs:
           NOTARY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
           NOTARY_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
           NOTARY_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-        run: bash computer/release/sign-macos.sh archives
+        run: bash computer/release/sign-macos.sh archives "app/Fud AI.app" installer/Fud-AI.dmg
       - name: Start the signed one
         if: vars.COMPUTER_SIGN_MACOS == 'true'
         env:
@@ -203,9 +235,87 @@ jobs:
           name: signed-macos
           path: archives/*
           if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-installer-mac
+          path: installer/*
+          if-no-files-found: error
+
+  # Not signed: there is no certificate for Windows.
+  windows:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: desktop-*-pc-windows-msvc
+          path: programs
+      - name: Make the setup
+        run: |
+          sudo apt-get update && sudo apt-get install --yes --no-install-recommends nsis
+          mkdir installer
+          makensis -V2 "-DVERSION=$VERSION" "-DOUT=$PWD/installer/Fud-AI-Setup.exe" \
+            "-DX64=$PWD/programs/desktop-x86_64-pc-windows-msvc/fud-ai-desktop.exe" \
+            "-DARM64=$PWD/programs/desktop-aarch64-pc-windows-msvc/fud-ai-desktop.exe" computer/release/desktop/installer.nsi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-installer-windows
+          path: installer/*
+          if-no-files-found: error
+
+  # Installs and opens the finished downloads, as a person would.
+  desktop-check:
+    needs: [check, mac, windows]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-latest, system: mac }
+          - { runner: macos-15-intel, system: mac }
+          - { runner: windows-latest, system: windows }
+          - { runner: windows-11-arm, system: windows }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: archive-installer-${{ matrix.system }}
+          path: installer
+      - name: Check the image and the app in it
+        if: matrix.system == 'mac'
+        env:
+          SIGNED: ${{ vars.COMPUTER_SIGN_MACOS == 'true' && 'signed' || '' }}
+        run: bash computer/release/desktop/check-macos.sh installer/Fud-AI.dmg "$VERSION" pictures "$SIGNED"
+      - name: Install, use, update and uninstall it
+        if: matrix.system == 'windows'
+        shell: pwsh
+        run: computer/release/desktop/check-windows.ps1 installer/Fud-AI-Setup.exe $env:VERSION pictures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: pictures-${{ matrix.runner }}
+          path: pictures/*
+          if-no-files-found: warn
+          # A second try after a failure brings its own.
+          overwrite: true
 
   package:
-    needs: [check, test, build, sign]
+    needs: [check, test, build, mac, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -247,7 +357,7 @@ jobs:
           if-no-files-found: error
 
   github:
-    needs: [check, package]
+    needs: [check, package, desktop-check]
     if: needs.check.outputs.publishes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15

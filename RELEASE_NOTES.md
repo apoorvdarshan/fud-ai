@@ -5,6 +5,17 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## computer-v2.2.0
+
+Fud AI is a real app on Mac and Windows now. Download it, double-click it, and it opens in its own window. No terminal needed.
+
+• **Mac:** `Fud-AI.dmg`, for Apple silicon and Intel, macOS 12 or newer. Signed, and checked by Apple.
+• **Windows:** `Fud-AI-Setup.exe`, for Windows 10 and 11, also on ARM. It isn't signed yet, so Windows shows "Windows protected your PC". Choose More info, then Run anyway.
+• It has the same screens as `fud-ai web` and uses the same diary, so you can use both.
+• It tells you when a new version is out.
+
+The other files below are for the terminal. `npm install -g fud-ai@latest` or `brew upgrade fud-ai` gets that one.
+
 ## computer-v2.1.0
 
 • 32 more AI services to choose from, such as Ollama Cloud, Amazon Bedrock, Azure OpenAI, Venice AI, Kilo Gateway, Requesty and Cloudflare Workers AI. The list has a search box now.

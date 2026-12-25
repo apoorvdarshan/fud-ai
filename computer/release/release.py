@@ -23,6 +23,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent
 TARGETS = json.loads((HERE / "targets.json").read_text())
+# The app in a window of its own, for those who never use a terminal.
+INSTALLERS = ["Fud-AI.dmg", "Fud-AI-Setup.exe"]
+DOWNLOADS = [*(about["archive"] for about in TARGETS.values()), *INSTALLERS]
 REPOSITORY = "https://github.com/apoorvdarshan/fud-ai"
 SITE = "https://www.fud-ai.app"
 DESCRIPTION = "Calorie tracker for your browser and terminal, with your own AI"
@@ -86,7 +89,7 @@ def read_program(target: str, archives: Path) -> bytes:
 
 
 def check_complete(archives: Path) -> None:
-    missing = [target["archive"] for target in TARGETS.values() if not (archives / target["archive"]).is_file()]
+    missing = [name for name in DOWNLOADS if not (archives / name).is_file()]
     if missing:
         raise SystemExit(f"Missing: {', '.join(missing)}")
 
@@ -129,13 +132,14 @@ def npm(archives: Path, out: Path) -> None:
 def manifests(archives: Path, out: Path) -> None:
     check_complete(archives)
     number = version()
-    sums = {about["npm"]: hashlib.sha256((archives / about["archive"]).read_bytes()).hexdigest() for about in TARGETS.values()}
+    digests = {name: hashlib.sha256((archives / name).read_bytes()).hexdigest() for name in DOWNLOADS}
+    sums = {about["npm"]: digests[about["archive"]] for about in TARGETS.values()}
     urls = {about["npm"]: f"{REPOSITORY}/releases/download/computer-v{number}/{about['archive']}" for about in TARGETS.values()}
     # The section of this tag in RELEASE_NOTES.md. Without one, GitHub writes the notes.
     notes = (WORKSPACE.parent / "RELEASE_NOTES.md").read_text().split(f"\n## computer-v{number}\n")
     if len(notes) == 2:
         write(out / "NOTES.md", notes[1].split("\n## ")[0].strip() + "\n")
-    write(out / "SHA256SUMS", "".join(f"{sums[about['npm']]}  {about['archive']}\n" for about in TARGETS.values()))
+    write(out / "SHA256SUMS", "".join(f"{digest}  {name}\n" for name, digest in digests.items()))
 
     formula = (HERE / "homebrew.rb.in").read_text().replace("@VERSION@", number)
     for name in ["darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64"]:
@@ -154,23 +158,25 @@ def manifests(archives: Path, out: Path) -> None:
     }
     write(out / "scoop/fud-ai.json", json.dumps(scoop, indent=4) + "\n")
 
+    # The command-line program. Its name differs from the app's in "Installed apps", or winget would
+    # take the app for it and offer the wrong update.
     package = "ApoorvDarshan.FudAI"
     head = f"PackageIdentifier: {package}\nPackageVersion: {number}\n"
-    schema = "# yaml-language-server: $schema=https://aka.ms/winget-manifest.{}.1.10.0.schema.json\n\n"
+    schema = "# yaml-language-server: $schema=https://aka.ms/winget-manifest.{}.1.28.0.schema.json\n\n"
     installers = "".join(
         f"  - Architecture: {cpu}\n    InstallerUrl: {urls[name]}\n    InstallerSha256: {sums[name].upper()}\n"
         for cpu, name in [("x64", "win32-x64"), ("arm64", "win32-arm64")]
     )
     folder = out / "winget"
-    write(folder / f"{package}.yaml", schema.format("version") + head + "DefaultLocale: en-US\nManifestType: version\nManifestVersion: 1.10.0\n")
+    write(folder / f"{package}.yaml", schema.format("version") + head + "DefaultLocale: en-US\nManifestType: version\nManifestVersion: 1.28.0\n")
     write(folder / f"{package}.installer.yaml", schema.format("installer") + head
           + "InstallerType: zip\nNestedInstallerType: portable\nNestedInstallerFiles:\n  - RelativeFilePath: fud-ai.exe\n    PortableCommandAlias: fud-ai\n"
-          + f"Installers:\n{installers}ManifestType: installer\nManifestVersion: 1.10.0\n")
+          + f"Installers:\n{installers}ManifestType: installer\nManifestVersion: 1.28.0\n")
     write(folder / f"{package}.locale.en-US.yaml", schema.format("defaultLocale") + head
           + "PackageLocale: en-US\nPublisher: Apoorv Darshan\nPublisherUrl: https://www.fud-ai.app\n"
-          + f"PublisherSupportUrl: {REPOSITORY}/issues\nPackageName: Fud AI\nPackageUrl: {SITE}\nLicense: MIT\nLicenseUrl: {REPOSITORY}/blob/main/plugins/fud-ai/server/LICENSE\n"
+          + f"PublisherSupportUrl: {REPOSITORY}/issues\nPackageName: Fud AI CLI\nPackageUrl: {SITE}\nLicense: MIT\nLicenseUrl: {REPOSITORY}/blob/main/plugins/fud-ai/server/LICENSE\n"
           + f"ShortDescription: {DESCRIPTION}\nMoniker: fud-ai\nTags:\n  - calorie-tracker\n  - cli\n  - mcp\n  - nutrition\n  - tui\n"
-          + f"ReleaseNotesUrl: {REPOSITORY}/releases/tag/computer-v{number}\nManifestType: defaultLocale\nManifestVersion: 1.10.0\n")
+          + f"ReleaseNotesUrl: {REPOSITORY}/releases/tag/computer-v{number}\nManifestType: defaultLocale\nManifestVersion: 1.28.0\n")
 
 
 def crates(workspace: Path = WORKSPACE) -> None:

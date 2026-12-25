@@ -1,5 +1,5 @@
 // Coach: conversations with the person's own AI about their diary. Changes wait for a Confirm.
-import { html, useEffect, useLayoutEffect, useRef, useState, useView, useAppState, useWide, api, attempt, t, format, openSheet, navigate, listOf } from "/lib.js";
+import { html, useEffect, useLayoutEffect, useRef, useState, useView, useAppState, useWide, api, attempt, desktop, t, format, openSheet, navigate, listOf } from "/lib.js";
 import { Button, Empty, Icon, IconButton, IconTile, Menu, Notice, Sheet, Spinner, confirm, toast } from "/ui.js";
 import { Markdown } from "/pages/coach/markdown.js";
 import { decide, open, retry, send, startNew, stop, textOf, useChat } from "/pages/coach/chat.js";
@@ -34,7 +34,7 @@ function Proposal({ proposal }) {
 }
 
 async function copy(text) {
-  try { await navigator.clipboard.writeText(text); toast(t("Copied")); } catch { toast(t("Your browser didn't allow copying."), { bad: true }); }
+  try { await navigator.clipboard.writeText(text); toast(t("Copied")); } catch { toast(desktop ? t("Copying didn't work.") : t("Your browser didn't allow copying."), { bad: true }); }
 }
 
 function Message({ message, live, doing }) {

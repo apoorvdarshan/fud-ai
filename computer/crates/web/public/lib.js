@@ -22,13 +22,25 @@ export {
   t, setWords,
 };
 
+// MARK: The desktop app
+
+/** { system: "macos" | "windows", version, program } in the desktop app's own window, null in a browser. */
+export const desktop = window.fudDesktop || null;
+if (desktop) document.documentElement.dataset.desktop = desktop.system;
+/** The newer desktop app there is, { version, url }, or null. It can come at any time. */
+export function useUpdate() {
+  const [update, set] = useState(() => desktop?.update || null);
+  useEffect(() => { const look = () => set(window.fudDesktop?.update || null); look(); addEventListener("fud-desktop-update", look); return () => removeEventListener("fud-desktop-update", look); }, []);
+  return update;
+}
+
 // MARK: Server
 
 export class ApiError extends Error {
   constructor(code, message, answer) { super(message); this.code = code; this.answer = answer; }
 }
 
-const offline = () => new ApiError("offline", t("Fud AI on this computer isn't running. Start it with “fud-ai web” in a terminal."));
+const offline = () => new ApiError("offline", desktop ? t("Fud AI stopped working. Close it and open it again.") : t("Fud AI on this computer isn't running. Start it with “fud-ai web” in a terminal."));
 
 async function post(path, body, options = {}) {
   let response;
@@ -51,6 +63,8 @@ async function post(path, body, options = {}) {
   let answer;
   try { answer = await response.json(); } catch { throw new ApiError("bad_answer", t("Something went wrong. Try again.")); }
   if (!response.ok || (answer && answer.ok === false)) {
+    // The server names the terminal here, but in its own window Fud AI is what macOS asks about.
+    if (desktop?.system === "macos" && answer?.error === "blocked") answer.message = t("This Mac doesn't let Fud AI use the local network. Turn on Fud AI in System Settings, Privacy & Security, Local Network, then close Fud AI and open it again.");
     throw new ApiError(answer?.error || `http_${response.status}`, answer?.message || t("Something went wrong. Try again."), answer);
   }
   return answer;
@@ -161,7 +175,7 @@ export function useView(name, args, { keep = false } = {}) {
     if (skip) return;
     entry.users.add(redraw);
     // It may have come between drawing and now.
-    if (entry.data !== last.current) redraw();
+    if (entry.data !== last.current || entry.error) redraw();
     if (!entry.asking && Date.now() - entry.at > 1000) load(entry);
     return () => { entry.users.delete(redraw); letGo(entry); };
   }, [entry]);

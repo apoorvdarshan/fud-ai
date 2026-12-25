@@ -1,6 +1,6 @@
 // The shell: signing in with the opening link, the menu, the pages, and the sheets every page can open.
-import { html, render, useState, useEffect, useRef, api, t, emit, on, listen, route, navigate, useRoute, useAppState, useView, applyLook, setAppState, prefetch, dayText, openSheet, refresh, format } from "/lib.js";
-import { Icon, Spinner, Empty, Button, Skeleton, Mascot, toast } from "/ui.js";
+import { html, render, useState, useEffect, useRef, api, t, emit, on, listen, route, navigate, useRoute, useAppState, useView, applyLook, setAppState, prefetch, dayText, openSheet, refresh, format, desktop, useUpdate } from "/lib.js";
+import { Icon, IconButton, Spinner, Empty, Button, Skeleton, Mascot, toast } from "/ui.js";
 import { Sheets, Keys } from "/sheets.js";
 
 const PAGES = {
@@ -39,7 +39,16 @@ function DiaryState({ state }) {
 }
 const sameDay = at => (format.date(at, "relative") === t("Today") ? format.time(at) : `${format.date(at)}, ${format.time(at)}`);
 
+/** Draws the note about a newer desktop app, until it is closed for that version. */
+function useUpdateNote() {
+  const update = useUpdate();
+  const [closed, setClosed] = useState(() => { try { return localStorage.getItem("update-closed"); } catch { return null; } });
+  const close = () => { setClosed(update.version); try { localStorage.setItem("update-closed", update.version); } catch { /* until the next start */ } };
+  return () => update && update.version !== closed && html`<div class="update" role="status"><b>${t("Fud AI {version} is out", { version: update.version })}</b><${Button} small kind="soft" icon="download" href=${update.url}>${t("Download")}<//><${IconButton} icon="close" size=${15} label=${t("Close")} onClick=${close} /></div>`;
+}
+
 function Shell({ state }) {
+  const updateNote = useUpdateNote();
   const at = useRoute();
   const name = at.parts[0] === "home" || !at.parts.length ? "home" : at.parts[0];
   const main = useRef();
@@ -54,18 +63,19 @@ function Shell({ state }) {
       <button type="button" class="btn primary side-add" onClick=${() => openSheet("add")}><${Icon} name="plus" size=${19} /><span>${t("Add food")}</span><kbd>N</kbd></button>
       <div class="side-links">${menu.map(link)}</div>
       <div class="side-end">
+        ${updateNote()}
         ${state.ai?.ready === false && html`<button type="button" class="connect-ai" onClick=${() => openSheet("connect-ai")}><${Icon} name="ai" size=${20} /><span class="row-text"><b>${t("Connect an AI")}</b><small>${t("For photos, voice and text")}</small></span></button>`}
         <${DiaryState} state=${state} />
       </div>
     </nav>
-    <main id="main" ref=${main} tabindex="-1"><div class="top-state"><${DiaryState} state=${state} /><a class="top-health" href="#/health" aria-current=${page === "health" ? "page" : undefined}><${Icon} name="health" size=${17} />${t("Health")}</a></div><${LazyPage} name=${page} args=${{ route: at }} key=${page} /></main>
+    <main id="main" ref=${main} tabindex="-1"><div class="top-state"><${DiaryState} state=${state} /><a class="top-health" href="#/health" aria-current=${page === "health" ? "page" : undefined}><${Icon} name="health" size=${17} />${t("Health")}</a></div>${updateNote()}<${LazyPage} name=${page} args=${{ route: at }} key=${page} /></main>
     <nav class="tabs" aria-label=${t("Main")}>${menu.filter(([key]) => TABS.includes(key)).map(link)}</nav>
   </div>`;
 }
 
 function Locked({ message }) {
   return html`<div class="alone"><${Mascot} name="teddy" size=${120} /><h1>${t("Open Fud AI again")}</h1>
-    <p class="muted">${message || t("This browser isn't let in yet. Run this in a terminal and use the link it opens:")}</p><code>fud-ai web</code>
+    ${desktop ? html`<p class="muted">${t("Your diary didn't open. Close Fud AI and open it again.")}</p>` : html`<p class="muted">${message || t("This browser isn't let in yet. Run this in a terminal and use the link it opens:")}</p><code>fud-ai web</code>`}
     <${Button} kind="soft" icon="refresh" onClick=${() => location.reload()}>${t("Try again")}<//></div>`;
 }
 
@@ -74,7 +84,7 @@ function App() {
   const [here, setHere] = useState(true);
   useEffect(() => { const a = on("locked", () => setLocked(true)), b = on("connection", setHere); return () => { a(); b(); }; }, []);
   if (locked) return html`<${Locked} />`;
-  return html`<${Ready} />${!here && html`<div class="offline" role="status"><${Icon} name="cloudoff" size=${18} />${t("Fud AI stopped. Start it again with “fud-ai web”.")}</div>`}`;
+  return html`<${Ready} />${!here && html`<div class="offline" role="status"><${Icon} name="cloudoff" size=${18} />${desktop ? t("Fud AI stopped. Close it and open it again.") : t("Fud AI stopped. Start it again with “fud-ai web”.")}</div>`}`;
 }
 
 function Ready() {

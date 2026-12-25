@@ -21,3 +21,4 @@
 .wo-detail-head { display: flex; align-items: flex-start; gap: 8px; } .wo-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; } .wo-steps li::marker { color: var(--accent-text); font-weight: 800; }
 @media (max-width: 480px) { .wo-week { gap: 0; } .wo-week .icon-btn { width: 28px; } .wo-set { grid-template-columns: 22px repeat(3, minmax(0, 1fr)) 42px 26px; gap: 6px; } .wo-set .icon-btn { width: 26px; } .wo-stats { padding: 14px 8px; } }
 @media (max-width: 560px) { .wo-start { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .wo-start > .wo-add { display: contents; } .wo-start .btn { width: 100%; padding-inline: 8px; } }
+@media (max-width: 402px) { [data-desktop] .wo-start { display: flex; } [data-desktop] .wo-start .btn { width: auto; flex: 1 1 40%; } }

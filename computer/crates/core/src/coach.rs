@@ -389,7 +389,7 @@ pub fn read(data: &Data, name: &str, args: &Value, now: &Now) -> Option<Answer> 
         "get_exercise_lift_history" => return Some(lift_history(data, args, today)),
         "open_screen" | "set_diary_date" | "open_food_entry" => {
             return Some(Err(unsupported(t!(
-                "This only works on the phone. On the computer, open Fud AI with fud-ai web or fud-ai tui."
+                "This only works on the phone. On the computer, open the Fud AI app, or use fud-ai web or fud-ai tui."
             ))));
         }
         _ => return None,

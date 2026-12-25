@@ -1,12 +1,12 @@
 // The camera, the microphone, barcodes and photos from files.
-import { html, useState, useEffect, useRef, api, t } from "/lib.js";
+import { html, useState, useEffect, useRef, api, desktop, t } from "/lib.js";
 import { Button, IconButton, Icon, Notice, Select, Spinner, Field } from "/ui.js";
 import { readBarcode, isBarcode } from "/ean.js";
 
 /** A JPEG no larger than an AI needs, turned the right way up. */
 export async function shrink(file, most = 1600) {
   let picture;
-  try { picture = await createImageBitmap(file, { imageOrientation: "from-image" }); } catch { throw new Error(t("This browser can't open {name}. Use a JPEG, PNG or WebP.", { name: file.name || t("that photo") })); }
+  try { picture = await createImageBitmap(file, { imageOrientation: "from-image" }); } catch { const name = file.name || t("that photo"); throw new Error(desktop ? t("Fud AI can't open {name}. Use a JPEG, PNG or WebP.", { name }) : t("This browser can't open {name}. Use a JPEG, PNG or WebP.", { name })); }
   const k = Math.min(1, most / Math.max(picture.width, picture.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(picture.width * k); canvas.height = Math.round(picture.height * k);
@@ -25,8 +25,19 @@ export function pickPhotos(done, multiple = true) {
   input.click();
 }
 
+/** Where to allow it: next to the address in a browser, in the system's settings for the desktop app. */
+const mayNotUse = {
+  camera: () => ({
+    macos: t("Fud AI may not use the camera. Turn on Fud AI in System Settings, Privacy & Security, Camera, then close Fud AI and open it again."),
+    windows: t("Fud AI may not use the camera. In Windows, open Settings, Privacy & security, Camera, and let desktop apps use the camera. Then try again."),
+  })[desktop?.system] || t("The browser may not use the camera. Allow it next to the address, then try again."),
+  microphone: () => ({
+    macos: t("Fud AI may not use the microphone. Turn on Fud AI in System Settings, Privacy & Security, Microphone, then close Fud AI and open it again."),
+    windows: t("Fud AI may not use the microphone. In Windows, open Settings, Privacy & security, Microphone, and let desktop apps use the microphone. Then try again."),
+  })[desktop?.system] || t("The browser may not use the microphone. Allow it next to the address, then try again."),
+};
 const cameraProblem = error => ({
-  NotAllowedError: t("The browser may not use the camera. Allow it next to the address, then try again."),
+  NotAllowedError: mayNotUse.camera(),
   NotFoundError: t("No camera was found on this computer."),
   NotReadableError: t("Another app is using the camera. Close it, then try again."),
 }[error?.name] || t("The camera didn't start."));
@@ -148,7 +159,7 @@ export function VoiceView({ onText }) {
         } catch (error) { if (here.current) { set("failed"); setProblem(error.message); } }
       };
       record.start(); set("recording");
-    } catch (error) { set("failed"); setProblem(error?.name === "NotFoundError" ? t("No microphone was found on this computer.") : t("The browser may not use the microphone. Allow it next to the address, then try again.")); }
+    } catch (error) { set("failed"); setProblem(error?.name === "NotFoundError" ? t("No microphone was found on this computer.") : mayNotUse.microphone()); }
   };
   useEffect(() => { start(); return () => { here.current = false; keep.current = false; if (recorder.current?.state === "recording") recorder.current.stop(); }; }, []);
   useEffect(() => { if (state === "recording") document.querySelector(".voice > .btn")?.focus(); }, [state]);

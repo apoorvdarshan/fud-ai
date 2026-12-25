@@ -5,7 +5,7 @@ The workflow is `.github/workflows/computer-release.yml`. It publishes nothing u
 ## Each release
 
 1. Set `version` in `computer/Cargo.toml` and in `server.json` here, add its section to `RELEASE_NOTES.md`, run `cargo check` so `Cargo.lock` follows, run the tests on a Mac, and commit.
-2. Start the workflow **Computer release** by hand. It tests, builds all six programs, starts each one and makes the packages. It uploads nothing.
+2. Start the workflow **Computer release** by hand. It tests, builds all six programs and the app for Mac and Windows, starts each one and makes the packages. It uploads nothing. The artifacts `pictures-*` show the app and its setup on each system.
 3. Push the tag, such as `computer-v2.0.0`.
 4. Run the **MCP Registry** workflow once the version is on npm.
 
@@ -13,9 +13,9 @@ Every step can run again after a failure. What is public already is left alone.
 
 | Where | How | Switch (repository variable) |
 | --- | --- | --- |
-| GitHub Releases | six archives, `SHA256SUMS` and the source of this folder | `COMPUTER_RELEASE` (main switch) |
+| GitHub Releases | six archives, `Fud-AI.dmg`, `Fud-AI-Setup.exe`, `SHA256SUMS` and the source of this folder | `COMPUTER_RELEASE` (main switch) |
 | npm | `fud-ai` and six `fud-ai-<system>-<cpu>` packages (Windows on ARM: `@apoorvdarshan/fud-ai-win32-arm64`) | `COMPUTER_PUBLISH_NPM` |
-| macOS signature | in the archives, npm and Homebrew | `COMPUTER_SIGN_MACOS` |
+| macOS signature | in the archives, npm, Homebrew and `Fud-AI.dmg` | `COMPUTER_SIGN_MACOS` |
 | crates.io | `fud-ai` and `fud-ai-*` | `COMPUTER_PUBLISH_CRATES` |
 | Homebrew tap | `Formula/fud-ai.rb` | `COMPUTER_UPDATE_TAP` |
 | winget, Scoop | files in the `packages` artifact, sent by hand | none |
@@ -27,12 +27,21 @@ Every step can run again after a failure. What is public already is left alone.
 - **crates.io:** the same. The first time, run `release.py crates` in a throwaway checkout and `cargo publish --workspace --allow-dirty`. The parts are called `fud-ai-core` and so on there, because `fud-core` belongs to someone else.
 - **Homebrew:** nothing to set up. The tap looks at npm every six hours and updates its formula by itself. To have it at once, make a fine-grained token that can write the contents of `apoorvdarshan/homebrew-tap` and nothing else, save it as the secret `HOMEBREW_TAP_TOKEN` of the environment, and turn the switch on.
 - The JavaScript program in `plugins/fud-ai/server` is no longer on npm. The Claude and Cursor plugins and the download for Claude Desktop still use it, because it needs no program per system.
-- **macOS:** `sign-macos.sh` signs both programs and has Apple check them, so a download from the browser opens without a warning. The certificate (`DEVELOPER_ID_APPLICATION_P12` and `_PASSWORD`) ends on 1 February 2027. Releases stop at that step then, until a new one is saved; what was signed before keeps working.
+- **macOS:** `sign-macos.sh` signs both programs, the app and its image and has Apple check them, so a download from the browser opens without a warning. The certificate (`DEVELOPER_ID_APPLICATION_P12` and `_PASSWORD`) ends on 1 February 2027. Releases stop at that step then, until a new one is saved; what was signed before keeps working.
+
+## The app for Mac and Windows
+
+The app is `crates/desktop`. It has no switch of its own: it is part of the main one. The files are in `desktop/`.
+
+- **Mac:** `make-app.sh` joins the programs for both kinds of Mac into `Fud AI.app`, and `make-dmg.sh` packs it. `window.DS_Store` holds the window's size and where the icons are.
+- **Windows:** `installer.nsi` makes one setup for x64 and ARM64. It installs for one person without an administrator, closes a running app by asking its window, gets WebView2 when it is missing, and never deletes the diary. It isn't signed, so Windows warns about an unknown publisher.
+- The job `desktop-check` installs, opens, updates and uninstalls the finished files on two Macs and two Windows computers. Nothing is published before it passes.
+- `Fud-AI.dmg` can also be signed on a Mac that has the certificate in its keychain: run `sign-macos.sh` without `CERTIFICATE_P12`.
 
 ## Checking the files here
 
 ```sh
 python3 -m unittest discover computer/release
-shellcheck computer/release/*.sh
+shellcheck computer/release/*.sh computer/release/desktop/*.sh
 actionlint .github/workflows/computer-release.yml
 ```

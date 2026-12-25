@@ -74,7 +74,7 @@ People bring their own AI. Support means Ko-fi and GitHub Sponsors links.
 
 ## AI (`fud_assistant::open(folder) -> anyhow::Result<Arc<dyn Assistant>>`, owner ai)
 ```js
-ai.providers()   // [{id,name,kind:"key"|"local"|"program"|"custom",needsKey,keyUrl,free,models:[{id,name,vision}],defaultModel,ready,status,installHint,note}]
+ai.providers()   // [{id,name,kind:"key"|"local"|"program"|"custom",needsKey,keyUrl,free,models:[{id,name,vision}],defaultModel,ready,status,installHint,note,addressHint}]
 ai.status()      // {ready,provider,model,vision,backups:[]}
 await ai.connect({provider,key,baseUrl,model})  // checks it with a tiny real request, then saves; {ok}|{ok:false,message}
 ai.disconnect(provider); ai.use({provider,model,backups,speech})
@@ -86,7 +86,7 @@ await ai.transcribe({data,type,language})
 await ai.estimateWorkout({session,profile})
 ```
 Food: `{name,brand,emoji,grams,serving:{amount,unit},calories,protein,carbs,fat,nutrients:{key:value},ingredients:[],confidence}`.
-Providers: everything in the phone's catalog (`ios/calorietracker/Resources/SharedAI/ai_provider_catalog.json`, prompts in `ai_prompts.json`), plus Ollama and LM Studio (found automatically), any OpenAI-compatible address, and **programs already on the computer**: Claude Code, Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Cursor Agent and others found on PATH. Programs are run as they are, signed in by the person themselves; we never read, copy or store their sign-in tokens, and never give them file or shell tools. Keys go in the system keychain where possible, else a 0600 file; environment variables (`GEMINI_API_KEY`…) are offered.
+Providers: everything in the phone's catalog (`ios/calorietracker/Resources/SharedAI/ai_provider_catalog.json`, prompts in `ai_prompts.json`), plus Ollama and LM Studio (found automatically), any OpenAI-compatible address, and **programs already on the computer**: Claude Code, Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Cursor Agent and others found on PATH. Some services have another address for everyone (`own(…)` in `crates/ai/src/catalog.rs`): they are `kind:"custom"`, and `addressHint` shows what their address looks like. It is only the example in the empty Address field, never an address that is used. Programs are run as they are, signed in by the person themselves; we never read, copy or store their sign-in tokens, and never give them file or shell tools. Keys go in the system keychain where possible, else a 0600 file; environment variables (`GEMINI_API_KEY`…) are offered.
 
 ## Web
 `fud_web::serve(diary, ai, Options{port, open_browser}) -> anyhow::Result<()>` (axum; `public/` embedded with rust-embed, read from disk in debug builds). Listens on 127.0.0.1 only. The opening link carries a one-time key after `#`, which the page trades for an HttpOnly SameSite=Strict cookie. Every request checks Host and Origin (DNS rebinding, other sites), with a strict CSP and body limits.
@@ -99,6 +99,15 @@ Providers: everything in the phone's catalog (`ios/calorietracker/Resources/Shar
 Each page file exports `default function XPage()`; web-b's pages are imported lazily by the shell at `#/progress`, `#/health`, `#/coach`, `#/workouts`, `#/settings/<section>`.
 CSS variables: `--accent #FF375F`, `--accent-2 #FF6B8A`, `--water #0A84FF`, `--bg #000`, `--card #1C1C1E`, `--card-2`, `--line`, `--text`, `--muted`, `--radius 24px`. Light: `--bg #F4EBE0`, `--card #FDF8F0`. Dark gray: `#202124`/`#303136`.
 Look: the iPhone app. Black background, rounded dark cards, heavy rounded numerals in pink, the calorie gauge made of small ticks in an arc with maintenance, deficit and weight beside it, slanted segmented macro bars, meals as grouped cards with emoji or photo thumbnails, a floating pink + with camera and microphone beside it. Phone width: bottom tab bar. Desktop width: a left sidebar, the day in the middle and a useful second column; it must look designed for a desktop, not a stretched phone. No glows, blobs, glass, gradients on text or 3D. Reference pictures: `/Users/apoorvdarshan/fud-ai/store/screenshots/ios/*.png`, `/Users/apoorvdarshan/fud-ai/web/assets/screenshots/*.webp`; mascots in `/Users/apoorvdarshan/fud-ai/web/assets/mascots`.
+
+## Desktop app
+`crates/desktop` is the same web app in a window of its own for macOS and Windows: `Fud AI.app` with `fud-ai-desktop` inside, and `fud-ai-desktop.exe`. The diary folder, AI settings and page are those of `fud-ai web`; only the window is new, so the page is made once and has to be right in both.
+- `fud-ai-desktop` opens the window, and closing it ends the app. `fud-ai-desktop mcp` is the MCP server on stdin/stdout, so AI apps don't need the `fud-ai` command. `--version` prints the version. `--check [FILE]` is for the release: it opens the window with the `FUD_AI_HOME` it is given and ends with 0 once the page has drawn, or with 1 after 60 seconds; what happened is written to `FILE`.
+- Before the page's scripts run there is `window.fudDesktop = { system: "macos"|"windows", version, program }`, where `program` is the full path of the running program. In a browser it doesn't exist. The page uses `desktop` from `lib.js` (null in a browser) and nothing else to tell them apart; styles use `[data-desktop]`, which `lib.js` sets on `<html>`. Text about a browser, a terminal or `fud-ai web` needs a version for the app.
+- When a newer version is out, `window.fudDesktop.update = { version, url }` is set and `new Event("fud-desktop-update")` is dispatched on `window`; `useUpdate()` in `lib.js` follows both. The note can be closed for that version, and Settings, About always shows it.
+- The window stays on `http://127.0.0.1:<port>`. Links to websites open in the browser, also those with `target="_blank"` and `window.open`. Downloads go to the Downloads folder.
+- The window takes the page's colours. The app's own script (`crates/desktop/src/page.js`) reads `data-look` on `<html>`, the background of `<body>` and `look` in `localStorage`, and sends them with `window.ipc`. The page itself never uses `window.ipc`.
+- The smallest window is 380x560. The Mac's web view uses the system's rounded font, which is wider than ours, so look at narrow pages there too.
 
 ## Terminal
 `fud_tui::run(diary, ai) -> anyhow::Result<()>` with ratatui and crossterm. Truecolor with a 256/16-colour fallback and `NO_COLOR`, half-block and braille drawing, mouse, resize, wide emoji. Restores the terminal on every exit, also crashes.

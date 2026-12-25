@@ -2,6 +2,8 @@
 
 Calorie tracker for your browser and terminal, with your own AI. Free, with or without a phone.
 
+Don't use a terminal? [Download the app for Mac or Windows](https://www.fud-ai.app/download).
+
 ```sh
 npx fud-ai web      # open it in your browser
 npx fud-ai tui      # open it in this terminal

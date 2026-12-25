@@ -1,0 +1,45 @@
+[package]
+name = "fud-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Fud AI in a window of its own, for macOS and Windows"
+publish = false
+
+[[bin]]
+name = "fud-ai-desktop"
+path = "src/main.rs"
+
+# Nothing for Linux, where a window would need system libraries.
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+fud-types.workspace = true
+fud-assistant.workspace = true
+fud-link.workspace = true
+fud-web.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+open = "5"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "http2", "system-proxy"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde_json.workspace = true
+tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
+tokio.workspace = true
+wry = { version = "0.58", default-features = false, features = ["os-webview"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+muda = { version = "0.22", default-features = false }
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "NSAlert", "NSApplication", "NSButton", "NSControl", "NSResponder", "NSView", "NSWindow", "NSWorkspace"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSURL"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Security", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[lints.rust]
+unsafe_code = "deny"

@@ -1,5 +1,5 @@
 // What every Settings section uses: the settings by key, saving one, and a few kinds of rows.
-import { html, useEffect, useRef, useState, api, attempt, useView, useAppState, t, format, parseNumber } from "/lib.js";
+import { html, useEffect, useRef, useState, api, attempt, desktop, useView, useAppState, t, format, parseNumber } from "/lib.js";
 import { Button, IconButton, Row, Toggle, toast } from "/ui.js";
 import { usesPhone } from "/pages/progress/parts.js";
 
@@ -34,7 +34,7 @@ export function Amount({ label, value, unit, min = 0, max, digits = 0, disabled,
 }
 
 export async function copyText(text, done = t("Copied")) {
-  try { await navigator.clipboard.writeText(text); toast(done); } catch { toast(t("Your browser didn't allow copying. Select the text instead."), { bad: true }); }
+  try { await navigator.clipboard.writeText(text); toast(done); } catch { toast(desktop ? t("Copying didn't work. Select the text instead.") : t("Your browser didn't allow copying. Select the text instead."), { bad: true }); }
 }
 export const Code = ({ children, label }) => html`<div class="st-code"><code>${children}</code><${IconButton} icon="copy" size=${17} label=${label || t("Copy")} onClick=${() => copyText(children)} /></div>`;
 

@@ -173,6 +173,8 @@ pub fn classify(status: u16, raw: &str) -> AiError {
                 &text,
                 &[
                     "api key not valid",
+                    "incorrect api key",
+                    "invalid api key",
                     "api_key_invalid",
                     "api key expired",
                     "api_key_expired",
@@ -401,6 +403,10 @@ mod tests {
             Kind::DailyQuota
         );
         assert_eq!(kind(404, ""), Kind::ModelGone);
+        assert_eq!(
+            kind(400, "Incorrect API key provided. You can obtain"),
+            Kind::BadKey
+        );
         assert_eq!(
             kind(404, "No endpoints found that support image input"),
             Kind::NoVision

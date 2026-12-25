@@ -15,6 +15,7 @@ Every step can run again after a failure. What is public already is left alone.
 | --- | --- | --- |
 | GitHub Releases | six archives, `SHA256SUMS` and the source of this folder | `COMPUTER_RELEASE` (main switch) |
 | npm | `fud-ai` and six `fud-ai-<system>-<cpu>` packages (Windows on ARM: `@apoorvdarshan/fud-ai-win32-arm64`) | `COMPUTER_PUBLISH_NPM` |
+| macOS signature | in the archives, npm and Homebrew | `COMPUTER_SIGN_MACOS` |
 | crates.io | `fud-ai` and `fud-ai-*` | `COMPUTER_PUBLISH_CRATES` |
 | Homebrew tap | `Formula/fud-ai.rb` | `COMPUTER_UPDATE_TAP` |
 | winget, Scoop | files in the `packages` artifact, sent by hand | none |
@@ -26,7 +27,7 @@ Every step can run again after a failure. What is public already is left alone.
 - **crates.io:** the same. The first time, run `release.py crates` in a throwaway checkout and `cargo publish --workspace --allow-dirty`. The parts are called `fud-ai-core` and so on there, because `fud-core` belongs to someone else.
 - **Homebrew:** nothing to set up. The tap looks at npm every six hours and updates its formula by itself. To have it at once, make a fine-grained token that can write the contents of `apoorvdarshan/homebrew-tap` and nothing else, save it as the secret `HOMEBREW_TAP_TOKEN` of the environment, and turn the switch on.
 - The JavaScript program in `plugins/fud-ai/server` is no longer on npm. The Claude and Cursor plugins and the download for Claude Desktop still use it, because it needs no program per system.
-- **macOS:** the programs aren't notarized. npm and Homebrew installs start anyway; a download from the browser has to be allowed in System Settings → Privacy & Security.
+- **macOS:** `sign-macos.sh` signs both programs and has Apple check them, so a download from the browser opens without a warning. The certificate (`DEVELOPER_ID_APPLICATION_P12` and `_PASSWORD`) ends on 1 February 2027. Releases stop at that step then, until a new one is saved; what was signed before keeps working.
 
 ## Checking the files here
 

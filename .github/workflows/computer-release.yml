@@ -5,6 +5,8 @@
 #   COMPUTER_RELEASE         the main switch: without it a tag only builds and checks
 #   COMPUTER_PUBLISH_NPM     npm (trusted publishing, no secret)
 #   COMPUTER_PUBLISH_CRATES  crates.io (trusted publishing, no secret)
+#   COMPUTER_SIGN_MACOS      signs the macOS programs and has Apple check them, also when started by
+#                            hand (secrets DEVELOPER_ID_APPLICATION_* and APP_STORE_CONNECT_*)
 #   COMPUTER_UPDATE_TAP      the Homebrew tap (secret HOMEBREW_TAP_TOKEN: contents of the tap only)
 name: Computer release
 
@@ -50,8 +52,9 @@ jobs:
           NPM: ${{ vars.COMPUTER_PUBLISH_NPM }}
           CRATES: ${{ vars.COMPUTER_PUBLISH_CRATES }}
           TAP: ${{ vars.COMPUTER_UPDATE_TAP }}
+          SIGN: ${{ vars.COMPUTER_SIGN_MACOS }}
         run: |
-          for switch in "$RELEASE" "$NPM" "$CRATES" "$TAP"; do
+          for switch in "$RELEASE" "$NPM" "$CRATES" "$TAP" "$SIGN"; do
             [[ "$switch" =~ ^(true|false|)$ ]] || { echo "::error::A switch must be true or false"; exit 1; }
           done
           publishes=false
@@ -158,8 +161,51 @@ jobs:
           path: archives/*
           if-no-files-found: error
 
+  # In a job of its own, so no code of others runs next to the certificate.
+  sign:
+    needs: [check, build]
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: vars.COMPUTER_SIGN_MACOS == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: vars.COMPUTER_SIGN_MACOS == 'true'
+        with:
+          pattern: archive-*-apple-darwin
+          path: archives
+          merge-multiple: true
+      - name: Sign the macOS programs and have Apple check them
+        if: vars.COMPUTER_SIGN_MACOS == 'true'
+        env:
+          CERTIFICATE_P12: ${{ secrets.DEVELOPER_ID_APPLICATION_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_APPLICATION_PASSWORD }}
+          NOTARY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: bash computer/release/sign-macos.sh archives
+      - name: Start the signed one
+        if: vars.COMPUTER_SIGN_MACOS == 'true'
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          mkdir signed
+          tar xzf archives/fud-ai-macos-arm64.tar.gz -C signed
+          codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.OU] = "23RV7FYH36"' signed/fud-ai
+          bash computer/release/smoke.sh signed/fud-ai "$VERSION"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: vars.COMPUTER_SIGN_MACOS == 'true'
+        with:
+          name: signed-macos
+          path: archives/*
+          if-no-files-found: error
+
   package:
-    needs: [check, test, build]
+    needs: [check, test, build, sign]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -173,6 +219,12 @@ jobs:
           pattern: archive-*
           path: archives
           merge-multiple: true
+      # These take the place of the unsigned ones.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: vars.COMPUTER_SIGN_MACOS == 'true'
+        with:
+          name: signed-macos
+          path: archives
       - name: Make the npm packages and the store files
         run: |
           python3 computer/release/release.py npm archives npm
@@ -217,6 +269,13 @@ jobs:
         with:
           name: packages
           path: packages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: vars.COMPUTER_SIGN_MACOS == 'true'
+        with:
+          name: signed-macos
+          path: archives
+      - name: Check that these are the files the packages were made from
+        run: cd archives && sha256sum --check --strict ../packages/manifests/SHA256SUMS
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: archives/*

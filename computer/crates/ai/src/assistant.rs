@@ -438,6 +438,7 @@ impl Ai {
             "models": models, "defaultModel": default_model, "model": model,
             "ready": connected, "status": status, "installHint": if provider.kind == Sort::Local { some(provider.key_url) } else { Value::Null },
             "note": some(provider.note), "env": env, "baseUrl": if provider.needs_key() { Value::Null } else { some(&self.address(provider, account)) },
+            "addressHint": some(provider.address_hint),
             "checking": checking, "loadingModels": loading,
             // Without a key to copy.
             "signIn": if provider.id == "openrouter" { json!("browser") } else { Value::Null },
@@ -605,10 +606,10 @@ impl Ai {
         if let Way::Service(target) = &engine.way
             && target.provider.format == Format::Speech
         {
-            let path = if target.provider.id == "deepgram" {
-                "projects"
-            } else {
-                "transcript?limit=1"
+            let path = match target.provider.id {
+                "deepgram" => "projects",
+                "elevenlabs" => "models",
+                _ => "transcript?limit=1",
             };
             let request = signed(
                 self.client.get(format!("{}/{path}", target.base_url)),
@@ -728,12 +729,26 @@ impl Ai {
                 Err(error) => return failed(error),
             },
         };
-        let engine = Engine {
-            client: &self.client,
-            places: &self.options.places,
-            way: Way::Service(target.clone()),
+        let check = async |target: &Target| {
+            let engine = Engine {
+                client: &self.client,
+                places: &self.options.places,
+                way: Way::Service(target.clone()),
+            };
+            self.check(&engine).await
         };
-        let warning = match self.check(&engine).await {
+        let mut checked = check(&target).await;
+        // The usual model was retired since this version came out.
+        if let Err(error) = &checked
+            && error.kind == Kind::ModelGone
+            && target.model == provider.default_model
+            && let Ok(models) = fetch_models(&self.client, &target).await
+            && let Some(model) = first_model(&models).filter(|model| *model != target.model)
+        {
+            target.model = model;
+            checked = check(&target).await;
+        }
+        let warning = match checked {
             Ok(warning) => warning,
             Err(error) => return failed(error),
         };

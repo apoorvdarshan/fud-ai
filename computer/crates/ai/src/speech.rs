@@ -18,12 +18,14 @@ use crate::{
 };
 
 /// Services that can do it, best first, with their usual model.
-pub const SERVICES: [(&str, &str); 6] = [
+pub const SERVICES: [(&str, &str); 8] = [
     ("groq", "whisper-large-v3-turbo"),
     ("openai", "gpt-transcribe"),
     ("gemini", "gemini-3.5-transcribe"),
     ("mistral", "voxtral-mini-transcribe-3-0"),
+    ("xai", "grok-voice-transcribe-2.0"),
     ("deepgram", "nova-3"),
+    ("elevenlabs", "scribe_v2"),
     ("assemblyai", "assemblyai-stt-3-7"),
 ];
 pub const LOCAL: &str = "whisper";
@@ -120,21 +122,27 @@ async fn form(
         .file_name(recording.file_name())
         .mime_str(&recording.mime)
         .map_err(|_| Kind::Generic)?;
-    let mut form = Form::new()
-        .text("model", target.model.clone())
-        .part("file", file);
+    let (path, model, spoken) = match target.provider.id {
+        "xai" => ("stt", "model", "language"),
+        "elevenlabs" => ("speech-to-text", "model_id", "language_code"),
+        _ => ("audio/transcriptions", "model", "language"),
+    };
+    let mut form = Form::new().text(model, target.model.clone());
     // These want two letters.
     if let Some(code) = language
         .and_then(|code| code.split('-').next())
         .filter(|code| code.len() == 2)
     {
-        form = form.text("language", code.to_lowercase());
+        form = form.text(spoken, code.to_lowercase());
     }
-    let request = signed(
-        client.post(format!("{}/audio/transcriptions", target.base_url)),
-        target,
-    )
-    .multipart(form);
+    if target.provider.id == "elevenlabs" {
+        // Otherwise it writes (laughter) and such.
+        form = form.text("tag_audio_events", "false");
+    }
+    // Grok wants the file last.
+    let form = form.part("file", file);
+    let request =
+        signed(client.post(format!("{}/{path}", target.base_url)), target).multipart(form);
     let answer = http::read_json(checked(request).await?).await?;
     Ok(answer["text"].as_str().unwrap_or_default().to_owned())
 }

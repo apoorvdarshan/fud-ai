@@ -5,6 +5,17 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## computer-v2.1.0
+
+• 32 more AI services to choose from, such as Ollama Cloud, Amazon Bedrock, Azure OpenAI, Venice AI, Kilo Gateway, Requesty and Cloudflare Workers AI. The list has a search box now.
+• Three more ways to run a model on your own computer are found by themselves: Llama, oMLX and SGLang.
+• Speech can go through xAI Grok or ElevenLabs too.
+• When a service retires the usual model, connecting picks one it still has.
+• On a Mac, a download from this page opens without Apple's warning.
+• A wrong xAI key is now called a wrong key.
+
+`npm install -g fud-ai@latest` or `brew upgrade fud-ai` gets it.
+
 ## computer-v2.0.0
 
 Fud AI now runs on your computer, in the browser or the terminal. It's free, for macOS, Windows and Linux.

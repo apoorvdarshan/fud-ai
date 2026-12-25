@@ -220,16 +220,23 @@ async fn connect(
         )));
     }
     let mut args = json!({ "provider": id, "model": model, "baseUrl": address });
-    if provider["kind"] == "custom" && args["baseUrl"].is_null() {
-        if !can_ask() {
+    let is_own = provider["kind"] == "custom";
+    if is_own && args["baseUrl"].is_null() {
+        if !can_ask() && provider["baseUrl"].is_null() {
             return Err(problem(t!(
                 "Give the address of your server with --address."
             )));
         }
-        args["baseUrl"] = ask(&t!(
-            "Address of your server, such as http://192.168.1.10:8080/v1:"
-        ))?
-        .into();
+        let usual = provider["baseUrl"].as_str();
+        let such_as = usual
+            .or(provider["addressHint"].as_str())
+            .unwrap_or("http://192.168.1.10:8080/v1");
+        if can_ask() {
+            let address = ask(&t!("Address, such as {such_as}:"))?;
+            if !address.is_empty() {
+                args["baseUrl"] = address.into();
+            }
+        }
     }
     if provider["signIn"] == "browser" && provider["ready"] != true && provider["env"].is_null() {
         args["signIn"] = true.into();
@@ -238,6 +245,11 @@ async fn connect(
     {
         // Never as an argument: the shell would keep it in its history.
         args["key"] = secret(&provider)?.into();
+    } else if is_own && can_ask() && provider["ready"] != true && provider["env"].is_null() {
+        let key = rpassword::prompt_password(t!("Key, if it needs one (it stays hidden): "))?;
+        if !key.trim().is_empty() {
+            args["key"] = key.trim().into();
+        }
     }
     working(&t!("Checking {name}"));
     let answer = ai.connect(args).await;
@@ -298,7 +310,7 @@ fn choose(all: &[Value]) -> Done<Value> {
         } else if provider["free"] == true {
             t!("Needs a key, has a free plan")
         } else if provider["kind"] == "custom" {
-            t!("Any OpenAI-compatible address")
+            t!("At your own address")
         } else {
             t!("Needs a key")
         };

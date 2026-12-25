@@ -1,7 +1,7 @@
 // AI: the programs already on this computer, free services, keys, local models, backups and speech.
 import { html, useEffect, useRef, useState, api, attempt, listOf, on, useAppState, t } from "/lib.js";
 import { Button, Card, Empty, Field, Icon, IconButton, List, Menu, Notice, Row, Select, Sheet, Skeleton, Spinner, Tag, Toggle, confirm, toast } from "/ui.js";
-import { AiLogo } from "/connect-ai.js";
+import { AiLogo, FindAi, isNamed } from "/connect-ai.js";
 import { Code, Title } from "/pages/settings/bits.js";
 
 /** Whisper needs no connecting: it works when it is on this computer. */
@@ -84,7 +84,7 @@ function ConnectSheet({ provider, onClose, onDone }) {
         : html`<div class="stack"><${Button} wide icon="external" disabled=${busy} onClick=${viaBrowser}>${t("Sign in with {name}", { name: provider.name })}<//><p class="muted small st-or">${t("No key to copy. Or use a key:")}</p></div>`)}
       ${provider.needsKey && !signIn && isLink(provider.keyUrl) && html`<div class="st-step"><span class="st-n">1</span><div class="grow"><b>${provider.free ? t("Get a free key") : t("Get a key")}</b><p class="muted small">${t("Sign in on their page, make a key and copy it.")}</p></div><${Button} kind="soft" small icon="external" href=${provider.keyUrl}>${t("Open the page")}<//></div>`}
       ${(provider.needsKey || custom) && !signIn && html`<div class="st-step"><span class="st-n">${custom ? 1 : 2}</span><div class="grow stack">
-        ${custom && html`<${Field} label=${t("Address")} type="url" placeholder="http://localhost:8000/v1" value=${address} onChange=${setAddress} hint=${t("Any server that speaks the OpenAI format.")} />`}
+        ${custom && html`<${Field} label=${t("Address")} type="url" placeholder=${provider.addressHint || "http://localhost:8000/v1"} value=${address} onChange=${setAddress} hint=${t("Any server that speaks the OpenAI format.")} />`}
         <${Field} label=${custom ? t("Key (if it needs one)") : t("Paste the key here")} type="password" autocomplete="off" spellcheck="false" autofocus=${!custom && !browser} value=${key} onChange=${(text) => { setKey(text); setError(null); }} />
         <p class="muted small line"><${Icon} name="lock" size=${15} />${t("Kept on this computer only. It is never shown again.")}</p></div></div>`}
       ${local && html`<${Field} label=${t("Address")} type="url" placeholder=${t("Found by itself")} value=${address} onChange=${setAddress} hint=${t("Only needed when it runs somewhere else.")} />`}
@@ -148,6 +148,7 @@ export function AISection() {
   const [sheet, setSheet] = useState(null);
   const [all, setAll] = useState(false);
   const [others, setOthers] = useState(false);
+  const [search, setSearch] = useState("");
   const [warning, setWarning] = useState(null);
   const done = (found) => { setWarning(found?.warning ? found : null); load(); };
   useEffect(() => { load(); }, [state.ai?.ready, state.ai?.provider]);
@@ -165,11 +166,11 @@ export function AISection() {
     const more = one.ready && !fresh ? html`<${Menu} label=${t("More for {name}", { name: one.name })} items=${[one.kind !== "program" && { label: one.needsKey ? t("Replace the key") : t("Change"), icon: "key", onClick: () => setSheet({ kind: "connect", one }) }, { label: t("Disconnect"), icon: "trash", danger: true, onClick: () => forget(one) }].filter(Boolean)} />` : null;
     return html`<${Row} key=${one.id} thumb=${html`<${AiLogo} id=${one.id} icon=${{ program: "computer", local: "database", custom: "link" }[one.kind] || "key"} color=${one.ready ? "food" : "muted"} />`} title=${one.name} subtitle=${html`${(one.kind !== "key" || one.ready || one.env) && html`<span class="st-state">${one.status}</span>`}${!inUse && one.note && html`<span class="st-note">${one.note}</span>`}`} trailing=${html`<span class="line">${end}${more}</span>`} />`;
   };
-  const part = (title, text, list, extra) => (list.length ? html`<section class="stack"><${Title} text=${text}>${title}<//><${List} label=${title}>${list.map(line)}<//>${extra}</section>` : null);
+  const part = (title, text, list, extra, above) => (list.length || above ? html`<section class="stack"><${Title} text=${text}>${title}<//>${above}<${List} label=${title}>${list.map(line)}<//>${extra}</section>` : null);
   const first = (list) => [...list].sort((a, b) => !!b.ready - !!a.ready);
   const programs = first(chat.filter((one) => one.kind === "program")), here = programs.filter((one) => one.installed ?? one.ready), away = programs.filter((one) => !here.includes(one));
   const free = first(chat.filter((one) => one.kind === "key" && one.free)), paid = first(chat.filter((one) => one.kind === "key" && !one.free));
-  const shown = all ? paid : paid.slice(0, 6);
+  const shown = all ? paid.filter((one) => isNamed(one, search)) : paid.slice(0, 6);
   const speakers = providers.filter((one) => one.speech);
   const speech = typeof status.speech === "string" ? status.speech : status.speech?.provider || "";
   return html`
@@ -184,7 +185,7 @@ export function AISection() {
       </div>
       <div class="stack-l">
         ${part(t("Free with a key"), t("Free to start, with a daily limit."), free)}
-        ${part(t("With your own key"), t("You pay the service for what you use. A photo usually costs less than a cent."), shown, paid.length > 6 && html`<div><${Button} kind="plain" small onClick=${() => setAll(!all)}>${all ? t("Show fewer") : t("Show all {n}", { n: paid.length })}<//></div>`)}
+        ${part(t("With your own key"), t("You pay the service for what you use. A photo usually costs less than a cent."), shown, paid.length > 6 && html`<div><${Button} kind="plain" small onClick=${() => { setAll(!all); setSearch(""); }}>${all ? t("Show fewer") : t("Show all {n}", { n: paid.length })}<//></div>`, all && html`<${FindAi} value=${search} onChange=${setSearch} />`)}
         ${part(t("Your own server"), null, chat.filter((one) => one.kind === "custom"))}
       </div>
     </div>

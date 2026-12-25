@@ -998,7 +998,7 @@ fn ai_rows(app: &App, answer: &Value, status: &Value) -> Vec<Pick> {
                 5 => t!("key"),
                 _ if one["checking"] == true => t!("checking"),
                 6 => t!("on this computer, not running"),
-                7 => t!("any address"),
+                7 => t!("your own address"),
                 _ => t!("not installed"),
             };
             let sub = one["note"].as_str().unwrap_or("").to_string();
@@ -1115,7 +1115,12 @@ fn set_up(app: &mut App, one: &Value) {
                     t!("Address"),
                     one["baseUrl"].as_str().unwrap_or(""),
                 )
-                .hint("http://localhost:8080/v1".into()),
+                .hint(
+                    one["addressHint"]
+                        .as_str()
+                        .unwrap_or("http://localhost:8080/v1")
+                        .into(),
+                ),
                 secret("key", t!("Key")).hint(t!("only if it needs one")),
                 text("model", t!("Model"), one["model"].as_str().unwrap_or(""))
                     .hint(t!("found by itself when possible")),

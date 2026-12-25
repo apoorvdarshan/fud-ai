@@ -16,8 +16,11 @@ export function AiLogo({ id, icon = "ai", color = "accent", size = 36 }) {
 
 const iconOf = one => ({ program: "computer", local: "database", key: "key", custom: "link" })[one.kind] || "ai";
 
+export const isNamed = (one, search) => `${one.name} ${one.id}`.toLowerCase().includes(search.trim().toLowerCase());
+export const FindAi = props => html`<${Field} label=${t("Find a service")} hideLabel type="search" placeholder=${t("Find a service")} autocomplete="off" spellcheck="false" ...${props} />`;
+
 export function ConnectAi({ onDone }) {
-  const [list, setList] = useState(null), [problem, setProblem] = useState(null), [chosen, setChosen] = useState(null), [key, setKey] = useState(""), [url, setUrl] = useState(""), [model, setModel] = useState(null), [busy, setBusy] = useState(null), [all, setAll] = useState(false);
+  const [list, setList] = useState(null), [problem, setProblem] = useState(null), [chosen, setChosen] = useState(null), [key, setKey] = useState(""), [url, setUrl] = useState(""), [model, setModel] = useState(null), [busy, setBusy] = useState(null), [all, setAll] = useState(false), [search, setSearch] = useState("");
   const load = () => api.ai("providers").then(answer => { setList(listOf(answer, "providers")); setProblem(null); }, error => setProblem(error.message));
   useEffect(() => { load(); }, []);
   const connect = async (one, more = {}) => {
@@ -31,8 +34,9 @@ export function ConnectAi({ onDone }) {
     const custom = chosen.kind === "custom", needs = chosen.needsKey;
     const send = event => { event.preventDefault(); connect(chosen, { key: key.trim() || undefined, baseUrl: url.trim() || undefined, model: model?.trim?.() || undefined }); };
     return html`<form class="stack-l" onSubmit=${send}><div class="line"><${IconButton} icon="chevron-left" kind="round" label=${t("Back")} onClick=${() => setChosen(null)} /><h3>${chosen.name}</h3>${chosen.free && html`<${Tag}>${t("Free to start")}<//>`}</div>
+      ${chosen.note && html`<p class="muted">${chosen.note}</p>`}
       ${chosen.keyUrl && html`<p>${t("1. Get a key from their website. 2. Copy it. 3. Paste it here.")} <a href=${chosen.keyUrl} target="_blank" rel="noreferrer">${t("Get a key")}</a></p>`}
-      ${(custom || chosen.kind === "local") && html`<${Field} label=${t("Address")} placeholder="http://localhost:1234/v1" value=${url} onChange=${setUrl} autofocus=${custom} autocomplete="off" />`}
+      ${(custom || chosen.kind === "local") && html`<${Field} label=${t("Address")} placeholder=${chosen.addressHint || "http://localhost:1234/v1"} value=${url} onChange=${setUrl} autofocus=${custom} autocomplete="off" />`}
       ${(needs || custom) && html`<${Field} label=${needs ? t("Key") : t("Key, if it needs one")} type="password" value=${key} onChange=${setKey} autofocus=${!custom} autocomplete="off" spellcheck="false" hint=${t("Kept on this computer and sent only to {name}.", { name: custom ? t("that address") : chosen.name })} />`}
       ${chosen.models?.length > 1 ? html`<${Select} showLabel label=${t("Model")} options=${chosen.models.map(one => ({ value: one.id, label: one.name + (one.vision === false ? ` (${t("no photos")})` : "") }))} value=${model} onChange=${setModel} />` : !chosen.models?.length && html`<${Field} label=${t("Model")} value=${model || ""} onChange=${setModel} autocomplete="off" />`}
       ${problem && html`<${Notice} kind="bad">${problem}<//>`}
@@ -50,5 +54,5 @@ export function ConnectAi({ onDone }) {
     ${problem && html`<${Notice} kind="bad">${problem}<//>`}
     ${here.length + saved.length > 0 && html`<${Section} title=${t("Ready on this computer")}><${List}>${[...here, ...saved].map(row)}<//><//>`}
     ${free.length > 0 && html`<${Section} title=${t("With a free key")}><${List}>${free.map(row)}<//><//>`}
-    ${all ? html`<${Section} title=${t("Others")}><${List}>${rest.map(row)}<//><//>` : html`<${Button} kind="soft" onClick=${() => setAll(true)}>${t("Show {n} more", { n: rest.length })}<//>`}</div>`;
+    ${all ? html`<${Section} title=${t("Others")}><${FindAi} value=${search} onChange=${setSearch} /><${List}>${rest.filter(one => isNamed(one, search)).map(row)}<//><//>` : html`<${Button} kind="soft" onClick=${() => setAll(true)}>${t("Show {n} more", { n: rest.length })}<//>`}</div>`;
 }

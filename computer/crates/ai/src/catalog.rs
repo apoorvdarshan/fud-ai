@@ -54,6 +54,8 @@ pub struct Provider {
     pub env: &'static [&'static str],
     pub free: bool,
     pub note: &'static str,
+    /// What an address looks like, when the person has to write it.
+    pub address_hint: &'static str,
     pub default_model: String,
     pub shared: Shared,
 }
@@ -212,11 +214,12 @@ struct Extra {
     kind: Kind,
     format: Format,
     base_url: &'static str,
+    address_hint: &'static str,
     photo_models: &'static [&'static str],
     text_models: &'static [&'static str],
 }
 
-const EXTRA: [Extra; 11] = [
+const EXTRA: [Extra; 47] = [
     key(
         "vercel",
         "Vercel AI Gateway",
@@ -279,6 +282,16 @@ const EXTRA: [Extra; 11] = [
         &["DEEPGRAM_API_KEY"],
         "https://api.deepgram.com/v1",
     ),
+    with_note(
+        speech(
+            "elevenlabs",
+            "ElevenLabs",
+            "https://elevenlabs.io/app/developers/api-keys",
+            &["ELEVENLABS_API_KEY", "XI_API_KEY"],
+            "https://api.elevenlabs.io/v1",
+        ),
+        "Only turns speech into text. A limited key also needs access to Models.",
+    ),
     speech(
         "assemblyai",
         "AssemblyAI",
@@ -305,6 +318,377 @@ const EXTRA: [Extra; 11] = [
         "http://localhost:8000/v1",
     ),
     local("jan", "Jan", "https://jan.ai", "http://localhost:1337/v1"),
+    local(
+        "llama",
+        "Llama",
+        "https://llama.app",
+        "http://localhost:9931/v1",
+    ),
+    local(
+        "omlx",
+        "oMLX",
+        "https://github.com/jundot/omlx",
+        "http://localhost:8000/v1",
+    ),
+    local(
+        "sglang",
+        "SGLang",
+        "https://docs.sglang.ai",
+        "http://localhost:30000/v1",
+    ),
+    with_note(
+        key(
+            "requesty",
+            "Requesty",
+            "https://app.requesty.ai/api-keys",
+            &["REQUESTY_API_KEY"],
+            "https://router.requesty.ai/v1",
+            &[
+                "google/gemini-3.5-flash-lite",
+                "anthropic/claude-haiku-5-5",
+                "mistral/mistral-5-nano",
+            ],
+            &[],
+        ),
+        "Many models with one account.",
+    ),
+    with_note(
+        key(
+            "kilo",
+            "Kilo Gateway",
+            "https://app.kilo.ai/profile",
+            &["KILO_API_KEY", "KILOCODE_API_KEY"],
+            "https://api.kilo.ai/api/gateway",
+            &[
+                "google/gemini-3.5-flash-lite",
+                "qwen/qwen4-35b-a3b",
+                "openai/gpt-6-luna",
+                "anthropic/claude-haiku-5.5",
+            ],
+            &[],
+        ),
+        "Many models with one account.",
+    ),
+    with_note(
+        key(
+            "architect",
+            "Architect Inference",
+            "https://inference.ai.exchange/keys",
+            &["ARCHITECT_API_KEY"],
+            "https://router.inference.ai.exchange/v1",
+            &["gemini-3.5-flash-lite", "gpt-6-luna", "qwen4-35b-a3b"],
+            &[],
+        ),
+        "Many models with one account.",
+    ),
+    with_note(
+        key(
+            "ollama-cloud",
+            "Ollama Cloud",
+            "https://ollama.com/settings/keys",
+            &["OLLAMA_API_KEY"],
+            "https://ollama.com/v1",
+            &[
+                "gemma4:31b",
+                "glm-5.3-flash",
+                "deepseek-v4.1-flash:1214",
+                "mimo-v2.6-flash",
+            ],
+            &["gpt-oss:20b"],
+        ),
+        "The bigger models of Ollama, on their computers.",
+    ),
+    key(
+        "novita",
+        "Novita AI",
+        "https://novita.ai/settings/key-management",
+        &["NOVITA_API_KEY"],
+        "https://api.novita.ai/openai/v1",
+        &[
+            "qwen/qwen4-35b-a3b",
+            "zai-org/glm-5.3-flash",
+            "deepseek/deepseek-v4.1-flash-1214",
+        ],
+        &[],
+    ),
+    key(
+        "chutes",
+        "Chutes",
+        "https://chutes.ai/app/settings/api-keys",
+        &["CHUTES_API_KEY"],
+        "https://llm.chutes.ai/v1",
+        &["Qwen/Qwen4-35B-A3B-TEE", "google/gemma-4-31B-turbo-TEE"],
+        &[],
+    ),
+    key(
+        "siliconflow",
+        "SiliconFlow",
+        "https://cloud.siliconflow.com/account/ak",
+        &["SILICONFLOW_API_KEY"],
+        "https://api.siliconflow.com/v1",
+        &[
+            "Qwen/Qwen3.6-27B",
+            "zai-org/GLM-5.3-Flash",
+            "google/gemma-4-31B-it",
+        ],
+        &[],
+    ),
+    key(
+        "nebius",
+        "Nebius Token Factory",
+        "https://tokenfactory.nebius.com/project/api-keys",
+        &["NEBIUS_API_KEY"],
+        "https://api.tokenfactory.nebius.com/v1",
+        &["Qwen/Qwen3.8-27B", "zai-org/GLM-5.3-Flash"],
+        &[],
+    ),
+    key(
+        "baseten",
+        "Baseten",
+        "https://app.baseten.co/settings/api_keys",
+        &["BASETEN_API_KEY"],
+        "https://inference.baseten.co/v1",
+        &[
+            "zai-org/GLM-5.3-Flash",
+            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        ],
+        &[],
+    ),
+    key(
+        "sambanova",
+        "SambaNova",
+        "https://cloud.sambanova.ai/apis",
+        &["SAMBANOVA_API_KEY"],
+        "https://api.sambanova.ai/v1",
+        &["gemma-4-31B-it", "MiniMax-M3.1-Flash"],
+        &["gpt-oss-120b"],
+    ),
+    key(
+        "featherless",
+        "Featherless AI",
+        "https://featherless.ai/account/api-keys",
+        &["FEATHERLESS_API_KEY"],
+        "https://api.featherless.ai/v1",
+        &["Qwen/Qwen4-35B-A3B", "google/gemma-4-31B-it"],
+        &[],
+    ),
+    key(
+        "gmi",
+        "GMI Cloud",
+        "https://console.gmicloud.ai/user-setting/organization/api-key-management",
+        &["GMI_API_KEY", "GMICLOUD_API_KEY"],
+        "https://api.gmi-serving.com/v1",
+        &["google/gemini-3.5-flash-lite", "Qwen/Qwen3.8-Flash"],
+        &[],
+    ),
+    with_note(
+        key(
+            "bedrock",
+            "Amazon Bedrock",
+            "https://console.aws.amazon.com/bedrock/home#/api-keys",
+            &["AWS_BEARER_TOKEN_BEDROCK"],
+            "https://bedrock-mantle.us-east-1.api.aws/v1",
+            &[
+                "google.gemma-4-31b",
+                "google.gemma-3-27b-it",
+                "qwen.qwen3-vl-235b-a22b",
+            ],
+            &[],
+        ),
+        "Uses a Bedrock API key and the region us-east-1.",
+    ),
+    key(
+        "venice",
+        "Venice AI",
+        "https://venice.ai/settings/api",
+        &["VENICE_API_KEY", "VENICE_INFERENCE_KEY"],
+        "https://api.venice.ai/api/v1",
+        &["gemini-3-5-flash-lite", "qwen-4-35b-a3b", "mistral-5-nano"],
+        &[],
+    ),
+    key(
+        "synthetic",
+        "Synthetic",
+        "https://synthetic.new/user-settings/api",
+        &["SYNTHETIC_API_KEY"],
+        "https://api.synthetic.new/openai/v1",
+        &["syn:small:vision", "hf:zai-org/GLM-5.3-Flash"],
+        &[],
+    ),
+    key(
+        "cohere",
+        "Cohere",
+        "https://dashboard.cohere.com/api-keys",
+        &["COHERE_API_KEY", "CO_API_KEY"],
+        "https://api.cohere.ai/compatibility/v1",
+        &["command-a-plus-05-2026"],
+        &[],
+    ),
+    key(
+        "arcee",
+        "Arcee AI",
+        "https://chat.arcee.ai",
+        &["ARCEEAI_API_KEY", "ARCEE_API_KEY"],
+        "https://api.arcee.ai/api/v1",
+        &["zai-org/glm-5.3-flash"],
+        &["trinity-large-thinking", "trinity-mini"],
+    ),
+    key(
+        "xiaomi",
+        "Xiaomi MiMo",
+        "https://platform.xiaomimimo.com/#/console/api-keys",
+        &["XIAOMI_API_KEY"],
+        "https://api.xiaomimimo.com/v1",
+        &["mimo-v2.6-flash", "mimo-v2.6-pro"],
+        &[],
+    ),
+    with_note(
+        key(
+            "stepfun",
+            "StepFun",
+            "https://platform.stepfun.ai/interface-key",
+            &["STEPFUN_API_KEY"],
+            "https://api.stepfun.ai/v1",
+            &["step-3.7-flash", "step-5"],
+            &["step-3.5-flash"],
+        ),
+        "Uses the international address.",
+    ),
+    key(
+        "longcat",
+        "LongCat",
+        "https://longcat.chat/platform/api_keys",
+        &["LONGCAT_API_KEY"],
+        "https://api.longcat.chat/openai/v1",
+        &["LongCat-2.5"],
+        &["LongCat-2.0"],
+    ),
+    with_note(
+        key(
+            "tencent",
+            "Tencent TokenHub",
+            "https://console.tencentcloud.com/tokenhub/apikey",
+            &["TOKENHUB_API_KEY", "TENCENT_TOKENHUB_API_KEY"],
+            "https://tokenhub-intl.tencentmaas.com/v1",
+            &["hy4-flash", "hy4"],
+            &["hy3"],
+        ),
+        "Uses the international address.",
+    ),
+    with_note(
+        key(
+            "byteplus",
+            "BytePlus ModelArk",
+            "https://console.byteplus.com/ark/region:ark+ap-southeast-1/apiKey",
+            &["BYTEPLUS_API_KEY"],
+            "https://ark.ap-southeast.bytepluses.com/api/v3",
+            &["dola-seed-2-1-turbo-260628", "glm-5-3-flash-260828"],
+            &[],
+        ),
+        "Turn the model on in their console first.",
+    ),
+    with_note(
+        key(
+            "volcengine",
+            "Volcengine (Doubao)",
+            "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey",
+            &["VOLCANO_ENGINE_API_KEY", "ARK_API_KEY"],
+            "https://ark.cn-beijing.volces.com/api/v3",
+            &[
+                "doubao-seed-2-1-lite-260915",
+                "doubao-seed-2-2-turbo-261215",
+            ],
+            &[],
+        ),
+        "For accounts in China. Turn the model on in their console first.",
+    ),
+    with_note(
+        key(
+            "qianfan",
+            "Baidu Qianfan",
+            "https://console.bce.baidu.com/qianfan/ais/console/apiKey",
+            &["QIANFAN_API_KEY"],
+            "https://qianfan.baidubce.com/v2",
+            &["ernie-5.0"],
+            &["ernie-5.1"],
+        ),
+        "For accounts in China.",
+    ),
+    key(
+        "telnyx",
+        "Telnyx",
+        "https://portal.telnyx.com/#/app/api-keys",
+        &["TELNYX_API_KEY"],
+        "https://api.telnyx.com/v2/ai/openai",
+        &["moonshotai/Kimi-K3"],
+        &[],
+    ),
+    key(
+        "particle",
+        "Particle",
+        "https://platform.particle.ai",
+        &["PARTICLE_API_KEY"],
+        "https://api.particle.ai/v1",
+        &["particle-ai/particle-1"],
+        &[],
+    ),
+    with_note(
+        key(
+            "poolside",
+            "Poolside",
+            "https://platform.poolside.ai",
+            &["POOLSIDE_API_KEY"],
+            "https://inference.poolside.ai/v1",
+            &[],
+            &["poolside/laguna-xs-2.1", "poolside/laguna-s-2.1"],
+        ),
+        "Can't look at photos.",
+    ),
+    key(
+        "abliteration",
+        "Abliteration",
+        "https://abliteration.ai/console",
+        &["ABLITERATION_API_KEY", "ABLIT_KEY"],
+        "https://api.abliteration.ai/v1",
+        &["abliterated-model-large-flash"],
+        &[],
+    ),
+    own(
+        "litellm",
+        "LiteLLM",
+        "https://docs.litellm.ai",
+        &["LITELLM_API_KEY"],
+        "http://localhost:4000/v1",
+        "http://localhost:4000/v1",
+        "Your own LiteLLM proxy.",
+    ),
+    own(
+        "azure",
+        "Azure OpenAI",
+        "https://ai.azure.com",
+        &["AZURE_OPENAI_API_KEY"],
+        "",
+        "https://YOUR-RESOURCE.openai.azure.com/openai/v1",
+        "The model is the name you gave your deployment.",
+    ),
+    own(
+        "cloudflare",
+        "Cloudflare Workers AI",
+        "https://dash.cloudflare.com/profile/api-tokens",
+        &["CLOUDFLARE_API_KEY"],
+        "",
+        "https://api.cloudflare.com/client/v4/accounts/YOUR-ACCOUNT-ID/ai/v1",
+        "The address holds your account ID. A model is such as @cf/google/gemma-4-26b-a4b-it.",
+    ),
+    own(
+        "neon",
+        "Neon AI Gateway",
+        "https://console.neon.tech",
+        &["NEON_AI_GATEWAY_TOKEN"],
+        "",
+        "https://YOUR-BRANCH-HOST/v1",
+        "The Neon console shows the address of your branch.",
+    ),
 ];
 
 struct Row {
@@ -348,6 +732,7 @@ const fn key(
         kind: Kind::Key,
         format: Format::OpenAi,
         base_url,
+        address_hint: "",
         photo_models,
         text_models,
     }
@@ -366,6 +751,7 @@ const fn speech(
         kind: Kind::Key,
         format: Format::Speech,
         base_url,
+        address_hint: "",
         photo_models: &[],
         text_models: &[],
     }
@@ -390,9 +776,36 @@ const fn local(
         kind: Kind::Local,
         format: Format::OpenAi,
         base_url,
+        address_hint: "",
         photo_models: &[],
         text_models: &[],
     }
+}
+
+/// A service whose address is different for everyone.
+const fn own(
+    id: &'static str,
+    name: &'static str,
+    key_url: &'static str,
+    env: &'static [&'static str],
+    base_url: &'static str,
+    address_hint: &'static str,
+    note: &'static str,
+) -> Extra {
+    Extra {
+        row: row(id, "", name, key_url, env, note),
+        kind: Kind::Custom,
+        format: Format::OpenAi,
+        base_url,
+        address_hint,
+        photo_models: &[],
+        text_models: &[],
+    }
+}
+
+const fn with_note(mut extra: Extra, note: &'static str) -> Extra {
+    extra.row.note = note;
+    extra
 }
 
 /// Free to start without a card.
@@ -423,7 +836,7 @@ static ALL: LazyLock<Vec<Provider>> = LazyLock::new(|| {
             "anthropic" => Format::Anthropic,
             _ => Format::OpenAi,
         };
-        provider(row, kind, format, shared)
+        provider(row, kind, format, "http://localhost:1234/v1", shared)
     });
     let extra = EXTRA.into_iter().map(|extra| {
         let list = |models: &[&str]| {
@@ -441,17 +854,34 @@ static ALL: LazyLock<Vec<Provider>> = LazyLock::new(|| {
             text_models,
             ..Shared::default()
         };
-        provider(extra.row, extra.kind, extra.format, shared)
+        provider(
+            extra.row,
+            extra.kind,
+            extra.format,
+            extra.address_hint,
+            shared,
+        )
     });
     phone.chain(extra).collect()
 });
 
-fn provider(row: Row, kind: Kind, format: Format, shared: Shared) -> Provider {
+fn provider(
+    row: Row,
+    kind: Kind,
+    format: Format,
+    address_hint: &'static str,
+    shared: Shared,
+) -> Provider {
     let default_model = match row.id {
         "gemini" => "gemini-flash-lite-latest".into(),
         // Which models a local server has is only known when it runs.
         _ if kind == Kind::Local => String::new(),
-        _ => shared.photo_models.first().cloned().unwrap_or_default(),
+        _ => shared
+            .photo_models
+            .first()
+            .or(shared.text_models.first())
+            .cloned()
+            .unwrap_or_default(),
     };
     Provider {
         id: row.id,
@@ -463,6 +893,7 @@ fn provider(row: Row, kind: Kind, format: Format, shared: Shared) -> Provider {
         env: row.env,
         free: kind == Kind::Local || FREE.contains(&row.id),
         note: row.note,
+        address_hint,
         default_model,
         shared,
     }
@@ -555,11 +986,21 @@ impl Provider {
                 .thinking_models
                 .iter()
                 .any(|known| known == model)
+                || self.probably_thinks(model)
             {
                 THINKING_TOKENS
             } else {
                 0
             }
+    }
+
+    /// The phone's catalog says which models of its services think. For the others the name does.
+    fn probably_thinks(&self, model: &str) -> bool {
+        const SELDOM: [&str; 6] = ["gemini", "gpt", "claude", "mistral", "gemma", "llama"];
+        let name = model.to_lowercase();
+        self.shared.id.is_empty()
+            && self.kind == Kind::Key
+            && !SELDOM.iter().any(|family| name.contains(family))
     }
 
     pub fn token_limit_key(&self, model: &str) -> &'static str {
@@ -598,7 +1039,7 @@ impl Provider {
         {
             return vec![("thinking", json!({ "type": "disabled" }))];
         }
-        if tools && matches!(self.id, "openai" | "custom") {
+        if tools && (self.id == "openai" || self.kind == Kind::Custom) {
             let name = bare(model);
             let plain = openai()
                 .tools_without_reasoning
@@ -744,9 +1185,12 @@ fn read_model(provider: &Provider, model: &Value) -> Option<Value> {
     {
         return None;
     }
-    if text("type")
-        .is_some_and(|kind| !matches!(kind, "language" | "chat" | "llm" | "vlm" | "model" | "base"))
-    {
+    if text("type").is_some_and(|kind| {
+        !matches!(
+            kind,
+            "language" | "text" | "chat" | "llm" | "vlm" | "model" | "base"
+        )
+    }) {
         return None;
     }
     let lower = id.to_lowercase();
@@ -781,12 +1225,18 @@ fn read_model(provider: &Provider, model: &Value) -> Option<Value> {
     if OTHER.iter().any(|part| lower.contains(part)) {
         return None;
     }
-    // Zen serves these in other formats than the one used here.
-    if provider.id == "zen"
-        && ["claude", "gpt", "gemini", "jev"]
-            .iter()
-            .any(|start| lower.starts_with(start))
-    {
+    // They serve these in other formats than the one used here.
+    let other_formats: &[&str] = match provider.id {
+        "zen" => &["claude", "gpt", "gemini", "jev"],
+        "bedrock" => &["anthropic.", "openai.gpt-5", "openai.gpt-6"],
+        _ => &[],
+    };
+    if other_formats.iter().any(|start| lower.starts_with(start)) {
+        return None;
+    }
+    // Both use the same port.
+    let is_omlx = model["owned_by"] == "omlx";
+    if (provider.id == "omlx" && !is_omlx) || (provider.id == "vllm" && is_omlx) {
         return None;
     }
 
@@ -809,8 +1259,16 @@ fn read_model(provider: &Provider, model: &Value) -> Option<Value> {
     let tags = model["tags"]
         .as_array()
         .map(|tags| tags.iter().any(|tag| tag == "vision"));
+    let flag = [
+        &model["supports_vision"],
+        &model["model_spec"]["capabilities"]["supportsVision"],
+        &model["features"]["image_input"],
+    ]
+    .into_iter()
+    .find_map(Value::as_bool);
     let vision = modalities
         .or(abilities)
+        .or(flag)
         .or(tags)
         .or_else(|| (text("type") == Some("vlm")).then_some(true))
         .or_else(|| provider.sees(id));
@@ -835,6 +1293,12 @@ mod tests {
         for provider in all() {
             assert!(
                 provider.kind == Kind::Custom || provider.base_url.starts_with("http"),
+                "{}",
+                provider.id
+            );
+            assert_eq!(
+                all().iter().filter(|other| other.id == provider.id).count(),
+                1,
                 "{}",
                 provider.id
             );
@@ -884,6 +1348,25 @@ mod tests {
             (&models[0]["vision"], &models[1]["vision"]),
             (&json!(true), &json!(false))
         );
+        // Each of these says it in its own way.
+        for (id, model) in [
+            ("requesty", json!({ "id": "x", "supports_vision": true })),
+            (
+                "venice",
+                json!({ "id": "x", "type": "text", "model_spec": { "capabilities": { "supportsVision": true } } }),
+            ),
+            (
+                "featherless",
+                json!({ "id": "x", "features": { "image_input": true } }),
+            ),
+        ] {
+            let models = read_models(find(id).unwrap(), &json!({ "data": [model] }));
+            assert_eq!(models[0]["vision"], true, "{id}");
+        }
+        // vLLM and oMLX use the same port.
+        let omlx = json!({ "data": [{ "id": "x", "owned_by": "omlx" }] });
+        assert_eq!(read_models(find("omlx").unwrap(), &omlx).len(), 1);
+        assert_eq!(read_models(find("vllm").unwrap(), &omlx).len(), 0);
         let llama = json!({ "data": [{ "id": "x.gguf", "object": "model" }], "models": [{ "name": "x.gguf", "capabilities": ["completion", "multimodal"] }] });
         assert_eq!(
             read_models(find("llamacpp").unwrap(), &llama)[0]["vision"],

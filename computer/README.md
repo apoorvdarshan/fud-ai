@@ -46,7 +46,7 @@ Friday, 25 December                         On this computer
 ## Start
 
 1. **Open it:** `fud-ai web` in the browser, or `fud-ai tui` in the terminal.
-2. **Connect your AI:** `fud-ai ai connect`. That can be a key (some providers have a free plan), a model on your own computer through Ollama or LM Studio, or a program you are signed in to already, such as Claude Code or Codex.
+2. **Connect your AI:** `fud-ai ai connect`. That can be a key of one of about 50 services (some have a free plan), a model on your own computer through Ollama, LM Studio and others, or a program you are signed in to already, such as Claude Code or Codex.
 3. **Log something:**
 
    ```sh

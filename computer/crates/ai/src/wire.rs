@@ -214,6 +214,7 @@ pub fn signed(request: RequestBuilder, target: &Target) -> RequestBuilder {
         Format::Anthropic => ("x-api-key", key.clone()),
         _ if target.provider.id == "deepgram" => ("authorization", format!("Token {key}")),
         _ if target.provider.id == "assemblyai" => ("authorization", key.clone()),
+        _ if target.provider.id == "elevenlabs" => ("xi-api-key", key.clone()),
         _ => ("authorization", format!("Bearer {key}")),
     };
     let request = if target.provider.format == Format::Anthropic {

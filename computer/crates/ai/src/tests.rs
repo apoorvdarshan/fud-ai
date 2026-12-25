@@ -15,6 +15,7 @@ use tokio::{
 
 use crate::{
     assistant::{Ai, Options},
+    catalog,
     programs::Places,
 };
 
@@ -136,9 +137,11 @@ impl Setup {
     fn new() -> Self {
         // Nothing listens there, so servers on the real computer are never asked.
         let nowhere = "http://127.0.0.1:9/v1";
-        let addresses = ["ollama", "lmstudio", "llamacpp", "vllm", "jan"]
-            .map(|id| (id.to_owned(), nowhere.to_owned()))
-            .into();
+        let addresses = catalog::all()
+            .iter()
+            .filter(|provider| provider.kind == catalog::Kind::Local)
+            .map(|provider| (provider.id.to_owned(), nowhere.to_owned()))
+            .collect();
         Setup {
             folder: tempfile::tempdir().unwrap(),
             env: HashMap::from([("LANG".into(), "en_US.UTF-8".into())]),
@@ -474,6 +477,106 @@ async fn setup_custom(ai: &Ai, address: &str) -> Value {
         .await
 }
 
+/// Every service with a key, against a server that answers like one: the address, the key, the
+/// model, a photo and what a wrong key says.
+#[tokio::test]
+async fn every_service_with_a_key_connects_and_reads_a_photo() {
+    let server = Server::start(|asked| {
+        let key = asked.header("authorization").or(asked.header("x-api-key"));
+        if !key.or(asked.header("x-goog-api-key")).is_some_and(|key| key.ends_with("good")) {
+            return (401, JSON, json!({ "error": { "message": "Invalid API key" } }).to_string());
+        }
+        let is_check = String::from_utf8_lossy(&asked.raw).contains("only the word OK");
+        let text = if is_check { "OK".to_owned() } else { egg() };
+        if asked.line.ends_with("/messages") {
+            return (200, JSON, json!({ "content": [{ "type": "text", "text": text }], "stop_reason": "end_turn" }).to_string());
+        }
+        if asked.line.ends_with(":generateContent") {
+            return (200, JSON, json!({ "candidates": [{ "content": { "parts": [{ "text": text }] }, "finishReason": "STOP" }] }).to_string());
+        }
+        if asked.line.starts_with("GET") {
+            return (200, JSON, json!({ "data": [] }).to_string());
+        }
+        chat(&text)
+    })
+    .await;
+    let mut seen = 0;
+    for provider in catalog::all() {
+        if !provider.needs_key() || provider.format == catalog::Format::Speech {
+            continue;
+        }
+        let id = provider.id;
+        let ai = Setup::new()
+            .at(id, format!("{}/{id}/v1", server.url))
+            .open();
+        let wrong = ai.connect(json!({ "provider": id, "key": "bad" })).await;
+        assert_eq!(wrong["error"], "bad_key", "{id}: {wrong}");
+        let right = ai.connect(json!({ "provider": id, "key": "good" })).await;
+        assert_eq!(
+            (&right["ok"], &right["model"]),
+            (&json!(true), &json!(provider.default_model)),
+            "{id}: {right}"
+        );
+        let asked = server.asked().pop().unwrap();
+        assert!(
+            asked.line.starts_with(&format!("POST /{id}/v1/")),
+            "{id}: {}",
+            asked.line
+        );
+        let food = ai.analyze_food(with_photo(), None).await;
+        if provider.sees(&provider.default_model) == Some(false) {
+            assert_eq!(food["error"], "no_vision", "{id}: {food}");
+        } else {
+            assert_eq!(food["ok"], true, "{id}: {food}");
+        }
+        seen += 1;
+    }
+    assert!(seen > 45, "{seen}");
+}
+
+#[tokio::test]
+async fn a_service_at_your_own_address() {
+    let server = Server::start(|asked| {
+        if asked.header("authorization") == Some("Bearer k") {
+            chat("OK")
+        } else {
+            (401, JSON, String::new())
+        }
+    })
+    .await;
+    let ai = Setup::new().open();
+    let azure = json!({ "provider": "azure", "key": "k", "model": "my-deployment" });
+    assert_eq!(ai.connect(azure.clone()).await["error"], "bad_address");
+    let mut whole = azure;
+    whole["baseUrl"] = format!("{}/openai/v1", server.url).into();
+    assert_eq!(ai.connect(whole).await["model"], "my-deployment");
+    assert_eq!(server.asked()[0].line, "POST /openai/v1/chat/completions");
+}
+
+/// The usual model of a service can be gone after this version came out.
+#[tokio::test]
+async fn a_retired_model_is_replaced_by_one_the_service_has() {
+    let server = Server::start(|asked| {
+        if asked.line.starts_with("GET") {
+            let models = json!([{ "id": "new-text", "supports_vision": false }, { "id": "new-eyes", "supports_vision": true }]);
+            (200, JSON, json!({ "data": models }).to_string())
+        } else if asked.body()["model"] == "new-eyes" {
+            chat("OK")
+        } else {
+            (404, JSON, json!({ "error": { "message": "The model does not exist" } }).to_string())
+        }
+    })
+    .await;
+    let ai = Setup::new().at("requesty", &server.url).open();
+    let connect = async |model: Value| {
+        ai.connect(json!({ "provider": "requesty", "key": "k", "model": model }))
+            .await
+    };
+    assert_eq!(connect(Value::Null).await["model"], "new-eyes");
+    // One the person chose isn't changed behind their back.
+    assert_eq!(connect("mine".into()).await["error"], "model_gone");
+}
+
 // MARK: Answers
 
 /// Two services that answer as told, connected as primary and backup.
@@ -724,6 +827,68 @@ async fn speech_goes_to_the_next_service_when_one_fails() {
             && sent.contains("\r\n\r\npt\r\n")
             && sent.contains("audio/webm")
     );
+}
+
+#[tokio::test]
+async fn grok_and_elevenlabs_have_their_own_ways_to_hear() {
+    let server = Server::start(|asked| {
+        if asked.line.contains("chat") {
+            chat("OK")
+        } else {
+            (
+                200,
+                JSON,
+                json!({ "text": "two eggs", "data": [] }).to_string(),
+            )
+        }
+    })
+    .await;
+    for (provider, line, key, fields) in [
+        (
+            "xai",
+            "POST /stt",
+            ("authorization", "Bearer k"),
+            [
+                "\"model\"\r\n\r\ngrok-voice-transcribe-2.0",
+                "\"language\"\r\n\r\npt",
+            ],
+        ),
+        (
+            "elevenlabs",
+            "POST /speech-to-text",
+            ("xi-api-key", "k"),
+            [
+                "\"model_id\"\r\n\r\nscribe_v2",
+                "\"language_code\"\r\n\r\npt",
+            ],
+        ),
+    ] {
+        let ai = Setup::new().at(provider, &server.url).open();
+        let connected = ai
+            .connect(json!({ "provider": provider, "key": "k" }))
+            .await;
+        assert_eq!(connected["ok"], true, "{connected}");
+        let heard = ai
+            .transcribe(vec![1; 10], "audio/webm", Some("pt-BR"))
+            .await;
+        assert_eq!(
+            (&heard["text"], &heard["provider"]),
+            (&json!("two eggs"), &json!(provider))
+        );
+        let asked = server.asked().pop().unwrap();
+        assert_eq!(
+            (asked.line.as_str(), asked.header(key.0)),
+            (line, Some(key.1))
+        );
+        let sent = String::from_utf8_lossy(&asked.raw).into_owned();
+        let file = sent.find("recording.webm").unwrap();
+        for field in fields {
+            assert!(
+                sent.find(field).is_some_and(|at| at < file),
+                "{field}: {sent}"
+            );
+        }
+    }
 }
 
 // MARK: Coach

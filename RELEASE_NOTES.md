@@ -5,6 +5,26 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## computer-v2.0.0
+
+Fud AI now runs on your computer, in the browser or the terminal. It's free, for macOS, Windows and Linux.
+
+```sh
+npx fud-ai web    # in your browser
+npx fud-ai tui    # in your terminal
+npx fud-ai demo   # look around with a made-up diary
+```
+
+• Log food in your own words, or with a photo, a label, a barcode or your voice. You check every estimate before it's saved.
+• Home, Progress, Health, Coach, Workouts, water, weight and fasting, as in the phone app.
+• Bring your own AI: a key (some have a free plan), a model on your computer with Ollama or LM Studio, or a program you're signed in to already, such as Claude Code, Codex or OpenCode.
+• Works without a phone. If you have Fud AI 9.3.0 or newer on one, your computer can show and change the diary on it.
+• Commands for the quick things: `fud-ai log 2 eggs and toast`, `fud-ai today`, `fud-ai water 500ml`.
+• One small program instead of a Node.js one. It opens in a fraction of a second and uses little memory.
+• AI apps that use Fud AI through MCP keep working with the same tools, and can now use the computer's own diary too.
+
+[How to start](https://www.fud-ai.app/guides/fud-ai-on-your-computer) · [All commands](https://github.com/apoorvdarshan/fud-ai/tree/main/computer)
+
 ## android-v9.3.0
 
 • Your 2026 Wrapped, in Progress until January 31

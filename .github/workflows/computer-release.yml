@@ -218,7 +218,9 @@ jobs:
           state=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null || echo none)
           if [[ "$state" == false ]]; then echo "The release is public already"; exit 0; fi
           if [[ "$state" == none ]]; then
-            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes --title "Fud AI on the computer $VERSION"
+            notes=(--generate-notes)
+            if [[ -f packages/manifests/NOTES.md ]]; then notes=(--notes-file packages/manifests/NOTES.md); fi
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag "${notes[@]}" --title "Fud AI on the computer $VERSION"
           fi
           gh release upload "$GITHUB_REF_NAME" archives/* packages/manifests/SHA256SUMS --clobber
           gh release edit "$GITHUB_REF_NAME" --draft=false --latest=false

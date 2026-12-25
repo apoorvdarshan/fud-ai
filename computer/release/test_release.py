@@ -90,6 +90,7 @@ class Release(unittest.TestCase):
         self.assertIn("$version/fud-ai-windows-x64.zip", scoop["autoupdate"]["architecture"]["64bit"]["url"])
         self.assertIn(sums["fud-ai-windows-x64.zip"].upper(), (out / "winget/ApoorvDarshan.FudAI.installer.yaml").read_text())
         self.assertEqual(len(list((out / "winget").iterdir())), 3)
+        self.assertNotIn("## ", (out / "NOTES.md").read_text())
 
     def test_crates_get_their_public_names(self):
         copy = self.folder / "computer"

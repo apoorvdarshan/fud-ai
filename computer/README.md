@@ -8,6 +8,14 @@ npx fud-ai web
 
 That opens Fud AI in your browser. `npx fud-ai demo` shows it with a made-up diary first, and yours isn't touched.
 
+![Fud AI in a browser: calories, macros, water, the week and today's meals](pictures/web.webp)
+
+`npx fud-ai tui` opens the same diary in your terminal.
+
+![Fud AI in a terminal: a calorie gauge, macro bars, water and today's meals](pictures/terminal.webp)
+
+There are commands too:
+
 ```
 $ fud-ai today --date yesterday
 Friday, 25 December                         On this computer

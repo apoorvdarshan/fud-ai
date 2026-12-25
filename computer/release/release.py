@@ -126,6 +126,10 @@ def manifests(archives: Path, out: Path) -> None:
     number = version()
     sums = {about["npm"]: hashlib.sha256((archives / about["archive"]).read_bytes()).hexdigest() for about in TARGETS.values()}
     urls = {about["npm"]: f"{REPOSITORY}/releases/download/computer-v{number}/{about['archive']}" for about in TARGETS.values()}
+    # The section of this tag in RELEASE_NOTES.md. Without one, GitHub writes the notes.
+    notes = (WORKSPACE.parent / "RELEASE_NOTES.md").read_text().split(f"\n## computer-v{number}\n")
+    if len(notes) == 2:
+        write(out / "NOTES.md", notes[1].split("\n## ")[0].strip() + "\n")
     write(out / "SHA256SUMS", "".join(f"{sums[about['npm']]}  {about['archive']}\n" for about in TARGETS.values()))
 
     formula = (HERE / "homebrew.rb.in").read_text().replace("@VERSION@", number)

@@ -4,7 +4,7 @@ The workflow is `.github/workflows/computer-release.yml`. It publishes nothing u
 
 ## Each release
 
-1. Set `version` in `computer/Cargo.toml` and in `server.json` here, run `cargo check` so `Cargo.lock` follows, run the tests on a Mac, and commit.
+1. Set `version` in `computer/Cargo.toml` and in `server.json` here, add its section to `RELEASE_NOTES.md`, run `cargo check` so `Cargo.lock` follows, run the tests on a Mac, and commit.
 2. Start the workflow **Computer release** by hand. It tests, builds all six programs, starts each one and makes the packages. It uploads nothing.
 3. Push the tag, such as `computer-v2.0.0`.
 4. Run the **MCP Registry** workflow once the version is on npm.

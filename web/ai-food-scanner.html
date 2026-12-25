@@ -43,7 +43,7 @@
   "name": "Free AI Food & Calorie Scanner: Photo to Macros | Fud AI",
   "description": "Snap up to 10 meal photos to estimate calories and macros with your own AI key, or scan a barcode with no key. Edit before you log. Free on iPhone and Android.",
   "inLanguage": "en",
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-25",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://www.fud-ai.app/#website",
@@ -77,7 +77,7 @@
       "name": "Which AI does the food scanner use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It uses the image-capable model you choose under AI Providers & Fallbacks. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback."
+        "text": "It uses the image-capable model you choose under AI Models. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback."
       }
     },
     {
@@ -206,7 +206,7 @@
       <div class="part-head"><h2>Choose the AI that does the scanning</h2></div>
       <div class="part-body">
       <p>Choose an image-capable model from a provider such as Google Gemini, OpenAI, or Anthropic, or use a compatible on-device model where supported. A configured fallback can retry failed requests. Custom AI instructions can include context such as your region or preferred brands.</p>
-      <p>Use <a href="/free-ai-calorie-tracker">Bring Your Own Key</a> without a Fud AI subscription; provider rates and limits may apply. New to API keys? <a href="/guides/gemini-api-key">Get a free Gemini API key</a> and paste it in Settings → AI Providers &amp; Fallbacks. If you’d rather not manage a key, the app offers 3 free hosted AI scans when you have no plan, and the optional paid <a href="/#plans">Plus plan</a> on iOS and Android after that.</p>
+      <p>Use <a href="/free-ai-calorie-tracker">Bring Your Own Key</a> without a Fud AI subscription; provider rates and limits may apply. New to API keys? <a href="/guides/gemini-api-key">Get a free Gemini API key</a> and paste it in Settings → AI Models. If you’d rather not manage a key, the app offers 3 free hosted AI scans when you have no plan, and the optional paid <a href="/#plans">Plus plan</a> on iOS and Android after that.</p>
       </div>
     </div>
   </section>
@@ -222,7 +222,7 @@
     <div class="shell part">
       <div class="part-head"><h2>Frequently asked questions</h2></div>
       <div class="part-body"><div class="faq"><details><summary><h3>Is the Fud AI food scanner free?</h3></summary><p>Yes. Barcode lookup does not need an AI key. For AI photo estimates, Fud AI does not charge for Bring Your Own Key, although your provider may. Without a plan, you can try 3 free hosted AI scans with no key; the <a href="/#plans">Plus plan</a> is an optional paid alternative.</p></details>
-        <details><summary><h3>Which AI does the food scanner use?</h3></summary><p>It uses the image-capable model you choose under AI Providers &amp; Fallbacks. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback.</p></details>
+        <details><summary><h3>Which AI does the food scanner use?</h3></summary><p>It uses the image-capable model you choose under AI Models. Options include remote providers, compatible local endpoints, and on-device models on supported devices. You can also configure a fallback.</p></details>
         <details><summary><h3>Can the AI meal scanner handle a whole plate or several dishes?</h3></summary><p>Yes. You can take or import up to 10 photos in one session and add a note such as "shared the fries". With your own key or Plus, the photos are sent together as separate images in a single analysis (the free hosted AI scans take up to 3), and the AI returns a nutrition estimate you can adjust on the Review Food screen before logging.</p></details>
         <details><summary><h3>How accurate is an AI food scanner?</h3></summary><p>AI estimates are approximations and vary with the model, the photo, and portion cues. Fud AI treats every result as a draft: you can rename the food, change grams or a visible serving unit, unlock and edit calories or individual nutrients, and preview the effect on your day before you log. For packaged foods, barcode lookup uses Open Food Facts label data where available. The <a href="/terms">Terms of Service</a> explain the estimate disclaimer in full.</p></details>
         <details><summary><h3>Does the food scanner work without internet?</h3></summary><p>Manual entry, saved meals, and native on-device speech recognition work offline. AI photo analysis needs a connection to your chosen provider unless you run Ollama on your own network, and barcode lookup needs a connection to Open Food Facts. On supported iPhones, you can also choose Apple Intelligence, which analyzes food descriptions on the phone, and food photos on iOS 27.</p></details></div>

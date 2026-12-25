@@ -4,7 +4,6 @@
 .on-pink { --link: var(--ink); color: #1a1310; }
 .home section > .shell > h2, .home section.shell > h2 { max-width: 17ch; }
 .home .lede { margin-block: 1.1rem 1.1rem; }
-.soon { display: inline-block; margin-top: 1rem; padding: .22rem .7rem .26rem; border-radius: .5rem; background: #ffd84d; color: #1a1310; font-weight: 700; font-size: .92rem; transform: rotate(-1.6deg); }
 
 /* Opening: a raspberry sheet with the day card, and the food on its torn edge. */
 .hero { background: var(--pink); padding-block: clamp(.4rem, 1.4vw, 1.2rem) 11.6rem; }
@@ -200,7 +199,6 @@
 .extras dt::before { content: ""; display: block; width: 4.2rem; height: .5rem; margin-bottom: .75rem; background: var(--c); mask: repeating-linear-gradient(118deg, #000 0 .62rem, #0000 .62rem .75rem); }
 .extras dd { margin-top: .25rem; color: var(--soft); }
 
-.next { padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 9vw, 8rem); }
 .note { position: relative; max-width: 58rem; margin-inline: auto; padding: clamp(2rem, 5vw, 3.6rem); background: #fffdf9; color: #1a1310; transform: rotate(-.8deg); box-shadow: 0 .1rem .2rem #2a120a33, 0 1.2rem 1.8rem -1.2rem #2a120a66; }
 .note::before { content: ""; position: absolute; top: -1.1rem; left: 50%; width: 9rem; height: 2.2rem; margin-left: -4.5rem; background: #ff8ca3d9; transform: rotate(-2deg); clip-path: polygon(0 0, 2% 14%, 0 28%, 2% 42%, 0 56%, 2% 70%, 0 84%, 2% 100%, 98% 100%, 100% 86%, 98% 72%, 100% 58%, 98% 44%, 100% 30%, 98% 16%, 100% 0); }
 .note h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }

@@ -10,7 +10,7 @@
   <link rel="icon" href="/assets/fud-app-icon-180.png">
   <link rel="apple-touch-icon" href="/assets/fud-app-icon-180.png">
   <link rel="stylesheet" href="/flash.css?v=15">
-  <link rel="stylesheet" href="/styles.css?v=15">
+  <link rel="stylesheet" href="/styles.css?v=16">
   <meta name="theme-color" content="#ff375f">
   <link rel="preload" href="/assets/fonts/paytone-one.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="apple-itunes-app" content="app-id=6758935726">
@@ -43,7 +43,7 @@
         "@id": "https://www.fud-ai.app/#webpage",
         "name": "Fud AI — Free, Open-Source AI Calorie Tracker",
         "url": "https://www.fud-ai.app/",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-25",
         "isPartOf": { "@id": "https://www.fud-ai.app/#website" },
         "mainEntity": { "@id": "https://www.fud-ai.app/#software" }
       }
@@ -250,7 +250,6 @@
         <div class="moment-copy">
           <h3>Plan it tonight</h3>
           <p>Open any day up to two weeks ahead and add food as usual. It waits there and starts counting when the day comes.</p>
-          <p class="soon">In the next update</p>
         </div>
         <ol class="weeks" aria-label="Example two-week plan">
           <li class="today"><span>Thu</span><b>24</b></li>
@@ -344,7 +343,6 @@
         <p class="lede">Turn on Connect to Computer and Claude, Codex, OpenCode or any other app that speaks MCP can use Fud AI on your phone.</p>
         <p>It can log a meal, look something up in your diary, plan a day or change a goal. It works over your own Wi-Fi, or your Tailscale network when you’re out, and never through our servers. Deleting and changing settings always ask on the phone first.</p>
         <p class="computer-links"><a href="/guides/connect-computer">How to set it up</a></p>
-        <p class="soon">In the next update</p>
       </div>
       <div class="desk">
         <div class="window" role="group" aria-label="Example chat with an AI on a computer">
@@ -390,27 +388,6 @@
       </dl>
     </section>
 
-    <section class="shell next" id="next" aria-labelledby="next-title">
-      <div class="note">
-        <h2 id="next-title">Coming in the next update</h2>
-        <ul>
-          <li>Plan food up to 14 days ahead</li>
-          <li>Connect to Computer, on Wi-Fi or Tailscale</li>
-          <li>Foods that log themselves on the days you pick</li>
-          <li>12 more vitamins and minerals, and limits as well as goals</li>
-          <li>USDA numbers for plain foods, stored in the app</li>
-          <li>A Health page with a health age and diet quality score</li>
-          <li>A smoother weight trend, and a note when a jump is probably water</li>
-          <li>Your own serving units, such as “one yogurt”</li>
-          <li>Coach and Live Voice know your water, steps, saved foods and where everything is in the app</li>
-          <li>As many backup AI models as you like, with a list of free ones</li>
-          <li>Meta Muse and Z.ai, and sign-in for OpenRouter and Hugging Face</li>
-          <li>A new Weekly Challenge page, and a fresh look across both apps</li>
-        </ul>
-        <p>Everything else on this page is in the App Store and Google Play today. <a href="https://github.com/apoorvdarshan/fud-ai/releases">Past releases</a></p>
-      </div>
-    </section>
-
     <section class="open torn torn-top on-pink" aria-labelledby="open-title">
       <div class="shell">
         <h2 id="open-title">Your diary lives on your phone. The code lives on GitHub.</h2>
@@ -432,7 +409,7 @@
         <details><summary>How accurate are the AI numbers?</summary><p>They’re estimates, and they depend on the photo, your description and the model. That’s why you see every number before it’s saved and can change any of them. Barcodes use label data instead, and plain foods can use USDA reference values.</p></details>
         <details><summary>What can I use without an AI key?</summary><p>Manual logging, barcode lookup, food and workout history, water, and fasting don’t need an AI key. For supported devices and tasks, you can also use an on-device model. When you want AI estimates, a <a href="/guides/gemini-api-key">free Gemini API key</a> is a common place to start.</p></details>
         <details><summary>Does my whole diary go to an AI provider?</summary><p>No automatic diary upload happens. What is sent depends on the action you choose. Food analysis can send your selected photos or description, and Coach can request relevant history for an answer. See the <a href="/privacy">Privacy Policy</a>.</p></details>
-        <details><summary>Can Claude or Codex log food for me?</summary><p>Yes, from the next update. Turn on Connect to Computer in the app’s Settings and approve your computer once. The <a href="/guides/connect-computer">setup guide</a> has the steps for Claude, Codex and other apps.</p></details>
+        <details><summary>Can Claude or Codex log food for me?</summary><p>Yes. Turn on Connect to Computer in the app’s Settings and approve your computer once. The <a href="/guides/connect-computer">setup guide</a> has the steps for Claude, Codex and other apps.</p></details>
         <details><summary>Can I use it without an internet connection?</summary><p>You can use local features such as manual logging and viewing your diary offline. Remote AI and barcode lookups need a connection. Supported on-device models can handle certain tasks once downloaded.</p></details>
         <details><summary>Can I see my totals without opening the app?</summary><p>Yes. Add a home-screen widget on iOS or Android. The Apple Watch app shows nutrition totals and can log water when enabled; supported watch faces can show nutrition complications.</p></details>
         <details><summary>How does the fasting timer work?</summary><p>You choose when to start, stop, or edit a fast. Fud AI doesn’t infer fasting from a skipped meal or recommend how long to fast.</p></details>

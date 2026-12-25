@@ -24,7 +24,7 @@ const sticker = (id) => {
   return `<img class="sticker" src="/assets/${file}.webp" width="${width}" height="${height}" alt="">`;
 };
 // The app screen a guide is about: screenshot, alt text and an optional caption.
-const models = ["ai-models", "AI settings with a provider, model, key and backup", "Version 9.2.0 calls this page AI Providers & Fallbacks. From the next update it’s AI Models."];
+const models = ["ai-models", "AI settings with a provider, model, key and backup", "The AI Models page in Settings."];
 const voice = ["live-voice", "Live Voice confirming eggs and a latte, with an Undo button"];
 const food = ["food", "A yogurt bowl entry with its photo, calories, macros and serving"];
 const home = ["home", "Home with the calorie gauge, macro bars, water and today’s diary"];

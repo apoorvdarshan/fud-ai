@@ -29,7 +29,7 @@
 
 Open-source calorie and nutrition tracker for iPhone, iPad, and Android. Log food by voice, photo, barcode, text, or manual entry; review the estimate before saving; and track macros, water, progress, and workouts. Use your own AI key, choose a supported on-device option, or subscribe to optional Hosted Plus/Pro without managing a key. The core tracker has no required account, general Fud AI-operated cloud sync, analytics, or ads. The optional 18+ Weekly Challenge shares a display profile and aggregate scores, not your raw diary.
 
-**In this build:** Home has the calorie gauge with maintenance and deficit beside it, and Camera and Voice sit next to the round **+**, with your voice assistant above it. Progress has three pages: Progress, Challenge and Health. New since 9.2.0: planning food up to 14 days ahead, foods that log themselves, Connect to Computer, 12 more vitamins and minerals, nutrient limits, USDA numbers, your own serving units, a smoother weight trend, and any number of backup AI models. These reach the App Store and Google Play with the next update. [Release notes](RELEASE_NOTES.md)
+**In 9.3.0:** Home has the calorie gauge with maintenance and deficit beside it, and Camera and Voice sit next to the round **+**, with your voice assistant above it. Progress has three pages: Progress, Challenge and Health. New since 9.2.0: planning food up to 14 days ahead, foods that log themselves, Connect to Computer, 12 more vitamins and minerals, nutrient limits, USDA numbers, your own serving units, a smoother weight trend, and any number of backup AI models. [Release notes](RELEASE_NOTES.md)
 
 Normal updates preserve existing local and Health data.
 

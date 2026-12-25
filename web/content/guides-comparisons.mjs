@@ -43,7 +43,7 @@ export const comparisons = {
         "For AI estimates, Bring Your Own Key is free: Fud AI doesn’t charge for it or cap how often you use it, though your AI provider may charge. You can choose from many cloud providers, run a local model through Ollama, or use an on-device model on supported phones. Without a plan, the app also offers 3 free hosted AI scans once, for photo and text analysis, while that day’s shared free allowance lasts. After that, the optional paid Plus plan runs the AI through Fud AI’s service; new subscriptions have no free trial."],
        ["Use Fud AI without a subscription", ["Install Fud AI from the [App Store](https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726) or [Google Play](https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker).",
           "In Settings → AI Access, choose Bring Your Own Key.",
-          "In Settings → AI Providers & Fallbacks, pick a provider and model, then paste its API key. A [free Gemini API key](/guides/gemini-api-key) is a common place to start.",
+          "In Settings → AI Models, pick a provider and model, then paste its API key. A [free Gemini API key](/guides/gemini-api-key) is a common place to start.",
           "Log a test meal and check it on Review Food before saving."],
         "Fud AI is independent and is not affiliated with or endorsed by Cal AI. For a side-by-side look at both apps, see [Fud AI vs Cal AI](/vs-cal-ai). For everything you can use without paying, see [what’s free in Fud AI](/free-ai-calorie-tracker)."]],
       [["Cal AI website", calAI.site], ["Cal AI FAQ", calAI.faq], ["Cal AI on the App Store (US)", calAI.appStore], ["Cal AI on Google Play", calAI.play], ["Cal AI terms of use", calAI.terms]],

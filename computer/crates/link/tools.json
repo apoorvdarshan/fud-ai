@@ -1,0 +1,1481 @@
+{
+ "version": 1,
+ "notes": "What a connected computer can do in Fud AI. Same file on both phones and in the computer program. See README.md.",
+ "nutrients": {
+  "fields": [
+   "fiber",
+   "sugar",
+   "addedSugar",
+   "saturatedFat",
+   "monounsaturatedFat",
+   "polyunsaturatedFat",
+   "transFat",
+   "omega3",
+   "cholesterol",
+   "sodium",
+   "potassium",
+   "calcium",
+   "iron",
+   "magnesium",
+   "zinc",
+   "vitaminA",
+   "vitaminC",
+   "vitaminD",
+   "vitaminE",
+   "vitaminK",
+   "vitaminB12",
+   "folate",
+   "caffeine"
+  ],
+  "supplemental": [
+   "thiamin",
+   "riboflavin",
+   "niacin",
+   "pantothenicAcid",
+   "vitaminB6",
+   "biotin",
+   "choline",
+   "phosphorus",
+   "selenium",
+   "copper",
+   "manganese",
+   "iodine"
+  ]
+ },
+ "tools": [
+  {
+   "name": "get_app_state",
+   "kind": "read",
+   "description": "Today in Fud AI: calories and macros eaten against the goals, water, any running fast, and what the phone is showing. Good first call.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_data_summary",
+   "kind": "read",
+   "description": "Get a quick summary of the user's available data: total counts and earliest/latest dates for weights, body-fat readings, and food entries. Call this first when the user asks anything about their history range or data spanning more than 14 days.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_food_entries",
+   "kind": "read",
+   "description": "Individual logged food items (name, calories, macros and whether a photo is attached) between two dates. Use for specific meals, dates, photos, or macro breakdowns.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most entries to return"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_calorie_totals",
+   "kind": "read",
+   "description": "Daily calorie totals (sum of all logged foods per day) between two dates. Returns date + kcal. Use when the user asks about intake patterns older than the last 14 days.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most entries to return"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_nutrition_totals",
+   "kind": "read",
+   "description": "Daily totals of calories, protein, carbs and fat between two dates, with the user's calorie, macro and nutrient goals and the averages of the days with food. Ranges of up to 31 days also give each day's fiber, sugar, sodium, vitamins, minerals and other tracked nutrients; longer ranges give those as averages only. A nutrient missing from a day was not known for that food, it is not zero. Use for questions about hitting goals, protein, fiber, sodium or any other nutrient over days or weeks. Food planned for later days is not included.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_water_history",
+   "kind": "read",
+   "description": "Water the user logged per day between two dates, in ml, with the daily goal and whether it was reached. Also says whether water tracking is on. A day without an entry had no water logged, which does not mean the user drank nothing.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_steps",
+   "kind": "read",
+   "description": "Daily step counts between two dates from Apple Health or Health Connect, with the average. Says when step access is off. Steps are already part of the user's activity level, so never add calories for them.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_health_workouts",
+   "kind": "read",
+   "description": "Workouts recorded by a watch or another app (runs, rides, swims, gym sessions) and shared through Apple Health or Health Connect, between two dates: day, start time, activity, minutes, and the calories, distance and source app when known. These are separate from the workouts logged in Fud AI, so check both when the user asks about their training. The same session can be in both; do not count it twice.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_body_measurements",
+   "kind": "read",
+   "description": "Tape measurements over time in cm (neck, waist, hips, chest, upper arm, thigh, calf, wrist) with waist-to-hip, waist-to-height and a US-Navy body-fat estimate. Without dates it returns all of them. Use to see how a measurement has changed.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "Optional yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "Optional yyyy-MM-dd, last day"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_saved_foods",
+   "kind": "read",
+   "description": "The user's favorite foods, the foods that log themselves on a schedule with their days and time, and the food already planned for the coming days. Use for meal ideas from food they like, and for questions about their plan or repeating foods.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_insights",
+   "kind": "read",
+   "description": "What the app has worked out about the user: how many days in a row they have logged food, estimated maintenance calories with the daily deficit or surplus of their goal, the diet quality score of the last 7 and 28 days with its weakest part, health age with what moves it, and their own Challenge points this week. Use when the user asks about any of these, or how they are doing overall. Health age is an estimate, not a medical result.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_app_guide",
+   "kind": "read",
+   "description": "Where everything is in the Fud AI app and how to do it, plus the user's current app settings such as units, reminders, water and fasting tracking and connected health data. Call this whenever the user asks how to do something in the app, where a setting is, what the app can do, or why they are not getting a reminder. Never guess where something is.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_weight_history",
+   "kind": "read",
+   "description": "Fetch weight entries between two dates (inclusive). Returns date + weight (kg + lbs). Use this when the user asks about specific past dates or weight trends older than the last 10 entries.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most entries to return"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_body_fat_history",
+   "kind": "read",
+   "description": "Fetch body-fat readings between two dates (inclusive). Returns date + percent. Use when the user asks about body composition trends older than the last 10 readings.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most entries to return"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_fasting_history",
+   "kind": "read",
+   "description": "Fetch explicitly tracked fasting sessions between two dates, including start/end timestamps, duration, goal, and whether the goal was reached. Never infer fasting from missing food logs.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most entries to return"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_workout_history",
+   "kind": "read",
+   "description": "Fetch completed workouts between two dates, including calculated calorie burn, saved exercise durations and intensity, and logged sets with weight, reps, and RPE. A timed exercise can be performed without any reps or sets. For one specific lift across many dates, prefer get_exercise_lift_history.",
+   "workout": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most entries to return"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_workout_plans",
+   "kind": "read",
+   "description": "Fetch dated workout diary plans, set targets, saved exercise durations, and current timer state. Running or paused timer time is unsaved. Optional ISO from/to dates narrow the result; without them it returns recent and upcoming plans around today.",
+   "workout": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "Optional yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "Optional yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most plans to return"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_workout_preferences",
+   "kind": "read",
+   "description": "Fetch workout-only preferences such as target muscles, injuries or issues, equipment, schedule, split, RPE scale, and strength numbers.",
+   "workout": true,
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_training_summary",
+   "kind": "read",
+   "description": "Summarize workouts between two dates: calculated calorie burn plus sessions, saved exercise duration, sets, reps, volume, best load, and average RPE by exercise. Timed cardio does not require reps or sets.",
+   "workout": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most entries to return"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "get_exercise_lift_history",
+   "kind": "read",
+   "description": "Fetch per-exercise lift history from the local workout diary: dated sessions with logged weight × reps sets, the most recent session, and best load in kg. Use for questions like \"what did I bench last?\" or trends for one lift. Optional catalog_id narrows matching; otherwise exercise name is used.",
+   "workout": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "exercise": {
+      "type": "string",
+      "description": "Exercise name, e.g. Bench Press"
+     },
+     "catalog_id": {
+      "type": "string",
+      "description": "Library id when known"
+     },
+     "from": {
+      "type": "string",
+      "description": "Optional yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "Optional yyyy-MM-dd, last day"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Most sessions to return"
+     }
+    },
+    "required": [
+     "exercise"
+    ]
+   }
+  },
+  {
+   "name": "search_exercise_library",
+   "kind": "read",
+   "description": "Search the exercise library, built-in and the user's own, by name or keywords. Returns catalog_id values for log_workout.",
+   "workout": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Exercise name or keywords, e.g. chest press machine"
+     },
+     "muscle": {
+      "type": "string",
+      "description": "Optional filter: abdominals, abductors, adductors, biceps, calves, chest, forearms, glutes, hamstrings, lats, lower back, middle back, neck, quadriceps, shoulders, traps, triceps"
+     },
+     "equipment": {
+      "type": "string",
+      "description": "Optional filter: bands, barbell, body only, cable, dumbbell, e-z curl bar, exercise ball, foam roll, kettlebells, machine, medicine ball, other"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Default 10, max 20"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  },
+  {
+   "name": "search_foods",
+   "kind": "read",
+   "description": "Search the user's favorites and recently logged foods by name. Returns saved_food_id values for log_saved_food.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Default 8, max 20."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  },
+  {
+   "name": "log_meal",
+   "kind": "write",
+   "description": "Log new food to the diary. Work out the nutrition yourself, for the portion eaten and not per 100 g. Use a label's numbers exactly when you have them. Keep a mixed dish as one food. Returns the new entry_ids and the day's totals.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "foods": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "calories": {
+         "type": "number",
+         "description": "kcal"
+        },
+        "protein_g": {
+         "type": "number"
+        },
+        "carbs_g": {
+         "type": "number"
+        },
+        "fat_g": {
+         "type": "number"
+        },
+        "grams": {
+         "type": "number",
+         "description": "Weight of the portion"
+        },
+        "emoji": {
+         "type": "string",
+         "description": "One emoji for the food"
+        },
+        "nutrients": {
+         "type": "object",
+         "description": "Other nutrients for this portion, when you know or can estimate them.",
+         "properties": {
+          "fiber": {
+           "type": "number",
+           "description": "g"
+          },
+          "sugar": {
+           "type": "number",
+           "description": "g"
+          },
+          "addedSugar": {
+           "type": "number",
+           "description": "g"
+          },
+          "saturatedFat": {
+           "type": "number",
+           "description": "g"
+          },
+          "monounsaturatedFat": {
+           "type": "number",
+           "description": "g"
+          },
+          "polyunsaturatedFat": {
+           "type": "number",
+           "description": "g"
+          },
+          "transFat": {
+           "type": "number",
+           "description": "g"
+          },
+          "omega3": {
+           "type": "number",
+           "description": "g"
+          },
+          "cholesterol": {
+           "type": "number",
+           "description": "mg"
+          },
+          "sodium": {
+           "type": "number",
+           "description": "mg"
+          },
+          "potassium": {
+           "type": "number",
+           "description": "mg"
+          },
+          "calcium": {
+           "type": "number",
+           "description": "mg"
+          },
+          "iron": {
+           "type": "number",
+           "description": "mg"
+          },
+          "magnesium": {
+           "type": "number",
+           "description": "mg"
+          },
+          "zinc": {
+           "type": "number",
+           "description": "mg"
+          },
+          "vitaminA": {
+           "type": "number",
+           "description": "mcg"
+          },
+          "vitaminC": {
+           "type": "number",
+           "description": "mg"
+          },
+          "vitaminD": {
+           "type": "number",
+           "description": "mcg"
+          },
+          "vitaminE": {
+           "type": "number",
+           "description": "mg"
+          },
+          "vitaminK": {
+           "type": "number",
+           "description": "mcg"
+          },
+          "vitaminB12": {
+           "type": "number",
+           "description": "mcg"
+          },
+          "folate": {
+           "type": "number",
+           "description": "mcg"
+          },
+          "caffeine": {
+           "type": "number",
+           "description": "mg"
+          },
+          "thiamin": {
+           "type": "number",
+           "description": "mg"
+          },
+          "riboflavin": {
+           "type": "number",
+           "description": "mg"
+          },
+          "niacin": {
+           "type": "number",
+           "description": "mg"
+          },
+          "pantothenicAcid": {
+           "type": "number",
+           "description": "mg"
+          },
+          "vitaminB6": {
+           "type": "number",
+           "description": "mg"
+          },
+          "biotin": {
+           "type": "number",
+           "description": "mcg"
+          },
+          "choline": {
+           "type": "number",
+           "description": "mg"
+          },
+          "phosphorus": {
+           "type": "number",
+           "description": "mg"
+          },
+          "selenium": {
+           "type": "number",
+           "description": "mcg"
+          },
+          "copper": {
+           "type": "number",
+           "description": "mg"
+          },
+          "manganese": {
+           "type": "number",
+           "description": "mg"
+          },
+          "iodine": {
+           "type": "number",
+           "description": "mcg"
+          }
+         }
+        }
+       },
+       "required": [
+        "name",
+        "calories",
+        "protein_g",
+        "carbs_g",
+        "fat_g"
+       ]
+      }
+     },
+     "meal": {
+      "type": "string",
+      "description": "Default: by time of day.",
+      "enum": [
+       "breakfast",
+       "lunch",
+       "dinner",
+       "snack"
+      ]
+     },
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd. Default today. A later day plans the food."
+     },
+     "time": {
+      "type": "string",
+      "description": "HH:mm, 24-hour. Default now."
+     }
+    },
+    "required": [
+     "foods"
+    ]
+   }
+  },
+  {
+   "name": "log_saved_food",
+   "kind": "write",
+   "description": "Log a favorite or an earlier food again, with the nutrition it was saved with.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "saved_food_id": {
+      "type": "string",
+      "description": "From search_foods"
+     },
+     "servings": {
+      "type": "number",
+      "description": "Multiplier, default 1"
+     },
+     "meal": {
+      "type": "string",
+      "description": "Default: by time of day.",
+      "enum": [
+       "breakfast",
+       "lunch",
+       "dinner",
+       "snack"
+      ]
+     },
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd. Default today."
+     },
+     "time": {
+      "type": "string",
+      "description": "HH:mm, 24-hour. Default now."
+     }
+    },
+    "required": [
+     "saved_food_id"
+    ]
+   }
+  },
+  {
+   "name": "update_food_entry",
+   "kind": "write",
+   "description": "Change a logged food. Give only what changes. servings multiplies the whole entry; other numbers replace the saved ones.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "entry_id": {
+      "type": "string",
+      "description": "From get_food_entries or log_meal"
+     },
+     "name": {
+      "type": "string"
+     },
+     "calories": {
+      "type": "number",
+      "description": "kcal"
+     },
+     "protein_g": {
+      "type": "number"
+     },
+     "carbs_g": {
+      "type": "number"
+     },
+     "fat_g": {
+      "type": "number"
+     },
+     "nutrients": {
+      "type": "object",
+      "description": "Other nutrients for this portion, when you know or can estimate them.",
+      "properties": {
+       "fiber": {
+        "type": "number",
+        "description": "g"
+       },
+       "sugar": {
+        "type": "number",
+        "description": "g"
+       },
+       "addedSugar": {
+        "type": "number",
+        "description": "g"
+       },
+       "saturatedFat": {
+        "type": "number",
+        "description": "g"
+       },
+       "monounsaturatedFat": {
+        "type": "number",
+        "description": "g"
+       },
+       "polyunsaturatedFat": {
+        "type": "number",
+        "description": "g"
+       },
+       "transFat": {
+        "type": "number",
+        "description": "g"
+       },
+       "omega3": {
+        "type": "number",
+        "description": "g"
+       },
+       "cholesterol": {
+        "type": "number",
+        "description": "mg"
+       },
+       "sodium": {
+        "type": "number",
+        "description": "mg"
+       },
+       "potassium": {
+        "type": "number",
+        "description": "mg"
+       },
+       "calcium": {
+        "type": "number",
+        "description": "mg"
+       },
+       "iron": {
+        "type": "number",
+        "description": "mg"
+       },
+       "magnesium": {
+        "type": "number",
+        "description": "mg"
+       },
+       "zinc": {
+        "type": "number",
+        "description": "mg"
+       },
+       "vitaminA": {
+        "type": "number",
+        "description": "mcg"
+       },
+       "vitaminC": {
+        "type": "number",
+        "description": "mg"
+       },
+       "vitaminD": {
+        "type": "number",
+        "description": "mcg"
+       },
+       "vitaminE": {
+        "type": "number",
+        "description": "mg"
+       },
+       "vitaminK": {
+        "type": "number",
+        "description": "mcg"
+       },
+       "vitaminB12": {
+        "type": "number",
+        "description": "mcg"
+       },
+       "folate": {
+        "type": "number",
+        "description": "mcg"
+       },
+       "caffeine": {
+        "type": "number",
+        "description": "mg"
+       },
+       "thiamin": {
+        "type": "number",
+        "description": "mg"
+       },
+       "riboflavin": {
+        "type": "number",
+        "description": "mg"
+       },
+       "niacin": {
+        "type": "number",
+        "description": "mg"
+       },
+       "pantothenicAcid": {
+        "type": "number",
+        "description": "mg"
+       },
+       "vitaminB6": {
+        "type": "number",
+        "description": "mg"
+       },
+       "biotin": {
+        "type": "number",
+        "description": "mcg"
+       },
+       "choline": {
+        "type": "number",
+        "description": "mg"
+       },
+       "phosphorus": {
+        "type": "number",
+        "description": "mg"
+       },
+       "selenium": {
+        "type": "number",
+        "description": "mcg"
+       },
+       "copper": {
+        "type": "number",
+        "description": "mg"
+       },
+       "manganese": {
+        "type": "number",
+        "description": "mg"
+       },
+       "iodine": {
+        "type": "number",
+        "description": "mcg"
+       }
+      }
+     },
+     "servings": {
+      "type": "number",
+      "description": "Multiplier for the whole entry"
+     },
+     "meal": {
+      "type": "string",
+      "enum": [
+       "breakfast",
+       "lunch",
+       "dinner",
+       "snack"
+      ]
+     },
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd"
+     },
+     "time": {
+      "type": "string",
+      "description": "HH:mm, 24-hour"
+     }
+    },
+    "required": [
+     "entry_id"
+    ]
+   }
+  },
+  {
+   "name": "delete_food_entry",
+   "kind": "delete",
+   "description": "Delete a logged food.",
+   "asks": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "entry_id": {
+      "type": "string",
+      "description": "From get_food_entries or log_meal"
+     }
+    },
+    "required": [
+     "entry_id"
+    ]
+   }
+  },
+  {
+   "name": "favorite_food",
+   "kind": "write",
+   "description": "Add a logged food to the user's favorites, or take it out.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "entry_id": {
+      "type": "string",
+      "description": "From get_food_entries or log_meal"
+     },
+     "favorite": {
+      "type": "boolean",
+      "description": "Default true"
+     }
+    },
+    "required": [
+     "entry_id"
+    ]
+   }
+  },
+  {
+   "name": "log_water",
+   "kind": "write",
+   "description": "Log water.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string",
+      "enum": [
+       "ml",
+       "l",
+       "oz",
+       "cup",
+       "glass"
+      ]
+     },
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd, today or yesterday. Default today."
+     }
+    },
+    "required": [
+     "amount",
+     "unit"
+    ]
+   }
+  },
+  {
+   "name": "start_fast",
+   "kind": "write",
+   "description": "Start a fast now.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "goal_hours": {
+      "type": "number",
+      "description": "1 to 168"
+     }
+    },
+    "required": [
+     "goal_hours"
+    ]
+   }
+  },
+  {
+   "name": "end_fast",
+   "kind": "write",
+   "description": "End the running fast now.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "log_weight",
+   "kind": "write",
+   "description": "Log a body weight.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string",
+      "enum": [
+       "kg",
+       "lb"
+      ]
+     },
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd, today or yesterday. Default today."
+     }
+    },
+    "required": [
+     "value",
+     "unit"
+    ]
+   }
+  },
+  {
+   "name": "log_body_fat",
+   "kind": "write",
+   "description": "Log a body fat percentage.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "percent": {
+      "type": "number",
+      "description": "2 to 75"
+     },
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd, today or yesterday. Default today."
+     }
+    },
+    "required": [
+     "percent"
+    ]
+   }
+  },
+  {
+   "name": "log_measurement",
+   "kind": "write",
+   "description": "Log a tape measurement.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "site": {
+      "type": "string",
+      "enum": [
+       "neck",
+       "waist",
+       "hips",
+       "chest",
+       "upperArm",
+       "thigh",
+       "calf",
+       "wrist"
+      ]
+     },
+     "value": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string",
+      "enum": [
+       "cm",
+       "in"
+      ]
+     },
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd, today or yesterday. Default today."
+     }
+    },
+    "required": [
+     "site",
+     "value",
+     "unit"
+    ]
+   }
+  },
+  {
+   "name": "log_workout",
+   "kind": "write",
+   "description": "Add exercises done to the workout diary. Use catalog_id values from search_exercise_library. Without one, only a timed activity can be logged.",
+   "workout": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd, today or yesterday. Default today."
+     },
+     "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+       "type": "object",
+       "properties": {
+        "catalog_id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string",
+         "description": "Needed without a catalog_id"
+        },
+        "minutes": {
+         "type": "number",
+         "description": "Needed for cardio"
+        },
+        "intensity": {
+         "type": "string",
+         "enum": [
+          "light",
+          "moderate",
+          "vigorous"
+         ]
+        },
+        "unit": {
+         "type": "string",
+         "description": "For the weights below. Default kg.",
+         "enum": [
+          "kg",
+          "lbs"
+         ]
+        },
+        "sets": {
+         "type": "array",
+         "maxItems": 12,
+         "items": {
+          "type": "object",
+          "properties": {
+           "reps": {
+            "type": "integer"
+           },
+           "weight": {
+            "type": "number"
+           },
+           "rpe": {
+            "type": "number",
+            "description": "1 to 10"
+           }
+          },
+          "required": [
+           "reps"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "exercises"
+    ]
+   }
+  },
+  {
+   "name": "log_cardio",
+   "kind": "write",
+   "description": "Log one cardio activity by its everyday name, such as running or cycling.",
+   "workout": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "activity": {
+      "type": "string"
+     },
+     "minutes": {
+      "type": "number",
+      "description": "1 to 600"
+     },
+     "calories": {
+      "type": "number",
+      "description": "Only when the user gave a number"
+     },
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd, today or yesterday. Default today."
+     }
+    },
+    "required": [
+     "activity",
+     "minutes"
+    ]
+   }
+  },
+  {
+   "name": "list_entries",
+   "kind": "read",
+   "description": "List logged water, weights, body fat, measurements, fasts or workout exercises with their entry_id, for delete_entry. Food entries come from get_food_entries.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "water",
+       "weight",
+       "body_fat",
+       "measurement",
+       "fast",
+       "workout_exercise"
+      ]
+     },
+     "from": {
+      "type": "string",
+      "description": "yyyy-MM-dd, first day"
+     },
+     "to": {
+      "type": "string",
+      "description": "yyyy-MM-dd, last day"
+     }
+    },
+    "required": [
+     "kind",
+     "from",
+     "to"
+    ]
+   }
+  },
+  {
+   "name": "delete_entry",
+   "kind": "delete",
+   "description": "Delete one entry from list_entries. To correct a value, log the right one and then delete the wrong one.",
+   "asks": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "water",
+       "weight",
+       "body_fat",
+       "measurement",
+       "fast",
+       "workout_exercise"
+      ]
+     },
+     "entry_id": {
+      "type": "string",
+      "description": "From list_entries"
+     }
+    },
+    "required": [
+     "kind",
+     "entry_id"
+    ]
+   }
+  },
+  {
+   "name": "get_settings",
+   "kind": "read",
+   "description": "The user's profile, goals and the settings update_setting can change.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "update_setting",
+   "kind": "setting",
+   "description": "Change one goal or setting. calorie_goal is in kcal. water_tracking and fasting_tracking: true or false. units: metric or imperial. energy_unit: kcal or kj. appearance: system, light or dark. theme_color: a name from get_settings.",
+   "asks": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string",
+      "enum": [
+       "calorie_goal",
+       "protein_goal_g",
+       "carbs_goal_g",
+       "fat_goal_g",
+       "water_goal_ml",
+       "water_tracking",
+       "fasting_tracking",
+       "units",
+       "energy_unit",
+       "theme_color",
+       "appearance"
+      ]
+     },
+     "value": {
+      "type": "string",
+      "description": "The new value as text, e.g. 'dark', '2200', 'true'."
+     }
+    },
+    "required": [
+     "key",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "update_profile",
+   "kind": "setting",
+   "description": "Change one profile field. goal: lose, maintain or gain. weekly_change_kg: 0.25, 0.5 or 1. activity_level: sedentary, light, moderate, active, veryActive or extraActive. birthday: yyyy-MM-dd. sex: male or female. Calorie and macro goals the user set stay as they are; tell the user they can tap Recalculate in Settings.",
+   "asks": true,
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "field": {
+      "type": "string",
+      "enum": [
+       "name",
+       "goal",
+       "goal_weight_kg",
+       "weekly_change_kg",
+       "activity_level",
+       "height_cm",
+       "birthday",
+       "sex",
+       "goal_body_fat_percent"
+      ]
+     },
+     "value": {
+      "type": "string",
+      "description": "The new value as text"
+     }
+    },
+    "required": [
+     "field",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "open_screen",
+   "kind": "show",
+   "description": "Show a screen of the app on the phone.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "screen": {
+      "type": "string",
+      "enum": [
+       "home",
+       "progress",
+       "weekly_challenge",
+       "coach",
+       "workouts",
+       "exercise_library",
+       "settings",
+       "about",
+       "support"
+      ]
+     },
+     "settings_section": {
+      "type": "string",
+      "enum": [
+       "profile",
+       "goals",
+       "reminders",
+       "notifications",
+       "ai_providers",
+       "speech",
+       "appearance",
+       "workouts",
+       "health",
+       "data",
+       "voice_assistant",
+       "about",
+       "app_updates",
+       "help_feedback",
+       "community",
+       "legal"
+      ],
+      "description": "For screen=about, use app_updates, help_feedback, community or legal. For screen=settings use the other sections; the legacy value about opens App & Updates."
+     }
+    },
+    "required": [
+     "screen"
+    ]
+   }
+  },
+  {
+   "name": "set_diary_date",
+   "kind": "show",
+   "description": "Show a day in the Home diary or Workout Log on the phone.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string",
+      "description": "yyyy-MM-dd, or 'today' / 'yesterday'."
+     },
+     "diary": {
+      "type": "string",
+      "enum": [
+       "home",
+       "workouts"
+      ]
+     }
+    },
+    "required": [
+     "date"
+    ]
+   }
+  },
+  {
+   "name": "open_food_entry",
+   "kind": "show",
+   "description": "Open a logged food on the phone.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "entry_id": {
+      "type": "string",
+      "description": "From get_food_entries or log_meal"
+     }
+    },
+    "required": [
+     "entry_id"
+    ]
+   }
+  }
+ ]
+}

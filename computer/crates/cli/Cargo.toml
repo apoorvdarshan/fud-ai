@@ -6,16 +6,38 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 description = "Calorie tracker for your browser and terminal, with your own AI"
+readme = "../../README.md"
+keywords = ["calorie-tracker", "nutrition", "food-diary", "mcp", "tui"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "fud-ai"
+path = "src/main.rs"
 
 [dependencies]
 fud-types.workspace = true
-anyhow.workspace = true
-async-trait.workspace = true
-serde.workspace = true
-serde_json.workspace = true
-tokio.workspace = true
 fud-core.workspace = true
 fud-assistant.workspace = true
 fud-link.workspace = true
 fud-web.workspace = true
 fud-tui.workspace = true
+anstream = "1"
+anyhow.workspace = true
+chrono.workspace = true
+clap = { version = "4", features = ["derive", "wrap_help"] }
+clap_complete = "4"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "http2", "system-proxy"] }
+rpassword = "7"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde_json.workspace = true
+tempfile.workspace = true
+terminal_size = "0.4"
+tokio.workspace = true
+unicode-width = "0.2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dev-dependencies]
+async-trait.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

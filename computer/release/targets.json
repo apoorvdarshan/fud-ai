@@ -1,0 +1,8 @@
+{
+  "aarch64-apple-darwin": { "npm": "darwin-arm64", "os": "darwin", "cpu": "arm64", "archive": "fud-ai-macos-arm64.tar.gz" },
+  "x86_64-apple-darwin": { "npm": "darwin-x64", "os": "darwin", "cpu": "x64", "archive": "fud-ai-macos-x64.tar.gz" },
+  "x86_64-unknown-linux-musl": { "npm": "linux-x64", "os": "linux", "cpu": "x64", "archive": "fud-ai-linux-x64.tar.gz" },
+  "aarch64-unknown-linux-musl": { "npm": "linux-arm64", "os": "linux", "cpu": "arm64", "archive": "fud-ai-linux-arm64.tar.gz" },
+  "x86_64-pc-windows-msvc": { "npm": "win32-x64", "os": "win32", "cpu": "x64", "archive": "fud-ai-windows-x64.zip" },
+  "aarch64-pc-windows-msvc": { "npm": "win32-arm64", "os": "win32", "cpu": "arm64", "archive": "fud-ai-windows-arm64.zip" }
+}

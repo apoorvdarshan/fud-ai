@@ -1,0 +1,286 @@
+# Builds and publishes Fud AI on the computer. To use it, copy it to .github/workflows/.
+# A tag such as computer-v2.0.0 releases. Started by hand it only builds and checks.
+#
+# Repository variables, off unless "true":
+#   COMPUTER_RELEASE         the main switch: without it a tag only builds and checks
+#   COMPUTER_PUBLISH_NPM     npm (trusted publishing, no secret)
+#   COMPUTER_PUBLISH_CRATES  crates.io (trusted publishing, no secret)
+#   COMPUTER_UPDATE_TAP      the Homebrew tap (secret HOMEBREW_TAP_TOKEN: contents of the tap only)
+name: Computer release
+
+on:
+  push:
+    tags: ["computer-v*"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: computer-release-${{ github.event_name == 'push' && 'release' || github.run_id }}
+  cancel-in-progress: false
+  # Keep every waiting tag run queued; the default (single) would cancel an older pending run.
+  queue: max
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publishes: ${{ steps.switches.outputs.publishes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the switches
+        id: switches
+        env:
+          RELEASE: ${{ vars.COMPUTER_RELEASE }}
+          NPM: ${{ vars.COMPUTER_PUBLISH_NPM }}
+          CRATES: ${{ vars.COMPUTER_PUBLISH_CRATES }}
+          TAP: ${{ vars.COMPUTER_UPDATE_TAP }}
+        run: |
+          for switch in "$RELEASE" "$NPM" "$CRATES" "$TAP"; do
+            [[ "$switch" =~ ^(true|false|)$ ]] || { echo "::error::A switch must be true or false"; exit 1; }
+          done
+          publishes=false
+          if [[ "$GITHUB_EVENT_NAME" == push && "$RELEASE" == true ]]; then publishes=true; fi
+          echo "publishes=$publishes" >> "$GITHUB_OUTPUT"
+
+      - name: Check the version
+        id: version
+        run: |
+          tag=()
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then tag=("$GITHUB_REF_NAME"); fi
+          version=$(python3 computer/release/release.py version "${tag[@]}")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Test the release files
+        run: python3 -m unittest discover computer/release
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: computer
+
+      - name: Test the program
+        working-directory: computer
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+          cargo fmt --all --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo test --locked --workspace
+
+  build:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - { target: aarch64-apple-darwin, runner: macos-latest }
+          - { target: x86_64-apple-darwin, runner: macos-latest }
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-latest }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm }
+          - { target: x86_64-pc-windows-msvc, runner: windows-latest }
+          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      TARGET: ${{ matrix.target }}
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get musl, so the program runs on every Linux
+        if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install --yes musl-tools
+
+      # Release builds are made afresh, without a cache.
+      - name: Build
+        working-directory: computer
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "12.0"
+          # Windows then needs no Visual C++ package either.
+          CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+          CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          rustup toolchain install stable --profile minimal --target "$TARGET"
+          rustup default stable
+          cargo build --locked --release --package fud-ai --target "$TARGET"
+
+      - name: Start it once and pack it
+        run: |
+          program="computer/target/$TARGET/release/fud-ai"
+          if [[ "$RUNNER_OS" == Windows ]]; then program+=.exe; fi
+          bash computer/release/smoke.sh "$program" "$VERSION"
+          python=python3
+          if [[ "$RUNNER_OS" == Windows ]]; then python=python; fi
+          "$python" computer/release/release.py archive "$TARGET" "$program" archives
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-${{ matrix.target }}
+          path: archives/*
+          if-no-files-found: error
+
+  package:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: archive-*
+          path: archives
+          merge-multiple: true
+      - name: Make the npm packages and the store files
+        run: |
+          python3 computer/release/release.py npm archives npm
+          python3 computer/release/release.py manifests archives manifests
+          tar czf npm.tar.gz npm
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: |
+            npm.tar.gz
+            manifests
+          if-no-files-found: error
+
+  github:
+    needs: [check, package]
+    if: needs.check.outputs.publishes == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: archive-*
+          path: archives
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: packages
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: archives/*
+      # The phone apps' release stays the latest one on GitHub. A public release is never changed.
+      - name: Publish the GitHub Release
+        run: |
+          state=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null || echo none)
+          if [[ "$state" == false ]]; then echo "The release is public already"; exit 0; fi
+          if [[ "$state" == none ]]; then
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes --title "Fud AI on the computer $VERSION"
+          fi
+          gh release upload "$GITHUB_REF_NAME" archives/* packages/manifests/SHA256SUMS --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest=false
+
+  npm:
+    needs: [check, github]
+    if: needs.check.outputs.publishes == 'true' && vars.COMPUTER_PUBLISH_NPM == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: computer-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+      - name: Publish to npm
+        run: |
+          tar xzf npm.tar.gz
+          bash computer/release/publish-npm.sh npm
+
+  crates:
+    needs: [check, github]
+    if: needs.check.outputs.publishes == 'true' && vars.COMPUTER_PUBLISH_CRATES == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: computer-release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: See whether it is there already
+        id: there
+        run: |
+          status=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 -A "fud-ai release" "https://crates.io/api/v1/crates/fud-ai/$VERSION")
+          case $status in
+            200) echo "there=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "there=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::crates.io answered $status"; exit 1 ;;
+          esac
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        if: steps.there.outputs.there == 'false'
+        id: auth
+      - name: Publish to crates.io
+        if: steps.there.outputs.there == 'false'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          python3 computer/release/release.py crates
+          # The names in Cargo.toml were just changed, so the checkout isn't clean.
+          cd computer
+          cargo publish --workspace --allow-dirty
+
+  homebrew:
+    needs: [check, github]
+    if: needs.check.outputs.publishes == 'true' && vars.COMPUTER_UPDATE_TAP == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: computer-release
+    permissions: {}
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+      FORMULA: repos/apoorvdarshan/homebrew-tap/contents/Formula/fud-ai.rb
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+      - name: Update the formula
+        run: |
+          new=$(base64 -w0 manifests/homebrew/fud-ai.rb)
+          old=$(gh api "$FORMULA")
+          if [[ "$(jq -r .content <<< "$old" | tr -d '\n')" == "$new" ]]; then echo "The tap has it already"; exit 0; fi
+          gh api --method PUT "$FORMULA" --silent \
+            -f message="fud-ai $VERSION" -f content="$new" -f sha="$(jq -r .sha <<< "$old")"

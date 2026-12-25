@@ -28,7 +28,16 @@ base64 = "0.22"
 tempfile = "3"
 
 [profile.release]
-opt-level = 3
-lto = "thin"
+# Small, because it is downloaded with every npx. What works hard is still built for speed.
+opt-level = "s"
+lto = "fat"
 codegen-units = 1
 strip = true
+
+[profile.release.package]
+libsqlite3-sys.opt-level = 3
+ring.opt-level = 3
+serde_json.opt-level = 3
+zune-jpeg.opt-level = 3
+png.opt-level = 3
+miniz_oxide.opt-level = 3

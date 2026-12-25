@@ -1,0 +1,105 @@
+"""python3 -m unittest discover computer/release — uses no network and changes nothing in the checkout."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import release  # noqa: E402
+
+PROGRAM = b"#!/bin/sh\necho \"started with $*\"\nexit 7\n"
+
+
+class Release(unittest.TestCase):
+    def setUp(self):
+        self.folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.folder)
+        self.archives = self.folder / "archives"
+        for target, about in release.TARGETS.items():
+            release.write(self.archives / about["archive"], release.make_archive(target, PROGRAM))
+
+    def test_a_tag_must_fit_the_version(self):
+        release.check_tag(f"computer-v{release.version()}")
+        for wrong in ["computer-v0.0.1", f"v{release.version()}", ""]:
+            with self.assertRaises(SystemExit):
+                release.check_tag(wrong)
+
+    def test_the_same_program_makes_the_same_archive(self):
+        for target in release.TARGETS:
+            self.assertEqual(release.make_archive(target, PROGRAM), release.make_archive(target, PROGRAM))
+            self.assertEqual(release.read_program(target, self.archives), PROGRAM)
+
+    def test_a_missing_download_stops_everything(self):
+        (self.archives / "fud-ai-linux-x64.tar.gz").unlink()
+        for make in [release.npm, release.manifests]:
+            with self.assertRaises(SystemExit):
+                make(self.archives, self.folder / "out")
+
+    def test_npm_packages(self):
+        out = self.folder / "npm"
+        release.npm(self.archives, out)
+        order = (out / "order.txt").read_text().split()
+        self.assertEqual((len(order), order[-1]), (7, "fud-ai"))
+        main = json.loads((out / "fud-ai/package.json").read_text())
+        self.assertEqual(set(main["optionalDependencies"]), set(order[:-1]))
+        for name in order:
+            self.assertEqual(json.loads((out / name / "package.json").read_text())["version"], release.version())
+        self.assertNotIn("scripts", main)
+
+    @unittest.skipIf(os.name == "nt" or not shutil.which("npm"), "needs npm and a shell")
+    def test_an_installed_package_starts_the_program(self):
+        out, home = self.folder / "npm", self.folder / "home"
+        release.npm(self.archives, out)
+        name = subprocess.check_output(["node", "-p", "`fud-ai-${process.platform}-${process.arch}`"], text=True).strip()
+        modules = home / "node_modules"
+        for package in [name, "fud-ai"]:
+            packed = subprocess.check_output(["npm", "pack", "--json", str(out / package)], cwd=self.folder, text=True, stderr=subprocess.DEVNULL)
+            packed = json.loads(packed)
+            packed = packed[0] if isinstance(packed, list) else next(iter(packed.values()))
+            (modules / package).mkdir(parents=True)
+            subprocess.check_call(["tar", "xzf", str(self.folder / packed["filename"]), "-C", str(modules / package), "--strip-components", "1"])
+        done = subprocess.run(["node", str(modules / "fud-ai/fud-ai.js"), "log", "2 eggs"], capture_output=True, text=True)
+        self.assertEqual((done.returncode, done.stdout), (7, "started with log 2 eggs\n"))
+        shutil.rmtree(modules / name)
+        done = subprocess.run(["node", str(modules / "fud-ai/fud-ai.js")], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("without leaving out optional packages", done.stderr)
+
+    def test_store_files(self):
+        out = self.folder / "out"
+        release.manifests(self.archives, out)
+        sums = dict(reversed(line.split()) for line in (out / "SHA256SUMS").read_text().splitlines())
+        formula = (out / "homebrew/fud-ai.rb").read_text()
+        self.assertNotIn("@", formula)
+        for system in ["macos", "linux"]:
+            for cpu in ["arm64", "x64"]:
+                self.assertIn(sums[f"fud-ai-{system}-{cpu}.tar.gz"], formula)
+        scoop = json.loads((out / "scoop/fud-ai.json").read_text())
+        self.assertEqual(scoop["architecture"]["arm64"]["hash"], sums["fud-ai-windows-arm64.zip"])
+        self.assertIn("$version/fud-ai-windows-x64.zip", scoop["autoupdate"]["architecture"]["64bit"]["url"])
+        self.assertIn(sums["fud-ai-windows-x64.zip"].upper(), (out / "winget/ApoorvDarshan.FudAI.installer.yaml").read_text())
+        self.assertEqual(len(list((out / "winget").iterdir())), 3)
+
+    def test_crates_get_their_public_names(self):
+        copy = self.folder / "computer"
+        copy.mkdir()
+        shutil.copy(release.WORKSPACE / "Cargo.toml", copy)
+        for manifest in (release.WORKSPACE / "crates").glob("*/Cargo.toml"):
+            (copy / "crates" / manifest.parent.name).mkdir(parents=True)
+            shutil.copy(manifest, copy / "crates" / manifest.parent.name)
+        release.crates(copy)
+        dependencies = tomllib.loads((copy / "Cargo.toml").read_text())["workspace"]["dependencies"]
+        self.assertEqual(dependencies["fud-core"], {"path": "crates/core", "package": "fud-ai-core", "version": f"={release.version()}"})
+        core = tomllib.loads((copy / "crates/core/Cargo.toml").read_text())
+        self.assertEqual((core["package"]["name"], core["lib"]["name"]), ("fud-ai-core", "fud_core"))
+        self.assertEqual(tomllib.loads((copy / "crates/cli/Cargo.toml").read_text())["package"]["name"], "fud-ai")
+
+
+if __name__ == "__main__":
+    unittest.main()

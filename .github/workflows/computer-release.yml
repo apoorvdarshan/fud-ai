@@ -1,4 +1,4 @@
-# Builds and publishes Fud AI on the computer. To use it, copy it to .github/workflows/.
+# Builds and publishes Fud AI on the computer. See computer/release/README.md.
 # A tag such as computer-v2.0.0 releases. Started by hand it only builds and checks.
 #
 # Repository variables, off unless "true":
@@ -28,7 +28,7 @@ defaults:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     permissions:
       contents: read
     outputs:
@@ -65,6 +65,22 @@ jobs:
       - name: Test the release files
         run: python3 -m unittest discover computer/release
 
+  # The tests for macOS run on a Mac before the release.
+  test:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: computer
@@ -81,10 +97,11 @@ jobs:
   build:
     needs: check
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { target: aarch64-apple-darwin, runner: macos-latest }
-          - { target: x86_64-apple-darwin, runner: macos-latest }
+          - { target: x86_64-apple-darwin, runner: macos-15-intel }
           - { target: x86_64-unknown-linux-musl, runner: ubuntu-latest }
           - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm }
           - { target: x86_64-pc-windows-msvc, runner: windows-latest }
@@ -134,7 +151,7 @@ jobs:
           if-no-files-found: error
 
   package:
-    needs: [check, build]
+    needs: [check, test, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

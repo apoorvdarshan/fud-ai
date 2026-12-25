@@ -30,6 +30,11 @@ class Release(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 release.check_tag(wrong)
 
+    def test_the_registry_listing_has_this_version(self):
+        listing = json.loads((release.HERE / "server.json").read_text())
+        self.assertEqual([listing["version"], listing["packages"][0]["version"]], [release.version()] * 2)
+        self.assertLessEqual(len(listing["description"]), 100)
+
     def test_the_same_program_makes_the_same_archive(self):
         for target in release.TARGETS:
             self.assertEqual(release.make_archive(target, PROGRAM), release.make_archive(target, PROGRAM))

@@ -33,7 +33,6 @@ Friday, 25 December                         On this computer
 | --- | --- |
 | With Node.js, on any system | `npm install -g fud-ai` |
 | Homebrew, on macOS and Linux | `brew install apoorvdarshan/tap/fud-ai` |
-| Rust | `cargo install fud-ai` |
 | Without any of these | a download for macOS, Windows or Linux from [Releases](https://github.com/apoorvdarshan/fud-ai/releases) |
 
 ## Start

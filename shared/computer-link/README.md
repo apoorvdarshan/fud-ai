@@ -13,7 +13,8 @@ Fud AI server.
 | Part | Where |
 |---|---|
 | What a computer can do | `ios/calorietracker/Resources/SharedAI/computer_link_tools.json`, bundled by both apps. `plugins/fud-ai/server/tools.json` is a copy; `scripts/check_computer_link_tools.py` fails when it drifts |
-| Computer program (MCP server) | `plugins/fud-ai/server` |
+| Computer program: web and terminal app, commands, MCP server | `computer/crates/link` |
+| The same MCP server in JavaScript, for the plugins | `plugins/fud-ai/server` |
 | iPhone | `ios/calorietracker/ComputerLink` |
 | Android | `android/.../services/computerlink` |
 | Worked example of the messages | `examples.json`, checked by all three |

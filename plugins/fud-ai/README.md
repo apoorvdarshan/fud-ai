@@ -4,6 +4,8 @@ Lets any AI app that supports MCP use [Fud AI](https://www.fud-ai.app) on your p
 
 It connects straight to your phone over your own Wi-Fi, encrypted. With [Tailscale](https://tailscale.com) on for both, it also works on different networks. There is no account and no server in between. Fud AI has to be open on the phone's screen. **Save for Later** keeps what you log while the phone can't be reached, and adds it when Fud AI is open again.
 
+**You need the free Fud AI app, version 9.3.0 or newer, on your phone:** [App Store](https://apps.apple.com/app/id6758935726) · [Google Play](https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker)
+
 ## Add it to your AI app
 
 | App | How |
@@ -11,7 +13,7 @@ It connects straight to your phone over your own Wi-Fi, encrypted. With [Tailsca
 | Claude Desktop | Open [fud-ai.mcpb](https://www.fud-ai.app/downloads/fud-ai.mcpb) and choose Install |
 | Claude Code | `claude plugin marketplace add apoorvdarshan/fud-ai --sparse .claude-plugin plugins`<br>`claude plugin install fud-ai@fud-ai` |
 | Codex | `codex plugin marketplace add apoorvdarshan/fud-ai --sparse .claude-plugin --sparse plugins`<br>`codex plugin add fud-ai@fud-ai` |
-| OpenCode | `opencode mcp add fud-ai --global -- npx -y --allow-remote=all https://www.fud-ai.app/downloads/fud-ai.tgz` |
+| OpenCode | `opencode mcp add fud-ai --global -- npx -y fud-ai` |
 | Anything else | Add a local (stdio) MCP server with the settings below |
 
 ```json
@@ -19,13 +21,13 @@ It connects straight to your phone over your own Wi-Fi, encrypted. With [Tailsca
   "mcpServers": {
     "fud-ai": {
       "command": "npx",
-      "args": ["-y", "--allow-remote=all", "https://www.fud-ai.app/downloads/fud-ai.tgz"]
+      "args": ["-y", "fud-ai"]
     }
   }
 }
 ```
 
-All except Claude Desktop need Node.js 18.17 or newer. npm 12 only runs a package from a web address when `--allow-remote=all` is there; it applies to this command alone.
+All except Claude Desktop need Node.js 18.17 or newer.
 
 ## Connect your phone
 

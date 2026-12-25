@@ -10,6 +10,7 @@ import { PhoneLink } from "./lib/phone.mjs";
 const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const GUIDE = "https://www.fud-ai.app/guides/connect-computer";
+const GET_APP = "It needs the free Fud AI app, 9.3.0 or newer, on an iPhone (https://apps.apple.com/app/id6758935726) or Android phone (https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker).";
 const OPEN_APP = "Ask the user to open Fud AI on their phone and keep it on screen, with Settings → Connect to Computer turned on. The phone has to be on the same Wi-Fi as this computer, or Tailscale has to be on for both, with Also Use Tailscale turned on on that page. Then try again. Save for Later on that page makes this computer keep what is logged while the phone is away.";
 
 const INSTRUCTIONS = `These tools use the real Fud AI calorie tracker on the user's phone: their diary, goals, weight, water, fasts, workouts and settings.
@@ -23,31 +24,31 @@ const OWN_TOOLS = [
     name: "connect_phone",
     description: "Connect this computer to Fud AI on the user's phone. Needed once for each phone. First ask the user to open Fud AI → Settings → Connect to Computer, turn it on and keep that page open. Returns a code that the phone shows too.",
     inputSchema: { type: "object", properties: { address: { type: "string", description: "Only when the phone wasn't found: the address on the phone's Connect to Computer page" } } },
-    annotations: { title: "Connect phone", openWorldHint: false },
+    annotations: { title: "Connect phone", readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "finish_connecting",
     description: "Call right after connect_phone, once you have told the user the code. Waits up to a minute for them to tap Allow on the phone.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { title: "Finish connecting", openWorldHint: false },
+    annotations: { title: "Finish connecting", readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "phones",
     description: "The phones this computer is connected to, and which one is in use. Give use to switch to another phone, or forget to remove one from this computer.",
     inputSchema: { type: "object", properties: { use: { type: "string", description: "Name of the phone to use" }, forget: { type: "string", description: "Name of the phone to remove" } } },
-    annotations: { title: "Phones", openWorldHint: false },
+    annotations: { title: "Phones", readOnlyHint: false, destructiveHint: true, openWorldHint: false },
   },
   {
     name: "saved_for_later",
     description: "What was logged while Fud AI wasn't open on the phone and still waits on this computer. It is added by itself when Fud AI is open again. Give remove to drop something before that.",
     inputSchema: { type: "object", properties: { remove: { type: "string", description: "The id of one of them, or all" } } },
-    annotations: { title: "Saved for later", openWorldHint: false },
+    annotations: { title: "Saved for later", readOnlyHint: false, destructiveHint: true, openWorldHint: false },
   },
 ];
 
 const REASONS = {
-  not_paired: "No phone is connected yet. Call connect_phone.",
-  not_found: `Fud AI wasn't found. ${OPEN_APP} If it still isn't found, use the address shown on that page with connect_phone.`,
+  not_paired: `No phone is connected yet. ${GET_APP} Once it is on the phone, call connect_phone.`,
+  not_found: `Fud AI wasn't found. ${GET_APP} ${OPEN_APP} If it still isn't found, use the address shown on that page with connect_phone.`,
   blocked: "This Mac doesn't let the app you run in use the local network, so the phone can't be reached. Ask the user to open System Settings → Privacy & Security → Local Network, turn on the app this runs in (such as Claude, Codex, OpenCode or the terminal), quit and reopen that app, and try again.",
   unreachable: `Fud AI didn't answer. ${OPEN_APP}`,
   disconnected: `The phone closed the connection. ${OPEN_APP}`,
@@ -76,7 +77,7 @@ let phoneTools = readCache() ?? bundled;
 function asMCP({ name, kind, description, parameters }) {
   return {
     name, description, inputSchema: parameters,
-    annotations: { readOnlyHint: kind === "read", destructiveHint: kind === "delete", openWorldHint: false },
+    annotations: { title: name[0].toUpperCase() + name.slice(1).replaceAll("_", " "), readOnlyHint: kind === "read", destructiveHint: kind === "delete", openWorldHint: false },
   };
 }
 

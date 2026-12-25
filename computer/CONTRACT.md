@@ -18,6 +18,12 @@ People bring their own AI. Support means Ko-fi and GitHub Sponsors links.
 - Never log or print keys. No analytics.
 - Each part has tests with `cargo test`. Tests use `FUD_AI_HOME=<temp folder>`, never the user's own folder.
 
+## Speed and memory (the user's priority, measured in release builds with 3 years of data)
+- `fud-ai tui` first screen < 100 ms, key to screen < 16 ms, memory (RSS) < 30 MB. `fud-ai web` ready < 100 ms, RSS < 40 MB. Commands such as `today` < 50 ms. Idle CPU about 0: no polling loops faster than 1 s, no animation when nothing changes.
+- Web: first page < 300 KB transferred including fonts, page switch < 100 ms, no layout shift, long lists only draw what is visible, pictures in the size they are shown (thumbnails made once and kept), compressed embedded files with ETag, charts redraw only on change.
+- Program file < 15 MB. Load big data (exercise library, reference foods) only when first used and drop what isn't needed; never keep photos in memory. Leave out unused crate features; one TLS stack, one async runtime with few threads.
+- Report the measured numbers in the final reply.
+
 ## Who owns what (edit only your own files)
 | Part | Files |
 | --- | --- |
@@ -43,9 +49,10 @@ People bring their own AI. Support means Ko-fi and GitHub Sponsors links.
 - The choice is `act("link_use", {diary:"phone"|"computer", phone?})`, can be changed any time in Settings, applies everywhere at once, and never deletes either diary. The shell always shows which diary is open.
 
 ### Views (`view(name, args)`)
-- `state` → `{ onboarded, today, name, units:{weight:"kg"|"lb",height:"cm"|"ftin",water:"ml"|"oz",energy:"kcal"|"kJ"}, theme:{color:"fudPink",start:"#FF375F",end:"#FF6B8A",appearance:"dark"|"darkGray"|"light"|"system"}, features:{water,fasting,workouts}, diary:"computer"|"phone", phone:{name,connected}|null, ai:{ready,provider,model}, weekStartsOn:1 }`
+- `state` → `{ onboarded, today, name, units:{weight:"kg"|"lb",height:"cm"|"ftin",water:"ml"|"oz",energy:"kcal"|"kJ"}, theme:{color:"fudPink",start:"#FF375F",end:"#FF6B8A",appearance:"dark"|"darkGray"|"light"|"system"}, features:{water,fasting,workouts}, diary:"computer"|"phone", phone:{name,connected,updatedAt,waiting}|null, ai:{ready,provider,model}, weekStartsOn:1 }`
 - `home {date}` → `{ date, isToday, isFuture, week:[{date,weekday,day,logged,calories,goal}], calories:{eaten,goal,left,maintenance,balance,balanceKind:"deficit"|"surplus"|null}, weight:{kg,date}|null, macros:{protein|carbs|fat|fiber:{eaten,goal,left}}, water:{ml,goal,left}|null, fast:{active,startedAt,goalHours,elapsedMinutes}|null, streak, meals:[{key:"breakfast"|"lunch"|"dinner"|"snack",title,totals:{calories,protein,carbs,fat},items:[Item]}] }`
   Item: `{type:"food"|"water"|"fast", id, at:ISO, time:"HH:mm", name, emoji, photo:url|null, calories, protein, carbs, fat, grams, serving, favorite, planned, ml, minutes}`; water and fasts sit in the meal of their time, as on the phone.
+- **When the phone is away** (its diary is in use, the app isn't open or out of reach) every view comes from the last copy on this computer. `state.phone` then has `connected:false` and `updatedAt` (ISO, when it was last read), and each view has its own `updatedAt`; without it the view is fresh. An Item, or `home.weight`, that waits in Save for Later has `waiting:true`, is already in the totals, and can't be changed until the phone has it; `state.phone.waiting` is how many wait. A day that was never read answers `{ok:false,error:"phone_away",message}`, and so does saving when Save for Later is off.
 - `food {id}` → every field of one entry: name, brand, emoji, photo, meal, at, grams, serving `{amount,unit,options:[{unit,grams}]}`, calories, protein, carbs, fat, `nutrients:[{key,label,unit,value,estimated,group}]`, ingredients `[{name,grams,calories,protein,carbs,fat}]`, note, source, allergens.
 - `nutrition {date}` → `{groups:[{title,rows:[{key,label,unit,value,goal,kind:"goal"|"limit"}]}], foods:[…top contributors per nutrient on demand with {nutrient}]}`
 - `library {query,tab:"recent"|"frequent"|"favorites"|"saved"|"reference"}` → `[{id,name,emoji,calories,protein,carbs,fat,grams,serving}]`
@@ -57,6 +64,13 @@ People bring their own AI. Support means Ko-fi and GitHub Sponsors links.
 
 ### Computer-only actions (`act(name, args)`)
 `onboard {profile, goals, units}`, `set_goals`, `set_nutrient_goal`, `log_foods {foods:[Food],meal,at,photo,source}` (full fields, more than log_meal), `edit_food`, `copy_foods {ids,date,meal}`, `move_food`, `save_meal`, `delete_saved`, `plan_food` (up to 14 days ahead), `repeat_food`, `edit_entry`, `water_presets`, `workout_*` (add/edit/remove exercise, set, note, plan, copy day), `add_exercise`, `coach_save {thread,messages}`, `coach_delete`, `export {format:"json"|"csv"|"md",from,to}`, `import {text}` (diary files of `shared/diary-files`), `backup` → one zip-less JSON file with everything except secrets, `restore`, `undo` (last change), `erase_all {confirm:"DELETE"}`, `set {key,value}` for any setting.
+
+### Phone link (`act(name, args)` of `open_current`, owner link)
+- `link_status` → `{ diary, chosen, phone:Phone|null, phones:[Phone], isPairing, computerDiary, move:{total,food,water,weight,bodyFat,measurements,workouts,asked}|null, moving:{done,total}|null, problems, getApp:{ios,android} }`. Phone: `{id,name,inUse,connected,app,platform,saveForLater,updatedAt,waiting}`. `chosen:false` means nothing was chosen yet; `move` is what the computer's diary has that this phone didn't get, and `asked` whether the person answered already, so screens ask once.
+- `link_find` → `{found,addresses}`; `link_start {address?}` → `{code}`, shown on both screens; `link_finish` waits for Allow, then → the status with `name` and `needsChoice`.
+- `link_use {diary:"phone"|"computer", phone?}` → the status. `link_forget {phone?}` removes the phone, its key and the copy of its diary; both diaries stay.
+- `link_move` → `{phone, add:{total,…}, alreadyThere:{total,…}, stays:[text]}` and adds nothing. `{confirm:true}` adds, can be repeated and continues after an interruption → `{added,alreadyThere,refused,refusedBecause:[{reason,count}],left,finished,message}`. `{skip:true}` remembers a no.
+- `link_later {remove?}` → what waits for the phone, or was refused by it.
 
 ## AI (`fud_assistant::open(folder) -> anyhow::Result<Arc<dyn Assistant>>`, owner ai)
 ```js
@@ -90,4 +104,4 @@ Look: the iPhone app. Black background, rounded dark cards, heavy rounded numera
 `fud_tui::run(diary, ai) -> anyhow::Result<()>` with ratatui and crossterm. Truecolor with a 256/16-colour fallback and `NO_COLOR`, half-block and braille drawing, mouse, resize, wide emoji. Restores the terminal on every exit, also crashes.
 
 ## Commands (`crates/cli`)
-`fud-ai` in a terminal: short welcome and the choices. `fud-ai web [--port n] [--no-open]`, `tui`, `log "2 eggs and toast" [--meal lunch] [--yes]`, `today`, `week`, `water 500ml`, `weight 77kg`, `ai [connect|use|list]`, `connect [address]` (phone), `link phone|computer`, `export`, `import`, `backup`, `restore`, `--json` on reading commands, `help`, `--version`. Piped stdin with no command is the MCP server, and `fud-ai mcp` too.
+`fud-ai` in a terminal: short welcome and the choices. `fud-ai web [--port n] [--no-open]`, `tui`, `log "2 eggs and toast" [--meal lunch] [--yes]`, `today`, `week`, `water 500ml`, `weight 77kg`, `ai [connect|use|list]`, `connect [address]` (phone), `link phone|computer|status|move|forget`, `demo [web|tui]`, `about`, `completions <shell>`, `export`, `import`, `backup`, `restore`, `--json` on reading commands, `help`, `--version`. Piped stdin with no command is the MCP server, and `fud-ai mcp` too.

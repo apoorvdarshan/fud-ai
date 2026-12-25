@@ -1,0 +1,23 @@
+/* Progress. Two columns on a computer; on a phone the cards follow the app's order. */
+.pg .page-main { gap: 20px; }
+.pg-range { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+.pg-range > .segmented { flex: 0 1 520px; } .pg-range .segmented label { padding: 0 10px; } .pg-range .segmented label span:empty { display: none; }
+.pg-period { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; min-height: 44px; } .pg-period > span { min-width: 128px; text-align: center; } .pg-period .icon-btn:not(:disabled) { color: var(--accent-text); }
+.pg-dates { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 14px; border-radius: 20px; font-weight: 700; } .pg-dates:hover { background: var(--fill); }
+.pg-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.pg-col { display: contents; } .pg-col > div:empty { display: none; }
+@media (min-width: 1100px) {
+  .pg-cols { grid-template-columns: minmax(0, 1.62fr) minmax(330px, 1fr); gap: 20px; align-items: start; }
+  .pg-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; } .pg-col > div { order: 0 !important; }
+}
+.pg-note { display: flex; align-items: center; gap: 12px; font-size: 15px; padding: 12px 14px; border-radius: 16px; background: var(--fill); }
+.pg-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.pg-tile { display: grid; gap: 3px; align-content: start; padding: 13px 14px; border-radius: 16px; background: var(--fill); font-variant-numeric: tabular-nums; }
+.pg-tile strong { font-size: 21px; line-height: 1.2; } .pg-tile b { color: var(--accent-text); font-weight: 700; } .pg-tile small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.pg-tile-title { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 14px; font-weight: 600; } .pg-tile-title i { width: 14px; height: 3px; border-radius: 2px; }
+.pg-state { display: flex; align-items: baseline; gap: 6px; font-size: 14px; font-weight: 700; } .pg-state .icon { color: var(--burn); align-self: center; } .pg-state.good .icon { color: var(--food); }
+.chart .line.pg-dash { stroke-dasharray: 7 6; } .chart .line.pg-dots { stroke-dasharray: 1 6; }
+.legend.pg-legend { margin-top: 0; }
+.pg-facts { display: grid; } .pg-facts > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; } .pg-facts > div + div { border-top: 1px solid var(--line); } .pg-facts dt { color: var(--muted); } .pg-facts dd { font-weight: 800; }
+.pg-tight { gap: 0; margin-right: -10px; } .pg-history h3 { padding: 0 4px; }
+@media (max-width: 640px) { .pg-range > .segmented { flex: 1 1 100%; } .pg-range .segmented label { padding: 0 4px; } .pg-period { width: 100%; justify-content: space-between; } .pg-period .pg-dates { width: 100%; } .pg-dates .accent { margin-left: auto; } }

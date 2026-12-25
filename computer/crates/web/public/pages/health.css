@@ -1,0 +1,10 @@
+/* Health */
+.hl-cols { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1000px) { .hl-cols { grid-template-columns: 1fr 1fr; } }
+.hl-head { display: flex; align-items: center; gap: 16px; }
+.hl-big { font-size: 60px; line-height: 1; font-weight: 900; letter-spacing: -.02em; color: var(--accent-text); }
+.hl-factors { display: grid; } .hl-factor { display: flex; align-items: center; gap: 14px; padding: 9px 0; } .hl-years { font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+.hl-parts { display: grid; gap: 15px; } .hl-part { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; font-weight: 600; } .hl-part .slant { grid-column: 1 / -1; }
+.btn.hl-how { margin-left: -10px; }
+.hl-guide { display: grid; gap: 12px; } .hl-guide dt { font-weight: 800; }
+@media (max-width: 999px) { .hl-cols > .stack-l { display: contents; } .hl-cols > .stack-l > :nth-child(n+2) { order: 1; } }

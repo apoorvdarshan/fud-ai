@@ -95,7 +95,7 @@ jobs:
           rustup toolchain install "$RUST" --profile minimal --component clippy,rustfmt
           rustup default "$RUST"
           cargo fmt --all --check
-          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo clippy --locked --workspace --all-targets --keep-going -- -D warnings
 
       - name: Test the program
         if: ${{ !cancelled() }}

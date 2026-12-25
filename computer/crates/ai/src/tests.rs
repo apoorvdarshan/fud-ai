@@ -3,11 +3,9 @@ use std::{
     collections::HashMap,
     path::Path,
     sync::{Arc, Mutex},
-    time::Duration,
 };
 
 use async_trait::async_trait;
-use base64::{Engine, prelude::BASE64_STANDARD};
 use fud_types::{AiEvent, Assistant, Diary, DiaryKind, FoodRequest, Photo, Value, json};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -911,6 +909,10 @@ async fn coach_works_with_a_model_that_knows_no_functions() {
 
 #[cfg(unix)]
 mod with_programs {
+    use std::time::Duration;
+
+    use base64::{Engine, prelude::BASE64_STANDARD};
+
     use super::*;
 
     /// Like Claude Code: remembers what it got and answers in its format.

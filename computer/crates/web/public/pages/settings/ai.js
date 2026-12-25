@@ -1,6 +1,7 @@
 // AI: the programs already on this computer, free services, keys, local models, backups and speech.
 import { html, useEffect, useRef, useState, api, attempt, listOf, on, useAppState, t } from "/lib.js";
-import { Button, Card, Empty, Field, Icon, IconButton, IconTile, List, Menu, Notice, Row, Select, Sheet, Skeleton, Spinner, Tag, Toggle, confirm, toast } from "/ui.js";
+import { Button, Card, Empty, Field, Icon, IconButton, List, Menu, Notice, Row, Select, Sheet, Skeleton, Spinner, Tag, Toggle, confirm, toast } from "/ui.js";
+import { AiLogo } from "/ai-logos.js";
 import { Code, Title } from "/pages/settings/bits.js";
 
 /** Whisper needs no connecting: it works when it is on this computer. */
@@ -113,7 +114,7 @@ function InUse({ status, provider, reload }) {
     setBusy(false);
   };
   const choose = async (model) => { if (model && await attempt(() => api.ai("use", { provider: provider.id, model }), { done: t("Saved") })) reload(); };
-  return html`<${Card} class="st-inuse"><div class="line st-now"><${IconTile} icon="ai" size=${52} /><div class="grow"><span class="muted small">${t("In use")}</span><h2>${provider.name}</h2><p class="muted small">${provider.status}</p></div><${Button} kind="soft" busy=${busy} onClick=${test}>${t("Test")}<//></div>
+  return html`<${Card} class="st-inuse"><div class="line st-now"><${AiLogo} id=${provider.id} size=${52} /><div class="grow"><span class="muted small">${t("In use")}</span><h2>${provider.name}</h2><p class="muted small">${provider.status}</p></div><${Button} kind="soft" busy=${busy} onClick=${test}>${t("Test")}<//></div>
     ${answer && html`<${Notice} icon=${answer.bad || answer.warn ? "warning" : "check-circle"} kind=${answer.bad ? "bad" : answer.warn ? "warn" : "info"}>${answer.text}<//>`}
     ${status.billsKey && provider.note && html`<${Notice} icon="warning" kind="warn">${provider.note}<//>`}
     <div class="st-lines">${provider.models?.length > 1 ? html`<${Row} title=${t("Model")} trailing=${html`<${Select} label=${t("Model")} value=${status.model} options=${provider.models.map((one) => ({ value: one.id, label: one.name }))} onChange=${choose} />`} />` : html`<${Row} title=${t("Model")} value=${nameOfModel(provider, status.model)} />`}
@@ -162,7 +163,7 @@ export function AISection() {
     const setup = () => setSheet({ kind: (one.kind === "program" && !one.ready) || (one.kind === "local" && !one.ready) ? "install" : "connect", one });
     const end = one.checking ? html`<span role="status" aria-label=${t("Checking")}><${Spinner} /></span>` : onlySpeech(one) && one.ready ? html`<${Tag} icon="check">${t("Connected")}<//>` : inUse ? html`<${Tag} icon="check">${t("In use")}<//>` : one.ready ? html`<${Button} small kind="soft" onClick=${() => (fresh ? setup() : use(one))}>${t("Use")}<//>` : html`<${Button} small kind="soft" onClick=${setup}>${one.kind === "program" || one.kind === "local" ? t("Set up") : t("Connect")}<//>`;
     const more = one.ready && !fresh ? html`<${Menu} label=${t("More for {name}", { name: one.name })} items=${[one.kind !== "program" && { label: one.needsKey ? t("Replace the key") : t("Change"), icon: "key", onClick: () => setSheet({ kind: "connect", one }) }, { label: t("Disconnect"), icon: "trash", danger: true, onClick: () => forget(one) }].filter(Boolean)} />` : null;
-    return html`<${Row} key=${one.id} icon=${{ program: "computer", local: "database", custom: "link" }[one.kind] || "key"} color=${one.ready ? "food" : "muted"} title=${one.name} subtitle=${html`${(one.kind !== "key" || one.ready || one.env) && html`<span class="st-state">${one.status}</span>`}${!inUse && one.note && html`<span class="st-note">${one.note}</span>`}`} trailing=${html`<span class="line">${end}${more}</span>`} />`;
+    return html`<${Row} key=${one.id} thumb=${html`<${AiLogo} id=${one.id} icon=${{ program: "computer", local: "database", custom: "link" }[one.kind] || "key"} color=${one.ready ? "food" : "muted"} />`} title=${one.name} subtitle=${html`${(one.kind !== "key" || one.ready || one.env) && html`<span class="st-state">${one.status}</span>`}${!inUse && one.note && html`<span class="st-note">${one.note}</span>`}`} trailing=${html`<span class="line">${end}${more}</span>`} />`;
   };
   const part = (title, text, list, extra) => (list.length ? html`<section class="stack"><${Title} text=${text}>${title}<//><${List} label=${title}>${list.map(line)}<//>${extra}</section>` : null);
   const first = (list) => [...list].sort((a, b) => !!b.ready - !!a.ready);

@@ -1,7 +1,8 @@
 // Choosing the person's own AI: a program that is already here, a local model, or a key.
 //   html`<${ConnectAi} onDone=${() => …} />`, or openSheet("connect-ai") for a window.
 import { html, useState, useEffect, api, attempt, t, listOf } from "/lib.js";
-import { List, Row, Button, Field, Select, Notice, Skeleton, IconButton, Icon, IconTile, Section, Tag, toast } from "/ui.js";
+import { List, Row, Button, Field, Select, Notice, Skeleton, IconButton, Icon, Section, Tag, toast } from "/ui.js";
+import { AiLogo } from "/ai-logos.js";
 
 const iconOf = one => ({ program: "computer", local: "database", key: "key", custom: "link" })[one.kind] || "ai";
 
@@ -31,7 +32,7 @@ export function ConnectAi({ onDone }) {
   const free = list.filter(one => !one.ready && one.kind === "key" && one.free), rest = list.filter(one => !one.ready && !free.includes(one)).concat(list.filter(one => one.ready && one.kind === "custom"));
   const row = one => {
     const off = one.kind === "program" && !one.ready;
-    return html`<${Row} key=${one.id} icon=${iconOf(one)} color=${one.ready ? "food" : "muted"} title=${one.name} subtitle=${[one.status, one.note].filter(Boolean).join(". ")} onClick=${off ? undefined : () => (one.ready && one.kind !== "custom" ? connect(one) : open(one))} disabled=${!!busy}
+    return html`<${Row} key=${one.id} thumb=${html`<${AiLogo} id=${one.id} icon=${iconOf(one)} color=${one.ready ? "food" : "muted"} />`} title=${one.name} subtitle=${[one.status, one.note].filter(Boolean).join(". ")} onClick=${off ? undefined : () => (one.ready && one.kind !== "custom" ? connect(one) : open(one))} disabled=${!!busy}
       trailing=${one.ready && one.kind !== "custom" ? html`<${Button} small kind="soft" busy=${busy === one.id} onClick=${() => connect(one)}>${t("Use")}<//>` : off && one.installHint ? html`<code class="hint-code">${one.installHint}</code>` : undefined} />`;
   };
   return html`<div class="stack-l">

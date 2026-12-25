@@ -5,15 +5,16 @@ const { spawn } = require("node:child_process");
 const { constants } = require("node:os");
 
 const name = `fud-ai-${process.platform}-${process.arch}`;
+// One of them has a scope in front of its name.
+const part = Object.keys(require("./package.json").optionalDependencies).find((known) => known.split("/").pop() === name);
 const file = process.platform === "win32" ? "fud-ai.exe" : "fud-ai";
 
 let program;
 try {
-  program = require.resolve(`${name}/${file}`);
+  program = require.resolve(`${part}/${file}`);
 } catch {
-  const known = Object.keys(require("./package.json").optionalDependencies);
-  console.error(known.includes(name)
-    ? `The part of Fud AI for this computer (${name}) is missing. Install fud-ai again, without leaving out optional packages.`
+  console.error(part
+    ? `The part of Fud AI for this computer (${part}) is missing. Install fud-ai again, without leaving out optional packages.`
     : `Fud AI has no program for ${process.platform} on ${process.arch}. It runs on macOS, Windows and Linux, on x64 and arm64.`);
   process.exit(1);
 }

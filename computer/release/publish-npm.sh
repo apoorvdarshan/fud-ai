@@ -4,9 +4,10 @@
 #   publish-npm.sh FOLDER [--dry-run]
 set -euo pipefail
 
-folder=$1 options=("${@:2}")
+# A full path: npm takes a short one such as `npm/fud-ai` for a GitHub repository.
+folder=$(cd "$1" && pwd) options=("${@:2}")
 while read -r name; do
-  version=$(node -p 'require(require("node:path").resolve(process.argv[1])).version' "$folder/$name/package.json")
+  version=$(node -p 'require(process.argv[1]).version' "$folder/$name/package.json")
   status=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 "https://registry.npmjs.org/$name/$version")
   case $status in
     200) echo "$name $version is on npm already" ;;

@@ -47,6 +47,11 @@ def program_name(target: str) -> str:
     return "fud-ai.exe" if TARGETS[target]["os"] == "win32" else "fud-ai"
 
 
+def package_name(about: dict) -> str:
+    """npm's spam filter refuses the plain name of the one for Windows on ARM, and says to use a scope then."""
+    return ("@apoorvdarshan/" if about["npm"] == "win32-arm64" else "") + f"fud-ai-{about['npm']}"
+
+
 def licence() -> bytes:
     return (WORKSPACE.parent / "plugins/fud-ai/server/LICENSE").read_bytes()
 
@@ -101,7 +106,7 @@ def npm(archives: Path, out: Path) -> None:
         "repository": {"type": "git", "url": f"git+{REPOSITORY}.git", "directory": "computer"}, "bugs": f"{REPOSITORY}/issues",
     }
     for target, about in TARGETS.items():
-        name, program = f"fud-ai-{about['npm']}", program_name(target)
+        name, program = package_name(about), program_name(target)
         manifest = {"name": name, "description": f"The Fud AI program for {about['npm']}. Install fud-ai instead.", **shared,
                     "os": [about["os"]], "cpu": [about["cpu"]], "files": [program], "preferUnplugged": True}
         write(out / name / "package.json", json.dumps(manifest, indent=2) + "\n")

@@ -57,6 +57,19 @@ class Release(unittest.TestCase):
             self.assertEqual(json.loads((out / name / "package.json").read_text())["version"], release.version())
         self.assertNotIn("scripts", main)
 
+    @unittest.skipIf(not shutil.which("node"), "needs Node.js")
+    def test_every_computer_gets_its_package(self):
+        out = self.folder / "npm"
+        release.npm(self.archives, out)
+        for about in release.TARGETS.values():
+            system, cpu = about["npm"].split("-")
+            start = f"""
+                Object.defineProperty(process, "platform", {{ value: "{system}" }});
+                Object.defineProperty(process, "arch", {{ value: "{cpu}" }});
+                require({json.dumps(str(out / "fud-ai/fud-ai.js"))});"""
+            done = subprocess.run(["node", "-e", start], capture_output=True, text=True)
+            self.assertIn(f"this computer ({release.package_name(about)}) is missing", done.stderr)
+
     @unittest.skipIf(os.name == "nt" or not shutil.which("npm"), "needs npm and a shell")
     def test_an_installed_package_starts_the_program(self):
         out, home = self.folder / "npm", self.folder / "home"

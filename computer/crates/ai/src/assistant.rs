@@ -1182,6 +1182,7 @@ impl Assistant for Ai {
         ok(json!({
             "ready": ready, "provider": config.selected.as_ref().map(|choice| &choice.provider), "name": config.selected.as_ref().map(name),
             "model": config.selected.as_ref().map(|choice| &choice.model),
+            "modelName": config.selected.as_ref().and_then(|choice| programs::find(&choice.provider)?.model_name(&choice.model)),
             "vision": ready && config.selected.iter().chain(&config.backups).any(|choice| self.usable(choice, &config) && self.sees(choice) != Some(false)),
             "billsKey": config.selected.as_ref().and_then(|choice| programs::find(&choice.provider)?.billed_key(&self.options.places)),
             "backups": backups, "speech": speech, "context": config.context, "referenceFoods": config.reference_foods,

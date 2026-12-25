@@ -1,0 +1,140 @@
+Apple, raw, with skin: 2.4 g of fiber per 100 g
+Apricot, raw: 2 g of fiber per 100 g
+Avocado, raw: 485 mg of potassium per 100 g
+Banana, raw: 8.7 mg of vitamin C per 100 g
+Blackberry, raw: 29 mg of calcium per 100 g
+Blueberry, raw: 84.2 g of water per 100 g
+Sweet cherry, raw: 82.3 g of water per 100 g
+Cranberry, raw: 5 mcg of vitamin K per 100 g
+Fig, raw: 4.7 mcg of vitamin K per 100 g
+Grapes, raw: 10 mg of calcium per 100 g
+Grapefruit, raw: 34.4 mg of vitamin C per 100 g
+Guava, raw: 5.4 g of fiber per 100 g
+Green kiwi, raw: 312 mg of potassium per 100 g
+Lemon, raw: 26 mg of calcium per 100 g
+Lime, raw: 1.7 g of sugar per 100 g
+Mango, raw: 13.7 g of sugar per 100 g
+Cantaloupe, raw: 267 mg of potassium per 100 g
+Honeydew melon, raw: 18 mg of vitamin C per 100 g
+Nectarine, raw: 5 mcg of folate per 100 g
+Orange, raw: 40 mg of calcium per 100 g
+Papaya, raw: 60.9 mg of vitamin C per 100 g
+Yellow peach, raw: 6 mg of calcium per 100 g
+Pear, raw: 7 mg of magnesium per 100 g
+Plum, raw: 87.2 g of water per 100 g
+Pomegranate, raw: 10 mg of calcium per 100 g
+Raspberry, raw: 22 mg of magnesium per 100 g
+Strawberry, raw: 2.2 mcg of vitamin K per 100 g
+Mandarin orange, raw: 37 mg of calcium per 100 g
+Watermelon, raw: 112 mg of potassium per 100 g
+Passion fruit, raw: 14 mcg of folate per 100 g
+Japanese persimmon, raw: 8 mg of calcium per 100 g
+Lychee, raw: 14 mcg of folate per 100 g
+Mulberry, raw: 7.8 mcg of vitamin K per 100 g
+Prune, dried: 38.1 g of sugar per 100 g
+Dark seedless raisin, dried: 4.5 g of fiber per 100 g
+Medjool date: 2.7 mcg of vitamin K per 100 g
+Sapodilla, raw: 193 mg of potassium per 100 g
+Tamarind, raw: 74 mg of calcium per 100 g
+Jackfruit, raw: 448 mg of potassium per 100 g
+Longan, raw: 84 mg of vitamin C per 100 g
+Globe artichoke, boiled: 21 mg of calcium per 100 g
+Asparagus, raw: 1.9 g of sugar per 100 g
+Beetroot, raw: 87.6 g of water per 100 g
+Broccoli, raw: 89.2 mg of vitamin C per 100 g
+Broccoli, boiled: 40 mg of calcium per 100 g
+Brussels sprouts, raw: 3.8 g of fiber per 100 g
+Cabbage, raw: 92.2 g of water per 100 g
+Red cabbage, raw: 3.8 g of sugar per 100 g
+Carrot, raw: 33 mg of calcium per 100 g
+Carrot, boiled: 10 mg of magnesium per 100 g
+Cauliflower, raw: 1.9 g of protein per 100 g
+Celery, raw: 1.3 g of sugar per 100 g
+Swiss chard, raw: 1.1 g of sugar per 100 g
+Collard greens, raw: 437 mcg of vitamin K per 100 g
+Cucumber, raw, with skin: 7 mcg of folate per 100 g
+Eggplant, boiled: 123 mg of potassium per 100 g
+Fennel bulb, raw: 90.2 g of water per 100 g
+Garlic, raw: 3 mcg of folate per 100 g
+Ginger, raw: 16 mg of calcium per 100 g
+Kale, raw: 390 mcg of vitamin K per 100 g
+Leek, raw: 2.1 mg of iron per 100 g
+Romaine lettuce, raw: 2.1 g of fiber per 100 g
+Iceberg lettuce, raw: 24.1 mcg of vitamin K per 100 g
+White button mushroom, raw: 17 mcg of folate per 100 g
+Shiitake mushroom, cooked: 1.6 g of protein per 100 g
+Oyster mushroom, raw: 2.3 g of fiber per 100 g
+Okra, boiled: 92.6 g of water per 100 g
+Onion, raw: 23 mg of calcium per 100 g
+Parsnip, raw: 67 mcg of folate per 100 g
+Green peas, boiled: 63 mcg of folate per 100 g
+Red bell pepper, raw: 46 mcg of folate per 100 g
+Green bell pepper, raw: 7.4 mcg of vitamin K per 100 g
+Potato, baked, with skin: 28 mg of magnesium per 100 g
+Pumpkin, boiled: 230 mg of potassium per 100 g
+Radish, raw: 14.8 mg of vitamin C per 100 g
+Spinach, raw: 2.7 mg of iron per 100 g
+Spinach, boiled: 87 mg of magnesium per 100 g
+Zucchini, raw, with skin: 2.5 g of sugar per 100 g
+Butternut squash, baked: 2 g of sugar per 100 g
+Sweet potato, baked: 2.3 mcg of vitamin K per 100 g
+Red tomato, cooked: 218 mg of potassium per 100 g
+Turnip, raw: 191 mg of potassium per 100 g
+Watercress, raw: 43 mg of vitamin C per 100 g
+Yam, cooked: 670 mg of potassium per 100 g
+Yellow sweet corn, boiled: 26 mg of magnesium per 100 g
+Arugula, raw: 2.1 g of sugar per 100 g
+Celeriac, raw: 88 g of water per 100 g
+Kohlrabi, raw: 91 g of water per 100 g
+Rutabaga, boiled: 1.8 g of fiber per 100 g
+Taro, cooked: 484 mg of potassium per 100 g
+Bok choy, raw: 1.5 g of protein per 100 g
+Chickpeas, boiled: 60.2 g of water per 100 g
+Lentils, boiled: 1.8 g of sugar per 100 g
+Black beans, boiled: 27 mg of calcium per 100 g
+Red kidney beans, boiled: 45 mg of magnesium per 100 g
+Pinto beans, boiled: 50 mg of magnesium per 100 g
+Navy beans, boiled: 63.8 g of water per 100 g
+Fava beans, boiled: 83.7 g of water per 100 g
+Cowpeas, boiled: 1.7 mcg of vitamin K per 100 g
+Mung beans, boiled: 7 g of protein per 100 g
+Split peas, boiled: 8.3 g of fiber per 100 g
+Soybeans, boiled: 5.1 mg of iron per 100 g
+Edamame, cooked: 64 mg of magnesium per 100 g
+Quinoa, cooked: 1.5 mg of iron per 100 g
+Long-grain brown rice, cooked: 86 mg of potassium per 100 g
+Roasted buckwheat groats, cooked: 2.7 g of fiber per 100 g
+Pearl barley, cooked: 93 mg of potassium per 100 g
+Bulgur, cooked: 68 mg of potassium per 100 g
+Millet, cooked: 3.5 g of protein per 100 g
+Oat bran, cooked: 40 mg of magnesium per 100 g
+Amaranth grain, cooked: 75.2 g of water per 100 g
+Teff, cooked: 49 mg of calcium per 100 g
+Wild rice, cooked: 4 g of protein per 100 g
+Couscous, cooked: 1.4 g of fiber per 100 g
+Almonds: 3.7 mg of iron per 100 g
+Brazil nuts, dried: 376 mg of magnesium per 100 g
+Cashews, raw: 5.2 g of water per 100 g
+Hazelnuts: 113 mcg of folate per 100 g
+Macadamia nuts, raw: 11 mcg of folate per 100 g
+Pecans: 3.5 mcg of vitamin K per 100 g
+Pine nuts, dried: 53.9 mcg of vitamin K per 100 g
+Pistachios, raw: 20.2 g of protein per 100 g
+English walnuts: 441 mg of potassium per 100 g
+Peanuts, roasted: 4.9 g of sugar per 100 g
+Chia seeds, dried: 631 mg of calcium per 100 g
+Flaxseed: 5.7 mg of iron per 100 g
+Pumpkin seed kernels, dried: 592 mg of magnesium per 100 g
+Whole sesame seeds, dried: 11.8 g of fiber per 100 g
+Sunflower seed kernels, dried: 4.7 g of water per 100 g
+Hulled hemp seeds: 9.9 mg of zinc per 100 g
+Tempeh, cooked: 96 mg of calcium per 100 g
+Whole egg, hard-boiled: 74.6 g of water per 100 g
+Yogurt, whole milk: 7 mcg of folate per 100 g
+Cheddar cheese: 27 mcg of folate per 100 g
+Feta: 2.9 mg of zinc per 100 g
+Wild Atlantic salmon, cooked: 15 mg of calcium per 100 g
+Farmed rainbow trout, cooked: 30 mg of calcium per 100 g
+Chicken breast, meat only, roasted: 256 mg of potassium per 100 g
+Smooth peanut butter, no added salt: 49 mg of calcium per 100 g
+Oatmeal, cooked: 9 mg of calcium per 100 g

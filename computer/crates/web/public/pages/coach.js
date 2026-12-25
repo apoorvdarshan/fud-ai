@@ -125,7 +125,7 @@ export default function CoachPage() {
   const [draft, setDraft] = useState("");
   // "default" is a program's own model; its name says more.
   const model = status?.model || state.ai?.model, provider = status?.provider || state.ai?.provider || "";
-  const modelName = model && model !== "default" ? model : status?.name || provider.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+  const modelName = (status || state.ai)?.modelName || (model && model !== "default" && model) || status?.name || provider.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
   const [history, setHistory] = useState(false);
   const follow = useRef(true);
   const ready = !!state.ai?.ready;

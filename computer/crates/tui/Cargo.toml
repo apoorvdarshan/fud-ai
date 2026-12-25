@@ -11,6 +11,22 @@ description = "The terminal app of Fud AI"
 fud-types.workspace = true
 anyhow.workspace = true
 async-trait.workspace = true
+chrono.workspace = true
+futures.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
+ratatui = { version = "0.30", default-features = false, features = ["crossterm", "std"] }
+crossterm = { version = "0.29", features = ["event-stream"] }
+ratatui-image = { version = "12", default-features = false, features = ["crossterm"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+arboard = { version = "3", default-features = false, features = ["image-data", "wayland-data-control"] }
+terminal-colorsaurus = "1"
+unicode-width = "0.2"
+unicode-segmentation = "1"
+
+[dev-dependencies]
+fud-core.workspace = true
+tempfile.workspace = true
+portable-pty = "0.9"
+vt100 = "0.18"

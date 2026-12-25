@@ -118,6 +118,7 @@ async fn view(State(app): State<App>, input: Input<Ask>) -> Response {
     // The diary doesn't know the AI, and the page wants both at once.
     if ask.name == "state" && answer["ok"] == json!(true) {
         answer["ai"] = app.ai.status().await;
+        answer["version"] = env!("CARGO_PKG_VERSION").into();
     }
     Json(answer).into_response()
 }

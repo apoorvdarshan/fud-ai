@@ -37,7 +37,7 @@ A finished look at a program is kept for 5 minutes, one that found it signed out
         { "id": "haiku", "name": "Claude Haiku", "vision": true },
         { "id": "default", "name": "Your default", "vision": true }
       ],
-      "defaultModel": "haiku", "model": null,
+      "defaultModel": "sonnet", "model": null,
       "ready": true, "status": "Installed and signed in",
       "installHint": "https://code.claude.com/docs/en/setup",
       "note": "Counts towards the limits of your own Claude plan.",

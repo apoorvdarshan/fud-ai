@@ -65,8 +65,9 @@ static ALL: [Program; 11] = [
         sign_in: "claude auth login",
         check: &["auth", "status"],
         models: &[
-            ("haiku", "Claude Haiku"),
+            // Haiku can't think less here, which makes it the slower one.
             ("sonnet", "Claude Sonnet"),
+            ("haiku", "Claude Haiku"),
             ("opus", "Claude Opus"),
             (DEFAULT, "Your default"),
         ],
@@ -214,6 +215,14 @@ impl Program {
             _ => &[],
         };
         names.iter().copied().find(|name| places.has(name))
+    }
+
+    /// Such as "Claude Sonnet" for `sonnet`. Nothing for the program's own choice.
+    pub fn model_name(&self, id: &str) -> Option<&'static str> {
+        let mut models = self.models.iter().filter(|(model, _)| *model != DEFAULT);
+        models
+            .find(|(model, _)| *model == id)
+            .map(|(_, name)| *name)
     }
 
     pub fn note(&self, places: &Places) -> String {
@@ -601,6 +610,13 @@ fn arrange(
                 "--permission-prompts",
                 "none",
             ]);
+            // Short thinking, as on the phone: half the wait for the same food.
+            add(&[
+                "--effort",
+                "low",
+                "--settings",
+                r#"{"alwaysThinkingEnabled":false}"#,
+            ]);
             add(&["--system-prompt-file", "system.txt"]);
             write("system.txt", question.system.as_bytes())?;
             let mut content: Vec<Value> = question.photos.iter().map(|photo| json!({ "type": "image", "source": {
@@ -633,6 +649,8 @@ fn arrange(
                 "apps",
                 "--color",
                 "never",
+                "--effort",
+                "low",
             ]);
         }
         Sort::OpenCode => {

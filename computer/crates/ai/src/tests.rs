@@ -952,7 +952,7 @@ echo "{\"type\":\"result\",\"is_error\":false,\"result\":\"$TEXT\"}"
         assert!(!list.to_string().contains("sam@example.com"));
         assert_eq!(
             ai.connect(json!({ "provider": "claude-code" })).await["model"],
-            "haiku"
+            "sonnet"
         );
 
         let words = "an egg; $(touch /tmp/pwned) \"quoted\" `x` %PATH%";
@@ -1168,7 +1168,7 @@ echo "codex-cli 1.0.0""#;
 #[ignore = "uses the person's own plan"]
 async fn real_program() {
     let provider = std::env::var("FUD_AI_REAL").unwrap();
-    let model = std::env::var("FUD_AI_REAL_MODEL").unwrap_or_else(|_| "haiku".into());
+    let model = std::env::var("FUD_AI_REAL_MODEL").unwrap_or_else(|_| "sonnet".into());
     let home = tempfile::tempdir().unwrap();
     let ai = Ai::new(
         home.path(),

@@ -139,9 +139,10 @@ input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webk
 .menu-list button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 12px; font-weight: 600; font-size: 15px; white-space: nowrap; } .menu-list button span { flex: 1; } .menu-list button:hover, .menu-list button:focus { background: var(--fill-2); outline: 0; } .menu-list .danger { color: var(--bad); } .menu-list button:disabled { opacity: .45; }
 .toasts { position: fixed; inset: auto auto 96px 50%; translate: -50% 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; display: grid; justify-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 24px); overflow: visible; }
 .toasts:not(:popover-open) { display: none; }
+body:has(.composer) .toasts { bottom: 146px; }
 .toast { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px 6px 16px; border-radius: 24px; background: var(--card-2); font-weight: 700; font-size: 15px; box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / .3); animation: rise .18s ease-out; } .toast > .icon { color: var(--food); } .toast.bad > .icon { color: var(--bad); }
 .toast button { min-height: 36px; padding: 0 12px; border-radius: 18px; color: var(--accent-text); font-weight: 800; } .toast button:hover { background: var(--fill); } .toast .toast-close { color: var(--muted); padding: 0 10px; }
-@media (max-width: 899px) { .toasts { bottom: calc(150px + env(safe-area-inset-bottom)); } }
+@media (max-width: 899px) { .toasts, body:has(.composer) .toasts { bottom: calc(150px + env(safe-area-inset-bottom)); } }
 
 /* Small things */
 .tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 12px; font-size: 13.5px; font-weight: 700; background: color-mix(in srgb, var(--c) 16%, transparent); white-space: nowrap; } .tag .icon { color: var(--c); }

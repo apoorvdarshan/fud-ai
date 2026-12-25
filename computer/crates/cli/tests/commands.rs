@@ -13,10 +13,7 @@ use common::{
     data::{Data, day, entry, food},
 };
 use fud_types::{Value, json};
-use tokio::{
-    io::{AsyncBufReadExt, AsyncWriteExt},
-    process::Command,
-};
+use tokio::{io::AsyncWriteExt, process::Command};
 
 struct Said {
     code: i32,
@@ -388,7 +385,8 @@ async fn a_demo_leaves_nothing_behind() {
         .stdout(Stdio::piped())
         .stderr(Stdio::null());
     let mut running = command.kill_on_drop(true).spawn().unwrap();
-    let mut lines = tokio::io::BufReader::new(running.stdout.take().unwrap()).lines();
+    let stdout = tokio::io::BufReader::new(running.stdout.take().unwrap());
+    let mut lines = tokio::io::AsyncBufReadExt::lines(stdout);
     let line = tokio::time::timeout(std::time::Duration::from_secs(60), lines.next_line())
         .await
         .unwrap()

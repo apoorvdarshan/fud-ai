@@ -97,7 +97,7 @@ impl Copy {
             journal,
             Self::coach_file(folder, phone),
         ] {
-            let _ = fs::remove_file(file);
+            remove(&file);
         }
     }
 
@@ -121,7 +121,7 @@ impl Copy {
             .flatten()
         {
             if !kept.contains(&entry.path()) {
-                let _ = fs::remove_file(entry.path());
+                remove(&entry.path());
             }
         }
     }
@@ -273,6 +273,24 @@ impl Drop for Copy {
     fn drop(&mut self) {
         self.save();
     }
+}
+
+/// Windows keeps a file that another copy of the program has open. What is in it goes anyway, and
+/// `tidy` removes the empty file later.
+fn remove(file: &Path) {
+    if fs::remove_file(file).is_err()
+        && file.extension().is_some_and(|ending| ending == "sqlite3")
+        && file.exists()
+    {
+        let _ = empty(file);
+    }
+}
+
+/// Without the table, a program that still has it open can't write to it either.
+fn empty(file: &Path) -> rusqlite::Result<()> {
+    let open = Connection::open(file)?;
+    open.busy_timeout(Duration::from_millis(500))?;
+    open.execute_batch("DROP TABLE IF EXISTS answers; PRAGMA user_version = 0; VACUUM;")
 }
 
 /// Made with its rights right away, so it is never open to others.
@@ -462,11 +480,30 @@ mod tests {
         Copy::delete(folder.path(), "../phone");
         copy.put(&first, &json!(3), now());
         drop(copy);
+        #[cfg(unix)]
+        assert!(!third.file.exists());
+        std::mem::forget(third);
         assert!(
-            !third.file.exists(),
+            Copy::of(folder.path(), "../phone").get(&first).is_none(),
             "a removed phone's copy doesn't come back"
         );
-        std::mem::forget(third);
+    }
+
+    /// What `delete` does on Windows while another program has the file open.
+    #[test]
+    fn a_copy_that_cannot_be_deleted_is_emptied() {
+        let folder = tempfile::tempdir().unwrap();
+        let first = key("foods", &json!({}));
+        let copy = Copy::of(folder.path(), "phone");
+        copy.put(&first, &json!("private words"), now());
+        copy.save();
+        empty(&copy.file).unwrap();
+        let left = fs::read(&copy.file).unwrap();
+        assert!(!String::from_utf8_lossy(&left).contains("private words"));
+        copy.put(&first, &json!("private words"), now());
+        copy.save();
+        let left = fs::read(&copy.file).unwrap();
+        assert!(!String::from_utf8_lossy(&left).contains("private words"));
     }
 
     #[test]

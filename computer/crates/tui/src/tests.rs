@@ -398,6 +398,13 @@ async fn linking_ends_with_the_choice() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn coach_asks_before_a_change() {
     let mut window = Window::open(Kind::Computer, 120, 40).await;
+    // The demo has more water later in the day.
+    let text = window.text();
+    let shown = text.split("Water ").nth(1).unwrap();
+    let water: u32 = shown[..shown.find(' ').unwrap()]
+        .replace(',', "")
+        .parse()
+        .unwrap();
     window.app.go(Screen::Coach);
     window.settle().await;
     window.write("log some water").await;
@@ -406,7 +413,8 @@ async fn coach_asks_before_a_change() {
     window.until("Confirm").await;
     window.ctrl('y').await;
     window.app.go(Screen::Home);
-    window.until("Water 300").await;
+    let more = crate::format::thousands(f64::from(water + 300));
+    window.until(&format!("Water {more}")).await;
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

@@ -114,7 +114,8 @@ fn server() -> String {
         .join("plugins/fud-ai/server")
         .to_str()
         .unwrap()
-        .into()
+        .trim_start_matches(r"\\?\")
+        .replace('\\', "/")
 }
 
 #[tokio::test]
@@ -409,10 +410,10 @@ async fn the_javascript_fake_phone_accepts_this_program() {
     }
     stay_home();
     let script = format!(
-        "import {{ fakePhone }} from 'file://{}/test/fake-phone.mjs';
+        "import {{ fakePhone }} from 'file:///{}/test/fake-phone.mjs';
          const phone = await fakePhone({{ onCall: (call) => ({{ ok: true, name: call.name, unicode: 'Käse 🧀' }}) }});
          console.log(phone.address);",
-        server()
+        server().trim_start_matches('/')
     );
     let mut running = tokio::process::Command::new("node")
         .args(["--input-type=module", "-e", &script])

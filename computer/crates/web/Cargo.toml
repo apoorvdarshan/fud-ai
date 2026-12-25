@@ -11,6 +11,24 @@ description = "The local web app of Fud AI"
 fud-types.workspace = true
 anyhow.workspace = true
 async-trait.workspace = true
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+base64.workspace = true
+futures.workspace = true
+getrandom = "0.3"
+open = "5"
 serde.workspace = true
 serde_json.workspace = true
+sha2 = "0.10"
 tokio.workspace = true
+
+[build-dependencies]
+brotli = "8"
+flate2 = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+fud-core.workspace = true
+chrono.workspace = true
+tempfile.workspace = true
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

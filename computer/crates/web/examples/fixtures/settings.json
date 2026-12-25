@@ -1,0 +1,34 @@
+{"groups":[
+ {"key":"App","title":"App","settings":[
+  {"key":"appearance","label":"Appearance","type":"choice","value":"dark","choices":[{"value":"system","label":"System"},{"value":"light","label":"Light"},{"value":"dark","label":"Dark"},{"value":"darkGray","label":"Dark gray"}]},
+  {"key":"theme_color","label":"Theme Color","type":"choice","value":"fudPink","choices":[{"value":"fudPink","label":"Fud Pink"},{"value":"red","label":"Red"},{"value":"orange","label":"Orange"},{"value":"green","label":"Green"},{"value":"mint","label":"Mint"},{"value":"teal","label":"Teal"},{"value":"blue","label":"Blue"},{"value":"purple","label":"Purple"},{"value":"yellow","label":"Yellow"},{"value":"coral","label":"Coral"},{"value":"roseGold","label":"Rose Gold"},{"value":"mochaBrown","label":"Mocha Brown"},{"value":"indigo","label":"Indigo"},{"value":"lavender","label":"Lavender"},{"value":"skyCyan","label":"Sky Cyan"},{"value":"graphite","label":"Graphite"},{"value":"babyPink","label":"Baby Pink"},{"value":"lime","label":"Lime"}]},
+  {"key":"week_starts_monday","label":"Week Starts on Monday","type":"toggle","value":true},
+  {"key":"show_health_age","label":"Health Age","type":"toggle","value":true},
+  {"key":"show_diet_quality","label":"Diet Quality Score","type":"toggle","value":true}]},
+ {"key":"Units","title":"Units","settings":[
+  {"key":"weight_unit","label":"Weight","type":"choice","value":"kg","choices":[{"value":"kg","label":"Kilograms"},{"value":"lb","label":"Pounds"}]},
+  {"key":"height_unit","label":"Height","type":"choice","value":"cm","choices":[{"value":"cm","label":"Centimeters"},{"value":"ftin","label":"Feet and Inches"}]},
+  {"key":"water_unit","label":"Water","type":"choice","value":"ml","choices":[{"value":"ml","label":"Milliliters"},{"value":"oz","label":"Fluid Ounces"}]},
+  {"key":"energy_unit","label":"Energy Unit","type":"choice","value":"kcal","choices":[{"value":"kcal","label":"Calories"},{"value":"kJ","label":"Kilojoules"}]}]},
+ {"key":"Tracking","title":"Tracking","settings":[
+  {"key":"water_tracking","label":"Water Tracking","type":"toggle","value":true},
+  {"key":"water_goal_ml","label":"Daily Water Goal","type":"number","value":2500,"min":250,"max":10000,"unit":"ml"},
+  {"key":"water_presets","label":"Quick Water Amounts","type":"json","value":[250,500,750]},
+  {"key":"fasting_tracking","label":"Fasting Tracking","type":"toggle","value":true},
+  {"key":"fasting_goal_minutes","label":"Fasting Goal","type":"number","value":960,"min":60,"max":10080,"unit":"min"},
+  {"key":"workout_diary","label":"Workouts","type":"toggle","value":true}]},
+ {"key":"Meal Times","title":"Meal Times","settings":[
+  {"key":"breakfast_start","label":"Breakfast","type":"time","value":300},{"key":"lunch_start","label":"Lunch","type":"time","value":720},{"key":"dinner_start","label":"Dinner","type":"time","value":1080},{"key":"snack_start","label":"Snack","type":"time","value":1380}]},
+ {"key":"Goals","title":"Goals","settings":[
+  {"key":"adaptive_goals","label":"Adaptive Goals","type":"toggle","value":true},{"key":"prefer_grams","label":"Default to Grams","type":"toggle","value":false}]},
+ {"key":"Workout","title":"Workout","settings":[
+  {"key":"rpe_scale","label":"RPE Scale","type":"choice","value":"strength","choices":[{"value":"strength","label":"Strength 1–10"},{"value":"cr10","label":"CR10 0–10"},{"value":"borg","label":"Borg 6–20"}]},
+  {"key":"workout_split","label":"Training Split","type":"choice","value":"pushPullLegs","choices":[{"value":"fullBody","label":"Full body"},{"value":"upperLower","label":"Upper / Lower"},{"value":"pushPullLegs","label":"Push / Pull / Legs"},{"value":"broSplit","label":"Body-part split"}]},
+  {"key":"workout_days","label":"Days a Week","type":"number","value":4,"min":1,"max":7,"unit":""},
+  {"key":"workout_minutes","label":"Workout Length","type":"number","value":60,"min":5,"max":300,"unit":"min"},
+  {"key":"rest_seconds","label":"Rest Timer","type":"number","value":90,"min":0,"max":600,"unit":"s"},
+  {"key":"workout_muscles","label":"Target Muscles","type":"json","value":["chest","lats"]},
+  {"key":"workout_equipment","label":"Equipment","type":"json","value":["barbell","dumbbell","cable"]},
+  {"key":"workout_issues","label":"Injuries or Issues","type":"json","value":[]},
+  {"key":"workout_strength","label":"Strength Numbers","type":"json","value":{}}]}
+]}

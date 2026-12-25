@@ -91,7 +91,14 @@ impl LaterList {
 
     pub fn add(&self, key: &str, phone: &str, name: &str, arguments: Value) -> io::Result<()> {
         private_folder(&self.folder)?;
-        let saved_at = Utc::now().timestamp_millis();
+        // The names keep the order, also of two within one millisecond.
+        let last = self
+            .all()
+            .last()
+            .and_then(|item| item.saved["savedAt"].as_i64());
+        let saved_at = Utc::now()
+            .timestamp_millis()
+            .max(last.map_or(0, |last| last + 1));
         let saved = json!({ "key": key, "phone": phone, "name": name, "arguments": arguments, "savedAt": saved_at });
         self.write(&format!("{saved_at}-{key}.json"), &saved)
     }

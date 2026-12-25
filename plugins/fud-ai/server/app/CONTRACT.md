@@ -1,0 +1,97 @@
+# Fud AI on the computer: how the parts fit
+
+`fud-ai web` opens a local web app, `fud-ai tui` a full-screen terminal app, and `fud-ai` started by an AI app
+stays the MCP server it is today. Works on macOS, Windows and Linux without a phone. All free: no purchases.
+People bring their own AI. Support means Ko-fi and GitHub Sponsors links.
+
+## Ground rules
+- Plain JavaScript ES modules (`.mjs`; browser files `.js`), Node >= 20.12, **no runtime npm dependencies, no build step**.
+  The web may vendor single-file MIT libraries in `web/public/vendor/` (preact + htm is the choice), with their licence.
+- Never fetch code, fonts or images from a CDN at run time. The app works offline except for the AI and food lookup.
+- Days are local calendar days, `yyyy-MM-dd`. Weight kg, length cm, water ml, energy kcal, everywhere inside. Units are only for display.
+- Missing is `null` (unknown), never 0.
+- Formulas follow `shared/*/README.md` and must pass `shared/*/examples.json`. The iPhone app in `/Users/apoorvdarshan/fud-ai/ios` (read only) is the reference for behaviour and words.
+- All user-facing text goes through `t("English text", {vars})` from `app/i18n.mjs` (web: `public/i18n.js`), so it can be translated later. English only for now.
+- Plain, short, everyday English. No marketing words, no exclamation marks in UI. Nutrition numbers are estimates, not medical advice.
+- Never log or print keys. No analytics.
+- Each part has tests with `node --test` in `server/test/app-<part>*.test.mjs`. Tests use `FUD_AI_HOME=<temp folder>`, never the user's own folder.
+
+## Who owns what (edit only your own files)
+| Part | Files | 
+| --- | --- |
+| core | `app/core/**`, `app/data/**`, `app/i18n.mjs`, `app/demo.mjs` |
+| ai | `app/ai/**` |
+| web-a (server, shell, design system, onboarding, Home, food) | `app/web/server.mjs`, `app/web/public/**` except `pages/` files of web-b |
+| web-b (Progress, Health, Coach, Workouts, Settings) | `app/web/public/pages/{progress,health,coach,workouts,settings}.js` and `.css` with the same names |
+| tui | `app/tui/**` |
+| link | `app/link/**`, `app/cli.mjs`, `fud-ai.mjs` and `lib/` |
+
+## The diary (`app/core/diary.mjs`, owner core)
+```js
+import { openDiary } from "./core/diary.mjs";
+const diary = await openDiary();              // the computer's own diary, in <configFolder()>/diary/
+await diary.call(name, args)                  // the 43 actions of tools.json with the same names, arguments and answers as the phone: {ok:true,...} | {ok:false,error,message}
+await diary.view(name, args)                  // what a screen needs, below
+await diary.act(name, args)                   // computer-only actions, below
+diary.on("change", () => {})                  // also when another process (web and tui at the same time) changed it
+diary.kind                                    // "computer" | "phone"
+diary.close()
+```
+`app/link/phone-diary.mjs` (owner link) exports `openPhoneDiary()` with **the same interface** backed by the phone's actions; what the phone can't answer is `null` or `{ok:false,error:"unsupported"}`.
+`app/link/current.mjs` (owner link) exports `openCurrentDiary()`: an object with the same interface that forwards to the computer's or the phone's diary by the setting `diary: "computer" | "phone"`, switches live, and adds `link` actions (`act("link_*")`). **Web, TUI and MCP open only this one.** Until it exists, use `openDiary()`.
+
+Storage: JSON files written atomically with 0600, a lock file so two processes never lose a change, a `.bak` of the last good file, `schema: 1`, and a refusal to overwrite a file it can't read. Photos are files in `diary/photos/<id>.jpg`. Secrets are not in the diary (see ai).
+
+### Views (`diary.view(name, args)`)
+- `state` → `{ onboarded, today, name, units:{weight:"kg"|"lb",height:"cm"|"ftin",water:"ml"|"oz",energy:"kcal"|"kJ"}, theme:{color:"fudPink",start:"#FF375F",end:"#FF6B8A",appearance:"dark"|"darkGray"|"light"|"system"}, features:{water,fasting,workouts}, diary:"computer"|"phone", phone:{name,connected}|null, ai:{ready,provider,model}, weekStartsOn:1 }`
+- `home {date}` → `{ date, isToday, isFuture, week:[{date,weekday,day,logged,calories,goal}], calories:{eaten,goal,left,maintenance,balance,balanceKind:"deficit"|"surplus"|null}, weight:{kg,date}|null, macros:{protein|carbs|fat|fiber:{eaten,goal,left}}, water:{ml,goal,left}|null, fast:{active,startedAt,goalHours,elapsedMinutes}|null, streak, meals:[{key:"breakfast"|"lunch"|"dinner"|"snack",title,totals:{calories,protein,carbs,fat},items:[Item]}] }`
+  Item: `{type:"food"|"water"|"fast", id, at:ISO, time:"HH:mm", name, emoji, photo:url|null, calories, protein, carbs, fat, grams, serving, favorite, planned, ml, minutes}`; water and fasts sit in the meal of their time, as on the phone.
+- `food {id}` → every field of one entry: name, brand, emoji, photo, meal, at, grams, serving `{amount,unit,options:[{unit,grams}]}`, calories, protein, carbs, fat, `nutrients:[{key,label,unit,value,estimated,group}]`, ingredients `[{name,grams,calories,protein,carbs,fat}]`, note, source, allergens.
+- `nutrition {date}` → `{groups:[{title,rows:[{key,label,unit,value,goal,kind:"goal"|"limit"}]}], foods:[…top contributors per nutrient on demand with {nutrient}]}`
+- `library {query,tab:"recent"|"frequent"|"favorites"|"saved"|"reference"}` → `[{id,name,emoji,calories,protein,carbs,fat,grams,serving}]`
+- `progress {from,to}` → `{ weight:{points:[{date,kg}],trend:[{date,kg}],goalKg,startKg,latestKg,changeKg,perWeekKg}, bodyFat:{points,goal}, calories:{days:[{date,eaten,goal,maintenance}],average,averageGoal}, macros:{averages}, water:{days}, measurements:{site:[{date,cm}]}, energyBalance:{total,days,kg}, maintenance:{kcal,margin,source:"diary"|"formula",daysNeeded}, forecast:{…shared/weight-forecast}|{locked,missing}, suddenChange:{text}|null, streak, recap }`
+- `health {}` → `{ available, reason, healthAge:{years,delta,factors:[]}|null, dietQuality:{score,parts:[]}|null, trends:[] }` (18+, `shared/health-insights`)
+- `workouts {date}` → `{ date, week, session:{exercises:[{id,name,catalogId,sets:[{id,reps,weightKg,effort,done}],minutes,note}],calories}, plans:[…], history:[…], stats }`
+- `exercises {query,muscle,equipment,limit,offset}` → `{total,items:[{id,name,muscles,equipment,level}]}`; `exercise {id}` → details, instructions, photos (remote URL or null), history, personal best
+- `fasting {}`, `settings {}` (every setting with its value, type, choices and label, grouped), `coach {}` (`{threads:[{id,title,at}], messages}`), `goals {}` (profile, formula goals, custom goals, pinned macros, all nutrient goals)
+
+### Computer-only actions (`diary.act(name, args)`)
+`onboard {profile, goals, units}`, `set_goals`, `set_nutrient_goal`, `add_photo {data:Buffer,type}` → `{id}`, `log_foods {foods:[Food],meal,at,photo,source}` (full fields, more than log_meal), `edit_food`, `copy_foods {ids,date,meal}`, `move_food`, `save_meal`, `delete_saved`, `plan_food` (up to 14 days ahead), `repeat_food`, `edit_entry`, `water_presets`, `workout_*` (add/edit/remove exercise, set, note, plan, copy day), `add_exercise`, `coach_save {thread,messages}`, `coach_delete`, `export {format:"json"|"csv"|"md",from,to}`, `import {text}` (diary files of `shared/diary-files`), `backup` → one zip-less JSON file with everything except secrets, `restore`, `undo` (last change), `erase_all {confirm:"DELETE"}`, `set {key,value}` for any setting.
+
+`app/demo.mjs`: `node app/demo.mjs <folder>` fills a diary with 90 believable days (made-up person, foods with emoji, weight, water, fasts, workouts) for tests and screenshots.
+
+## AI (`app/ai/index.mjs`, owner ai)
+```js
+import { openAI } from "./ai/index.mjs";
+const ai = await openAI();
+ai.providers()   // [{id,name,kind:"key"|"local"|"program"|"custom",needsKey,keyUrl,free,models:[{id,name,vision}],defaultModel,ready,status,installHint,note}]
+ai.status()      // {ready,provider,model,vision,backups:[]}
+await ai.connect({provider,key,baseUrl,model})  // checks it with a tiny real request, then saves; {ok}|{ok:false,message}
+ai.disconnect(provider); ai.use({provider,model,backups,speech})
+await ai.analyzeFood({text,photos:[{data:Buffer,type}],kind:"food"|"label"|"auto",context,signal,onProgress}) // → {foods:[Food],question?,provider,model}
+await ai.lookupBarcode(code)                     // Open Food Facts → Food|null
+await ai.refineFood({food,instruction})
+await ai.coach({diary,thread,messages,signal,onEvent})  // onEvent {type:"text",delta}|{type:"tool",name,label}|{type:"proposal",…}|{type:"done"}; tools = the diary's actions, changes come back as proposals the person confirms
+await ai.transcribe({data,type,language})
+await ai.estimateWorkout({session,profile})
+```
+Food: `{name,brand,emoji,grams,serving:{amount,unit},calories,protein,carbs,fat,nutrients:{key:value},ingredients:[],confidence}`.
+Providers: everything in the phone's catalog (`ios/calorietracker/Resources/SharedAI/ai_provider_catalog.json`, prompts in `ai_prompts.json`), plus Ollama and LM Studio (found automatically), any OpenAI-compatible address, and **programs already on the computer**: Claude Code, Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Cursor Agent and others found on PATH. Programs are run as they are, signed in by the person themselves; we never read, copy or store their sign-in tokens, and never give them file or shell tools. Keys go in the system keychain where possible, else a 0600 file; environment variables (`GEMINI_API_KEY`…) are offered.
+
+## Web (`app/web/server.mjs`)
+`startWeb({port:0|number, open:true})` → `{url, close}`. Listens on 127.0.0.1 only. The opening link carries a one-time key after `#`, which the page trades for an HttpOnly SameSite=Strict cookie. Every request checks Host and Origin (DNS rebinding, other sites), with a strict CSP and body limits.
+- `POST /api/view {name,args}`, `POST /api/call {name,args}`, `POST /api/act {name,args}` → the diary
+- `POST /api/ai {method,args}` for the plain AI methods; `POST /api/ai/food` and `/api/ai/coach` answer as newline-delimited JSON events; photos as multipart or base64
+- `GET /api/events` (server-sent `change`), `GET /api/photo/<id>`
+### Pages and design system (web-a makes these first, web-b uses them)
+`public/lib.js` exports `html, render, useState, useEffect, useRef, useMemo` (preact), `api.view/call/act/ai/stream`, `useView(name,args)` (reloads on change), `navigate`, `t`, `format.{kcal,grams,weight,water,date,time,number}`.
+`public/ui.js` exports components: `Page{title,actions}`, `Card`, `Row{icon,title,subtitle,value,onClick}`, `Button{kind:"primary"|"soft"|"plain"|"danger"}`, `IconButton`, `Icon{name}` (own inline SVG set), `Sheet{open,onClose,title}`, `Segmented{options,value,onChange}`, `Toggle`, `Select`, `Field{label,unit,…}`, `Gauge{value,goal}`, `SlantBar{value,goal,color}`, `LineChart{series,goal,range,format}`, `BarChart{bars,goal,line}`, `Ring`, `Empty{icon,title,text,action}`, `toast(text,{undo})`, `confirm({title,text,danger})`, `Skeleton`, `Emoji/FoodThumb`.
+Each page file exports `default function XPage()`; web-b's pages are imported lazily by the shell at `#/progress`, `#/health`, `#/coach`, `#/workouts`, `#/settings/<section>`.
+CSS variables: `--accent #FF375F`, `--accent-2 #FF6B8A`, `--water #0A84FF`, `--bg #000`, `--card #1C1C1E`, `--card-2`, `--line`, `--text`, `--muted`, `--radius 24px`. Light: `--bg #F4EBE0`, `--card #FDF8F0`. Dark gray: `#202124`/`#303136`.
+Look: the iPhone app. Black background, rounded dark cards, heavy rounded numerals in pink, the calorie gauge made of small ticks in an arc with maintenance, deficit and weight beside it, slanted segmented macro bars, meals as grouped cards with emoji or photo thumbnails, a floating pink + with camera and microphone beside it. Phone width: bottom tab bar. Desktop width: a left sidebar, the day in the middle and a useful second column; it must look designed for a desktop, not a stretched phone. No glows, blobs, glass, gradients on text or 3D. Reference pictures: `/Users/apoorvdarshan/fud-ai/store/screenshots/ios/*.png`, `/Users/apoorvdarshan/fud-ai/web/assets/screenshots/*.webp`; mascots in `/Users/apoorvdarshan/fud-ai/web/assets/mascots`.
+
+## Terminal (`app/tui/index.mjs`)
+`startTui({diary,ai})`. Own renderer: cell buffer with diffing, truecolor with 256/16-colour fallback and `NO_COLOR`, half-block and braille drawing, alternate screen, mouse, resize, wide emoji. Restores the terminal on every exit, also crashes.
+
+## Commands (`app/cli.mjs`)
+`fud-ai` in a terminal: short welcome and the choices. `fud-ai web [--port n] [--no-open]`, `tui`, `log "2 eggs and toast" [--meal lunch] [--yes]`, `today`, `week`, `water 500ml`, `weight 77kg`, `ai [connect|use|list]`, `connect [address]` (phone), `link phone|computer`, `export`, `import`, `backup`, `restore`, `--json` on reading commands, `help`, `--version`. Piped stdin with no command stays the MCP server.

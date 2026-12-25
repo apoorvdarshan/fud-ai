@@ -172,7 +172,8 @@
 .reel strong { color: var(--ink); font-size: 1.05rem; }
 
 .computer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(4rem, 8vw, 7rem); }
-.computer-links { margin-top: 1rem; }
+.computer .lede ~ p + p { margin-top: .8rem; }
+.computer-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1rem; }
 .desk { position: relative; padding-bottom: 5.4rem; }
 .window { display: grid; gap: .9rem; padding: 0 1.3rem 1.6rem; border-radius: 1.2rem; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 1.6rem 2.6rem -1.8rem #2a120a80; }
 .window-bar { display: flex; gap: .45rem; padding: .95rem 0 .3rem; }

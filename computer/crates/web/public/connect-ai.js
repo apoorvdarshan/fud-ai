@@ -1,8 +1,18 @@
 // Choosing the person's own AI: a program that is already here, a local model, or a key.
 //   html`<${ConnectAi} onDone=${() => …} />`, or openSheet("connect-ai") for a window.
 import { html, useState, useEffect, api, attempt, t, listOf } from "/lib.js";
-import { List, Row, Button, Field, Select, Notice, Skeleton, IconButton, Icon, Section, Tag, toast } from "/ui.js";
-import { AiLogo } from "/ai-logos.js";
+import { List, Row, Button, Field, Select, Notice, Skeleton, IconButton, Icon, IconTile, Section, Tag, colorOf, toast } from "/ui.js";
+
+let logos = null;
+/** The logo of an AI service on a tile, or the icon when there is none. */
+export function AiLogo({ id, icon = "ai", color = "accent", size = 36 }) {
+  const [, setHere] = useState(!!logos);
+  useEffect(() => { if (!logos) import("/ai-logos.js").then(file => { logos = file.logos; }, () => { logos = {}; }).then(() => setHere(true)); }, []);
+  const logo = logos?.[id];
+  if (logos && !logo) return html`<${IconTile} icon=${icon} color=${color} size=${size} />`;
+  const [box, ...shapes] = logo || [];
+  return html`<span class="tile" style=${{ "--c": colorOf(color), width: `${size}px`, height: `${size}px`, borderRadius: `${Math.round(size * 0.3)}px` }}><svg viewBox=${box || "0 0 24 24"} width=${Math.round(size * 0.56)} height=${Math.round(size * 0.56)} fill="currentColor" fill-rule="evenodd" aria-hidden="true">${shapes.map((shape, i) => { const [d, opacity] = [shape].flat(); return html`<path key=${i} d=${d} fill-opacity=${opacity} />`; })}</svg></span>`;
+}
 
 const iconOf = one => ({ program: "computer", local: "database", key: "key", custom: "link" })[one.kind] || "ai";
 

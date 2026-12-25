@@ -380,7 +380,7 @@ fn apply_reference(
         for key in ["protein", "carbs", "fat"] {
             target[key] = tenth(food.value(key).unwrap_or(0.0) * grams / 100.0).into();
         }
-        target["reference"] = food.name.into();
+        target["reference"] = food.name.clone().into();
     };
     if items.is_empty() {
         // A breakdown that was dropped doesn't make it a single food.
@@ -394,7 +394,7 @@ fn apply_reference(
         let Some(food) = look_up(&json["usda"], calories, grams) else {
             return;
         };
-        fill(result, food, grams);
+        fill(result, &food, grams);
         result["confidence"] = "reference".into();
         matched.push((food, grams));
     } else {
@@ -411,7 +411,7 @@ fn apply_reference(
                 });
             match food {
                 Some((food, grams)) => {
-                    fill(item, food, grams);
+                    fill(item, &food, grams);
                     matched.push((food, grams));
                 }
                 None => every_one = false,

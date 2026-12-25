@@ -33,3 +33,8 @@ use std::{path::Path, sync::Arc};
 pub fn open(folder: &Path) -> anyhow::Result<Arc<dyn fud_types::Diary>> {
     engine::open(folder)
 }
+
+/// The table of USDA foods (`shared/reference-foods`), tab-separated with a header.
+pub fn with_reference_foods<R>(read: impl FnOnce(&str) -> R) -> R {
+    reference::table(read)
+}

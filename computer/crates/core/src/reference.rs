@@ -27,7 +27,7 @@ pub fn unpack(bytes: &[u8]) -> String {
 static TABLE: Mutex<Option<(String, Instant)>> = Mutex::new(None);
 const KEPT: Duration = Duration::from_secs(60);
 
-fn table<R>(read: impl FnOnce(&str) -> R) -> R {
+pub fn table<R>(read: impl FnOnce(&str) -> R) -> R {
     let mut table = TABLE.lock().unwrap_or_else(PoisonError::into_inner);
     let (text, used) = table.get_or_insert_with(|| {
         (

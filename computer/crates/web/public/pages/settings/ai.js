@@ -1,7 +1,7 @@
 // AI: the programs already on this computer, free services, keys, local models, backups and speech.
 import { html, useEffect, useRef, useState, api, attempt, listOf, on, useAppState, t } from "/lib.js";
 import { Button, Card, Empty, Field, Icon, IconButton, List, Menu, Notice, Row, Select, Sheet, Skeleton, Spinner, Tag, Toggle, confirm, toast } from "/ui.js";
-import { AiLogo } from "/ai-logos.js";
+import { AiLogo } from "/connect-ai.js";
 import { Code, Title } from "/pages/settings/bits.js";
 
 /** Whisper needs no connecting: it works when it is on this computer. */

@@ -1,15 +1,11 @@
 //! USDA values for generic foods (`shared/reference-foods`).
-use std::{
-    collections::{BTreeSet, HashMap},
-    sync::LazyLock,
-};
+use std::collections::{BTreeSet, HashMap};
 
 pub struct Food {
     id: u32,
-    pub name: &'static str,
+    pub name: String,
     /// Per 100 g, by the column names of the file.
-    values: HashMap<&'static str, f64>,
-    all: BTreeSet<String>,
+    values: HashMap<String, f64>,
     core: Vec<String>,
     head: BTreeSet<String>,
 }
@@ -18,34 +14,43 @@ impl Food {
     pub fn value(&self, column: &str) -> Option<f64> {
         self.values.get(column).copied()
     }
+
+    fn read(columns: &str, line: &str) -> Option<Self> {
+        let mut cells = line.split('\t');
+        let id = cells.next()?.parse().ok()?;
+        let name = cells.next()?;
+        let core = without_brackets(name);
+        Some(Self {
+            id,
+            name: name.into(),
+            values: columns
+                .split('\t')
+                .skip(2)
+                .zip(cells)
+                .filter_map(|(column, cell)| Some((column.into(), cell.parse().ok()?)))
+                .collect(),
+            head: tokens(core.split(',').next().unwrap_or_default())
+                .into_iter()
+                .collect(),
+            core: tokens(&core),
+        })
+    }
 }
 
-static FOODS: LazyLock<Vec<Food>> = LazyLock::new(|| {
-    let mut lines = include_str!("../assets/reference_foods.tsv").lines();
-    let columns: Vec<&str> = lines.next().unwrap_or_default().split('\t').collect();
-    lines
-        .filter_map(|line| {
-            let cells: Vec<&str> = line.split('\t').collect();
-            let name = *cells.get(1)?;
-            let core = without_brackets(name);
-            Some(Food {
-                id: cells[0].parse().ok()?,
-                name,
-                values: columns
-                    .iter()
-                    .zip(&cells)
-                    .skip(2)
-                    .filter_map(|(column, cell)| Some((*column, cell.parse().ok()?)))
-                    .collect(),
-                all: tokens(name).into_iter().collect(),
-                head: tokens(core.split(',').next().unwrap_or_default())
-                    .into_iter()
-                    .collect(),
-                core: tokens(&core),
+/// The foods whose name has every wanted word. Only these are kept in memory.
+fn covering(wanted: &BTreeSet<String>) -> Vec<Food> {
+    fud_core::with_reference_foods(|text| {
+        let mut lines = text.lines();
+        let columns = lines.next().unwrap_or_default();
+        lines
+            .filter(|line| {
+                let words = tokens(line.split('\t').nth(1).unwrap_or_default());
+                wanted.iter().all(|word| words.contains(word))
             })
-        })
-        .collect()
-});
+            .filter_map(|line| Food::read(columns, line))
+            .collect()
+    })
+}
 
 fn without_brackets(text: &str) -> String {
     let mut result = String::new();
@@ -75,21 +80,16 @@ fn tokens(text: &str) -> Vec<String> {
 }
 
 /// The one food a name means, or nothing when it could be several.
-pub fn find(name: &str) -> Option<&'static Food> {
+pub fn find(name: &str) -> Option<Food> {
     let wanted: BTreeSet<String> = tokens(name).into_iter().collect();
     if wanted.is_empty() {
         return None;
     }
-    let covering: Vec<&Food> = FOODS
-        .iter()
-        .filter(|food| wanted.is_subset(&food.all))
-        .collect();
-    let headed: Vec<&Food> = covering
-        .iter()
-        .copied()
-        .filter(|food| !food.head.is_empty() && food.head.is_subset(&wanted))
-        .collect();
-    let candidates = if headed.is_empty() { covering } else { headed };
+    let mut candidates = covering(&wanted);
+    let is_headed = |food: &Food| !food.head.is_empty() && food.head.is_subset(&wanted);
+    if candidates.iter().any(is_headed) {
+        candidates.retain(is_headed);
+    }
 
     let rank = |food: &Food| {
         let core: BTreeSet<&String> = food.core.iter().collect();
@@ -109,9 +109,9 @@ pub fn find(name: &str) -> Option<&'static Food> {
             .sum();
         (extras, with, order, food.id)
     };
-    let best = candidates.iter().copied().min_by_key(|food| rank(food))?;
-    if rank(best).0 == 0 {
-        return Some(best);
+    let best = (0..candidates.len()).min_by_key(|&index| rank(&candidates[index]))?;
+    if rank(&candidates[best]).0 == 0 {
+        return Some(candidates.swap_remove(best));
     }
     let range = |column: &str| {
         let values = candidates
@@ -131,7 +131,7 @@ pub fn find(name: &str) -> Option<&'static Food> {
         let (low, high) = range(column);
         high - low <= f64::max(2.0, high * 0.25)
     });
-    (same_energy && same_macros).then_some(best)
+    (same_energy && same_macros).then(|| candidates.swap_remove(best))
 }
 
 /// Whether both can be the same food; raw rice isn't cooked rice.

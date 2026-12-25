@@ -9,6 +9,7 @@ description = "The AI providers of Fud AI on the computer"
 
 [dependencies]
 fud-types.workspace = true
+fud-core.workspace = true
 anyhow.workspace = true
 async-trait.workspace = true
 base64.workspace = true

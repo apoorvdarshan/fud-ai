@@ -1,1 +1,35 @@
-//! See CONTRACT.md.
+//! The diary and formulas of Fud AI on the computer. See CONTRACT.md.
+mod body;
+mod coach;
+mod days;
+pub mod demo;
+mod diary;
+mod engine;
+#[cfg(test)]
+mod examples;
+mod files;
+mod food;
+mod forecast;
+mod goals;
+mod health;
+mod maintenance;
+mod model;
+mod nutrients;
+mod parse;
+mod person;
+mod planning;
+mod recap;
+mod reference;
+mod settings;
+mod store;
+mod thumbnail;
+mod trend;
+mod views;
+mod workouts;
+
+use std::{path::Path, sync::Arc};
+
+/// The computer's own diary in `folder`, made on first use. Two programs may have it open at once.
+pub fn open(folder: &Path) -> anyhow::Result<Arc<dyn fud_types::Diary>> {
+    engine::open(folder)
+}

@@ -1,0 +1,21 @@
+[
+  ["Open Fud AI on this computer", "`fud-ai web` opens it in the browser, `fud-ai tui` in the terminal. Both show the same diary and may be open at once."],
+  ["Log food", "Home: type what you ate, or choose Add food for a photo, a barcode, saved foods or your own numbers. In the terminal: `fud-ai log \"2 eggs and toast\"`."],
+  ["Change or delete logged food", "Home: open the food to change its amount, nutrients, meal, date, note or photo, to make it a favorite, or to delete it. Undo takes back the last change."],
+  ["Food that repeats", "Open a logged food on Home, then Repeat, and choose the days and time. It then logs itself while Fud AI is open, and catches up on missed days."],
+  ["Plan food ahead", "On Home, go to a later day, up to 14 days ahead, and add food as usual. It counts once that day comes."],
+  ["Water", "Turn on Settings → Tracking → Water tracking, where the daily goal and quick amounts also are. Then log it on Home, or with `fud-ai water 500ml`."],
+  ["Fasting", "Turn on Settings → Tracking → Fasting tracking, then start and end a fast from Home."],
+  ["Calorie, macro and nutrient goals", "Settings → Goals and nutrition has the weight goal, goal weight, weekly change, activity level, Adaptive Goals, the daily targets and the other nutrients. A target you set is pinned."],
+  ["Log weight, body fat or measurements", "Progress has a Log button on each chart, and History to change or delete old entries. `fud-ai weight 77kg` works too."],
+  ["Sex, birthday and height", "Settings → Personal info."],
+  ["Charts, weekly recap and weight forecast", "Progress. Choose the period at the top."],
+  ["Health age and diet quality", "Health. Both are for people of 18 and older."],
+  ["Workouts", "Workouts: add exercises to a day, log sets, reps, weight and effort, save a day as a plan, copy a day, and look through the exercise library."],
+  ["Coach", "Coach answers questions about the diary. It needs an AI, connected in Settings → AI."],
+  ["Connect an AI", "Settings → AI: an API key, a model on this computer, or a program you already use, such as Claude Code or Codex."],
+  ["Use the diary of the phone", "Settings → Phone connects a phone with Fud AI and chooses which diary is open. Both diaries stay as they are."],
+  ["Units and look", "Settings → Appearance and units."],
+  ["Export, import and backup", "Settings → Data has Export, Import, Backup, Restore and Delete all data. A copy of the diary is also kept for each of the last 7 days it was used."],
+  ["What only the phone has", "Steps, Apple Health and Health Connect, watch workouts, the weekly challenge, reminders and widgets are in Fud AI on the phone."]
+]

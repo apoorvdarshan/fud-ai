@@ -513,8 +513,13 @@ impl FoodSheet {
             )),
             _ => {}
         }
-        if food["confidence"].is_string() && self.id.is_none() {
-            under.push(t!("{} confidence", text("confidence")));
+        if self.id.is_none() {
+            match food["confidence"].as_str() {
+                Some("estimate") => under.push(t!("AI estimate")),
+                Some("reference") => under.push(t!("From the USDA food tables")),
+                Some("label") => under.push(t!("From the label")),
+                _ => {}
+            }
         }
         if self.id.is_some() {
             let time = self.time.as_deref().map(hour).unwrap_or_default();

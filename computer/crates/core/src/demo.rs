@@ -529,10 +529,14 @@ pub async fn fill(diary: &dyn Diary) -> anyhow::Result<()> {
             )?;
         }
     }
-    let past = |day: NaiveDate, minute: u32| {
+    // Early in the day breakfast and lunch are there already, so today is never empty.
+    let lunch = NaiveTime::from_hms_opt(13, 30, 0).unwrap_or_default();
+    let before = |until: NaiveTime, day: NaiveDate, minute: u32| {
         let time = NaiveTime::from_num_seconds_from_midnight_opt(minute * 60, 0)?;
-        (day < today || time <= now.time()).then(|| time.format("%H:%M").to_string())
+        (day < today || time <= until).then(|| time.format("%H:%M").to_string())
     };
+    let past = |day, minute| before(now.time(), day, minute);
+    let eaten = |day, minute| before(now.time().max(lunch), day, minute);
     let minute = |dice: &mut Dice, usual: u32, spread: f64| usual + (dice.roll() * spread) as u32;
 
     for ago in (0..90).rev() {
@@ -549,14 +553,14 @@ pub async fn fill(diary: &dyn Diary) -> anyhow::Result<()> {
             ];
             for (meal, dishes, usual, spread) in meals {
                 let dish = dice.pick(dishes);
-                if let Some(time) = past(day, minute(&mut dice, usual, spread)) {
+                if let Some(time) = eaten(day, minute(&mut dice, usual, spread)) {
                     let args = json!({ "foods": [food(dish, share)], "meal": meal, "date": date, "time": time, "source": dice.pick(&["snapFood", "textInput", "snapFood"]) });
                     check(&diary.act("log_foods", args).await)?;
                 }
             }
             for usual in [630, 980] {
                 let (dish, wanted) = (dice.pick(&SNACKS), dice.roll() > 0.35);
-                if let Some(time) = past(day, minute(&mut dice, usual, 40.0)).filter(|_| wanted) {
+                if let Some(time) = eaten(day, minute(&mut dice, usual, 40.0)).filter(|_| wanted) {
                     let args = json!({ "foods": [food(dish, 1.0)], "meal": "snack", "date": date, "time": time, "source": "manual" });
                     check(&diary.act("log_foods", args).await)?;
                 }

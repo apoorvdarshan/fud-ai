@@ -52,14 +52,31 @@ pub struct FoodRequest {
 #[serde(tag = "type", rename_all = "lowercase")]
 pub enum AiEvent {
     /// Such as "Looking at your photo".
-    Progress { text: String },
-    Text { delta: String },
+    Progress {
+        text: String,
+    },
+    Text {
+        delta: String,
+    },
     /// The AI looks something up in the diary.
-    Tool { name: String, label: String },
+    Tool {
+        name: String,
+        label: String,
+    },
     /// A change the person has to confirm: run `call(name, args)` when they do.
-    Proposal { id: String, name: String, args: Value, summary: String },
-    Done { result: Value },
-    Error { code: String, message: String },
+    Proposal {
+        id: String,
+        name: String,
+        args: Value,
+        summary: String,
+    },
+    Done {
+        result: Value,
+    },
+    Error {
+        code: String,
+        message: String,
+    },
 }
 
 pub type Events = mpsc::Sender<AiEvent>;
@@ -93,12 +110,22 @@ pub fn fail(error: &str, message: impl Into<String>) -> Value {
 
 /// Where Fud AI keeps its files on this computer. The same folder as the npm program's.
 pub fn config_folder() -> PathBuf {
-    let set = |name: &str| std::env::var_os(name).filter(|value| !value.is_empty()).map(PathBuf::from);
+    let set = |name: &str| {
+        std::env::var_os(name)
+            .filter(|value| !value.is_empty())
+            .map(PathBuf::from)
+    };
     if let Some(folder) = set("FUD_AI_HOME") {
         return folder;
     }
-    let base = if cfg!(windows) { set("APPDATA") } else { set("XDG_CONFIG_HOME") };
-    let home = set("HOME").or_else(|| set("USERPROFILE")).unwrap_or_default();
+    let base = if cfg!(windows) {
+        set("APPDATA")
+    } else {
+        set("XDG_CONFIG_HOME")
+    };
+    let home = set("HOME")
+        .or_else(|| set("USERPROFILE"))
+        .unwrap_or_default();
     base.unwrap_or_else(|| home.join(".config")).join("fud-ai")
 }
 

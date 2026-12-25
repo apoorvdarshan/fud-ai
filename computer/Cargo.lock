@@ -1345,7 +1345,6 @@ dependencies = [
 name = "fud-types"
 version = "2.0.0"
 dependencies = [
- "anyhow",
  "async-trait",
  "serde",
  "serde_json",

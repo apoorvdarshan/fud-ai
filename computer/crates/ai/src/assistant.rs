@@ -8,7 +8,10 @@ use std::{
 
 use async_trait::async_trait;
 use fud_types::{AiEvent, Assistant, Diary, Events, FoodRequest, fail, ok, t};
-use futures::future::join_all;
+use futures::{
+    FutureExt,
+    future::{BoxFuture, Shared, join_all},
+};
 use reqwest::{Client, Url};
 use serde_json::{Map, Value, json};
 use tokio::sync::mpsc;
@@ -38,21 +41,30 @@ pub struct Options {
     pub addresses: HashMap<String, String>,
     /// Whether signing in may open the browser.
     pub browser: bool,
+    /// How long `providers` waits for programs and servers before it says they are still being checked.
+    pub soon: Duration,
 }
+
+/// What was found, and when. Shared with the looks that go on in the background.
+type Kept<K, T> = Arc<Mutex<HashMap<K, (Instant, T)>>>;
 
 pub struct Ai {
     config: Store,
     secrets: Secrets,
     client: Client,
     options: Options,
-    models: Mutex<HashMap<String, (Instant, Vec<Value>)>>,
-    states: Mutex<HashMap<&'static str, (Instant, State)>>,
+    models: Kept<String, Vec<Value>>,
+    states: Kept<&'static str, State>,
+    /// Looks at programs and servers that haven't finished yet.
+    running: Mutex<HashMap<String, Shared<BoxFuture<'static, ()>>>>,
     sign_in: Mutex<Option<Arc<SignIn>>>,
 }
 
 const MODELS_LAST: Duration = Duration::from_secs(600);
 const LOCAL_MODELS_LAST: Duration = Duration::from_secs(10);
-const STATES_LAST: Duration = Duration::from_secs(60);
+const STATES_LAST: Duration = Duration::from_secs(300);
+/// After signing in or starting a server, the next look has to see it.
+const NOTHING_LASTS: Duration = Duration::from_secs(4);
 /// What the services with the smallest limit take.
 const LARGEST_RECORDING: usize = 25 * 1024 * 1024;
 
@@ -111,8 +123,9 @@ impl Ai {
             secrets: Secrets::new(folder, options.keychain),
             client: http::client(),
             options,
-            models: Mutex::default(),
-            states: Mutex::default(),
+            models: Arc::default(),
+            states: Arc::default(),
+            running: Mutex::default(),
             sign_in: Mutex::default(),
         }
     }
@@ -242,7 +255,7 @@ impl Ai {
         };
         if let Some((_, models)) = lock(&self.models)
             .get(provider.id)
-            .filter(|(at, _)| at.elapsed() < last)
+            .filter(|(at, models)| at.elapsed() < last && !models.is_empty())
         {
             return Ok(models.clone());
         }
@@ -257,16 +270,97 @@ impl Ai {
         Ok(models)
     }
 
-    async fn state(&self, program: &'static Program, file: &Path) -> State {
-        if let Some((_, state)) = lock(&self.states)
-            .get(program.id)
-            .filter(|(at, _)| at.elapsed() < STATES_LAST)
-        {
-            return state.clone();
+    /// Waits a moment for a look, which goes on in the background when it takes longer.
+    async fn soon(&self, key: String, look: impl FnOnce() -> BoxFuture<'static, ()>) -> bool {
+        let look = {
+            let mut running = lock(&self.running);
+            running.retain(|_, look| look.peek().is_none());
+            running
+                .entry(key)
+                .or_insert_with(|| {
+                    let look = look().shared();
+                    tokio::spawn(look.clone());
+                    look
+                })
+                .clone()
+        };
+        tokio::time::timeout(self.options.soon, look).await.is_ok()
+    }
+
+    /// `None` while it is still being checked.
+    async fn state(&self, program: &'static Program, file: &Path) -> Option<State> {
+        let kept = || {
+            lock(&self.states)
+                .get(program.id)
+                .filter(|(at, state)| {
+                    let is_settled = state.version.is_some() && state.signed_in != Some(false);
+                    at.elapsed()
+                        < if is_settled {
+                            STATES_LAST
+                        } else {
+                            NOTHING_LASTS
+                        }
+                })
+                .map(|(_, state)| state.clone())
+        };
+        if let Some(state) = kept() {
+            return Some(state);
         }
-        let state = programs::state(&self.options.places, program, file).await;
-        lock(&self.states).insert(program.id, (Instant::now(), state.clone()));
-        state
+        let look = || {
+            let (states, places, file) = (
+                self.states.clone(),
+                self.options.places.clone(),
+                file.to_owned(),
+            );
+            async move {
+                let state = programs::state(&places, program, &file).await;
+                lock(&states).insert(program.id, (Instant::now(), state));
+            }
+            .boxed()
+        };
+        if self.soon(format!("state {}", program.id), look).await {
+            kept()
+        } else {
+            None
+        }
+    }
+
+    /// Models for the list, none when they can't be had. `None` while they are still loading.
+    async fn models_soon(
+        &self,
+        id: &'static str,
+        last: Duration,
+        load: impl FnOnce() -> BoxFuture<'static, Vec<Value>>,
+    ) -> Option<Vec<Value>> {
+        let kept = || {
+            lock(&self.models)
+                .get(id)
+                .filter(|(at, models)| {
+                    at.elapsed()
+                        < if models.is_empty() {
+                            NOTHING_LASTS
+                        } else {
+                            last
+                        }
+                })
+                .map(|(_, models)| models.clone())
+        };
+        if let Some(models) = kept() {
+            return Some(models);
+        }
+        let look = || {
+            let (all, load) = (self.models.clone(), load());
+            async move {
+                let models = load.await;
+                lock(&all).insert(id.into(), (Instant::now(), models));
+            }
+            .boxed()
+        };
+        if self.soon(format!("models {id}"), look).await {
+            kept()
+        } else {
+            None
+        }
     }
 
     async fn describe_provider(&self, provider: &'static Provider, config: &Config) -> Value {
@@ -284,12 +378,30 @@ impl Ai {
             provider.presets()
         };
         let mut running = false;
+        let mut loading = false;
         let look = match provider.kind {
             Sort::Key => connected && provider.format != Format::Speech,
             Sort::Local => true,
             Sort::Custom => connected,
         };
-        if look && let Ok(live) = self.live_models(provider, account).await {
+        if look {
+            let target = Target {
+                provider,
+                model: String::new(),
+                base_url: self.address(provider, account),
+                key: self.key(provider, account).await,
+            };
+            let client = self.client.clone();
+            let load =
+                || async move { fetch_models(&client, &target).await.unwrap_or_default() }.boxed();
+            let last = if provider.kind == Sort::Key {
+                MODELS_LAST
+            } else {
+                LOCAL_MODELS_LAST
+            };
+            let live = self.models_soon(provider.id, last, load).await;
+            loading = live.is_none();
+            let live = live.unwrap_or_default();
             running = !live.is_empty();
             for model in live {
                 match models.iter_mut().find(|known| known["id"] == model["id"]) {
@@ -301,7 +413,9 @@ impl Ai {
         if provider.kind == Sort::Local {
             connected = running;
         }
+        let checking = loading && provider.kind == Sort::Local;
         let status = match (provider.kind, connected, env) {
+            _ if checking => t!("Checking"),
             (Sort::Local, true, _) => t!("Running on this computer"),
             (Sort::Local, false, _) => t!("Not running"),
             (_, true, _) if account.is_some_and(|account| account.key == KeyPlace::Env) => {
@@ -324,6 +438,7 @@ impl Ai {
             "models": models, "defaultModel": default_model, "model": model,
             "ready": connected, "status": status, "installHint": if provider.kind == Sort::Local { some(provider.key_url) } else { Value::Null },
             "note": some(provider.note), "env": env, "baseUrl": if provider.needs_key() { Value::Null } else { some(&self.address(provider, account)) },
+            "checking": checking, "loadingModels": loading,
             // Without a key to copy.
             "signIn": if provider.id == "openrouter" { json!("browser") } else { Value::Null },
             "speech": speech::SERVICES.iter().any(|(id, _)| *id == provider.id), "chat": provider.format != Format::Speech,
@@ -332,23 +447,31 @@ impl Ai {
 
     async fn describe_program(&self, program: &'static Program, config: &Config) -> Value {
         let file = program.file(&self.options.places);
-        let state = match &file {
-            Some(file) => self.state(program, file).await,
-            None => State::default(),
+        let found = match &file {
+            Some(file) if program.id == "opencode" => {
+                // Starts both at once.
+                let (state, models) =
+                    tokio::join!(self.state(program, file), self.opencode_models(file));
+                (state, Some(models))
+            }
+            Some(file) => (self.state(program, file).await, None),
+            None => (Some(State::default()), None),
         };
+        let checking = found.0.is_none();
+        let state = found.0.unwrap_or_default();
         let mut models: Vec<Value> = program
             .models
             .iter()
             .map(|(id, name)| json!({ "id": id, "name": name, "vision": program.vision }))
             .collect();
-        if let Some(file) = file.as_ref().filter(|_| program.id == "opencode") {
-            models.extend(self.opencode_models(file).await);
-        }
+        let loading = matches!(found.1, Some(None));
+        models.extend(found.1.flatten().unwrap_or_default());
         let connected = config.accounts.contains_key(program.id);
         let installed = file.is_some();
         let billed = program.billed_key(&self.options.places);
         let status = match (installed, state.signed_in, connected) {
             (false, ..) => t!("Not installed"),
+            _ if checking => t!("Checking"),
             (true, _, true) if billed.is_some() => {
                 t!("Connected, bills {}", billed.unwrap_or_default())
             }
@@ -363,20 +486,15 @@ impl Ai {
             "models": models, "defaultModel": program.models[0].0, "model": config.accounts.get(program.id).map(|account| &account.model),
             "ready": installed && (state.signed_in != Some(false) || billed.is_some()), "status": status, "installHint": program.install,
             "note": program.note(&self.options.places), "billsKey": billed,
+            "checking": checking, "loadingModels": loading,
             "installed": installed, "signedIn": state.signed_in, "version": state.version, "signIn": program.sign_in, "speech": false, "chat": true,
         })
     }
 
-    async fn opencode_models(&self, file: &Path) -> Vec<Value> {
-        if let Some((_, models)) = lock(&self.models)
-            .get("opencode")
-            .filter(|(at, _)| at.elapsed() < MODELS_LAST)
-        {
-            return models.clone();
-        }
-        let models = programs::opencode_models(&self.options.places, file).await;
-        lock(&self.models).insert("opencode".into(), (Instant::now(), models.clone()));
-        models
+    async fn opencode_models(&self, file: &Path) -> Option<Vec<Value>> {
+        let (places, file) = (self.options.places.clone(), file.to_owned());
+        let load = || async move { programs::opencode_models(&places, &file).await }.boxed();
+        self.models_soon("opencode", MODELS_LAST, load).await
     }
 
     /// The chosen AI and then its backups, or why none can be asked.

@@ -38,6 +38,7 @@ pub fn open(folder: &Path) -> anyhow::Result<Arc<dyn Assistant>> {
         keychain: !own_home,
         addresses: HashMap::new(),
         browser: true,
+        soon: std::time::Duration::from_millis(400),
     };
     Ok(Arc::new(assistant::Ai::new(folder, options)))
 }

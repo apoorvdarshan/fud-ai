@@ -22,7 +22,9 @@ Barcodes add `bad_barcode`, `not_found`, `no_nutrition` and `unavailable`; speec
 ## `providers()`
 
 Programs come first, then services, local servers and `custom`. It asks local servers, installed
-programs and connected services, so it can take a few seconds the first time.
+programs and connected services, all at once, and answers after 0.4 seconds at most. What is still being
+looked at says so, and goes on in the background: ask again until nothing has `checking` or `loadingModels`.
+A finished look at a program is kept for 5 minutes, one that found it signed out for 4 seconds.
 
 ```json
 {
@@ -62,6 +64,8 @@ programs and connected services, so it can take a few seconds the first time.
 | --- | --- |
 | `kind` | `program`, `key`, `local` or `custom` |
 | `ready` | A key is saved, a local server is running with a model, or a program is installed and not known to be signed out. It doesn't mean it is the chosen one; that is in `status()`. |
+| `checking` | Programs and local servers: not known yet whether it is signed in or running. `status` is "Checking". An installed program is `ready` meanwhile. |
+| `loadingModels` | `models` isn't complete yet |
 | `model` | The model saved for it, or `null` |
 | `models[].vision` | `null` when nobody knows. The list is empty for a local server that isn't running. |
 | `installHint` | A web page, for programs and local servers |

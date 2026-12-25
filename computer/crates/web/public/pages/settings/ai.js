@@ -1,6 +1,6 @@
 // AI: the programs already on this computer, free services, keys, local models, backups and speech.
 import { html, useEffect, useRef, useState, api, attempt, listOf, on, useAppState, t } from "/lib.js";
-import { Button, Card, Empty, Field, Icon, IconButton, IconTile, List, Menu, Notice, Row, Select, Sheet, Skeleton, Tag, Toggle, confirm, toast } from "/ui.js";
+import { Button, Card, Empty, Field, Icon, IconButton, IconTile, List, Menu, Notice, Row, Select, Sheet, Skeleton, Spinner, Tag, Toggle, confirm, toast } from "/ui.js";
 import { Code, Title } from "/pages/settings/bits.js";
 
 /** Whisper needs no connecting: it works when it is on this computer. */
@@ -13,14 +13,21 @@ const nameOfModel = (provider, id) => provider?.models?.find((one) => one.id ===
 
 function useAI() {
   const [found, setFound] = useState({ providers: null, status: null, error: null });
-  const load = async () => {
+  const latest = useRef(0), timer = useRef(0);
+  // Programs and servers still being checked are asked about again until they answered.
+  const load = async (tries = 0) => {
+    const mine = ++latest.current;
+    clearTimeout(timer.current);
     try {
       const [providers, status] = await Promise.all([api.ai("providers"), api.ai("status")]);
-      setFound({ providers: listOf(providers, "providers"), status, error: null });
-    } catch (error) { setFound((now) => ({ ...now, error })); }
+      if (mine !== latest.current) return;
+      const list = listOf(providers, "providers");
+      setFound({ providers: list, status, error: null });
+      if (tries < 60 && list.some((one) => one.checking || one.loadingModels)) timer.current = setTimeout(() => load(tries + 1), 300);
+    } catch (error) { if (mine === latest.current) setFound((now) => ({ ...now, error })); }
   };
-  useEffect(() => { load(); return on("ai-changed", load); }, []);
-  return { ...found, load };
+  useEffect(() => { load(); const off = on("ai-changed", () => load()); return () => { off(); latest.current++; clearTimeout(timer.current); }; }, []);
+  return { ...found, load: () => load() };
 }
 
 /** A model from the list, or one the person types. */
@@ -153,7 +160,7 @@ export function AISection() {
     // A program that was never used here shows what it costs first.
     const fresh = one.kind === "program" && one.ready && !one.model;
     const setup = () => setSheet({ kind: (one.kind === "program" && !one.ready) || (one.kind === "local" && !one.ready) ? "install" : "connect", one });
-    const end = onlySpeech(one) && one.ready ? html`<${Tag} icon="check">${t("Connected")}<//>` : inUse ? html`<${Tag} icon="check">${t("In use")}<//>` : one.ready ? html`<${Button} small kind="soft" onClick=${() => (fresh ? setup() : use(one))}>${t("Use")}<//>` : html`<${Button} small kind="soft" onClick=${setup}>${one.kind === "program" || one.kind === "local" ? t("Set up") : t("Connect")}<//>`;
+    const end = one.checking ? html`<span role="status" aria-label=${t("Checking")}><${Spinner} /></span>` : onlySpeech(one) && one.ready ? html`<${Tag} icon="check">${t("Connected")}<//>` : inUse ? html`<${Tag} icon="check">${t("In use")}<//>` : one.ready ? html`<${Button} small kind="soft" onClick=${() => (fresh ? setup() : use(one))}>${t("Use")}<//>` : html`<${Button} small kind="soft" onClick=${setup}>${one.kind === "program" || one.kind === "local" ? t("Set up") : t("Connect")}<//>`;
     const more = one.ready && !fresh ? html`<${Menu} label=${t("More for {name}", { name: one.name })} items=${[one.kind !== "program" && { label: one.needsKey ? t("Replace the key") : t("Change"), icon: "key", onClick: () => setSheet({ kind: "connect", one }) }, { label: t("Disconnect"), icon: "trash", danger: true, onClick: () => forget(one) }].filter(Boolean)} />` : null;
     return html`<${Row} key=${one.id} icon=${{ program: "computer", local: "database", custom: "link" }[one.kind] || "key"} color=${one.ready ? "food" : "muted"} title=${one.name} subtitle=${html`${(one.kind !== "key" || one.ready || one.env) && html`<span class="st-state">${one.status}</span>`}${!inUse && one.note && html`<span class="st-note">${one.note}</span>`}`} trailing=${html`<span class="line">${end}${more}</span>`} />`;
   };
@@ -186,6 +193,6 @@ export function AISection() {
     <${List} label=${t("Speech")}><${Row} icon="mic" title=${t("Turn speech into text with")} trailing=${html`<${Select} label=${t("Speech")} value=${speech} options=${[{ value: "", label: t("The best one connected") }, ...speakers.filter((one) => one.ready).map((one) => ({ value: one.id, label: one.name })), { value: WHISPER, label: t("Whisper on this computer") }]} onChange=${async (id) => { if (await attempt(() => api.ai("use", { speech: id ? { provider: id } : null }), { done: t("Saved") })) load(); }} />`} />
       ${providers.filter(onlySpeech).map(line)}<//>
     ${!status.speech && html`<p class="muted small st-says">${t("Connect Groq or Google Gemini for free, and the microphone works.")}</p>`}
-    ${sheet?.kind === "connect" && html`<${ConnectSheet} provider=${sheet.one} onClose=${() => setSheet(null)} onDone=${done} />`}
+    ${sheet?.kind === "connect" && html`<${ConnectSheet} provider=${providers.find((one) => one.id === sheet.one.id) || sheet.one} onClose=${() => setSheet(null)} onDone=${done} />`}
     ${sheet?.kind === "install" && html`<${InstallSheet} provider=${sheet.one} onClose=${() => setSheet(null)} onDone=${load} />`}`;
 }

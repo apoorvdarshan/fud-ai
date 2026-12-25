@@ -18,6 +18,8 @@
 .ch-outcome { display: flex; align-items: center; gap: 7px; color: var(--muted); font-weight: 700; } .ch-outcome.done .icon { color: var(--food); }
 .ch-dock { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 12px; margin-top: auto; z-index: 3; }
 .ch-prompts { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; } .ch-prompts .chip { flex: none; font-size: 14px; min-height: 36px; }
+@media (min-width: 700px) { .ch-prompts { flex-wrap: wrap; } }
+@media (max-width: 699px) { .ch-prompts { padding-right: 44px; -webkit-mask-image: linear-gradient(to left, transparent, #000 44px); mask-image: linear-gradient(to left, transparent, #000 44px); } }
 .ch-box { display: flex; align-items: flex-end; gap: 6px; background: var(--card); border-radius: 28px; padding: 8px; } .ch-box:focus-within { box-shadow: inset 0 0 0 2px var(--accent-text); }
 .ch-box textarea { flex: 1; min-width: 0; background: none; border: 0; outline: 0; resize: none; padding: 9px 10px; line-height: 1.4; font-weight: 500; } .ch-box textarea::placeholder { color: var(--faint); opacity: 1; }
 .ch-adding { display: flex; gap: 10px; padding-bottom: 10px; } .ch-adding span { position: relative; } .ch-adding img { width: 68px; height: 68px; object-fit: cover; border-radius: 14px; display: block; } .ch-adding .icon-btn { position: absolute; top: -7px; right: -7px; width: 26px; height: 26px; background: var(--card-2); color: var(--text); }

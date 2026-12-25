@@ -131,6 +131,7 @@ struct Setup {
     folder: tempfile::TempDir,
     env: HashMap<String, String>,
     addresses: HashMap<String, String>,
+    soon: std::time::Duration,
 }
 
 impl Setup {
@@ -144,6 +145,7 @@ impl Setup {
             folder: tempfile::tempdir().unwrap(),
             env: HashMap::from([("LANG".into(), "en_US.UTF-8".into())]),
             addresses,
+            soon: std::time::Duration::from_secs(60),
         }
     }
 
@@ -193,6 +195,7 @@ impl Setup {
                 keychain: false,
                 addresses: self.addresses.clone(),
                 browser: false,
+                soon: self.soon,
             },
         )
     }
@@ -1031,6 +1034,53 @@ echo "{\"type\":\"result\",\"is_error\":false,\"result\":\"$TEXT\"}"
     }
 
     #[tokio::test]
+    async fn slow_programs_dont_hold_up_the_list() {
+        let opencode = r#"[ "$1" = "--version" ] && echo "1.0.0" && exit 0
+echo x >> "$DIR/asked"
+while [ ! -f "$DIR/go" ]; do sleep 0.02; done
+echo "a/model""#;
+        let codex = r#"while [ ! -f "$DIR/go" ]; do sleep 0.02; done
+echo "codex-cli 1.0.0""#;
+        let mut setup = Setup::new()
+            .program("opencode", opencode)
+            .program("codex", codex);
+        setup.soon = std::time::Duration::from_millis(100);
+        let ai = setup.open();
+        let about = |list: &Value, id: &str| {
+            let all = list["providers"].as_array().unwrap();
+            all.iter().find(|one| one["id"] == id).unwrap().clone()
+        };
+        let first = ai.providers().await;
+        let codex = about(&first, "codex");
+        assert_eq!(
+            (&codex["checking"], &codex["status"], &codex["ready"]),
+            (&json!(true), &json!("Checking"), &json!(true))
+        );
+        assert_eq!(about(&first, "opencode")["loadingModels"], true);
+        assert_eq!(about(&first, "groq")["checking"], false);
+
+        ai.providers().await;
+        std::fs::write(setup.folder.path().join("go"), "").unwrap();
+        let mut last = Value::Null;
+        for _ in 0..100 {
+            last = ai.providers().await;
+            let all = last["providers"].as_array().unwrap();
+            if !all
+                .iter()
+                .any(|one| one["checking"] == true || one["loadingModels"] == true)
+            {
+                break;
+            }
+        }
+        assert_eq!(about(&last, "codex")["version"], "1.0.0");
+        let models = about(&last, "opencode")["models"].to_string();
+        assert!(models.contains("a/model"), "{models}");
+        // Asking again joined the look that was going on.
+        let asked = std::fs::read_to_string(setup.folder.path().join("asked")).unwrap();
+        assert_eq!(asked.lines().count(), 1);
+    }
+
+    #[tokio::test]
     async fn problems_of_programs() {
         let limit = r#"[ "$1" = "--version" ] && echo "codex-cli 0.180.0" && exit 0
             [ "$1" = "login" ] && echo "Logged in using ChatGPT" && exit 0
@@ -1127,6 +1177,7 @@ async fn real_program() {
             keychain: false,
             addresses: HashMap::new(),
             browser: false,
+            soon: std::time::Duration::from_secs(60),
         },
     );
     let account = json!({ "selected": { "provider": provider, "model": model }, "accounts": { &provider: { "key": "none", "model": model } } });

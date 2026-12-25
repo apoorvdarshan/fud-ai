@@ -71,15 +71,28 @@ const explain = (error) => {
 const link = new PhoneLink();
 let isServing = false;
 const cache = join(configFolder(), "tools.json");
+const titled = (name) => name[0].toUpperCase() + name.slice(1).replaceAll("_", " ");
 const bundled = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8")).tools.map(asMCP);
 let phoneTools = readCache() ?? bundled;
 
 function asMCP({ name, kind, description, parameters }) {
   return {
     name, description, inputSchema: parameters,
-    annotations: { title: name[0].toUpperCase() + name.slice(1).replaceAll("_", " "), readOnlyHint: kind === "read", destructiveHint: kind === "delete", openWorldHint: false },
+    annotations: { title: titled(name), readOnlyHint: kind === "read", destructiveHint: kind === "delete", openWorldHint: false },
   };
 }
+
+// The apps send no titles, and mark a change that replaces a saved value as harmless. An action this
+// program knows keeps its own description, so the phone can't reword it.
+const REPLACES = ["update_food_entry", "update_setting", "update_profile"];
+const shown = (tool) => ({
+  ...tool,
+  description: bundled.find(({ name }) => name === tool.name)?.description ?? tool.description,
+  annotations: {
+    readOnlyHint: false, destructiveHint: true, openWorldHint: false, ...tool.annotations, title: titled(tool.name),
+    ...(REPLACES.includes(tool.name) && { destructiveHint: true }),
+  },
+});
 
 function readCache() {
   try {
@@ -180,7 +193,7 @@ async function answer({ method, params }) {
         instructions: INSTRUCTIONS,
       };
     case "ping": return {};
-    case "tools/list": return { tools: [...OWN_TOOLS, ...phoneTools] };
+    case "tools/list": return { tools: [...OWN_TOOLS, ...phoneTools.map(shown)] };
     case "tools/call": return callTool(String(params?.name), params?.arguments ?? {});
     default: return null;
   }

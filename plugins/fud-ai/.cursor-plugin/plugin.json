@@ -1,0 +1,11 @@
+{
+  "name": "fud-ai",
+  "version": "1.3.1",
+  "description": "Log food, water, weight and workouts, read your diary and change goals in Fud AI on your phone, over your own Wi-Fi or Tailscale.",
+  "author": { "name": "Apoorv Darshan" },
+  "homepage": "https://www.fud-ai.app/guides/connect-computer",
+  "repository": "https://github.com/apoorvdarshan/fud-ai",
+  "license": "MIT",
+  "keywords": ["calories", "nutrition", "food", "health"],
+  "logo": ".claude-plugin/icon.png"
+}

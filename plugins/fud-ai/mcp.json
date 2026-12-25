@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "fud-ai": { "command": "node", "args": ["${CURSOR_PLUGIN_ROOT}/server/fud-ai.mjs"] }
+  }
+}

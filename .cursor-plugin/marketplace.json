@@ -1,0 +1,12 @@
+{
+  "name": "fud-ai",
+  "owner": { "name": "Apoorv Darshan" },
+  "metadata": { "description": "Let the AI on your computer use the Fud AI calorie tracker on your phone." },
+  "plugins": [
+    {
+      "name": "fud-ai",
+      "source": "plugins/fud-ai",
+      "description": "Log food, water, weight and workouts, read your diary and change goals in Fud AI on your phone, over your own Wi-Fi or Tailscale."
+    }
+  ]
+}

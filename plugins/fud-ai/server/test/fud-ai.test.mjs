@@ -80,6 +80,8 @@ test("an AI app connects a phone, uses it, and keeps the approval", async (t) =>
   assert.match((await call("finish_connecting")).text, /Connected to Fud AI on Test phone/);
   assert.deepEqual(notes, ["notifications/tools/list_changed"]);
   assert.deepEqual((await ask("tools/list")).result.tools.slice(4).map((tool) => tool.name), ["log_water"]);
+  const [listed] = (await ask("tools/list")).result.tools.slice(4);
+  assert.equal(listed.annotations.title, "Log water", "the phone's list has readable names too");
 
   assert.deepEqual(JSON.parse((await call("log_water", { amount: 500, unit: "ml" })).text), { ok: true, day_total_ml: 500 });
   const { key, ...sent } = calls[0];

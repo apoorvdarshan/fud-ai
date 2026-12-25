@@ -1,7 +1,7 @@
 {
   "name": "fud-ai",
   "mcpName": "io.github.apoorvdarshan/fud-ai",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Lets the AI on your computer use the Fud AI calorie tracker on your phone, over your own Wi-Fi or Tailscale.",
   "type": "module",
   "bin": { "fud-ai": "fud-ai.mjs" },

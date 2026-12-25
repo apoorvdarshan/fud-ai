@@ -1,0 +1,34 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/apoorvdarshan/fud-ai"
+homepage = "https://www.fud-ai.app"
+
+[workspace.dependencies]
+fud-types = { path = "crates/types" }
+fud-core = { path = "crates/core" }
+fud-assistant = { path = "crates/ai" }
+fud-link = { path = "crates/link" }
+fud-web = { path = "crates/web" }
+fud-tui = { path = "crates/tui" }
+anyhow = "1"
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

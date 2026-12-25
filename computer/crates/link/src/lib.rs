@@ -1,0 +1,1 @@
+//! See CONTRACT.md.

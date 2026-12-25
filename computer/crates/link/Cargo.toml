@@ -1,0 +1,17 @@
+[package]
+name = "fud-link"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Connects Fud AI on the computer to the phone, and the MCP server"
+
+[dependencies]
+fud-types.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+fud-core.workspace = true

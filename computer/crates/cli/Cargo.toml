@@ -1,0 +1,21 @@
+[package]
+name = "fud-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Calorie tracker for your browser and terminal, with your own AI"
+
+[dependencies]
+fud-types.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+fud-core.workspace = true
+fud-assistant.workspace = true
+fud-link.workspace = true
+fud-web.workspace = true
+fud-tui.workspace = true

@@ -25,6 +25,10 @@ defaults:
   run:
     shell: bash
 
+env:
+  # One version, so a newer Rust with new checks never stops a release.
+  RUST: "1.101.0"
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -85,14 +89,18 @@ jobs:
         with:
           workspaces: computer
 
-      - name: Test the program
+      - name: Check the code
         working-directory: computer
         run: |
-          rustup toolchain install stable --profile minimal --component clippy,rustfmt
-          rustup default stable
+          rustup toolchain install "$RUST" --profile minimal --component clippy,rustfmt
+          rustup default "$RUST"
           cargo fmt --all --check
           cargo clippy --locked --workspace --all-targets -- -D warnings
-          cargo test --locked --workspace
+
+      - name: Test the program
+        if: ${{ !cancelled() }}
+        working-directory: computer
+        run: cargo test --locked --workspace --no-fail-fast
 
   build:
     needs: check
@@ -131,8 +139,8 @@ jobs:
           CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
           CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
         run: |
-          rustup toolchain install stable --profile minimal --target "$TARGET"
-          rustup default stable
+          rustup toolchain install "$RUST" --profile minimal --target "$TARGET"
+          rustup default "$RUST"
           cargo build --locked --release --package fud-ai --target "$TARGET"
 
       - name: Start it once and pack it
@@ -272,8 +280,8 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
+          rustup toolchain install "$RUST" --profile minimal
+          rustup default "$RUST"
           python3 computer/release/release.py crates
           # The names in Cargo.toml were just changed, so the checkout isn't clean.
           cd computer

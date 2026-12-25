@@ -103,7 +103,7 @@ pub fn score_day(foods: &[Food]) -> Result<(f64, Parts), &'static str> {
     // Per 1,000 kcal, when at least 60% of the day's energy carries it.
     let density = |key: &str| {
         let (known, total) = sums(key);
-        (known / kcal >= 0.6).then(|| total / known * 1000.0)
+        (known / kcal >= 0.6).then_some(total / known * 1000.0)
     };
     let mut parts: Parts = [None; 8];
     parts[FIBER] = density("fiber").map(|fiber| (fiber / 14.0).clamp(0.0, 1.0));

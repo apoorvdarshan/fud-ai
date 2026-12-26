@@ -208,10 +208,15 @@ use `code` spans and `[label](href)` links, and a `{ list: [...] }` block
 renders a bulleted list. Give a new guide its publication date after the
 updated date on the record.
 
-Localized landing pages live in `web/pt-br/` and are served as
-`/pt-br/<page>`. Link each language version to the others, and to an English
-`x-default`, with `hreflang` alternates; the sitemap build fails when the
-versions don't list the same set.
+The free calorie counter page exists in other languages. Its text lives in
+`web/content/landings/<folder>.mjs`, one file per language, and the build
+renders `/<folder>/<slug>`; edit those files, not the generated HTML, and set
+`updated`. Check one language with `node scripts/build-landings.mjs de` (from
+`web/`). To add a language, list it in `web/content/landings.mjs` and
+`web/.gitignore`, add its text file, then add its `hreflang` link to
+`free-ai-calorie-tracker.html` and its name to the footer in `index.html`. The
+sitemap build fails when the versions don't list the same set. If a language
+needs letters the site's fonts lack, add them as a separate font file.
 
 ## Contact
 

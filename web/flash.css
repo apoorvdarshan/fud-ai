@@ -1,6 +1,9 @@
 /* The look every page shares: the app's paper, raspberry and ink. The homepage adds styles.css. */
 @font-face { font-family: "Paytone One"; src: url("/assets/fonts/paytone-one.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Onest"; src: url("/assets/fonts/onest.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+/* The letters Polish and Turkish add (ł, ş, ğ). Browsers only fetch these when a page uses one. */
+@font-face { font-family: "Paytone One"; src: url("/assets/fonts/paytone-one-ext.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Onest"; src: url("/assets/fonts/onest-ext.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
   color-scheme: light dark;
@@ -251,6 +254,9 @@ main, .download { overflow-x: clip; }
 .site-footer nav a { text-decoration: none; }
 .site-footer nav a:hover { text-decoration: underline; }
 .footer-heading { font-weight: 750; margin-bottom: .2rem; }
+.site-footer .footer-languages { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; grid-column: 1 / -1; font-size: .92rem; }
+.footer-languages .footer-heading { margin: 0; }
+.footer-languages + .footer-base { padding-top: 0; }
 .footer-base { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; grid-column: 1 / -1; padding-top: 1.4rem; color: var(--soft); font-size: .88rem; }
 
 /* Shared meals and sign-in returns: one card on a raspberry page. */

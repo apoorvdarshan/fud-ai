@@ -1,4 +1,5 @@
 import { access, readFile, readdir, writeFile } from "node:fs/promises";
+import { landings } from "../content/landings.mjs";
 
 const site = new URL("../", import.meta.url);
 const origin = "https://www.fud-ai.app";
@@ -6,8 +7,8 @@ const escapeXml = (text) => text.replace(/[&<>"']/g, (char) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]);
 
 // Folders whose pages are published under /<folder>/<page>: the generated guides
-// and localized landing pages.
-export const pageDirectories = ["guides", "pt-br"];
+// and the localized landing pages.
+export const pageDirectories = ["guides", ...landings.map(({ folder }) => folder)];
 
 const decodeAttribute = (value) => value.replace(/&(amp|quot|apos|lt|gt|#39);/g, (_, entity) =>
   ({ amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", "#39": "'" })[entity]);

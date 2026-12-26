@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.MoveToInbox
@@ -41,6 +42,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
+private const val DOWNLOAD_URL = "https://www.fud-ai.app/download"
 private const val GUIDE_URL = "https://www.fud-ai.app/guides/connect-computer"
 
 /** Settings → Connect to Computer. A new computer can ask to connect only while this is open. */
@@ -48,6 +50,7 @@ private const val GUIDE_URL = "https://www.fud-ai.app/guides/connect-computer"
 internal fun ComputerLinkSettings(link: ComputerLink) {
     val state by link.state.collectAsState()
     val context = LocalContext.current
+    fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
     val view = LocalView.current
     DisposableEffect(link) {
         link.isPageOpen = true
@@ -69,6 +72,11 @@ internal fun ComputerLinkSettings(link: ComputerLink) {
             Status(link, state)
         }
     }
+    SectionCard(footer = stringResource(R.string.computer_link_set_up_footer)) {
+        SettingRow(stringResource(R.string.computer_link_app), "", icon = Icons.Outlined.Download) { open(DOWNLOAD_URL) }
+        SettingsDivider()
+        SettingRow(stringResource(R.string.computer_link_ai_app), "", icon = Icons.Outlined.MenuBook) { open(GUIDE_URL) }
+    }
     if (state.enabled) {
         SectionCard(footer = stringResource(R.string.computer_link_tailscale_footer)) {
             ToggleRow(
@@ -85,11 +93,6 @@ internal fun ComputerLinkSettings(link: ComputerLink) {
                 stringResource(R.string.computer_link_later), state.savesForLater, icon = Icons.Outlined.MoveToInbox,
                 switchModifier = Modifier.testTag("settings.computerLink.later"), onChange = link::setSavesForLater
             )
-        }
-    }
-    SectionCard {
-        SettingRow(stringResource(R.string.computer_link_set_up), "", icon = Icons.Outlined.MenuBook) {
-            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, GUIDE_URL.toUri())) }
         }
     }
     if (state.computers.isEmpty()) return
@@ -138,6 +141,7 @@ private fun Status(link: ComputerLink, state: ComputerLink.State) = Column(
         address == null -> SettingsNotice(stringResource(R.string.computer_link_no_wifi))
         else -> {
             Text(stringResource(R.string.computer_link_ready), fontSize = 15.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurface)
+            Text(stringResource(R.string.computer_link_ready_ai), fontSize = 15.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurface)
             SelectionContainer {
                 Text(
                     stringResource(R.string.computer_link_address, state.typed(address)),

@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Settings → Connect to Computer. A new computer can ask to connect only while this is open.
 struct ComputerLinkSettingsView: View {
+    static let downloadURL = URL(string: "https://www.fud-ai.app/download")!
     static let guideURL = URL(string: "https://www.fud-ai.app/guides/connect-computer")!
 
     @State private var link = ComputerLink.shared
@@ -26,7 +27,15 @@ struct ComputerLinkSettingsView: View {
                 .accessibilityIdentifier("settings.computerLink.enabled")
                 if isEnabled { status }
             } footer: {
-                text("Lets the AI on your computer, such as Claude Code or Codex, use Fud AI on this phone. It can read your diary, log, edit and delete, and change goals and settings. Both must be on the same Wi-Fi, with Fud AI open on screen. Nothing goes through our servers, but what your AI reads is sent to that AI's company.")
+                text("Use this phone's diary on your computer: in the Fud AI app for Mac and Windows, or in an AI app such as Claude Code or Codex. They can read your diary, log, edit and delete, and change goals and settings. Your computer and this phone must be on the same Wi-Fi, with Fud AI open on this phone's screen. Nothing goes through our servers, but what an AI reads is sent to its company, unless it runs on your computer.")
+            }
+            .listRowBackground(AppColors.appCard)
+
+            Section {
+                website(text("Fud AI for Mac and Windows"), systemImage: "desktopcomputer.and.arrow.down", Self.downloadURL)
+                website(text("Connect an AI App"), systemImage: "book.fill", Self.guideURL)
+            } footer: {
+                text("Open fud-ai.app/download on your computer to get the app. The same page has the ways for Linux and the terminal.")
             }
             .listRowBackground(AppColors.appCard)
 
@@ -50,25 +59,10 @@ struct ComputerLinkSettingsView: View {
                     .tint(AppColors.calorie)
                     .accessibilityIdentifier("settings.computerLink.later")
                 } footer: {
-                    text("When your computer can't reach this phone, it keeps what you log and adds it once Fud AI is open again. The AI app has to be running on your computer then.")
+                    text("When your computer can't reach this phone, it keeps what you log and adds it once Fud AI is open here again. Fud AI or the AI app has to be open on your computer then.")
                 }
                 .listRowBackground(AppColors.appCard)
             }
-
-            Section {
-                Link(destination: Self.guideURL) {
-                    HStack {
-                        SettingsLabel(text("Set Up Your Computer"), systemImage: "book.fill")
-                            .foregroundStyle(Color.primary)
-                        Spacer()
-                        Image(systemName: "arrow.up.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
-                            .accessibilityHidden(true)
-                    }
-                }
-            }
-            .listRowBackground(AppColors.appCard)
 
             if !link.computers.isEmpty {
                 Section {
@@ -102,6 +96,20 @@ struct ComputerLinkSettingsView: View {
             if phase == .active { findAddresses() }
         }
         .onChange(of: usesTailscale) { findAddresses() }
+    }
+
+    private func website(_ title: Text, systemImage: String, _ url: URL) -> some View {
+        Link(destination: url) {
+            HStack {
+                SettingsLabel(title, systemImage: systemImage)
+                    .foregroundStyle(Color.primary)
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+        }
     }
 
     private func findAddresses() {
@@ -140,8 +148,10 @@ struct ComputerLinkSettingsView: View {
         case .ready:
             if let address = wifiAddress ?? (usesTailscale ? tailscaleAddress : nil) {
                 VStack(alignment: .leading, spacing: 6) {
-                    text("Keep this page open and tell the AI on your computer: “Connect to Fud AI on my phone.”")
-                    text("If it can't find this phone, give it this address: \(typed(address))")
+                    // The computer app is only in English, so its choices stay English in every language.
+                    text("Keep this page open. In the Fud AI app on your computer, choose “I use Fud AI on my phone”, or open Settings → Phone.")
+                    text("In an AI app, say: “Connect to Fud AI on my phone.”")
+                    text("If your computer can't find this phone, type this address there: \(typed(address))")
                         .foregroundStyle(.secondary)
                         .textSelection(.enabled)
                 }

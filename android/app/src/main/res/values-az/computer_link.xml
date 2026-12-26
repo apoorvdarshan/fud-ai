@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">Kompüterə qoşul</string>
-    <string name="computer_link_footer">Kompüterinizdəki süni intellektə, məsələn, Claude Code və ya Codex-ə bu telefonda Fud AI-dan istifadə etməyə imkan verir. O, gündəliyinizi oxuya, qeyd əlavə edə, düzəldə və silə, məqsəd və parametrləri dəyişə bilər. Hər ikisi eyni Wi-Fi şəbəkəsində olmalı, Fud AI ekranda açıq qalmalıdır. Heç nə serverlərimizdən keçmir, amma süni intellektin oxuduqları onun şirkətinə göndərilir.</string>
-    <string name="computer_link_set_up">Kompüterinizi quraşdırın</string>
+    <string name="computer_link_footer">Bu telefondakı gündəliyinizdən kompüterinizdə istifadə edin: Mac və Windows üçün Fud AI tətbiqində və ya Claude Code, Codex kimi süni intellekt tətbiqində. Onlar gündəliyinizi oxuya, qeyd əlavə edə, düzəldə və silə, məqsəd və parametrləri dəyişə bilər. Kompüteriniz və bu telefon eyni Wi-Fi şəbəkəsində olmalı, Fud AI bu telefonun ekranında açıq qalmalıdır. Heç nə serverlərimizdən keçmir, amma süni intellektin oxuduqları onun şirkətinə göndərilir. Süni intellekt kompüterinizin özündə işləyirsə, göndərilmir.</string>
+    <string name="computer_link_app">Mac və Windows üçün Fud AI</string>
+    <string name="computer_link_ai_app">Süni intellekt tətbiqini qoşun</string>
+    <string name="computer_link_set_up_footer">Tətbiqi yükləmək üçün kompüterinizdə fud-ai.app/download səhifəsini açın. Linux və terminal üçün yollar da həmin səhifədədir.</string>
     <string name="computer_link_computers">Qoşulmuş kompüterlər</string>
     <string name="computer_link_asks_first">Silmə və parametrlərdən əvvəl soruş</string>
     <string name="computer_link_asks_first_footer">Kompüter nəyisə silməzdən və ya məqsədlərinizi, profilinizi, yaxud parametrlərinizi dəyişməzdən əvvəl Fud AI bu telefonda soruşur.</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">Bu telefonun Tailscale ünvanı: %1$s</string>
     <string name="computer_link_tailscale_off">Bu telefonda Tailscale-i açın.</string>
     <string name="computer_link_later">Sonra əlavə etmək üçün saxla</string>
-    <string name="computer_link_later_footer">Kompüteriniz bu telefona çata bilməyəndə qeyd etdiklərinizi saxlayır və Fud AI yenidən açılanda əlavə edir. Həmin vaxt süni intellekt tətbiqi kompüterinizdə işləməlidir.</string>
-    <string name="computer_link_ready">Bu səhifəni açıq saxlayın və kompüterinizdəki süni intellektə deyin: “Telefonumdakı Fud AI-a qoşul.”</string>
-    <string name="computer_link_address">Bu telefonu tapa bilməsə, ona bu ünvanı verin: %1$s</string>
+    <string name="computer_link_later_footer">Kompüteriniz bu telefona çata bilməyəndə qeyd etdiklərinizi saxlayır və Fud AI burada yenidən açılanda əlavə edir. Həmin vaxt kompüterinizdə Fud AI və ya süni intellekt tətbiqi açıq olmalıdır.</string>
+    <string name="computer_link_ready">Bu səhifəni açıq saxlayın. Kompüterinizdəki Fud AI tətbiqində “I use Fud AI on my phone” seçin və ya Settings → Phone bölməsini açın.</string>
+    <string name="computer_link_ready_ai">Süni intellekt tətbiqində isə deyin: “Telefonumdakı Fud AI-a qoşul.”</string>
+    <string name="computer_link_address">Kompüteriniz bu telefonu tapa bilməsə, orada bu ünvanı yazın: %1$s</string>
     <string name="computer_link_connected">İndi qoşulub</string>
     <string name="computer_link_last_used">Son istifadə: %1$s</string>
     <string name="computer_link_remove">%1$s – sil</string>

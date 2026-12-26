@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">Conectar ao computador</string>
-    <string name="computer_link_footer">Permite que a IA do seu computador, como o Claude Code ou o Codex, use o Fud AI neste celular. Ela pode ler seu diário, registrar, editar e excluir, além de mudar metas e ajustes. Os dois precisam estar no mesmo Wi-Fi, com o Fud AI aberto na tela. Nada passa pelos nossos servidores, mas o que sua IA lê é enviado à empresa responsável por ela.</string>
-    <string name="computer_link_set_up">Configurar seu computador</string>
+    <string name="computer_link_footer">Use o diário deste celular no seu computador: no app Fud AI para Mac e Windows ou em um app de IA, como o Claude Code ou o Codex. Eles podem ler seu diário, registrar, editar e excluir, além de mudar metas e ajustes. Seu computador e este celular precisam estar no mesmo Wi-Fi, com o Fud AI aberto na tela deste celular. Nada passa pelos nossos servidores, mas o que uma IA lê é enviado à empresa responsável por ela, a menos que ela funcione no seu computador.</string>
+    <string name="computer_link_app">Fud AI para Mac e Windows</string>
+    <string name="computer_link_ai_app">Conectar um app de IA</string>
+    <string name="computer_link_set_up_footer">Abra fud-ai.app/download no seu computador para baixar o app. A mesma página mostra as opções para Linux e terminal.</string>
     <string name="computer_link_computers">Computadores conectados</string>
     <string name="computer_link_asks_first">Perguntar antes de excluir ou mudar ajustes</string>
     <string name="computer_link_asks_first_footer">O Fud AI pergunta neste celular antes que um computador exclua algo ou mude suas metas, seu perfil ou seus ajustes.</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">Endereço Tailscale deste celular: %1$s</string>
     <string name="computer_link_tailscale_off">Ative o Tailscale neste celular.</string>
     <string name="computer_link_later">Guardar para depois</string>
-    <string name="computer_link_later_footer">Quando seu computador não consegue acessar este celular, ele guarda o que você registra e adiciona assim que o Fud AI for aberto de novo. O app de IA precisa estar em execução no computador nesse momento.</string>
-    <string name="computer_link_ready">Deixe esta página aberta e diga à IA do seu computador: “Conecte-se ao Fud AI no meu celular.”</string>
-    <string name="computer_link_address">Se ela não encontrar este celular, informe este endereço: %1$s</string>
+    <string name="computer_link_later_footer">Quando seu computador não consegue acessar este celular, ele guarda o que você registra e adiciona assim que o Fud AI for aberto de novo aqui. Nesse momento, o Fud AI ou o app de IA precisa estar aberto no computador.</string>
+    <string name="computer_link_ready">Deixe esta página aberta. No app Fud AI do seu computador, escolha “I use Fud AI on my phone” ou abra Settings → Phone.</string>
+    <string name="computer_link_ready_ai">Em um app de IA, diga: “Conecte-se ao Fud AI no meu celular.”</string>
+    <string name="computer_link_address">Se o computador não encontrar este celular, digite este endereço no computador: %1$s</string>
     <string name="computer_link_connected">Conectado agora</string>
     <string name="computer_link_last_used">Último uso: %1$s</string>
     <string name="computer_link_remove">Remover %1$s</string>

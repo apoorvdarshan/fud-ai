@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">Připojit k počítači</string>
-    <string name="computer_link_footer">Umožní AI ve vašem počítači, například Claude Code nebo Codexu, používat Fud AI v tomto telefonu. Může číst váš deník, zapisovat, upravovat a mazat a měnit cíle i nastavení. Obě zařízení musí být na stejné Wi-Fi a Fud AI musí být otevřená na obrazovce. Přes naše servery nic neprochází, ale to, co vaše AI přečte, se odešle společnosti, která ji provozuje.</string>
-    <string name="computer_link_set_up">Nastavit počítač</string>
+    <string name="computer_link_footer">Používejte deník z tohoto telefonu i na počítači: v aplikaci Fud AI pro Mac a Windows nebo v aplikaci s AI, například Claude Code nebo Codex. Mohou číst váš deník, zapisovat, upravovat a mazat a měnit cíle i nastavení. Počítač a tento telefon musí být na stejné Wi-Fi a Fud AI musí být otevřená na obrazovce tohoto telefonu. Přes naše servery nic neprochází, ale to, co AI přečte, se odešle společnosti, která ji provozuje, pokud AI neběží přímo na vašem počítači.</string>
+    <string name="computer_link_app">Fud AI pro Mac a Windows</string>
+    <string name="computer_link_ai_app">Připojit aplikaci s AI</string>
+    <string name="computer_link_set_up_footer">Aplikaci získáte, když na počítači otevřete fud-ai.app/download. Na stejné stránce jsou i možnosti pro Linux a terminál.</string>
     <string name="computer_link_computers">Připojené počítače</string>
     <string name="computer_link_asks_first">Ptát se před mazáním a změnou nastavení</string>
     <string name="computer_link_asks_first_footer">Fud AI se na tomto telefonu zeptá, než počítač něco smaže nebo změní vaše cíle, profil či nastavení.</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">Adresa tohoto telefonu v Tailscale: %1$s</string>
     <string name="computer_link_tailscale_off">Zapněte v tomto telefonu Tailscale.</string>
     <string name="computer_link_later">Uložit na později</string>
-    <string name="computer_link_later_footer">Když se počítač k tomuto telefonu nedostane, uchová, co zapíšete, a přidá to, jakmile Fud AI znovu otevřete. Aplikace s AI musí v tu chvíli na počítači běžet.</string>
-    <string name="computer_link_ready">Nechte tuto stránku otevřenou a řekněte AI ve svém počítači: „Připoj se k Fud AI v mém telefonu.“</string>
-    <string name="computer_link_address">Pokud tento telefon nenajde, zadejte jí tuto adresu: %1$s</string>
+    <string name="computer_link_later_footer">Když se počítač k tomuto telefonu nedostane, uchová, co zapíšete, a přidá to, jakmile tady Fud AI znovu otevřete. Na počítači musí být v tu chvíli otevřená Fud AI nebo aplikace s AI.</string>
+    <string name="computer_link_ready">Nechte tuto stránku otevřenou. V aplikaci Fud AI na počítači zvolte „I use Fud AI on my phone“ nebo otevřete Settings → Phone.</string>
+    <string name="computer_link_ready_ai">V aplikaci s AI řekněte: „Připoj se k Fud AI v mém telefonu.“</string>
+    <string name="computer_link_address">Pokud počítač tento telefon nenajde, zadejte na počítači tuto adresu: %1$s</string>
     <string name="computer_link_connected">Právě připojeno</string>
     <string name="computer_link_last_used">Naposledy použito %1$s</string>
     <string name="computer_link_remove">Odebrat %1$s</string>

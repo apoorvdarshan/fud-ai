@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">컴퓨터에 연결</string>
-    <string name="computer_link_footer">Claude Code나 Codex 같은 컴퓨터의 AI가 이 휴대폰에서 Fud AI를 사용할 수 있게 합니다. 일기를 읽고, 기록하고, 수정하고, 삭제하며, 목표와 설정을 바꿀 수 있습니다. 둘 다 같은 Wi-Fi에 있어야 하고 Fud AI가 화면에 열려 있어야 합니다. 저희 서버를 거치지 않지만, AI가 읽은 내용은 해당 AI 회사로 전송됩니다.</string>
-    <string name="computer_link_set_up">컴퓨터 설정하기</string>
+    <string name="computer_link_footer">이 휴대폰의 일기를 컴퓨터에서 사용하세요. Mac과 Windows용 Fud AI 앱이나 Claude Code, Codex 같은 AI 앱에서 쓸 수 있습니다. 일기를 읽고, 기록하고, 수정하고, 삭제하며, 목표와 설정을 바꿀 수 있습니다. 컴퓨터와 이 휴대폰이 같은 Wi-Fi에 있어야 하고, 이 휴대폰 화면에 Fud AI가 열려 있어야 합니다. 저희 서버를 거치지 않지만, AI가 읽은 내용은 해당 AI 회사로 전송됩니다. 컴퓨터에서 직접 실행되는 AI는 예외입니다.</string>
+    <string name="computer_link_app">Mac과 Windows용 Fud AI</string>
+    <string name="computer_link_ai_app">AI 앱 연결하기</string>
+    <string name="computer_link_set_up_footer">앱을 받으려면 컴퓨터에서 fud-ai.app/download를 여세요. Linux와 터미널에서 쓰는 방법도 같은 페이지에 있습니다.</string>
     <string name="computer_link_computers">연결된 컴퓨터</string>
     <string name="computer_link_asks_first">삭제 및 설정 변경 전에 묻기</string>
     <string name="computer_link_asks_first_footer">컴퓨터가 무언가를 삭제하거나 목표, 프로필, 설정을 바꾸기 전에 Fud AI가 이 휴대폰에서 묻습니다.</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">이 휴대폰의 Tailscale 주소: %1$s</string>
     <string name="computer_link_tailscale_off">이 휴대폰에서 Tailscale을 켜세요.</string>
     <string name="computer_link_later">나중에 추가</string>
-    <string name="computer_link_later_footer">컴퓨터가 이 휴대폰에 연결할 수 없으면 기록한 내용을 보관했다가 Fud AI가 다시 열리면 추가합니다. 그때 컴퓨터에서 AI 앱이 실행 중이어야 합니다.</string>
-    <string name="computer_link_ready">이 페이지를 열어 둔 채 컴퓨터의 AI에게 “내 휴대폰의 Fud AI에 연결해 줘.”라고 말하세요.</string>
-    <string name="computer_link_address">이 휴대폰을 찾지 못하면 이 주소를 알려 주세요: %1$s</string>
+    <string name="computer_link_later_footer">컴퓨터가 이 휴대폰에 연결할 수 없으면 기록한 내용을 보관했다가 여기서 Fud AI가 다시 열리면 추가합니다. 그때 컴퓨터에 Fud AI나 AI 앱이 열려 있어야 합니다.</string>
+    <string name="computer_link_ready">이 페이지를 열어 두세요. 컴퓨터의 Fud AI 앱에서 “I use Fud AI on my phone”을 선택하거나 Settings → Phone을 여세요.</string>
+    <string name="computer_link_ready_ai">AI 앱에서는 “내 휴대폰의 Fud AI에 연결해 줘.”라고 말하세요.</string>
+    <string name="computer_link_address">컴퓨터가 이 휴대폰을 찾지 못하면 컴퓨터에 이 주소를 입력하세요: %1$s</string>
     <string name="computer_link_connected">지금 연결됨</string>
     <string name="computer_link_last_used">마지막 사용: %1$s</string>
     <string name="computer_link_remove">%1$s 제거</string>

@@ -158,25 +158,42 @@ def manifests(archives: Path, out: Path) -> None:
     }
     write(out / "scoop/fud-ai.json", json.dumps(scoop, indent=4) + "\n")
 
-    # The command-line program. Its name differs from the app's in "Installed apps", or winget would
-    # take the app for it and offer the wrong update.
-    package = "ApoorvDarshan.FudAI"
-    head = f"PackageIdentifier: {package}\nPackageVersion: {number}\n"
+    # winget has the app and the command-line program as two packages. The names in "Installed apps"
+    # differ, or winget would take one for the other and offer the wrong update.
     schema = "# yaml-language-server: $schema=https://aka.ms/winget-manifest.{}.1.28.0.schema.json\n\n"
-    installers = "".join(
+    setup = "Fud-AI-Setup.exe"
+    programs = "".join(
         f"  - Architecture: {cpu}\n    InstallerUrl: {urls[name]}\n    InstallerSha256: {sums[name].upper()}\n"
         for cpu, name in [("x64", "win32-x64"), ("arm64", "win32-arm64")]
     )
-    folder = out / "winget"
-    write(folder / f"{package}.yaml", schema.format("version") + head + "DefaultLocale: en-US\nManifestType: version\nManifestVersion: 1.28.0\n")
-    write(folder / f"{package}.installer.yaml", schema.format("installer") + head
-          + "InstallerType: zip\nNestedInstallerType: portable\nNestedInstallerFiles:\n  - RelativeFilePath: fud-ai.exe\n    PortableCommandAlias: fud-ai\n"
-          + f"Installers:\n{installers}ManifestType: installer\nManifestVersion: 1.28.0\n")
-    write(folder / f"{package}.locale.en-US.yaml", schema.format("defaultLocale") + head
-          + "PackageLocale: en-US\nPublisher: Apoorv Darshan\nPublisherUrl: https://www.fud-ai.app\n"
-          + f"PublisherSupportUrl: {REPOSITORY}/issues\nPackageName: Fud AI CLI\nPackageUrl: {SITE}\nLicense: MIT\nLicenseUrl: {REPOSITORY}/blob/main/plugins/fud-ai/server/LICENSE\n"
-          + f"ShortDescription: {DESCRIPTION}\nMoniker: fud-ai\nTags:\n  - calorie-tracker\n  - cli\n  - mcp\n  - nutrition\n  - tui\n"
-          + f"ReleaseNotesUrl: {REPOSITORY}/releases/tag/computer-v{number}\nManifestType: defaultLocale\nManifestVersion: 1.28.0\n")
+    packages = {
+        "ApoorvDarshan.FudAI": {
+            # One file for both processors: the setup picks the right program.
+            "installer": "InstallerType: nullsoft\nScope: user\nUpgradeBehavior: install\nProductCode: Fud AI\n"
+                         "Dependencies:\n  PackageDependencies:\n    - PackageIdentifier: Microsoft.EdgeWebView2Runtime\n"
+                         f"Installers:\n  - Architecture: x64\n    InstallerUrl: {REPOSITORY}/releases/download/computer-v{number}/{setup}\n"
+                         f"    InstallerSha256: {digests[setup].upper()}\n",
+            "name": "Fud AI", "description": "Free, open-source calorie tracker that uses your own AI",
+            "moniker": "fud-ai", "tags": ["ai", "calorie-counter", "calorie-tracker", "fitness", "food", "nutrition"],
+        },
+        "ApoorvDarshan.FudAI.CLI": {
+            "installer": "InstallerType: zip\nNestedInstallerType: portable\nNestedInstallerFiles:\n  - RelativeFilePath: fud-ai.exe\n"
+                         f"    PortableCommandAlias: fud-ai\nInstallers:\n{programs}",
+            "name": "Fud AI CLI", "description": DESCRIPTION,
+            "moniker": "fud-ai-cli", "tags": ["calorie-tracker", "cli", "mcp", "nutrition", "tui"],
+        },
+    }
+    for package, about in packages.items():
+        folder = out / "winget" / package
+        head = f"PackageIdentifier: {package}\nPackageVersion: {number}\n"
+        write(folder / f"{package}.yaml", schema.format("version") + head + "DefaultLocale: en-US\nManifestType: version\nManifestVersion: 1.28.0\n")
+        write(folder / f"{package}.installer.yaml", schema.format("installer") + head
+              + f"{about['installer']}ManifestType: installer\nManifestVersion: 1.28.0\n")
+        write(folder / f"{package}.locale.en-US.yaml", schema.format("defaultLocale") + head
+              + "PackageLocale: en-US\nPublisher: Apoorv Darshan\nPublisherUrl: https://www.fud-ai.app\n"
+              + f"PublisherSupportUrl: {REPOSITORY}/issues\nPackageName: {about['name']}\nPackageUrl: {SITE}\nLicense: MIT\nLicenseUrl: {REPOSITORY}/blob/main/plugins/fud-ai/server/LICENSE\n"
+              + f"ShortDescription: {about['description']}\nMoniker: {about['moniker']}\nTags:\n" + "".join(f"  - {tag}\n" for tag in about["tags"])
+              + f"ReleaseNotesUrl: {REPOSITORY}/releases/tag/computer-v{number}\nManifestType: defaultLocale\nManifestVersion: 1.28.0\n")
 
 
 def crates(workspace: Path = WORKSPACE) -> None:

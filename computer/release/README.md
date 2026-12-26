@@ -18,7 +18,7 @@ Every step can run again after a failure. What is public already is left alone.
 | macOS signature | in the archives, npm, Homebrew and `Fud-AI.dmg` | `COMPUTER_SIGN_MACOS` |
 | crates.io | `fud-ai` and `fud-ai-*` | `COMPUTER_PUBLISH_CRATES` |
 | Homebrew tap | `Formula/fud-ai.rb` | `COMPUTER_UPDATE_TAP` |
-| winget, Scoop | files in the `packages` artifact, sent by hand | none |
+| winget, Scoop | files in the `packages` artifact, sent by hand. winget has two packages: `ApoorvDarshan.FudAI` is the app, `ApoorvDarshan.FudAI.CLI` the program for the terminal | none |
 
 ## Before the first release
 

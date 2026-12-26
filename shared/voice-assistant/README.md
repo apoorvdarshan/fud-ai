@@ -36,7 +36,8 @@ Qwen chat uses its own key; it does not configure Qwen Live. An explicitly
 chosen but incomplete Qwen setup never starts a Hosted session.
 
 Built-in models (first is the default): Gemini `gemini-3.8-live`,
-`gemini-3.8-live-extended-thinking`, `gemini-3.1-flash-live-preview`;
+`gemini-live-1`, `gemini-4-live`, `gemini-3.8-live-extended-thinking`,
+`gemini-3.1-flash-live-preview`;
 OpenAI `gpt-realtime-2.1-mini`,
 `gpt-realtime-2.1`; xAI `grok-voice-latest`, `grok-voice-3.0`; Qwen
 `qwen3.8-omni-flash-realtime`; GPT-Live `gpt-live-1`, `gpt-live-1.1`. Extended

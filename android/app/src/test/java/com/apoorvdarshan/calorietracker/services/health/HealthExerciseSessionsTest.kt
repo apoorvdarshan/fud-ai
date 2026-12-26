@@ -108,6 +108,34 @@ class HealthExerciseSessionsTest {
     }
 
     @Test
+    fun totalsOnlyWorkoutsLoseTheirRestingCalories() {
+        val start = Instant.parse("2026-12-25T10:00:00Z")
+        fun at(minutes: Long) = start.plusSeconds(minutes * 60)
+        // Samsung Health: 600 kcal in total for an hour, 72 of them at rest.
+        val workout = listOf(TotalCaloriesSpan(start, at(60), 600.0))
+        assertEquals(528.0, activeCaloriesFromTotals(workout, start, at(60), 1_728.0)!!, 0.001)
+        // Half the window gets half of the record, and a record inside it isn't added again.
+        val twice = workout + TotalCaloriesSpan(at(10), at(20), 100.0)
+        assertEquals(264.0, activeCaloriesFromTotals(twice, at(30), at(60), 1_728.0)!!, 0.001)
+        assertEquals(528.0, activeCaloriesFromTotals(twice, start, at(60), 1_728.0)!!, 0.001)
+        // Records one after the other add up; time without a record costs no resting calories.
+        val parts = listOf(TotalCaloriesSpan(at(20), at(30), 112.0), TotalCaloriesSpan(start, at(10), 112.0))
+        assertEquals(200.0, activeCaloriesFromTotals(parts, start, at(60), 1_728.0)!!, 0.001)
+        assertNull(activeCaloriesFromTotals(emptyList(), start, at(60), 1_728.0))
+        assertNull(activeCaloriesFromTotals(listOf(TotalCaloriesSpan(start, at(60), 50.0)), start, at(60), 1_728.0))
+    }
+
+    @Test
+    fun totalsReplaceOnlyActiveCaloriesThatMissMostOfTheWorkout() {
+        assertEquals(528.0, recordedActiveCalories(active = null, fromTotals = 528.0)!!, 0.0)
+        assertEquals(528.0, recordedActiveCalories(active = 13.0, fromTotals = 528.0)!!, 0.0)
+        // Garmin Connect writes both; its own active calories stay.
+        assertEquals(480.0, recordedActiveCalories(active = 480.0, fromTotals = 512.0)!!, 0.0)
+        assertEquals(480.0, recordedActiveCalories(active = 480.0, fromTotals = null)!!, 0.0)
+        assertNull(recordedActiveCalories(active = 0.0, fromTotals = null))
+    }
+
+    @Test
     fun sessionsSharingMostOfTheLongerOnesTimeAreOneWorkout() {
         val garmin = exercise("garmin", "06:30", minutes = 60)
         // Strava's copy, trimmed by a few minutes at each end.

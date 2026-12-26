@@ -8,6 +8,9 @@
     <string name="widget_protein_description">Voyez votre progression en protéines du jour en un coup d\'œil.</string>
     <string name="widget_water_label">Fud AI Eau</string>
     <string name="widget_water_description">Vois ta progression d’hydratation du jour en un coup d’œil.</string>
+    <string name="widget_log_food_label">Ajouter un repas</string>
+    <string name="widget_log_food_description">Touche pour ouvrir Fud AI directement sur la méthode d’ajout choisie.</string>
+    <string name="widget_log_food_choose">Choisis la méthode d’ajout qui s’ouvre quand tu touches le widget.</string>
     <string name="widget_water_disabled">Active le suivi de l’eau dans Fud AI</string>
     <string name="widget_open_to_refresh">Ouvrez l’app pour actualiser</string>
     <string name="widget_refresh_needed_description">Le widget Fud AI doit être actualisé. Ouvrez Fud AI.</string>

@@ -71,7 +71,8 @@ object WidgetRefreshScheduler {
         ProteinWidgetReceiver::class.java,
         AllMetricsWidgetReceiver::class.java,
         WaterWidgetReceiver::class.java,
-        VoiceAssistantWidgetReceiver::class.java
+        VoiceAssistantWidgetReceiver::class.java,
+        LogFoodWidgetReceiver::class.java
     )
 
     fun onAppStarted(context: Context) {

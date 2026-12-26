@@ -8,6 +8,9 @@
     <string name="widget_protein_description">一目了然查看今日的蛋白质进度。</string>
     <string name="widget_water_label">Fud AI 饮水</string>
     <string name="widget_water_description">一眼查看今天的饮水进度。</string>
+    <string name="widget_log_food_label">记录食物</string>
+    <string name="widget_log_food_description">轻点即可直接以所选记录方式打开 Fud AI。</string>
+    <string name="widget_log_food_choose">选择轻点小组件时打开哪种记录方式。</string>
     <string name="widget_water_disabled">请在 Fud AI 中开启饮水记录</string>
     <string name="widget_open_to_refresh">打开 App 以刷新</string>
     <string name="widget_refresh_needed_description">Fud AI 小组件需要刷新。请打开 Fud AI。</string>

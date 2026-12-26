@@ -142,7 +142,9 @@ internal fun resolveHealthConnectAvailability(
 
 class HealthConnectManager(
     private val context: Context,
-    private val scheduleRetries: Boolean = true
+    private val scheduleRetries: Boolean = true,
+    /** The person's own resting burn in kcal a day, or null while it is unknown. */
+    private val restingCaloriesPerDay: suspend () -> Double? = { null }
 ) {
 
     private suspend fun writeWithRetry(
@@ -346,6 +348,7 @@ class HealthConnectManager(
     suspend fun hasNutritionWrite(): Boolean = nutritionWrite in granted()
     suspend fun hasActiveEnergyRead(): Boolean = activeEnergyRead in granted()
     suspend fun hasActiveEnergyWrite(): Boolean = activeEnergyWrite in granted()
+    private suspend fun hasTotalEnergyRead(): Boolean = totalEnergyRead in granted()
     suspend fun hasEnergyRead(): Boolean = granted().let { activeEnergyRead in it && totalEnergyRead in it }
     suspend fun hasStepsRead(): Boolean = stepsRead in granted()
     suspend fun hasExerciseRead(): Boolean = exerciseRead in granted()
@@ -826,8 +829,9 @@ class HealthConnectManager(
 
     /**
      * Active calories for one imported session over [from, session end) (see
-     * [attributedSessionActiveCalories]): the recording app's own Active Calories Burned in that
-     * window, else every other app's active energy in it minus Fud AI's own calculated burns.
+     * [attributedSessionActiveCalories]): what the recording app wrote for that window
+     * ([readRecordedActiveCalories]), else every other app's active energy in it minus Fud AI's
+     * own calculated burns.
      * [from] is the session start, or later when an earlier overlapping session already counts
      * that time ([calorieWindowStarts]). Health Connect's aggregation de-duplicates overlapping
      * sources and prorates partial records.
@@ -838,13 +842,7 @@ class HealthConnectManager(
         val window = TimeRangeFilter.between(from, session.endTime)
         val metric = ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL
         return try {
-            val sameOrigin = c.aggregate(
-                AggregateRequest(
-                    metrics = setOf(metric),
-                    timeRangeFilter = window,
-                    dataOriginFilter = setOf(DataOrigin(session.originPackage))
-                )
-            )[metric]?.inKilocalories
+            val sameOrigin = readRecordedActiveCalories(c, session.originPackage, from, session.endTime, hasTotalEnergyRead())
             if (sameOrigin != null && sameOrigin > 0.0) {
                 SessionCalorieLookup.Resolved(attributedSessionActiveCalories(sameOrigin, null, null))
             } else {
@@ -872,6 +870,82 @@ class HealthConnectManager(
             // Log only the failure class; session values stay private.
             Log.w(TAG, "Health Connect session calories read failed: ${e.javaClass.simpleName}")
             SessionCalorieLookup.Failed
+        }
+    }
+
+    /** What [origin] itself wrote as active calories in [from, to), or worked out from its Total
+     *  Calories Burned when it writes only those, as Samsung Health does. */
+    private suspend fun readRecordedActiveCalories(
+        c: HealthConnectClient,
+        origin: String,
+        from: Instant,
+        to: Instant,
+        canReadTotals: Boolean
+    ): Double? {
+        val window = TimeRangeFilter.between(from, to)
+        val origins = setOf(DataOrigin(origin))
+        val metric = ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL
+        val active = c.aggregate(
+            AggregateRequest(metrics = setOf(metric), timeRangeFilter = window, dataOriginFilter = origins)
+        )[metric]?.inKilocalories
+        if (!canReadTotals) return active
+        // The records themselves: Health Connect's own total also fills gaps with resting energy.
+        var failure: Exception? = null
+        val totals = readAllPages(onFailure = { failure = it }) { pageToken ->
+            val response = c.readRecords(
+                ReadRecordsRequest(
+                    recordType = TotalCaloriesBurnedRecord::class,
+                    timeRangeFilter = window,
+                    dataOriginFilter = origins,
+                    pageToken = pageToken
+                )
+            )
+            response.records.map { TotalCaloriesSpan(it.startTime, it.endTime, it.energy.inKilocalories) } to
+                response.pageToken
+        } ?: throw (failure ?: IllegalStateException("Total calories could not be read"))
+        if (totals.isEmpty()) return active
+        val resting = restingCaloriesPerDay()?.takeIf { it.isFinite() && it > 0.0 } ?: DEFAULT_RESTING_KCAL_PER_DAY
+        return recordedActiveCalories(active, activeCaloriesFromTotals(totals, from, to, resting))
+    }
+
+    /**
+     * Active calories of the workouts in [start, end) that no app wrote as active energy, because
+     * the recording app writes totals only. Zero without workout access or when a read fails.
+     */
+    private suspend fun readMissingWorkoutCalories(c: HealthConnectClient, start: Instant, end: Instant): Double {
+        val granted = granted()
+        if (exerciseRead !in granted || totalEnergyRead !in granted) return 0.0
+        return try {
+            val sessions = withoutDuplicateSessions(readExternalExerciseSessions(start, end).orEmpty(), emptySet())
+            val windowStarts = calorieWindowStarts(sessions)
+            val metric = ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL
+            sessions.sumOf { session ->
+                val from = maxOf(windowStarts.getValue(session.recordId), start)
+                val to = minOf(session.endTime, end)
+                if (!from.isBefore(to)) return@sumOf 0.0
+                val workout = readRecordedActiveCalories(c, session.originPackage, from, to, true) ?: return@sumOf 0.0
+                val counted = c.aggregate(
+                    AggregateRequest(metrics = setOf(metric), timeRangeFilter = TimeRangeFilter.between(from, to))
+                )[metric]?.inKilocalories ?: 0.0
+                // Fud AI's own calculated burn is taken off the day afterwards, so it isn't counted here.
+                val own = if (counted > 0.0) {
+                    c.aggregate(
+                        AggregateRequest(
+                            metrics = setOf(metric),
+                            timeRangeFilter = TimeRangeFilter.between(from, to),
+                            dataOriginFilter = setOf(DataOrigin(context.packageName))
+                        )
+                    )[metric]?.inKilocalories ?: 0.0
+                } else 0.0
+                val external = externalActiveCalories(counted, own)
+                // Two apps never agree to the calorie: only a workout that is mostly missing counts.
+                if (external * 2 > workout) 0.0 else workout - external
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Health Connect workout calories read failed: ${e.javaClass.simpleName}")
+            0.0
         }
     }
 
@@ -1023,7 +1097,7 @@ class HealthConnectManager(
 
         val allActive = result[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories ?: 0.0
         val ownActive = ownActiveResult[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories ?: 0.0
-        val active = externalActiveCalories(allActive, ownActive)
+        val active = externalActiveCalories(allActive, ownActive) + readMissingWorkoutCalories(c, start, end)
         val total = externalTotalCalories(
             rawTotal = result[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories,
             allActive = allActive,

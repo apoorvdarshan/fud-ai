@@ -1,10 +1,17 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,7 +35,6 @@ import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
 import com.apoorvdarshan.calorietracker.models.NutrientAmount
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.ui.components.AppCardHeader
-import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.ui.components.amountText
 import com.apoorvdarshan.calorietracker.ui.components.homeNumber
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -41,7 +47,7 @@ internal fun MacroAveragesSection(
     avgProtein: Double, avgCarbs: Double, avgFat: Double,
     proteinGoal: Int, carbsGoal: Int, fatGoal: Int
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         AppCardHeader(stringResource(R.string.progress_macro_averages))
         MacroProgressRow(stringResource(R.string.macro_protein), avgProtein, proteinGoal.toDouble(), stringResource(R.string.unit_g))
         MacroProgressRow(stringResource(R.string.macro_carbs), avgCarbs, carbsGoal.toDouble(), stringResource(R.string.unit_g))
@@ -140,7 +146,7 @@ internal data class NutrientAverageItem(val nutrient: FoodNutrient, val current:
 
 @Composable
 internal fun NutrientAveragesSection(items: List<NutrientAverageItem>) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         AppCardHeader(stringResource(R.string.progress_nutrient_averages))
         items.forEach { item ->
             key(item.nutrient) {
@@ -167,7 +173,7 @@ private fun MacroProgressRow(label: String, current: Double, goal: Double, unit:
     )
     val goalText = MacroValueFormatter.display(goal)
     val grey = progressGrey
-    Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(7.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             // A long name moves what's over below it, so neither is cut.
             FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -187,9 +193,14 @@ private fun MacroProgressRow(label: String, current: Double, goal: Double, unit:
                 lineHeight = 20.sp
             )
         }
-        SlantedSegmentBar(
-            progress, listOf(AppColors.Calorie), height = 6.dp, count = 20,
-            track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
-        )
+        // Plain, unlike Home's: a long list of slanted segments is hard to read.
+        Box(
+            Modifier.fillMaxWidth().height(6.dp)
+                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f), CircleShape)
+        ) {
+            if (progress > 0f) Box(
+                Modifier.fillMaxWidth(progress).widthIn(min = 6.dp).fillMaxHeight().background(AppColors.Calorie, CircleShape)
+            )
+        }
     }
 }

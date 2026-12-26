@@ -8,6 +8,9 @@
     <string name="widget_protein_description">اطّلع على تقدم البروتين اليوم في لمحة.</string>
     <string name="widget_water_label">ماء Fud AI</string>
     <string name="widget_water_description">اطّلع على تقدّم شرب الماء اليوم بلمحة سريعة.</string>
+    <string name="widget_log_food_label">تسجيل الطعام</string>
+    <string name="widget_log_food_description">اضغط لفتح Fud AI مباشرةً على طريقة التسجيل التي اخترتها.</string>
+    <string name="widget_log_food_choose">اختر طريقة التسجيل التي تُفتح عند الضغط على الأداة.</string>
     <string name="widget_water_disabled">فعّل تتبع الماء في Fud AI</string>
     <string name="widget_open_to_refresh">افتح التطبيق للتحديث</string>
     <string name="widget_refresh_needed_description">تحتاج أداة Fud AI إلى تحديث. افتح Fud AI.</string>

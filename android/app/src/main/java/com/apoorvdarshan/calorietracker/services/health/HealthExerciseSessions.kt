@@ -160,6 +160,52 @@ internal fun attributedSessionActiveCalories(
     return externalActiveCalories(all, own).roundToInt().takeIf { it > 0 }
 }
 
+/** Resting burn while the person's own is unknown, in kcal a day. */
+internal const val DEFAULT_RESTING_KCAL_PER_DAY = 1_600.0
+
+/** One Total Calories Burned record, resting energy included. */
+internal data class TotalCaloriesSpan(val start: Instant, val end: Instant, val kcal: Double)
+
+/**
+ * Active calories in [from, to) from an app's Total Calories Burned [records], in kcal, or null
+ * without any. Samsung Health writes a workout's calories only this way. Resting energy is taken
+ * off for the time the records cover; time two records share counts once.
+ */
+internal fun activeCaloriesFromTotals(
+    records: List<TotalCaloriesSpan>,
+    from: Instant,
+    to: Instant,
+    restingKcalPerDay: Double
+): Double? {
+    var counted = from
+    var total = 0.0
+    var coveredMs = 0L
+    for (record in records.sortedWith(compareBy<TotalCaloriesSpan> { it.start }.thenByDescending { it.end })) {
+        val length = Duration.between(record.start, record.end).toMillis()
+        if (length <= 0 || !record.kcal.isFinite() || record.kcal <= 0.0) continue
+        val start = maxOf(record.start, counted)
+        val end = minOf(record.end, to)
+        val part = Duration.between(start, end).toMillis()
+        if (part <= 0) continue
+        total += record.kcal * part / length
+        coveredMs += part
+        counted = end
+    }
+    if (coveredMs == 0L) return null
+    return (total - restingKcalPerDay * coveredMs / Duration.ofDays(1).toMillis()).takeIf { it > 0.0 }
+}
+
+/**
+ * The recording app's active calories: its Active Calories Burned, unless its totals
+ * ([fromTotals]) say at least twice as much. Then the active records hold only a small part of
+ * the workout, such as a few steps.
+ */
+internal fun recordedActiveCalories(active: Double?, fromTotals: Double?): Double? {
+    val measured = active?.takeIf { it.isFinite() && it > 0.0 }
+    val derived = fromTotals?.takeIf { it.isFinite() && it > 0.0 }
+    return if (measured != null && (derived == null || measured * 2 > derived)) measured else derived
+}
+
 /** Outcome of one session's calorie lookup. [Failed] keeps the stored value and retries later. */
 sealed interface SessionCalorieLookup {
     data class Resolved(val activeCalories: Int?) : SessionCalorieLookup

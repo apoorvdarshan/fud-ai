@@ -23,8 +23,9 @@ object WidgetUpdateCoordinator {
         ProteinAppWidget(),
         AllMetricsAppWidget(),
         WaterAppWidget(),
-        // No data, but it follows the theme colour.
-        VoiceAssistantAppWidget()
+        // No data, but they follow the theme colour.
+        VoiceAssistantAppWidget(),
+        LogFoodAppWidget()
     )
 
     private const val TAG = "FudAIWidget"

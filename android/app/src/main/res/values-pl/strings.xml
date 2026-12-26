@@ -8,6 +8,9 @@
     <string name="widget_protein_description">Zobacz dzisiejszy postęp białka w skrócie.</string>
     <string name="widget_water_label">Fud AI Woda</string>
     <string name="widget_water_description">Dzisiejsze postępy w piciu wody w jednym spojrzeniu.</string>
+    <string name="widget_log_food_label">Dodaj posiłek</string>
+    <string name="widget_log_food_description">Stuknij, aby otworzyć Fud AI od razu w wybranej metodzie dodawania.</string>
+    <string name="widget_log_food_choose">Wybierz, która metoda dodawania otworzy się po stuknięciu widżetu.</string>
     <string name="widget_water_disabled">Włącz śledzenie wody w Fud AI</string>
     <string name="widget_open_to_refresh">Otwórz aplikację, aby odświeżyć</string>
     <string name="widget_refresh_needed_description">Widżet Fud AI wymaga odświeżenia. Otwórz Fud AI.</string>

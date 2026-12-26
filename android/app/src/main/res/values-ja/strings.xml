@@ -8,6 +8,9 @@
     <string name="widget_protein_description">今日のタンパク質の進捗をひと目で確認。</string>
     <string name="widget_water_label">Fud AI 水分</string>
     <string name="widget_water_description">今日の水分補給の進捗をひと目で確認できます。</string>
+    <string name="widget_log_food_label">食事を記録</string>
+    <string name="widget_log_food_description">タップすると、選んだ記録方法でFud AIが直接開きます。</string>
+    <string name="widget_log_food_choose">ウィジェットをタップしたときに開く記録方法を選択します。</string>
     <string name="widget_water_disabled">Fud AIで水分記録を有効にしてください</string>
     <string name="widget_open_to_refresh">更新するにはアプリを開いてください</string>
     <string name="widget_refresh_needed_description">Fud AIウィジェットの更新が必要です。Fud AIを開いてください。</string>

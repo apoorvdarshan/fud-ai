@@ -395,7 +395,7 @@ class AppContainer(app: FudAIApp) {
     }
     val imageStore = FoodImageStore(app)
     val notifications = NotificationService(app)
-    val health = HealthConnectManager(app)
+    val health = HealthConnectManager(app, restingCaloriesPerDay = { prefs.userProfile.first()?.bmr })
 
     private val workoutHealthSync = object : WorkoutHealthSync {
         override suspend fun upsertBurn(session: WorkoutSession): Boolean {

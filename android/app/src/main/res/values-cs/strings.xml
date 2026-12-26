@@ -7,6 +7,9 @@
     <string name="widget_protein_description">Přehled dnešního příjmu bílkovin na první pohled.</string>
     <string name="widget_water_label">Fud AI Voda</string>
     <string name="widget_water_description">Přehled dnešního pitného režimu na první pohled.</string>
+    <string name="widget_log_food_label">Zapsat jídlo</string>
+    <string name="widget_log_food_description">Klepnutím otevřeš Fud AI rovnou ve zvoleném způsobu zápisu.</string>
+    <string name="widget_log_food_choose">Vyber, který způsob zápisu se otevře po klepnutí na widget.</string>
     <string name="widget_water_disabled">Zapni sledování vody ve Fud AI</string>
     <string name="widget_open_to_refresh">Otevři aplikaci pro obnovení</string>
     <string name="widget_refresh_needed_description">Widget Fud AI potřebuje obnovit. Otevři Fud AI.</string>

@@ -8,6 +8,9 @@
     <string name="widget_protein_description">오늘의 단백질 진행 상황을 한눈에 확인하세요.</string>
     <string name="widget_water_label">Fud AI 수분</string>
     <string name="widget_water_description">오늘의 수분 섭취 진행 상황을 한눈에 확인하세요.</string>
+    <string name="widget_log_food_label">음식 기록</string>
+    <string name="widget_log_food_description">탭하면 선택한 기록 방법으로 Fud AI가 바로 열립니다.</string>
+    <string name="widget_log_food_choose">위젯을 탭했을 때 열릴 기록 방법을 선택하세요.</string>
     <string name="widget_water_disabled">Fud AI에서 수분 기록을 켜세요</string>
     <string name="widget_open_to_refresh">새로 고치려면 앱을 여세요</string>
     <string name="widget_refresh_needed_description">Fud AI 위젯을 새로 고쳐야 합니다. Fud AI를 여세요.</string>

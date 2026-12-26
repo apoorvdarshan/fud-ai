@@ -8,6 +8,9 @@
     <string name="widget_protein_description">आज की प्रोटीन प्रगति एक नज़र में देखें।</string>
     <string name="widget_water_label">Fud AI पानी</string>
     <string name="widget_water_description">आज पानी की प्रगति एक नज़र में देखें।</string>
+    <string name="widget_log_food_label">खाना लॉग करें</string>
+    <string name="widget_log_food_description">Fud AI को सीधे अपने चुने हुए लॉग करने के तरीके में खोलने के लिए टैप करें।</string>
+    <string name="widget_log_food_choose">चुनें कि विजेट पर टैप करने पर लॉग करने का कौन-सा तरीका खुले।</string>
     <string name="widget_water_disabled">Fud AI में पानी ट्रैकिंग चालू करें</string>
     <string name="widget_open_to_refresh">रीफ़्रेश करने के लिए ऐप खोलें</string>
     <string name="widget_refresh_needed_description">Fud AI विजेट को रीफ़्रेश करना होगा। Fud AI खोलें।</string>

@@ -563,6 +563,30 @@
                 android:resource="@xml/water_widget_info" />
         </receiver>
 
+        <receiver
+            android:name=".widget.LogFoodWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_log_food_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/log_food_widget_info" />
+        </receiver>
+
+        <!-- Asks which logging method the Log Food widget opens. The launcher starts it. -->
+        <activity
+            android:name=".widget.LogFoodWidgetActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/widget_log_food_label"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- Quick Settings tile: opens a voice conversation with Fud AI. The icon here is the default
              mascot (Brulee); the tile shows the picked mascot once the panel opens. -->
         <service

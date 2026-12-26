@@ -8,6 +8,9 @@
     <string name="widget_protein_description">Следите за прогрессом по белку за день одним взглядом.</string>
     <string name="widget_water_label">Fud AI Вода</string>
     <string name="widget_water_description">Прогресс по воде за сегодня — с одного взгляда.</string>
+    <string name="widget_log_food_label">Записать еду</string>
+    <string name="widget_log_food_description">Нажмите, чтобы открыть Fud AI сразу в выбранном способе записи.</string>
+    <string name="widget_log_food_choose">Выберите, какой способ записи откроется при нажатии на виджет.</string>
     <string name="widget_water_disabled">Включите учёт воды в Fud AI</string>
     <string name="widget_open_to_refresh">Откройте приложение, чтобы обновить</string>
     <string name="widget_refresh_needed_description">Виджет Fud AI нужно обновить. Откройте Fud AI.</string>

@@ -31,6 +31,9 @@
     <string name="widget_protein_description">See today\'s protein progress at a glance.</string>
     <string name="widget_water_label">Fud AI Water</string>
     <string name="widget_water_description">See today\'s water progress at a glance.</string>
+    <string name="widget_log_food_label">Log Food</string>
+    <string name="widget_log_food_description">Tap to open Fud AI directly into your chosen logging method.</string>
+    <string name="widget_log_food_choose">Choose which logging flow opens when you tap the widget.</string>
     <string name="widget_water_disabled">Enable Water Tracking in Fud AI</string>
     <string name="widget_open_to_refresh">Open app to refresh</string>
     <string name="widget_refresh_needed_description">Fud AI widget needs a refresh. Open Fud AI.</string>

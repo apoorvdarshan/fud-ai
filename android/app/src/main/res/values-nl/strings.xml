@@ -8,6 +8,9 @@
     <string name="widget_protein_description">Bekijk in één oogopslag je eiwitvoortgang van vandaag.</string>
     <string name="widget_water_label">Fud AI Water</string>
     <string name="widget_water_description">Bekijk je watervoortgang van vandaag in één oogopslag.</string>
+    <string name="widget_log_food_label">Eten loggen</string>
+    <string name="widget_log_food_description">Tik om Fud AI direct te openen met je gekozen logmethode.</string>
+    <string name="widget_log_food_choose">Kies welke logmethode opent als je op de widget tikt.</string>
     <string name="widget_water_disabled">Schakel waterregistratie in via Fud AI</string>
     <string name="widget_open_to_refresh">Open de app om te vernieuwen</string>
     <string name="widget_refresh_needed_description">De Fud AI-widget moet worden vernieuwd. Open Fud AI.</string>

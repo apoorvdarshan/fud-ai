@@ -130,7 +130,7 @@ struct MacroAveragesSection: View {
     let fatGoal: Int
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 18) {
             AppCardHeader(title: String(localized: "Macro Averages"))
 
             MacroProgressRow(label: "Protein", current: avgProtein, goal: Double(proteinGoal))
@@ -154,7 +154,7 @@ struct NutrientAveragesSection: View {
     let items: [NutrientAverageItem]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 18) {
             AppCardHeader(title: String(localized: "Nutrient Averages"))
 
             ForEach(items) { item in
@@ -201,7 +201,7 @@ struct MacroProgressRow: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 7) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 // A long name moves what's over below it, so neither is cut.
                 ViewThatFits(in: .horizontal) {
@@ -215,10 +215,17 @@ struct MacroProgressRow: View {
             }
             .font(.system(.subheadline, design: .rounded))
 
-            SlantedProgressBar(
-                progress: progress, colors: [AppColors.calorie], height: 6, count: 20,
-                glows: false, track: Color.primary.opacity(0.1)
-            )
+            // Plain, unlike Home's: a long list of slanted segments is hard to read.
+            Capsule()
+                .fill(Color.primary.opacity(0.1))
+                .overlay(alignment: .leading) {
+                    GeometryReader { proxy in
+                        if progress > 0 {
+                            Capsule().fill(AppColors.calorie).frame(width: max(6, proxy.size.width * progress))
+                        }
+                    }
+                }
+                .frame(height: 6)
         }
         .accessibilityElement(children: .combine)
     }

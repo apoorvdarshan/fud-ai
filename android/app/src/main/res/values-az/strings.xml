@@ -8,6 +8,9 @@
     <string name="widget_protein_description">Bu günkü protein irəliləyişini bir baxışda görün.</string>
     <string name="widget_water_label">Fud AI Su</string>
     <string name="widget_water_description">Bugünkü su irəliləyişini bir baxışda görün.</string>
+    <string name="widget_log_food_label">Yemək qeyd et</string>
+    <string name="widget_log_food_description">Fud AI-ı birbaşa seçdiyiniz qeyd üsulunda açmaq üçün toxunun.</string>
+    <string name="widget_log_food_choose">Vidcetə toxunduqda hansı qeyd üsulunun açılacağını seçin.</string>
     <string name="widget_water_disabled">Su izləməni Fud AI-da aktivləşdirin</string>
     <string name="widget_open_to_refresh">Yeniləmək üçün tətbiqi açın</string>
     <string name="widget_refresh_needed_description">Fud AI vidcetinin yenilənməsi lazımdır. Fud AI-ı açın.</string>

@@ -8,6 +8,9 @@
     <string name="widget_protein_description">Переглядайте сьогоднішній прогрес споживання білка.</string>
     <string name="widget_water_label">Вода Fud AI</string>
     <string name="widget_water_description">Переглядайте сьогоднішній прогрес споживання води.</string>
+    <string name="widget_log_food_label">Записати їжу</string>
+    <string name="widget_log_food_description">Торкніться, щоб відкрити Fud AI одразу у вибраному способі запису.</string>
+    <string name="widget_log_food_choose">Виберіть, який спосіб запису відкриється після торкання віджета.</string>
     <string name="widget_water_disabled">Увімкніть відстеження води у Fud AI</string>
     <string name="widget_open_to_refresh">Відкрийте застосунок, щоб оновити</string>
     <string name="widget_refresh_needed_description">Віджет Fud AI потребує оновлення. Відкрийте Fud AI.</string>

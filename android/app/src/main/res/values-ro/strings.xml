@@ -8,6 +8,9 @@
     <string name="widget_protein_description">Vezi progresul proteinelor de azi dintr-o privire.</string>
     <string name="widget_water_label">Fud AI Apă</string>
     <string name="widget_water_description">Vezi dintr-o privire progresul hidratării de azi.</string>
+    <string name="widget_log_food_label">Înregistrează mâncare</string>
+    <string name="widget_log_food_description">Atinge pentru a deschide Fud AI direct în metoda de înregistrare aleasă.</string>
+    <string name="widget_log_food_choose">Alege ce metodă de înregistrare se deschide când atingi widgetul.</string>
     <string name="widget_water_disabled">Activează monitorizarea apei în Fud AI</string>
     <string name="widget_open_to_refresh">Deschide aplicația pentru actualizare</string>
     <string name="widget_refresh_needed_description">Widgetul Fud AI trebuie actualizat. Deschide Fud AI.</string>

@@ -18,20 +18,23 @@ object QuickActionShortcutManager {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return
         val manager = context.getSystemService(ShortcutManager::class.java) ?: return
         manager.dynamicShortcuts = actions.take(3).mapIndexed { index, action ->
-            val intent = Intent(context, MainActivity::class.java).apply {
-                this.action = INTENT_ACTION
-                putExtra(EXTRA_ACTION, action.name)
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            }
             val title = context.getString(action.titleRes)
             ShortcutInfo.Builder(context, "quick_action_${index + 1}")
                 .setShortLabel(title)
                 .setLongLabel("${context.getString(R.string.settings_quick_action_number, index + 1)}: $title")
                 .setIcon(Icon.createWithResource(context, R.mipmap.ic_launcher))
-                .setIntent(intent)
+                .setIntent(launchIntent(context, action))
                 .build()
         }
     }
+
+    /** Opens the app straight in [action]; the Log Food widget uses it too. */
+    fun launchIntent(context: Context, action: QuickAction): Intent =
+        Intent(context, MainActivity::class.java).apply {
+            this.action = INTENT_ACTION
+            putExtra(EXTRA_ACTION, action.name)
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        }
 
     fun actionFrom(intent: Intent?): QuickAction? {
         if (intent?.action != INTENT_ACTION) return null

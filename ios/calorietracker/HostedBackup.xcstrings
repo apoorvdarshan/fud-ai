@@ -46,6 +46,12 @@
             "value" : "Fud AI की सेवा से संपर्क नहीं हो सका, इसलिए जवाब %@ ने दिया।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijawab oleh %@ karena layanan Fud AI tidak dapat dihubungi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -159,6 +165,12 @@
             "value" : "Fud AI की सेवा से संपर्क नहीं हो सका, इसलिए जवाब %@ ने दिया। आँकड़े जाँच लें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijawab oleh %@ karena layanan Fud AI tidak dapat dihubungi. Periksa angkanya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -267,6 +279,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence"
@@ -385,6 +403,12 @@
             "value" : "Apple Intelligence खाने की फ़ोटो iOS 27 या बाद के वर्शन पर पढ़ता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence membaca foto makanan di iOS 27 atau yang lebih baru."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -498,6 +522,12 @@
             "value" : "अगर Fud AI की सेवा से संपर्क न हो सके, तो आपके iPhone पर मौजूद यह मॉडल जवाब देता है। यह कम सटीक हो सकता है, और इसके जवाबों में कोई स्कैन या क्रेडिट खर्च नहीं होता।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika layanan Fud AI tidak dapat dihubungi, model di iPhone kamu ini yang menjawab. Hasilnya bisa kurang akurat, dan jawabannya tidak memakai scan atau kredit."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -609,6 +639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अगर हमारी सेवा से संपर्क न हो सके, तो आपके iPhone पर Apple Intelligence जवाब दे सकता है। आप इसे सेटिंग्स → AI एक्सेस में बदल सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika layanan kami tidak dapat dihubungi, Apple Intelligence bisa menjawab di iPhone kamu. Kamu bisa mengubahnya di Pengaturan → Akses AI."
           }
         },
         "it" : {

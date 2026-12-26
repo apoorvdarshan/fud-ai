@@ -26,17 +26,22 @@ struct RecentsView: View {
     @Environment(FoodStore.self) private var foodStore
     @Environment(\.dismiss) private var dismiss
 
-    @State private var searchText: String = ""
-
-    private var recentItems: [FoodEntry] {
-        let items = foodStore.recentEntries(days: 30)
-        return filterByName(items) { $0.name }
+    /// What the list is asked for. A new search starts at the first page again.
+    private struct Request: Equatable {
+        var search = "" {
+            didSet { if search != oldValue { limit = FoodHistory.Page.size } }
+        }
+        var limit = FoodHistory.Page.size
+        var history: FoodHistory.ID?
     }
 
-    private var frequentItems: [FrequentFoodGroup] {
-        let items = foodStore.frequentGroups(days: 90)
-        return filterByName(items) { $0.template.name }
-    }
+    @State private var request = Request()
+    /// Recent and Frequent foods, prepared off the main thread. Favorites need neither of these.
+    @State private var history: FoodHistory?
+    /// The rows on screen, which stay until those for the next letter are ready.
+    @State private var page: FoodHistory.Page?
+
+    private var searchText: String { request.search }
 
     private var favoriteItems: [FoodEntry] {
         filterByName(foodStore.favorites) { $0.name }
@@ -63,54 +68,23 @@ struct RecentsView: View {
                     RepeatingFoodsSection(part: .foods, searchText: searchText)
                 }
                 switch mode {
-                case .recent:
-                    if recentItems.isEmpty {
+                case .recent, .frequent:
+                    if let page, page.rows.isEmpty {
                         emptySection(
-                            icon: isSearching ? "magnifyingglass" : "clock",
-                            message: isSearching ? String(localized: "No matching foods") : String(localized: "No foods logged yet")
+                            icon: page.search.isEmpty ? (mode == .recent ? "clock" : "repeat") : "magnifyingglass",
+                            message: page.search.isEmpty ? String(localized: "No foods logged yet") : String(localized: "No matching foods")
                         )
-                    } else {
+                    } else if let page {
                         Section {
-                            ForEach(recentItems) { entry in
-                                SavedMealRow(entry: entry, isFavorite: foodStore.isFavorite(entry))
-                                    .listRowBackground(AppColors.appCard)
-                                    .contentShape(Rectangle())
-                                    .onTapGesture { logEntry(entry) }
-                                    .swipeActions(edge: .trailing) {
-                                        Button {
-                                            withAnimation { foodStore.toggleFavorite(entry) }
-                                        } label: {
-                                            Label(foodStore.isFavorite(entry) ? "Unfavorite" : "Favorite", systemImage: foodStore.isFavorite(entry) ? "heart.slash.fill" : "heart.fill")
-                                        }
-                                        .tint(AppColors.calorie)
+                            ForEach(page.rows) { row in
+                                historyRow(row)
+                                    .onAppear {
+                                        if page.isNearEnd(row) { request.limit = page.nextLimit }
                                     }
                             }
                         }
-                    }
-
-                case .frequent:
-                    if frequentItems.isEmpty {
-                        emptySection(
-                            icon: isSearching ? "magnifyingglass" : "repeat",
-                            message: isSearching ? String(localized: "No matching foods") : String(localized: "No foods logged yet")
-                        )
                     } else {
-                        Section {
-                            ForEach(frequentItems) { group in
-                                SavedMealRow(entry: group.template, isFavorite: foodStore.isFavorite(group.template), subtitle: String(localized: "\(group.count)× logged", comment: "How many times this food was logged."))
-                                    .listRowBackground(AppColors.appCard)
-                                    .contentShape(Rectangle())
-                                    .onTapGesture { logEntry(group.template) }
-                                    .swipeActions(edge: .trailing) {
-                                        Button {
-                                            withAnimation { foodStore.toggleFavorite(group.template) }
-                                        } label: {
-                                            Label(foodStore.isFavorite(group.template) ? "Unfavorite" : "Favorite", systemImage: foodStore.isFavorite(group.template) ? "heart.slash.fill" : "heart.fill")
-                                        }
-                                        .tint(AppColors.calorie)
-                                    }
-                            }
-                        }
+                        QuietProgressRow()
                     }
 
                 case .favorites:
@@ -144,7 +118,7 @@ struct RecentsView: View {
                         }
                     }
                 }
-                if showsRepeatingFoods {
+                if showsRepeatingFoods, mode == .favorites || page != nil {
                     RepeatingFoodsSection(part: .hint, searchText: searchText)
                 }
             }
@@ -155,7 +129,10 @@ struct RecentsView: View {
             .contentMargins(.top, 8, for: .scrollContent)
             .navigationTitle(mode.title)
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search saved foods"))
+            .modifier(StartsAtFirstFood(page: page))
+            .task(id: foodStore.loggedRevision) { await loadHistory() }
+            .task(id: request) { await loadPage() }
+            .searchable(text: $request.search, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search saved foods"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Done") { dismiss() }
@@ -170,6 +147,43 @@ struct RecentsView: View {
                 }
             }
         }
+    }
+
+    private func loadHistory() async {
+        guard mode != .favorites else { return }
+        let entries = foodStore.entries
+        let isRecent = mode == .recent
+        let loaded = await Task.detached(priority: .userInitiated) {
+            isRecent ? FoodHistory.recent(entries) : FoodHistory.frequent(entries)
+        }.value
+        guard !Task.isCancelled else { return }
+        history = loaded
+        request.history = loaded.id
+    }
+
+    /// Runs again for every letter, which cancels the search before it.
+    private func loadPage() async {
+        guard let history,
+              let found = await history.page(matching: request.search, limit: request.limit),
+              !Task.isCancelled else { return }
+        page = found
+    }
+
+    private func historyRow(_ row: FoodHistory.Row) -> some View {
+        let isFavorite = foodStore.isFavorite(row.entry)
+        let subtitle = row.count.map { String(localized: "\($0)× logged", comment: "How many times this food was logged.") } ?? row.date
+        return SavedMealRow(entry: row.entry, isFavorite: isFavorite, subtitle: subtitle)
+            .listRowBackground(AppColors.appCard)
+            .contentShape(Rectangle())
+            .onTapGesture { logEntry(row.entry) }
+            .swipeActions(edge: .trailing) {
+                Button {
+                    withAnimation { foodStore.toggleFavorite(row.entry) }
+                } label: {
+                    Label(isFavorite ? "Unfavorite" : "Favorite", systemImage: isFavorite ? "heart.slash.fill" : "heart.fill")
+                }
+                .tint(AppColors.calorie)
+            }
     }
 
     private func logEntry(_ entry: FoodEntry) {
@@ -189,6 +203,38 @@ struct RecentsView: View {
             AppEmptyState(systemImage: icon, title: lines[0], message: lines.count > 1 ? lines[1] : nil)
                 .listRowBackground(AppColors.appCard)
         }
+    }
+}
+
+/// Results start at the newest food, however far down the list was before the search changed.
+private struct StartsAtFirstFood: ViewModifier {
+    let page: FoodHistory.Page?
+
+    func body(content: Content) -> some View {
+        ScrollViewReader { scroll in
+            content.onChange(of: page?.search) { previous, _ in
+                guard previous != nil, let first = page?.rows.first else { return }
+                // `.bottom` leaves the top of the list as it is when the row already fits there.
+                scroll.scrollTo(first.id, anchor: .bottom)
+            }
+        }
+    }
+}
+
+/// Stays empty at first, so a list that is ready in a moment never flashes a spinner.
+private struct QuietProgressRow: View {
+    @State private var isSlow = false
+
+    var body: some View {
+        ProgressView()
+            .opacity(isSlow ? 1 : 0)
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .task {
+                try? await Task.sleep(for: .milliseconds(400))
+                isSlow = true
+            }
     }
 }
 

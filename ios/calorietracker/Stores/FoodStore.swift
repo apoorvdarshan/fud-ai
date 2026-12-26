@@ -60,7 +60,11 @@ class FoodStore {
 
     static let storageKey = "foodEntries"
     static let favoritesKey = "favoriteFoodEntries"
-    private(set) var favorites: [FoodEntry] = []
+    private(set) var favorites: [FoodEntry] = [] {
+        didSet { favoriteKeys = Set(favorites.map(\.favoriteKey)) }
+    }
+    /// Every row of a food list asks whether its food is a favorite.
+    private var favoriteKeys: Set<String> = []
     private let observesExternalChanges: Bool
     private let defaults: UserDefaults
     private let entriesBlob: PersistedBlobGuard
@@ -285,6 +289,10 @@ class FoodStore {
     }
 
     func frequentGroups(days: Int = 90, now: Date = .now) -> [FrequentFoodGroup] {
+        Self.frequentGroups(in: entries, days: days, now: now)
+    }
+
+    nonisolated static func frequentGroups(in entries: [FoodEntry], days: Int, now: Date) -> [FrequentFoodGroup] {
         let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: now) ?? now
         let plannedStart = MealPlanning.plannedStart(now: now)
         var aggregates: [String: (count: Int, template: FoodEntry)] = [:]
@@ -310,7 +318,7 @@ class FoodStore {
     // MARK: - Favorites
 
     func isFavorite(_ entry: FoodEntry) -> Bool {
-        favorites.contains { $0.favoriteKey == entry.favoriteKey }
+        favoriteKeys.contains(entry.favoriteKey)
     }
 
     func toggleFavorite(_ entry: FoodEntry) {
@@ -790,7 +798,7 @@ class FoodStore {
     }
 }
 
-struct FrequentFoodGroup: Identifiable {
+nonisolated struct FrequentFoodGroup: Identifiable {
     let id: String
     let name: String
     let calories: Int

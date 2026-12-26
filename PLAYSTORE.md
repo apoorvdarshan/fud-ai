@@ -1,11 +1,11 @@
 # Play Store Listing
 
-Google Play Console listing copy prepared for Fud AI Android v9.4.0 / versionCode 57. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
+Google Play Console listing copy prepared for Fud AI Android v9.4.0 / versionCode 58. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
 
 **Pending Play Console updates**
 - [x] Health Connect declaration includes **Exercise (READ)** with the §7 `READ_EXERCISE` rationale (submitted with 8.0, 2026-10-24). Play lists a new health permission in the declaration only once a release containing it is uploaded, and a store-release upload that adds one fails until the declaration is updated, so upload such a release through Play Console first.
 - [ ] Verify the Health Connect declaration includes **Hydration (WRITE)** using the rationale below before publishing 9.0.
-- [ ] The next release adds **Hydration (READ)** (`READ_HYDRATION`, #852). Upload it through Play Console first and add the rationale below to the declaration, as with Exercise.
+- [x] Health Connect declaration includes **Hydration (READ)** (`READ_HYDRATION`, #852), saved 2026-12-27 for 9.4.0. The field showed only through a production draft's "Go to declaration" link; an internal testing draft didn't show it. The draft used up versionCode 57, so 9.4.0 ships as 58.
 
 **Where to paste each field in Play Console:**
 - App name / Short description / Full description → Grow → Store presence → **Main store listing** (default English) and Grow → Store presence → **Custom store listings** → Manage translations (per-language overrides)
@@ -81,7 +81,7 @@ English-only on Play Console — non-English Play Store browsers (ar, az-AZ, cs-
 
 ---
 
-## 4. What's New (v9.4.0 / versionCode 57)
+## 4. What's New (v9.4.0 / versionCode 58)
 
 **500 char hard cap per language.** English is the fallback for other store locales.
 

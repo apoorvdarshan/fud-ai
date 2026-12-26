@@ -102,6 +102,8 @@ main, .download { overflow-x: clip; }
 .sticker { height: auto; filter: drop-shadow(0 .2rem .17rem #4a0a1c4d); }
 .lead-sticker { position: absolute; z-index: 1; width: 10.5rem; left: -2.2rem; bottom: -5.6rem; rotate: -8deg; }
 .print + .lead-sticker { bottom: -8.8rem; left: -3rem; }
+.lead-grid--window { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.app-window { width: 100%; height: auto; border: 1px solid #4a4244; border-radius: .9rem; }
 .crumbs { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-bottom: 1.3rem; font-weight: 650; }
 
 /* A till receipt: what the app charges for. */
@@ -273,7 +275,7 @@ main, .download { overflow-x: clip; }
 @media (max-width: 58rem) {
   .site-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer > div:first-child { grid-column: 1 / -1; }
-  .lead-grid, .part, .guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .lead-grid, .lead-grid--window, .part, .guide-grid { grid-template-columns: minmax(0, 1fr); }
   .lead-visual { margin-top: .6rem; }
   .lead-sticker { left: 0; width: 8.4rem; }
   .lead--guide .has-sticker { padding-right: 0; }
@@ -301,6 +303,7 @@ main, .download { overflow-x: clip; }
   .versus tbody th { padding: 0 0 .5rem; border: 0; font: 400 1.4rem/1.1 var(--display); }
   .versus tbody tr td:nth-child(n) { padding: .8rem 1rem; border-radius: 1rem; border: 0; }
   .versus td::before { content: attr(data-app); display: block; font-weight: 750; }
+}
 @media (max-width: 46rem) {
   .shell { width: min(100% - 2.25rem, 74rem); }
   .masthead { flex-wrap: wrap; justify-content: space-between; min-height: 0; padding-block: 1rem .2rem; }

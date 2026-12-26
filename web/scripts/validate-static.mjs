@@ -8,6 +8,7 @@ const requiredFiles = [
   "add-meal.html",
   "ai-food-scanner.html",
   "ai-sign-in.html",
+  "download.html",
   "assets/shared-meal.jpg",
   "assets/voice-demo/conversation.mp3",
   "free-ai-calorie-tracker.html",
@@ -26,6 +27,9 @@ const requiredFiles = [
   ".well-known/oauth-cimd",
 ];
 
+// Answered by worker.ts, so there is no file for them.
+const workerPaths = ["/download/mac", "/download/windows"];
+
 await Promise.all(requiredFiles.map((file) => access(file)));
 await syncChrome();
 await checkSitemap();
@@ -42,6 +46,7 @@ for (const [name, html] of documents) {
     throw new Error(`${name}: link to a redirected .html URL; use its canonical path`);
   }
   for (const [, path] of html.matchAll(/\b(?:href|src)="((?:\/(?!\/)|#)[^"]*)"/g)) {
+    if (workerPaths.includes(path)) continue;
     const url = new URL(path, `https://www.fud-ai.app/${name}`);
     const pathname = url.pathname.slice(1);
     const file = pathname ? pathname.includes(".") ? pathname : `${pathname}.html` : "index.html";

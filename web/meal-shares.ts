@@ -127,7 +127,7 @@ function page(title: string, body: string, status: number, head: boolean): Respo
     <meta property="og:site_name" content="Fud AI"><meta property="og:image" content="${ORIGIN}/assets/shared-meal.jpg?v=1">
     <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Have what I’m having. Pancakes, a latte and Jam, the bread cat."><meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="${ORIGIN}/flash.css?v=15"><link rel="icon" href="${ORIGIN}/assets/fud-app-icon-180.png">
+    <link rel="stylesheet" href="${ORIGIN}/flash.css?v=16"><link rel="icon" href="${ORIGIN}/assets/fud-app-icon-180.png">
     </head><body class="utility"><main class="utility-card">
     <a class="brand" href="/" aria-label="Fud AI home"><img src="${ORIGIN}/assets/fud-app-icon-180.png" alt="" width="34" height="34">Fud AI</a>
     <h1>${status === 200 ? "Shared meals" : escapeHtml(title)}</h1>${body}<p class="note"><a href="/privacy">Privacy</a></p></main></body></html>`, {

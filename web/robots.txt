@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+# These redirect to files on GitHub, which counts each download.
+Disallow: /download/
 
 Sitemap: https://www.fud-ai.app/sitemap.xml

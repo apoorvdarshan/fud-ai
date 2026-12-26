@@ -4,7 +4,8 @@ interface Env {
   /** HMAC secret for the repository issues webhook; never committed. */
   DISCORD_GITHUB_WEBHOOK_SECRET?: string;
   /**
-   * GitHub token for star-history refresh and Discord `/bug` / `/feature` issues.
+   * GitHub token for star-history refresh, the computer app's download links and
+   * Discord `/bug` / `/feature` issues.
    * Set with `npx wrangler secret put GITHUB_TOKEN` (never commit the value).
    * `/bug` and `/feature` need `issues:write` on `apoorvdarshan/fud-ai`.
    */

@@ -4,6 +4,7 @@ import { GITHUB_ISSUES_WEBHOOK_PATH, handleGitHubIssueClosure, retryDiscordIssue
 import { WEIGHT_STUDY_PREFIX, handleWeightStudyRequest } from "./weight-study";
 import { MEAL_SHARE_API, handleMealShareRequest } from "./meal-shares";
 import { handleAISignInReturn, isAISignInReturn } from "./ai-sign-in-return";
+import { handleComputerDownload, isComputerDownload } from "./computer-downloads";
 import {
   CHALLENGE_API_PREFIX,
   cleanupChallengeData,
@@ -18,6 +19,7 @@ import {
 } from "./discord-interactions";
 import { announceAndroidPlayReleases } from "./play-announcements";
 import { announceIOSAppStoreRelease } from "./appstore-announcements";
+import { announceComputerRelease } from "./computer-announcements";
 
 const CANONICAL_ORIGIN = "https://www.fud-ai.app";
 
@@ -61,6 +63,14 @@ export default {
 
     if (isAISignInReturn(url.pathname)) {
       return handleAISignInReturn(request, env);
+    }
+
+    if (isComputerDownload(url.pathname)) {
+      return handleComputerDownload(
+        request,
+        env,
+        context ? { waitUntil: (promise) => context.waitUntil(promise) } : {},
+      );
     }
 
     if (
@@ -165,6 +175,7 @@ async function runScheduledMaintenance(env: Env): Promise<void> {
     { name: "hosted_ai_ledger_cleanup", promise: cleanupHostedAILedger(env.CHALLENGE_DB) },
     { name: "android_play_announcements", promise: announceAndroidPlayReleases(env) },
     { name: "ios_appstore_announcements", promise: announceIOSAppStoreRelease(env) },
+    { name: "computer_announcements", promise: announceComputerRelease(env) },
   ];
   const results = await Promise.allSettled(tasks.map((task) => task.promise));
   for (const [index, result] of results.entries()) {

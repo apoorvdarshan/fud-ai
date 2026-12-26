@@ -2,18 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.fud-ai.app/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://www.fud-ai.app/assets/opengraph.jpg?v=20261224</image:loc></image:image>
     <image:image><image:loc>https://www.fud-ai.app/assets/screenshots/home.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fud-ai.app/assets/screenshots/progress.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.fud-ai.app/ai-food-scanner</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fud-ai.app/download</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/free-ai-calorie-tracker</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides</loc>
@@ -25,7 +29,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/ai-calorie-tracker-source-code</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/ai-provider-fallback</loc>
@@ -57,7 +61,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/build-fud-ai-from-source</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/connect-computer</loc>
@@ -93,7 +97,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/find-app-updates</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/food-photo-privacy</loc>
@@ -117,7 +121,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/fud-ai-vs-waistline</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/fud-ai-vs-yazio</loc>
@@ -125,7 +129,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/gemini-api-key</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/google-drive-backup</loc>
@@ -137,7 +141,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/hosted-vs-own-key</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/icloud-backup</loc>
@@ -157,7 +161,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/is-cal-ai-free</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/join-or-leave-challenges</loc>
@@ -193,7 +197,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/ollama-local-food-analysis</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/on-device-gemma</loc>
@@ -245,7 +249,7 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/scan-packaged-food-barcode</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/serving-size-and-grams</loc>
@@ -285,22 +289,22 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/open-source-calorie-tracker</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/privacy</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/pt-br/contador-de-calorias-com-ia-gratis</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/terms</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/vs-cal-ai</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

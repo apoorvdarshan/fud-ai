@@ -1,6 +1,10 @@
 # Fud AI on the computer
 
-Count calories in your browser or terminal, with the AI you already have. Use it together with the Fud AI app on your phone, or without a phone. It is free.
+Count calories on your computer, with the AI you already have. Use it together with the Fud AI app on your phone, or without a phone. It is free.
+
+**[Download the app for Mac or Windows](https://www.fud-ai.app/download)**. It needs macOS 12 or newer, or Windows 10 or 11.
+
+Or use it from a terminal, on Linux too:
 
 ```sh
 npx fud-ai web
@@ -39,14 +43,15 @@ Friday, 25 December                         On this computer
 
 | | |
 | --- | --- |
+| An app with its own window, for Mac and Windows | [fud-ai.app/download](https://www.fud-ai.app/download) |
 | With Node.js, on any system | `npm install -g fud-ai` |
 | Homebrew, on macOS and Linux | `brew install apoorvdarshan/tap/fud-ai` |
-| Without any of these | a download for macOS, Windows or Linux from [Releases](https://github.com/apoorvdarshan/fud-ai/releases) |
+| Without any of these | the program for the terminal, for macOS, Windows or Linux, from [Releases](https://github.com/apoorvdarshan/fud-ai/releases) |
 
 ## Start
 
-1. **Open it:** `fud-ai web` in the browser, or `fud-ai tui` in the terminal.
-2. **Connect your AI:** `fud-ai ai connect`. That can be a key of one of about 50 services (some have a free plan), a model on your own computer through Ollama, LM Studio and others, or a program you are signed in to already, such as Claude Code or Codex.
+1. **Open it:** the app, `fud-ai web` in the browser, or `fud-ai tui` in the terminal.
+2. **Connect your AI:** in Settings → AI, or with `fud-ai ai connect`. That can be a key of one of about 50 services (some have a free plan), a model on your own computer through Ollama, LM Studio and others, or a program you are signed in to already, such as Claude Code or Codex.
 3. **Log something:**
 
    ```sh
@@ -61,7 +66,7 @@ Friday, 25 December                         On this computer
 You need the free app: [App Store](https://apps.apple.com/app/id6758935726) · [Google Play](https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker)
 
 1. In Fud AI on your phone, open Settings → Connect to Computer, turn it on and keep the page open.
-2. Run `fud-ai connect`.
+2. On this computer, open Settings → Phone in Fud AI, or run `fud-ai connect`.
 3. If both screens show the same code, tap Allow.
 
 Your computer now shows and changes the diary on your phone. It opens at once with what was read last, then asks the phone. When the phone isn't reachable, that stays on the screen, with its time. To log food meanwhile, turn on Save for Later on the phone's Connect to Computer page. It is added once Fud AI is open again.
@@ -104,7 +109,7 @@ There is no account and no server of ours. The computer's diary is on your compu
 
 Your files are in the folder that `fud-ai about` shows. They include a private copy of the phone's diary, so it can be shown when the phone is away; `fud-ai link forget` deletes it. Keys for an AI go in your system's keychain where there is one.
 
-Once a day, a command asks npm whether there is a newer version, and only tells you. `FUD_AI_NO_UPDATE_CHECK=1` turns that off.
+Once a day, Fud AI asks npm whether there is a newer version, and only tells you. `FUD_AI_NO_UPDATE_CHECK=1` turns that off.
 
 Nutrition numbers are estimates, not medical advice.
 

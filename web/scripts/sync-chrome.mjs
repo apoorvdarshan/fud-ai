@@ -4,6 +4,7 @@ const main = new URL("../index.html", import.meta.url);
 const pages = [
   "404.html",
   "ai-food-scanner.html",
+  "download.html",
   "free-ai-calorie-tracker.html",
   "open-source-calorie-tracker.html",
   "privacy.html",

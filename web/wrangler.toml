@@ -33,7 +33,7 @@ run_worker_first = true
 #
 # Secrets (never commit values):
 #   npx wrangler secret put DISCORD_GEMINI_API_KEY   # /ask (free-tier Gemini only)
-#   npx wrangler secret put GITHUB_TOKEN             # star history + /bug + /feature issues
+#   npx wrangler secret put GITHUB_TOKEN             # star history + /download/mac and /windows + /bug + /feature issues
 #   npx wrangler secret put DISCORD_BOT_TOKEN          # Android release posts in #announcements
 #   npx wrangler secret put PLAY_SERVICE_ACCOUNT_JSON  # Play track read for those posts
 # GITHUB_TOKEN must be able to create issues (issues:write) on apoorvdarshan/fud-ai.

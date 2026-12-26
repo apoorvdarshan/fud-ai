@@ -377,18 +377,7 @@ class PreferencesStore(
             ) {
                 prefs[Keys.FOOD_LOG_SORT_ORDER] = "latestMealsFirst"
             }
-            if (value) {
-                // Fresh installs must never see the "existing user" post-update prompts.
-                prefs[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT] = true
-                prefs[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT_V2] = true
-                prefs[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT_V9] = true
-                prefs[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] = true
-                prefs[Keys.SHORTCUT_INTRO_STEP] = 2
-                prefs[Keys.HAS_SEEN_WHATS_NEW_LIVE_VOICE] = true
-                prefs[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = true
-                prefs[Keys.HAS_SEEN_PLUS_INTRO] = true
-                prefs[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] = true
-            }
+            if (value) markUpdatePromptsSeen(prefs)
             prefs[Keys.ONBOARDING_COMPLETED] = value
         }
     }
@@ -1946,6 +1935,10 @@ class PreferencesStore(
     val hasSeenOutsideWorkoutsIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] ?: false }
     suspend fun setHasSeenOutsideWorkoutsIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] = v } }
 
+    /// "How workout calories count". Set only by its own buttons.
+    val hasSeenWorkoutCaloriesIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_WORKOUT_CALORIES_INTRO] ?: false }
+    suspend fun setHasSeenWorkoutCaloriesIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_WORKOUT_CALORIES_INTRO] = v } }
+
     /// The expiry (epoch milliseconds) of the monthly plan the "switch to yearly" note was
     /// last shown for; null when it never was.
     val renewalOfferShownForExpiry: Flow<Long?> =
@@ -2152,6 +2145,7 @@ class PreferencesStore(
         val HAS_SEEN_WEIGHT_STUDY_INTRO = booleanPreferencesKey("weightStudy.introSeen")
         val HAS_SEEN_PLUS_INTRO = booleanPreferencesKey("updateIntro.plus.seen")
         val HAS_SEEN_OUTSIDE_WORKOUTS_INTRO = booleanPreferencesKey("updateIntro.outsideWorkouts.seen")
+        val HAS_SEEN_WORKOUT_CALORIES_INTRO = booleanPreferencesKey("updateIntro.workoutCalories.seen")
         val LAST_FREE_SCAN_HANDLED = booleanPreferencesKey("hostedAI.lastFreeScanHandled")
         // Epoch milliseconds as a string: a Drive backup carries no long values.
         val RENEWAL_OFFER_SHOWN_FOR_EXPIRY = stringPreferencesKey("renewalOffer.shownForExpiry")
@@ -2276,6 +2270,20 @@ class PreferencesStore(
     companion object {
         /** A meal with many ingredients and every nutrient takes more than 1024. */
         const val DEFAULT_MAX_RESPONSE_TOKENS = 2_048
+
+        /** Fresh installs must never see the "existing user" post-update prompts. */
+        internal fun markUpdatePromptsSeen(prefs: MutablePreferences) {
+            prefs[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT] = true
+            prefs[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT_V2] = true
+            prefs[Keys.HAS_SEEN_HOSTED_UPSELL_PROMPT_V9] = true
+            prefs[Keys.HAS_SEEN_MEET_DEVELOPER_PROMPT] = true
+            prefs[Keys.SHORTCUT_INTRO_STEP] = 2
+            prefs[Keys.HAS_SEEN_WHATS_NEW_LIVE_VOICE] = true
+            prefs[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = true
+            prefs[Keys.HAS_SEEN_PLUS_INTRO] = true
+            prefs[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] = true
+            prefs[Keys.HAS_SEEN_WORKOUT_CALORIES_INTRO] = true
+        }
 
         internal fun clearRetiredOfflineVoicePreferences(prefs: MutablePreferences) {
             when (prefs[Keys.VOICE_PROVIDER]) {

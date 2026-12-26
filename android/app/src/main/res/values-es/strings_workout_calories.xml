@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Cómo cuentan las calorías de tus entrenos</string>
+    <string name="workout_calories_goal_title">Tu objetivo ya incluye tus entrenos</string>
+    <string name="workout_calories_goal_text">Forman parte de tu nivel de actividad, así que sumarlos otra vez sería contarlos dos veces.</string>
+    <string name="workout_calories_logs_title">Solo registra tu comida y tu peso</string>
+    <string name="workout_calories_logs_text">En unas 3 semanas, Fud AI puede estimar lo que quemas de verdad a partir de tus propios resultados, entrenes donde entrenes.</string>
+    <string name="workout_calories_watch_title">Tu reloj puede mostrar otra cifra</string>
+    <string name="workout_calories_watch_text">Puede incluir calorías que quemarías en reposo. Las estimaciones de entrenos de Fud AI no las cuentan.</string>
+    <string name="workout_calories_energy_title">¿Quieres que tu objetivo siga a tu reloj?</string>
+    <string name="workout_calories_energy_text">Activa «Objetivos de quema de energía» para usar Health Connect hasta que lo sustituyan tus propios registros.</string>
+</resources>

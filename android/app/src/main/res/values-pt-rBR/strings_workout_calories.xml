@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Como contam as calorias dos treinos</string>
+    <string name="workout_calories_goal_title">Sua meta já inclui os treinos</string>
+    <string name="workout_calories_goal_text">Eles fazem parte do seu nível de atividade, então somá-los de novo seria contar duas vezes.</string>
+    <string name="workout_calories_logs_title">É só registrar comida e peso</string>
+    <string name="workout_calories_logs_text">Depois de cerca de 3 semanas, o Fud AI pode estimar o que você realmente queima pelos seus próprios resultados, onde quer que você treine.</string>
+    <string name="workout_calories_watch_title">Seu relógio pode mostrar outro número</string>
+    <string name="workout_calories_watch_text">Ele pode incluir calorias que você queimaria em repouso. As estimativas de treino do Fud AI não contam essas calorias.</string>
+    <string name="workout_calories_energy_title">Quer que sua meta siga o relógio?</string>
+    <string name="workout_calories_energy_text">Ative “Metas de queima de energia” para usar o Health Connect até que seus próprios registros assumam.</string>
+</resources>

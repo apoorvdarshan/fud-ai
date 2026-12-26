@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Jak se počítají kalorie z tréninků</string>
+    <string name="workout_calories_goal_title">Tvůj cíl už s tréninky počítá</string>
+    <string name="workout_calories_goal_text">Jsou součástí tvé úrovně aktivity, takže dalším přičtením by se započítaly dvakrát.</string>
+    <string name="workout_calories_logs_title">Stačí zapisovat jídlo a váhu</string>
+    <string name="workout_calories_logs_text">Asi po 3 týdnech dokáže Fud AI z tvých vlastních výsledků odhadnout, kolik opravdu spálíš, ať trénuješ kdekoli.</string>
+    <string name="workout_calories_watch_title">Hodinky můžou ukazovat jiné číslo</string>
+    <string name="workout_calories_watch_text">Může zahrnovat i kalorie, které tělo spálí v klidu. Odhady tréninků ve Fud AI je vynechávají.</string>
+    <string name="workout_calories_energy_title">Chceš, aby se cíl řídil hodinkami?</string>
+    <string name="workout_calories_energy_text">Zapni „Cíle podle spálené energie“ a bude se používat Health Connect, dokud ho nenahradí tvé vlastní záznamy.</string>
+</resources>

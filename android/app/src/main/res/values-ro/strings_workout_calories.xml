@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Cum se numără caloriile din antrenamente</string>
+    <string name="workout_calories_goal_title">Obiectivul tău include deja antrenamentele</string>
+    <string name="workout_calories_goal_text">Fac parte din nivelul tău de activitate, așa că, dacă le-ai adăuga din nou, s-ar număra de două ori.</string>
+    <string name="workout_calories_logs_title">Notează doar mesele și greutatea</string>
+    <string name="workout_calories_logs_text">După aproximativ 3 săptămâni, Fud AI poate estima din propriile tale rezultate cât arzi cu adevărat, oriunde te antrenezi.</string>
+    <string name="workout_calories_watch_title">Ceasul poate arăta alt număr</string>
+    <string name="workout_calories_watch_text">Poate include calorii pe care le-ai arde și în repaus. Estimările Fud AI pentru antrenamente nu le numără.</string>
+    <string name="workout_calories_energy_title">Vrei ca obiectivul să-ți urmeze ceasul?</string>
+    <string name="workout_calories_energy_text">Activează „Obiective de ardere de energie” ca să folosești Health Connect până când propriile tale date îi iau locul.</string>
+</resources>

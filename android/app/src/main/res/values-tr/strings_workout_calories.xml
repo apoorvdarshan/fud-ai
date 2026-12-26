@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Antrenman kalorileri nasıl sayılır</string>
+    <string name="workout_calories_goal_title">Hedefin antrenmanlarını zaten içeriyor</string>
+    <string name="workout_calories_goal_text">Aktivite düzeyinin bir parçası oldukları için yeniden eklersen iki kez sayılırlar.</string>
+    <string name="workout_calories_logs_title">Yalnızca yiyecek ve kilo kaydet</string>
+    <string name="workout_calories_logs_text">Yaklaşık 3 hafta sonra Fud AI, nerede antrenman yaparsan yap, gerçekte ne kadar yaktığını kendi sonuçlarından tahmin edebilir.</string>
+    <string name="workout_calories_watch_title">Saatin farklı bir sayı gösterebilir</string>
+    <string name="workout_calories_watch_text">Bu sayı, dinlenirken de yakacağın kalorileri içerebilir. Fud AI’ın antrenman tahminleri bunları saymaz.</string>
+    <string name="workout_calories_energy_title">Hedefin saatini takip etsin mi?</string>
+    <string name="workout_calories_energy_text">Kendi kayıtların yeterli olana kadar Health Connect verilerini kullanmak için “Enerji Yakım Hedefleri” ayarını aç.</string>
+</resources>

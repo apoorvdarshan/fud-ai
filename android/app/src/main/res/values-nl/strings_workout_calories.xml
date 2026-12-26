@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Zo tellen calorieën van trainingen mee</string>
+    <string name="workout_calories_goal_title">Je trainingen zitten al in je doel</string>
+    <string name="workout_calories_goal_text">Ze horen bij je activiteitsniveau, dus als je ze nog eens optelt, tellen ze dubbel.</string>
+    <string name="workout_calories_logs_title">Log gewoon je eten en gewicht</string>
+    <string name="workout_calories_logs_text">Na ongeveer 3 weken kan Fud AI uit je eigen resultaten schatten wat je echt verbrandt, waar je ook traint.</string>
+    <string name="workout_calories_watch_title">Je horloge kan een ander getal tonen</string>
+    <string name="workout_calories_watch_text">Daar kunnen calorieën in zitten die je in rust ook verbrandt. De trainingsschattingen van Fud AI laten die weg.</string>
+    <string name="workout_calories_energy_title">Wil je dat je doel je horloge volgt?</string>
+    <string name="workout_calories_energy_text">Zet ‘Doelen voor energieverbruik’ aan om Health Connect te gebruiken tot je eigen gegevens het overnemen.</string>
+</resources>

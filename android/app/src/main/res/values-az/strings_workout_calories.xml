@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Məşq kaloriləri necə hesablanır</string>
+    <string name="workout_calories_goal_title">Hədəfin məşqləri artıq nəzərə alır</string>
+    <string name="workout_calories_goal_text">Onlar fəaliyyət səviyyənə daxildir, ona görə yenidən əlavə etsən, iki dəfə sayılar.</string>
+    <string name="workout_calories_logs_title">Sadəcə yeməyini və çəkini qeyd et</string>
+    <string name="workout_calories_logs_text">Təxminən 3 həftədən sonra Fud AI, harada məşq etsən də, həqiqətən nə qədər yandırdığını öz nəticələrindən təxmin edə bilər.</string>
+    <string name="workout_calories_watch_title">Saatın fərqli rəqəm göstərə bilər</string>
+    <string name="workout_calories_watch_text">Ora istirahətdə də yandıracağın kalorilər daxil ola bilər. Fud AI-nin məşq təxminlərinə isə onlar daxil deyil.</string>
+    <string name="workout_calories_energy_title">Hədəfin saatına uyğun olsun?</string>
+    <string name="workout_calories_energy_text">Öz qeydlərin kifayət edənə qədər Health Connect-dən istifadə etmək üçün «Enerji sərfi hədəfləri» funksiyasını aktiv et.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">ワークアウトのカロリーの数え方</string>
+    <string name="workout_calories_goal_title">目標にはもう運動が含まれています</string>
+    <string name="workout_calories_goal_text">運動は活動レベルに含まれているため、さらに足すと二重に数えることになります。</string>
+    <string name="workout_calories_logs_title">食事と体重を記録するだけ</string>
+    <string name="workout_calories_logs_text">約3週間後には、どこで運動していても、Fud AIがあなた自身の結果から実際の消費カロリーを推定できるようになります。</string>
+    <string name="workout_calories_watch_title">ウォッチの数値とは違うことがあります</string>
+    <string name="workout_calories_watch_text">ウォッチの数値には、安静にしていても消費するカロリーが含まれることがあります。Fud AIのワークアウトの推定には含まれません。</string>
+    <string name="workout_calories_energy_title">目標をウォッチに合わせたいですか？</string>
+    <string name="workout_calories_energy_text">「消費エネルギーの目標」をオンにすると、あなた自身の記録に切り替わるまでHealth Connectのデータを使います。</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Come contano le calorie degli allenamenti</string>
+    <string name="workout_calories_goal_title">Il tuo obiettivo include già gli allenamenti</string>
+    <string name="workout_calories_goal_text">Fanno parte del tuo livello di attività, quindi aggiungerli di nuovo vorrebbe dire contarli due volte.</string>
+    <string name="workout_calories_logs_title">Registra solo pasti e peso</string>
+    <string name="workout_calories_logs_text">Dopo circa 3 settimane, Fud AI può stimare quanto bruci davvero dai tuoi risultati, ovunque ti alleni.</string>
+    <string name="workout_calories_watch_title">L’orologio può mostrare un numero diverso</string>
+    <string name="workout_calories_watch_text">Può includere calorie che bruceresti anche a riposo. Le stime degli allenamenti di Fud AI non le contano.</string>
+    <string name="workout_calories_energy_title">Vuoi che l’obiettivo segua l’orologio?</string>
+    <string name="workout_calories_energy_text">Attiva «Obiettivi di consumo energetico» per usare Health Connect finché non lo sostituiscono i tuoi dati.</string>
+</resources>

@@ -39,6 +39,8 @@ enum PostUpdatePrompts {
     /// The offer to turn on "I work out outside Fud AI". Set only by its own buttons, or when
     /// it has nothing to offer, so a killed app shows it again on the next launch.
     static let outsideWorkoutsSeenKey = "updateIntro.outsideWorkouts.seen"
+    /// "How workout calories count". Set only by its own buttons, like the offer above.
+    static let workoutCaloriesSeenKey = "updateIntro.workoutCalories.seen"
     /// The Live Voice "What's new" pop-up. Set only when it is finished, so a swipe,
     /// a system tear-down or a killed app shows it again on the next launch.
     static let shortcutIntroStepKey = "updateIntro.homeShortcuts.step"
@@ -109,16 +111,18 @@ enum PostUpdatePrompts {
     }
 
     nonisolated enum UpdateIntro: Equatable {
-        case outsideWorkouts, shortcuts, bluetoothScale
+        case outsideWorkouts, workoutCalories, shortcuts, bluetoothScale
         /// The Plus introduction, then the note about yearly.
         case plus
     }
 
     /// The one introduction a launch may open once Wrapped has nothing to show.
     static func nextIntro(
-        outsideWorkouts: OutsideWorkoutsOffer, shortcutIntroStep: Int, bluetoothScaleIntroSeen: Bool
+        outsideWorkouts: OutsideWorkoutsOffer, workoutCaloriesSeen: Bool,
+        shortcutIntroStep: Int, bluetoothScaleIntroSeen: Bool
     ) -> UpdateIntro {
         if outsideWorkouts == .show { return .outsideWorkouts }
+        if !workoutCaloriesSeen { return .workoutCalories }
         if shortcutIntroStep < 2 { return .shortcuts }
         if shouldIntroduceBluetoothScale(seen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep) {
             return .bluetoothScale
@@ -148,8 +152,8 @@ enum PostUpdatePrompts {
     static func markAllSeenForFreshInstall(_ defaults: UserDefaults = .standard) {
         defaults.set(2, forKey: shortcutIntroStepKey)
         for key in [
-            mascotCafeSeenKey, outsideWorkoutsSeenKey, bluetoothScaleIntroSeenKey, plusIntroSeenKey,
-            hostedUpsellSeenKey, meetDeveloperSeenKey, whatsNewSeenKey,
+            mascotCafeSeenKey, outsideWorkoutsSeenKey, workoutCaloriesSeenKey, bluetoothScaleIntroSeenKey,
+            plusIntroSeenKey, hostedUpsellSeenKey, meetDeveloperSeenKey, whatsNewSeenKey,
         ] {
             defaults.set(true, forKey: key)
         }

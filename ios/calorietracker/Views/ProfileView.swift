@@ -469,7 +469,9 @@ struct ProfileView: View {
                                 .settingsDetail()
                         }
                     }
+                    .id(SettingsTarget.energyBurn)
 
+                    WorkoutCaloriesRow()
                 }
                 .listRowBackground(AppColors.appCard)
 

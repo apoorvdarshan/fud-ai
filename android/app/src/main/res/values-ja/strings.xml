@@ -1738,9 +1738,6 @@
     <string name="cloud_backup_error_corrupt">バックアップファイルが破損しているか、不完全です。もう一度お試しください。</string>
     <string name="cloud_backup_error_local_io">このスマートフォン上のファイルを読み書きできませんでした。</string>
     <string name="cloud_backup_sign_in_unregistered">このビルドは、Googleドライブへのバックアップ用としてGoogleに認識されていません。Google Playからインストールした場合は、Fud AIのサポートにお問い合わせください。</string>
-    <string name="cd_flash_on">フラッシュ オン</string>
-    <string name="cd_flash_auto">フラッシュ 自動</string>
-    <string name="cd_flash_off">フラッシュ オフ</string>
     <string name="vm_goals_updated_format">%1$sに更新しました。</string>
     <string name="about_sherpa_notices_load_error">Sherpa-ONNXに関する通知を読み込めませんでした。</string>
     <string name="workout_day_push">プッシュ</string>

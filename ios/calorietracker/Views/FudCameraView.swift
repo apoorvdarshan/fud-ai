@@ -57,6 +57,11 @@ enum FudCameraDemo {
         return arguments.contains("--camera-demo") && arguments.contains("--ui-testing")
     }
 
+    /// `--camera-demo-barcode`: the camera opens in Barcode mode.
+    static var startsInBarcode: Bool {
+        isActive && ProcessInfo.processInfo.arguments.contains("--camera-demo-barcode")
+    }
+
     private static var didOpenAtLaunch = false
 
     /// True once per launch with `--camera-demo-open`: Home opens the camera.

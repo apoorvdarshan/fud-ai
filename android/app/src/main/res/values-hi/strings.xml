@@ -1753,9 +1753,6 @@
     <string name="cloud_backup_error_corrupt">बैकअप फ़ाइल ख़राब या अधूरी है। फिर से कोशिश करें।</string>
     <string name="cloud_backup_error_local_io">इस फ़ोन की एक फ़ाइल पढ़ी या लिखी नहीं जा सकी।</string>
     <string name="cloud_backup_sign_in_unregistered">Google, Drive बैकअप के लिए ऐप के इस बिल्ड को नहीं पहचानता। अगर आपने इसे Google Play से इंस्टॉल किया है, तो कृपया Fud AI सपोर्ट से संपर्क करें।</string>
-    <string name="cd_flash_on">फ़्लैश चालू</string>
-    <string name="cd_flash_auto">फ़्लैश ऑटो</string>
-    <string name="cd_flash_off">फ़्लैश बंद</string>
     <string name="vm_goals_updated_format">%1$s पर अपडेट किया गया।</string>
     <string name="about_sherpa_notices_load_error">Sherpa-ONNX के नोटिस लोड नहीं किए जा सके।</string>
     <string name="workout_day_push">पुश</string>

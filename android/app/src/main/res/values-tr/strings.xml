@@ -1766,9 +1766,6 @@
     <string name="cloud_backup_error_corrupt">Yedek dosyası hasarlı veya eksik. Tekrar deneyin.</string>
     <string name="cloud_backup_error_local_io">Bu telefondaki bir dosya okunamadı veya yazılamadı.</string>
     <string name="cloud_backup_sign_in_unregistered">Google, Drive yedeklemesi için uygulamanın bu sürümünü tanımıyor. Google Play\'den yüklediyseniz lütfen Fud AI destek ekibiyle iletişime geçin.</string>
-    <string name="cd_flash_on">Flaş açık</string>
-    <string name="cd_flash_auto">Flaş otomatik</string>
-    <string name="cd_flash_off">Flaş kapalı</string>
     <string name="vm_goals_updated_format">%1$s olarak güncellendi.</string>
     <string name="about_sherpa_notices_load_error">Sherpa-ONNX bildirimleri yüklenemedi.</string>
     <string name="workout_day_push">İtme</string>

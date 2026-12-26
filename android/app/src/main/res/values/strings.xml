@@ -1368,9 +1368,6 @@
     <string name="cd_remove_image">Remove image</string>
     <string name="cd_meal_photo">Photo %1$d</string>
     <string name="cd_remove_photo">Remove photo</string>
-    <string name="cd_flash_on">Flash on</string>
-    <string name="cd_flash_auto">Flash auto</string>
-    <string name="cd_flash_off">Flash off</string>
     <string name="cd_view_full_photo">View full photo</string>
     <string name="cd_add_image">Add image</string>
     <string name="cd_open_camera">Open camera</string>

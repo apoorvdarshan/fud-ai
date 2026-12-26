@@ -240,6 +240,11 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         }
     }
 
+    /// The torch goes out with the camera, for example during a call.
+    func sessionInterruptionEnded(_ session: ARSession) {
+        updateFlash()
+    }
+
     /// ARKit couldn't run: the standard camera takes over and the AR switch goes away.
     func session(_ session: ARSession, didFailWithError error: Error) {
         guard isARActive, !sessionFailed, !hasLeft else { return }
@@ -442,10 +447,12 @@ final class ARPortionCameraController: FoodCameraController, ARSessionDelegate {
         }
         guard let frame = sceneView.session.currentFrame else { return }
         isCapturing = true
-        // ARKit captures video frames without AVCapturePhotoSettings. In dim light
-        // (ARKit's neutral intensity is 1000), allow exposure to settle on a lit frame.
-        if photoFlashMode == .auto, let estimate = frame.lightEstimate,
-           estimate.ambientIntensity < 250, setTorch(true) {
+        // ARKit captures video frames without AVCapturePhotoSettings, so only the torch can
+        // light them: in dim light on Auto (ARKit's neutral intensity is 1000), and on On if
+        // it went out, for example after a call. Exposure then gets a moment to settle.
+        let isDim = frame.lightEstimate.map { $0.ambientIntensity < 250 } ?? false
+        let needsLight = photoFlashMode == .on ? !isTorchLit : photoFlashMode == .auto && isDim
+        if needsLight, setTorch(true) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
                 self?.captureARFrame()
             }

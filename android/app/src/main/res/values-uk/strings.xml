@@ -1798,9 +1798,6 @@
     <string name="cloud_backup_error_corrupt">Файл резервної копії пошкоджений або неповний. Спробуйте ще раз.</string>
     <string name="cloud_backup_error_local_io">Не вдалося прочитати або записати файл на цьому телефоні.</string>
     <string name="cloud_backup_sign_in_unregistered">Google не розпізнає цю збірку для резервного копіювання в Google Drive. Якщо ви встановили її з Google Play, зверніться до підтримки Fud AI.</string>
-    <string name="cd_flash_on">Спалах увімкнено</string>
-    <string name="cd_flash_auto">Автоспалах</string>
-    <string name="cd_flash_off">Спалах вимкнено</string>
     <string name="vm_goals_updated_format">Оновлено до %1$s.</string>
     <string name="about_sherpa_notices_load_error">Не вдалося завантажити примітки Sherpa-ONNX.</string>
     <string name="workout_day_push">Жим</string>

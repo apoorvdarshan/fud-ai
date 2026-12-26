@@ -1245,9 +1245,6 @@
     <string name="cd_remove_image">Odebrat obrázek</string>
     <string name="cd_meal_photo">Fotka %1$d</string>
     <string name="cd_remove_photo">Odstranit fotku</string>
-    <string name="cd_flash_on">Blesk zapnutý</string>
-    <string name="cd_flash_auto">Blesk automaticky</string>
-    <string name="cd_flash_off">Blesk vypnutý</string>
     <string name="cd_view_full_photo">Zobrazit celou fotku</string>
     <string name="cd_add_image">Přidat obrázek</string>
     <string name="cd_open_camera">Otevřít fotoaparát</string>

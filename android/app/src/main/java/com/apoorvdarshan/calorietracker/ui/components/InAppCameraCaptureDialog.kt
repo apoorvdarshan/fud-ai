@@ -18,8 +18,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -39,6 +41,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -52,7 +55,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -79,6 +81,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** The quality the earlier low-latency capture mode used; MAXIMIZE_QUALITY alone writes 100. */
 private const val PHOTO_JPEG_QUALITY = 95
+
+private val ShutterSize = 76.dp
 
 /** Barcodes the food camera's auto-detect accepts: the ones printed on packaged food. */
 private val PRODUCT_BARCODE_FORMATS = setOf(
@@ -145,12 +149,16 @@ fun InAppCameraCaptureDialog(
         if (foodCamera) onFoodFlashChanged(next)
     }
     var flashCamera by remember { mutableStateOf<Camera?>(null) }
+    // CameraX hands back the same Camera after a rebind, with its torch off again.
+    var bindCount by remember { mutableIntStateOf(0) }
 
     val barcodeAvailable = barcode != null
     val autoDetect = barcode?.autoDetect == true
     var chosenMode by rememberSaveable { mutableStateOf(FudCameraMode.PHOTO) }
     val mode = FudCameraRules.effectiveMode(chosenMode, barcodeAvailable, autoDetect)
     val watching = FudCameraRules.watchesForBarcodes(mode, barcodeAvailable, autoDetect)
+    // Barcode mode takes no photo, so its light is only on or off, starting from the photo's choice.
+    var barcodeLightOn by rememberSaveable { mutableStateOf(false) }
     var tipDismissed by rememberSaveable { mutableStateOf(false) }
     // Read by the analyzer: no barcode jumps while a photo is being taken.
     val capturing = remember { AtomicBoolean(false) }
@@ -239,7 +247,8 @@ fun InAppCameraCaptureDialog(
                     }
                 }
                 val captureBound = cameraProvider.isBound(capture)
-                flashCamera = camera.takeIf { captureBound && it.cameraInfo.hasFlashUnit() }
+                flashCamera = camera.takeIf { it.cameraInfo.hasFlashUnit() }
+                bindCount++
                 capture.flashMode = if (flashCamera != null) flashMode else ImageCapture.FLASH_MODE_OFF
                 imageCapture = capture.takeIf { captureBound }
                 focus.attach(camera, preview, previewView)
@@ -263,8 +272,11 @@ fun InAppCameraCaptureDialog(
     // CameraX gives an active torch priority over photo flash. Keep FLASH_MODE_ON
     // as a capture fallback if the camera cannot turn on continuous lighting.
     val light = flashCamera
-    if (foodCamera && light != null && mode == FudCameraMode.PHOTO && flashMode == ImageCapture.FLASH_MODE_ON) {
-        LifecycleResumeEffect(light, lifecycleOwner = lifecycleOwner) {
+    val shownFlash = if (mode == FudCameraMode.BARCODE) {
+        if (barcodeLightOn) CameraFlashMode.ON else CameraFlashMode.OFF
+    } else selection()
+    if (foodCamera && light != null && shownFlash == CameraFlashMode.ON) {
+        LifecycleResumeEffect(light, bindCount, lifecycleOwner = lifecycleOwner) {
             light.cameraControl.enableTorch(true)
             onPauseOrDispose { light.cameraControl.enableTorch(false) }
         }
@@ -301,54 +313,6 @@ fun InAppCameraCaptureDialog(
                 Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.cd_close_camera), tint = Color.White)
             }
 
-            if (light != null && mode == FudCameraMode.PHOTO && foodCamera) {
-                val (icon, label) = when (flashMode) {
-                    ImageCapture.FLASH_MODE_ON -> Icons.Filled.FlashOn to R.string.fud_camera_flash_on
-                    ImageCapture.FLASH_MODE_OFF -> Icons.Filled.FlashOff to R.string.fud_camera_flash_off
-                    else -> Icons.Filled.FlashAuto to R.string.fud_camera_flash_auto
-                }
-                val on = flashMode == ImageCapture.FLASH_MODE_ON
-                val foreground = if (on) Color.Black else Color.White
-                val modeText = stringResource(label)
-                Row(
-                    modifier = Modifier.align(Alignment.TopEnd)
-                        .padding(18.dp)
-                        .clip(CircleShape)
-                        .background(if (on) Color(0xFFFFCC00) else Color.Black.copy(alpha = 0.55f))
-                        .clickable(enabled = !isCapturing, role = Role.Button, onClick = ::cycleFlash)
-                        .semantics { stateDescription = modeText }
-                        .height(48.dp)
-                        .padding(horizontal = 14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(icon, contentDescription = stringResource(R.string.fud_camera_flash), tint = foreground)
-                    Text(modeText, color = foreground, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                }
-            } else if (light != null && mode == FudCameraMode.PHOTO) {
-                IconButton(
-                    onClick = ::cycleFlash,
-                    enabled = !isCapturing,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(18.dp)
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.45f))
-                ) {
-                    val (flashIcon, flashDesc) = when (flashMode) {
-                        ImageCapture.FLASH_MODE_ON -> Icons.Filled.FlashOn to stringResource(R.string.cd_flash_on)
-                        ImageCapture.FLASH_MODE_AUTO -> Icons.Filled.FlashAuto to stringResource(R.string.cd_flash_auto)
-                        else -> Icons.Filled.FlashOff to stringResource(R.string.cd_flash_off)
-                    }
-                    Icon(
-                        flashIcon,
-                        contentDescription = flashDesc,
-                        tint = if (flashMode == ImageCapture.FLASH_MODE_OFF) Color.White else AppColors.Calorie
-                    )
-                }
-            }
-
             error?.let {
                 Text(
                     text = it,
@@ -368,9 +332,20 @@ fun InAppCameraCaptureDialog(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
                     .padding(start = 24.dp, end = 24.dp, bottom = 28.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+            // Right above the shutter, in reach of the thumb. Beside it, long labels don't fit.
+            if (light != null) {
+                FlashButton(
+                    flash = shownFlash,
+                    enabled = !isCapturing,
+                    onClick = { if (mode == FudCameraMode.BARCODE) barcodeLightOn = !barcodeLightOn else cycleFlash() },
+                    modifier = Modifier.align(Alignment.Start)
+                )
+                Spacer(Modifier.height(8.dp))
+            }
             if (mode == FudCameraMode.BARCODE) {
                 BarcodeModeHint()
             } else {
@@ -421,7 +396,7 @@ fun InAppCameraCaptureDialog(
                 },
                 enabled = imageCapture != null && !isCapturing,
                 modifier = Modifier
-                    .size(76.dp)
+                    .size(ShutterSize)
                     .clip(CircleShape)
                     .background(Color.White.copy(alpha = 0.95f))
                     .border(5.dp, AppColors.Calorie, CircleShape)
@@ -447,7 +422,10 @@ fun InAppCameraCaptureDialog(
                 FudCameraModeSwitcher(
                     mode = mode,
                     enabled = !isCapturing,
-                    onSelect = { chosenMode = it }
+                    onSelect = {
+                        chosenMode = it
+                        barcodeLightOn = selection() == CameraFlashMode.ON
+                    }
                 )
             }
             }
@@ -464,6 +442,33 @@ fun InAppCameraCaptureDialog(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun FlashButton(flash: CameraFlashMode, enabled: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val (icon, label) = when (flash) {
+        CameraFlashMode.AUTO -> Icons.Filled.FlashAuto to R.string.fud_camera_flash_auto
+        CameraFlashMode.ON -> Icons.Filled.FlashOn to R.string.fud_camera_flash_on
+        CameraFlashMode.OFF -> Icons.Filled.FlashOff to R.string.fud_camera_flash_off
+    }
+    val on = flash == CameraFlashMode.ON
+    val foreground = if (on) Color.Black else Color.White
+    val modeText = stringResource(label)
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            // Dark grey, so it looks like a button on the black strip under the preview too.
+            .background(if (on) Color(0xFFFFCC00) else Color(0xFF333333).copy(alpha = 0.85f))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics { stateDescription = modeText }
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(icon, contentDescription = stringResource(R.string.fud_camera_flash), tint = foreground)
+        Text(modeText, color = foreground, fontWeight = FontWeight.Bold, fontSize = 15.sp)
     }
 }
 
@@ -497,14 +502,17 @@ private fun FudCameraModeSwitcher(mode: FudCameraMode, enabled: Boolean, onSelec
     }
 }
 
+/** Takes the shutter's place and height, so the Flash button above doesn't move. */
 @Composable
 private fun BarcodeModeHint() {
-    Column(
+    Row(
         modifier = Modifier
+            .heightIn(min = ShutterSize)
             .clip(RoundedCornerShape(AppLayout.CardCorner))
             .background(Color.Black.copy(alpha = 0.58f))
-            .padding(horizontal = 22.dp, vertical = 18.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             Icons.Filled.QrCodeScanner,
@@ -512,13 +520,11 @@ private fun BarcodeModeHint() {
             tint = AppColors.Calorie,
             modifier = Modifier.size(34.dp)
         )
-        Spacer(Modifier.height(10.dp))
         Text(
             stringResource(R.string.fud_camera_barcode_hint),
             color = Color.White,
             fontSize = 17.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
+            fontWeight = FontWeight.Bold
         )
     }
 }

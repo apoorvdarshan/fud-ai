@@ -1753,9 +1753,6 @@
     <string name="cloud_backup_error_corrupt">Ehtiyat nüsxə faylı zədələnib və ya natamamdır. Yenidən cəhd edin.</string>
     <string name="cloud_backup_error_local_io">Bu telefondakı faylı oxumaq və ya yazmaq mümkün olmadı.</string>
     <string name="cloud_backup_sign_in_unregistered">Google, Drive ehtiyat nüsxəsi üçün tətbiqin bu versiyasını tanımır. Onu Google Play-dən quraşdırmısınızsa, Fud AI dəstək xidməti ilə əlaqə saxlayın.</string>
-    <string name="cd_flash_on">Flaş yandırılıb</string>
-    <string name="cd_flash_auto">Flaş avtomatik</string>
-    <string name="cd_flash_off">Flaş söndürülüb</string>
     <string name="vm_goals_updated_format">Yeniləndi: %1$s.</string>
     <string name="about_sherpa_notices_load_error">Sherpa-ONNX bildirişlərini yükləmək mümkün olmadı.</string>
     <string name="workout_day_push">İtələmə</string>

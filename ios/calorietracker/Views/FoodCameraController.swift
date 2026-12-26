@@ -83,9 +83,15 @@ class FoodCameraController: UIViewController {
     private(set) var requestedMode: FudCameraMode = .photo
     private(set) var layout = FudCameraLayout.make(mode: .photo, arSupported: false, arEnabled: false, barcodeAvailable: false, autoDetect: false)
     private var barcodeFilter = BarcodeSightingFilter()
+    /// Dark grey, so Flash and AR look like buttons on the black strip under the preview too.
+    private static let buttonBackground = UIColor(white: 0.2, alpha: 0.85)
     private let arButton = UIButton(type: .system)
     private let flashButton = UIButton(type: .system)
     private var lightDevice: AVCaptureDevice?
+    /// Kept while ARKit and the standard camera swap, so the Flash button doesn't blink.
+    private var hasLight = false
+    /// Barcode mode takes no photo, so its light is only on or off, starting from the photo's choice.
+    private var barcodeLightOn = false
     var offersFlash: Bool { false }
     private(set) lazy var photoFlashMode: AVCaptureDevice.FlashMode = offersFlash ? FudCameraSettings.flashMode() : .auto
     private let modeControl = UISegmentedControl()
@@ -150,6 +156,9 @@ class FoodCameraController: UIViewController {
             DispatchQueue.main.async { self?.barcodeSeen(code) }
         }
         buildFudCameraControls()
+        #if DEBUG
+        if FudCameraDemo.startsInBarcode { requestedMode = .barcode }
+        #endif
         layout = currentLayout()
         applyLayoutToControls()
     }
@@ -382,8 +391,11 @@ class FoodCameraController: UIViewController {
         guard offersFlash else { return }
         if lightDevice !== device { setTorch(false) }
         lightDevice = device
+        if let device { hasLight = device.hasTorch || device.hasFlash }
         updateFlash()
     }
+
+    var isTorchLit: Bool { lightDevice?.isTorchActive == true }
 
     @discardableResult
     func setTorch(_ on: Bool) -> Bool {
@@ -391,7 +403,7 @@ class FoodCameraController: UIViewController {
         let mode: AVCaptureDevice.TorchMode = on ? .on : .off
         guard !on || (!hasLeft && UIApplication.shared.applicationState == .active && device.isTorchAvailable),
               device.isTorchModeSupported(mode) else { return false }
-        if device.torchMode == mode { return true }
+        if device.torchMode == mode, device.isTorchActive == on { return true }
         do {
             try device.lockForConfiguration()
             defer { device.unlockForConfiguration() }
@@ -404,29 +416,34 @@ class FoodCameraController: UIViewController {
     }
 
     @objc private func flashTapped() {
-        guard !hasLeft, !isCapturing, layout.showsShutter else { return }
-        switch photoFlashMode {
-        case .auto: photoFlashMode = .on
-        case .on: photoFlashMode = .off
-        default: photoFlashMode = .auto
+        guard !hasLeft, !isCapturing else { return }
+        if layout.mode == .barcode {
+            barcodeLightOn.toggle()
+        } else {
+            switch photoFlashMode {
+            case .auto: photoFlashMode = .on
+            case .on: photoFlashMode = .off
+            default: photoFlashMode = .auto
+            }
+            FudCameraSettings.setFlashMode(photoFlashMode)
         }
-        FudCameraSettings.setFlashMode(photoFlashMode)
         UISelectionFeedbackGenerator().selectionChanged()
         updateFlash()
     }
 
-    private func updateFlash() {
-        var available = lightDevice?.hasTorch == true || lightDevice?.hasFlash == true
+    func updateFlash() {
+        var available = hasLight
         #if DEBUG
         if FudCameraDemo.isActive { available = true }
         #endif
-        flashButton.isHidden = !offersFlash || !available || !layout.showsShutter
-        let on = photoFlashMode == .on
+        flashButton.isHidden = !offersFlash || !available
+        let mode: AVCaptureDevice.FlashMode = layout.mode == .barcode ? (barcodeLightOn ? .on : .off) : photoFlashMode
+        let on = mode == .on
         setTorch(on && !flashButton.isHidden)
         guard !flashButton.isHidden else { return }
         let title: String
         let symbol: String
-        switch photoFlashMode {
+        switch mode {
         case .on: (title, symbol) = (String(localized: "On", table: "FudCamera"), "bolt.fill")
         case .off: (title, symbol) = (String(localized: "Off", table: "FudCamera"), "bolt.slash.fill")
         default: (title, symbol) = (String(localized: "Auto", table: "FudCamera"), "bolt.badge.a.fill")
@@ -437,7 +454,7 @@ class FoodCameraController: UIViewController {
         config.cornerStyle = .capsule
         config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14)
         config.attributedTitle = AttributedString(title, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 15, weight: .bold)]))
-        config.baseBackgroundColor = on ? .systemYellow : UIColor.black.withAlphaComponent(0.55)
+        config.baseBackgroundColor = on ? .systemYellow : Self.buttonBackground
         config.baseForegroundColor = on ? .black : .white
         flashButton.configuration = config
         flashButton.accessibilityLabel = String(localized: "Flash", table: "FudCamera")
@@ -551,6 +568,7 @@ class FoodCameraController: UIViewController {
 
     @objc private func modeChanged() {
         requestedMode = modeControl.selectedSegmentIndex == 1 ? .barcode : .photo
+        barcodeLightOn = photoFlashMode == .on
         refreshLayout()
     }
 
@@ -571,6 +589,9 @@ class FoodCameraController: UIViewController {
         arButton.addTarget(self, action: #selector(arButtonTapped), for: .touchUpInside)
         arButton.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(arButton)
+        // The labels have a fixed size, so very large text would only blow up the icons.
+        flashButton.maximumContentSizeCategory = .extraExtraExtraLarge
+        arButton.maximumContentSizeCategory = .extraExtraExtraLarge
 
         modeControl.insertSegment(withTitle: String(localized: "Photo", table: "FudCamera"), at: 0, animated: false)
         modeControl.insertSegment(withTitle: String(localized: "Barcode", table: "FudCamera"), at: 1, animated: false)
@@ -596,6 +617,7 @@ class FoodCameraController: UIViewController {
         scanHint.textColor = .white
         scanHint.font = .preferredFont(forTextStyle: .headline)
         scanHint.adjustsFontForContentSizeCategory = true
+        scanHint.maximumContentSizeCategory = .accessibilityLarge
         scanHint.textAlignment = .center
         scanHint.numberOfLines = 0
         scanHint.translatesAutoresizingMaskIntoConstraints = false
@@ -603,31 +625,41 @@ class FoodCameraController: UIViewController {
         scanHintBackground.layer.cornerRadius = 18
         scanHintBackground.layer.cornerCurve = .continuous
         scanHintBackground.isUserInteractionEnabled = false
+        scanHintBackground.accessibilityIdentifier = "camera.scanHint"
         scanHintBackground.translatesAutoresizingMaskIntoConstraints = false
         scanHintBackground.addSubview(scanHint)
         view.insertSubview(scanHintBackground, belowSubview: bottomBar)
 
         let guide = view.safeAreaLayoutGuide
+        let scanFrameWidth = scanFrame.widthAnchor.constraint(
+            equalTo: view.widthAnchor, multiplier: BackCameraSelection.barcodeScanFrameWidthFraction
+        )
+        // Gives way on a short, wide screen (an iPad on its side), where it would reach the switcher.
+        scanFrameWidth.priority = .defaultHigh
         NSLayoutConstraint.activate([
+            // Flash and AR sit right above the shutter bar, in reach of the thumb. The switcher
+            // gets its own row above them: with long translations the three don't fit in one.
             flashButton.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 16),
             flashButton.centerYAnchor.constraint(equalTo: arButton.centerYAnchor),
             flashButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
             flashButton.trailingAnchor.constraint(lessThanOrEqualTo: arButton.leadingAnchor, constant: -8),
             arButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
-            arButton.topAnchor.constraint(equalTo: guide.topAnchor, constant: 12),
+            arButton.bottomAnchor.constraint(equalTo: bottomBar.topAnchor, constant: -8),
             arButton.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -16),
 
             modeControl.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            modeControl.bottomAnchor.constraint(equalTo: bottomBar.topAnchor, constant: -14),
-            modeControl.widthAnchor.constraint(equalToConstant: 220),
-            modeControl.heightAnchor.constraint(equalToConstant: 36),
+            modeControl.bottomAnchor.constraint(equalTo: arButton.topAnchor, constant: -6),
+            modeControl.widthAnchor.constraint(greaterThanOrEqualToConstant: 220),
+            modeControl.leadingAnchor.constraint(greaterThanOrEqualTo: guide.leadingAnchor, constant: 16),
+            modeControl.heightAnchor.constraint(equalToConstant: 44),
 
             scanFrame.centerXAnchor.constraint(equalTo: capturePreviewView.centerXAnchor),
             scanFrame.centerYAnchor.constraint(equalTo: capturePreviewView.centerYAnchor),
-            scanFrame.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: BackCameraSelection.barcodeScanFrameWidthFraction),
+            scanFrameWidth,
             scanFrame.heightAnchor.constraint(equalTo: scanFrame.widthAnchor, multiplier: 0.5),
+            scanFrame.bottomAnchor.constraint(lessThanOrEqualTo: modeControl.topAnchor, constant: -12),
 
-            scanHintBackground.topAnchor.constraint(equalTo: scanFrame.bottomAnchor, constant: 18),
+            scanHintBackground.bottomAnchor.constraint(equalTo: scanFrame.topAnchor, constant: -18),
             scanHintBackground.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             scanHintBackground.widthAnchor.constraint(lessThanOrEqualTo: view.widthAnchor, constant: -48),
             scanHint.leadingAnchor.constraint(equalTo: scanHintBackground.leadingAnchor, constant: 16),
@@ -645,7 +677,7 @@ class FoodCameraController: UIViewController {
             String(localized: "AR", table: "FudCamera"),
             attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 15, weight: .bold)])
         )
-        arButton.configuration?.baseBackgroundColor = arOn ? .systemYellow : UIColor.black.withAlphaComponent(0.55)
+        arButton.configuration?.baseBackgroundColor = arOn ? .systemYellow : Self.buttonBackground
         arButton.configuration?.baseForegroundColor = arOn ? .black : .white
         arButton.accessibilityValue = arOn
             ? String(localized: "On", table: "FudCamera")

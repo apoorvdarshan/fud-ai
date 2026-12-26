@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Defizit auf der Startseite</string>
+    <string name="home_deficit_question">Wie soll die Startseite dein Defizit zeigen?</string>
+    <string name="home_deficit_subtitle">So viel weniger isst du, als du verbrennst. Isst du mehr, wird ein Überschuss angezeigt.</string>
+    <string name="home_deficit_estimated">Geschätzt</string>
+    <string name="home_deficit_recommended">Empfohlen</string>
+    <string name="home_deficit_estimated_text">Startet mit deinem Profil und lernt dann aus deinen Einträgen. Was du isst und wie sich dein Gewicht verändert, zeigt, was du wirklich verbrennst. Eine Uhr kann nur schätzen.</string>
+    <string name="home_deficit_burned">Heute verbrannt</string>
+    <string name="home_deficit_burned_text">Nutzt, was %1$s bisher gezählt hat, und ändert sich deshalb den ganzen Tag. Uhren können stark danebenliegen.</string>
+    <string name="home_deficit_needs">Benötigt %1$s. Verbinde es unter Einstellungen → Gesundheit &amp; Daten.</string>
+    <string name="home_deficit_hidden">Ausgeblendet</string>
+    <string name="home_deficit_hidden_text">Weder Erhaltung noch Defizit auf der Startseite.</string>
+    <string name="home_deficit_footer">Du kannst das jederzeit unter Einstellungen → Ziele &amp; Ernährung ändern.</string>
+</resources>

@@ -62,9 +62,7 @@ import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.services.CalorieBalanceDirection
-import com.apoorvdarshan.calorietracker.services.DailySummaryPolicy
 import com.apoorvdarshan.calorietracker.services.WeightPrediction
-import com.apoorvdarshan.calorietracker.services.health.HealthDailyEnergy
 import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.rememberLaunchFill
@@ -78,34 +76,31 @@ import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
 internal fun CalorieHero(
     current: Int,
     goal: Int,
-    maintenance: Int?,
-    healthEnergy: HealthDailyEnergy?,
+    energy: HomeEnergySummary,
     steps: Int?,
     /** Where weight is heading. Opens Progress. */
     forecast: HomeForecast? = null,
     onForecastTap: () -> Unit = {}
 ) {
     val energyUnit = LocalEnergyUnit.current
-    val total = healthEnergy?.totalCalories
     val burn = when {
-        total != null && total > 0 -> stringResource(R.string.home_burned, energyUnit.number(total))
-        healthEnergy != null && healthEnergy.activeCalories > 0 ->
-            "${stringResource(R.string.weekly_recap_active_burn)}: ${energyUnit.number(healthEnergy.activeCalories)}"
+        energy.burned != null -> stringResource(R.string.home_burned, energyUnit.number(energy.burned))
+        energy.activeBurn != null ->
+            "${stringResource(R.string.weekly_recap_active_burn)}: ${energyUnit.number(energy.activeBurn)}"
         else -> null
     }
     val stepLabel = steps?.let { pluralStringResource(R.plurals.home_daily_steps, it, it.formattedWholeNumber()) }
     val estimates = buildList<HomeEstimate> {
-        if (maintenance != null && maintenance > 0) {
-            add(HomeEstimate(energyUnit.number(maintenance), stringResource(R.string.home_maintenance)))
-            if (current > 0) {
-                val balance = DailySummaryPolicy.balance(eatenCalories = current, burnedCalories = maintenance)
-                val label = when (balance.direction) {
-                    CalorieBalanceDirection.DEFICIT -> R.string.home_deficit
-                    CalorieBalanceDirection.SURPLUS -> R.string.home_surplus
-                    CalorieBalanceDirection.BALANCED -> R.string.home_balanced
-                }
-                add(HomeEstimate(energyUnit.number(balance.differenceCalories), stringResource(label), balance.direction))
+        energy.maintenance?.let {
+            add(HomeEstimate(energyUnit.number(it), stringResource(R.string.home_maintenance)))
+        }
+        energy.balance?.let { balance ->
+            val label = when (balance.direction) {
+                CalorieBalanceDirection.DEFICIT -> R.string.home_deficit
+                CalorieBalanceDirection.SURPLUS -> R.string.home_surplus
+                CalorieBalanceDirection.BALANCED -> R.string.home_balanced
             }
+            add(HomeEstimate(energyUnit.number(balance.differenceCalories), stringResource(label), balance.direction))
         }
     }
     val hasActivity = burn != null || stepLabel != null

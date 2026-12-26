@@ -16,8 +16,18 @@ class OnboardingRulesTest {
     @Test
     fun theWeightStudyIsSkippedUnlessItTakesPeople() {
         assertFalse(OnboardingStep.WEIGHT_STUDY in walk(WeightGoal.LOSE, offersStudy = false))
-        assertEquals(OnboardingStep.HEALTH_CONNECT, OnboardingRules.previous(OnboardingStep.PROVIDER, WeightGoal.LOSE))
+        assertEquals(OnboardingStep.HOME_DEFICIT, OnboardingRules.previous(OnboardingStep.PROVIDER, WeightGoal.LOSE))
         assertEquals(OnboardingStep.WEIGHT_STUDY, OnboardingRules.previous(OnboardingStep.PROVIDER, WeightGoal.LOSE, true))
+    }
+
+    @Test
+    fun theDeficitPageComesRightAfterHealthForEveryone() {
+        for (goal in WeightGoal.entries) for (offersStudy in listOf(true, false)) {
+            assertEquals(OnboardingStep.HOME_DEFICIT, OnboardingRules.next(OnboardingStep.HEALTH_CONNECT, goal, offersStudy))
+            assertEquals(OnboardingStep.HEALTH_CONNECT, OnboardingRules.previous(OnboardingStep.HOME_DEFICIT, goal, offersStudy))
+        }
+        assertEquals(OnboardingStep.WEIGHT_STUDY, OnboardingRules.next(OnboardingStep.HOME_DEFICIT, WeightGoal.LOSE, true))
+        assertEquals(OnboardingStep.PROVIDER, OnboardingRules.next(OnboardingStep.HOME_DEFICIT, WeightGoal.LOSE))
     }
 
     @Test

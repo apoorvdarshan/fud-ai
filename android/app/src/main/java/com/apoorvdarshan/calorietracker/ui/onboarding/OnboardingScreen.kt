@@ -185,6 +185,12 @@ private fun OnboardingPageContent(
             onToggle = vm::setHealthConnectEnabled,
             onContinue = goOn
         )
+        OnboardingStep.HOME_DEFICIT -> HomeDeficitStep(
+            selected = ui.homeDeficitSource,
+            healthConnected = ui.healthConnectEnabled,
+            onSelect = vm::setHomeDeficitSource,
+            onContinue = vm::answerHomeDeficit
+        )
         OnboardingStep.WEIGHT_STUDY -> WeightStudyStep(container.weightStudy, ui::buildProfile, vm::answerWeightStudy)
         OnboardingStep.PROVIDER -> ProviderStep(
             phase = page.aiPhase,

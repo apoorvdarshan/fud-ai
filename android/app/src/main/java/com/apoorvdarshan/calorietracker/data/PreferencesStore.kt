@@ -35,6 +35,7 @@ import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
+import com.apoorvdarshan.calorietracker.models.HomeDeficitSource
 import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MealSchedule
 import com.apoorvdarshan.calorietracker.models.MaintenanceRecord
@@ -1081,6 +1082,10 @@ class PreferencesStore(
     val energyUnit: Flow<EnergyUnit> = ds.data.map { EnergyUnit.fromStorage(it[Keys.ENERGY_UNIT]) }
     suspend fun setEnergyUnit(v: EnergyUnit) { ds.edit { it[Keys.ENERGY_UNIT] = v.storageValue } }
 
+    /** What Home counts the deficit from. Mirrors iOS "homeDeficitSource". */
+    val homeDeficitSource: Flow<HomeDeficitSource> = ds.data.map { HomeDeficitSource.fromStorage(it[Keys.HOME_DEFICIT_SOURCE]) }
+    suspend fun setHomeDeficitSource(v: HomeDeficitSource) { ds.edit { it[Keys.HOME_DEFICIT_SOURCE] = v.storageValue } }
+
     /** Null until chosen, so the first meal share asks once. Mirrors iOS "mealShareLinkStyle". */
     val mealShareLinkStyle: Flow<MealShareLinkStyle?> = ds.data.map { MealShareLinkStyle.fromStorage(it[Keys.MEAL_SHARE_LINK_STYLE]) }
     suspend fun setMealShareLinkStyle(v: MealShareLinkStyle) { ds.edit { it[Keys.MEAL_SHARE_LINK_STYLE] = v.storageValue } }
@@ -1994,6 +1999,10 @@ class PreferencesStore(
     val hasSeenOutsideWorkoutsIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] ?: false }
     suspend fun setHasSeenOutsideWorkoutsIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] = v } }
 
+    /// "How should Home show your deficit?". Set only by its own button.
+    val hasSeenHomeDeficitIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_HOME_DEFICIT_INTRO] ?: false }
+    suspend fun setHasSeenHomeDeficitIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_HOME_DEFICIT_INTRO] = v } }
+
     /// "How workout calories count". Set only by its own buttons.
     val hasSeenWorkoutCaloriesIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_WORKOUT_CALORIES_INTRO] ?: false }
     suspend fun setHasSeenWorkoutCaloriesIntro(v: Boolean) { ds.edit { it[Keys.HAS_SEEN_WORKOUT_CALORIES_INTRO] = v } }
@@ -2204,6 +2213,7 @@ class PreferencesStore(
         val HAS_SEEN_WEIGHT_STUDY_INTRO = booleanPreferencesKey("weightStudy.introSeen")
         val HAS_SEEN_PLUS_INTRO = booleanPreferencesKey("updateIntro.plus.seen")
         val HAS_SEEN_OUTSIDE_WORKOUTS_INTRO = booleanPreferencesKey("updateIntro.outsideWorkouts.seen")
+        val HAS_SEEN_HOME_DEFICIT_INTRO = booleanPreferencesKey("updateIntro.homeDeficit.seen")
         val HAS_SEEN_WORKOUT_CALORIES_INTRO = booleanPreferencesKey("updateIntro.workoutCalories.seen")
         val LAST_FREE_SCAN_HANDLED = booleanPreferencesKey("hostedAI.lastFreeScanHandled")
         // Epoch milliseconds as a string: a Drive backup carries no long values.
@@ -2263,6 +2273,7 @@ class PreferencesStore(
         val APP_THEME_COLOR = stringPreferencesKey("appThemeColor")
         val WEEK_STARTS_MONDAY = booleanPreferencesKey("weekStartsOnMonday")
         val ENERGY_UNIT = stringPreferencesKey("energyUnit")
+        val HOME_DEFICIT_SOURCE = stringPreferencesKey("homeDeficitSource")
         val MEAL_SHARE_LINK_STYLE = stringPreferencesKey("mealShareLinkStyle")
         val QUICK_ACTION_1 = stringPreferencesKey("quickAction.slot1")
         val QUICK_ACTION_2 = stringPreferencesKey("quickAction.slot2")
@@ -2341,6 +2352,7 @@ class PreferencesStore(
             prefs[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] = true
             prefs[Keys.HAS_SEEN_PLUS_INTRO] = true
             prefs[Keys.HAS_SEEN_OUTSIDE_WORKOUTS_INTRO] = true
+            prefs[Keys.HAS_SEEN_HOME_DEFICIT_INTRO] = true
             prefs[Keys.HAS_SEEN_WORKOUT_CALORIES_INTRO] = true
         }
 

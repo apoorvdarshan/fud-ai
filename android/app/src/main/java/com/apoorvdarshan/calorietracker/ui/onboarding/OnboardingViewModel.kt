@@ -11,6 +11,7 @@ import com.apoorvdarshan.calorietracker.backup.DriveCloudBackupClient
 import com.apoorvdarshan.calorietracker.models.ActivityLevel
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.Gender
+import com.apoorvdarshan.calorietracker.models.HomeDeficitSource
 import com.apoorvdarshan.calorietracker.models.UnitRegion
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightGoal
@@ -39,7 +40,7 @@ import java.time.ZoneId
 enum class OnboardingStep {
     WELCOME, GENDER, BIRTHDAY, HEIGHT_WEIGHT, BODY_FAT,
     ACTIVITY, GOAL, GOAL_WEIGHT, GOAL_SPEED,
-    NOTIFICATIONS, HEALTH_CONNECT, WEIGHT_STUDY, PROVIDER,
+    NOTIFICATIONS, HEALTH_CONNECT, HOME_DEFICIT, WEIGHT_STUDY, PROVIDER,
     BUILDING_PLAN, PLAN_READY
 }
 
@@ -87,6 +88,7 @@ data class OnboardingState(
     val weightMetric: Boolean = false,
     val notificationsEnabled: Boolean = false,
     val healthConnectEnabled: Boolean = false,
+    val homeDeficitSource: HomeDeficitSource = HomeDeficitSource.Default,
     val aiPhase: OnboardingAiPhase = OnboardingAiPhase.CHOICE,
     val aiProvider: AIProvider = AIProvider.GEMINI,
     val aiModel: String = AIProvider.GEMINI.defaultModel,
@@ -278,6 +280,12 @@ class OnboardingViewModel(internal val container: AppContainer) : ViewModel() {
     }
     fun setHealthConnectEnabled(v: Boolean) {
         _ui.value = _ui.value.copy(healthConnectEnabled = v)
+    }
+    fun setHomeDeficitSource(v: HomeDeficitSource) { _ui.value = _ui.value.copy(homeDeficitSource = v) }
+    fun answerHomeDeficit() {
+        val source = _ui.value.homeDeficitSource
+        viewModelScope.launch { container.prefs.setHomeDeficitSource(source) }
+        next(OnboardingStep.HOME_DEFICIT)
     }
     fun setAiProvider(p: AIProvider) {
         // Update state synchronously so a slow prefs write can't overwrite a key the user typed
@@ -587,7 +595,10 @@ class OnboardingViewModel(internal val container: AppContainer) : ViewModel() {
                 prefs.setOnboardingCompleted(false)
                 val heightMetric = prefs.heightUnit.first() == "cm"
                 val weightMetric = prefs.weightUnit.first() == "kg"
-                _ui.update { it.copy(heightMetric = heightMetric, weightMetric = weightMetric) }
+                val homeDeficitSource = prefs.homeDeficitSource.first()
+                _ui.update {
+                    it.copy(heightMetric = heightMetric, weightMetric = weightMetric, homeDeficitSource = homeDeficitSource)
+                }
             }
             _returning.update {
                 it.copy(restoredBackup = true, restoredSetup = hasSetup).finished(

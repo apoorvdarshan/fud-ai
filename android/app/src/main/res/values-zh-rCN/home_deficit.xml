@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">主页上的热量缺口</string>
+    <string name="home_deficit_question">主页要怎样显示热量缺口？</string>
+    <string name="home_deficit_subtitle">也就是你吃的比消耗的少多少。如果吃得更多，会显示盈余。</string>
+    <string name="home_deficit_estimated">估算</string>
+    <string name="home_deficit_recommended">推荐</string>
+    <string name="home_deficit_estimated_text">先根据你的个人资料计算，再从你的记录中学习。你吃了什么、体重如何变化，能反映你真正消耗了多少。手表只能猜测。</string>
+    <string name="home_deficit_burned">今日消耗</string>
+    <string name="home_deficit_burned_text">使用 %1$s 到目前为止统计的数据，所以一整天都会变化。手表的误差可能很大。</string>
+    <string name="home_deficit_needs">需要 %1$s。请在“设置 → 健康与数据”中连接。</string>
+    <string name="home_deficit_hidden">隐藏</string>
+    <string name="home_deficit_hidden_text">主页不显示维持热量和热量缺口。</string>
+    <string name="home_deficit_footer">你可以随时在“设置 → 目标与营养”中更改。</string>
+</resources>

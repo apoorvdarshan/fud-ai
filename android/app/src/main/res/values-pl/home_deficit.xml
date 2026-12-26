@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Deficyt na ekranie głównym</string>
+    <string name="home_deficit_question">Jak ekran główny ma pokazywać deficyt?</string>
+    <string name="home_deficit_subtitle">O ile mniej jesz, niż spalasz. Jeśli zjesz więcej, pokaże się nadwyżka.</string>
+    <string name="home_deficit_estimated">Szacowany</string>
+    <string name="home_deficit_recommended">Zalecane</string>
+    <string name="home_deficit_estimated_text">Zaczyna od Twojego profilu, a potem uczy się z Twoich wpisów. To, co jesz, i to, jak zmienia się Twoja waga, pokazuje, ile naprawdę spalasz. Zegarek może tylko zgadywać.</string>
+    <string name="home_deficit_burned">Spalone dzisiaj</string>
+    <string name="home_deficit_burned_text">Używa tego, co do tej pory policzyła aplikacja %1$s, więc zmienia się przez cały dzień. Zegarki mogą się mocno mylić.</string>
+    <string name="home_deficit_needs">Wymaga %1$s. Połącz w Ustawienia → Zdrowie i dane.</string>
+    <string name="home_deficit_hidden">Ukryty</string>
+    <string name="home_deficit_hidden_text">Bez utrzymania i deficytu na ekranie głównym.</string>
+    <string name="home_deficit_footer">Możesz to zmienić w każdej chwili w Ustawienia → Cele i odżywianie.</string>
+</resources>

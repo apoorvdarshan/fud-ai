@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Tekort op Home</string>
+    <string name="home_deficit_question">Hoe moet Home je tekort tonen?</string>
+    <string name="home_deficit_subtitle">Hoeveel minder je eet dan je verbrandt. Eet je meer, dan zie je een overschot.</string>
+    <string name="home_deficit_estimated">Geschat</string>
+    <string name="home_deficit_recommended">Aanbevolen</string>
+    <string name="home_deficit_estimated_text">Begint bij je profiel en leert daarna van je gegevens. Wat je eet en hoe je gewicht verandert, laten zien wat je echt verbrandt. Een horloge kan alleen gokken.</string>
+    <string name="home_deficit_burned">Vandaag verbrand</string>
+    <string name="home_deficit_burned_text">Gebruikt wat %1$s tot nu toe heeft geteld, dus het verandert de hele dag. Horloges kunnen er flink naast zitten.</string>
+    <string name="home_deficit_needs">Vereist %1$s. Verbind het via Instellingen → Gezondheid &amp; gegevens.</string>
+    <string name="home_deficit_hidden">Verborgen</string>
+    <string name="home_deficit_hidden_text">Geen onderhoud of tekort op Home.</string>
+    <string name="home_deficit_footer">Je kunt dit altijd wijzigen via Instellingen → Doelen &amp; voeding.</string>
+</resources>

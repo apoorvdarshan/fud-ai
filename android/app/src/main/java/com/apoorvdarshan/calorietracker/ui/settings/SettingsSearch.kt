@@ -33,6 +33,7 @@ import com.apoorvdarshan.calorietracker.R.string as S
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.AppLanguage
 import com.apoorvdarshan.calorietracker.models.FoodLogMethod
+import com.apoorvdarshan.calorietracker.models.HomeDeficitSource
 import com.apoorvdarshan.calorietracker.models.OptionalNutrient
 import com.apoorvdarshan.calorietracker.models.ProductInfoField
 import com.apoorvdarshan.calorietracker.models.QuickAction
@@ -44,7 +45,7 @@ import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.text.Normalizer
 
 internal enum class SettingsTarget(val route: String? = null) {
-    TOP, ENERGY_BURN, TARGETS, WATER, FASTING, NOTIFICATIONS, LOGGING, UNITS, TRANSFER, DELETION, STORAGE,
+    TOP, ENERGY_BURN, HOME_DEFICIT, TARGETS, WATER, FASTING, NOTIFICATIONS, LOGGING, UNITS, TRANSFER, DELETION, STORAGE,
     PROVIDER, VOICE, BEHAVIOR, MINUTES, LAUNCH, MASCOT, FALLBACK, DOWNLOADS, TEXT, KEYS, PHOTO_BACKUPS, TEXT_BACKUPS,
     FREE_OPTIONS, ADVANCED, INSTRUCTIONS,
     MEASUREMENTS(FudAIRoutes.BODY_MEASUREMENTS), ALLERGENS(FudAIRoutes.ALLERGEN_SENSITIVITIES),
@@ -126,6 +127,9 @@ private class SettingsIndex(res: Resources) {
             add(S.settings_weight_goal, S.settings_goal_weight, S.settings_weekly_change, S.settings_activity_level,
                 S.settings_adaptive_goals, S.settings_energy_goals, aliases = "lose gain maintain burn")
             add(S.workout_calories_title, target = SettingsTarget.ENERGY_BURN, aliases = "exercise burn watch")
+            add(S.home_deficit_title, target = SettingsTarget.HOME_DEFICIT,
+                aliases = "surplus net calories burned maintenance hide " +
+                    HomeDeficitSource.entries.joinToString(" ") { res.getString(it.titleRes) })
             add(S.settings_section_daily_targets, S.optional_calorie_range, S.settings_calories, S.settings_estimated_maintenance,
                 S.macro_protein, S.macro_carbs, S.macro_fat, S.settings_recalculate_goals,
                 target = SettingsTarget.TARGETS, aliases = "macros kcal lock")

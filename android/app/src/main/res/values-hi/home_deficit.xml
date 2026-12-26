@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">होम पर डेफ़िसिट</string>
+    <string name="home_deficit_question">होम पर आपका डेफ़िसिट कैसे दिखे?</string>
+    <string name="home_deficit_subtitle">आप जितना बर्न करते हैं, उससे कितना कम खाते हैं। ज़्यादा खाने पर सरप्लस दिखता है।</string>
+    <string name="home_deficit_estimated">अनुमानित</string>
+    <string name="home_deficit_recommended">सुझाया गया</string>
+    <string name="home_deficit_estimated_text">आपकी प्रोफ़ाइल से शुरू होता है, फिर आपके रिकॉर्ड से सीखता है। आप क्या खाते हैं और आपका वज़न कैसे बदलता है, इसी से पता चलता है कि आप असल में कितना बर्न करते हैं। घड़ी सिर्फ़ अंदाज़ा लगा सकती है।</string>
+    <string name="home_deficit_burned">आज बर्न हुई</string>
+    <string name="home_deficit_burned_text">%1$s ने अब तक जितना गिना है, उसका इस्तेमाल करता है, इसलिए दिन भर बदलता रहता है। घड़ियाँ काफ़ी ग़लत हो सकती हैं।</string>
+    <string name="home_deficit_needs">इसके लिए %1$s चाहिए। इसे सेटिंग्स → स्वास्थ्य और डेटा में कनेक्ट करें।</string>
+    <string name="home_deficit_hidden">छिपा हुआ</string>
+    <string name="home_deficit_hidden_text">होम पर मेंटेनेंस और डेफ़िसिट नहीं दिखेगा।</string>
+    <string name="home_deficit_footer">आप इसे कभी भी सेटिंग्स → लक्ष्य और पोषण में बदल सकते हैं।</string>
+</resources>

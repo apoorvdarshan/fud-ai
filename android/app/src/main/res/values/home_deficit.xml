@@ -1,0 +1,15 @@
+<resources>
+    <!-- Shares its words with the iOS app. %1$s is Health Connect. -->
+    <string name="home_deficit_title">Deficit on Home</string>
+    <string name="home_deficit_question">How should Home show your deficit?</string>
+    <string name="home_deficit_subtitle">How much less you eat than you burn. If you eat more, it shows a surplus.</string>
+    <string name="home_deficit_estimated">Estimated</string>
+    <string name="home_deficit_recommended">Recommended</string>
+    <string name="home_deficit_estimated_text">Starts from your profile, then learns from your logs. What you eat and how your weight changes show what you really burn. A watch can only guess.</string>
+    <string name="home_deficit_burned">Burned today</string>
+    <string name="home_deficit_burned_text">Uses what %1$s has counted so far, so it changes all day. Watches can be far off.</string>
+    <string name="home_deficit_needs">Needs %1$s. Connect it in Settings → Health &amp; Data.</string>
+    <string name="home_deficit_hidden">Hidden</string>
+    <string name="home_deficit_hidden_text">No maintenance or deficit on Home.</string>
+    <string name="home_deficit_footer">You can change this anytime in Settings → Goals &amp; Nutrition.</string>
+</resources>

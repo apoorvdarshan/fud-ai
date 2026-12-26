@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Deficit na domovské obrazovce</string>
+    <string name="home_deficit_question">Jak má domovská obrazovka ukazovat deficit?</string>
+    <string name="home_deficit_subtitle">O kolik míň jíš, než spálíš. Když sníš víc, ukáže se přebytek.</string>
+    <string name="home_deficit_estimated">Odhad</string>
+    <string name="home_deficit_recommended">Doporučeno</string>
+    <string name="home_deficit_estimated_text">Začíná z tvého profilu a pak se učí z tvých záznamů. Co jíš a jak se mění tvá váha, ukazuje, kolik opravdu spálíš. Hodinky to můžou jen odhadovat.</string>
+    <string name="home_deficit_burned">Spáleno dnes</string>
+    <string name="home_deficit_burned_text">Používá to, co zatím napočítal %1$s, takže se během dne mění. Hodinky se můžou hodně mýlit.</string>
+    <string name="home_deficit_needs">Vyžaduje %1$s. Připoj ho v Nastavení → Zdraví a data.</string>
+    <string name="home_deficit_hidden">Skryto</string>
+    <string name="home_deficit_hidden_text">Na domovské obrazovce nebude udržování ani deficit.</string>
+    <string name="home_deficit_footer">Můžeš to kdykoli změnit v Nastavení → Cíle a výživa.</string>
+</resources>

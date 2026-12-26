@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Déficit sur l’accueil</string>
+    <string name="home_deficit_question">Comment l’accueil doit-il afficher ton déficit ?</string>
+    <string name="home_deficit_subtitle">Ce que tu manges en moins par rapport à ce que tu brûles. Si tu manges plus, un surplus s’affiche.</string>
+    <string name="home_deficit_estimated">Estimé</string>
+    <string name="home_deficit_recommended">Recommandé</string>
+    <string name="home_deficit_estimated_text">Part de ton profil, puis apprend de tes données. Ce que tu manges et l’évolution de ton poids montrent ce que tu brûles vraiment. Une montre ne peut que deviner.</string>
+    <string name="home_deficit_burned">Brûlé aujourd’hui</string>
+    <string name="home_deficit_burned_text">Utilise ce que %1$s a compté jusqu’ici, donc le chiffre change toute la journée. Les montres peuvent beaucoup se tromper.</string>
+    <string name="home_deficit_needs">Nécessite %1$s. Connecte-le dans Réglages → Santé et données.</string>
+    <string name="home_deficit_hidden">Masqué</string>
+    <string name="home_deficit_hidden_text">Ni maintien ni déficit sur l’accueil.</string>
+    <string name="home_deficit_footer">Tu peux changer ce choix à tout moment dans Réglages → Objectifs et nutrition.</string>
+</resources>

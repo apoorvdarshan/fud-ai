@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">ホームの不足カロリー</string>
+    <string name="home_deficit_question">ホームに不足カロリーをどう表示しますか？</string>
+    <string name="home_deficit_subtitle">消費した分より、どれだけ少なく食べたかです。多く食べると超過と表示します。</string>
+    <string name="home_deficit_estimated">推定</string>
+    <string name="home_deficit_recommended">おすすめ</string>
+    <string name="home_deficit_estimated_text">プロフィールから計算を始め、その後はあなたの記録から学びます。食べたものと体重の変化が、本当の消費カロリーを示します。ウォッチは推測しかできません。</string>
+    <string name="home_deficit_burned">今日の消費</string>
+    <string name="home_deficit_burned_text">%1$sがこれまでに数えた分を使うので、1日の間に変わります。ウォッチは大きくずれることがあります。</string>
+    <string name="home_deficit_needs">%1$sが必要です。設定 → ヘルスとデータで接続してください。</string>
+    <string name="home_deficit_hidden">非表示</string>
+    <string name="home_deficit_hidden_text">ホームに維持カロリーも不足カロリーも表示しません。</string>
+    <string name="home_deficit_footer">設定 → 目標と栄養でいつでも変更できます。</string>
+</resources>

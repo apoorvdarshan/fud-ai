@@ -92,25 +92,40 @@ class PostUpdatePromptRulesTest {
     }
 
     @Test
-    fun `workout calories are explained after the offer and before the shortcuts`() {
-        assertFalse(PostUpdatePromptRules.shouldExplainWorkoutCalories(outsideWorkouts(), seen = false))
+    fun `the deficit is asked after the offer and before workout calories`() {
+        assertFalse(PostUpdatePromptRules.shouldAskHomeDeficit(outsideWorkouts(), seen = false))
         // Not needed, already seen, or a profile that can't be read: it follows in the same launch.
         for (offer in listOf(OutsideWorkouts.DONE, OutsideWorkouts.SEEN, null)) {
-            assertTrue(PostUpdatePromptRules.shouldExplainWorkoutCalories(offer, seen = false))
+            assertTrue(PostUpdatePromptRules.shouldAskHomeDeficit(offer, seen = false))
+            // Alone on its launch, also for someone who has seen the ones after it.
+            assertFalse(shouldExplainWorkoutCalories(offer, seen = false, homeDeficitSeen = false))
+            assertFalse(shouldIntroduceShortcuts(offer, step = 0, homeDeficitSeen = false))
+            // Once only; then workout calories get their turn.
+            assertFalse(PostUpdatePromptRules.shouldAskHomeDeficit(offer, seen = true))
+            assertTrue(shouldExplainWorkoutCalories(offer, seen = false))
+        }
+    }
+
+    @Test
+    fun `workout calories are explained after the offer and before the shortcuts`() {
+        assertFalse(shouldExplainWorkoutCalories(outsideWorkouts(), seen = false))
+        // Not needed, already seen, or a profile that can't be read: it follows in the same launch.
+        for (offer in listOf(OutsideWorkouts.DONE, OutsideWorkouts.SEEN, null)) {
+            assertTrue(shouldExplainWorkoutCalories(offer, seen = false))
             assertFalse(shouldIntroduceShortcuts(offer, step = 0, workoutCaloriesSeen = false))
             // Once only; then the shortcuts get their turn.
-            assertFalse(PostUpdatePromptRules.shouldExplainWorkoutCalories(offer, seen = true))
+            assertFalse(shouldExplainWorkoutCalories(offer, seen = true))
             assertTrue(shouldIntroduceShortcuts(offer, step = 0))
         }
     }
 
     @Test
-    fun `a new user never gets the workout calories explanation or the other introductions`() {
+    fun `a new user never gets the deficit question or the other introductions`() {
         val prefs = mutablePreferencesOf()
         PreferencesStore.markUpdatePromptsSeen(prefs)
         assertEquals(2, prefs[intPreferencesKey("updateIntro.homeShortcuts.step")])
         for (key in listOf(
-            "updateIntro.outsideWorkouts.seen", "updateIntro.workoutCalories.seen",
+            "updateIntro.outsideWorkouts.seen", "updateIntro.homeDeficit.seen", "updateIntro.workoutCalories.seen",
             "updateIntro.bluetoothScale.seen", "updateIntro.plus.seen"
         )) {
             assertEquals(key, true, prefs[booleanPreferencesKey(key)])
@@ -187,8 +202,15 @@ class PostUpdatePromptRulesTest {
         assertTrue(PostUpdatePromptRules.shouldOfferYearly(endingExpiryMillis = expiry + 1_001, shownForMillis = expiry))
     }
 
-    private fun shouldIntroduceShortcuts(offer: OutsideWorkouts?, step: Int, workoutCaloriesSeen: Boolean = true) =
-        PostUpdatePromptRules.shouldIntroduceShortcuts(offer, workoutCaloriesSeen, step)
+    private fun shouldExplainWorkoutCalories(offer: OutsideWorkouts?, seen: Boolean, homeDeficitSeen: Boolean = true) =
+        PostUpdatePromptRules.shouldExplainWorkoutCalories(offer, homeDeficitSeen, seen)
+
+    private fun shouldIntroduceShortcuts(
+        offer: OutsideWorkouts?,
+        step: Int,
+        workoutCaloriesSeen: Boolean = true,
+        homeDeficitSeen: Boolean = true
+    ) = PostUpdatePromptRules.shouldIntroduceShortcuts(offer, homeDeficitSeen, workoutCaloriesSeen, step)
 
     private val today = LocalDate.parse("2026-12-22")
 

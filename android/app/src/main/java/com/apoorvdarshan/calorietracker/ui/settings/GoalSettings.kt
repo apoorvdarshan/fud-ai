@@ -156,6 +156,8 @@ internal fun GoalSettings(
                     onDismissRequest = close
                 )
             }
+            SettingsDivider()
+            HomeDeficitSettings(vm.container.prefs, ui.healthConnectEnabled)
         }
     }
 

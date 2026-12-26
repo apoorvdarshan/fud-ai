@@ -136,6 +136,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 private sealed interface AddMenuDestination {
     data class FoodGroup(val index: Int) : AddMenuDestination
@@ -643,8 +644,13 @@ DisposableEffect(lifecycleOwner, vm) {
                         goal = ui.profile?.effectiveCalories ?: 2000,
                         // Like the steps, these keep the last day's values for the moment the new
                         // day's take to load; hiding them would make the whole summary jump.
-                        maintenance = ui.maintenance?.calories?.takeUnless { isPlanned },
-                        healthEnergy = (ui.healthEnergy?.second ?: demo?.energy)?.takeUnless { isPlanned },
+                        energy = HomeEnergySummary.of(
+                            source = ui.homeDeficitSource,
+                            eaten = ui.caloriesToday,
+                            maintenance = ui.maintenance?.calories?.takeUnless { isPlanned },
+                            healthEnergy = (ui.healthEnergy?.second ?: demo?.energy)?.takeUnless { isPlanned },
+                            profileBmr = ui.profile?.bmr?.roundToInt()
+                        ),
                         steps = (ui.dailySteps ?: demo?.steps)?.takeUnless { isPlanned },
                         forecast = ui.weightForecast?.takeIf { ui.date == LocalDate.now() }
                             ?.let { homeForecast(it, WeightForecastFormat(usesPounds = !ui.weightMetric)) },

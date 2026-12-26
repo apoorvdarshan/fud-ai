@@ -1,6 +1,7 @@
 import Foundation
 
-/// Stable categories keep remote response bodies out of user-facing messages.
+/// Stable categories keep remote response bodies out of user-facing messages. Only `accessRefused` can
+/// come with the provider's reason.
 enum AIErrorKind: String, CaseIterable {
     case noKey = "ai.error.no_key"
     case imageConversion = "ai.error.image_conversion"
@@ -15,6 +16,8 @@ enum AIErrorKind: String, CaseIterable {
     case modelUnavailable = "ai.error.model"
     case rateLimited = "ai.error.rate_limit"
     case keyRejected = "ai.error.key_rejected"
+    /// The key works, but not for this model, plan, region or account.
+    case accessRefused = "ai.error.access_refused"
     case signInHuggingFace = "ai.error.sign_in_hugging_face"
     case signInOpenRouter = "ai.error.sign_in_openrouter"
     case overloaded = "ai.error.overloaded"
@@ -40,6 +43,7 @@ enum AIErrorKind: String, CaseIterable {
         case .modelUnavailable: "The selected model or API endpoint is unavailable. Check the model and API URL in Settings → AI Models."
         case .rateLimited: "Rate limit hit on your API key. Wait a minute, or switch provider in Settings → AI Models. If you use a free tier, check whether its daily quota is used up."
         case .keyRejected: "Your API key was rejected. Open Settings → AI Models and re-paste a valid key."
+        case .accessRefused: "The AI provider refused access. Your key may not include this model, plan or region. Check your account with the provider, or pick another model in Settings → AI Models."
         case .signInHuggingFace: "Sign in to Hugging Face again in Settings → AI Models."
         case .signInOpenRouter: "Sign in to OpenRouter again in Settings → AI Models."
         case .overloaded: "The AI provider is overloaded right now. We retried a few times — try again in a minute, or switch provider/model in Settings → AI Models."
@@ -55,12 +59,30 @@ enum AIErrorKind: String, CaseIterable {
         NSLocalizedString(rawValue, tableName: "AIErrorMessages", bundle: .main, value: defaultMessage, comment: "Actionable AI request error")
     }
 
-    static func classify(status: Int, raw: String) -> AIErrorKind {
+    /// - Parameter reason: the provider's own words from `ProviderReason.shown`, if it gave any.
+    static func accessRefusedMessage(_ reason: String?) -> String {
+        guard let reason else { return accessRefused.message }
+        let format = NSLocalizedString("ai.error.access_refused_reason", tableName: "AIErrorMessages", bundle: .main,
+            value: "The AI provider refused access: “%@”. Check your account with the provider, or pick another model in Settings → AI Models.",
+            comment: "%@ is the reason in the words of the AI provider")
+        return String(format: format, reason)
+    }
+
+    static func classify(status: Int, raw: String) -> AIErrorKind { classify(status: status, raw: raw, message: raw) }
+
+    /// - Parameter message: the provider's own text in `raw`, or nil when it sent none that can be read.
+    static func classify(status: Int, raw: String, message: String?) -> AIErrorKind {
         let text = raw.lowercased()
+        let said = status == 400 ? text : (message ?? "").lowercased()
+        func isAbout(_ pattern: String, _ text: String) -> Bool { text.range(of: pattern, options: .regularExpression) != nil }
         func has(_ markers: String...) -> Bool { markers.contains { text.contains($0) } }
         // OpenRouter's 403 for a spending limit the person set on the key.
         if has("key limit exceeded") { return has("daily") ? .dailyQuota : .quota }
-        if status == 401 || status == 403 || (status == 400 && has("api key not valid", "api_key_invalid", "api key expired", "api_key_expired")) { return .keyRejected }
+        if [400, 401, 403].contains(status),
+           isAbout(keyProblem, said.replacingOccurrences(of: "[_-]", with: " ", options: .regularExpression)) { return .keyRejected }
+        if status == 403, !raw.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return .accessRefused }
+        if status == 401, isAbout(accessProblem, said) { return .accessRefused }
+        if status == 401 || status == 403 { return .keyRejected }
         if status == 402 || has("insufficient credits", "insufficient credit", "credit balance is too low", "out of credits", "insufficient balance", "billing_hard_limit_reached") { return .credits }
         if has("quota", "limit", "resource_exhausted") && has("daily", "per day", "per_day", "perday", "requestsperday") { return .dailyQuota }
         if has("quota exceeded", "quota_exceeded", "exceeded your current quota", "insufficient_quota") { return .quota }
@@ -69,6 +91,13 @@ enum AIErrorKind: String, CaseIterable {
         if status == 503 || status == 529 { return .overloaded }
         return .generic
     }
+
+    private static let keyProblem = "(invalid|incorrect|wrong|expired) (x )?(api|subscription) key"
+        + "|api key( you)?( provided)?( is| has| was)? (not valid|invalid|incorrect|expired)"
+
+    /// What a 401 says when the key itself is fine.
+    private static let accessProblem = #"\b(models?|plan|tier|region|country|permissions?|organi[sz]ation|workspace|project"#
+        + #"|subscription|billing|suspended|inactive|scopes?|not (allowed|available|enabled)|ip address)\b"#
 
     static func network(_ error: Error) -> AIErrorKind {
         let nsError = error as NSError

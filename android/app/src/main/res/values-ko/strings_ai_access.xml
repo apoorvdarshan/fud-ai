@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_error_access_refused">AI 제공자가 접근을 거부했습니다. 사용 중인 키에 이 모델, 요금제 또는 지역이 포함되지 않을 수 있습니다. 제공자 계정을 확인하거나 설정 → AI 모델에서 다른 모델을 선택하세요.</string>
+    <string name="ai_error_access_refused_reason">AI 제공자가 접근을 거부했습니다: “%1$s”. 제공자 계정을 확인하거나 설정 → AI 모델에서 다른 모델을 선택하세요.</string>
+</resources>

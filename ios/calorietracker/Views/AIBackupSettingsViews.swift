@@ -153,6 +153,7 @@ struct ModelEditor: View {
     @State private var key = KeyDraft()
     @State private var failed = false
     @State private var downloads = 0
+    @State private var headers = AIProviderSettings.customHeaders
     @Environment(\.dismiss) private var dismiss
 
     init(subject: Subject, saved: @escaping () -> Void) {
@@ -202,6 +203,10 @@ struct ModelEditor: View {
                             pick: { self.choice = ModelChoice(choice.provider, $0) }
                         )
                         if choice.provider.usesConfigurableRequestTimeout { ServerRow(url: $server, identifier: identifier) }
+                        CustomHeadersRow(provider: choice.provider) {
+                            headers = AIProviderSettings.customHeaders
+                            saved()
+                        }
                         if draft.needsKey { MissingKeyRow(provider: draft.provider, key: $key, link: subject.option?.keyLink) { if !draft.needsKey { key = KeyDraft() } } }
                         if let issue {
                             SettingsNotice(text: Text(issue))
@@ -210,7 +215,7 @@ struct ModelEditor: View {
                             }
                         } else if ready {
                             ConnectionTest(photo: group == .photos, choice: draft, endpoint: endpoint, key: typedKey)
-                                .id("\(draft.provider.rawValue)-\(draft.model)-\(endpoint)-\(typedKey)-\(downloads)")
+                                .id("\(draft.provider.rawValue)-\(draft.model)-\(endpoint)-\(typedKey)-\(downloads)-\(headers.hashValue)")
                         }
                         if failed { SettingsNotice(text: Text("Couldn't save this change. Try again."), color: .red) }
                     }

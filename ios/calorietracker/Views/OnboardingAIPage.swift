@@ -331,8 +331,7 @@ struct OnboardingAIPage: View {
                     .focused($isTyping)
                     .submitLabel(.done)
                     .onChange(of: apiKey) { _, k in
-                        let t = k.trimmingCharacters(in: .whitespacesAndNewlines)
-                        apiKeySaveFailed = !AIProviderSettings.setAPIKey(t.isEmpty ? nil : t, for: provider)
+                        apiKeySaveFailed = !AIProviderSettings.setAPIKey(k, for: provider)
                     }
                     Button { showsKey.toggle() } label: {
                         Image(systemName: showsKey ? "eye.fill" : "eye.slash.fill")

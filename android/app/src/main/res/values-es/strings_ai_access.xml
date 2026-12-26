@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_error_access_refused">El proveedor de IA denegó el acceso. Puede que tu clave no incluya este modelo, plan o región. Revisa tu cuenta con el proveedor o elige otro modelo en Ajustes → Modelos de IA.</string>
+    <string name="ai_error_access_refused_reason">El proveedor de IA denegó el acceso: “%1$s”. Revisa tu cuenta con el proveedor o elige otro modelo en Ajustes → Modelos de IA.</string>
+</resources>

@@ -34,9 +34,22 @@ class RetryPolicyErrorTest {
         }
     }
 
+    @Test fun aRefusalKeepsTheReasonWithoutTheKey() {
+        MockWebServer().use { server ->
+            server.enqueue(MockResponse().setResponseCode(403).setBody(
+                """{"object":"error","message":"This model is not available for my-key in your subscription tier","code":"1910"}"""
+            ))
+            val error = failure(server) as AiError.Refused
+            assertEquals(AiErrorKind.ACCESS_REFUSED, error.kind)
+            assertEquals("This model is not available for ••• in your subscription tier", error.reason)
+            assertFalse(error.message!!.contains("subscription tier"))
+            assertEquals(1, server.requestCount)
+        }
+    }
+
     private fun failure(server: MockWebServer): AiError {
         val client = OkHttpClient()
-        val request = Request.Builder().url(server.url("/analysis")).build()
+        val request = Request.Builder().url(server.url("/analysis")).header("Authorization", "Bearer my-key").build()
         try {
             runBlocking { RetryPolicy.execute { client.newCall(request) } }
             throw AssertionError("Expected failure")

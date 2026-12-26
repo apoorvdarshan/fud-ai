@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Własne nagłówki</string>
+    <string name="custom_headers_name">Nazwa</string>
+    <string name="custom_headers_value">Wartość</string>
+    <string name="custom_headers_add">Dodaj nagłówek</string>
+    <string name="custom_headers_help">Nagłówki to dodatkowe informacje wysyłane z każdym zapytaniem AI do Twojego serwera. Dodaj je tylko wtedy, gdy serwer ich wymaga. Są wspólne dla wszystkich modeli własnego dostawcy i przechowywane tak jak Twój klucz API.</string>
+    <string name="custom_headers_session">Wpisz {{session_id}} w wartości, aby wysłać w tym miejscu identyfikator. Pozostaje taki sam przez jeden czat z Trenerem lub jedną analizę jedzenia.</string>
+    <string name="custom_headers_problem_name">W nazwie używaj tylko liter bez polskich znaków, cyfr i myślników.</string>
+    <string name="custom_headers_problem_not_allowed">Ten nagłówek ustawia sama aplikacja, więc nie można go zmienić.</string>
+    <string name="custom_headers_problem_repeated">Ten nagłówek jest już na liście.</string>
+    <string name="custom_headers_problem_value">Wpisz wartość zawierającą tylko litery bez polskich znaków, cyfry i zwykłe symbole.</string>
+    <string name="custom_headers_problem_too_long">Ten nagłówek jest za długi.</string>
+</resources>

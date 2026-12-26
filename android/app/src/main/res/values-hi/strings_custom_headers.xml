@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">कस्टम हेडर</string>
+    <string name="custom_headers_name">नाम</string>
+    <string name="custom_headers_value">मान</string>
+    <string name="custom_headers_add">हेडर जोड़ें</string>
+    <string name="custom_headers_help">हेडर वह अतिरिक्त जानकारी है जो आपके अपने सर्वर को हर AI अनुरोध के साथ भेजी जाती है। इन्हें तभी जोड़ें जब सर्वर माँगे। कस्टम प्रदाता के सभी मॉडल इन्हें साझा करते हैं, और ये आपकी API कुंजी की तरह ही सहेजे जाते हैं।</string>
+    <string name="custom_headers_session">किसी मान में {{session_id}} लिखें, तो उसकी जगह एक ID भेजी जाएगी। कोच की एक चैट या एक भोजन विश्लेषण के दौरान यह वही रहती है।</string>
+    <string name="custom_headers_problem_name">नाम में सिर्फ़ अंग्रेज़ी अक्षर, अंक और डैश इस्तेमाल करें।</string>
+    <string name="custom_headers_problem_not_allowed">यह हेडर ऐप खुद तय करता है, इसलिए इसे बदला नहीं जा सकता।</string>
+    <string name="custom_headers_problem_repeated">यह हेडर सूची में पहले से है।</string>
+    <string name="custom_headers_problem_value">मान में सिर्फ़ अंग्रेज़ी अक्षर, अंक और सामान्य चिह्न डालें।</string>
+    <string name="custom_headers_problem_too_long">यह हेडर बहुत लंबा है।</string>
+</resources>

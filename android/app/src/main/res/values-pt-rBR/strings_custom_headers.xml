@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Cabeçalhos personalizados</string>
+    <string name="custom_headers_name">Nome</string>
+    <string name="custom_headers_value">Valor</string>
+    <string name="custom_headers_add">Adicionar cabeçalho</string>
+    <string name="custom_headers_help">Cabeçalhos são informações extras enviadas com cada solicitação de IA ao seu próprio servidor. Adicione-os somente se o servidor pedir. Todos os modelos do provedor personalizado os compartilham, e eles são guardados como sua chave de API.</string>
+    <string name="custom_headers_session">Escreva {{session_id}} em um valor para enviar um ID ali. Ele continua o mesmo durante uma conversa com o Coach ou uma análise de alimento.</string>
+    <string name="custom_headers_problem_name">Use apenas letras sem acento, números e hifens no nome.</string>
+    <string name="custom_headers_problem_not_allowed">O próprio app define este cabeçalho, por isso ele não pode ser alterado.</string>
+    <string name="custom_headers_problem_repeated">Este cabeçalho já está na lista.</string>
+    <string name="custom_headers_problem_value">Digite um valor apenas com letras sem acento, números e símbolos comuns.</string>
+    <string name="custom_headers_problem_too_long">Este cabeçalho é longo demais.</string>
+</resources>

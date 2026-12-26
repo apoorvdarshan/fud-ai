@@ -16,6 +16,8 @@ struct ChatService {
         case apiError(String)
         case invalidResponse
         case requestFailed(AIErrorKind)
+        /// With the provider's own words from `ProviderReason.shown`.
+        case accessRefused(String?)
 
         var errorDescription: String? {
             switch self {
@@ -41,6 +43,8 @@ struct ChatService {
                 )
             case .requestFailed(let kind):
                 return kind.message
+            case .accessRefused(let reason):
+                return AIErrorKind.accessRefusedMessage(reason)
             }
         }
     }
@@ -71,7 +75,9 @@ struct ChatService {
         workoutAccessEnabled: Bool = false,
         exerciseLibrary: [ExerciseLibraryItem] = [],
         proposals: CoachExerciseProposalCollector? = nil,
-        appData: CoachAppDataSource? = nil
+        appData: CoachAppDataSource? = nil,
+        /// The same for every message of one chat; see `AISession`.
+        sessionID: String? = nil
     ) async throws -> String {
         if AIModeSettings.isHosted {
             return try await hostedCoachMessage(
@@ -190,13 +196,15 @@ struct ChatService {
 
         let models = AIProviderSettings.requestModels(photos: imageData == nil ? 0 : 1)
         do {
-            return try await AIBackupPlan.run(models) { _, config in
-                try await request(
-                    provider: config.provider,
-                    model: config.model,
-                    baseURL: config.baseURL,
-                    apiKey: config.apiKey
-                )
+            return try await AISession.run(id: sessionID) {
+                try await AIBackupPlan.run(models) { _, config in
+                    try await request(
+                        provider: config.provider,
+                        model: config.model,
+                        baseURL: config.baseURL,
+                        apiKey: config.apiKey
+                    )
+                }
             }
         } catch let failed as AIBackupPlan.AllFailed {
             throw AIRequestErrorPolicy.coachErrorToSurface(failed.errors, providers: models.map(\.provider))
@@ -986,6 +994,9 @@ struct ChatService {
             request.timeoutInterval = timeout
         }
         for (k, v) in headers { request.setValue(v, forHTTPHeaderField: k) }
+        let extra = provider == .customOpenAI ? AIProviderSettings.customHeaders : []
+        CustomHeaders.add(extra, to: &request)
+        let redirects = CustomHeaderRedirects(extra)
         let encoded = try JSONSerialization.data(withJSONObject: body)
         if let limit = provider.compatibleRequestByteLimit, encoded.count > limit {
             throw ChatError.apiError(String(localized: "The AI request is too large. Try fewer or smaller photos."))
@@ -1000,7 +1011,7 @@ struct ChatService {
         for attempt in 0...retryDelaysNs.count {
             let (data, response): (Data, URLResponse)
             do {
-                (data, response) = try await URLSession.shared.data(for: request)
+                (data, response) = try await URLSession.shared.data(for: request, delegate: redirects)
             } catch is CancellationError {
                 throw CancellationError()
             } catch let error as URLError where error.code == .cancelled {
@@ -1013,9 +1024,7 @@ struct ChatService {
 
             if http.statusCode == 200 { return data }
 
-            let parsedRaw = parseErrorMessage(from: data) ?? ""
-            let parsed = parsedRaw.isEmpty ? "HTTP \(http.statusCode)" : parsedRaw
-            lastError = friendlyError(for: http.statusCode, raw: parsed)
+            lastError = friendlyError(for: http.statusCode, data: data, sent: request.allHTTPHeaderFields ?? [:])
 
             if let wait = AIBackupPlan.retryWait(status: http.statusCode, attempt: attempt, waits: retryDelaysNs) {
                 try await Task.sleep(nanoseconds: wait)
@@ -1026,36 +1035,23 @@ struct ChatService {
         throw lastError
     }
 
-    private static func parseErrorMessage(from data: Data) -> String? {
-        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
-        if let error = json["error"] as? [String: Any], let message = error["message"] as? String {
-            return message
-        }
-        if let message = json["error"] as? String {
-            return message
-        }
-        return nil
-    }
-
-    private static func friendlyError(for status: Int, raw: String) -> ChatError {
-        // A bad/expired Gemini key comes back as HTTP 400 (INVALID_ARGUMENT), not 401/403, so
-        // match the key-invalid markers in the provider message (mirrors Android #99/#113).
-        let hasKeyInvalidMarker = raw.range(of: "api key not valid", options: .caseInsensitive) != nil
-            || raw.range(of: "api_key_invalid", options: .caseInsensitive) != nil
-            || raw.range(of: "api key expired", options: .caseInsensitive) != nil
-            || raw.range(of: "api_key_expired", options: .caseInsensitive) != nil
+    private static func friendlyError(for status: Int, data: Data, sent: [String: String]) -> ChatError {
+        let message = ProviderReason.message(from: data)
+        let raw = message ?? "HTTP \(status)"
         switch status {
         case 503, 529:
             return .requestFailed(.overloaded)
         case 429:
             // Z.ai also answers 429 when the account has no balance left.
             return .requestFailed(AIErrorKind.classify(status: status, raw: raw) == .credits ? .credits : .rateLimited)
-        case 400 where hasKeyInvalidMarker:
+        // A bad/expired Gemini key comes back as HTTP 400 (INVALID_ARGUMENT), not 401/403.
+        case 400 where AIErrorKind.classify(status: status, raw: raw) == .keyRejected:
             return .requestFailed(.keyRejected)
         case 401, 403:
-            return .requestFailed(AIErrorKind.classify(status: status, raw: raw))
+            let kind = AIErrorKind.classify(status: status, raw: message ?? String(decoding: data, as: UTF8.self), message: message)
+            return kind == .accessRefused ? .accessRefused(ProviderReason.shown(message, sent: sent)) : .requestFailed(kind)
         default:
-            return .apiError(raw)
+            return .apiError(ProviderReason.hiding(sent, in: raw))
         }
     }
 }

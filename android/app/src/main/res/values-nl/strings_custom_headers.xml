@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Aangepaste headers</string>
+    <string name="custom_headers_name">Naam</string>
+    <string name="custom_headers_value">Waarde</string>
+    <string name="custom_headers_add">Header toevoegen</string>
+    <string name="custom_headers_help">Headers zijn extra gegevens die met elk AI-verzoek naar je eigen server worden gestuurd. Voeg ze alleen toe als de server erom vraagt. Alle modellen van de aangepaste provider delen ze en ze worden bewaard zoals je API-sleutel.</string>
+    <string name="custom_headers_session">Schrijf {{session_id}} in een waarde om daar een ID te sturen. Die blijft hetzelfde tijdens één chat met de Coach of één voedingsanalyse.</string>
+    <string name="custom_headers_problem_name">Gebruik in de naam alleen letters, cijfers en streepjes.</string>
+    <string name="custom_headers_problem_not_allowed">De app stelt deze header zelf in, dus je kunt hem niet wijzigen.</string>
+    <string name="custom_headers_problem_repeated">Deze header staat al in de lijst.</string>
+    <string name="custom_headers_problem_value">Voer een waarde in met alleen gewone letters, cijfers en symbolen.</string>
+    <string name="custom_headers_problem_too_long">Deze header is te lang.</string>
+</resources>

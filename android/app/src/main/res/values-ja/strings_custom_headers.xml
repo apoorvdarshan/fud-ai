@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">カスタムヘッダー</string>
+    <string name="custom_headers_name">名前</string>
+    <string name="custom_headers_value">値</string>
+    <string name="custom_headers_add">ヘッダーを追加</string>
+    <string name="custom_headers_help">ヘッダーは、自分のサーバーへのすべてのAIリクエストに付けて送る追加情報です。サーバーから求められた場合だけ追加してください。カスタムプロバイダのすべてのモデルで共有され、APIキーと同じ方法で保存されます。</string>
+    <string name="custom_headers_session">値に{{session_id}}と書くと、その部分にIDが入ります。IDは、コーチとの1つのチャット、または1回の食事分析の間は変わりません。</string>
+    <string name="custom_headers_problem_name">名前には半角の英字、数字、ハイフンだけを使ってください。</string>
+    <string name="custom_headers_problem_not_allowed">このヘッダーはアプリが設定するため、変更できません。</string>
+    <string name="custom_headers_problem_repeated">このヘッダーはすでにリストにあります。</string>
+    <string name="custom_headers_problem_value">値には半角の英字、数字、記号だけを入力してください。</string>
+    <string name="custom_headers_problem_too_long">このヘッダーは長すぎます。</string>
+</resources>

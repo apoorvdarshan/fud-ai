@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_error_access_refused">The AI provider refused access. Your key may not include this model, plan or region. Check your account with the provider, or pick another model in Settings → AI Models.</string>
+    <!-- %s is the reason in the words of the AI provider. -->
+    <string name="ai_error_access_refused_reason">The AI provider refused access: “%1$s”. Check your account with the provider, or pick another model in Settings → AI Models.</string>
+</resources>

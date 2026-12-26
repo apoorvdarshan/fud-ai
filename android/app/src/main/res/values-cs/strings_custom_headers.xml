@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Vlastní hlavičky</string>
+    <string name="custom_headers_name">Název</string>
+    <string name="custom_headers_value">Hodnota</string>
+    <string name="custom_headers_add">Přidat hlavičku</string>
+    <string name="custom_headers_help">Hlavičky jsou doplňující údaje posílané s každým požadavkem AI na tvůj server. Přidej je, jen když je server vyžaduje. Sdílejí je všechny modely vlastního poskytovatele a ukládají se stejně jako tvůj API klíč.</string>
+    <string name="custom_headers_session">Když do hodnoty napíšeš {{session_id}}, pošle se místo toho ID. Během jednoho chatu s Koučem nebo jedné analýzy jídla zůstává stejné.</string>
+    <string name="custom_headers_problem_name">V názvu používej jen písmena bez diakritiky, číslice a pomlčky.</string>
+    <string name="custom_headers_problem_not_allowed">Tuto hlavičku nastavuje sama aplikace, takže ji nelze změnit.</string>
+    <string name="custom_headers_problem_repeated">Tato hlavička už v seznamu je.</string>
+    <string name="custom_headers_problem_value">Zadej hodnotu jen z písmen bez diakritiky, číslic a běžných symbolů.</string>
+    <string name="custom_headers_problem_too_long">Tato hlavička je příliš dlouhá.</string>
+</resources>

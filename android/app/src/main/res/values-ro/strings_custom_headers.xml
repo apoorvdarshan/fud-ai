@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Anteturi personalizate</string>
+    <string name="custom_headers_name">Nume</string>
+    <string name="custom_headers_value">Valoare</string>
+    <string name="custom_headers_add">Adaugă antet</string>
+    <string name="custom_headers_help">Anteturile sunt informații suplimentare trimise cu fiecare cerere AI către serverul tău. Adaugă-le doar dacă serverul le cere. Toate modelele furnizorului personalizat le folosesc în comun și sunt păstrate la fel ca cheia ta API.</string>
+    <string name="custom_headers_session">Scrie {{session_id}} într-o valoare pentru a trimite acolo un ID. Rămâne același pe durata unei conversații cu Antrenorul sau a unei analize alimentare.</string>
+    <string name="custom_headers_problem_name">Folosește în nume doar litere fără diacritice, cifre și cratime.</string>
+    <string name="custom_headers_problem_not_allowed">Acest antet este setat chiar de aplicație, deci nu poate fi schimbat.</string>
+    <string name="custom_headers_problem_repeated">Acest antet este deja în listă.</string>
+    <string name="custom_headers_problem_value">Introdu o valoare doar cu litere fără diacritice, cifre și simboluri obișnuite.</string>
+    <string name="custom_headers_problem_too_long">Acest antet este prea lung.</string>
+</resources>

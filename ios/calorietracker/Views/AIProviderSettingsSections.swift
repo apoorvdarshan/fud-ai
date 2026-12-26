@@ -289,7 +289,7 @@ struct KeyDraft {
     /// What was typed, while the emptied field is about to go away.
     fileprivate var leaving: String?
 
-    var value: String { (leaving ?? text).trimmingCharacters(in: .whitespacesAndNewlines) }
+    var value: String { AIProviderSettings.cleanKey(leaving ?? text) }
 }
 
 extension Binding where Value == KeyDraft {
@@ -371,6 +371,7 @@ private struct PrimaryModelRows: View {
                 identifier: group.identifier
             )
         }
+        CustomHeadersRow(provider: provider, changed: changed)
         if missing { MissingKeyRow(provider: provider, key: $key, signedIn: useSignIn) }
         if let issue {
             SettingsNotice(text: Text(issue))
@@ -379,7 +380,7 @@ private struct PrimaryModelRows: View {
             }
         } else if !missing && pending == nil && server == nil {
             ConnectionTest(photo: group == .photos, choice: draft, endpoint: endpoint)
-                .id("\(draft.provider.rawValue)-\(draft.model)-\(endpoint)-\(Settings.apiKey(for: provider) ?? "")")
+                .id("\(draft.provider.rawValue)-\(draft.model)-\(endpoint)-\(Settings.apiKey(for: provider) ?? "")-\(provider.headersID)")
         }
         if pending != nil || server != nil || (missing && !key.value.isEmpty) {
             HStack {
@@ -440,7 +441,7 @@ private struct PrimaryModelRows: View {
 extension AIProviderSettings {
     /// Saves a key typed for a provider that has none. False when the Keychain refused it.
     static func saveMissingKey(_ key: String, for provider: AIProvider) -> Bool {
-        let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        let key = cleanKey(key)
         return key.isEmpty || apiKey(for: provider) != nil || setAPIKey(key, for: provider)
     }
 }
@@ -450,7 +451,7 @@ enum ConnectionStatus: Equatable {
     case ready, connected
     case failed(reason: String)
 
-    /// The same words as any other failed AI request, never the provider's reply.
+    /// The same words as any other failed AI request, never more of the provider's reply.
     init(failure: Error) { self = .failed(reason: GeminiService.analysisErrorMessage(failure)) }
 
     var title: String {
@@ -482,7 +483,7 @@ enum ConnectionStatus: Equatable {
     }
 }
 
-/// Give it a new `id` when the model, server or key changes, so it starts at "Ready" again.
+/// Give it a new `id` when the model, server, key or headers change, so it starts at "Ready" again.
 struct ConnectionTest: View {
     let photo: Bool
     let choice: ModelChoice
@@ -574,7 +575,7 @@ private struct KeyEditor: View {
     @State private var failed = false
     @State private var confirm = false
     @State private var asksToReplace = false
-    private var typed: String { key.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var typed: String { Settings.cleanKey(key) }
 
     var body: some View {
         let signedIn = AISignIn.shared.isSignedIn(provider)

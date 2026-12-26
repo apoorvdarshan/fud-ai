@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.AiModelGroup
 import com.apoorvdarshan.calorietracker.data.AiModelSettings
+import com.apoorvdarshan.calorietracker.data.cleanKey
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.AiBackup
 import com.apoorvdarshan.calorietracker.models.AiBackupPlan
@@ -157,7 +158,7 @@ internal data class ModelEdit(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SettingsSheetFrame(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) = ModalBottomSheet(
+internal fun SettingsSheetFrame(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) = ModalBottomSheet(
     onDismissRequest = onDismiss,
     sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
@@ -248,13 +249,14 @@ internal fun ModelEditorSheet(
                     choice = shown.copy(model = it)
                 })
                 if (shown.provider.usesConfigurableRequestTimeout) ServerRow(server) { if (!saving) server = it }
+                CustomHeadersRow(shown.provider, vm, ui.providerKeyRevision)
                 if (missing) {
                     MissingKeyRow(shown.provider, newKey, vm) { if (!saving) newKey = it }
                     edit.option?.let { FreeKeyLink(it, Modifier.padding(start = 8.dp, bottom = 4.dp)) }
                 }
                 if (problem != null) ProblemNotice(problem, shown.provider, ui, vm)
-                else if (ready && draft != null) key(draft, endpoint, newKey) {
-                    ConnectionTest(group, draft, endpoint, newKey.trim(), vm)
+                else if (ready && draft != null) key(draft, endpoint, newKey, ui.providerKeyRevision) {
+                    ConnectionTest(group, draft, endpoint, cleanKey(newKey), vm)
                 }
                 if (failed) Notice(R.string.coach_proposal_save_failed, MaterialTheme.colorScheme.error)
             }

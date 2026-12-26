@@ -29,6 +29,40 @@ class AiErrorTest {
         for (status in listOf(503, 529)) assertEquals(AiErrorKind.OVERLOADED, AiErrorKind.fromResponse(status, ""))
     }
 
+    @Test fun onlyAProblemWithTheKeyItselfCountsAsARejectedKey() {
+        for ((status, body) in listOf(
+            401 to """{"detail":"Invalid API Key"}""",
+            401 to """{"message":"Unauthorized"}""",
+            401 to """{"error":{"message":"Incorrect API key provided: sk-ab***yz."}}""",
+            401 to """{"error":{"message":"Invalid API key for this project."}}""",
+            403 to """{"error":{"message":"API key not valid. Please pass a valid API key."}}"""
+        )) assertEquals(body, AiErrorKind.KEY_REJECTED, kind(status, body))
+        for ((status, body) in listOf(
+            403 to """{"object":"error","message":"This model is not available in your subscription tier","type":"tier_not_allowed"}""",
+            403 to """{"message":"Organization is inactive."}""",
+            403 to "<html>Forbidden</html>",
+            401 to """{"error":{"message":"Your organization has no access to model x."}}"""
+        )) assertEquals(body, AiErrorKind.ACCESS_REFUSED, kind(status, body))
+    }
+
+    private fun kind(status: Int, body: String) = ProviderReason.message(body).let { message ->
+        AiErrorKind.fromResponse(status, listOfNotNull(message, body).joinToString("\n"), message)
+    }
+
+    @Test fun aReasonIsShortAndNeverRepeatsWhatWasSent() {
+        val sent = okhttp3.Headers.headersOf("Authorization", "Bearer my-own-key", "X-Team", "blue team", "Content-Type", "application/json")
+        fun shown(text: String) = ProviderReason.shown(text, sent)
+        assertEquals("Not in your plan", shown(" Not in\n your plan. "))
+        assertEquals("••• has no access, •••", shown("my-own-key has no access, blue team"))
+        assertEquals("Key ••• is off", shown("Key sk-abcdef1234567890 is off"))
+        assertEquals("Send application/json", shown("Send application/json"))
+        assertTrue(shown("word ".repeat(100))!!.length <= 141)
+        assertNull(shown("  "))
+        assertNull(ProviderReason.message("<html>Forbidden</html>"))
+        assertEquals("Not here", ProviderReason.message("""{"error":"Forbidden","message":"Not here"}"""))
+        assertEquals("Field required", ProviderReason.message("""{"detail":[{"loc":["body"],"msg":"Field required"}]}"""))
+    }
+
     @Test fun quotasAreNotAutomaticallyBillingFailures() {
         assertEquals(AiErrorKind.DAILY_QUOTA, AiErrorKind.fromResponse(429, "daily quota exceeded"))
         assertEquals(AiErrorKind.DAILY_QUOTA, AiErrorKind.fromResponse(429,

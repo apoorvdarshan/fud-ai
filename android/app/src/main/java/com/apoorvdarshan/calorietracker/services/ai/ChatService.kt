@@ -78,7 +78,9 @@ class ChatService(
         workoutPlanWeightUnit: WorkoutWeightUnit = WorkoutWeightUnit.LBS,
         exerciseLibrary: List<ExerciseItem> = emptyList(),
         proposals: CoachProposalCollector? = null,
-        appData: CoachAppDataReader? = null
+        appData: CoachAppDataReader? = null,
+        /** The same for every message of one chat; see [AiSession]. */
+        sessionId: String? = null
     ): String {
         val energyUnit = prefs.energyUnit.first()
         val userContext = prefs.userContext.first()
@@ -139,13 +141,15 @@ class ChatService(
         val models = prefs.aiModelSettings.first()
             .requestModels(if (imageBytes == null) 0 else 1, keyStore::apiKey, prefs::runsHere)
         try {
-            return AiBackupPlan.run(models) { _, config ->
-                // Each backup answers from scratch, so cards from a failed attempt are dropped.
-                proposals?.reset()
-                runProvider(
-                    config.provider, config.model, config.baseUrl, config.apiKey, systemPrompt, history,
-                    newUserMessage, tools, imageBytes, maxTokens, requestTimeoutSeconds, toolFreeSystemPrompt
-                )
+            return AiSession.run(sessionId) {
+                AiBackupPlan.run(models) { _, config ->
+                    // Each backup answers from scratch, so cards from a failed attempt are dropped.
+                    proposals?.reset()
+                    runProvider(
+                        config.provider, config.model, config.baseUrl, config.apiKey, systemPrompt, history,
+                        newUserMessage, tools, imageBytes, maxTokens, requestTimeoutSeconds, toolFreeSystemPrompt
+                    )
+                }
             }
         } catch (failed: AiBackupPlan.AllFailed) {
             throw AiError.afterAllForCoach(failed.errors, models.map { it.provider })
@@ -186,7 +190,9 @@ class ChatService(
         if (provider.requiresApiKey && apiKey.isNullOrEmpty()) throw AiError.NoApiKey
         if (baseUrl.isEmpty()) throw AiError.InvalidUrl(baseUrl)
         val timeout = if (provider == AIProvider.GEMINI) prefs.geminiTimeoutSeconds.first() else requestTimeoutSeconds
-        val requestClient = FoodAnalysisService.clientForProvider(okHttp, provider, timeout)
+        val requestClient = CustomHeaders.client(
+            FoodAnalysisService.clientForProvider(okHttp, provider, timeout), provider, baseUrl, keyStore
+        )
         return when (provider.apiFormat) {
             AIProvider.ApiFormat.GEMINI -> {
                 val url = "$baseUrl/models/$model:generateContent"

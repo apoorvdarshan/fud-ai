@@ -102,12 +102,12 @@ class FoodAnalysisService(
         date: java.time.LocalDate,
         unit: com.apoorvdarshan.calorietracker.models.WorkoutWeightUnit,
         library: List<com.apoorvdarshan.calorietracker.data.ExerciseItem>
-    ): com.apoorvdarshan.calorietracker.models.WorkoutTextDraft {
+    ): com.apoorvdarshan.calorietracker.models.WorkoutTextDraft = AiSession.run {
         require(description.isNotBlank() && description.length <= 16000)
         val searchResponse = callAi(com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.searchPrompt(description), emptyList()) { it }
         val queries = com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.searchQueries(searchResponse, description)
         val prompt = com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.prompt(description, date, unit, library, queries)
-        return callAi(prompt, emptyList()) { com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.parse(it, library) }
+        callAi(prompt, emptyList()) { com.apoorvdarshan.calorietracker.models.WorkoutTextDraft.parse(it, library) }
     }
 
     suspend fun suggestHealthEnergyGoals(
@@ -332,7 +332,7 @@ class FoodAnalysisService(
     suspend fun analyzeText(
         description: String,
         progress: AnalysisProgressReporter? = null
-    ): FoodAnalysis {
+    ): FoodAnalysis = AiSession.run {
         val prompt = AiPrompts.text("food.text", "description" to description)
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
         val parsed = requestFoodAnalysis(prompt, emptyList(), progress, AnalysisDurationEstimate.Kind.TEXT)
@@ -347,13 +347,13 @@ class FoodAnalysisService(
         // The repair request may hit the provider again. Only call the result
         // "validating" after it has actually answered.
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.VALIDATING))
-        return analysis
+        analysis
     }
 
     suspend fun analyzeAuto(
         imageBytes: ByteArray,
         progress: AnalysisProgressReporter? = null
-    ): FoodAnalysis {
+    ): FoodAnalysis = AiSession.run {
         val prompt = AiPrompts.text("food.photo_or_label")
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
         val parsed = requestFoodAnalysis(prompt, listOf(imageBytes), progress, AnalysisDurationEstimate.Kind.IMAGE)
@@ -366,14 +366,14 @@ class FoodAnalysisService(
             kind = AnalysisDurationEstimate.Kind.IMAGE
         )
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.VALIDATING))
-        return analysis
+        analysis
     }
 
     suspend fun analyzeFood(
         imageBytes: ByteArray,
         description: String? = null,
         progress: AnalysisProgressReporter? = null
-    ): FoodAnalysis {
+    ): FoodAnalysis = AiSession.run {
         val prompt = AiPrompts.joined(AiPrompts.text("food.photo"), mealNote(description))
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.PREPARING))
         val parsed = requestFoodAnalysis(prompt, listOf(imageBytes), progress, AnalysisDurationEstimate.Kind.IMAGE)
@@ -386,7 +386,7 @@ class FoodAnalysisService(
             kind = AnalysisDurationEstimate.Kind.IMAGE
         )
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.VALIDATING))
-        return analysis
+        analysis
     }
 
     suspend fun analyzeFood(
@@ -394,7 +394,7 @@ class FoodAnalysisService(
         description: String? = null,
         progressiveMeal: Boolean = false,
         progress: AnalysisProgressReporter? = null
-    ): FoodAnalysis {
+    ): FoodAnalysis = AiSession.run {
         val prompt = multiPhotoAnalysisPrompt(progressiveMeal, description)
         val images = imageBytesList.filter { it.isNotEmpty() }
         if (images.isEmpty()) throw AiError.InvalidResponse
@@ -409,17 +409,17 @@ class FoodAnalysisService(
             kind = AnalysisDurationEstimate.Kind.IMAGE
         ).copy(progressiveMeal = progressiveMeal)
         progress?.onProgress(AnalysisProgressUpdate(AnalysisStage.VALIDATING))
-        return analysis
+        analysis
     }
 
-    suspend fun analyzeNutritionLabel(imageBytes: ByteArray, servingGrams: Double): FoodAnalysis {
+    suspend fun analyzeNutritionLabel(imageBytes: ByteArray, servingGrams: Double): FoodAnalysis = AiSession.run {
         val parsed = callAi(
             withFoodRules(AiPrompts.text("label.per_100g"), appLanguage()),
             listOf(imageBytes),
             aminoAcidInstruction = AminoAcidEstimates.labelPromptInstruction,
             read = FoodJsonParser::parseLabelResponse
         )
-        return addingFallbackServingUnits(
+        addingFallbackServingUnits(
             analysis = parsed.analysis,
             imageBytes = imageBytes,
             shouldRequestFallback = parsed.shouldRequestServingUnitFallback
@@ -561,19 +561,21 @@ class FoodAnalysisService(
         } else {
             requestPrompt
         }
-        return askModels(settings.models, imageBytesList.size, progress, kind) { config ->
-            read(dispatch(
-                config.provider,
-                config.model,
-                config.baseUrl,
-                config.apiKey,
-                finalPrompt,
-                uploadImages,
-                settings.maxTokens,
-                if (config.provider == AIProvider.GEMINI) settings.geminiTimeoutSeconds else settings.requestTimeoutSeconds,
-                jsonResponse,
-                settings.openRouterReasoningEffort
-            ))
+        return AiSession.run {
+            askModels(settings.models, imageBytesList.size, progress, kind) { config ->
+                read(dispatch(
+                    config.provider,
+                    config.model,
+                    config.baseUrl,
+                    config.apiKey,
+                    finalPrompt,
+                    uploadImages,
+                    settings.maxTokens,
+                    if (config.provider == AIProvider.GEMINI) settings.geminiTimeoutSeconds else settings.requestTimeoutSeconds,
+                    jsonResponse,
+                    settings.openRouterReasoningEffort
+                ))
+            }
         }
     }
 
@@ -743,7 +745,9 @@ class FoodAnalysisService(
         }
         if (baseUrl.isEmpty()) throw AiError.InvalidUrl(baseUrl)
         if (provider.requiresApiKey && apiKey.isNullOrEmpty()) throw AiError.NoApiKey
-        val requestClient = clientForProvider(okHttp, provider, requestTimeoutSeconds)
+        val requestClient = CustomHeaders.client(
+            clientForProvider(okHttp, provider, requestTimeoutSeconds), provider, baseUrl, keyStore
+        )
         return when (provider.apiFormat) {
             AIProvider.ApiFormat.GEMINI ->
                 GeminiClient.analyze(

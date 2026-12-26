@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">사용자 지정 헤더</string>
+    <string name="custom_headers_name">이름</string>
+    <string name="custom_headers_value">값</string>
+    <string name="custom_headers_add">헤더 추가</string>
+    <string name="custom_headers_help">헤더는 내 서버로 보내는 모든 AI 요청에 함께 전송되는 추가 정보입니다. 서버에서 요구할 때만 추가하세요. 사용자 지정 제공자의 모든 모델이 함께 사용하며, API 키와 같은 방식으로 저장됩니다.</string>
+    <string name="custom_headers_session">값에 {{session_id}}를 쓰면 그 자리에 ID가 전송됩니다. 코치 채팅 하나 또는 음식 분석 한 번 동안 같은 ID가 유지됩니다.</string>
+    <string name="custom_headers_problem_name">이름에는 영문자, 숫자, 하이픈만 사용하세요.</string>
+    <string name="custom_headers_problem_not_allowed">이 헤더는 앱이 직접 설정하므로 변경할 수 없습니다.</string>
+    <string name="custom_headers_problem_repeated">이미 목록에 있는 헤더입니다.</string>
+    <string name="custom_headers_problem_value">값에는 영문자, 숫자, 일반 기호만 입력하세요.</string>
+    <string name="custom_headers_problem_too_long">헤더가 너무 깁니다.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Özel başlıklar</string>
+    <string name="custom_headers_name">Ad</string>
+    <string name="custom_headers_value">Değer</string>
+    <string name="custom_headers_add">Başlık ekle</string>
+    <string name="custom_headers_help">Başlıklar, kendi sunucunuza giden her yapay zekâ isteğiyle birlikte gönderilen ek bilgilerdir. Yalnızca sunucu istiyorsa ekleyin. Özel sağlayıcının tüm modelleri bunları ortak kullanır ve API anahtarınız gibi saklanır.</string>
+    <string name="custom_headers_session">Bir değere {{session_id}} yazarsanız yerine bir kimlik gönderilir. Tek bir Koç sohbeti veya tek bir yemek analizi boyunca aynı kalır.</string>
+    <string name="custom_headers_problem_name">Adda yalnızca İngilizce harfler, rakamlar ve kısa çizgi kullanın.</string>
+    <string name="custom_headers_problem_not_allowed">Bu başlığı uygulama kendisi ayarlar, değiştirilemez.</string>
+    <string name="custom_headers_problem_repeated">Bu başlık zaten listede.</string>
+    <string name="custom_headers_problem_value">Yalnızca İngilizce harfler, rakamlar ve sıradan simgelerden oluşan bir değer girin.</string>
+    <string name="custom_headers_problem_too_long">Bu başlık çok uzun.</string>
+</resources>

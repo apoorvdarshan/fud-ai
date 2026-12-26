@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Benutzerdefinierte Header</string>
+    <string name="custom_headers_name">Name</string>
+    <string name="custom_headers_value">Wert</string>
+    <string name="custom_headers_add">Header hinzufügen</string>
+    <string name="custom_headers_help">Header sind zusätzliche Angaben, die mit jeder KI-Anfrage an deinen eigenen Server gesendet werden. Füge sie nur hinzu, wenn der Server sie verlangt. Alle Modelle des benutzerdefinierten Anbieters teilen sie sich, und sie werden wie dein API-Schlüssel gespeichert.</string>
+    <string name="custom_headers_session">Schreibe {{session_id}} in einen Wert, um dort eine ID zu senden. Sie bleibt innerhalb eines Coach-Chats oder einer Essensanalyse gleich.</string>
+    <string name="custom_headers_problem_name">Verwende im Namen nur Buchstaben ohne Umlaute, Ziffern und Bindestriche.</string>
+    <string name="custom_headers_problem_not_allowed">Diesen Header setzt die App selbst, er lässt sich nicht ändern.</string>
+    <string name="custom_headers_problem_repeated">Dieser Header steht schon in der Liste.</string>
+    <string name="custom_headers_problem_value">Gib einen Wert nur aus Buchstaben ohne Umlaute, Ziffern und einfachen Zeichen ein.</string>
+    <string name="custom_headers_problem_too_long">Dieser Header ist zu lang.</string>
+</resources>

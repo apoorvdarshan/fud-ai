@@ -19,6 +19,40 @@ struct AIErrorMessagesTests {
         for status in [503, 529] { #expect(AIErrorKind.classify(status: status, raw: "") == .overloaded) }
     }
 
+    @Test func onlyAProblemWithTheKeyItselfCountsAsARejectedKey() {
+        func kind(_ status: Int, _ body: String) -> AIErrorKind {
+            let message = ProviderReason.message(from: Data(body.utf8))
+            return .classify(status: status, raw: [message, body].compactMap { $0 }.joined(separator: "\n"), message: message)
+        }
+        for (status, body) in [
+            (401, #"{"detail":"Invalid API Key"}"#),
+            (401, #"{"message":"Unauthorized"}"#),
+            (401, #"{"error":{"message":"Incorrect API key provided: sk-ab***yz."}}"#),
+            (401, #"{"error":{"message":"Invalid API key for this project."}}"#),
+            (403, #"{"error":{"message":"API key not valid. Please pass a valid API key."}}"#),
+        ] { #expect(kind(status, body) == .keyRejected, "\(body)") }
+        for (status, body) in [
+            (403, #"{"object":"error","message":"This model is not available in your subscription tier","type":"tier_not_allowed"}"#),
+            (403, #"{"message":"Organization is inactive."}"#),
+            (403, "<html>Forbidden</html>"),
+            (401, #"{"error":{"message":"Your organization has no access to model x."}}"#),
+        ] { #expect(kind(status, body) == .accessRefused, "\(body)") }
+    }
+
+    @Test func aReasonIsShortAndNeverRepeatsWhatWasSent() {
+        let sent = ["Authorization": "Bearer my-own-key", "X-Team": "blue team", "Content-Type": "application/json"]
+        func shown(_ text: String) -> String? { ProviderReason.shown(text, sent: sent) }
+        #expect(shown(" Not in\n your plan. ") == "Not in your plan")
+        #expect(shown("my-own-key has no access, blue team") == "••• has no access, •••")
+        #expect(shown("Key sk-abcdef1234567890 is off") == "Key ••• is off")
+        #expect(shown("Send application/json") == "Send application/json")
+        #expect((shown(String(repeating: "word ", count: 100)) ?? "").count <= 141)
+        #expect(shown("  ") == nil)
+        #expect(ProviderReason.message(from: Data("<html>Forbidden</html>".utf8)) == nil)
+        #expect(ProviderReason.message(from: Data(#"{"error":"Forbidden","message":"Not here"}"#.utf8)) == "Not here")
+        #expect(ProviderReason.message(from: Data(#"{"detail":[{"loc":["body"],"msg":"Field required"}]}"#.utf8)) == "Field required")
+    }
+
     @Test func quotaDoesNotMeanOutOfCredits() {
         #expect(AIErrorKind.classify(status: 429, raw: "daily quota exceeded") == .dailyQuota)
         #expect(AIErrorKind.classify(status: 429, raw: #"{"error":{"message":"Resource exhausted","details":[{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}}"#) == .dailyQuota)

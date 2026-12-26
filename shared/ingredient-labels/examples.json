@@ -118,9 +118,9 @@
       "flagged": []
     },
     {
-      "name": "Indonesian, for someone who avoids milk",
+      "name": "Indonesian",
       "text": "Komposisi: tepung terigu, gula, susu bubuk 8,7%, garam. mengandung alergen",
-      "sensitivities": ["milk"],
+      "sensitivities": ["susu"],
       "items": ["tepung terigu", "gula", "susu bubuk 8,7%", "garam"],
       "notes": ["mengandung alergen"],
       "paragraph": null,

@@ -314,6 +314,10 @@ struct NutritionLabelTextTests {
             "Пищевая ценность", "Энергетическая ценность 250 ккал", "Белки 3 г", "Жиры 8 г",
         ]))
         #expect(NutritionLabelText.isLikelyNutritionLabel([
+            "Informasi Nilai Gizi | Takaran saji 30 g", "Energi total | 250 kkal", "Lemak total | 8 g", "Protein | 3 g",
+            "Karbohidrat total | 20 g", "Gula | 5 g", "Garam (natrium) | 120 mg",
+        ]))
+        #expect(NutritionLabelText.isLikelyNutritionLabel([
             "营养成分表", "能量 | 1046千焦 | 12%", "蛋白质 | 3.0克 | 5%", "脂肪 | 8.0克 | 13%",
         ]))
     }

@@ -268,9 +268,9 @@ nonisolated enum NutritionLabelText {
 
     // MARK: - Helpers
 
-    private static let energyMarkerPattern = #"(?<!\p{L})(kcal|kj|cal|calories?|ккал|кдж)(?!\p{L})"#
+    private static let energyMarkerPattern = #"(?<!\p{L})(kcal|kkal|kj|cal|calories?|ккал|кдж)(?!\p{L})"#
     private static let cjkEnergyUnits = ["千卡", "千焦", "大卡"]
-    private static let bareUnits: Set<String> = ["g", "mg", "mcg", "µg", "μg", "kcal", "kj", "cal", "ml", "iu", "%"]
+    private static let bareUnits: Set<String> = ["g", "mg", "mcg", "µg", "μg", "kcal", "kkal", "kj", "cal", "ml", "iu", "%"]
 
     private static func hasNumber(_ line: String) -> Bool {
         line.contains(where: \.isNumber)

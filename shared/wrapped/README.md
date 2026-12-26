@@ -87,7 +87,7 @@ doesn't use, is left out: no zeros, no "you didn't log". The order is fixed.
    fud-ai.app" footer. Laid out as a dense grid of tiles that still reads well at phone size and as the
    saved 1080x1920 image. A big **Share** button (primary), Save, and **Close** (the only way out).
 
-All numbers use the person's locale formatting. All texts in the app's 19 languages (new per-feature string
+All numbers use the person's locale formatting. All texts in the app's 20 languages (new per-feature string
 catalogs, as the app already does), with plurals.
 
 ## After Wrapped: four short pop-ups, one after another
@@ -118,7 +118,7 @@ opened; Plus and Pro and the rating are not affected. The links in Settings and 
 
 A local notification (no server), only if the person already allows notifications from Fud AI: the
 system permission and the app's own Notifications switch (it never asks for permission). Title "Your 2026 Wrapped is ready 🎉", body "See your year on Fud AI: your top foods,
-streaks and food personality." (19 languages). Tapping it opens the app straight into Wrapped (the full
+streaks and food personality." (20 languages). Tapping it opens the app straight into Wrapped (the full
 first showing, with the follow-up pop-ups after Close, unless Wrapped was already completed, in which case
 it opens the replay without pop-ups).
 
@@ -133,7 +133,7 @@ it opens the replay without pop-ups).
 - Scheduled whenever the app runs (launch, and going to the background), and cancelled the moment Wrapped
   is completed or hidden, the app's Notifications switch is turned off, or the season ends.
 - Android also checks from the existing periodic background worker (WorkManager), so people who haven't
-  opened the app since the update still get it. Own channel "Announcements" (19 languages), default
+  opened the app since the update still get it. Own channel "Announcements" (20 languages), default
   importance; respects POST_NOTIFICATIONS (API 33+) and a disabled channel.
 - iOS has no background task in the app, so it is scheduled only when the app runs (e.g. opened from a
   widget, Shortcut or the voice assistant, where Wrapped does not open by itself, or closed mid-way).
@@ -148,7 +148,7 @@ People can hide Wrapped for good:
 - Settings has a switch "Fud AI Wrapped" (on by default, shown only in the season), in the section where
   the other optional features live. Turning it off does the same as Hide; turning it back on brings back
   the banner (not the automatic showing if Wrapped was already completed).
-- Hidden is stored once (`wrapped.2026.hidden` / the Android equivalent). All texts in 19 languages.
+- Hidden is stored once (`wrapped.2026.hidden` / the Android equivalent). All texts in 20 languages.
 - The story itself stays non-dismissable while it is open, as before.
 
 ## Data and privacy

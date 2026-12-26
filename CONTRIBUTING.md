@@ -80,7 +80,7 @@ For a codebase overview, start with the Architecture and Source Layout sections 
 - **Jetpack Compose** with manual DI via `FudAIApp.container` (`AppContainer`) — no Hilt
 - Each screen has a `*ViewModel` exposing `StateFlow<UiState>`; UI collects via `collectAsState()`
 - Repositories expose `Flow<T>` from DataStore; ViewModels `combine()` them into screen state
-- Every user-facing string lives in `app/src/main/res/values/strings.xml`; English is required, and touched translations should be updated in the 16 non-English locale files (`values-{ar,az,cs,de,es,fr,hi,it,ja,ko,nl,pl,pt-rBR,ro,ru,zh-rCN}/strings.xml`) wherever practical
+- Every user-facing string lives in `app/src/main/res/values/strings.xml`; English is required, and touched translations should be updated in the 19 non-English locale files (`values-{ar,az,cs,de,es,fr,hi,in,it,ja,ko,nl,pl,pt-rBR,ro,ru,tr,uk,zh-rCN}/strings.xml`; `in` is Indonesian) wherever practical
 - Model enums (`Gender`, `MealType`, `AIProvider`, etc.) expose `@get:StringRes val displayNameRes: Int` — no hardcoded `displayName: String` strings
 - All data persistence is local (DataStore Preferences + EncryptedSharedPreferences). No Room, no Firebase. No Google Drive except the optional user-initiated Google Drive Backup in Settings → Data Management (OAuth only when that toggle is turned on).
 - Keep fasting sessions in their dedicated repository. Do not represent a skipped meal as a fast or write fasting records into nutrition/Health Connect paths

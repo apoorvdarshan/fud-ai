@@ -77,7 +77,7 @@ Source: https://github.com/apoorvdarshan/fud-ai
 ```
 
 ### Other languages
-English-only on Play Console — non-English Play Store browsers (ar, az-AZ, cs-CZ, de-DE, es-ES, fr-FR, hi-IN, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ro, ru-RU, tr-TR, uk, zh-CN) see the English source as fallback. The app includes 19 localized interfaces; newer strings may temporarily use the English fallback.
+English-only on Play Console — non-English Play Store browsers (ar, az-AZ, cs-CZ, de-DE, es-ES, fr-FR, hi-IN, id, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ro, ru-RU, tr-TR, uk, zh-CN) see the English source as fallback. The app includes 20 localized interfaces; newer strings may temporarily use the English fallback.
 
 ---
 

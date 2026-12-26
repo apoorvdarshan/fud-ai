@@ -90,6 +90,7 @@ struct WaterReminderTextTests {
         // Arabic has a word for "two hours" and needs no number with it.
         #expect(try Self.format(key, "ar", 2) == "كل ساعتين")
         #expect(try Self.format(key, "ar", 3).hasSuffix("ساعات"))
+        #expect(try Self.format(key, "id", 2) == "Setiap 2 jam")
         #expect(try Self.format(key, "ja", 2) == "2時間ごと")
         #expect(try Self.format(key, "tr", 4) == "4 saatte bir")
     }

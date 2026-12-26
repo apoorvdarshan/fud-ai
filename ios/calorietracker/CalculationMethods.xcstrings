@@ -3680,7 +3680,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dipakai kalau profilmu berisi % lemak tubuh. Persamaan ini menghitung dari massa tanpa lemak (LBM), bukan berat total. Estimasi dari pita ukur tidak dipakai di sini."
+            "value" : "Dipakai kalau profilmu berisi persentase lemak tubuh. Persamaan ini menghitung dari massa tanpa lemak (LBM), bukan berat total. Estimasi dari pita ukur tidak dipakai di sini."
           }
         },
         "it" : {
@@ -3805,7 +3805,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BMR = 370 + 21,6 × LBM(kg)\nLBM = berat × (1 − %lemakTubuh)"
+            "value" : "BMR = 370 + 21,6 × LBM(kg)\nLBM = berat × (1 − persentase lemak tubuh)"
           }
         },
         "it" : {
@@ -4805,7 +4805,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Energi yang dipakai tubuhmu saat istirahat. Dipakai kalau profilmu tidak berisi % lemak tubuh."
+            "value" : "Energi yang dipakai tubuhmu saat istirahat. Dipakai kalau profilmu tidak berisi persentase lemak tubuh."
           }
         },
         "it" : {

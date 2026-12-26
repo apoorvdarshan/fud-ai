@@ -8,11 +8,11 @@
 
   "sec_bmr": "Metabolisme istirahat (BMR)",
   "mifflin_name": "Persamaan Mifflin-St Jeor",
-  "mifflin_body": "Energi yang dipakai tubuhmu saat istirahat. Dipakai kalau profilmu tidak berisi % lemak tubuh.",
+  "mifflin_body": "Energi yang dipakai tubuhmu saat istirahat. Dipakai kalau profilmu tidak berisi persentase lemak tubuh.",
   "mifflin_formula": "Pria: 10×berat(kg) + 6,25×tinggi(cm) − 5×usia + 5\nWanita: 10×berat(kg) + 6,25×tinggi(cm) − 5×usia − 161",
   "katch_name": "Persamaan Katch-McArdle",
-  "katch_body": "Dipakai kalau profilmu berisi % lemak tubuh. Persamaan ini menghitung dari massa tanpa lemak (LBM), bukan berat total. Estimasi dari pita ukur tidak dipakai di sini.",
-  "katch_formula": "BMR = 370 + 21,6 × LBM(kg)\nLBM = berat × (1 − %lemakTubuh)",
+  "katch_body": "Dipakai kalau profilmu berisi persentase lemak tubuh. Persamaan ini menghitung dari massa tanpa lemak (LBM), bukan berat total. Estimasi dari pita ukur tidak dipakai di sini.",
+  "katch_formula": "BMR = 370 + 21,6 × LBM(kg)\nLBM = berat × (1 − persentase lemak tubuh)",
 
   "sec_maintenance": "Kalori pemeliharaan (TDEE)",
   "sec_maintenance_body": "Kalori yang menjaga berat badanmu tetap stabil. Fud AI memakai estimasi terbaik yang ada: catatanmu dulu, lalu Energi Terbakar, lalu tingkat aktivitasmu.",

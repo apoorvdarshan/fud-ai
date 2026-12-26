@@ -8,11 +8,11 @@
     <string name="calc_sent_body" formatted="false">Untuk target, Fud AI mengirim profilmu, target saat ini, hasil rumus, total nutrisi harian, ukuran berat badan, lemak tubuh, dan pita ukur beserta tanggalnya, jumlah latihan, durasi, set dan repetisi, Instruksi AI Khusus darimu, dan, jika Energi Terbakar aktif, energi dari Health Connect. Nama makanan, catatan yang kamu tulis, foto, bahan, dan nama gerakan tidak dikirim untuk ini.</string>
     <string name="calc_sec_bmr" formatted="false">Metabolisme istirahat (BMR)</string>
     <string name="calc_mifflin_name" formatted="false">Persamaan Mifflin-St Jeor</string>
-    <string name="calc_mifflin_body" formatted="false">Energi yang dipakai tubuhmu saat istirahat. Dipakai kalau profilmu tidak berisi % lemak tubuh.</string>
+    <string name="calc_mifflin_body" formatted="false">Energi yang dipakai tubuhmu saat istirahat. Dipakai kalau profilmu tidak berisi persentase lemak tubuh.</string>
     <string name="calc_mifflin_formula" formatted="false">Pria: 10×berat(kg) + 6,25×tinggi(cm) − 5×usia + 5\nWanita: 10×berat(kg) + 6,25×tinggi(cm) − 5×usia − 161</string>
     <string name="calc_katch_name" formatted="false">Persamaan Katch-McArdle</string>
-    <string name="calc_katch_body" formatted="false">Dipakai kalau profilmu berisi % lemak tubuh. Persamaan ini menghitung dari massa tanpa lemak (LBM), bukan berat total. Estimasi dari pita ukur tidak dipakai di sini.</string>
-    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × LBM(kg)\nLBM = berat × (1 − %lemakTubuh)</string>
+    <string name="calc_katch_body" formatted="false">Dipakai kalau profilmu berisi persentase lemak tubuh. Persamaan ini menghitung dari massa tanpa lemak (LBM), bukan berat total. Estimasi dari pita ukur tidak dipakai di sini.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × LBM(kg)\nLBM = berat × (1 − persentase lemak tubuh)</string>
     <string name="calc_sec_maintenance" formatted="false">Kalori pemeliharaan (TDEE)</string>
     <string name="calc_sec_maintenance_body" formatted="false">Kalori yang menjaga berat badanmu tetap stabil. Fud AI memakai estimasi terbaik yang ada: catatanmu dulu, lalu Energi Terbakar, lalu tingkat aktivitasmu.</string>
     <string name="calc_logs_name" formatted="false">Dari catatan makanan dan berat badanmu</string>

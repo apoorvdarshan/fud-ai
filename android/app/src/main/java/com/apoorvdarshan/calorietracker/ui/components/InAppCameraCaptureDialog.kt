@@ -53,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.draw.clip
@@ -349,6 +350,7 @@ fun InAppCameraCaptureDialog(
             if (mode == FudCameraMode.BARCODE) {
                 BarcodeModeHint()
             } else {
+            val shutterLabel = stringResource(R.string.workout_exercise_take_photo)
             IconButton(
                 onClick = {
                     val capture = imageCapture ?: return@IconButton
@@ -396,6 +398,7 @@ fun InAppCameraCaptureDialog(
                 },
                 enabled = imageCapture != null && !isCapturing,
                 modifier = Modifier
+                    .semantics { contentDescription = shutterLabel }
                     .size(ShutterSize)
                     .clip(CircleShape)
                     .background(Color.White.copy(alpha = 0.95f))

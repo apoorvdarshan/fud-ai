@@ -1683,6 +1683,8 @@
     <string name="delete_food_failed">未能完成食物记录的删除。请先检查你的日记，然后再重试。</string>
     <string name="settings_health_water_sync">将饮水记录写入 Health Connect</string>
     <string name="settings_health_water_sync_note">默认关闭。写入 Fud AI 中新增或更改的饮水记录，包括日记导入带来的更改。关闭此选项不会移除已共享的记录。</string>
+    <string name="settings_health_water_import">计入其他应用的饮水</string>
+    <string name="settings_health_water_import_note">从你开启当天起，添加其他应用保存到 Health Connect 的饮水。关闭后，已在此处的饮水记录会保留。</string>
     <string name="failed_meal_draft_save">保存为草稿</string>
     <string name="failed_meal_draft_retry">重试已保存的草稿</string>
     <string name="failed_meal_draft_error">无法访问已保存的餐食草稿。</string>

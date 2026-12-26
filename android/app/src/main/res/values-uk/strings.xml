@@ -1743,6 +1743,8 @@
     <string name="delete_food_failed">Не вдалося завершити видалення записів про їжу. Перевірте щоденник, перш ніж спробувати ще раз.</string>
     <string name="settings_health_water_sync">Записувати воду в Health Connect</string>
     <string name="settings_health_water_sync_note">За замовчуванням вимкнено. Записує нові та змінені записи води з Fud AI, зокрема зміни з імпорту щоденника. Вимкнення не видаляє вже передані записи.</string>
+    <string name="settings_health_water_import">Враховувати воду з інших застосунків</string>
+    <string name="settings_health_water_import_note">Додає воду, яку інші застосунки зберігають у Health Connect, від дня ввімкнення. Після вимкнення вже додана вода залишиться тут.</string>
     <string name="failed_meal_draft_save">Зберегти як чернетку</string>
     <string name="failed_meal_draft_retry">Повторити аналіз чернетки</string>
     <string name="failed_meal_draft_error">Не вдалося відкрити збережену чернетку страви.</string>

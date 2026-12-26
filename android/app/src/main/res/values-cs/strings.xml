@@ -1791,6 +1791,8 @@
     <string name="delete_food_failed">Mazání záznamů jídla se nepodařilo dokončit. Než to zkusíš znovu, zkontroluj deník.</string>
     <string name="settings_health_water_sync">Zapisovat vodu do Health Connect</string>
     <string name="settings_health_water_sync_note">Ve výchozím stavu vypnuto. Zapisuje nové a změněné záznamy vody z Fud AI, včetně změn z importu deníku. Vypnutím se už sdílené záznamy neodstraní.</string>
+    <string name="settings_health_water_import">Počítat vodu z jiných aplikací</string>
+    <string name="settings_health_water_import_note">Přidává vodu, kterou jiné aplikace uloží do Health Connect, ode dne, kdy tuto možnost zapneš. Po vypnutí tu už přidaná voda zůstane.</string>
     <string name="failed_meal_draft_save">Uložit jako návrh</string>
     <string name="failed_meal_draft_retry">Znovu analyzovat uložený návrh</string>
     <string name="failed_meal_draft_error">K uloženému návrhu jídla se nepodařilo získat přístup.</string>

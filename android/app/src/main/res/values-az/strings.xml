@@ -1698,6 +1698,8 @@
     <string name="delete_food_failed">Qida qeydlərinin silinməsini tamamlamaq mümkün olmadı. Yenidən cəhd etməzdən əvvəl gündəliyinizi yoxlayın.</string>
     <string name="settings_health_water_sync">Su qeydlərini Health Connect-ə yaz</string>
     <string name="settings_health_water_sync_note">Defolt olaraq söndürülüb. Fud AI-dakı yeni və ya dəyişdirilmiş su qeydlərini, gündəlik idxalından gələn dəyişikliklər daxil olmaqla, yazır. Bunu söndürmək artıq paylaşılmış qeydləri silmir.</string>
+    <string name="settings_health_water_import">Digər tətbiqlərdən suyu say</string>
+    <string name="settings_health_water_import_note">Bunu yandırdığınız gündən etibarən digər tətbiqlərin Health Connect-də saxladığı suyu əlavə edir. Söndürəndə artıq burada olan su qalır.</string>
     <string name="failed_meal_draft_save">Qaralama kimi saxla</string>
     <string name="failed_meal_draft_retry">Qaralamanı yenidən təhlil et</string>
     <string name="failed_meal_draft_error">Saxlanmış yemək qaralamasını açmaq mümkün olmadı.</string>

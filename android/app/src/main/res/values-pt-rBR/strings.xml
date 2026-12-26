@@ -1708,6 +1708,8 @@
     <string name="delete_food_failed">Não foi possível terminar de apagar os registros de alimentos. Confira seu diário antes de tentar novamente.</string>
     <string name="settings_health_water_sync">Gravar registros de água no Health Connect</string>
     <string name="settings_health_water_sync_note">Desativado por padrão. Grava os registros de água novos ou alterados do Fud AI, incluindo mudanças feitas por importações do diário. Desativar esta opção não remove os registros já compartilhados.</string>
+    <string name="settings_health_water_import">Contar água de outros apps</string>
+    <string name="settings_health_water_import_note">Adiciona a água que outros apps salvam no Health Connect, a partir do dia em que você ativar esta opção. Desativar mantém a água que já está aqui.</string>
     <string name="failed_meal_draft_save">Salvar como rascunho</string>
     <string name="failed_meal_draft_retry">Tentar novamente com o rascunho salvo</string>
     <string name="failed_meal_draft_error">Não foi possível acessar o rascunho da refeição salva.</string>

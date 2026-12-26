@@ -1711,6 +1711,8 @@
     <string name="delete_food_failed">Yiyecek kayıtlarını silme işlemi tamamlanamadı. Tekrar denemeden önce günlüğünüzü kontrol edin.</string>
     <string name="settings_health_water_sync">Su kayıtlarını Health Connect\'e yaz</string>
     <string name="settings_health_water_sync_note">Varsayılan olarak kapalıdır. Günlük içe aktarmalarından gelen değişiklikler dahil, yeni veya değiştirilen Fud AI su kayıtlarını yazar. Bunu kapatmak, daha önce paylaşılan kayıtları kaldırmaz.</string>
+    <string name="settings_health_water_import">Diğer Uygulamalardaki Suyu Say</string>
+    <string name="settings_health_water_import_note">Bunu açtığınız günden itibaren diğer uygulamaların Health Connect\'e kaydettiği suyu ekler. Kapattığınızda burada zaten bulunan su kalır.</string>
     <string name="failed_meal_draft_save">Taslak olarak kaydet</string>
     <string name="failed_meal_draft_retry">Kayıtlı taslağı tekrar dene</string>
     <string name="failed_meal_draft_error">Kayıtlı öğün taslağına erişilemedi.</string>

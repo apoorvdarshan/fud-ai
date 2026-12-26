@@ -207,8 +207,8 @@ private class SettingsIndex(res: Resources) {
         }
         SettingsCategory.WORKOUT.add(S.settings_training_split, S.settings_rpe_scale, S.settings_rest_timer,
             S.settings_walk_run_quick_log, aliases = "running walking exercise sets strength")
-        SettingsCategory.HEALTH_DATA.add(S.settings_health_connect, S.settings_health_water_sync, S.health_import_title,
-            S.settings_workout_health_access, S.settings_health_exercise_access, S.settings_health_history_access,
+        SettingsCategory.HEALTH_DATA.add(S.settings_health_connect, S.settings_health_water_sync, S.settings_health_water_import,
+            S.health_import_title, S.settings_workout_health_access, S.settings_health_exercise_access, S.settings_health_history_access,
             S.settings_manage_health_access, S.settings_permissions)
         SettingsCategory.HEALTH_DATA.add(S.bluetooth_scale_title, target = SettingsTarget.SCALE, aliases = "weight pairing")
         with(SettingsCategory.DATA_MANAGEMENT) {

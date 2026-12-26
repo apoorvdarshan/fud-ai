@@ -1698,6 +1698,8 @@
     <string name="delete_food_failed">Het verwijderen van voedingsitems kon niet worden voltooid. Controleer je dagboek voordat je het opnieuw probeert.</string>
     <string name="settings_health_water_sync">Waterlogs naar Health Connect schrijven</string>
     <string name="settings_health_water_sync_note">Standaard uit. Schrijft nieuwe of gewijzigde waterlogs van Fud AI weg, ook wijzigingen door dagboekimports. Als je dit uitzet, worden al gedeelde gegevens niet verwijderd.</string>
+    <string name="settings_health_water_import">Water uit andere apps meetellen</string>
+    <string name="settings_health_water_import_note">Voegt water toe dat andere apps in Health Connect opslaan, vanaf de dag dat je dit inschakelt. Als je dit uitzet, blijft het water dat hier al staat behouden.</string>
     <string name="failed_meal_draft_save">Opslaan als concept</string>
     <string name="failed_meal_draft_retry">Opgeslagen concept opnieuw proberen</string>
     <string name="failed_meal_draft_error">Kan het opgeslagen maaltijdconcept niet openen.</string>

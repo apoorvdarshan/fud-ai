@@ -1708,6 +1708,8 @@
     <string name="delete_food_failed">No se pudo terminar de eliminar los registros de comida. Revisa tu diario antes de volver a intentarlo.</string>
     <string name="settings_health_water_sync">Escribir registros de agua en Health Connect</string>
     <string name="settings_health_water_sync_note">Desactivado por defecto. Escribe los registros de agua nuevos o modificados de Fud AI, incluidos los cambios por importaciones del diario. Al desactivarlo no se quitan los registros ya compartidos.</string>
+    <string name="settings_health_water_import">Contar agua de otras apps</string>
+    <string name="settings_health_water_import_note">Añade el agua que otras apps guardan en Health Connect desde el día en que actives esta opción. Al desactivarla se conserva el agua que ya está aquí.</string>
     <string name="failed_meal_draft_save">Guardar como borrador</string>
     <string name="failed_meal_draft_retry">Reintentar con el borrador guardado</string>
     <string name="failed_meal_draft_error">No se pudo acceder al borrador de la comida guardada.</string>

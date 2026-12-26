@@ -109,7 +109,7 @@ import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.filled.CheckCircle
 
 private enum class HealthConnectPermissionAction {
-    SYNC, ENERGY_GOALS, DAILY_SUMMARY, HYDRATION
+    SYNC, ENERGY_GOALS, DAILY_SUMMARY, HYDRATION, HYDRATION_IMPORT
 }
 
 private data class PermissionDialogState(
@@ -223,6 +223,7 @@ fun SettingsScreen(
     val resources = LocalResources.current
     val settingsScope = rememberCoroutineScope()
     val hydrationSync by container.prefs.hydrationSyncEnabled.collectAsState(initial = false)
+    val waterImportStart by container.prefs.healthWaterImportStart.collectAsState(initial = null)
     val geminiTimeout by container.prefs.geminiTimeoutSeconds.collectAsState(initial = 0)
     val hideVoiceShortcut by container.prefs.hideVoiceShortcut.collectAsState(initial = false)
     val hapticsEnabled by container.hapticsEnabled.collectAsState()
@@ -421,16 +422,42 @@ fun SettingsScreen(
             }
             return@rememberLauncherForActivityResult
         }
+        if (action == HealthConnectPermissionAction.HYDRATION_IMPORT) {
+            if (granted.containsAll(container.health.hydrationReadPermissions)) {
+                settingsScope.launch {
+                    container.waterRepository.setHealthImport(true)
+                    // Connecting syncs too, but writes the whole diary first; skip that when connected.
+                    if (container.prefs.healthConnectEnabled.first()) container.waterRepository.importFromHealth()
+                    else vm.setHealthConnectEnabled(true)
+                }
+            } else {
+                showHealthPermissionHelp = true
+            }
+            return@rememberLauncherForActivityResult
+        }
         if (granted.any { it in container.health.permissions }) {
             when (action) {
                 HealthConnectPermissionAction.SYNC -> vm.setHealthConnectEnabled(true)
                 HealthConnectPermissionAction.ENERGY_GOALS -> vm.setHealthEnergyGoalsEnabled(true)
                 HealthConnectPermissionAction.DAILY_SUMMARY -> vm.setDailySummaryEnabled(true)
-                HealthConnectPermissionAction.HYDRATION -> Unit
+                HealthConnectPermissionAction.HYDRATION, HealthConnectPermissionAction.HYDRATION_IMPORT -> Unit
             }
         } else {
             showHealthPermissionHelp = true
         }
+    }
+
+    /** The water switches are reachable before the main connection, so check availability here
+     *  too: a missing provider or a refused launch must show the dialog, not close the app. */
+    fun requestWaterAccess(action: HealthConnectPermissionAction, permissions: Set<String>) {
+        if (!container.health.isAvailable()) {
+            showHealthAvailabilityDialog()
+            return
+        }
+        runCatching {
+            pendingHealthPermissionAction = action
+            healthConnectLauncher.launch(permissions)
+        }.onFailure { showHealthAvailabilityDialog() }
     }
 
     fun openHealthConnectAccess() {
@@ -656,23 +683,25 @@ fun SettingsScreen(
                     stringResource(R.string.settings_health_water_sync), hydrationSync, icon = Icons.Outlined.WaterDrop, color = AppMeaning.Water,
                     onChange = { enabled ->
                         if (enabled) {
-                            // The row is reachable before the main connection, so check
-                            // availability here too: a missing provider or a refused launch
-                            // must show the availability dialog, not close the app.
-                            if (!container.health.isAvailable()) {
-                                showHealthAvailabilityDialog()
-                                return@ToggleRow
-                            }
-                            runCatching {
-                                pendingHealthPermissionAction = HealthConnectPermissionAction.HYDRATION
-                                healthConnectLauncher.launch(container.health.hydrationWritePermissions)
-                            }.onFailure { showHealthAvailabilityDialog() }
+                            requestWaterAccess(HealthConnectPermissionAction.HYDRATION, container.health.hydrationWritePermissions)
                         } else {
                             settingsScope.launch { container.waterRepository.setHealthSync(false) }
                         }
                     }
                 )
                 SettingNote(stringResource(R.string.settings_health_water_sync_note))
+                SettingsDivider()
+                ToggleRow(
+                    stringResource(R.string.settings_health_water_import), waterImportStart != null, icon = Icons.Outlined.WaterDrop, color = AppMeaning.Water,
+                    onChange = { enabled ->
+                        if (enabled) {
+                            requestWaterAccess(HealthConnectPermissionAction.HYDRATION_IMPORT, container.health.hydrationReadPermissions)
+                        } else {
+                            settingsScope.launch { container.waterRepository.setHealthImport(false) }
+                        }
+                    }
+                )
+                SettingNote(stringResource(R.string.settings_health_water_import_note))
                 SettingsDivider()
                 SettingRow(
                     stringResource(R.string.health_import_title),

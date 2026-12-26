@@ -1699,6 +1699,8 @@
     <string name="delete_food_failed">Das Löschen der Lebensmitteleinträge konnte nicht abgeschlossen werden. Prüfe dein Tagebuch, bevor du es erneut versuchst.</string>
     <string name="settings_health_water_sync">Wassereinträge in Health Connect schreiben</string>
     <string name="settings_health_water_sync_note">Standardmäßig aus. Schreibt neue oder geänderte Wassereinträge aus Fud AI, auch Änderungen durch Tagebuchimporte. Beim Ausschalten werden bereits geteilte Einträge nicht entfernt.</string>
+    <string name="settings_health_water_import">Wasser aus anderen Apps zählen</string>
+    <string name="settings_health_water_import_note">Fügt Wasser hinzu, das andere Apps in Health Connect speichern, ab dem Tag, an dem du dies einschaltest. Beim Ausschalten bleibt das bereits vorhandene Wasser hier.</string>
     <string name="failed_meal_draft_save">Als Entwurf speichern</string>
     <string name="failed_meal_draft_retry">Gespeicherten Entwurf erneut analysieren</string>
     <string name="failed_meal_draft_error">Auf den gespeicherten Mahlzeitentwurf konnte nicht zugegriffen werden.</string>

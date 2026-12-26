@@ -4,18 +4,25 @@ import com.apoorvdarshan.calorietracker.models.WaterEntry
 import com.apoorvdarshan.calorietracker.export.DiaryImporter
 import com.apoorvdarshan.calorietracker.export.DiaryImportPreview
 import com.apoorvdarshan.calorietracker.export.DiaryImportMode
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import java.time.Instant
 import java.util.UUID
 import com.apoorvdarshan.calorietracker.services.health.HealthConnectManager
 
+/** Fud AI's own drinks that were added, edited or removed. Another app's drink never counts:
+ *  writing it back would double it, and removing it here must leave Health Connect alone. */
 internal fun changedWaterIds(before: List<WaterEntry>, after: List<WaterEntry>): Set<String> {
     val old = before.associateBy { it.id }
     val new = after.associateBy { it.id }
-    return (old.keys + new.keys).filter { old[it] != new[it] }.mapTo(mutableSetOf()) { it.toString() }
+    return (old.keys + new.keys)
+        .filter { old[it] != new[it] && old[it]?.source == null && new[it]?.source == null }
+        .mapTo(mutableSetOf()) { it.toString() }
 }
 
 class WaterRepository(private val prefs: PreferencesStore, private val health: HealthConnectManager? = null) {
@@ -23,6 +30,7 @@ class WaterRepository(private val prefs: PreferencesStore, private val health: H
     private val mutationMutex = Mutex()
     /** Serializes drains; a slow sync cannot run twice and cannot block diary taps. */
     private val drainMutex = Mutex()
+    private val importMutex = Mutex()
     val entries: Flow<List<WaterEntry>> = prefs.waterEntries.map { list -> list.sortedBy { it.date } }
 
     suspend fun add(entry: WaterEntry) {
@@ -57,6 +65,25 @@ class WaterRepository(private val prefs: PreferencesStore, private val health: H
     }
 
     suspend fun retryHealthWrites() = drain()
+
+    /** Counts water other apps save to Health Connect from today on. Turning it off keeps the
+     *  drinks already in the diary. */
+    suspend fun setHealthImport(enabled: Boolean) = prefs.setHealthWaterImport(enabled)
+
+    /** Brings the diary in line with other apps' water in Health Connect. Missing access or a
+     *  failed read changes nothing, so neither can empty the diary. */
+    suspend fun importFromHealth() = withContext(Dispatchers.Default) {
+        importMutex.withLock {
+            val connection = health ?: return@withLock
+            if (!prefs.healthConnectEnabled.first() || !prefs.waterTrackingEnabled.first()) return@withLock
+            val start = prefs.healthWaterImportStart.first() ?: return@withLock
+            if (!connection.hasHydrationRead()) return@withLock
+            val now = Instant.now()
+            val from = maxOf(start, now.minus(HEALTH_WATER_WINDOW))
+            val records = connection.readExternalWater(from, now) ?: return@withLock
+            prefs.mirrorHealthWater(records, from, now)
+        }
+    }
 
     private suspend fun drain() = drainMutex.withLock { drainLocked() }
 

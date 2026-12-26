@@ -1708,6 +1708,8 @@
     <string name="delete_food_failed">Impossible de terminer la suppression des entrées alimentaires. Vérifiez votre journal avant de réessayer.</string>
     <string name="settings_health_water_sync">Écrire l’eau dans Health Connect</string>
     <string name="settings_health_water_sync_note">Désactivé par défaut. Écrit les entrées d’eau Fud AI nouvelles ou modifiées, y compris les changements issus d’importations de journal. Désactiver cette option ne supprime pas les enregistrements déjà partagés.</string>
+    <string name="settings_health_water_import">Compter l’eau d’autres apps</string>
+    <string name="settings_health_water_import_note">Ajoute l’eau que d’autres apps enregistrent dans Health Connect, à partir du jour où vous activez cette option. La désactiver conserve l’eau déjà présente ici.</string>
     <string name="failed_meal_draft_save">Enregistrer comme brouillon</string>
     <string name="failed_meal_draft_retry">Réessayer avec le brouillon enregistré</string>
     <string name="failed_meal_draft_error">Impossible d’accéder au brouillon de repas enregistré.</string>

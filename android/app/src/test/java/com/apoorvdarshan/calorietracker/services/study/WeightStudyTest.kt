@@ -79,6 +79,21 @@ class WeightStudyTest {
     }
 
     @Test
+    fun aDayWithAnotherAppsWaterSendsNoWater() {
+        val own = WaterEntry(date = at(0), milliliters = 250)
+        val imported = WaterEntry(date = at(1), milliliters = 500, source = "Bottle")
+        val days = WeightStudy.days(
+            date(0), date(2), date(0),
+            WeightStudyLogs(
+                foods = listOf(food(500, at(1))),
+                water = listOf(own, own.copy(date = at(1)), imported, imported.copy(date = at(2)))
+            )
+        )
+        // The last day has nothing else, so it isn't sent at all.
+        assertEquals(listOf(0 to 250, 1 to null), days.map { it.day to it.waterMl })
+    }
+
+    @Test
     fun onlyAdultsAreAsked() {
         assertNull(WeightStudy.ageRange(17))
         assertEquals("18-24", WeightStudy.ageRange(18))

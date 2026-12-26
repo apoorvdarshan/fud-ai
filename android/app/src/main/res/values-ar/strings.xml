@@ -1770,6 +1770,8 @@
     <string name="delete_food_failed">تعذّر إكمال حذف إدخالات الطعام. تحقّق من يومياتك قبل المحاولة مرة أخرى.</string>
     <string name="settings_health_water_sync">كتابة سجلات الماء في Health Connect</string>
     <string name="settings_health_water_sync_note">متوقف افتراضيًا. يكتب سجلات الماء الجديدة أو المعدّلة في Fud AI، بما فيها التغييرات من استيراد اليوميات. إيقاف هذا الخيار لا يحذف السجلات التي تمت مشاركتها بالفعل.</string>
+    <string name="settings_health_water_import">احتساب الماء من تطبيقات أخرى</string>
+    <string name="settings_health_water_import_note">يضيف الماء الذي تحفظه التطبيقات الأخرى في Health Connect، بدءًا من يوم تشغيل هذا الخيار. إيقافه يُبقي الماء الموجود هنا بالفعل.</string>
     <string name="failed_meal_draft_save">حفظ كمسودة</string>
     <string name="failed_meal_draft_retry">إعادة محاولة المسودة المحفوظة</string>
     <string name="failed_meal_draft_error">تعذّر الوصول إلى مسودة الوجبة المحفوظة.</string>

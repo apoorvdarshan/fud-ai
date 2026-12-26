@@ -1698,6 +1698,8 @@
     <string name="delete_food_failed">भोजन प्रविष्टियाँ हटाने का काम पूरा नहीं हो सका। फिर से कोशिश करने से पहले अपनी डायरी जाँचें।</string>
     <string name="settings_health_water_sync">पानी के लॉग Health Connect में लिखें</string>
     <string name="settings_health_water_sync_note">डिफ़ॉल्ट रूप से बंद। Fud AI के नए या बदले गए पानी के लॉग, डायरी इंपोर्ट से हुए बदलावों सहित, लिखता है। इसे बंद करने से पहले से साझा किए गए रिकॉर्ड नहीं हटते।</string>
+    <string name="settings_health_water_import">दूसरे ऐप्स का पानी गिनें</string>
+    <string name="settings_health_water_import_note">जिस दिन आप इसे चालू करते हैं, उस दिन से दूसरे ऐप्स द्वारा Health Connect में सेव किया गया पानी जोड़ता है। इसे बंद करने पर यहाँ पहले से मौजूद पानी बना रहता है।</string>
     <string name="failed_meal_draft_save">ड्राफ़्ट के रूप में सहेजें</string>
     <string name="failed_meal_draft_retry">सहेजा गया ड्राफ़्ट फिर से आज़माएँ</string>
     <string name="failed_meal_draft_error">सहेजे गए भोजन का ड्राफ़्ट नहीं खुल सका।</string>

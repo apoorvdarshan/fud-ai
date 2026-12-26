@@ -143,7 +143,7 @@ struct VoiceAssistantSettingsTests {
         #expect(LiveProvider.qwen.models == ["qwen3.8-omni-flash-realtime"])
         #expect(LiveProvider.qwen.defaultVoice == "Tina")
         #expect(LiveProvider.qwen.voices.count == 10)
-        #expect(LiveProvider.gptLive.models == ["gpt-live-1", "gpt-live-1.1"])
+        #expect(LiveProvider.gptLive.models == ["gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"])
         #expect(LiveProvider.gptLive.defaultVoice == "quartz")
         #expect(LiveProvider.hosted.voices == LiveProvider.gemini.voices)
     }

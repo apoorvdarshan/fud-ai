@@ -1,4 +1,5 @@
 {
+  "revision": 2026122701,
   "chat": [
     {
       "id": "Apple Intelligence (On-Device)",
@@ -43,8 +44,8 @@
       "keyName": "OpenAI",
       "baseURL": "https://api.openai.com/v1",
       "photoModels": [
-        "gpt-5.4-mini",
         "gpt-6-luna",
+        "gpt-5.4-mini",
         "gpt-6-sol",
         "gpt-6.1-terra",
         "gpt-6.2-sol",
@@ -71,9 +72,9 @@
       "keyName": "Claude",
       "baseURL": "https://api.anthropic.com/v1",
       "photoModels": [
+        "claude-haiku-5-5",
         "claude-sonnet-5",
         "claude-sonnet-5-5",
-        "claude-haiku-5-5",
         "claude-opus-5-5",
         "claude-opus-5",
         "claude-fable-5",
@@ -84,8 +85,16 @@
         "claude-sonnet-5-6",
         "claude-opus-5-6"
       ],
-      "thinkingModels": ["claude-sonnet-5-6", "claude-opus-5-6"],
-      "reasoningEffort": { "claude-sonnet-5-6": "low", "claude-opus-5-6": "low" },
+      "thinkingModels": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6",
+        "claude-opus-5-5",
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-fable-5-2"
+      ],
+      "reasoningEffort": { "claude-haiku-5-5": "low", "claude-sonnet-5-6": "low", "claude-opus-5-6": "low" },
       "replacements": {
         "claude-sonnet-4-6": "claude-sonnet-5",
         "claude-opus-4-7": "claude-opus-5"
@@ -132,7 +141,8 @@
         "z-ai/glm-5.3-flash",
         "mistralai/mistral-5-nano",
         "anthropic/claude-sonnet-5.6",
-        "moonshotai/kimi-k3.2-flash"
+        "moonshotai/kimi-k3.2-flash",
+        "tencent/hy4.1-flash"
       ],
       "thinkingModels": [
         "meta/muse-ember-1.1",
@@ -146,14 +156,16 @@
         "z-ai/glm-5.3-flash": "low",
         "mistralai/mistral-5-nano": "low",
         "anthropic/claude-sonnet-5.6": "low",
-        "moonshotai/kimi-k3.2-flash": "low"
+        "moonshotai/kimi-k3.2-flash": "low",
+        "tencent/hy4.1-flash": "none"
       },
       "replacements": { "google/gemini-3.7-flash": "google/gemini-3.8-flash" },
       "textOnlyModels": ["nvidia/nemotron-3-ultra-550b-a55b"],
       "optionalReasoningModels": [
         "deepseek/deepseek-v4.1-flash",
         "deepseek/deepseek-v4.1-flash-1017",
-        "nvidia/nemotron-3-ultra-550b-a55b"
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "tencent/hy4.1-flash"
       ]
     },
     {
@@ -227,10 +239,11 @@
         "moonshotai/Kimi-K3",
         "google/gemma-3-27b-it",
         "Qwen/Qwen3.5-9B",
-        "zai-org/GLM-5.3-Flash"
+        "zai-org/GLM-5.3-Flash",
+        "tencent/Hy4.1-flash"
       ],
       "thinkingModels": ["zai-org/GLM-5.3-Flash"],
-      "reasoningEffort": { "zai-org/GLM-5.3-Flash": "low" }
+      "reasoningEffort": { "zai-org/GLM-5.3-Flash": "low", "tencent/Hy4.1-flash": "none" }
     },
     {
       "id": "Fireworks AI",
@@ -275,7 +288,8 @@
         "deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "google/gemma-4-31B-it",
         "google/gemma-4-26B-A4B-it",
-        "zai-org/GLM-5.3-Flash"
+        "zai-org/GLM-5.3-Flash",
+        "tencent/Hy4.1-flash"
       ],
       "thinkingModels": ["zai-org/GLM-5.3-Flash"],
       "reasoningEffort": { "zai-org/GLM-5.3-Flash": "low" }

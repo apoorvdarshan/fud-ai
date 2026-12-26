@@ -155,9 +155,11 @@ enum AIProvider: String, CaseIterable, Codable, Identifiable {
 
     /// Provider-scoped replacements for presets removed from the current registry.
     /// Don't rewrite manually entered router or custom endpoint model IDs.
-    static func upgradedLegacyModel(for provider: AIProvider, model: String?, text: Bool = false) -> String? {
+    static func upgradedLegacyModel(
+        for provider: AIProvider, model: String?, text: Bool = false, in catalog: AIProviderCatalog = .shared
+    ) -> String? {
         guard let model else { return nil }
-        return provider.catalog?.replacement(for: normalizedModelID(model), text: text)
+        return catalog.chat[provider.rawValue]?.replacement(for: normalizedModelID(model), text: text)
     }
 
     func supportedModelOrDefault(_ model: String?) -> String {
@@ -388,7 +390,6 @@ struct AIProviderSettings {
     static let fallbackBaseURLMigrationVersionKey = "fallbackBaseURLMigrationVersion"
     private static let geminiModelMigrationVersionKey = "geminiModelMigrationVersion"
     private static let modelRegistryMigrationVersionKey = "aiModelRegistryMigrationVersion"
-    private static let currentModelRegistryMigrationVersion = 6
     private static let maxResponseTokensKey = "aiMaxResponseTokens"
     private static let requestTimeoutSecondsKey = "aiRequestTimeoutSeconds"
     static let geminiTimeoutSecondsKey = "byokGeminiRequestTimeoutSeconds"
@@ -522,13 +523,11 @@ struct AIProviderSettings {
         migrateModelRegistryIfNeeded(defaults: defaults)
     }
 
-    /// Migrates removed presets exactly once without touching credentials, endpoints,
+    /// Migrates removed presets once per revision of the model list without touching credentials, endpoints,
     /// user context, or any other app data. Primary and fallback selections are handled
     /// independently and only with the migration table for their saved provider.
-    static func migrateModelRegistryIfNeeded(defaults: UserDefaults = .standard) {
-        guard defaults.integer(forKey: modelRegistryMigrationVersionKey) < currentModelRegistryMigrationVersion else {
-            return
-        }
+    static func migrateModelRegistryIfNeeded(defaults: UserDefaults = .standard, catalog: AIProviderCatalog = .shared) {
+        guard defaults.integer(forKey: modelRegistryMigrationVersionKey) < catalog.revision else { return }
 
         for (savedProvider, savedModel, text) in [
             (providerKey, modelKey, false), (fallbackProviderKey, fallbackModelKey, false),
@@ -537,7 +536,7 @@ struct AIProviderSettings {
             let provider = storedProvider(in: defaults, key: savedProvider)
                 ?? (savedProvider == providerKey ? .gemini : nil)
             if let provider, let upgraded = AIProvider.upgradedLegacyModel(
-                for: provider, model: defaults.string(forKey: savedModel), text: text
+                for: provider, model: defaults.string(forKey: savedModel), text: text, in: catalog
             ) {
                 defaults.set(upgraded, forKey: savedModel)
             }
@@ -546,13 +545,13 @@ struct AIProviderSettings {
         for group in AIModelGroup.allCases {
             changeSavedBackups(group, in: defaults) { backup in
                 guard let provider = backup.knownProvider, let upgraded = AIProvider.upgradedLegacyModel(
-                    for: provider, model: backup.model, text: group == .text
+                    for: provider, model: backup.model, text: group == .text, in: catalog
                 ) else { return backup }
                 return AIBackup(provider: backup.provider, model: upgraded, server: backup.server)
             }
         }
 
-        defaults.set(currentModelRegistryMigrationVersion, forKey: modelRegistryMigrationVersionKey)
+        defaults.set(catalog.revision, forKey: modelRegistryMigrationVersionKey)
     }
 
     private static func storedProvider(

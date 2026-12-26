@@ -2,7 +2,7 @@
 use std::{cell::RefCell, collections::HashMap, path::PathBuf, rc::Rc};
 
 use anyhow::Context;
-use fud_types::{Value, json, t};
+use fud_types::{Value, config_folder, json, t};
 #[cfg(target_os = "macos")]
 use tao::platform::macos::WindowBuilderExtMacOS;
 #[cfg(windows)]
@@ -151,6 +151,10 @@ impl App {
         server.runtime.spawn(update::watch(move |version| {
             let _ = teller.send_event(Said::Newer(version));
         }));
+        if check.is_none() {
+            let models = fud_assistant::keep_models_fresh(config_folder());
+            server.runtime.spawn(models);
+        }
         let app = Self {
             view,
             window,

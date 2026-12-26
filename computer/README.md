@@ -109,7 +109,7 @@ There is no account and no server of ours. The computer's diary is on your compu
 
 Your files are in the folder that `fud-ai about` shows. They include a private copy of the phone's diary, so it can be shown when the phone is away; `fud-ai link forget` deletes it. Keys for an AI go in your system's keychain where there is one.
 
-Once a day, Fud AI asks npm whether there is a newer version, and only tells you. `FUD_AI_NO_UPDATE_CHECK=1` turns that off.
+Once a day, Fud AI asks npm whether there is a newer version, and only tells you. While it is open, it also gets the newest list of AI models from fud-ai.app, so a retired model can be replaced without an update; the request says nothing about you. `FUD_AI_NO_UPDATE_CHECK=1` turns both off.
 
 Nutrition numbers are estimates, not medical advice.
 

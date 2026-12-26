@@ -147,4 +147,20 @@ class AiModelSettingsTest {
         AiModelSettings.moveBackupsToLists(prefs) { false }
         assertEquals(listOf(groq), prefs.backups(photos))
     }
+
+    @Test
+    fun aNewerListReplacesRemovedModelsAndLeavesOfferedOnesAlone() {
+        val prefs = photoBackup("aiModelRegistryMigrationVersion" to 6)
+        prefs.move()
+        fun migrate(revision: Int, removed: String) = PreferencesStore.applyAIModelReplacements(prefs, revision) { _, model, _ ->
+            "new-model".takeIf { model == removed }
+        }
+        migrate(7, groq.model)
+        assertEquals("new-model", prefs.backups(photos).single().model)
+        assertEquals("gemini-3.5-flash-lite", prefs.string("selectedAIModel"))
+        migrate(7, "gemini-3.5-flash-lite")
+        assertEquals("once per revision", "gemini-3.5-flash-lite", prefs.string("selectedAIModel"))
+        migrate(8, "gemini-3.5-flash-lite")
+        assertEquals("new-model", prefs.string("selectedAIModel"))
+    }
 }

@@ -9,6 +9,31 @@ reads it on first use. The Android build compiles it into `BuildConfig`, because
 `AIProvider` is used without a `Context` and in plain JVM tests, so a malformed or
 missing file fails the build instead of the app.
 
+### Updates without an app update
+
+The website serves the same lists at `https://www.fud-ai.app/ai-models/v1.json`. The phone apps
+and the computer version download them about once a day and use them from the next start when
+their `revision` is higher than the built-in one. `web/scripts/build-ai-models.mjs` builds the
+file on every website deploy from this catalog and from
+[`extra_models.json`](../computer/crates/ai/assets/extra_models.json), the models of the services
+only the computer version has. Addresses are left out and the apps ignore them, so a download can
+change model names and their settings but never where a key is sent, and it can't add a provider.
+On-device models, Ollama and Custom come only from the app.
+
+To change a list:
+
+1. Edit the catalog, copy it over `computer/crates/ai/assets/ai_provider_catalog.json` (a test
+   keeps the two identical), or edit `extra_models.json`.
+2. Raise `revision` in the catalog, even when only `extra_models.json` changed: today's date and a
+   number, such as `2026122701`. Going back to an older list also needs a higher number.
+3. In `web/`, run `npm run check`, then `npx wrangler deploy`.
+
+Apps already on phones read this file too. Only list a model whose requests they can already make.
+When a model needs new app code, or a field changes its meaning, leave `v1.json` alone and give
+newer apps a `v2.json`.
+
+### Fields
+
 `chat` holds the AI providers and `speech` the recorded speech providers. `id` is the
 name each app stores for the provider, so never change it. Everything but `id` and the
 photo or speech models is optional:
@@ -31,11 +56,10 @@ photo or speech models is optional:
 | `completionTokenPrefixes` | OpenAI models that need `max_completion_tokens` on a custom endpoint. |
 | `replacements`, `photoReplacements`, `textReplacements` | Removed presets and what a saved choice becomes, for both roles or for one. |
 
-When a refresh removes a preset, add its replacement and raise the registry migration
-version in both apps (`currentModelRegistryMigrationVersion` in `AIProvider.swift`,
-`migrateAIModelSelections` in `PreferencesStore.kt`) so saved choices are rewritten once.
-Provider cases, picker order, names, icons, request code, Live Voice models and
-AssemblyAI's Universal-2 fallback stay in each app.
+When a refresh removes a preset, add its replacement. Saved choices are rewritten once per
+`revision` (`migrateModelRegistryIfNeeded` in `AIProvider.swift`, `migrateAIModelSelections` in
+`PreferencesStore.kt`). Provider cases, picker order, names, icons, request code, Live Voice models
+and AssemblyAI's Universal-2 fallback stay in each app.
 
 `AIProviderCatalogTests` and `AiProviderCatalogTest` check that every provider has one
 entry, lists have no duplicates, and replacements lead to offered models. Android refuses
@@ -43,23 +67,25 @@ unknown fields, which catches typos.
 
 ## The last refresh (December 2026)
 
-Every AI provider keeps its default model, and every saved choice stays except the
-retired presets below. All added AI models accept photos.
+OpenAI and Claude have a new default model for people who set them up from now on. Every saved
+choice stays except the retired presets below. All added AI models accept photos.
 
 | Provider | Change |
 | --- | --- |
 | Meta Muse (new) | `muse-ember-1.1` (default), `muse-spark-1.3`, `muse-wonder-1.0`. Sends `max_completion_tokens`; `max_tokens` is a deprecated alias there. `reasoning_effort` `none` is refused, and Ember and Wonder default to `max`. Only the standard models are offered, not the contributor ones Meta trains on. The API is not available in [every country](https://dev.meta.ai/legal/geographic-use-policy). |
 | Z.ai GLM (new) | `glm-5.3-flash` (default) and `glm-5.4`. Turning thinking off is refused; the effort is `low`, `high` or `max` (the default). Photos must be under 5 MB, which the app's 1,600 px JPEGs are. An empty balance answers 429 with "Insufficient balance", shown as out of credits. `glm-5.3-flashx` is the same model, faster at over twice the price, and is left out like the text-only GLM models. |
-| Claude | Add `claude-sonnet-5-6` and `claude-opus-5-6`. Both always think, so they get `output_config.effort` `low`. |
+| OpenAI | New default `gpt-6-luna` ($0.10/$0.50 per million tokens) instead of `gpt-5.4-mini`. On photos of 12 weighed dishes from [Nutrition5k](https://github.com/google-research-datasets/Nutrition5k) its calories were off by 29% (median), the old default's by 43%. |
+| Claude | New default `claude-haiku-5-5` with effort `low` ($0.10/$0.50) instead of `claude-sonnet-5`: 29% off on the same dishes against 36%. A small sample, so read both as "not worse". Add `claude-sonnet-5-6` and `claude-opus-5-6`. Both always think, so they get `output_config.effort` `low`. |
 | Mistral | Add `mistral-5-flash` and `mistral-5-nano` (public preview). Both always reason, according to their model card. |
-| Hugging Face, Fireworks, DeepInfra | Add GLM 5.3 Flash. |
-| OpenRouter | Add Muse Ember 1.1, GLM 5.3 Flash, Mistral 5 Nano, Claude Sonnet 5.6 and Kimi K3.2 Flash (always thinks, effort `low`; default `max`). `google/gemini-3.7-flash` ends on January 28, 2027 and becomes `google/gemini-3.8-flash`. |
+| Hugging Face, Fireworks, DeepInfra | Add GLM 5.3 Flash, and Hy4.1 Flash on Hugging Face and DeepInfra. |
+| OpenRouter | Add Muse Ember 1.1, GLM 5.3 Flash, Mistral 5 Nano, Claude Sonnet 5.6, Kimi K3.2 Flash (always thinks, effort `low`; default `max`) and Hy4.1 Flash (thinking off; it can only be `high` or off). `google/gemini-3.7-flash` ends on January 28, 2027 and becomes `google/gemini-3.8-flash`. |
 | Gemini Audio | `gemini-transcribe-1` is the new default: same request, 37% cheaper, with a free tier. `gemini-3.5-transcribe` stays as a choice. |
 | Gemini Live Voice | Add `gemini-live-1` (Google's recommended one) and `gemini-4-live`. Same connection and prices as `gemini-3.8-live`, which stays the default; without a thinking level both answer in their fast mode. Vertex AI in `asia-south1` has only 3.8, so Hosted can't move yet. |
+| GPT-Live Voice | Add `gpt-live-1.2`. `gpt-live-1`, the default, ends on June 1, 2027. |
 | Qwen | Add `qwen4-35b-a3b`. `qwen3-vl-plus` goes offline on March 1, 2027 and becomes `qwen3.7-plus`. |
 | Gemini | `gemini-4-argon` is deprecated and already answered by `gemini-4-carbon`, so it becomes that. |
 
-Nothing worth adding was found for OpenAI, xAI, Together, Groq, DeepSeek or Cerebras.
+Nothing worth adding was found for xAI, Together, Groq, DeepSeek or Cerebras.
 
 ## The refresh before it
 

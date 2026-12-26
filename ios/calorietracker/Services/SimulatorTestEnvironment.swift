@@ -19,7 +19,7 @@ enum SimulatorTestEnvironment {
         #endif
     }
 
-    static var isRunningTests: Bool {
+    nonisolated static var isRunningTests: Bool {
         #if DEBUG && targetEnvironment(simulator)
         let environment = ProcessInfo.processInfo.environment
         return CommandLine.arguments.contains("--ui-testing")

@@ -20,9 +20,9 @@ use crate::{
 };
 
 #[derive(Clone, Debug)]
-struct Asked {
+pub struct Asked {
     /// Such as `POST /v1/chat/completions?x=1`.
-    line: String,
+    pub line: String,
     head: String,
     raw: Vec<u8>,
 }
@@ -41,15 +41,15 @@ impl Asked {
     }
 }
 
-type Answer = (u16, &'static str, String);
+pub type Answer = (u16, &'static str, String);
 
-struct Server {
-    url: String,
+pub struct Server {
+    pub url: String,
     asked: Arc<Mutex<Vec<Asked>>>,
 }
 
 impl Server {
-    async fn start(answer: impl Fn(&Asked) -> Answer + Send + Sync + 'static) -> Server {
+    pub async fn start(answer: impl Fn(&Asked) -> Answer + Send + Sync + 'static) -> Server {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let url = format!("http://{}", listener.local_addr().unwrap());
         let asked: Arc<Mutex<Vec<Asked>>> = Arc::default();
@@ -107,7 +107,7 @@ impl Server {
     }
 }
 
-const JSON: &str = "application/json";
+pub const JSON: &str = "application/json";
 
 fn chat(text: &str) -> Answer {
     (200, JSON, json!({ "choices": [{ "message": { "role": "assistant", "content": text }, "finish_reason": "stop" }] }).to_string())
@@ -858,7 +858,7 @@ async fn grok_and_elevenlabs_have_their_own_ways_to_hear() {
             "POST /speech-to-text",
             ("xi-api-key", "k"),
             [
-                "\"model_id\"\r\n\r\nscribe_v2",
+                "\"model_id\"\r\n\r\nscribe_v3",
                 "\"language_code\"\r\n\r\npt",
             ],
         ),
@@ -1035,6 +1035,72 @@ async fn coach_reads_the_diary_and_only_proposes_changes() {
     );
     let (nothing, _) = talk(&ai, diary, json!([])).await;
     assert_eq!(nothing["error"], "bad_request");
+}
+
+#[tokio::test]
+async fn claude_gets_its_thoughts_back_after_a_tool() {
+    let thought = json!({ "type": "thinking", "thinking": "Steps", "signature": "signed" });
+    let hidden = json!({ "type": "redacted_thinking", "data": "secret" });
+    let before = [thought.clone(), hidden.clone()];
+    let server = Server::start(move |asked| {
+        let body = asked.body();
+        if body["stream"] != true {
+            return (
+                200,
+                JSON,
+                json!({ "content": [{ "type": "text", "text": "OK" }], "stop_reason": "end_turn" })
+                    .to_string(),
+            );
+        }
+        let start = |block: Value| json!({ "type": "content_block_start", "content_block": block });
+        let delta = |delta: Value| json!({ "type": "content_block_delta", "delta": delta });
+        let stop = json!({ "type": "content_block_stop" });
+        let Some(turn) = body["messages"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|message| message["role"] == "assistant")
+        else {
+            return stream(&[
+                start(json!({ "type": "thinking", "thinking": "", "signature": "" })),
+                delta(json!({ "type": "thinking_delta", "thinking": "Steps" })),
+                delta(json!({ "type": "signature_delta", "signature": "signed" })),
+                stop.clone(),
+                start(hidden.clone()),
+                stop.clone(),
+                start(json!({ "type": "tool_use", "id": "t", "name": "get_steps", "input": {} })),
+                delta(json!({ "type": "input_json_delta", "partial_json": "{}" })),
+                stop,
+                json!({ "type": "message_delta", "delta": { "stop_reason": "tool_use" } }),
+            ]);
+        };
+        assert_eq!(turn["content"].as_array().unwrap()[..2], before);
+        stream(&[
+            start(json!({ "type": "text", "text": "" })),
+            delta(json!({ "type": "text_delta", "text": "4321 steps." })),
+            stop,
+            json!({ "type": "message_delta", "delta": { "stop_reason": "end_turn" } }),
+        ])
+    })
+    .await;
+    let ai = Setup::new().at("anthropic", &server.url).open();
+    ai.connect(json!({ "provider": "anthropic", "key": "k" }))
+        .await;
+    let question = json!([{ "role": "user", "content": "How far did I walk?" }]);
+    let (answer, _) = talk(&ai, Arc::default(), question).await;
+    assert_eq!(answer["text"], "4321 steps.", "{answer}");
+    let sent = server.asked().pop().unwrap().body();
+    assert_eq!(
+        (&sent["model"], &sent["output_config"], &sent["max_tokens"]),
+        (
+            &json!("claude-haiku-5-5"),
+            &json!({ "effort": "low" }),
+            &json!(2048 + 8192)
+        )
+    );
+    for refused in ["thinking", "temperature", "top_p", "top_k"] {
+        assert!(sent[refused].is_null(), "{refused}");
+    }
 }
 
 #[tokio::test]

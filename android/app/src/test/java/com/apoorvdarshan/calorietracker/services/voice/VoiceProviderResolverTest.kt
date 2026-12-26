@@ -124,7 +124,7 @@ class VoiceProviderResolverTest {
         assertEquals(AIProvider.QWEN, LiveProvider.QWEN.aiProvider)
         assertEquals(LiveProvider.QWEN, LiveProvider.forAiProvider(AIProvider.QWEN))
         assertEquals(VoiceProviderChoice.QWEN, VoiceProviderChoice.fromStorage("qwen"))
-        assertEquals(listOf("gpt-live-1", "gpt-live-1.1"), LiveProvider.GPT_LIVE.models)
+        assertEquals(listOf("gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"), LiveProvider.GPT_LIVE.models)
         assertEquals("quartz", LiveProvider.GPT_LIVE.defaultVoice)
         assertEquals(CameraFrames.NONE, LiveProvider.GPT_LIVE.cameraFrames)
         assertEquals(AIProvider.OPENAI, LiveProvider.GPT_LIVE.aiProvider)

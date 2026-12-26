@@ -34,7 +34,7 @@ enum class LiveProvider(val storageValue: String) {
             OPENAI -> listOf("gpt-realtime-2.1-mini", "gpt-realtime-2.1")
             XAI -> listOf("grok-voice-latest", "grok-voice-3.0")
             QWEN -> listOf("qwen3.8-omni-flash-realtime")
-            GPT_LIVE -> listOf("gpt-live-1", "gpt-live-1.1")
+            GPT_LIVE -> listOf("gpt-live-1", "gpt-live-1.1", "gpt-live-1.2")
         }
 
     val defaultModel: String get() = models.first()

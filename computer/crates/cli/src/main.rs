@@ -157,6 +157,7 @@ async fn run(args: Args) -> Done {
         Some(Command::Mcp) => Ok(()),
         Some(Command::Web { port, no_open }) => {
             let (diary, ai) = both(&context())?;
+            tokio::spawn(fud_assistant::keep_models_fresh(config_folder()));
             Ok(fud_web::serve(
                 diary,
                 ai,
@@ -169,6 +170,7 @@ async fn run(args: Args) -> Done {
         }
         Some(Command::Tui) => {
             let (diary, ai) = both(&context())?;
+            tokio::spawn(fud_assistant::keep_models_fresh(config_folder()));
             Ok(fud_tui::run(diary, ai).await?)
         }
         Some(Command::Demo { app, port, no_open }) => commands::demo(app, port, no_open).await,

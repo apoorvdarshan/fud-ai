@@ -13,6 +13,7 @@ mod engine;
 mod error;
 mod food;
 mod http;
+mod models;
 mod nutrients;
 mod photos;
 mod programs;
@@ -26,11 +27,16 @@ mod tests;
 mod wire;
 mod workout;
 
-use std::{collections::HashMap, path::Path, sync::Arc};
+use std::{
+    collections::HashMap,
+    path::{Path, PathBuf},
+    sync::Arc,
+};
 
 use fud_types::Assistant;
 
 pub fn open(folder: &Path) -> anyhow::Result<Arc<dyn Assistant>> {
+    models::look_in(folder);
     // Another home is for tests and separate setups, which shouldn't share the system's keychain.
     let own_home = std::env::var_os("FUD_AI_HOME").is_some_and(|home| !home.is_empty());
     let options = assistant::Options {
@@ -41,4 +47,10 @@ pub fn open(folder: &Path) -> anyhow::Result<Arc<dyn Assistant>> {
         soon: std::time::Duration::from_millis(400),
     };
     Ok(Arc::new(assistant::Ai::new(folder, options)))
+}
+
+/// For the apps that stay open: looks once a day whether fud-ai.app has a newer list of models, which
+/// `open` uses from the next start. Never ends.
+pub async fn keep_models_fresh(folder: PathBuf) {
+    models::keep_fresh(folder).await
 }

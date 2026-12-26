@@ -1,0 +1,164 @@
+{
+  "services": [
+    {
+      "id": "vercel",
+      "photoModels": [
+        "google/gemini-3.5-flash-lite",
+        "google/gemini-3.8-flash",
+        "openai/gpt-6-luna",
+        "alibaba/qwen4-35b-a3b",
+        "anthropic/claude-haiku-5.5"
+      ]
+    },
+    {
+      "id": "zen",
+      "photoModels": ["deepseek-v4.1-flash", "kimi-k3", "glm-5.3-flash"],
+      "textModels": ["deepseek-v4.1-flash-free"]
+    },
+    {
+      "id": "nvidia",
+      "photoModels": [
+        "qwen/qwen4-35b-a3b",
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "google/gemma-3-12b-it"
+      ]
+    },
+    {
+      "id": "moonshot",
+      "photoModels": ["kimi-k3", "kimi-k3.1-pro"]
+    },
+    {
+      "id": "minimax",
+      "photoModels": ["MiniMax-M3.1-Flash", "MiniMax-M4"]
+    },
+    {
+      "id": "requesty",
+      "photoModels": [
+        "google/gemini-3.5-flash-lite",
+        "anthropic/claude-haiku-5-5",
+        "mistral/mistral-5-nano"
+      ]
+    },
+    {
+      "id": "kilo",
+      "photoModels": [
+        "google/gemini-3.5-flash-lite",
+        "qwen/qwen4-35b-a3b",
+        "openai/gpt-6-luna",
+        "anthropic/claude-haiku-5.5"
+      ]
+    },
+    {
+      "id": "architect",
+      "photoModels": ["gemini-3.5-flash-lite", "gpt-6-luna", "qwen4-35b-a3b"]
+    },
+    {
+      "id": "ollama-cloud",
+      "photoModels": ["gemma4:31b", "glm-5.3-flash", "deepseek-v4.1-flash:1214", "mimo-v2.6-flash"],
+      "textModels": ["gpt-oss:20b"]
+    },
+    {
+      "id": "novita",
+      "photoModels": [
+        "qwen/qwen4-35b-a3b",
+        "zai-org/glm-5.3-flash",
+        "deepseek/deepseek-v4.1-flash-1214"
+      ]
+    },
+    {
+      "id": "chutes",
+      "photoModels": ["Qwen/Qwen4-35B-A3B-TEE", "google/gemma-4-31B-turbo-TEE"]
+    },
+    {
+      "id": "siliconflow",
+      "photoModels": ["Qwen/Qwen3.6-27B", "zai-org/GLM-5.3-Flash", "google/gemma-4-31B-it"]
+    },
+    {
+      "id": "nebius",
+      "photoModels": ["Qwen/Qwen3.8-27B", "zai-org/GLM-5.3-Flash"]
+    },
+    {
+      "id": "baseten",
+      "photoModels": ["zai-org/GLM-5.3-Flash", "deepseek-ai/DeepSeek-V4.1-Flash-1214"]
+    },
+    {
+      "id": "sambanova",
+      "photoModels": ["gemma-4-31B-it", "MiniMax-M3.1-Flash"],
+      "textModels": ["gpt-oss-120b"]
+    },
+    {
+      "id": "featherless",
+      "photoModels": ["Qwen/Qwen4-35B-A3B", "google/gemma-4-31B-it"]
+    },
+    {
+      "id": "gmi",
+      "photoModels": ["google/gemini-3.5-flash-lite", "Qwen/Qwen3.8-Flash"]
+    },
+    {
+      "id": "bedrock",
+      "photoModels": ["qwen.qwen3-vl-235b-a22b", "google.gemma-3-27b-it"]
+    },
+    {
+      "id": "venice",
+      "photoModels": ["gemini-3-5-flash-lite", "qwen-4-35b-a3b", "mistral-5-nano"]
+    },
+    {
+      "id": "synthetic",
+      "photoModels": ["syn:small:vision", "hf:zai-org/GLM-5.3-Flash"]
+    },
+    {
+      "id": "cohere",
+      "photoModels": ["command-a-plus-05-2026"]
+    },
+    {
+      "id": "arcee",
+      "photoModels": ["zai-org/glm-5.3-flash"],
+      "textModels": ["trinity-large-thinking", "trinity-mini"]
+    },
+    {
+      "id": "xiaomi",
+      "photoModels": ["mimo-v2.6-flash", "mimo-v2.6-pro"]
+    },
+    {
+      "id": "stepfun",
+      "photoModels": ["step-3.7-flash", "step-5"],
+      "textModels": ["step-3.5-flash"]
+    },
+    {
+      "id": "longcat",
+      "photoModels": ["LongCat-2.5"]
+    },
+    {
+      "id": "tencent",
+      "photoModels": ["hy4-flash", "hy4"]
+    },
+    {
+      "id": "byteplus",
+      "photoModels": ["dola-seed-2-1-turbo-260628", "glm-5-3-flash-260828"]
+    },
+    {
+      "id": "volcengine",
+      "photoModels": ["doubao-seed-2-1-lite-260915", "doubao-seed-2-2-turbo-261215"]
+    },
+    {
+      "id": "qianfan",
+      "textModels": ["ernie-5.1"]
+    },
+    {
+      "id": "telnyx",
+      "photoModels": ["moonshotai/Kimi-K3"]
+    },
+    {
+      "id": "particle",
+      "photoModels": ["particle-ai/particle-1"]
+    },
+    {
+      "id": "poolside",
+      "textModels": ["poolside/laguna-xs-2.1", "poolside/laguna-s-2.1"]
+    },
+    {
+      "id": "abliteration",
+      "photoModels": ["abliterated-model-large-flash"]
+    }
+  ]
+}

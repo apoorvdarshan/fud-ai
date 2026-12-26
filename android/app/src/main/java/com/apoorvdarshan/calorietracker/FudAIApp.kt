@@ -50,10 +50,12 @@ import com.apoorvdarshan.calorietracker.services.AdaptiveGoalResult
 import com.apoorvdarshan.calorietracker.services.DailyHealthEnergyEvidence
 import com.apoorvdarshan.calorietracker.services.GoalEvidence
 import com.apoorvdarshan.calorietracker.services.GoalEvidenceBuilder
+import com.apoorvdarshan.calorietracker.models.AiProviderCatalog
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
 import com.apoorvdarshan.calorietracker.models.WorkoutRestTimer
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
+import com.apoorvdarshan.calorietracker.services.ai.AiModelListUpdate
 import com.apoorvdarshan.calorietracker.services.ai.AiPrompts
 import com.apoorvdarshan.calorietracker.services.ai.CoachAppData
 import com.apoorvdarshan.calorietracker.services.ai.ChatService
@@ -150,6 +152,8 @@ open class FudAIApp : Application() {
     override fun onCreate() {
         val processStart = SystemClock.elapsedRealtime()
         super.onCreate()
+        // Before anything reads the models. UI tests keep the bundled list.
+        if (backgroundServicesEnabled) AiProviderCatalog.savedList = AiModelListUpdate.file(this)
         // Re-apply the AndroidX per-app locale list on API 32 and below, where
         // AppCompat stores it. Empty list = follow the system language.
         AppCompatDelegate.setApplicationLocales(AppCompatDelegate.getApplicationLocales())
@@ -247,6 +251,7 @@ open class FudAIApp : Application() {
             FoodAnalysisService.defaultClient
         }.join()
         appScope.launch(Dispatchers.IO) { prepareWaitingFacts() }.join()
+        appScope.launch { AiModelListUpdate.checkIfDue(this@FudAIApp) }
         // Before the first Workouts tab open, which loads it itself if it comes sooner.
         ExerciseRepository.warm(this)
         appScope.launch { WidgetRefreshScheduler.onAppStarted(this@FudAIApp) }.join()

@@ -32,11 +32,11 @@ class ThinkingModelRequestTest {
         }
     }
 
-    @Test fun everyThinkingModelIsOfferedAndHasAnEffort() {
+    @Test fun everyThinkingModelIsOfferedAndSendsLowEffortOrNone() {
         for (provider in AIProvider.entries) {
             for (model in provider.catalog.thinkingModels) {
                 assertTrue("$provider $model", model in provider.models)
-                assertEquals("$provider $model", "low", provider.catalog.reasoningEffort[model])
+                assertTrue("$provider $model", provider.catalog.reasoningEffort[model] in setOf(null, "low"))
             }
         }
     }
@@ -111,7 +111,7 @@ class ThinkingModelRequestTest {
     }
 
     @Test fun claudeModelsThatAlwaysThinkGetEffortAndHeadroom() = runBlocking {
-        for (model in listOf("claude-sonnet-5-6", "claude-opus-5-6", "claude-sonnet-5")) {
+        for (model in listOf("claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6", "claude-sonnet-5")) {
             MockWebServer().use { server ->
                 server.enqueue(MockResponse().setBody("""{"stop_reason":"end_turn","content":[{"type":"thinking","thinking":""},{"type":"text","text":"OK"}]}"""))
                 assertEquals("OK", AnthropicClient.analyze(
@@ -119,6 +119,10 @@ class ThinkingModelRequestTest {
                 ))
                 val body = JSONObject(server.takeRequest().body.readUtf8())
                 val thinks = model != "claude-sonnet-5"
+                assertEquals(
+                    setOf("model", "max_tokens", "messages") + if (thinks) setOf("output_config") else emptySet(),
+                    body.keys().asSequence().toSet()
+                )
                 assertEquals(if (thinks) 1024 + GeminiClient.THINKING_HEADROOM_TOKENS else 1024, body.getInt("max_tokens"))
                 assertEquals(if (thinks) "low" else null, body.optJSONObject("output_config")?.getString("effort"))
             }

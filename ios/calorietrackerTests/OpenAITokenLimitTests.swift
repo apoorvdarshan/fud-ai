@@ -39,13 +39,13 @@ struct OpenAITokenLimitTests {
         }
     }
 
-    @Test func solAndLunaPresetsSupportVisionAndTextWithoutChangingTheDefault() {
+    @Test func solAndLunaPresetsSupportVisionAndTextAndLunaIsTheDefault() {
         for model in ["gpt-6-luna", "gpt-6-sol"] {
             #expect(AIProvider.openai.supportedModelOrDefault(model) == model)
             #expect(AIProvider.openai.supportedTextModelOrDefault(model) == model)
         }
-        #expect(AIProvider.openai.defaultModel == "gpt-5.4-mini")
-        #expect(AIProvider.openai.defaultTextModel == "gpt-5.4-mini")
+        #expect(AIProvider.openai.defaultModel == "gpt-6-luna")
+        #expect(AIProvider.openai.defaultTextModel == "gpt-6-luna")
     }
 
     @Test func onlyDirectSolAndLunaToolRequestsDisableReasoning() {

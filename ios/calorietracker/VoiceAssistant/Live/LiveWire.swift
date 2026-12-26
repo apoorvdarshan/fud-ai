@@ -40,7 +40,7 @@ nonisolated enum LiveProvider: String, CaseIterable, Codable, Sendable {
         case .openai: ["gpt-realtime-2.1-mini", "gpt-realtime-2.1"]
         case .xai: ["grok-voice-latest", "grok-voice-3.0"]
         case .qwen: ["qwen3.8-omni-flash-realtime"]
-        case .gptLive: ["gpt-live-1", "gpt-live-1.1"]
+        case .gptLive: ["gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"]
         }
     }
 
@@ -846,7 +846,7 @@ nonisolated final class QwenAudioGate: @unchecked Sendable {
 /// OpenAI's GPT-Live: a full-duplex voice model that hands tool use to a backend
 /// Responses model ("Responses delegation"). Its own events are `session.*`; the
 /// backend's arrive wrapped in `response.event` and follow the Responses API.
-/// It takes no images.
+/// It gets no images: only 1.2 sees video, and only over WebRTC.
 nonisolated struct GPTLiveWire: LiveWire {
     private let events = RealtimeLiveEvents()
     private let turns = GPTLiveTurns()

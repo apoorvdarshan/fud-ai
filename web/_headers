@@ -18,6 +18,12 @@
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600
 
+# The AI model lists the apps download once a day (scripts/build-ai-models.mjs).
+/ai-models/v1.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
+
 # Shared meals travel in this page's URL, so Cloudflare Web Analytics stays off it.
 # no-transform stops Cloudflare adding its script, and the second policy (enforced
 # together with the one above) blocks third-party scripts and connections anyway.

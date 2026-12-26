@@ -40,7 +40,7 @@ Built-in models (first is the default): Gemini `gemini-3.8-live`,
 `gemini-3.1-flash-live-preview`;
 OpenAI `gpt-realtime-2.1-mini`,
 `gpt-realtime-2.1`; xAI `grok-voice-latest`, `grok-voice-3.0`; Qwen
-`qwen3.8-omni-flash-realtime`; GPT-Live `gpt-live-1`, `gpt-live-1.1`. Extended
+`qwen3.8-omni-flash-realtime`; GPT-Live `gpt-live-1`, `gpt-live-1.1`, `gpt-live-1.2`. Extended
 Thinking sends low thinking and non-blocking tools on the BYOK route only.
 Hosted sessions always use the Worker's model. GPT-Live 1.1 is opt-in and does
 not add camera or change the delegated tool model.

@@ -25,7 +25,7 @@ pub const SERVICES: [(&str, &str); 8] = [
     ("mistral", "voxtral-mini-transcribe-3-0"),
     ("xai", "grok-voice-transcribe-2.0"),
     ("deepgram", "nova-3"),
-    ("elevenlabs", "scribe_v2"),
+    ("elevenlabs", "scribe_v3"),
     ("assemblyai", "assemblyai-stt-3-7"),
 ];
 pub const LOCAL: &str = "whisper";

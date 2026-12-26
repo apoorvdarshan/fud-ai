@@ -63,13 +63,13 @@ class OpenAITokenLimitParameterTest {
     }
 
     @Test
-    fun solAndLunaPresetsSupportVisionAndTextWithoutChangingTheDefault() {
+    fun solAndLunaPresetsSupportVisionAndTextAndLunaIsTheDefault() {
         listOf("gpt-6-luna", "gpt-6-sol").forEach { model ->
             assertEquals(model, AIProvider.OPENAI.supportedModelOrDefault(model))
             assertEquals(model, AIProvider.OPENAI.supportedTextModelOrDefault(model))
         }
-        assertEquals("gpt-5.4-mini", AIProvider.OPENAI.defaultModel)
-        assertEquals("gpt-5.4-mini", AIProvider.OPENAI.defaultTextModel)
+        assertEquals("gpt-6-luna", AIProvider.OPENAI.defaultModel)
+        assertEquals("gpt-6-luna", AIProvider.OPENAI.defaultTextModel)
     }
 
     @Test

@@ -26,6 +26,7 @@ import com.apoorvdarshan.calorietracker.services.voice.VoiceMascotPreferences
 import com.apoorvdarshan.calorietracker.models.ImportedHealthWorkout
 import com.apoorvdarshan.calorietracker.models.TabBarSettings
 import com.apoorvdarshan.calorietracker.models.AIProvider
+import com.apoorvdarshan.calorietracker.models.AiProviderCatalog
 import com.apoorvdarshan.calorietracker.models.AiBackup
 import com.apoorvdarshan.calorietracker.models.ModelChoice
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
@@ -1338,7 +1339,7 @@ class PreferencesStore(
     /** Whether [provider] can run here: always for a remote one, once downloaded for an on-device one. */
     fun runsHere(provider: AIProvider): Boolean = provider.localModelId?.let(isLocalModelExecutable) != false
 
-    /** Upgrade removed AI model presets exactly once, including the fallback model. */
+    /** Upgrades saved choices of removed AI models, including the backups. */
     suspend fun migrateAIModelSelections() {
         ds.edit { prefs ->
             if ((prefs[Keys.GEMINI_MODEL_MIGRATION_VERSION] ?: 0) < 1) {
@@ -1363,28 +1364,7 @@ class PreferencesStore(
                 prefs[Keys.GEMINI_MODEL_MIGRATION_VERSION] = 1
             }
 
-            if ((prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] ?: 0) < 6) {
-                for ((providerKey, modelKey, text) in listOf(
-                    Triple(Keys.SELECTED_AI_PROVIDER, Keys.SELECTED_AI_MODEL, false),
-                    Triple(Keys.FALLBACK_PROVIDER, Keys.FALLBACK_MODEL, false),
-                    Triple(Keys.SELECTED_TEXT_AI_PROVIDER, Keys.SELECTED_TEXT_AI_MODEL, true),
-                    Triple(Keys.TEXT_FALLBACK_PROVIDER, Keys.TEXT_FALLBACK_MODEL, true)
-                )) {
-                    val provider = storedAIProvider(prefs[providerKey])
-                        ?: AIProvider.GEMINI.takeIf { providerKey == Keys.SELECTED_AI_PROVIDER }
-                        ?: continue
-                    AIProvider.upgradedLegacyModel(provider, prefs[modelKey], text)?.let {
-                        prefs[modelKey] = it
-                    }
-                }
-
-                AiModelSettings.changeBackups(prefs) { group, provider, backup ->
-                    val replacement = AIProvider.upgradedLegacyModel(provider, backup.model, group == AiModelGroup.TEXT)
-                    if (replacement == null) backup else backup.copy(model = replacement)
-                }
-
-                prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = 6
-            }
+            applyAIModelReplacements(prefs)
         }
     }
 
@@ -2400,6 +2380,37 @@ class PreferencesStore(
                     prefs[Keys.SPEECH_FALLBACK_PROVIDER] = alternate.name
                 }
             }
+        }
+
+        /**
+         * Rewrites saved choices of removed models, once per revision of the list in use, so the
+         * lists downloaded later can remove models too. Pure for tests.
+         */
+        internal fun applyAIModelReplacements(
+            prefs: MutablePreferences,
+            revision: Int = AiProviderCatalog.contents.revision,
+            replacement: (AIProvider, String?, Boolean) -> String? = AIProvider.Companion::upgradedLegacyModel
+        ) {
+            if ((prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] ?: 0) >= revision) return
+            for ((providerKey, modelKey, text) in listOf(
+                Triple(Keys.SELECTED_AI_PROVIDER, Keys.SELECTED_AI_MODEL, false),
+                Triple(Keys.FALLBACK_PROVIDER, Keys.FALLBACK_MODEL, false),
+                Triple(Keys.SELECTED_TEXT_AI_PROVIDER, Keys.SELECTED_TEXT_AI_MODEL, true),
+                Triple(Keys.TEXT_FALLBACK_PROVIDER, Keys.TEXT_FALLBACK_MODEL, true)
+            )) {
+                val provider = storedAIProvider(prefs[providerKey])
+                    ?: AIProvider.GEMINI.takeIf { providerKey == Keys.SELECTED_AI_PROVIDER }
+                    ?: continue
+                replacement(provider, prefs[modelKey], text)?.let {
+                    prefs[modelKey] = it
+                }
+            }
+
+            AiModelSettings.changeBackups(prefs) { group, provider, backup ->
+                replacement(provider, backup.model, group == AiModelGroup.TEXT)?.let { backup.copy(model = it) } ?: backup
+            }
+
+            prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = revision
         }
 
         /** [migrateMatchingSpeechProviderIfNeeded] on the preferences themselves. Pure for tests. */

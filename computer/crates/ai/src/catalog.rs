@@ -1,9 +1,10 @@
-//! The AI providers Fud AI knows. Models and their quirks come from the catalog the phone apps
-//! share (`assets/ai_provider_catalog.json`); the rest is here.
+//! The AI providers Fud AI knows: their names, addresses and keys. Which models they have comes
+//! from `models`.
 use std::{collections::HashMap, sync::LazyLock};
 
-use serde::Deserialize;
 use serde_json::{Value, json};
+
+use crate::models::{self, Shared};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
@@ -19,28 +20,6 @@ pub enum Format {
     Anthropic,
     /// Only turns speech into text.
     Speech,
-}
-
-/// One entry of the shared catalog.
-#[derive(Clone, Debug, Default, Deserialize)]
-#[serde(rename_all = "camelCase", default)]
-pub struct Shared {
-    id: String,
-    #[serde(rename = "baseURL")]
-    base_url: String,
-    photo_models: Vec<String>,
-    text_models: Vec<String>,
-    thinking_models: Vec<String>,
-    reasoning_effort: HashMap<String, String>,
-    tools_without_reasoning: Vec<String>,
-    responses_for_tools_prefixes: Vec<String>,
-    completion_token_prefixes: Vec<String>,
-    optional_reasoning_models: Vec<String>,
-    text_only_models: Vec<String>,
-    replacements: HashMap<String, String>,
-    max_photos: Option<usize>,
-    max_photos_by_model: HashMap<String, usize>,
-    max_request_bytes: Option<usize>,
 }
 
 #[derive(Debug)]
@@ -215,8 +194,6 @@ struct Extra {
     format: Format,
     base_url: &'static str,
     address_hint: &'static str,
-    photo_models: &'static [&'static str],
-    text_models: &'static [&'static str],
 }
 
 const EXTRA: [Extra; 47] = [
@@ -226,14 +203,6 @@ const EXTRA: [Extra; 47] = [
         "https://vercel.com/ai-gateway",
         &["AI_GATEWAY_API_KEY"],
         "https://ai-gateway.vercel.sh/v1",
-        &[
-            "google/gemini-3.5-flash-lite",
-            "google/gemini-3.8-flash",
-            "openai/gpt-6-luna",
-            "alibaba/qwen4-35b-a3b",
-            "anthropic/claude-haiku-5.5",
-        ],
-        &[],
     ),
     key(
         "zen",
@@ -241,8 +210,6 @@ const EXTRA: [Extra; 47] = [
         "https://opencode.ai/zen",
         &["OPENCODE_API_KEY"],
         "https://opencode.ai/zen/v1",
-        &["deepseek-v4.1-flash", "kimi-k3", "glm-5.3-flash"],
-        &["deepseek-v4.1-flash-free"],
     ),
     key(
         "nvidia",
@@ -250,12 +217,6 @@ const EXTRA: [Extra; 47] = [
         "https://build.nvidia.com/settings/api-keys",
         &["NVIDIA_API_KEY"],
         "https://integrate.api.nvidia.com/v1",
-        &[
-            "qwen/qwen4-35b-a3b",
-            "nvidia/nemotron-3.5-super-vl-120b-a12b",
-            "google/gemma-3-12b-it",
-        ],
-        &[],
     ),
     key(
         "moonshot",
@@ -263,8 +224,6 @@ const EXTRA: [Extra; 47] = [
         "https://platform.kimi.ai/console/api-keys",
         &["MOONSHOT_API_KEY"],
         "https://api.moonshot.ai/v1",
-        &["kimi-k3", "kimi-k3.1-pro"],
-        &[],
     ),
     key(
         "minimax",
@@ -272,8 +231,6 @@ const EXTRA: [Extra; 47] = [
         "https://platform.minimax.io",
         &["MINIMAX_API_KEY"],
         "https://api.minimax.io/v1",
-        &["MiniMax-M3.1-Flash", "MiniMax-M4"],
-        &[],
     ),
     speech(
         "deepgram",
@@ -343,12 +300,6 @@ const EXTRA: [Extra; 47] = [
             "https://app.requesty.ai/api-keys",
             &["REQUESTY_API_KEY"],
             "https://router.requesty.ai/v1",
-            &[
-                "google/gemini-3.5-flash-lite",
-                "anthropic/claude-haiku-5-5",
-                "mistral/mistral-5-nano",
-            ],
-            &[],
         ),
         "Many models with one account.",
     ),
@@ -359,13 +310,6 @@ const EXTRA: [Extra; 47] = [
             "https://app.kilo.ai/profile",
             &["KILO_API_KEY", "KILOCODE_API_KEY"],
             "https://api.kilo.ai/api/gateway",
-            &[
-                "google/gemini-3.5-flash-lite",
-                "qwen/qwen4-35b-a3b",
-                "openai/gpt-6-luna",
-                "anthropic/claude-haiku-5.5",
-            ],
-            &[],
         ),
         "Many models with one account.",
     ),
@@ -376,8 +320,6 @@ const EXTRA: [Extra; 47] = [
             "https://inference.ai.exchange/keys",
             &["ARCHITECT_API_KEY"],
             "https://router.inference.ai.exchange/v1",
-            &["gemini-3.5-flash-lite", "gpt-6-luna", "qwen4-35b-a3b"],
-            &[],
         ),
         "Many models with one account.",
     ),
@@ -388,13 +330,6 @@ const EXTRA: [Extra; 47] = [
             "https://ollama.com/settings/keys",
             &["OLLAMA_API_KEY"],
             "https://ollama.com/v1",
-            &[
-                "gemma4:31b",
-                "glm-5.3-flash",
-                "deepseek-v4.1-flash:1214",
-                "mimo-v2.6-flash",
-            ],
-            &["gpt-oss:20b"],
         ),
         "The bigger models of Ollama, on their computers.",
     ),
@@ -404,12 +339,6 @@ const EXTRA: [Extra; 47] = [
         "https://novita.ai/settings/key-management",
         &["NOVITA_API_KEY"],
         "https://api.novita.ai/openai/v1",
-        &[
-            "qwen/qwen4-35b-a3b",
-            "zai-org/glm-5.3-flash",
-            "deepseek/deepseek-v4.1-flash-1214",
-        ],
-        &[],
     ),
     key(
         "chutes",
@@ -417,8 +346,6 @@ const EXTRA: [Extra; 47] = [
         "https://chutes.ai/app/settings/api-keys",
         &["CHUTES_API_KEY"],
         "https://llm.chutes.ai/v1",
-        &["Qwen/Qwen4-35B-A3B-TEE", "google/gemma-4-31B-turbo-TEE"],
-        &[],
     ),
     key(
         "siliconflow",
@@ -426,12 +353,6 @@ const EXTRA: [Extra; 47] = [
         "https://cloud.siliconflow.com/account/ak",
         &["SILICONFLOW_API_KEY"],
         "https://api.siliconflow.com/v1",
-        &[
-            "Qwen/Qwen3.6-27B",
-            "zai-org/GLM-5.3-Flash",
-            "google/gemma-4-31B-it",
-        ],
-        &[],
     ),
     key(
         "nebius",
@@ -439,8 +360,6 @@ const EXTRA: [Extra; 47] = [
         "https://tokenfactory.nebius.com/project/api-keys",
         &["NEBIUS_API_KEY"],
         "https://api.tokenfactory.nebius.com/v1",
-        &["Qwen/Qwen3.8-27B", "zai-org/GLM-5.3-Flash"],
-        &[],
     ),
     key(
         "baseten",
@@ -448,11 +367,6 @@ const EXTRA: [Extra; 47] = [
         "https://app.baseten.co/settings/api_keys",
         &["BASETEN_API_KEY"],
         "https://inference.baseten.co/v1",
-        &[
-            "zai-org/GLM-5.3-Flash",
-            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        ],
-        &[],
     ),
     key(
         "sambanova",
@@ -460,8 +374,6 @@ const EXTRA: [Extra; 47] = [
         "https://cloud.sambanova.ai/apis",
         &["SAMBANOVA_API_KEY"],
         "https://api.sambanova.ai/v1",
-        &["gemma-4-31B-it", "MiniMax-M3.1-Flash"],
-        &["gpt-oss-120b"],
     ),
     key(
         "featherless",
@@ -469,8 +381,6 @@ const EXTRA: [Extra; 47] = [
         "https://featherless.ai/account/api-keys",
         &["FEATHERLESS_API_KEY"],
         "https://api.featherless.ai/v1",
-        &["Qwen/Qwen4-35B-A3B", "google/gemma-4-31B-it"],
-        &[],
     ),
     key(
         "gmi",
@@ -478,8 +388,6 @@ const EXTRA: [Extra; 47] = [
         "https://console.gmicloud.ai/user-setting/organization/api-key-management",
         &["GMI_API_KEY", "GMICLOUD_API_KEY"],
         "https://api.gmi-serving.com/v1",
-        &["google/gemini-3.5-flash-lite", "Qwen/Qwen3.8-Flash"],
-        &[],
     ),
     with_note(
         key(
@@ -488,11 +396,6 @@ const EXTRA: [Extra; 47] = [
             "https://console.aws.amazon.com/bedrock/home#/api-keys",
             &["AWS_BEARER_TOKEN_BEDROCK"],
             "https://bedrock-mantle.us-east-1.api.aws/v1",
-            &[
-                "qwen.qwen3-vl-235b-a22b",
-                "google.gemma-3-27b-it",
-            ],
-            &[],
         ),
         "Uses a Bedrock API key and the region us-east-1.",
     ),
@@ -502,8 +405,6 @@ const EXTRA: [Extra; 47] = [
         "https://venice.ai/settings/api",
         &["VENICE_API_KEY", "VENICE_INFERENCE_KEY"],
         "https://api.venice.ai/api/v1",
-        &["gemini-3-5-flash-lite", "qwen-4-35b-a3b", "mistral-5-nano"],
-        &[],
     ),
     key(
         "synthetic",
@@ -511,8 +412,6 @@ const EXTRA: [Extra; 47] = [
         "https://synthetic.new/user-settings/api",
         &["SYNTHETIC_API_KEY"],
         "https://api.synthetic.new/openai/v1",
-        &["syn:small:vision", "hf:zai-org/GLM-5.3-Flash"],
-        &[],
     ),
     key(
         "cohere",
@@ -520,8 +419,6 @@ const EXTRA: [Extra; 47] = [
         "https://dashboard.cohere.com/api-keys",
         &["COHERE_API_KEY", "CO_API_KEY"],
         "https://api.cohere.ai/compatibility/v1",
-        &["command-a-plus-05-2026"],
-        &[],
     ),
     key(
         "arcee",
@@ -529,8 +426,6 @@ const EXTRA: [Extra; 47] = [
         "https://chat.arcee.ai",
         &["ARCEEAI_API_KEY", "ARCEE_API_KEY"],
         "https://api.arcee.ai/api/v1",
-        &["zai-org/glm-5.3-flash"],
-        &["trinity-large-thinking", "trinity-mini"],
     ),
     key(
         "xiaomi",
@@ -538,8 +433,6 @@ const EXTRA: [Extra; 47] = [
         "https://platform.xiaomimimo.com/#/console/api-keys",
         &["XIAOMI_API_KEY"],
         "https://api.xiaomimimo.com/v1",
-        &["mimo-v2.6-flash", "mimo-v2.6-pro"],
-        &[],
     ),
     with_note(
         key(
@@ -548,8 +441,6 @@ const EXTRA: [Extra; 47] = [
             "https://platform.stepfun.ai/interface-key",
             &["STEPFUN_API_KEY"],
             "https://api.stepfun.ai/v1",
-            &["step-3.7-flash", "step-5"],
-            &["step-3.5-flash"],
         ),
         "Uses the international address.",
     ),
@@ -559,8 +450,6 @@ const EXTRA: [Extra; 47] = [
         "https://longcat.chat/platform/api_keys",
         &["LONGCAT_API_KEY"],
         "https://api.longcat.chat/openai/v1",
-        &["LongCat-2.5"],
-        &[],
     ),
     with_note(
         key(
@@ -569,8 +458,6 @@ const EXTRA: [Extra; 47] = [
             "https://console.tencentcloud.com/tokenhub/apikey",
             &["TOKENHUB_API_KEY", "TENCENT_TOKENHUB_API_KEY"],
             "https://tokenhub-intl.tencentmaas.com/v1",
-            &["hy4-flash", "hy4"],
-            &[],
         ),
         "Uses the international address.",
     ),
@@ -581,8 +468,6 @@ const EXTRA: [Extra; 47] = [
             "https://console.byteplus.com/ark/region:ark+ap-southeast-1/apiKey",
             &["BYTEPLUS_API_KEY"],
             "https://ark.ap-southeast.bytepluses.com/api/v3",
-            &["dola-seed-2-1-turbo-260628", "glm-5-3-flash-260828"],
-            &[],
         ),
         "Turn the model on in their console first.",
     ),
@@ -593,11 +478,6 @@ const EXTRA: [Extra; 47] = [
             "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey",
             &["VOLCANO_ENGINE_API_KEY", "ARK_API_KEY"],
             "https://ark.cn-beijing.volces.com/api/v3",
-            &[
-                "doubao-seed-2-1-lite-260915",
-                "doubao-seed-2-2-turbo-261215",
-            ],
-            &[],
         ),
         "For accounts in China. Turn the model on in their console first.",
     ),
@@ -608,8 +488,6 @@ const EXTRA: [Extra; 47] = [
             "https://console.bce.baidu.com/qianfan/ais/console/apiKey",
             &["QIANFAN_API_KEY"],
             "https://qianfan.baidubce.com/v2",
-            &[],
-            &["ernie-5.1"],
         ),
         "For accounts in China.",
     ),
@@ -619,8 +497,6 @@ const EXTRA: [Extra; 47] = [
         "https://portal.telnyx.com/#/app/api-keys",
         &["TELNYX_API_KEY"],
         "https://api.telnyx.com/v2/ai/openai",
-        &["moonshotai/Kimi-K3"],
-        &[],
     ),
     key(
         "particle",
@@ -628,8 +504,6 @@ const EXTRA: [Extra; 47] = [
         "https://platform.particle.ai",
         &["PARTICLE_API_KEY"],
         "https://api.particle.ai/v1",
-        &["particle-ai/particle-1"],
-        &[],
     ),
     with_note(
         key(
@@ -638,8 +512,6 @@ const EXTRA: [Extra; 47] = [
             "https://platform.poolside.ai",
             &["POOLSIDE_API_KEY"],
             "https://inference.poolside.ai/v1",
-            &[],
-            &["poolside/laguna-xs-2.1", "poolside/laguna-s-2.1"],
         ),
         "Can't look at photos.",
     ),
@@ -649,8 +521,6 @@ const EXTRA: [Extra; 47] = [
         "https://abliteration.ai/console",
         &["ABLITERATION_API_KEY", "ABLIT_KEY"],
         "https://api.abliteration.ai/v1",
-        &["abliterated-model-large-flash"],
-        &[],
     ),
     own(
         "litellm",
@@ -723,8 +593,6 @@ const fn key(
     key_url: &'static str,
     env: &'static [&'static str],
     base_url: &'static str,
-    photo_models: &'static [&'static str],
-    text_models: &'static [&'static str],
 ) -> Extra {
     Extra {
         row: row(id, "", name, key_url, env, ""),
@@ -732,8 +600,6 @@ const fn key(
         format: Format::OpenAi,
         base_url,
         address_hint: "",
-        photo_models,
-        text_models,
     }
 }
 
@@ -751,8 +617,6 @@ const fn speech(
         format: Format::Speech,
         base_url,
         address_hint: "",
-        photo_models: &[],
-        text_models: &[],
     }
 }
 
@@ -776,8 +640,6 @@ const fn local(
         format: Format::OpenAi,
         base_url,
         address_hint: "",
-        photo_models: &[],
-        text_models: &[],
     }
 }
 
@@ -797,8 +659,6 @@ const fn own(
         format: Format::OpenAi,
         base_url,
         address_hint,
-        photo_models: &[],
-        text_models: &[],
     }
 }
 
@@ -811,17 +671,14 @@ const fn with_note(mut extra: Extra, note: &'static str) -> Extra {
 const FREE: [&str; 5] = ["gemini", "groq", "openrouter", "huggingface", "nvidia"];
 
 static ALL: LazyLock<Vec<Provider>> = LazyLock::new(|| {
-    #[derive(Deserialize)]
-    struct File {
-        chat: Vec<Shared>,
-    }
-    let file: File = serde_json::from_str(include_str!("../assets/ai_provider_catalog.json"))
-        .expect("the bundled catalog is valid");
-    let mut shared: HashMap<String, Shared> = file
-        .chat
-        .into_iter()
-        .map(|entry| (entry.id.clone(), entry))
-        .collect();
+    let list = models::list();
+    let by_id = |entries: Vec<Shared>| -> HashMap<String, Shared> {
+        entries
+            .into_iter()
+            .map(|entry| (entry.id.clone(), entry))
+            .collect()
+    };
+    let (mut shared, mut own) = (by_id(list.chat), by_id(list.computer));
 
     let phone = PHONE.into_iter().map(|row| {
         let shared = shared.remove(row.shared).unwrap_or_default();
@@ -838,21 +695,13 @@ static ALL: LazyLock<Vec<Provider>> = LazyLock::new(|| {
         provider(row, kind, format, "http://localhost:1234/v1", shared)
     });
     let extra = EXTRA.into_iter().map(|extra| {
-        let list = |models: &[&str]| {
-            models
-                .iter()
-                .map(|model| (*model).to_owned())
-                .collect::<Vec<_>>()
-        };
-        let photo_models = list(extra.photo_models);
-        let mut text_models = photo_models.clone();
-        text_models.extend(list(extra.text_models));
-        let shared = Shared {
-            base_url: extra.base_url.into(),
-            photo_models,
-            text_models,
-            ..Shared::default()
-        };
+        let mut shared = own.remove(extra.row.id).unwrap_or_default();
+        // Only the phone's catalog says which models think, and the ID tells that it is from there.
+        shared.id.clear();
+        shared.base_url = extra.base_url.into();
+        let more = std::mem::take(&mut shared.text_models);
+        shared.text_models.clone_from(&shared.photo_models);
+        shared.text_models.extend(more);
         provider(
             extra.row,
             extra.kind,
@@ -946,6 +795,9 @@ impl Provider {
 
     /// A model that was replaced since it was chosen.
     pub fn current_model<'a>(&'a self, model: &'a str) -> &'a str {
+        if self.shared.offers(model) {
+            return model;
+        }
         self.shared
             .replacements
             .get(model)
@@ -1291,6 +1143,11 @@ mod tests {
                 "{id}"
             );
         }
+        let own: Value = serde_json::from_str(include_str!("../assets/extra_models.json")).unwrap();
+        for entry in own["services"].as_array().unwrap() {
+            let id = entry["id"].as_str().unwrap();
+            assert!(EXTRA.iter().any(|extra| extra.row.id == id), "{id}");
+        }
         for provider in all() {
             assert!(
                 provider.kind == Kind::Custom || provider.base_url.starts_with("http"),
@@ -1311,6 +1168,12 @@ mod tests {
         }
         assert_eq!(find("groq").unwrap().default_model, "qwen/qwen3.8-27b");
         assert_eq!(find("openrouter").unwrap().default_model, "openrouter/free");
+        assert_eq!(find("openai").unwrap().default_model, "gpt-6-luna");
+        assert_eq!(find("anthropic").unwrap().default_model, "claude-haiku-5-5");
+        // One that only reads text.
+        let poolside = find("poolside").unwrap();
+        assert_eq!(poolside.default_model, "poolside/laguna-xs-2.1");
+        assert_eq!(poolside.sees(&poolside.default_model), Some(false));
         assert_eq!(
             find("gemini").unwrap().default_model,
             "gemini-flash-lite-latest"

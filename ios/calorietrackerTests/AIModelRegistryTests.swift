@@ -122,6 +122,34 @@ struct AIModelRegistryTests {
         }
     }
 
+    @Test func aNewerModelListMigratesAgainAndLeavesOfferedChoicesAlone() throws {
+        let suiteName = "AIModelRegistryTests.revision.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        defaults.set(AIProvider.openai.rawValue, forKey: "selectedAIProvider")
+        defaults.set("gpt-6-luna", forKey: "selectedAIModel")
+        defaults.set(AIProvider.openrouter.rawValue, forKey: "selectedTextAIProvider")
+        defaults.set("company/typed-model", forKey: "selectedTextAIModel")
+        let kept = AIBackup(provider: AIProvider.openai.rawValue, model: "gpt-5.4-mini")
+        AIProviderSettings.saveBackups([kept], for: .photos, in: defaults)
+
+        AIProviderSettings.migrateModelRegistryIfNeeded(defaults: defaults)
+        #expect(defaults.string(forKey: "selectedAIModel") == "gpt-6-luna")
+        #expect(defaults.integer(forKey: "aiModelRegistryMigrationVersion") == AIProviderCatalog.shared.revision)
+
+        let revision = AIProviderCatalog.shared.revision + 1
+        // It replaces a model it still offers too, which must not touch anyone's choice.
+        let newer = try AIProviderCatalog.shared.updated(with: Data(#"""
+            {"revision":\#(revision),"speech":[],"chat":[{"id":"OpenAI","photoModels":["gpt-7","gpt-5.4-mini"],
+            "replacements":{"gpt-6-luna":"gpt-7","gpt-5.4-mini":"gpt-7"}}]}
+            """#.utf8))
+        AIProviderSettings.migrateModelRegistryIfNeeded(defaults: defaults, catalog: newer)
+        #expect(defaults.string(forKey: "selectedAIModel") == "gpt-7")
+        #expect(defaults.string(forKey: "selectedTextAIModel") == "company/typed-model")
+        #expect(AIProviderSettings.savedBackups(.photos, in: defaults) == [kept])
+        #expect(defaults.integer(forKey: "aiModelRegistryMigrationVersion") == revision)
+    }
+
     @Test func freeFormProvidersPreserveUserSuppliedModels() {
         let customModel = "company/private-vision-model-v7"
 

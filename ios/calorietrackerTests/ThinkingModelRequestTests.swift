@@ -25,11 +25,13 @@ struct ThinkingModelRequestTests {
         }
     }
 
-    @Test func everyThinkingModelIsOfferedAndHasAnEffort() {
+    @Test func everyThinkingModelIsOfferedAndAsksForLittleThinking() {
         for provider in AIProvider.allCases {
             for model in provider.catalog?.thinkingModels ?? [] {
                 #expect(provider.models.contains(model), "\(provider.rawValue): \(model)")
-                #expect(provider.catalog?.reasoningEffort?[model] == "low", "\(provider.rawValue): \(model)")
+                // The older Claude ones keep their own effort.
+                let effort = provider.catalog?.reasoningEffort?[model]
+                #expect(effort == "low" || provider == .anthropic && effort == nil, "\(provider.rawValue): \(model)")
             }
         }
     }
@@ -115,13 +117,43 @@ struct ThinkingModelRequestTests {
 
     @Test func claudeModelsThatAlwaysThinkGetEffortAndHeadroom() async throws {
         let reply = #"{"stop_reason":"end_turn","content":[{"type":"thinking","thinking":""},{"type":"text","text":"OK"}]}"#
-        for (model, thinks) in [("claude-sonnet-5-6", true), ("claude-opus-5-6", true), ("claude-sonnet-5", false)] {
+        for (model, thinks) in [("claude-haiku-5-5", true), ("claude-sonnet-5-6", true), ("claude-opus-5-6", true), ("claude-sonnet-5", false)] {
             let requests = try await capture([reply]) { base in
                 try await GeminiService.testConnection(.init(provider: .anthropic, model: model, baseURL: base, apiKey: "test-key"), photo: true)
             }
             let body = try #require(requests.first?.body)
             #expect(body["max_tokens"] as? Int == (thinks ? answerTokens + headroom : answerTokens))
             #expect((body["output_config"] as? [String: String])?["effort"] == (thinks ? "low" : nil))
+        }
+    }
+
+    @Test func coachReturnsClaudesThinkingUnchangedAndSendsNothingItRefuses() async throws {
+        let toolCall = #"""
+        {"stop_reason":"tool_use","content":[{"type":"thinking","thinking":"","signature":"c2ln/bmF0+dXJl=="},
+        {"type":"tool_use","id":"toolu_1","name":"get_weight_history","input":{}}]}
+        """#
+        let answer = #"{"stop_reason":"end_turn","content":[{"type":"thinking","thinking":"","signature":"YQ=="},{"type":"text","text":"No weights yet."}]}"#
+        for model in [AIProvider.anthropic.defaultModel, "claude-sonnet-5-6"] {
+            var reply = ""
+            let requests = try await capture([toolCall, answer]) { base in
+                reply = try await ChatService.callAnthropic(
+                    baseURL: base, model: model, apiKey: "test-key", systemPrompt: "Coach", history: [],
+                    newUserMessage: "How is my weight?", imageData: nil, tools: CoachTools(weights: [], bodyFats: [], foods: [])
+                )
+            }
+            #expect(reply == "No weights yet.")
+            #expect(requests.count == 2)
+            for request in requests {
+                #expect(Set(request.body.keys) == ["model", "max_tokens", "system", "tools", "messages", "output_config"])
+                #expect(request.body["max_tokens"] as? Int == answerTokens + headroom)
+                #expect(request.body["output_config"] as? [String: String] == ["effort": "low"])
+            }
+            let messages = try #require(requests.last?.body["messages"] as? [[String: Any]])
+            #expect(messages.compactMap { $0["role"] as? String } == ["user", "assistant", "user"])
+            let content = try #require(messages[1]["content"] as? [[String: Any]])
+            #expect(content.compactMap { $0["type"] as? String } == ["thinking", "tool_use"])
+            #expect(content[0]["thinking"] as? String == "")
+            #expect(content[0]["signature"] as? String == "c2ln/bmF0+dXJl==")
         }
     }
 

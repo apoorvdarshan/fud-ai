@@ -36,6 +36,7 @@ import com.apoorvdarshan.calorietracker.models.QuickActionRequest
 import com.apoorvdarshan.calorietracker.services.MealShare
 import com.apoorvdarshan.calorietracker.services.QuickActionShortcutManager
 import com.apoorvdarshan.calorietracker.services.ReviewPrompter
+import com.apoorvdarshan.calorietracker.services.ai.AiModelListUpdate
 import com.apoorvdarshan.calorietracker.services.signin.AiSignInReturnActivity
 import com.apoorvdarshan.calorietracker.services.update.AndroidUpdateChecker
 import com.apoorvdarshan.calorietracker.services.voice.VoiceEntryPoints
@@ -185,6 +186,7 @@ open class MainActivity : AppCompatActivity() {
             val container = (application as FudAIApp).container
             // None of this is needed to show the first screen.
             FirstFrame.drawn.first { it }
+            launch { AiModelListUpdate.checkIfDue(applicationContext) }
             // Keep the Hosted AI plan current (renewals, cancellations, pending purchases)
             // before Adaptive Goals, which may run through Hosted AI. The quota refresh
             // runs alongside so it does not hold up the work below.

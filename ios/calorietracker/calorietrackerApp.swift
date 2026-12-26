@@ -530,6 +530,7 @@ struct calorietrackerApp: App {
             if phase == .active { VoiceMascotControl.sync() }
             // Food planned for today counts from here on, whatever day the app was left on.
             if phase == .active { foodStore.refreshDay() }
+            if phase == .active { Task.detached(priority: .utility) { await AIModelListUpdate.checkIfDue() } }
             // Run for the phase the app starts in too, so a launch that is already in
             // front is listening without waiting for the next change of phase.
             listenToScale(inFront: phase != .background, onboarded: hasCompletedOnboarding)

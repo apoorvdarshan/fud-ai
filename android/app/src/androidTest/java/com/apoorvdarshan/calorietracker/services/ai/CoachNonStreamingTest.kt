@@ -44,6 +44,7 @@ class CoachNonStreamingTest {
         every { prefs.aiRequestTimeoutSeconds } returns flowOf(60)
         every { prefs.openRouterReasoningEffort } returns flowOf(OpenRouterReasoningEffort.AUTO)
         every { keys.apiKey(AIProvider.CUSTOM_OPENAI) } returns "unused-test-value"
+        every { keys.customHeaders() } returns emptyList()
 
         val client = OkHttpClient.Builder().addInterceptor { chain ->
             val request = chain.request()

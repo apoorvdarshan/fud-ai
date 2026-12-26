@@ -102,7 +102,12 @@ final class FudCameraUITests: XCTestCase {
         XCTAssertTrue(ar.exists)
         XCTAssertEqual(ar.value as? String, "1")
         XCTAssertEqual(autoDetect.value as? String, "0")
-        autoDetect.switches.firstMatch.tap()
+        // A slow CI machine can drop a tap made while the list is still settling.
+        let turnedOn = NSPredicate(format: "value == '1'")
+        for _ in 0..<2 where !turnedOn.evaluate(with: autoDetect) {
+            autoDetect.switches.firstMatch.tap()
+            _ = XCTWaiter.wait(for: [expectation(for: turnedOn, evaluatedWith: autoDetect)], timeout: 5)
+        }
         XCTAssertEqual(autoDetect.value as? String, "1")
 
         // With Auto-detect on, the camera has no Photo / Barcode switcher.

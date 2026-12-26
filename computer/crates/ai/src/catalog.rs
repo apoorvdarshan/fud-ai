@@ -489,9 +489,8 @@ const EXTRA: [Extra; 47] = [
             &["AWS_BEARER_TOKEN_BEDROCK"],
             "https://bedrock-mantle.us-east-1.api.aws/v1",
             &[
-                "google.gemma-4-31b",
-                "google.gemma-3-27b-it",
                 "qwen.qwen3-vl-235b-a22b",
+                "google.gemma-3-27b-it",
             ],
             &[],
         ),
@@ -561,7 +560,7 @@ const EXTRA: [Extra; 47] = [
         &["LONGCAT_API_KEY"],
         "https://api.longcat.chat/openai/v1",
         &["LongCat-2.5"],
-        &["LongCat-2.0"],
+        &[],
     ),
     with_note(
         key(
@@ -571,7 +570,7 @@ const EXTRA: [Extra; 47] = [
             &["TOKENHUB_API_KEY", "TENCENT_TOKENHUB_API_KEY"],
             "https://tokenhub-intl.tencentmaas.com/v1",
             &["hy4-flash", "hy4"],
-            &["hy3"],
+            &[],
         ),
         "Uses the international address.",
     ),
@@ -609,7 +608,7 @@ const EXTRA: [Extra; 47] = [
             "https://console.bce.baidu.com/qianfan/ais/console/apiKey",
             &["QIANFAN_API_KEY"],
             "https://qianfan.baidubce.com/v2",
-            &["ernie-5.0"],
+            &[],
             &["ernie-5.1"],
         ),
         "For accounts in China.",

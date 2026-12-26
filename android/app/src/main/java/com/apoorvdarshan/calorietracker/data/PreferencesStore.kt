@@ -1363,7 +1363,7 @@ class PreferencesStore(
                 prefs[Keys.GEMINI_MODEL_MIGRATION_VERSION] = 1
             }
 
-            if ((prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] ?: 0) < 5) {
+            if ((prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] ?: 0) < 6) {
                 for ((providerKey, modelKey, text) in listOf(
                     Triple(Keys.SELECTED_AI_PROVIDER, Keys.SELECTED_AI_MODEL, false),
                     Triple(Keys.FALLBACK_PROVIDER, Keys.FALLBACK_MODEL, false),
@@ -1383,7 +1383,7 @@ class PreferencesStore(
                     if (replacement == null) backup else backup.copy(model = replacement)
                 }
 
-                prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = 5
+                prefs[Keys.AI_MODEL_REGISTRY_MIGRATION_VERSION] = 6
             }
         }
     }

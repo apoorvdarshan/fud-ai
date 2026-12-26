@@ -388,7 +388,7 @@ struct AIProviderSettings {
     static let fallbackBaseURLMigrationVersionKey = "fallbackBaseURLMigrationVersion"
     private static let geminiModelMigrationVersionKey = "geminiModelMigrationVersion"
     private static let modelRegistryMigrationVersionKey = "aiModelRegistryMigrationVersion"
-    private static let currentModelRegistryMigrationVersion = 5
+    private static let currentModelRegistryMigrationVersion = 6
     private static let maxResponseTokensKey = "aiMaxResponseTokens"
     private static let requestTimeoutSecondsKey = "aiRequestTimeoutSeconds"
     static let geminiTimeoutSecondsKey = "byokGeminiRequestTimeoutSeconds"

@@ -36,7 +36,7 @@ nonisolated enum LiveProvider: String, CaseIterable, Codable, Sendable {
     var models: [String] {
         switch self {
         case .hosted: ["gemini-3.8-live"]
-        case .gemini: ["gemini-3.8-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview"]
+        case .gemini: ["gemini-3.8-live", "gemini-live-1", "gemini-4-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview"]
         case .openai: ["gpt-realtime-2.1-mini", "gpt-realtime-2.1"]
         case .xai: ["grok-voice-latest", "grok-voice-3.0"]
         case .qwen: ["qwen3.8-omni-flash-realtime"]

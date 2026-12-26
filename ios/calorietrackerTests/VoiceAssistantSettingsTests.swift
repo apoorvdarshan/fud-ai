@@ -134,7 +134,7 @@ struct VoiceAssistantSettingsTests {
     }
 
     @Test func builtInModelsAndVoicesMatchTheContract() {
-        #expect(LiveProvider.gemini.models == ["gemini-3.8-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview"])
+        #expect(LiveProvider.gemini.models == ["gemini-3.8-live", "gemini-live-1", "gemini-4-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview"])
         #expect(LiveProvider.openai.models == ["gpt-realtime-2.1-mini", "gpt-realtime-2.1"])
         #expect(LiveProvider.xai.models == ["grok-voice-latest", "grok-voice-3.0"])
         #expect(LiveProvider.gemini.voices.count == 12)

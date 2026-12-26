@@ -30,7 +30,7 @@ enum class LiveProvider(val storageValue: String) {
     val models: List<String>
         get() = when (this) {
             HOSTED -> listOf(HOSTED_MODEL)
-            GEMINI -> listOf("gemini-3.8-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview")
+            GEMINI -> listOf("gemini-3.8-live", "gemini-live-1", "gemini-4-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview")
             OPENAI -> listOf("gpt-realtime-2.1-mini", "gpt-realtime-2.1")
             XAI -> listOf("grok-voice-latest", "grok-voice-3.0")
             QWEN -> listOf("qwen3.8-omni-flash-realtime")

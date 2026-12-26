@@ -43,8 +43,8 @@ unknown fields, which catches typos.
 
 ## The last refresh (December 2026)
 
-Every provider keeps its default model, and every saved choice stays except the two
-retired presets below. All added models accept photos.
+Every AI provider keeps its default model, and every saved choice stays except the
+retired presets below. All added AI models accept photos.
 
 | Provider | Change |
 | --- | --- |
@@ -53,7 +53,9 @@ retired presets below. All added models accept photos.
 | Claude | Add `claude-sonnet-5-6` and `claude-opus-5-6`. Both always think, so they get `output_config.effort` `low`. |
 | Mistral | Add `mistral-5-flash` and `mistral-5-nano` (public preview). Both always reason, according to their model card. |
 | Hugging Face, Fireworks, DeepInfra | Add GLM 5.3 Flash. |
-| OpenRouter | Add Muse Ember 1.1, GLM 5.3 Flash, Mistral 5 Nano and Claude Sonnet 5.6. |
+| OpenRouter | Add Muse Ember 1.1, GLM 5.3 Flash, Mistral 5 Nano, Claude Sonnet 5.6 and Kimi K3.2 Flash (always thinks, effort `low`; default `max`). `google/gemini-3.7-flash` ends on January 28, 2027 and becomes `google/gemini-3.8-flash`. |
+| Gemini Audio | `gemini-transcribe-1` is the new default: same request, 37% cheaper, with a free tier. `gemini-3.5-transcribe` stays as a choice. |
+| Gemini Live Voice | Add `gemini-live-1` (Google's recommended one) and `gemini-4-live`. Same connection and prices as `gemini-3.8-live`, which stays the default; without a thinking level both answer in their fast mode. Vertex AI in `asia-south1` has only 3.8, so Hosted can't move yet. |
 | Qwen | Add `qwen4-35b-a3b`. `qwen3-vl-plus` goes offline on March 1, 2027 and becomes `qwen3.7-plus`. |
 | Gemini | `gemini-4-argon` is deprecated and already answered by `gemini-4-carbon`, so it becomes that. |
 

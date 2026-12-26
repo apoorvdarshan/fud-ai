@@ -122,7 +122,6 @@
         "deepseek/deepseek-v4.1-flash-1214",
         "google/gemini-3.5-flash-lite",
         "google/gemini-3.8-flash",
-        "google/gemini-3.7-flash",
         "openai/gpt-5.6-luna",
         "qwen/qwen3.8-27b",
         "openai/gpt-5-mini",
@@ -132,21 +131,24 @@
         "meta/muse-ember-1.1",
         "z-ai/glm-5.3-flash",
         "mistralai/mistral-5-nano",
-        "anthropic/claude-sonnet-5.6"
+        "anthropic/claude-sonnet-5.6",
+        "moonshotai/kimi-k3.2-flash"
       ],
       "thinkingModels": [
         "meta/muse-ember-1.1",
         "z-ai/glm-5.3-flash",
         "mistralai/mistral-5-nano",
-        "anthropic/claude-sonnet-5.6"
+        "anthropic/claude-sonnet-5.6",
+        "moonshotai/kimi-k3.2-flash"
       ],
       "reasoningEffort": {
         "meta/muse-ember-1.1": "low",
         "z-ai/glm-5.3-flash": "low",
         "mistralai/mistral-5-nano": "low",
-        "anthropic/claude-sonnet-5.6": "low"
+        "anthropic/claude-sonnet-5.6": "low",
+        "moonshotai/kimi-k3.2-flash": "low"
       },
-      "retiring": ["google/gemini-3.7-flash"],
+      "replacements": { "google/gemini-3.7-flash": "google/gemini-3.8-flash" },
       "textOnlyModels": ["nvidia/nemotron-3-ultra-550b-a55b"],
       "optionalReasoningModels": [
         "deepseek/deepseek-v4.1-flash",
@@ -390,7 +392,7 @@
     { "id": "Whisper Base (On-Device)", "platforms": ["android"], "models": ["ggml-base"] },
     { "id": "Parakeet v3 (On-Device)", "models": ["parakeet-tdt-0.6b-v3"] },
     { "id": "Qwen3-ASR 0.6B (On-Device)", "models": ["qwen3-asr-0.6b"] },
-    { "id": "Gemini Audio", "models": ["gemini-3.5-transcribe"] },
+    { "id": "Gemini Audio", "models": ["gemini-transcribe-1", "gemini-3.5-transcribe"] },
     { "id": "OpenAI Whisper", "models": ["gpt-transcribe"] },
     { "id": "Groq (Whisper)", "models": ["whisper-large-v3", "whisper-large-v3-turbo"] },
     { "id": "Mistral Voxtral", "models": ["voxtral-mini-transcribe-3-0", "voxtral-small-transcribe-3-0"] },

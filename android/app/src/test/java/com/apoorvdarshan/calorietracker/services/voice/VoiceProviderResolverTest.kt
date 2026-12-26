@@ -103,7 +103,7 @@ class VoiceProviderResolverTest {
     @Test
     fun providersCarryTheContractModelsVoicesAndCameraPolicy() {
         assertEquals("gemini-3.8-live", LiveProvider.GEMINI.defaultModel)
-        assertEquals(listOf("gemini-3.8-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview"), LiveProvider.GEMINI.models)
+        assertEquals(listOf("gemini-3.8-live", "gemini-live-1", "gemini-4-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview"), LiveProvider.GEMINI.models)
         assertEquals(listOf("gpt-realtime-2.1-mini", "gpt-realtime-2.1"), LiveProvider.OPENAI.models)
         assertEquals(listOf("grok-voice-latest", "grok-voice-3.0"), LiveProvider.XAI.models)
         assertEquals("Kore", LiveProvider.GEMINI.defaultVoice)

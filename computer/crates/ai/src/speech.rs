@@ -21,7 +21,7 @@ use crate::{
 pub const SERVICES: [(&str, &str); 8] = [
     ("groq", "whisper-large-v3-turbo"),
     ("openai", "gpt-transcribe"),
-    ("gemini", "gemini-3.5-transcribe"),
+    ("gemini", "gemini-transcribe-1"),
     ("mistral", "voxtral-mini-transcribe-3-0"),
     ("xai", "grok-voice-transcribe-2.0"),
     ("deepgram", "nova-3"),

@@ -278,7 +278,7 @@ class AIRequestConfigurationTest {
             languageCode = "hi"
         )).jsonObject
 
-        assertEquals("gemini-3.5-transcribe", payload.getValue("model").jsonPrimitive.content)
+        assertEquals("gemini-transcribe-1", payload.getValue("model").jsonPrimitive.content)
         val audioInput = payload.getValue("input").jsonArray.first().jsonObject
         assertEquals("audio", audioInput.getValue("type").jsonPrimitive.content)
         assertEquals("audio/m4a", audioInput.getValue("mime_type").jsonPrimitive.content)

@@ -22,7 +22,9 @@ RAM before reporting it. iOS similarly rounds the GiB value reported by
 Both models remain visible in download settings on smaller phones, but cannot
 be downloaded there or selected until verified and executable. These are app
 eligibility thresholds, not guarantees of latency or available memory during
-inference.
+inference. Before loading the engine, iOS also compares the memory it may still
+use with Google's published figures for the model: it skips the graphics chip,
+or shows a message, when the engine would not fit.
 
 Before downloading, check free capacity on the app-private install volume.
 Android reserves the larger of 256 MiB or 10% of the artifact; iOS reserves

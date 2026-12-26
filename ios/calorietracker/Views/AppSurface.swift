@@ -222,7 +222,8 @@ struct AppStatusTag: View {
                     .foregroundStyle(color)
                     .accessibilityHidden(true)
             }
-            Text(text).foregroundStyle(Color.primary)
+            // A percentage that counts up doesn't change the width of the tag with every digit.
+            Text(text).monospacedDigit().foregroundStyle(Color.primary)
         }
         .font(.system(.footnote, design: .rounded, weight: .semibold))
         .padding(.horizontal, 10)

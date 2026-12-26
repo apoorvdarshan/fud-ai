@@ -140,11 +140,14 @@ struct WaterEntry: Codable, Identifiable, Equatable {
     let id: UUID
     let date: Date
     let milliliters: Int
+    /// The app it was logged in, for a drink counted from Apple Health. Nil for Fud AI's own.
+    let source: String?
 
-    init(id: UUID = UUID(), date: Date = .now, milliliters: Int) {
+    init(id: UUID = UUID(), date: Date = .now, milliliters: Int, source: String? = nil) {
         self.id = id
         self.date = date
         self.milliliters = milliliters
+        self.source = source
     }
 }
 
@@ -153,7 +156,8 @@ final class WaterStore {
     private(set) var entries: [WaterEntry] = []
     var onEntriesChanged: (() -> Void)?
     /// The diary before and after a log was added, deleted or imported, for Apple Health.
-    /// Not called for an iCloud restore or Delete All Data, which leave Health as it is.
+    /// Not called for an iCloud restore, Delete All Data or drinks counted from Health,
+    /// which leave Health as it is.
     var onDiaryEdited: ((_ before: [WaterEntry], _ after: [WaterEntry]) -> Void)?
     private let entriesBlob: PersistedBlobGuard
 
@@ -222,6 +226,21 @@ final class WaterStore {
         save()
         onEntriesChanged?()
         onDiaryEdited?(before, entries)
+    }
+
+    /// Brings in drinks other apps saved to Apple Health and takes out those they deleted.
+    /// Not an edit by the user, so nothing goes back to Health. False when the diary could
+    /// not be saved.
+    func applyHealthImport(adding: [WaterEntry], deleting: Set<UUID>) -> Bool {
+        guard !isPersistenceBlocked else { return false }
+        let known = Set(entries.map(\.id)).union(deleting)
+        let fresh = adding.filter { !known.contains($0.id) }
+        let kept = entries.filter { $0.source == nil || !deleting.contains($0.id) }
+        guard !fresh.isEmpty || kept.count < entries.count else { return true }
+        entries = kept + fresh
+        save()
+        onEntriesChanged?()
+        return true
     }
 
     func clear() {

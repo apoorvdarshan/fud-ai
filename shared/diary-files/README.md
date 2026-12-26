@@ -17,9 +17,12 @@ these rules, and their tests read `examples.json`.
 4. `supplemental_nutrients_g` has only amounts in grams. `label_nutrients` are sorted by
    name and `estimated_nutrients` by key (see `shared/nutrients`); both are `[]` without
    any, and neither is in the CSV or Markdown file.
-5. `csvRows` and `markdownRows` are the rows of the first three foods. A CSV field with
+5. Water counted from another app has a `source`, that app's name. Fud AI's own has none,
+   and neither app writes `null` there. An import keeps it, so such water is never written
+   to Apple Health or Health Connect again.
+6. `csvRows` and `markdownRows` are the rows of the first three foods. A CSV field with
    a comma, a quote or a line break is quoted. In Markdown, `|` becomes `/`.
-6. Importing either file and exporting it again gives the same entries. The totals are
+7. Importing either file and exporting it again gives the same entries. The totals are
    then those of the rounded amounts, so they can differ by a little. Body weight is
    not imported.
 

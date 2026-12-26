@@ -71,7 +71,10 @@ final class WaterHealthSync {
 
     /// Called with the water diary before and after each add, delete or import made in the
     /// app. An iCloud restore does not come through here, so it never removes anything.
+    /// Drinks counted from other apps are left out: they are already in Health.
     func diaryChanged(from before: [WaterEntry], to after: [WaterEntry]) {
+        let before = before.filter { $0.source == nil }
+        let after = after.filter { $0.source == nil }
         let removed = Self.removedIDs(before: before, after: after)
         let changed = Self.changedIDs(before: before, after: after).subtracting(removed)
         guard !removed.isEmpty || !changed.isEmpty else { return }

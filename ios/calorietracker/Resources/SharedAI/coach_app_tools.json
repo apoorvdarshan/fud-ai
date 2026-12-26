@@ -7,7 +7,7 @@
     },
     {
       "name": "get_water_history",
-      "description": "Water the user logged per day between two dates, in ml, with the daily goal and whether it was reached. Also says whether water tracking is on. A day without an entry had no water logged, which does not mean the user drank nothing.",
+      "description": "Water per day between two dates, in ml, logged in Fud AI or counted from other apps, with the daily goal and whether it was reached. Also says whether water tracking is on. A day without an entry had no water logged, which does not mean the user drank nothing.",
       "range": "required"
     },
     {
@@ -68,7 +68,8 @@
     },
     {
       "topic": "Water",
-      "how": "Turn on Settings → Tracking & Notifications → Water Tracking, where the daily goal, unit and quick amounts also are. Then log it with + → Water on Home."
+      "ios": "Turn on Settings → Tracking & Notifications → Water Tracking, where the daily goal, unit and quick amounts also are. Then log it with + → Water on Home. To also count water from other apps, turn on Settings → Health & Data → Count Water from Other Apps, under Apple Health.",
+      "android": "Turn on Settings → Tracking & Notifications → Water Tracking, where the daily goal, unit and quick amounts also are. Then log it with + → Water on Home. To also count water from other apps, turn on Settings → Health & Data → Count Water from Other Apps, under Health Connect."
     },
     {
       "topic": "Fasting",

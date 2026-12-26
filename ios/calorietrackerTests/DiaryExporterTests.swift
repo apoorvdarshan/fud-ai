@@ -45,6 +45,21 @@ struct DiaryExporterTests {
         #expect(throws: DiaryImportError.self) { try DiaryImporter.parse(Data(invalidTime.utf8)) }
     }
 
+    /// Without it, a drink counted from Apple Health would come back as Fud AI's own and be
+    /// written to Health a second time.
+    @Test func waterKeepsTheAppItCameFrom() throws {
+        let day = Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: 1, hour: 10, minute: 15))!
+        let own = WaterEntry(date: day, milliliters: 250)
+        let other = WaterEntry(date: day.addingTimeInterval(60), milliliters: 300, source: "Waterllama")
+        let json = try #require(DiaryExporter.build(from: day, to: day, format: .json,
+            entries: [], profile: makeProfile(), waterEntries: [own, other])).data
+        #expect(String(decoding: json, as: UTF8.self).components(separatedBy: "\"source\"").count == 2, "only where there is one")
+        let preview = try DiaryImporter.parse(json)
+        #expect(preview.waterEntries == [own, other])
+        #expect(DiaryImporter.applyingWater(preview, to: [], mode: .replaceDateRange) == [own, other])
+        #expect(DiaryImporter.applyingWater(preview, to: [], mode: .addAsNew).map(\.source) == [nil, "Waterllama"])
+    }
+
     @Test func mixedDiaryFiltersWaterAndPreservesNutrition() throws {
         let fixture = makeFixture()
         let date = fixture.date

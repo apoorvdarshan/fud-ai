@@ -58,6 +58,7 @@ struct calorietrackerApp: App {
     @State private var chatStore = ChatStore()
     @State private var waterStore: WaterStore
     @State private var waterHealthSync: WaterHealthSync
+    @State private var waterHealthImport: WaterHealthImport
     @State private var foodHealthSync: FoodHealthSync
     @State private var fastingStore = FastingStore()
     @State private var strengthWorkoutStore = StrengthWorkoutStore()
@@ -89,6 +90,7 @@ struct calorietrackerApp: App {
         _waterStore = State(initialValue: waterStore)
         let waterHealthSync = WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries })
         _waterHealthSync = State(initialValue: waterHealthSync)
+        _waterHealthImport = State(initialValue: WaterHealthImport(reader: healthKitManager, store: waterStore))
         _foodHealthSync = State(initialValue: FoodHealthSync(store: foodStore, writer: healthKitManager))
         // The diary shortcuts log into these stores, or bring them up to date at once, so the
         // screens never hold an older copy.
@@ -292,6 +294,7 @@ struct calorietrackerApp: App {
             .environment(chatStore)
             .environment(waterStore)
             .environment(waterHealthSync)
+            .environment(waterHealthImport)
             .environment(fastingStore)
             .environment(strengthWorkoutStore)
             .environment(importedHealthWorkoutStore)
@@ -481,6 +484,8 @@ struct calorietrackerApp: App {
                 bodyFatStore.reloadFromDefaults()
                 bodyMeasurementStore.reloadFromDefaults()
                 waterStore.reloadFromDefaults()
+                waterHealthImport.startOver()
+                Task { [waterHealthImport] in await waterHealthImport.sync() }
                 fastingStore.reloadFromDefaults()
                 chatStore.reloadFromDefaults()
                 strengthWorkoutStore.reloadFromDefaults()
@@ -677,6 +682,11 @@ struct calorietrackerApp: App {
 
         // Water logs a failed or interrupted write left queued.
         Task { [waterHealthSync] in await waterHealthSync.drain() }
+        // Water from other apps, now and while the app is open.
+        healthKitManager.onWaterChanged = { [waterHealthImport] in
+            Task { await waterHealthImport.sync() }
+        }
+        Task { [waterHealthImport] in await waterHealthImport.sync() }
         // The same for food a shortcut edited or deleted.
         Task { [foodStore] in await DiaryShortcutService.retryPendingFoodHealth(in: foodStore) }
 
@@ -873,8 +883,9 @@ struct calorietrackerApp: App {
             guard let profile = UserProfile.load() else { return }
             WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
         }
-        waterStore.onDiaryEdited = { [waterHealthSync] before, after in
+        waterStore.onDiaryEdited = { [waterHealthSync, waterHealthImport] before, after in
             waterHealthSync.diaryChanged(from: before, to: after)
+            waterHealthImport.diaryChanged(from: before, to: after)
         }
         fastingStore.onSessionsChanged = { [notificationManager, fastingStore] in
             let enabled = UserDefaults.standard.bool(forKey: "notificationsEnabled")

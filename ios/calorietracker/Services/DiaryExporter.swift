@@ -217,7 +217,7 @@ enum DiaryExporter {
             let time: String; let source: String; let note: String?; let ingredients: [Ingredient]
         }
         struct Meal: Encodable { let type: String; let items: [Item] }
-        struct Water: Encodable { let entry_id: String; let time: String; let milliliters: Int }
+        struct Water: Encodable { let entry_id: String; let time: String; let milliliters: Int; let source: String? }
         struct Weight: Encodable { let entry_id: String; let time: String; let weight_kg: Double }
         struct Day: Encodable {
             let date: String; let totals: Macro; let targets: Macro; let remaining: Macro; let meals: [Meal]
@@ -276,7 +276,7 @@ enum DiaryExporter {
                                  carbs_g: r1(max(0, targets.carbs - t.c)),
                                  fat_g: r1(max(0, targets.fat - t.f))),
                 meals: meals,
-                water_entries: bundle.water.map { Water(entry_id: $0.id.uuidString, time: timeFmt.string(from: $0.date), milliliters: $0.milliliters) },
+                water_entries: bundle.water.map { Water(entry_id: $0.id.uuidString, time: timeFmt.string(from: $0.date), milliliters: $0.milliliters, source: $0.source) },
                 water_total_ml: bundle.water.reduce(0) { $0 + $1.milliliters },
                 weight_entries: bundle.weight.map { Weight(entry_id: $0.id.uuidString, time: timeFmt.string(from: $0.date), weight_kg: r2($0.weightKg)) }
             )

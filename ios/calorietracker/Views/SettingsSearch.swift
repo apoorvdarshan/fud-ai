@@ -92,7 +92,7 @@ private struct SettingsIndex {
                               "Allergens", "May Contain", "Labels", "Categories", "Ingredient Label"], "API key food facts", .products)
         add(.appPreferences, ["Tab Bar"], "tabs navigation order", .tabBar)
         add(.workout, ["Walk & Run", "Training Split", "RPE Scale", "Rest Timer"], "running walking exercise sets strength")
-        add(.healthData, ["Apple Health", "Write Water to Apple Health"], "healthkit sync permissions watch workouts")
+        add(.healthData, ["Apple Health", "Write Water to Apple Health", "Count Water from Other Apps"], "healthkit sync permissions watch workouts import")
         add(.healthData, ["Bluetooth Scale", "Find My Scale", "Supported Scales"], "weight pairing", .scale, table: "BluetoothScale")
         if WeightStudy.isShown {
             add(.dataManagement, ["Weight Study", "Share My Daily Numbers"], "research formula opt in", table: WeightStudyText.table)

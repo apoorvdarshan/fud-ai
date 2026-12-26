@@ -91,6 +91,7 @@ enum DiaryImporter {
         let entry_id: String
         let time: String
         let milliliters: Int
+        let source: String?
     }
 
     private struct Meal: Decodable {
@@ -226,7 +227,7 @@ enum DiaryImporter {
                     throw DiaryImportError.invalidWaterEntry
                 }
                 let timestamp = try parseTimestamp(day: day.date, time: water.time, calendar: calendar)
-                waterEntries.append(WaterEntry(id: id, date: timestamp, milliliters: water.milliliters))
+                waterEntries.append(WaterEntry(id: id, date: timestamp, milliliters: water.milliliters, source: water.source))
             }
             for meal in day.meals {
                 guard let mealType = MealType(rawValue: meal.type.lowercased()) else {
@@ -366,7 +367,7 @@ enum DiaryImporter {
         let imported = preview.waterEntries.map { entry in
             let id = mode == .addAsNew || occupied.contains(entry.id) ? UUID() : entry.id
             occupied.insert(id)
-            return WaterEntry(id: id, date: entry.date, milliliters: entry.milliliters)
+            return WaterEntry(id: id, date: entry.date, milliliters: entry.milliliters, source: entry.source)
         }
         return retained + imported
     }

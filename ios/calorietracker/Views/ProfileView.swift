@@ -48,6 +48,7 @@ struct ProfileView: View {
     /// Optional: previews and other hosts of this view do not supply it.
     @Environment(BluetoothScaleManager.self) private var bluetoothScaleManager: BluetoothScaleManager?
     @Environment(WaterHealthSync.self) private var waterHealthSync: WaterHealthSync?
+    @Environment(WaterHealthImport.self) private var waterHealthImport: WaterHealthImport?
     private var profile: UserProfile {
         get { profileStore.profile }
         nonmutating set { profileStore.profile = newValue }
@@ -75,6 +76,7 @@ struct ProfileView: View {
     @AppStorage(WaterSettings.unitKey) private var waterUnitRaw = WaterUnit.defaultUnit.rawValue
     @AppStorage(WaterQuickAddPresets.key) private var waterQuickAddPresetsRaw = ""
     @AppStorage(WaterHealthSync.enabledKey) private var waterHealthSyncEnabled = false
+    @AppStorage(WaterHealthImport.enabledKey) private var waterHealthImportEnabled = false
     @AppStorage(FastingSettings.enabledKey) private var fastingTrackingEnabled = false
     @AppStorage(FastingSettings.defaultGoalMinutesKey) private var fastingDefaultGoalMinutes = FastingSettings.defaultGoalMinutes
 
@@ -837,6 +839,24 @@ struct ProfileView: View {
                         Text("Writes new or changed Fud AI water logs, including changes from diary imports, and removes a log's water from Apple Health when you delete it here. Turning this off does not remove water already in Apple Health.")
                     }
                     .listRowBackground(AppColors.appCard)
+
+                    Section {
+                        Toggle(isOn: $waterHealthImportEnabled) {
+                            Label {
+                                Text("Count Water from Other Apps")
+                            } icon: {
+                                Image(systemName: "arrow.down.heart.fill")
+                                    .foregroundStyle(AppColors.water)
+                            }
+                        }
+                        .accessibilityIdentifier("settings.water.otherApps")
+                        .onChange(of: waterHealthImportEnabled) { _, enabled in
+                            handleWaterHealthImportToggle(enabled)
+                        }
+                    } footer: {
+                        Text("Adds water that other apps save to Apple Health, from the day you turn this on. Turning it off keeps the water already here. If nothing shows up, allow Water for Fud AI in the Health app.")
+                    }
+                    .listRowBackground(AppColors.appCard)
                 }
 
                 BluetoothScaleSettingsSection()
@@ -1370,6 +1390,21 @@ struct ProfileView: View {
                 waterHealthSyncEnabled = false
                 showWaterHealthDenied = true
             }
+        }
+    }
+
+    /// Health never says whether reading was allowed, so the switch stays on either way and
+    /// its footer says where to look.
+    private func handleWaterHealthImportToggle(_ enabled: Bool) {
+        waterHealthImport?.setEnabled(enabled)
+        guard enabled else { return }
+        Task {
+            guard await healthKitManager.requestWaterReadAuthorization() else {
+                waterHealthImportEnabled = false
+                return
+            }
+            healthKitManager.startBodyMeasurementObserver()
+            await waterHealthImport?.sync()
         }
     }
 

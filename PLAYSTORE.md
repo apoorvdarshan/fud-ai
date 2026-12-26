@@ -5,6 +5,7 @@ Google Play Console listing copy prepared for Fud AI Android v9.3.0 / versionCod
 **Pending Play Console updates**
 - [x] Health Connect declaration includes **Exercise (READ)** with the §7 `READ_EXERCISE` rationale (submitted with 8.0, 2026-10-24). Play lists a new health permission in the declaration only once a release containing it is uploaded, and a store-release upload that adds one fails until the declaration is updated, so upload such a release through Play Console first.
 - [ ] Verify the Health Connect declaration includes **Hydration (WRITE)** using the rationale below before publishing 9.0.
+- [ ] The next release adds **Hydration (READ)** (`READ_HYDRATION`, #852). Upload it through Play Console first and add the rationale below to the declaration, as with Exercise.
 
 **Where to paste each field in Play Console:**
 - App name / Short description / Full description → Grow → Store presence → **Main store listing** (default English) and Grow → Store presence → **Custom store listings** → Manage translations (per-language overrides)
@@ -258,12 +259,22 @@ treatment, clinical decisions, or medical advice.
 ```
 
 #### Nutrition — Hydration
+`READ_HYDRATION`
+```
+Fud AI reads water records other apps save to Health Connect, only
+after the user turns on Count Water from Other Apps and grants
+Hydration read permission. Amount, time and app name, starting with
+the day it is turned on, are added to the user's water diary, so the
+daily water total and goal include drinks logged in another app or by
+a smart bottle. Fud AI does not write them back. This data is not
+used for ads, diagnosis, treatment, or medical advice.
+```
+
 `WRITE_HYDRATION`
 ```
 Fud AI writes the amount and timestamp of water the user logs to
 Health Connect only after they enable water sync and grant Hydration
-write permission. Fud AI does not read water data from Health Connect.
-Turning water sync off stops future writes. Users can manage or remove
+write permission. Turning water sync off stops future writes. Users can manage or remove
 existing records in Health Connect. This data is not used for ads,
 diagnosis, treatment, or medical advice.
 ```

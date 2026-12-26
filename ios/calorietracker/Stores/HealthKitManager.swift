@@ -112,6 +112,7 @@ class HealthKitManager {
     /// (matched by metadata key) — observer caller uses it to skip echo-imports.
     var onBodyMeasurementsChanged: ((Double?, Date?, UUID?, Double?, Double?, Date?, UUID?, Date?, HKBiologicalSex?) -> Void)?
     var onImportedWorkoutsChanged: (() -> Void)?
+    var onWaterChanged: (() -> Void)?
 
     private let healthStore = HKHealthStore()
     private var observerQueries: [HKObserverQuery] = []
@@ -445,6 +446,54 @@ class HealthKitManager {
                 let nothingMatched = (error as? HKError)?.code == .errorNoData
                 continuation.resume(returning: success || nothingMatched)
             }
+        }
+    }
+
+    /// Asks for permission to read water and nothing else, when counting other apps' water is
+    /// turned on. True when the question was answered: Health never tells which way.
+    func requestWaterReadAuthorization() async -> Bool {
+        guard HKHealthStore.isHealthDataAvailable() else { return false }
+        do {
+            try await healthStore.requestAuthorization(toShare: [], read: [HKQuantityType(.dietaryWater)])
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    /// Water from other apps that was added or deleted since `anchor`. A changed drink is
+    /// one of each. Fud AI's own water is left out, also from its Debug app.
+    func waterChanges(since anchor: Data?, from start: Date) async -> WaterHealthChanges? {
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            HKQuery.predicateForSamples(withStart: start, end: nil, options: .strictStartDate),
+            NSCompoundPredicate(notPredicateWithSubpredicate: HKQuery.predicateForObjects(from: .default())),
+        ])
+        let since = anchor.flatMap { try? NSKeyedUnarchiver.unarchivedObject(ofClass: HKQueryAnchor.self, from: $0) }
+        return await withCheckedContinuation { continuation in
+            let query = HKAnchoredObjectQuery(
+                type: HKQuantityType(.dietaryWater), predicate: predicate, anchor: since, limit: HKObjectQueryNoLimit
+            ) { _, samples, deleted, newAnchor, error in
+                guard error == nil else {
+                    continuation.resume(returning: nil)
+                    return
+                }
+                let added = (samples ?? []).compactMap { sample -> WaterEntry? in
+                    guard let sample = sample as? HKQuantitySample else { return nil }
+                    let source = sample.sourceRevision.source
+                    let milliliters = Int(sample.quantity.doubleValue(for: .literUnit(with: .milli)).rounded())
+                    guard milliliters > 0, !source.bundleIdentifier.hasPrefix("com.apoorvdarshan.calorietracker") else { return nil }
+                    return WaterEntry(
+                        id: sample.uuid, date: sample.startDate, milliliters: milliliters,
+                        source: ImportedHealthWorkout.sanitizedSource(source.name) ?? "Apple Health"
+                    )
+                }
+                continuation.resume(returning: WaterHealthChanges(
+                    added: added,
+                    deleted: Set((deleted ?? []).map(\.uuid)),
+                    anchor: newAnchor.flatMap { try? NSKeyedArchiver.archivedData(withRootObject: $0, requiringSecureCoding: true) }
+                ))
+            }
+            healthStore.execute(query)
         }
     }
 
@@ -1855,6 +1904,14 @@ class HealthKitManager {
         }
         healthStore.execute(workoutQuery)
         observerQueries.append(workoutQuery)
+
+        guard UserDefaults.standard.bool(forKey: WaterHealthImport.enabledKey) else { return }
+        let waterQuery = HKObserverQuery(sampleType: HKQuantityType(.dietaryWater), predicate: nil) { [weak self] _, completionHandler, _ in
+            Task { @MainActor in self?.onWaterChanged?() }
+            completionHandler()
+        }
+        healthStore.execute(waterQuery)
+        observerQueries.append(waterQuery)
     }
 
     func stopObserver() {
@@ -1866,4 +1923,5 @@ class HealthKitManager {
 }
 
 extension HealthKitManager: WaterHealthWriter {}
+extension HealthKitManager: WaterHealthReader {}
 extension HealthKitManager: FoodHealthWriter {}

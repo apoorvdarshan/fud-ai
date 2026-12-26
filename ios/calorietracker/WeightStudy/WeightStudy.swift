@@ -108,7 +108,10 @@ enum WeightStudy {
                 day.foodLogs = entries.count
                 day.estimatedLogs = entries.count { $0.source == .snapFood || $0.source == .textInput }
             }
-            if let drinks = water[date] { day.waterMl = drinks.reduce(0) { $0 + $1.milliliters } }
+            // What Apple Health holds is never shared, and the rest of such a day would mislead.
+            if let drinks = water[date], drinks.allSatisfy({ $0.source == nil }) {
+                day.waterMl = drinks.reduce(0) { $0 + $1.milliliters }
+            }
             if let sessions = workouts[StrengthWorkoutDate.key(for: date, calendar: calendar)] {
                 day.workoutMinutes = min(1_440, sessions.reduce(0) { $0 + $1.durationMinutes })
             }

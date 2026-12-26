@@ -103,11 +103,14 @@ struct WaterLogRow: View {
         DiaryIconRow(
             systemImage: "drop.fill", color: AppColors.water, title: Text("Water"),
             value: unit.formatted(milliliters: entry.milliliters),
-            detail: entry.date.formatted(.dateTime.hour().minute())
+            detail: [entry.source, entry.date.formatted(.dateTime.hour().minute())].compactMap(\.self).joined(separator: " · ")
         )
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("water.log.row")
-        .accessibilityLabel("Water, \(unit.formatted(milliliters: entry.milliliters)), logged \(entry.date.formatted(date: .omitted, time: .shortened))")
+        .accessibilityLabel([
+            String(localized: "Water, \(unit.formatted(milliliters: entry.milliliters)), logged \(entry.date.formatted(date: .omitted, time: .shortened))"),
+            entry.source,
+        ].compactMap(\.self).joined(separator: ", "))
         .accessibilityHint("Swipe left to delete")
     }
 }

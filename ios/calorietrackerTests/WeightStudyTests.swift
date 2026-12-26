@@ -52,6 +52,18 @@ struct WeightStudyTests {
         #expect(shared(false) == [true, true, false, true])
     }
 
+    @Test func aDayWithWaterFromAnotherAppSharesNoWater() {
+        let days = WeightStudy.days(
+            from: day(0), through: day(1), start: day(0),
+            foods: [food(500, on: day(0)), food(500, on: day(1))], weights: [],
+            water: [
+                WaterEntry(date: day(0), milliliters: 250), WaterEntry(date: day(0), milliliters: 300, source: "Waterllama"),
+                WaterEntry(date: day(1), milliliters: 400),
+            ], workouts: []
+        )
+        #expect(days.map(\.waterMl) == [nil, 400])
+    }
+
     @Test func onlyAdultsAreAsked() {
         #expect(WeightStudy.ageRange(17) == nil)
         #expect(WeightStudy.ageRange(18) == "18-24")

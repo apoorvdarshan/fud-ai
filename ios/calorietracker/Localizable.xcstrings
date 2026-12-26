@@ -197703,6 +197703,230 @@
         }
       }
     },
+    "Count Water from Other Apps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احتساب الماء من التطبيقات الأخرى"
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digər tətbiqlərdən suyu say"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počítat vodu z jiných aplikací"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wasser aus anderen Apps mitzählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar el agua de otras apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compter l’eau des autres apps"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरे ऐप्स का पानी गिनें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conta l’acqua di altre app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかのアプリの水分も数える"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 앱의 물도 합산하기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water uit andere apps meetellen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licz wodę z innych aplikacji"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar a água de outros apps"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numără apa din alte aplicații"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учитывать воду из других приложений"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer uygulamalardaki suyu say"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Враховувати воду з інших програм"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计入其他 App 的饮水"
+          }
+        }
+      }
+    },
+    "Adds water that other apps save to Apple Health, from the day you turn this on. Turning it off keeps the water already here. If nothing shows up, allow Water for Fud AI in the Health app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف الماء الذي تحفظه التطبيقات الأخرى في Apple Health، بدءًا من يوم تشغيل هذا الخيار. إيقافه يُبقي الماء الموجود هنا بالفعل. إذا لم يظهر شيء، فاسمح لـ Fud AI بالماء في تطبيق الصحة."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digər tətbiqlərin Apple Health-ə yazdığı suyu, bunu açdığınız gündən etibarən əlavə edir. Söndürdükdə artıq burada olan su qalır. Heç nə görünmürsə, Health tətbiqində Fud AI üçün Su icazəsini verin."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidává vodu, kterou jiné aplikace ukládají do Apple Health, ode dne, kdy tohle zapneš. Po vypnutí tu voda, která už je zapsaná, zůstane. Pokud se nic neobjeví, povol v aplikaci Zdraví pro Fud AI Vodu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt Wasser hinzu, das andere Apps in Apple Health speichern, ab dem Tag, an dem du das einschaltest. Beim Ausschalten bleibt das Wasser, das schon hier ist. Wenn nichts erscheint, erlaube Fud AI in der Health-App „Wasser“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade el agua que otras apps guardan en Apple Health, desde el día en que lo activas. Al desactivarlo, se conserva el agua que ya está aquí. Si no aparece nada, permite «Agua» para Fud AI en la app Salud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute l’eau que d’autres apps enregistrent dans Apple Health, à partir du jour où tu actives cette option. Si tu la désactives, l’eau déjà présente ici reste. Si rien n’apparaît, autorise « Eau » pour Fud AI dans l’app Santé."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरे ऐप्स Apple Health में जो पानी सेव करते हैं, उसे इसे चालू करने के दिन से जोड़ता है। बंद करने पर यहाँ पहले से मौजूद पानी बना रहता है। अगर कुछ न दिखे, तो स्वास्थ्य ऐप में Fud AI के लिए पानी की अनुमति दें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunge l’acqua che altre app salvano in Apple Health, dal giorno in cui lo attivi. Se lo disattivi, l’acqua già presente qui resta. Se non compare nulla, consenti «Acqua» per Fud AI nell’app Salute."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかのアプリがApple Healthに保存した水分を、オンにした日から追加します。オフにしても、すでにここにある水分は残ります。何も表示されないときは、ヘルスケアAppでFud AIに「水分」を許可してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 앱이 Apple Health에 저장한 물을 이 옵션을 켠 날부터 추가해요. 꺼도 이미 여기에 있는 물은 그대로 남아요. 아무것도 표시되지 않으면 건강 앱에서 Fud AI의 '물'을 허용해 주세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voegt water toe dat andere apps in Apple Health opslaan, vanaf de dag dat je dit aanzet. Als je het uitzet, blijft het water dat hier al staat. Zie je niets verschijnen? Sta 'Water' dan toe voor Fud AI in de Gezondheid-app."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaje wodę, którą inne aplikacje zapisują w Apple Health, od dnia włączenia tej opcji. Po wyłączeniu woda, która już tu jest, zostaje. Jeśli nic się nie pojawia, zezwól Fud AI na „Wodę” w aplikacji Zdrowie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona a água que outros apps salvam no Apple Health, a partir do dia em que você ativa. Ao desativar, a água que já está aqui continua. Se nada aparecer, permita “Água” para o Fud AI no app Saúde."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă apa pe care alte aplicații o salvează în Apple Health, din ziua în care activezi opțiunea. Dacă o dezactivezi, apa aflată deja aici rămâne. Dacă nu apare nimic, permite „Apă” pentru Fud AI în aplicația Sănătate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавляет воду, которую другие приложения сохраняют в Apple Health, начиная со дня включения. При отключении вода, которая уже здесь, остаётся. Если ничего не появляется, разрешите Fud AI доступ к «Воде» в приложении «Здоровье»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer uygulamaların Apple Sağlık'a kaydettiği suyu, bunu açtığınız günden itibaren ekler. Kapattığınızda burada zaten bulunan su kalır. Hiçbir şey görünmezse Sağlık uygulamasında Fud AI için Su iznini verin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додає воду, яку інші програми зберігають в Apple Health, від дня ввімкнення. Після вимкнення вода, яка вже тут, залишається. Якщо нічого не з’являється, дозвольте Fud AI доступ до «Води» в програмі «Здоровʼя»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从你打开此选项的那天起，添加其他 App 保存到 Apple Health 的饮水。关闭后，已在这里的饮水会保留。如果没有显示任何内容，请在“健康”App 中允许 Fud AI 访问“水”。"
+          }
+        }
+      }
+    },
     "Write Water to Apple Health": {
       "localizations": {
         "ar": {

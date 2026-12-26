@@ -21,3 +21,5 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+The food photos in `docs/readme/` are CC0 or public domain, mostly from Wikimedia Commons, and cut out by us. The ones on the website are listed in [`web/assets/food/README.md`](web/assets/food/README.md).

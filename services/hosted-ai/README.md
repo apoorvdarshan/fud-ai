@@ -202,7 +202,7 @@ Until the provider keys are set, the proxy responds `503 gemini_not_configured` 
 
 ## Hong Kong (Vertex AI)
 
-The Gemini API answers calls from Hong Kong with `400 FAILED_PRECONDITION` ("User location is not supported"), and its terms leave Hong Kong out. A Worker calls Google from the data center the request arrived in, so this also hit people elsewhere whose network enters Cloudflare in Hong Kong. For both (`request.cf.country` is `HK` or `request.cf.colo` is `HKG`), `web/hosted-ai-vertex.ts` sends `/generate` and `/gemini` to the same model on Vertex AI, which works there. Everyone else stays on the Gemini API. `/live` (voice) does not use Vertex AI yet, so it still fails in Hong Kong.
+The Gemini API answers calls from Hong Kong with `400 FAILED_PRECONDITION` ("User location is not supported"), and its terms leave Hong Kong out. A Worker calls Google from the data center the request arrived in, so this also hit people elsewhere whose network enters Cloudflare in Hong Kong. For both (`request.cf.country` is `HK` or `request.cf.colo` is `HKG`), `web/hosted-ai-vertex.ts` sends `/generate` and `/gemini` to the same model on Vertex AI, which works there. Everyone else stays on the Gemini API.
 
 No Google key is stored. The Worker signs a statement with `VERTEX_SIGNING_KEY`; Google's token service checks it against the public half and returns a one-hour pass, kept in memory. In the Google Cloud project `gen-lang-client-0739867291`:
 

@@ -1,6 +1,6 @@
 ; The Windows installer: one file with the programs for both kinds of processor. It works for one
 ; person and in their own folder, so it never asks for an administrator. /S runs it without a window.
-;   makensis -DVERSION=2.2.0 -DX64=PROGRAM -DARM64=PROGRAM -DOUT=Fud-AI-Setup.exe installer.nsi
+;   makensis -DREPO=FOLDER -DVERSION=2.2.0 -DX64=PROGRAM -DARM64=PROGRAM -DOUT=Fud-AI-Setup.exe installer.nsi
 ; The paths must be full ones.
 
 Unicode true
@@ -27,8 +27,8 @@ InstallDir "$LOCALAPPDATA\Programs\Fud AI"
 InstallDirRegKey HKCU "${UNINSTALL}" "InstallLocation"
 RequestExecutionLevel user
 ManifestDPIAware true
-Icon "${__FILEDIR__}\..\..\crates\desktop\icons\app.ico"
-UninstallIcon "${__FILEDIR__}\..\..\crates\desktop\icons\app.ico"
+Icon "${REPO}/computer/crates/desktop/icons/app.ico"
+UninstallIcon "${REPO}/computer/crates/desktop/icons/app.ico"
 SetFont "Segoe UI" 9
 BrandingText "Version ${VERSION}"
 ShowInstDetails nevershow
@@ -194,7 +194,7 @@ Section
   ${Else}
     File "/oname=${PROGRAM}" "${X64}"
   ${EndIf}
-  File "/oname=LICENSE.txt" "${__FILEDIR__}\..\..\..\plugins\fud-ai\server\LICENSE"
+  File "/oname=LICENSE.txt" "${REPO}/plugins/fud-ai/server/LICENSE"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\Fud AI.lnk" "$INSTDIR\${PROGRAM}"
 

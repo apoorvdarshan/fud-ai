@@ -262,7 +262,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install --yes --no-install-recommends nsis
           mkdir installer
-          makensis -V2 "-DVERSION=$VERSION" "-DOUT=$PWD/installer/Fud-AI-Setup.exe" \
+          makensis -V2 "-DREPO=$PWD" "-DVERSION=$VERSION" "-DOUT=$PWD/installer/Fud-AI-Setup.exe" \
             "-DX64=$PWD/programs/desktop-x86_64-pc-windows-msvc/fud-ai-desktop.exe" \
             "-DARM64=$PWD/programs/desktop-aarch64-pc-windows-msvc/fud-ai-desktop.exe" computer/release/desktop/installer.nsi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

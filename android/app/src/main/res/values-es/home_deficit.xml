@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Déficit en Inicio</string>
+    <string name="home_deficit_question">¿Cómo quieres ver tu déficit en Inicio?</string>
+    <string name="home_deficit_subtitle">Cuánto menos comes de lo que quemas. Si comes más, muestra un superávit.</string>
+    <string name="home_deficit_estimated">Estimado</string>
+    <string name="home_deficit_recommended">Recomendado</string>
+    <string name="home_deficit_estimated_text">Parte de tu perfil y luego aprende de tus registros. Lo que comes y cómo cambia tu peso muestran lo que quemas de verdad. Un reloj solo puede adivinarlo.</string>
+    <string name="home_deficit_burned">Quemado hoy</string>
+    <string name="home_deficit_burned_text">Usa lo que %1$s ha contado hasta ahora, así que cambia durante el día. Los relojes pueden equivocarse mucho.</string>
+    <string name="home_deficit_needs">Necesita %1$s. Conéctalo en Ajustes → Salud y datos.</string>
+    <string name="home_deficit_hidden">Oculto</string>
+    <string name="home_deficit_hidden_text">Sin mantenimiento ni déficit en Inicio.</string>
+    <string name="home_deficit_footer">Puedes cambiarlo cuando quieras en Ajustes → Objetivos y nutrición.</string>
+</resources>

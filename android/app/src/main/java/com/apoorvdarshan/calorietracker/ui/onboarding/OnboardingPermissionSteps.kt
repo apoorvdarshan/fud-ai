@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.HomeDeficitSource
+import com.apoorvdarshan.calorietracker.ui.components.HomeDeficitPicker
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
 import java.time.LocalTime
@@ -199,5 +201,23 @@ internal fun HealthConnectStep(
                 }
             }
         }
+    }
+}
+
+// -- Deficit on Home --------------------------------------------------------------------
+
+@Composable
+internal fun HomeDeficitStep(
+    selected: HomeDeficitSource,
+    healthConnected: Boolean,
+    onSelect: (HomeDeficitSource) -> Unit,
+    onContinue: () -> Unit
+) {
+    OnboardingPage(
+        title = stringResource(R.string.home_deficit_question),
+        subtitle = stringResource(R.string.home_deficit_subtitle),
+        footer = { OnboardingFooter(text = stringResource(R.string.action_continue), onClick = onContinue) }
+    ) {
+        HomeDeficitPicker(selected, healthConnected, onSelect)
     }
 }

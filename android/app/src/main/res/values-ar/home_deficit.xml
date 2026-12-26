@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">العجز في الرئيسية</string>
+    <string name="home_deficit_question">كيف تعرض الرئيسية العجز؟</string>
+    <string name="home_deficit_subtitle">كم تأكل أقل مما تحرق. إذا أكلت أكثر، يظهر فائض.</string>
+    <string name="home_deficit_estimated">مُقدَّر</string>
+    <string name="home_deficit_recommended">موصى به</string>
+    <string name="home_deficit_estimated_text">يبدأ من ملفك الشخصي ثم يتعلّم من سجلاتك. ما تأكله وكيف يتغيّر وزنك يُظهران ما تحرقه فعلًا. أما الساعة فلا تستطيع إلا التخمين.</string>
+    <string name="home_deficit_burned">المحروق اليوم</string>
+    <string name="home_deficit_burned_text">يستخدم ما حسبه %1$s حتى الآن، لذلك يتغيّر طوال اليوم. وقد تخطئ الساعات كثيرًا.</string>
+    <string name="home_deficit_needs">يحتاج إلى %1$s. اربطه من الإعدادات ← الصحة والبيانات.</string>
+    <string name="home_deficit_hidden">مخفي</string>
+    <string name="home_deficit_hidden_text">لا يظهر الحفاظ ولا العجز في الرئيسية.</string>
+    <string name="home_deficit_footer">يمكنك تغيير هذا في أي وقت من الإعدادات ← الأهداف والتغذية.</string>
+</resources>

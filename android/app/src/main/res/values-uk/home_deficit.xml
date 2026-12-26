@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Дефіцит на головній</string>
+    <string name="home_deficit_question">Як показувати дефіцит на головній?</string>
+    <string name="home_deficit_subtitle">Наскільки менше ви їсте, ніж спалюєте. Якщо з’їсте більше, з’явиться профіцит.</string>
+    <string name="home_deficit_estimated">Розрахунковий</string>
+    <string name="home_deficit_recommended">Рекомендовано</string>
+    <string name="home_deficit_estimated_text">Спочатку береться з профілю, а потім уточнюється за вашими записами. Те, що ви їсте і як змінюється ваша вага, показує, скільки ви спалюєте насправді. Годинник може лише здогадуватися.</string>
+    <string name="home_deficit_burned">Спалено сьогодні</string>
+    <string name="home_deficit_burned_text">Використовує те, що %1$s нарахував на цей момент, тому змінюється весь день. Годинники можуть сильно помилятися.</string>
+    <string name="home_deficit_needs">Потрібен %1$s. Під’єднайте його в розділі «Налаштування → Здоров’я та дані».</string>
+    <string name="home_deficit_hidden">Приховано</string>
+    <string name="home_deficit_hidden_text">На головній не буде ні підтримки, ні дефіциту.</string>
+    <string name="home_deficit_footer">Це можна змінити будь-коли в розділі «Налаштування → Цілі та харчування».</string>
+</resources>

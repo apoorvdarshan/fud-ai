@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Deficit nella Home</string>
+    <string name="home_deficit_question">Come vuoi vedere il deficit nella Home?</string>
+    <string name="home_deficit_subtitle">Quanto mangi in meno rispetto a quello che bruci. Se mangi di più, mostra un surplus.</string>
+    <string name="home_deficit_estimated">Stimato</string>
+    <string name="home_deficit_recommended">Consigliato</string>
+    <string name="home_deficit_estimated_text">Parte dal tuo profilo, poi impara dai tuoi dati. Quello che mangi e come cambia il tuo peso mostrano quanto bruci davvero. Un orologio può solo tirare a indovinare.</string>
+    <string name="home_deficit_burned">Bruciato oggi</string>
+    <string name="home_deficit_burned_text">Usa quello che %1$s ha contato finora, quindi cambia durante il giorno. Gli orologi possono sbagliare di molto.</string>
+    <string name="home_deficit_needs">Richiede %1$s. Collegalo in Impostazioni → Salute e dati.</string>
+    <string name="home_deficit_hidden">Nascosto</string>
+    <string name="home_deficit_hidden_text">Né mantenimento né deficit nella Home.</string>
+    <string name="home_deficit_footer">Puoi cambiarlo quando vuoi in Impostazioni → Obiettivi e nutrizione.</string>
+</resources>

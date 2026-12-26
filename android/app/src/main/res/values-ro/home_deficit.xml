@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Deficitul pe Acasă</string>
+    <string name="home_deficit_question">Cum să arate Acasă deficitul tău?</string>
+    <string name="home_deficit_subtitle">Cu cât mănânci mai puțin decât arzi. Dacă mănânci mai mult, arată un surplus.</string>
+    <string name="home_deficit_estimated">Estimat</string>
+    <string name="home_deficit_recommended">Recomandat</string>
+    <string name="home_deficit_estimated_text">Pornește de la profilul tău, apoi învață din înregistrările tale. Ce mănânci și cum ți se schimbă greutatea arată cât arzi cu adevărat. Un ceas poate doar să ghicească.</string>
+    <string name="home_deficit_burned">Ars azi</string>
+    <string name="home_deficit_burned_text">Folosește ce a numărat %1$s până acum, deci se schimbă toată ziua. Ceasurile pot greși mult.</string>
+    <string name="home_deficit_needs">Necesită %1$s. Conectează-l în Setări → Sănătate și date.</string>
+    <string name="home_deficit_hidden">Ascuns</string>
+    <string name="home_deficit_hidden_text">Fără menținere sau deficit pe Acasă.</string>
+    <string name="home_deficit_footer">Poți schimba asta oricând în Setări → Obiective și nutriție.</string>
+</resources>

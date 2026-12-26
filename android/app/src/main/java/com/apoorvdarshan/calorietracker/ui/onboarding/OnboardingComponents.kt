@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.ui.components.AppPrimaryButton
+import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 
 /** Sizes every onboarding page shares. */
@@ -335,9 +336,9 @@ internal fun OnboardingLabeledCard(label: String, content: @Composable ColumnSco
 
 /** Makes something one of several choices, with the app's light tick when it changes. */
 @Composable
-private fun Modifier.choice(selected: Boolean, onClick: () -> Unit): Modifier {
+private fun Modifier.choice(selected: Boolean, enabled: Boolean = true, onClick: () -> Unit): Modifier {
     val haptics = LocalHapticFeedback.current
-    return selectable(selected = selected, role = Role.RadioButton) {
+    return selectable(selected = selected, enabled = enabled, role = Role.RadioButton) {
         if (!selected) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
         onClick()
     }
@@ -364,9 +365,14 @@ internal fun OnboardingChoiceCard(
     /** A second line that only the selected card shows. */
     selectedDetail: String? = null,
     /** Less height, for a long list. */
-    compact: Boolean = false
+    compact: Boolean = false,
+    /** A word in the accent color after the title. */
+    badge: String? = null,
+    /** Without it the card can't be picked; its text stays readable, to say why. */
+    enabled: Boolean = true
 ) {
-    OnboardingCard(selected = selected, padding = 0.dp, interaction = Modifier.choice(selected, onClick)) {
+    val strength = if (enabled) 1f else 0.45f
+    OnboardingCard(selected = selected, padding = 0.dp, interaction = Modifier.choice(selected, enabled, onClick)) {
         Row(
             Modifier.padding(horizontal = OnboardingLayout.CardPadding, vertical = if (compact) 11.dp else OnboardingLayout.CardPadding),
             verticalAlignment = Alignment.CenterVertically
@@ -375,11 +381,24 @@ internal fun OnboardingChoiceCard(
                 icon,
                 contentDescription = null,
                 tint = if (selected) AppColors.Calorie else secondaryColor(),
-                modifier = Modifier.size(26.dp)
+                modifier = Modifier.size(26.dp).alpha(strength)
             )
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(title, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        title,
+                        fontSize = 17.sp,
+                        lineHeight = 22.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.alpha(strength)
+                    )
+                    if (badge != null) OnboardingBadge(badge)
+                }
                 if (detail != null) {
                     Text(detail, fontSize = 13.sp, lineHeight = 18.sp, color = secondaryColor())
                 }
@@ -388,9 +407,24 @@ internal fun OnboardingChoiceCard(
                 }
             }
             Spacer(Modifier.width(12.dp))
-            OnboardingCheckmark(selected)
+            OnboardingCheckmark(selected, Modifier.alpha(strength))
         }
     }
+}
+
+@Composable
+private fun OnboardingBadge(text: String) {
+    Text(
+        text,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = AppColors.OnCalorie,
+        modifier = Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(AppColors.Calorie)
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+    )
 }
 
 /** One of two or three choices side by side, icon above the name. */
@@ -409,7 +443,7 @@ internal fun OnboardingTile(
         modifier = modifier.fillMaxHeight(),
         selected = selected,
         padding = 10.dp,
-        interaction = Modifier.choice(selected, onClick)
+        interaction = Modifier.choice(selected, onClick = onClick)
     ) {
         Column(
             Modifier.fillMaxWidth().weight(1f).heightIn(min = minHeight),

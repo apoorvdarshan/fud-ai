@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Дефицит на главной</string>
+    <string name="home_deficit_question">Как показывать дефицит на главной?</string>
+    <string name="home_deficit_subtitle">Насколько меньше вы едите, чем сжигаете. Если съедите больше, появится профицит.</string>
+    <string name="home_deficit_estimated">Расчётный</string>
+    <string name="home_deficit_recommended">Рекомендуется</string>
+    <string name="home_deficit_estimated_text">Сначала берётся из профиля, затем уточняется по вашим записям. То, что вы едите и как меняется ваш вес, показывает, сколько вы сжигаете на самом деле. Часы могут только предполагать.</string>
+    <string name="home_deficit_burned">Сожжено сегодня</string>
+    <string name="home_deficit_burned_text">Использует то, что %1$s насчитал к этому моменту, поэтому меняется весь день. Часы могут сильно ошибаться.</string>
+    <string name="home_deficit_needs">Нужен %1$s. Подключите его в разделе «Настройки → Здоровье и данные».</string>
+    <string name="home_deficit_hidden">Скрыт</string>
+    <string name="home_deficit_hidden_text">На главной не будет ни поддержания, ни дефицита.</string>
+    <string name="home_deficit_footer">Это можно изменить в любой момент в разделе «Настройки → Цели и питание».</string>
+</resources>

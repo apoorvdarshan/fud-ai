@@ -19,6 +19,7 @@ import com.apoorvdarshan.calorietracker.models.LabelScanBarcodeHandoff
 import com.apoorvdarshan.calorietracker.models.RecipeServings
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.AddMenuConfig
+import com.apoorvdarshan.calorietracker.models.HomeDeficitSource
 import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
@@ -159,6 +160,7 @@ data class HomeUiState(
     /** Where weight is heading today; null until the forecast can tell. */
     val weightForecast: WeightPrediction.Forecast? = null,
     val healthEnergy: Pair<LocalDate, HealthDailyEnergy>? = null,
+    val homeDeficitSource: HomeDeficitSource = HomeDeficitSource.Default,
     val addMenuConfig: AddMenuConfig = AddMenuConfig.Default
 ) {
     val caloriesToday: Int get() = todayEntries.sumOf { it.calories }
@@ -303,6 +305,10 @@ class HomeViewModel(
             .onEach { raw ->
                 _ui.value = _ui.value.copy(homeTopNutrients = HomeTopNutrient.fromStorage(raw))
             }
+            .launchIn(viewModelScope)
+
+        container.prefs.homeDeficitSource
+            .onEach { source -> _ui.value = _ui.value.copy(homeDeficitSource = source) }
             .launchIn(viewModelScope)
 
         container.prefs.addMenuConfig

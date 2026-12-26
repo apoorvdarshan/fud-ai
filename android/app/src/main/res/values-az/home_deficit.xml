@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Ana Səhifədə kəsir</string>
+    <string name="home_deficit_question">Ana Səhifə kəsirini necə göstərsin?</string>
+    <string name="home_deficit_subtitle">Yandırdığından nə qədər az yediyin. Daha çox yesən, artıqlıq göstərir.</string>
+    <string name="home_deficit_estimated">Təxmini</string>
+    <string name="home_deficit_recommended">Tövsiyə olunur</string>
+    <string name="home_deficit_estimated_text">Profilindən başlayır, sonra qeydlərindən öyrənir. Nə yediyin və çəkinin necə dəyişdiyi həqiqətən nə qədər yandırdığını göstərir. Saat isə yalnız təxmin edə bilər.</string>
+    <string name="home_deficit_burned">Bu gün yandırılan</string>
+    <string name="home_deficit_burned_text">%1$s indiyədək nə sayıbsa, ondan istifadə edir, ona görə gün boyu dəyişir. Saatlar çox yanıla bilər.</string>
+    <string name="home_deficit_needs">%1$s lazımdır. Parametrlər → Sağlamlıq və Məlumat bölməsində qoş.</string>
+    <string name="home_deficit_hidden">Gizli</string>
+    <string name="home_deficit_hidden_text">Ana Səhifədə saxlama kalorisi və kəsir göstərilmir.</string>
+    <string name="home_deficit_footer">Bunu istənilən vaxt Parametrlər → Hədəflər və Qidalanma bölməsində dəyişə bilərsən.</string>
+</resources>

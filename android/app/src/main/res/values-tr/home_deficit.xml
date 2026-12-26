@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">Ana Sayfada açık</string>
+    <string name="home_deficit_question">Ana Sayfa kalori açığını nasıl göstersin?</string>
+    <string name="home_deficit_subtitle">Yaktığından ne kadar az yediğin. Daha çok yersen fazla olarak gösterilir.</string>
+    <string name="home_deficit_estimated">Tahmini</string>
+    <string name="home_deficit_recommended">Önerilen</string>
+    <string name="home_deficit_estimated_text">Profilinden başlar, sonra kayıtlarından öğrenir. Ne yediğin ve kilonun nasıl değiştiği, gerçekte ne kadar yaktığını gösterir. Saat yalnızca tahmin edebilir.</string>
+    <string name="home_deficit_burned">Bugün yakılan</string>
+    <string name="home_deficit_burned_text">%1$s şu ana kadar ne saydıysa onu kullanır, bu yüzden gün boyu değişir. Saatler çok yanılabilir.</string>
+    <string name="home_deficit_needs">%1$s gerekir. Ayarlar → Sağlık ve Veriler bölümünden bağla.</string>
+    <string name="home_deficit_hidden">Gizli</string>
+    <string name="home_deficit_hidden_text">Ana Sayfada koruma ve açık gösterilmez.</string>
+    <string name="home_deficit_footer">Bunu istediğin zaman Ayarlar → Hedefler ve Beslenme bölümünden değiştirebilirsin.</string>
+</resources>

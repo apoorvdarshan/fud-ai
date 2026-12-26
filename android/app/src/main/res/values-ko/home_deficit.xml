@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_deficit_title">홈의 칼로리 적자</string>
+    <string name="home_deficit_question">홈에 적자를 어떻게 표시할까요?</string>
+    <string name="home_deficit_subtitle">소모한 것보다 얼마나 적게 먹었는지예요. 더 많이 먹으면 잉여로 표시돼요.</string>
+    <string name="home_deficit_estimated">추정</string>
+    <string name="home_deficit_recommended">추천</string>
+    <string name="home_deficit_estimated_text">프로필에서 시작해 내 기록으로 배워가요. 먹은 음식과 체중 변화가 실제 소모량을 보여줘요. 워치는 짐작만 할 수 있어요.</string>
+    <string name="home_deficit_burned">오늘 소모</string>
+    <string name="home_deficit_burned_text">%1$s에서 지금까지 센 값을 써서 하루 종일 바뀌어요. 워치는 크게 틀릴 수 있어요.</string>
+    <string name="home_deficit_needs">%1$s가 필요해요. 설정 → 건강 및 데이터에서 연결하세요.</string>
+    <string name="home_deficit_hidden">숨김</string>
+    <string name="home_deficit_hidden_text">홈에 유지 칼로리와 적자를 표시하지 않아요.</string>
+    <string name="home_deficit_footer">설정 → 목표 및 영양에서 언제든 바꿀 수 있어요.</string>
+</resources>

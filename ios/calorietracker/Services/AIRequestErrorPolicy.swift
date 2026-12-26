@@ -43,6 +43,7 @@ extension AIErrorKind {
         case GeminiService.AnalysisError.invalidResponse, ChatService.ChatError.invalidResponse: self = .invalidResponse
         case GeminiService.AnalysisError.networkError(let cause), ChatService.ChatError.networkError(let cause): self = .network(cause)
         case GeminiService.AnalysisError.apiError(let raw), ChatService.ChatError.apiError(let raw): self = .classify(status: 0, raw: raw)
+        case GeminiService.AnalysisError.accessRefused, ChatService.ChatError.accessRefused: self = .accessRefused
         case GeminiService.AnalysisError.requestFailed(let kind), ChatService.ChatError.requestFailed(let kind): self = kind
         default: return nil
         }

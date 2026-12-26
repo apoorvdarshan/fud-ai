@@ -424,7 +424,7 @@ struct SpeechSettings {
     }
 
     static func dedicatedAPIKey(for provider: SpeechProvider) -> String? {
-        KeychainHelper.load(key: apiKeyKeychainPrefix + provider.rawValue)
+        KeychainHelper.load(key: apiKeyKeychainPrefix + provider.rawValue).map(AIProviderSettings.cleanKey)
     }
 
     static func apiKey(for provider: SpeechProvider) -> String? {
@@ -439,7 +439,7 @@ struct SpeechSettings {
     @discardableResult
     static func setAPIKey(_ key: String?, for provider: SpeechProvider) -> Bool {
         let keychainKey = apiKeyKeychainPrefix + provider.rawValue
-        if let key, !key.isEmpty {
+        if let key = key.map(AIProviderSettings.cleanKey), !key.isEmpty {
             return KeychainHelper.save(key: keychainKey, value: key)
         } else {
             return KeychainHelper.delete(key: keychainKey)

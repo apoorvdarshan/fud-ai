@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_error_access_refused">Yapay zekâ sağlayıcısı erişimi reddetti. Anahtarınız bu modeli, planı veya bölgeyi kapsamıyor olabilir. Sağlayıcıdaki hesabınızı kontrol edin veya Ayarlar → Yapay zekâ modelleri bölümünden başka bir model seçin.</string>
+    <string name="ai_error_access_refused_reason">Yapay zekâ sağlayıcısı erişimi reddetti: “%1$s”. Sağlayıcıdaki hesabınızı kontrol edin veya Ayarlar → Yapay zekâ modelleri bölümünden başka bir model seçin.</string>
+</resources>

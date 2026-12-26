@@ -596,6 +596,13 @@ struct AIProviderSettings {
         }
     }
 
+    /// A pasted key without the spaces, line breaks and invisible characters that came along with it.
+    nonisolated static func cleanKey(_ key: String) -> String {
+        String(String.UnicodeScalarView(key.unicodeScalars.filter {
+            !$0.properties.isWhitespace && ![.control, .format].contains($0.properties.generalCategory)
+        }))
+    }
+
     static func apiKey(for provider: AIProvider) -> String? {
         AISignIn.shared.key(for: provider)
     }
@@ -706,6 +713,7 @@ struct AIProviderSettings {
             setCustomBaseURL(nil, for: provider)
             UserDefaults.standard.removeObject(forKey: fallbackBaseURLKey + provider.rawValue)
         }
+        setCustomHeaders([])
         AIModelGroup.allCases.forEach { UserDefaults.standard.removeObject(forKey: $0.backupsKey) }
         UserDefaults.standard.removeObject(forKey: providerKey)
         UserDefaults.standard.removeObject(forKey: modelKey)

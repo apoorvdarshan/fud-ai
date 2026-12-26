@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Fərdi başlıqlar</string>
+    <string name="custom_headers_name">Ad</string>
+    <string name="custom_headers_value">Dəyər</string>
+    <string name="custom_headers_add">Başlıq əlavə et</string>
+    <string name="custom_headers_help">Başlıqlar serverinizə göndərilən hər süni intellekt sorğusuna əlavə olunan məlumatdır. Onları yalnız server tələb edirsə əlavə edin. Fərdi təminatçının bütün modelləri onları birgə istifadə edir və onlar API açarınız kimi saxlanılır.</string>
+    <string name="custom_headers_session">Dəyərin içinə {{session_id}} yazsanız, yerinə ID göndərilir. O, bir Məşqçi söhbəti və ya bir qida analizi boyunca eyni qalır.</string>
+    <string name="custom_headers_problem_name">Adda yalnız latın hərfləri, rəqəmlər və defis istifadə edin.</string>
+    <string name="custom_headers_problem_not_allowed">Bu başlığı tətbiq özü təyin edir, ona görə dəyişmək olmur.</string>
+    <string name="custom_headers_problem_repeated">Bu başlıq artıq siyahıdadır.</string>
+    <string name="custom_headers_problem_value">Yalnız sadə latın hərfləri, rəqəmlər və simvollardan ibarət dəyər daxil edin.</string>
+    <string name="custom_headers_problem_too_long">Bu başlıq çox uzundur.</string>
+</resources>

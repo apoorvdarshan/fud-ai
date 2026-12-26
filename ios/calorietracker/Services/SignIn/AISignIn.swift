@@ -42,12 +42,14 @@ final class AISignIn {
     /// expired: `requestKey` gives the one to send.
     func key(for provider: AIProvider) -> String? {
         _ = revision
-        return (provider == .huggingface ? huggingFaceSession?.accessToken : nil) ?? storage.load(Self.name(provider))
+        return (provider == .huggingface ? huggingFaceSession?.accessToken : nil)
+            ?? storage.load(Self.name(provider)).map(AIProviderSettings.cleanKey)
     }
 
     /// Saves a pasted key, or removes it with nil. Either way it takes the place of a sign-in,
     /// unless a screen only saves the key it was given again.
-    func setKey(_ key: String?, for provider: AIProvider) -> Bool {
+    func setKey(_ pasted: String?, for provider: AIProvider) -> Bool {
+        let key = pasted.map(AIProviderSettings.cleanKey)
         if let key, !key.isEmpty, key == self.key(for: provider) { return true }
         let name = Self.name(provider)
         let saved = if let key, !key.isEmpty { storage.save(name, key) } else { storage.delete(name) }

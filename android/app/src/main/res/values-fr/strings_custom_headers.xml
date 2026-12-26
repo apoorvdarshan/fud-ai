@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">En-têtes personnalisés</string>
+    <string name="custom_headers_name">Nom</string>
+    <string name="custom_headers_value">Valeur</string>
+    <string name="custom_headers_add">Ajouter un en-tête</string>
+    <string name="custom_headers_help">Les en-têtes sont des informations supplémentaires envoyées avec chaque requête d’IA à votre propre serveur. Ajoutez-en seulement si le serveur en demande. Tous les modèles du fournisseur personnalisé les partagent, et ils sont conservés comme votre clé API.</string>
+    <string name="custom_headers_session">Écrivez {{session_id}} dans une valeur pour y envoyer un identifiant. Il reste le même pendant une discussion avec le Coach ou une analyse de repas.</string>
+    <string name="custom_headers_problem_name">Utilisez uniquement des lettres sans accent, des chiffres et des tirets dans le nom.</string>
+    <string name="custom_headers_problem_not_allowed">L’app définit elle-même cet en-tête, il ne peut pas être modifié.</string>
+    <string name="custom_headers_problem_repeated">Cet en-tête est déjà dans la liste.</string>
+    <string name="custom_headers_problem_value">Saisissez une valeur composée uniquement de lettres sans accent, de chiffres et de symboles courants.</string>
+    <string name="custom_headers_problem_too_long">Cet en-tête est trop long.</string>
+</resources>

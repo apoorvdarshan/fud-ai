@@ -6,7 +6,6 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
 import okhttp3.Headers
 import okhttp3.Response
-import org.json.JSONObject
 import java.io.IOException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -28,7 +27,7 @@ object RetryPolicy {
     val interactiveDelays = longArrayOf(1_500)
 
     suspend fun execute(delays: LongArray = defaultDelays, callFactory: () -> Call): String {
-        var lastKind = AiErrorKind.GENERIC
+        var lastError: AiError = AiError.Failure(AiErrorKind.GENERIC)
         for (attempt in 0..delays.size) {
             // The body is read on OkHttp's thread: the coach calls this from the main dispatcher.
             val response = try {
@@ -42,8 +41,10 @@ object RetryPolicy {
 
             if (response.isSuccessful) return bodyStr
 
-            val raw = parseErrorMessage(bodyStr)?.takeIf { it.isNotEmpty() } ?: "HTTP $code"
-            lastKind = AiErrorKind.fromResponse(code, raw + "\n" + bodyStr)
+            val message = ProviderReason.message(bodyStr)
+            val kind = AiErrorKind.fromResponse(code, listOfNotNull(message, bodyStr).joinToString("\n"), message)
+            lastError = if (kind == AiErrorKind.ACCESS_REFUSED) AiError.Refused(ProviderReason.shown(message, response.sent))
+            else AiError.Failure(kind)
 
             // While a backup is left the wait is shorter; see AiBackupPlan.
             val wait = AiBackupPlan.retryWait(code, attempt, AiBackupPlan.moreLeft(), delays)
@@ -51,21 +52,9 @@ object RetryPolicy {
                 delay(wait)
                 continue
             }
-            throw AiError.Failure(lastKind)
+            throw lastError
         }
-        throw AiError.Failure(lastKind)
-    }
-
-    private fun parseErrorMessage(body: String): String? {
-        if (body.isBlank()) return null
-        return runCatching {
-            val json = JSONObject(body)
-            when (val errorNode = json.opt("error")) {
-                is JSONObject -> errorNode.optString("message").takeIf { it.isNotEmpty() }
-                is String -> errorNode.takeIf { it.isNotEmpty() }
-                else -> null
-            }
-        }.getOrNull()
+        throw lastError
     }
 }
 
@@ -88,8 +77,8 @@ internal suspend fun Call.await(): Response = suspendCancellableCoroutine { cont
     cont.invokeOnCancellation { cancel() }
 }
 
-/** A response whose body [awaitBody] has already read to the end and closed. */
-internal class BufferedResponse(val code: Int, val headers: Headers, val body: String) {
+/** A response whose body [awaitBody] has already read to the end and closed. [sent] are the request's headers. */
+internal class BufferedResponse(val code: Int, val headers: Headers, val body: String, val sent: Headers) {
     val isSuccessful: Boolean get() = code in 200..299
 
     fun header(name: String): String? = headers[name]
@@ -131,7 +120,7 @@ internal suspend fun Call.awaitBody(): BufferedResponse = suspendCancellableCoro
                     } catch (e: IOException) {
                         throw BodyReadException(it.code, it.headers, e)
                     }
-                    BufferedResponse(it.code, it.headers, body)
+                    BufferedResponse(it.code, it.headers, body, (it.networkResponse?.request ?: it.request).headers)
                 }
             }
             if (cont.isActive) cont.resumeWith(result)

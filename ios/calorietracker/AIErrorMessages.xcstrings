@@ -1501,6 +1501,245 @@
         }
       }
     },
+    "ai.error.access_refused": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفض مزود الذكاء الاصطناعي الوصول. قد لا يشمل مفتاحك هذا النموذج أو الخطة أو المنطقة. تحقق من حسابك لدى المزود، أو اختر نموذجًا آخر في الإعدادات ← نماذج الذكاء الاصطناعي."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süni intellekt təminatçısı girişi rədd etdi. Açarınız bu modeli, planı və ya regionu əhatə etməyə bilər. Təminatçıdakı hesabınızı yoxlayın və ya Parametrlər → Süni intellekt modelləri bölməsində başqa model seçin."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poskytovatel AI odmítl přístup. Tvůj klíč nemusí zahrnovat tento model, tarif nebo oblast. Zkontroluj svůj účet u poskytovatele, nebo vyber jiný model v Nastavení → Modely AI."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der KI-Anbieter hat den Zugriff verweigert. Dein Schlüssel gilt vielleicht nicht für dieses Modell, diesen Tarif oder diese Region. Prüfe dein Konto beim Anbieter oder wähle ein anderes Modell unter Einstellungen → KI-Modelle."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI provider refused access. Your key may not include this model, plan or region. Check your account with the provider, or pick another model in Settings → AI Models."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El proveedor de IA denegó el acceso. Puede que tu clave no incluya este modelo, plan o región. Revisa tu cuenta con el proveedor o elige otro modelo en Ajustes → Modelos de IA."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fournisseur d’IA a refusé l’accès. Votre clé n’inclut peut-être pas ce modèle, cette offre ou cette région. Vérifiez votre compte auprès du fournisseur ou choisissez un autre modèle dans Réglages → Modèles d’IA."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI प्रदाता ने एक्सेस देने से मना कर दिया। हो सकता है कि आपकी कुंजी में यह मॉडल, प्लान या क्षेत्र शामिल न हो। प्रदाता के पास अपना खाता जाँचें, या सेटिंग्स → AI मॉडल में दूसरा मॉडल चुनें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il fornitore IA ha negato l’accesso. La tua chiave potrebbe non includere questo modello, piano o area geografica. Controlla il tuo account presso il fornitore o scegli un altro modello in Impostazioni → Modelli IA."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIプロバイダにアクセスを拒否されました。お使いのキーでは、このモデル、プラン、または地域を利用できない可能性があります。プロバイダのアカウントを確認するか、設定 → AIモデルで別のモデルを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 제공자가 접근을 거부했습니다. 사용 중인 키에 이 모델, 요금제 또는 지역이 포함되지 않을 수 있습니다. 제공자 계정을 확인하거나 설정 → AI 모델에서 다른 모델을 선택하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De AI-provider heeft de toegang geweigerd. Je sleutel geldt misschien niet voor dit model, abonnement of deze regio. Controleer je account bij de provider of kies een ander model in Instellingen → AI-modellen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostawca AI odmówił dostępu. Twój klucz może nie obejmować tego modelu, planu lub regionu. Sprawdź swoje konto u dostawcy albo wybierz inny model w Ustawienia → Modele AI."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O provedor de IA recusou o acesso. Sua chave pode não incluir este modelo, plano ou região. Verifique sua conta no provedor ou escolha outro modelo em Ajustes → Modelos de IA."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Furnizorul AI a refuzat accesul. Este posibil ca cheia ta să nu includă acest model, plan sau regiune. Verifică-ți contul la furnizor sau alege alt model în Setări → Modele AI."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Провайдер ИИ отказал в доступе. Возможно, ваш ключ не подходит для этой модели, тарифа или региона. Проверьте аккаунт у провайдера или выберите другую модель в «Настройки → Модели ИИ»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ sağlayıcısı erişimi reddetti. Anahtarınız bu modeli, planı veya bölgeyi kapsamıyor olabilir. Sağlayıcıdaki hesabınızı kontrol edin veya Ayarlar → Yapay zekâ modelleri bölümünden başka bir model seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Провайдер ШІ відмовив у доступі. Можливо, ваш ключ не охоплює цю модель, тариф або регіон. Перевірте обліковий запис у провайдера або виберіть іншу модель у Налаштування → Моделі ШІ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 提供商拒绝了访问。你的密钥可能不包含此模型、套餐或地区。请检查你在提供商处的账户，或在“设置 → AI 模型”中选择其他模型。"
+          }
+        }
+      }
+    },
+    "ai.error.access_refused_reason": {
+      "comment": "%@ is the reason in the words of the AI provider",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفض مزود الذكاء الاصطناعي الوصول: “%@”. تحقق من حسابك لدى المزود، أو اختر نموذجًا آخر في الإعدادات ← نماذج الذكاء الاصطناعي."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süni intellekt təminatçısı girişi rədd etdi: “%@”. Təminatçıdakı hesabınızı yoxlayın və ya Parametrlər → Süni intellekt modelləri bölməsində başqa model seçin."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poskytovatel AI odmítl přístup: „%@“. Zkontroluj svůj účet u poskytovatele, nebo vyber jiný model v Nastavení → Modely AI."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der KI-Anbieter hat den Zugriff verweigert: „%@“. Prüfe dein Konto beim Anbieter oder wähle ein anderes Modell unter Einstellungen → KI-Modelle."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI provider refused access: “%@”. Check your account with the provider, or pick another model in Settings → AI Models."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El proveedor de IA denegó el acceso: “%@”. Revisa tu cuenta con el proveedor o elige otro modelo en Ajustes → Modelos de IA."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fournisseur d’IA a refusé l’accès : « %@ ». Vérifiez votre compte auprès du fournisseur ou choisissez un autre modèle dans Réglages → Modèles d’IA."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI प्रदाता ने एक्सेस देने से मना कर दिया: “%@”। प्रदाता के पास अपना खाता जाँचें, या सेटिंग्स → AI मॉडल में दूसरा मॉडल चुनें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il fornitore IA ha negato l’accesso: “%@”. Controlla il tuo account presso il fornitore o scegli un altro modello in Impostazioni → Modelli IA."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIプロバイダにアクセスを拒否されました：「%@」。プロバイダのアカウントを確認するか、設定 → AIモデルで別のモデルを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 제공자가 접근을 거부했습니다: “%@”. 제공자 계정을 확인하거나 설정 → AI 모델에서 다른 모델을 선택하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De AI-provider heeft de toegang geweigerd: “%@”. Controleer je account bij de provider of kies een ander model in Instellingen → AI-modellen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostawca AI odmówił dostępu: „%@”. Sprawdź swoje konto u dostawcy albo wybierz inny model w Ustawienia → Modele AI."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O provedor de IA recusou o acesso: “%@”. Verifique sua conta no provedor ou escolha outro modelo em Ajustes → Modelos de IA."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Furnizorul AI a refuzat accesul: „%@”. Verifică-ți contul la furnizor sau alege alt model în Setări → Modele AI."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Провайдер ИИ отказал в доступе: «%@». Проверьте аккаунт у провайдера или выберите другую модель в «Настройки → Модели ИИ»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ sağlayıcısı erişimi reddetti: “%@”. Sağlayıcıdaki hesabınızı kontrol edin veya Ayarlar → Yapay zekâ modelleri bölümünden başka bir model seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Провайдер ШІ відмовив у доступі: «%@». Перевірте обліковий запис у провайдера або виберіть іншу модель у Налаштування → Моделі ШІ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 提供商拒绝了访问：“%@”。请检查你在提供商处的账户，或在“设置 → AI 模型”中选择其他模型。"
+          }
+        }
+      }
+    },
     "ai.error.key_rejected": {
       "extractionState": "manual",
       "localizations": {

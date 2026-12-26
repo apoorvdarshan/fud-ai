@@ -54,6 +54,9 @@ class ChatRepository(private val prefs: PreferencesStore) {
     suspend fun contextMessages(limit: Int = 20): List<ChatMessage> =
         prefs.chatHistory.first().takeLast(limit)
 
+    /** Stays the same until the chat is cleared, because every chat starts with a message of its own. */
+    suspend fun sessionId(): String? = prefs.chatHistory.first().firstOrNull()?.id?.toString()
+
     /**
      * The user tapped Add. [apply] runs only while the proposal is still pending, and the card is
      * marked added only after it returns true; a second tap never writes twice.

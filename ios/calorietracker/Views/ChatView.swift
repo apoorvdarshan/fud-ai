@@ -606,6 +606,7 @@ struct ChatView: View {
         isSending = true
         let historyForCall = chatStore.contextMessages().dropLast()  // exclude the user msg we just appended
 
+        let sessionID = chatStore.messages.first?.id.uuidString.lowercased()
         let resetRevision = chatStore.resetRevision
         let proposals = CoachExerciseProposalCollector()
 
@@ -631,7 +632,9 @@ struct ChatView: View {
                     exerciseLibrary: strengthWorkoutStore.exerciseLibrary.exercises,
                     // No cards that add exercises to a diary they have hidden.
                     proposals: userProfile.trainsOutsideApp ? nil : proposals,
-                    appData: appData
+                    appData: appData,
+                    // Stays the same until the chat is cleared, because every chat starts with a message of its own.
+                    sessionID: sessionID
                 )
                 guard resetRevision == chatStore.resetRevision else { return }
                 chatStore.append(ChatMessage(

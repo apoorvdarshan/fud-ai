@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Header personalizzati</string>
+    <string name="custom_headers_name">Nome</string>
+    <string name="custom_headers_value">Valore</string>
+    <string name="custom_headers_add">Aggiungi header</string>
+    <string name="custom_headers_help">Gli header sono informazioni aggiuntive inviate con ogni richiesta IA al tuo server. Aggiungili solo se il server li richiede. Tutti i modelli del fornitore personalizzato li condividono e vengono salvati come la tua chiave API.</string>
+    <string name="custom_headers_session">Scrivi {{session_id}} in un valore per inviare lì un ID. Resta lo stesso per una chat con il Coach o per un’analisi del cibo.</string>
+    <string name="custom_headers_problem_name">Usa solo lettere senza accenti, numeri e trattini nel nome.</string>
+    <string name="custom_headers_problem_not_allowed">Questo header è impostato dall’app e non si può modificare.</string>
+    <string name="custom_headers_problem_repeated">Questo header è già nell’elenco.</string>
+    <string name="custom_headers_problem_value">Inserisci un valore solo con lettere senza accenti, numeri e simboli comuni.</string>
+    <string name="custom_headers_problem_too_long">Questo header è troppo lungo.</string>
+</resources>

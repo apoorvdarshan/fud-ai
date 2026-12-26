@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Пользовательские заголовки</string>
+    <string name="custom_headers_name">Имя</string>
+    <string name="custom_headers_value">Значение</string>
+    <string name="custom_headers_add">Добавить заголовок</string>
+    <string name="custom_headers_help">Заголовки — это дополнительные данные, которые отправляются с каждым запросом ИИ на ваш сервер. Добавляйте их, только если сервер их требует. Они общие для всех моделей пользовательского провайдера и хранятся так же, как ключ API.</string>
+    <string name="custom_headers_session">Напишите {{session_id}} в значении, чтобы на этом месте отправлялся идентификатор. Он не меняется в пределах одного чата с тренером или одного анализа еды.</string>
+    <string name="custom_headers_problem_name">Используйте в имени только латинские буквы, цифры и дефисы.</string>
+    <string name="custom_headers_problem_not_allowed">Этот заголовок задаёт само приложение, изменить его нельзя.</string>
+    <string name="custom_headers_problem_repeated">Этот заголовок уже есть в списке.</string>
+    <string name="custom_headers_problem_value">Введите значение только из латинских букв, цифр и обычных символов.</string>
+    <string name="custom_headers_problem_too_long">Этот заголовок слишком длинный.</string>
+</resources>

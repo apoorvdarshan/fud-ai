@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Власні заголовки</string>
+    <string name="custom_headers_name">Назва</string>
+    <string name="custom_headers_value">Значення</string>
+    <string name="custom_headers_add">Додати заголовок</string>
+    <string name="custom_headers_help">Заголовки — це додаткові дані, які надсилаються з кожним запитом ШІ на ваш сервер. Додавайте їх, лише якщо сервер їх вимагає. Вони спільні для всіх моделей власного провайдера та зберігаються так само, як ключ API.</string>
+    <string name="custom_headers_session">Напишіть {{session_id}} у значенні, щоб на цьому місці надсилався ідентифікатор. Він не змінюється протягом одного чату з тренером або одного аналізу їжі.</string>
+    <string name="custom_headers_problem_name">Використовуйте в назві лише латинські літери, цифри та дефіси.</string>
+    <string name="custom_headers_problem_not_allowed">Цей заголовок задає сам застосунок, тому змінити його не можна.</string>
+    <string name="custom_headers_problem_repeated">Цей заголовок уже є у списку.</string>
+    <string name="custom_headers_problem_value">Введіть значення лише з латинських літер, цифр і звичайних символів.</string>
+    <string name="custom_headers_problem_too_long">Цей заголовок задовгий.</string>
+</resources>

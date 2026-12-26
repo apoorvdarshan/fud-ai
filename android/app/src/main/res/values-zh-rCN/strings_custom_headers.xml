@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">自定义请求头</string>
+    <string name="custom_headers_name">名称</string>
+    <string name="custom_headers_value">值</string>
+    <string name="custom_headers_add">添加请求头</string>
+    <string name="custom_headers_help">请求头是随每个 AI 请求一起发送到你自己服务器的附加信息。仅在服务器要求时添加。自定义提供商的所有模型共用这些请求头，它们的保存方式与 API 密钥相同。</string>
+    <string name="custom_headers_session">在值中写入 {{session_id}}，发送时会替换为一个 ID。在同一次教练对话或同一次食物分析中，该 ID 保持不变。</string>
+    <string name="custom_headers_problem_name">名称只能使用英文字母、数字和连字符。</string>
+    <string name="custom_headers_problem_not_allowed">此请求头由应用自行设置，无法更改。</string>
+    <string name="custom_headers_problem_repeated">列表中已有此请求头。</string>
+    <string name="custom_headers_problem_value">请输入仅包含英文字母、数字和普通符号的值。</string>
+    <string name="custom_headers_problem_too_long">此请求头过长。</string>
+</resources>

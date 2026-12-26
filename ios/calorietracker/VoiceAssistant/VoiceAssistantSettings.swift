@@ -175,7 +175,7 @@ nonisolated struct VoiceAssistantSettings {
     static var qwenAPIKey: String? { KeychainHelper.load(key: qwenCredentialKey) }
 
     func setQwenAPIKey(_ key: String?) {
-        if let key, !key.isEmpty {
+        if let key = key.map(AIProviderSettings.cleanKey), !key.isEmpty {
             KeychainHelper.save(key: Self.qwenCredentialKey, value: key)
         } else {
             KeychainHelper.delete(key: Self.qwenCredentialKey)

@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.ui.settings
 import com.apoorvdarshan.calorietracker.AppLocalization
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.services.ai.AiError
+import com.apoorvdarshan.calorietracker.services.ai.CustomHeader
 import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
 import com.apoorvdarshan.calorietracker.models.MealShareLinkStyle
 import androidx.lifecycle.ViewModel
@@ -544,6 +545,12 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
 
     fun saveProviderKey(provider: AIProvider, value: String?) {
         container.keyStore.setApiKey(provider, value)
+        showProviderKeys()
+    }
+
+    /** They belong to the custom provider like its key, so a connection test starts over. */
+    fun saveCustomHeaders(headers: List<CustomHeader>) {
+        container.keyStore.setCustomHeaders(headers)
         showProviderKeys()
     }
 

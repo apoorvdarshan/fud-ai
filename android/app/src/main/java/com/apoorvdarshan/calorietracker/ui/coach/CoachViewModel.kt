@@ -164,7 +164,8 @@ class CoachViewModel(private val container: AppContainer) : ViewModel() {
                     exerciseLibrary = exerciseLibrary,
                     // No cards that add exercises to a diary they have hidden.
                     proposals = proposals.takeUnless { profile.trainsOutsideApp },
-                    appData = CoachAppDataSource(container)
+                    appData = CoachAppDataSource(container),
+                    sessionId = container.chatRepository.sessionId()
                 )
                 container.chatRepository.append(
                     ChatMessage(role = ChatMessage.Role.ASSISTANT, content = reply.trim(), proposals = proposals.proposals),

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">Encabezados personalizados</string>
+    <string name="custom_headers_name">Nombre</string>
+    <string name="custom_headers_value">Valor</string>
+    <string name="custom_headers_add">Añadir encabezado</string>
+    <string name="custom_headers_help">Los encabezados son datos adicionales que se envían con cada solicitud de IA a tu propio servidor. Añádelos solo si el servidor los pide. Todos los modelos del proveedor personalizado los comparten y se guardan como tu clave API.</string>
+    <string name="custom_headers_session">Escribe {{session_id}} en un valor para enviar ahí un ID. Es el mismo durante un chat con el Coach o un análisis de comida.</string>
+    <string name="custom_headers_problem_name">Usa solo letras sin acentos, números y guiones en el nombre.</string>
+    <string name="custom_headers_problem_not_allowed">La app define este encabezado, así que no se puede cambiar.</string>
+    <string name="custom_headers_problem_repeated">Este encabezado ya está en la lista.</string>
+    <string name="custom_headers_problem_value">Introduce un valor solo con letras sin acentos, números y símbolos comunes.</string>
+    <string name="custom_headers_problem_too_long">Este encabezado es demasiado largo.</string>
+</resources>

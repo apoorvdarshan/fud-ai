@@ -7,12 +7,17 @@ import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
+import com.apoorvdarshan.calorietracker.services.ai.CustomHeader
 import com.apoorvdarshan.calorietracker.services.signin.HuggingFaceSession
 import com.apoorvdarshan.calorietracker.services.signin.PendingAiSignIn
 import com.apoorvdarshan.calorietracker.services.signin.Pkce
 import com.apoorvdarshan.calorietracker.services.voice.LiveProvider
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+
+/** A pasted key without the spaces, line breaks and invisible characters that came along with it. */
+internal fun cleanKey(key: String): String =
+    key.filterNot { it.isWhitespace() || it.isISOControl() || it.category == CharCategory.FORMAT }
 
 /**
  * Encrypted per-provider API key storage — the Android equivalent of iOS Keychain.
@@ -38,14 +43,15 @@ class KeyStore internal constructor(private val prefs: SharedPreferences) {
      */
     fun apiKey(provider: AIProvider): String? =
         (if (provider == AIProvider.HUGGING_FACE) huggingFaceSession()?.accessToken else null)
-            ?: load(AI_PREFIX + provider.name)
+            ?: load(AI_PREFIX + provider.name)?.let(::cleanKey)
 
     /**
      * Saves a pasted key, or removes it with null. Either way it takes the place of a sign-in,
      * unless a screen only saves the key it was given again.
      */
     @Synchronized
-    fun setApiKey(provider: AIProvider, key: String?) {
+    fun setApiKey(provider: AIProvider, pasted: String?) {
+        val key = pasted?.let(::cleanKey)
         if (!key.isNullOrEmpty() && key == apiKey(provider)) return
         val storageKey = AI_PREFIX + provider.name
         if (key.isNullOrEmpty()) delete(storageKey) else save(storageKey, key)
@@ -116,7 +122,8 @@ class KeyStore internal constructor(private val prefs: SharedPreferences) {
         if (provider == LiveProvider.QWEN) load(QWEN_LIVE_KEY) else provider.aiProvider?.let(::apiKey)
 
     fun setQwenLiveApiKey(key: String?) {
-        if (key.isNullOrBlank()) delete(QWEN_LIVE_KEY) else save(QWEN_LIVE_KEY, key.trim())
+        val cleaned = key?.let(::cleanKey)
+        if (cleaned.isNullOrEmpty()) delete(QWEN_LIVE_KEY) else save(QWEN_LIVE_KEY, cleaned)
     }
 
     // Speech providers
@@ -124,13 +131,21 @@ class KeyStore internal constructor(private val prefs: SharedPreferences) {
         !load(STT_PREFIX + provider.name).isNullOrEmpty()
 
     fun speechApiKey(provider: SpeechProvider): String? {
-        val dedicated = load(STT_PREFIX + provider.name)
+        val dedicated = load(STT_PREFIX + provider.name)?.let(::cleanKey)
         if (!dedicated.isNullOrEmpty()) return dedicated
         return provider.matchingAIProvider?.let(::apiKey)
     }
-    fun setSpeechApiKey(provider: SpeechProvider, key: String?) {
+    fun setSpeechApiKey(provider: SpeechProvider, pasted: String?) {
         val storageKey = STT_PREFIX + provider.name
+        val key = pasted?.let(::cleanKey)
         if (key.isNullOrEmpty()) delete(storageKey) else save(storageKey, key)
+    }
+
+    /** Sent to the custom AI server. They can hold secrets, so they are kept and cleared like its key. */
+    fun customHeaders(): List<CustomHeader> = json(CUSTOM_HEADERS) ?: emptyList()
+
+    fun setCustomHeaders(headers: List<CustomHeader>) {
+        if (headers.isEmpty()) delete(CUSTOM_HEADERS) else save(CUSTOM_HEADERS, Json.encodeToString(headers))
     }
 
     /** The user's own USDA FoodData Central key for barcode lookups (#533); null when blank. */
@@ -177,6 +192,7 @@ class KeyStore internal constructor(private val prefs: SharedPreferences) {
         /** A hash of the key that came from the sign-in, so a key pasted later doesn't count as one. */
         private const val OPENROUTER_SIGN_IN = "ai_sign_in_openrouter"
         private const val PENDING_SIGN_IN = "ai_sign_in_pending"
+        private const val CUSTOM_HEADERS = "custom_ai_headers"
         private const val STT_PREFIX = "speechApiKey_"
         private const val QWEN_LIVE_KEY = "qwen_live_api_key"
         private const val USDA_FDC_API_KEY = "usdaFoodDataCentralApiKey"

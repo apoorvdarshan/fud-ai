@@ -29,6 +29,37 @@ struct AIRequestErrorIntegrationTests {
         }
     }
 
+    @Test func aRefusalShowsTheReasonWithoutTheKey() async {
+        let session = makeSession { request in
+            self.response(request, status: 403, body: #"{"object":"error","message":"This model is not available for my-key in your subscription tier","code":"1910"}"#)
+        }
+        defer { session.invalidateAndCancel() }
+        do {
+            _ = try await send(session, headers: ["Authorization": "Bearer my-key"])
+            Issue.record("Expected request failure")
+        } catch {
+            #expect(AIErrorKind(error) == .accessRefused)
+            let message = GeminiService.analysisErrorMessage(error)
+            #expect(message == AIErrorKind.accessRefusedMessage("This model is not available for ••• in your subscription tier"))
+            #expect(!message.contains("my-key"))
+        }
+    }
+
+    @Test func customHeadersGoOnlyToTheCustomProvider() async throws {
+        var seen: [URLRequest] = []
+        let session = makeSession { request in
+            seen.append(request)
+            return self.response(request, status: seen.count == 1 ? 503 : 200, body: "{}")
+        }
+        defer { session.invalidateAndCancel() }
+        _ = try await send(session, provider: .customOpenAI)
+        _ = try await send(session)
+        let sent = seen.map { $0.value(forHTTPHeaderField: "X-Session") }
+        #expect(sent.count == 3 && sent[0]?.isEmpty == false)
+        #expect(sent[0] == sent[1], "a retry belongs to the same task")
+        #expect(sent[2] == nil)
+    }
+
     @Test func transientFailureCanRecover() async throws {
         var count = 0
         let session = makeSession { request in
@@ -77,8 +108,11 @@ struct AIRequestErrorIntegrationTests {
         }
     }
 
-    private func send(_ session: URLSession) async throws -> Data {
-        try await GeminiService.makeRequest(url: URL(string: "https://ai.test/analyze")!, headers: [:], body: [:], provider: .gemini, session: session)
+    private func send(_ session: URLSession, headers: [String: String] = [:], provider: AIProvider = .gemini) async throws -> Data {
+        try await GeminiService.makeRequest(
+            url: URL(string: "https://ai.test/analyze")!, headers: headers, body: [:], provider: provider, session: session,
+            customHeaders: [CustomHeader(name: "X-Session", value: "{{session_id}}")]
+        )
     }
 
     private func makeSession(handler: @escaping (URLRequest) throws -> (HTTPURLResponse, Data)) -> URLSession {

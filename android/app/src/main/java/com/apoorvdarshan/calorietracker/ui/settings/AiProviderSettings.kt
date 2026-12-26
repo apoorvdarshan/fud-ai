@@ -322,6 +322,7 @@ private fun PrimaryModel(group: AiModelGroup, ui: SettingsUiState, vm: SettingsV
     })
     val url = server ?: models.server(provider)
     if (provider.usesConfigurableRequestTimeout) ServerRow(url) { if (!saving) server = it }
+    CustomHeadersRow(provider, vm, ui.providerKeyRevision)
     val missing = isMissingKey(provider)
     if (missing) MissingKeyRow(provider, newKey, vm) { if (!saving) newKey = it }
     // After a sign-in the key was the last thing missing, so the model is used right away like any other preset.
@@ -358,7 +359,7 @@ internal sealed class ConnectionStatus(@StringRes val label: Int, val icon: Imag
     data object Ready : ConnectionStatus(R.string.model_ready)
     data object Connected : ConnectionStatus(R.string.model_connected, Icons.Filled.CheckCircle)
 
-    /** [error] has the same words as any other failed AI request, never the provider's reply. */
+    /** [error] has the same words as any other failed AI request, never more of the provider's reply. */
     class Failed(cause: Throwable) : ConnectionStatus(R.string.model_failed, Icons.Filled.Error) {
         val error = cause as? AiError ?: AiError.Failure(AiErrorKind.GENERIC)
     }

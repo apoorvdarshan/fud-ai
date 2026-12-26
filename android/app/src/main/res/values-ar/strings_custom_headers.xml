@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_headers_title">ترويسات مخصصة</string>
+    <string name="custom_headers_name">الاسم</string>
+    <string name="custom_headers_value">القيمة</string>
+    <string name="custom_headers_add">إضافة ترويسة</string>
+    <string name="custom_headers_help">الترويسات معلومات إضافية تُرسل مع كل طلب ذكاء اصطناعي إلى خادمك. أضفها فقط إذا كان الخادم يطلبها. تشترك فيها كل نماذج المزود المخصص، وتُحفظ مثل مفتاح API.</string>
+    <string name="custom_headers_session">اكتب {{session_id}} داخل قيمة لإرسال معرّف مكانها. يبقى المعرّف نفسه خلال محادثة واحدة مع المدرب أو تحليل طعام واحد.</string>
+    <string name="custom_headers_problem_name">استخدم في الاسم الأحرف الإنجليزية والأرقام والشرطات فقط.</string>
+    <string name="custom_headers_problem_not_allowed">يضبط التطبيق هذه الترويسة بنفسه، لذا لا يمكن تغييرها.</string>
+    <string name="custom_headers_problem_repeated">هذه الترويسة موجودة في القائمة بالفعل.</string>
+    <string name="custom_headers_problem_value">أدخل قيمة تحتوي على أحرف إنجليزية وأرقام ورموز عادية فقط.</string>
+    <string name="custom_headers_problem_too_long">هذه الترويسة طويلة جدًا.</string>
+</resources>

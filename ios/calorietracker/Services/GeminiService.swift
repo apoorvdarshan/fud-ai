@@ -211,6 +211,8 @@ struct GeminiService {
         case invalidResponse
         case apiError(String)
         case requestFailed(AIErrorKind)
+        /// With the provider's own words from `ProviderReason.shown`.
+        case accessRefused(String?)
 
         var errorDescription: String? {
             switch self {
@@ -228,6 +230,8 @@ struct GeminiService {
                 return AIErrorKind.classify(status: 0, raw: message).message
             case .requestFailed(let kind):
                 return kind.message
+            case .accessRefused(let reason):
+                return AIErrorKind.accessRefusedMessage(reason)
             }
         }
     }
@@ -731,7 +735,7 @@ struct GeminiService {
         }
         let durationStore = AnalysisDurationStore()
         do {
-            return try await AIBackupPlan.run(models, stops: { error in
+            return try await AISession.run { try await AIBackupPlan.run(models, stops: { error in
                 // A photo that can't be read stays unreadable for the next model.
                 if case AnalysisError.imageConversionFailed = error { return true }
                 return false
@@ -752,7 +756,7 @@ struct GeminiService {
                     stage: .responding, attempt: attempt, provider: config.provider, model: config.model
                 ))
                 return answer
-            }
+            } }
         } catch let failed as AIBackupPlan.AllFailed {
             throw AIRequestErrorPolicy.errorToSurface(failed.errors, providers: models.map(\.provider))
         }
@@ -868,7 +872,7 @@ struct GeminiService {
         _ work: () async throws -> T
     ) async throws -> T {
         if skip || !AIModeSettings.isHosted {
-            return try await work()
+            return try await AISession.run(work)
         }
         return try await AIGate.runWithHostedQuota(action, work)
     }
@@ -955,10 +959,12 @@ struct GeminiService {
             }
             images = [try encodedJPEGData(for: sample)]
         }
-        let result = try await dispatch(
-            provider: config.provider, model: config.model, baseURL: config.baseURL, apiKey: config.apiKey,
-            prompt: "Reply with OK.", imageDataList: images, jsonResponse: false, includeInstructions: false
-        )
+        let result = try await AISession.run {
+            try await dispatch(
+                provider: config.provider, model: config.model, baseURL: config.baseURL, apiKey: config.apiKey,
+                prompt: "Reply with OK.", imageDataList: images, jsonResponse: false, includeInstructions: false
+            )
+        }
         guard !result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AnalysisError.invalidResponse }
     }
 
@@ -1324,6 +1330,7 @@ struct GeminiService {
         body: [String: Any],
         provider: AIProvider,
         session: URLSession = .shared,
+        customHeaders: [CustomHeader]? = nil,
         retryDelaysNs: [UInt64] = GeminiService.defaultRetryDelaysNs
     ) async throws -> Data {
         var request = URLRequest(url: url)
@@ -1334,6 +1341,9 @@ struct GeminiService {
         for (key, value) in headers {
             request.setValue(value, forHTTPHeaderField: key)
         }
+        let extra = provider == .customOpenAI ? customHeaders ?? AIProviderSettings.customHeaders : []
+        CustomHeaders.add(extra, to: &request)
+        let redirects = CustomHeaderRedirects(extra)
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         // Retry transient overload responses (503/429/529) with exponential backoff (default 1s, 2s, 4s).
@@ -1345,7 +1355,7 @@ struct GeminiService {
         for attempt in 0...retryDelaysNs.count {
             let (data, response): (Data, URLResponse)
             do {
-                (data, response) = try await session.data(for: request)
+                (data, response) = try await session.data(for: request, delegate: redirects)
             } catch is CancellationError {
                 throw CancellationError()
             } catch let error as URLError where error.code == .cancelled {
@@ -1360,13 +1370,12 @@ struct GeminiService {
                 return data
             }
 
-            // Parse the API's error message once so we can surface the friendliest version.
-            // Fall back to a status-code-only message when parsing finds nothing OR when the
-            // parsed value is empty (some providers return `{"error": {"message": ""}}`,
-            // which used to slip through as a literal blank "API error: " alert).
-            let parsed = parseErrorMessage(from: data) ?? ""
-            let parsedMessage = parsed.isEmpty ? "HTTP \(httpResponse.statusCode)" : parsed
-            lastError = .requestFailed(AIErrorKind.classify(status: httpResponse.statusCode, raw: parsedMessage + "\n" + (String(data: data, encoding: .utf8) ?? "")))
+            let message = ProviderReason.message(from: data)
+            let raw = [message, String(data: data, encoding: .utf8)].compactMap { $0 }.joined(separator: "\n")
+            let kind = AIErrorKind.classify(status: httpResponse.statusCode, raw: raw, message: message)
+            lastError = kind == .accessRefused
+                ? .accessRefused(ProviderReason.shown(message, sent: request.allHTTPHeaderFields ?? [:]))
+                : .requestFailed(kind)
 
             if let wait = AIBackupPlan.retryWait(status: httpResponse.statusCode, attempt: attempt, waits: retryDelaysNs) {
                 try await Task.sleep(nanoseconds: wait)
@@ -1375,17 +1384,6 @@ struct GeminiService {
             throw lastError
         }
         throw lastError
-    }
-
-    private static func parseErrorMessage(from data: Data) -> String? {
-        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
-        if let error = json["error"] as? [String: Any], let message = error["message"] as? String {
-            return message
-        }
-        if let message = json["error"] as? String {
-            return message
-        }
-        return nil
     }
 
     // MARK: - Parsing (unchanged)

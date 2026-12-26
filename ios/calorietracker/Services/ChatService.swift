@@ -79,29 +79,6 @@ struct ChatService {
         /// The same for every message of one chat; see `AISession`.
         sessionID: String? = nil
     ) async throws -> String {
-        if AIModeSettings.isHosted {
-            return try await hostedCoachMessage(
-                history: history,
-                newUserMessage: newUserMessage,
-                imageData: imageData,
-                profile: profile,
-                weights: weights,
-                bodyFats: bodyFats,
-                measurements: measurements,
-                foods: foods,
-                fastingSessions: fastingSessions,
-                heightMetric: heightMetric,
-                weightMetric: weightMetric,
-                workoutSessions: workoutSessions,
-                workoutPlans: workoutPlans,
-                workoutPreferences: workoutPreferences,
-                workoutAccessEnabled: workoutAccessEnabled,
-                exerciseLibrary: exerciseLibrary,
-                proposals: proposals,
-                appData: appData
-            )
-        }
-
         func makeSystemPrompt(proposalCards: Bool) -> String {
             buildSystemPrompt(
                 profile: profile,
@@ -181,9 +158,6 @@ struct ChatService {
                     maxOutputTokens: AIProviderSettings.maxResponseTokens
                 )
             case .gemini:
-                if AIModeSettings.isHosted {
-                    return try await callHostedGemini(systemPrompt: systemPrompt, history: history, newUserMessage: newUserMessage, imageData: imageData, tools: tools)
-                }
                 return try await callGemini(baseURL: baseURL, model: model, apiKey: apiKey, systemPrompt: systemPrompt, history: history, newUserMessage: newUserMessage, imageData: imageData, tools: tools)
             case .anthropic:
                 return try await callAnthropic(baseURL: baseURL, model: model, apiKey: apiKey, systemPrompt: systemPrompt, history: history, newUserMessage: newUserMessage, imageData: imageData, tools: tools)
@@ -194,7 +168,19 @@ struct ChatService {
             }
         }
 
-        let models = AIProviderSettings.requestModels(photos: imageData == nil ? 0 : 1)
+        let photos = imageData == nil ? 0 : 1
+        if AIModeSettings.isHosted {
+            return try await HostedBackup.answer(photos: photos) {
+                proposals?.reset()
+                return try await AIGate.runWithHostedQuota(.coachMessage) {
+                    try await callHostedGemini(systemPrompt: systemPrompt, history: history, newUserMessage: newUserMessage, imageData: imageData, tools: tools)
+                }
+            } onDevice: { config in
+                try await request(provider: config.provider, model: config.model, baseURL: config.baseURL, apiKey: nil)
+            }
+        }
+
+        let models = AIProviderSettings.requestModels(photos: photos)
         do {
             return try await AISession.run(id: sessionID) {
                 try await AIBackupPlan.run(models) { _, config in
@@ -803,109 +789,6 @@ struct ChatService {
             throw ChatError.invalidResponse
         }
         throw ChatError.apiError(String(localized: "Coach exceeded the tool-call round limit. Try rephrasing your question."))
-    }
-
-    @MainActor
-    private static func hostedCoachMessage(
-        history: [ChatMessage],
-        newUserMessage: String,
-        imageData: Data?,
-        profile: UserProfile,
-        weights: [WeightEntry],
-        bodyFats: [BodyFatEntry],
-        measurements: [BodyMeasurement],
-        foods: [FoodEntry],
-        fastingSessions: [FastingSession],
-        heightMetric: Bool,
-        weightMetric: Bool,
-        workoutSessions: [StrengthWorkoutSession],
-        workoutPlans: [StrengthWorkoutDayPlan],
-        workoutPreferences: StrengthWorkoutPreferences?,
-        workoutAccessEnabled: Bool,
-        exerciseLibrary: [ExerciseLibraryItem],
-        proposals: CoachExerciseProposalCollector?,
-        appData: CoachAppDataSource?
-    ) async throws -> String {
-        try await AIGate.runWithHostedQuota(.coachMessage) {
-            try await hostedCoachReply(
-                history: history,
-                newUserMessage: newUserMessage,
-                imageData: imageData,
-                profile: profile,
-                weights: weights,
-                bodyFats: bodyFats,
-                measurements: measurements,
-                foods: foods,
-                fastingSessions: fastingSessions,
-                heightMetric: heightMetric,
-                weightMetric: weightMetric,
-                workoutSessions: workoutSessions,
-                workoutPlans: workoutPlans,
-                workoutPreferences: workoutPreferences,
-                workoutAccessEnabled: workoutAccessEnabled,
-                exerciseLibrary: exerciseLibrary,
-                proposals: proposals,
-                appData: appData
-            )
-        }
-    }
-
-    private static func hostedCoachReply(
-        history: [ChatMessage],
-        newUserMessage: String,
-        imageData: Data?,
-        profile: UserProfile,
-        weights: [WeightEntry],
-        bodyFats: [BodyFatEntry],
-        measurements: [BodyMeasurement],
-        foods: [FoodEntry],
-        fastingSessions: [FastingSession],
-        heightMetric: Bool,
-        weightMetric: Bool,
-        workoutSessions: [StrengthWorkoutSession],
-        workoutPlans: [StrengthWorkoutDayPlan],
-        workoutPreferences: StrengthWorkoutPreferences?,
-        workoutAccessEnabled: Bool,
-        exerciseLibrary: [ExerciseLibraryItem],
-        proposals: CoachExerciseProposalCollector?,
-        appData: CoachAppDataSource?
-    ) async throws -> String {
-        proposals?.reset()
-        let systemPrompt = buildSystemPrompt(
-            profile: profile,
-            weights: weights,
-            bodyFats: bodyFats,
-            measurements: measurements,
-            foods: foods,
-            fastingSessions: fastingSessions,
-            heightMetric: heightMetric,
-            weightMetric: weightMetric,
-            workoutSessions: workoutSessions,
-            workoutPlans: workoutPlans,
-            workoutAccessEnabled: workoutAccessEnabled,
-            canProposeWorkoutChanges: proposals != nil
-        )
-        let tools = CoachTools(
-            weights: weights,
-            bodyFats: bodyFats,
-            foods: foods,
-            fastingSessions: fastingSessions,
-            workoutSessions: workoutSessions,
-            workoutPlans: workoutPlans,
-            workoutPreferences: workoutPreferences,
-            workoutPlanWeightUnit: weightMetric ? .kg : .lbs,
-            workoutAccessEnabled: workoutAccessEnabled,
-            exerciseLibrary: exerciseLibrary,
-            proposals: proposals,
-            appData: appData
-        )
-        return try await callHostedGemini(
-            systemPrompt: systemPrompt,
-            history: history,
-            newUserMessage: newUserMessage,
-            imageData: imageData,
-            tools: tools
-        )
     }
 
     private static func callHostedGemini(

@@ -1,0 +1,684 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Answered by %@ because Fud AI’s service couldn’t be reached." : {
+      "comment" : "Small note under a Coach reply. The placeholder is a model on the phone, such as Apple Intelligence.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاءت الإجابة من %@ لتعذّر الوصول إلى خدمة Fud AI."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI xidmətinə qoşulmaq mümkün olmadığı üçün cavabı %@ verdi."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověděl model %@, protože služba Fud AI nebyla dostupná."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beantwortet von %@, weil der Dienst von Fud AI nicht erreichbar war."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuesta de %@ porque no se pudo conectar con el servicio de Fud AI."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse de %@, car le service de Fud AI était injoignable."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI की सेवा से संपर्क नहीं हो सका, इसलिए जवाब %@ ने दिया।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risposta di %@ perché il servizio di Fud AI non era raggiungibile."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AIのサービスに接続できなかったため、%@が回答しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI 서비스에 연결할 수 없어 %@의 답변을 사용했습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beantwoord door %@ omdat de dienst van Fud AI niet bereikbaar was."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedział model %@, ponieważ usługa Fud AI była niedostępna."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resposta de %@, porque não foi possível acessar o serviço do Fud AI."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Răspuns de la %@, deoarece serviciul Fud AI nu a putut fi contactat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответила модель %@, потому что сервис Fud AI был недоступен."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI hizmetine ulaşılamadığı için yanıtı %@ verdi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповіла модель %@, бо сервіс Fud AI був недоступний."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于无法连接 Fud AI 的服务，本次由 %@ 回答。"
+          }
+        }
+      }
+    },
+    "Answered by %@ because Fud AI’s service couldn’t be reached. Check the numbers." : {
+      "comment" : "Small note under a food’s calories. The placeholder is a model on the phone, such as Apple Intelligence.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاءت الإجابة من %@ لتعذّر الوصول إلى خدمة Fud AI. تحقّق من الأرقام."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI xidmətinə qoşulmaq mümkün olmadığı üçün cavabı %@ verdi. Rəqəmləri yoxlayın."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověděl model %@, protože služba Fud AI nebyla dostupná. Zkontroluj čísla."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beantwortet von %@, weil der Dienst von Fud AI nicht erreichbar war. Prüfe die Werte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuesta de %@ porque no se pudo conectar con el servicio de Fud AI. Revisa los números."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse de %@, car le service de Fud AI était injoignable. Vérifiez les chiffres."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI की सेवा से संपर्क नहीं हो सका, इसलिए जवाब %@ ने दिया। आँकड़े जाँच लें।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risposta di %@ perché il servizio di Fud AI non era raggiungibile. Controlla i numeri."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AIのサービスに接続できなかったため、%@が回答しました。数値を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI 서비스에 연결할 수 없어 %@의 답변을 사용했습니다. 수치를 확인하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beantwoord door %@ omdat de dienst van Fud AI niet bereikbaar was. Controleer de cijfers."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedział model %@, ponieważ usługa Fud AI była niedostępna. Sprawdź liczby."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resposta de %@, porque não foi possível acessar o serviço do Fud AI. Confira os números."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Răspuns de la %@, deoarece serviciul Fud AI nu a putut fi contactat. Verifică cifrele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответила модель %@, потому что сервис Fud AI был недоступен. Проверьте цифры."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI hizmetine ulaşılamadığı için yanıtı %@ verdi. Sayıları kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповіла модель %@, бо сервіс Fud AI був недоступний. Перевірте цифри."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于无法连接 Fud AI 的服务，本次由 %@ 回答。请核对数值。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence" : {
+      "comment" : "Apple’s name for it, used inside a sentence.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 智能"
+          }
+        }
+      }
+    },
+    "Apple Intelligence reads food photos on iOS 27 or later." : {
+      "comment" : "Under the Backup setting for hosted AI, on older iOS versions.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ Apple Intelligence صور الطعام على iOS 27 أو أحدث."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence yemək fotolarını iOS 27 və ya daha yeni versiyada oxuyur."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence čte fotky jídla v systému iOS 27 nebo novějším."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence liest Essensfotos ab iOS 27."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence lee fotos de comida en iOS 27 o posterior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence lit les photos de repas sous iOS 27 ou version ultérieure."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence खाने की फ़ोटो iOS 27 या बाद के वर्शन पर पढ़ता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence legge le foto del cibo su iOS 27 o versioni successive."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligenceで食事の写真を読み取るには、iOS 27以降が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence는 iOS 27 이상에서 음식 사진을 읽습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence leest voedselfoto’s op iOS 27 of nieuwer."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence odczytuje zdjęcia posiłków w systemie iOS 27 lub nowszym."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Apple Intelligence lê fotos de comida no iOS 27 ou posterior."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence citește fotografiile cu mâncare pe iOS 27 sau o versiune mai nouă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence распознаёт фото еды на iOS 27 и новее."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence yemek fotoğraflarını iOS 27 veya sonraki sürümlerde okur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence розпізнає фото їжі на iOS 27 і новіших версіях."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 智能需要 iOS 27 或更高版本才能识别食物照片。"
+          }
+        }
+      }
+    },
+    "If Fud AI’s service can’t be reached, this model on your iPhone answers instead. It can be less accurate, and its answers use no scans or credits." : {
+      "comment" : "Under the Backup setting for hosted AI.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا تعذّر الوصول إلى خدمة Fud AI، يجيب هذا النموذج على iPhone بدلًا منها. قد يكون أقل دقة، ولا تستهلك إجاباته أي عمليات مسح أو أرصدة."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI xidmətinə qoşulmaq mümkün olmasa, əvəzinə iPhone-unuzdakı bu model cavab verir. O, daha az dəqiq ola bilər və cavabları skan və ya kredit sərf etmir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když služba Fud AI není dostupná, odpoví místo ní tento model v tvém iPhonu. Může být méně přesný a jeho odpovědi nespotřebují žádné skeny ani kredity."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn der Dienst von Fud AI nicht erreichbar ist, antwortet stattdessen dieses Modell auf deinem iPhone. Es kann ungenauer sein, und seine Antworten verbrauchen keine Scans oder Credits."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si no se puede conectar con el servicio de Fud AI, responde en su lugar este modelo de tu iPhone. Puede ser menos preciso y sus respuestas no gastan escaneos ni créditos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le service de Fud AI est injoignable, ce modèle répond à sa place sur votre iPhone. Il peut être moins précis, et ses réponses n’utilisent ni scans ni crédits."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर Fud AI की सेवा से संपर्क न हो सके, तो आपके iPhone पर मौजूद यह मॉडल जवाब देता है। यह कम सटीक हो सकता है, और इसके जवाबों में कोई स्कैन या क्रेडिट खर्च नहीं होता।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se il servizio di Fud AI non è raggiungibile, risponde al suo posto questo modello sul tuo iPhone. Può essere meno preciso e le sue risposte non consumano scansioni né crediti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AIのサービスに接続できないときは、代わりにiPhone上のこのモデルが回答します。精度が下がることがありますが、スキャンやクレジットは消費しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI 서비스에 연결할 수 없으면 iPhone에 있는 이 모델이 대신 답변합니다. 정확도가 낮을 수 있으며, 스캔이나 크레딧은 사용되지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als de dienst van Fud AI niet bereikbaar is, antwoordt dit model op je iPhone. Het kan minder nauwkeurig zijn en de antwoorden kosten geen scans of credits."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy usługa Fud AI jest niedostępna, zamiast niej odpowiada ten model na Twoim iPhonie. Może być mniej dokładny, a jego odpowiedzi nie zużywają skanów ani kredytów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se não for possível acessar o serviço do Fud AI, este modelo no seu iPhone responde no lugar dele. Ele pode ser menos preciso, e as respostas não gastam scans nem créditos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dacă serviciul Fud AI nu poate fi contactat, răspunde în locul lui acest model de pe iPhone-ul tău. Poate fi mai puțin precis, iar răspunsurile lui nu consumă scanări sau credite."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если сервис Fud AI недоступен, вместо него отвечает эта модель на вашем iPhone. Она может быть менее точной, а её ответы не расходуют сканирования и кредиты."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI hizmetine ulaşılamazsa yerine iPhone’unuzdaki bu model yanıt verir. Daha az doğru olabilir ve yanıtları tarama veya kredi harcamaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо сервіс Fud AI недоступний, замість нього відповідає ця модель на вашому iPhone. Вона може бути менш точною, а її відповіді не витрачають сканування чи кредити."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法连接 Fud AI 的服务时，由 iPhone 上的这个模型代为回答。它可能不够准确，但不会消耗扫描次数或点数。"
+          }
+        }
+      }
+    },
+    "If our service can’t be reached, Apple Intelligence can answer on your iPhone instead. You can change this in Settings → AI Access." : {
+      "comment" : "Onboarding, in the list of what happens with the person’s data.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا تعذّر الوصول إلى خدمتنا، يمكن أن يجيب Apple Intelligence على iPhone بدلًا منها. يمكنك تغيير ذلك من الإعدادات ← الوصول إلى الذكاء الاصطناعي."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xidmətimizə qoşulmaq mümkün olmasa, əvəzinə iPhone-unuzda Apple Intelligence cavab verə bilər. Bunu Parametrlər → AI Girişi bölməsində dəyişə bilərsiniz."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když naše služba není dostupná, může místo ní odpovědět Apple Intelligence v tvém iPhonu. Změnit to můžeš v Nastavení → Přístup k AI."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn unser Dienst nicht erreichbar ist, kann stattdessen Apple Intelligence auf deinem iPhone antworten. Du kannst das unter Einstellungen → KI-Zugang ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si no se puede conectar con nuestro servicio, Apple Intelligence puede responder en tu iPhone. Puedes cambiarlo en Ajustes → Acceso a IA."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si notre service est injoignable, Apple Intelligence peut répondre à sa place sur votre iPhone. Vous pouvez modifier cela dans Réglages → Accès à l’IA."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर हमारी सेवा से संपर्क न हो सके, तो आपके iPhone पर Apple Intelligence जवाब दे सकता है। आप इसे सेटिंग्स → AI एक्सेस में बदल सकते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se il nostro servizio non è raggiungibile, può rispondere Apple Intelligence sul tuo iPhone. Puoi cambiarlo in Impostazioni → Accesso IA."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービスに接続できないときは、代わりにiPhone上のApple Intelligenceが回答できます。設定 → AIアクセスで変更できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서비스에 연결할 수 없으면 iPhone의 Apple Intelligence가 대신 답변할 수 있습니다. 설정 → AI 액세스에서 변경할 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als onze dienst niet bereikbaar is, kan Apple Intelligence op je iPhone antwoorden. Je kunt dit wijzigen in Instellingen → AI-toegang."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy nasza usługa jest niedostępna, może odpowiedzieć Apple Intelligence na Twoim iPhonie. Możesz to zmienić w Ustawienia → Dostęp do AI."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se não for possível acessar nosso serviço, o Apple Intelligence pode responder no seu iPhone. Você pode mudar isso em Ajustes → Acesso à IA."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dacă serviciul nostru nu poate fi contactat, poate răspunde Apple Intelligence pe iPhone-ul tău. Poți schimba asta din Setări → Acces AI."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если наш сервис недоступен, вместо него может ответить Apple Intelligence на вашем iPhone. Это можно изменить в разделе «Настройки» → «Доступ к ИИ»."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hizmetimize ulaşılamazsa yerine iPhone’unuzdaki Apple Intelligence yanıt verebilir. Bunu Ayarlar → Yapay Zekâ Erişimi bölümünden değiştirebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо наш сервіс недоступний, замість нього може відповісти Apple Intelligence на вашому iPhone. Це можна змінити в розділі «Налаштування» → «Доступ до ШІ»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法连接我们的服务时，可由 iPhone 上的 Apple 智能代为回答。你可以在“设置 → AI 接入”中更改。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

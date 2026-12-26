@@ -53,7 +53,8 @@ private struct SettingsIndex {
         add(.trackingNotifications, ["Water Tracking", "Daily Water Goal", "Water Unit", "Quick Add Amounts"], "hydration ml oz", .water)
         add(.trackingNotifications, ["Fasting Tracking", "Default Fasting Goal"], "intermittent fast", .fasting)
         add(.trackingNotifications, ["Notifications", "Meal Reminders", "Breakfast", "Lunch", "Dinner", "Water Reminder", "Smart Notifications", "Daily Summary", "Streak Reminder", "Log Weight", "Log Body Fat", "Goal Reached", "App Updates"], "alerts fasting repeat schedule reminder", .notifications)
-        add(.aiAccess, ["AI Mode", "Hosted Plan", "Subscribe or Upgrade", "Buy Credits", "Restore Purchases"], "BYOK subscription plus pro billing free scans usage")
+        add(.aiAccess, ["AI Mode", "Hosted Plan", "Backup", "Subscribe or Upgrade", "Buy Credits", "Restore Purchases"],
+            "BYOK subscription plus pro billing free scans usage fallback offline outage Apple Intelligence Gemma")
         add(.aiProviders, ["Photos & Images", "Primary", "Backup", "Add Backup", "Model", "Server URL", "Test Connection"],
             "vision fallback custom " + AIProvider.visionProviders.flatMap { [$0.displayName] + $0.models }.joined(separator: " "))
         add(.aiProviders, ["Text & Chat", "Same as Photos & Images", "Primary", "Backup", "Add Backup", "Model", "Server URL", "Test Connection"],

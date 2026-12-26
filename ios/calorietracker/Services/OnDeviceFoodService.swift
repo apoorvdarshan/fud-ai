@@ -19,7 +19,7 @@ enum OnDeviceAIError: LocalizedError {
 }
 
 /// General text generation through Apple's on-device Foundation Models framework.
-/// This is used only when the user explicitly selects Apple Intelligence as Text AI.
+/// Used when Apple Intelligence is the chosen model or a backup, including the one of hosted AI.
 @available(iOS 26.0, *)
 struct OnDeviceAIService {
     static var isAvailable: Bool {
@@ -27,6 +27,11 @@ struct OnDeviceAIService {
             return true
         }
         return false
+    }
+
+    /// Whether this iPhone can have Apple Intelligence, also while it is turned off or downloading.
+    static var isSupported: Bool {
+        SystemLanguageModel.default.availability != .unavailable(.deviceNotEligible)
     }
 
     static var availabilityDescription: String {
@@ -102,7 +107,7 @@ struct OnDeviceAIService {
 }
 
 /// On-device food analysis using Apple Intelligence (iOS 26+, iPhone 15 Pro / iPhone 16+).
-/// Runs only when Apple Intelligence is explicitly selected as the Text AI provider.
+/// Runs when Apple Intelligence is the chosen model or a backup, including the one of hosted AI.
 @available(iOS 26.0, *)
 struct OnDeviceFoodService {
 

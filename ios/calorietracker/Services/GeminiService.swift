@@ -49,6 +49,8 @@ struct GeminiService {
         /// For a single food: the USDA description its values came from (#762).
         /// Ingredients carry their own; see `MealIngredient.referenceFood`.
         var referenceFood: String? = nil
+        /// The model on this iPhone that answered because hosted AI couldn't be reached.
+        var answeredBy: AIProvider? = nil
 
         /// When the model also returned a breakdown, the header macros are the sum of that list.
         func withIngredientMacroTotals() -> FoodAnalysis {
@@ -418,9 +420,12 @@ struct GeminiService {
                 progress?(AnalysisProgressUpdate(stage: .validating))
                 return repaired
             }
-            let analysis = try await callAI(prompt: withFoodAnalysisAddenda(prompt), images: [image], progress: progress) {
-                try parseFoodAnalysis(from: $0)
-            }
+            let analysis = try await callAI(
+                prompt: withFoodAnalysisAddenda(prompt), images: [image], progress: progress,
+                appleIntelligence: {
+                    try await analyzePhotosWithAppleIntelligence(images: [image], description: description)
+                }
+            ) { try parseFoodAnalysis(from: $0) }
             let repaired = await addingFallbackServingUnits(
                 to: analysis,
                 image: image,
@@ -484,7 +489,16 @@ struct GeminiService {
                 return result
             }
             let analysis = try await callAI(
-                prompt: withFoodAnalysisAddenda(prompt), images: images, labelText: labelText, progress: progress
+                prompt: withFoodAnalysisAddenda(prompt), images: images, labelText: labelText, progress: progress,
+                appleIntelligence: {
+                    try await analyzePhotosWithAppleIntelligence(
+                        images: images,
+                        description: description,
+                        progressiveMeal: progressiveMeal,
+                        labelText: labelText,
+                        portionScaleSection: portionScaleSection
+                    )
+                }
             ) { try parseFoodAnalysis(from: $0) }
             var result = await addingFallbackServingUnits(
                 to: analysis,
@@ -536,7 +550,10 @@ struct GeminiService {
         guard !images.isEmpty else { throw AnalysisError.imageConversionFailed }
         let prompt = AIPrompts.text("lab_report.allergens")
         return try await runWithHostedQuota(.allergensLab) {
-            return try await callAI(prompt: prompt, images: images) { try parseAllergensFromLabReport(from: $0) }
+            // A small model could miss an allergy, and nothing here would tell the person who answered.
+            return try await callAI(prompt: prompt, images: images, usesHostedBackup: false) {
+                try parseAllergensFromLabReport(from: $0)
+            }
         }
     }
 
@@ -656,7 +673,8 @@ struct GeminiService {
             evidenceSection
         )
 
-        return try await callAI(prompt: prompt, images: []) {
+        // The app's own formula takes over when this fails.
+        return try await callAI(prompt: prompt, images: [], usesHostedBackup: false) {
             try parseGoalCalculation(from: $0, profile: profile, combined: true, learned: learned, measuredTdee: measuredTdee)
         }
         }
@@ -767,7 +785,20 @@ struct GeminiService {
         description: String,
         progress: AnalysisProgressReporter? = nil
     ) async throws -> FoodAnalysis {
-        if AIModeSettings.isHosted {
+        func ask(_ config: AIProviderSettings.RequestConfig) async throws -> FoodAnalysis {
+            try await dispatchFoodAnalysis(
+                provider: config.provider,
+                model: config.model,
+                baseURL: config.baseURL,
+                apiKey: config.apiKey,
+                prompt: prompt,
+                description: description
+            )
+        }
+        guard AIModeSettings.isHosted else {
+            return try await askModels(photos: 0, progress: progress, ask: ask)
+        }
+        return try await askHosted(photos: 0, progress: progress, hosted: {
             progress?(AnalysisProgressUpdate(stage: .requesting))
             let text = try await HostedAIService.generate(
                 prompt: prompt,
@@ -777,16 +808,21 @@ struct GeminiService {
             )
             progress?(AnalysisProgressUpdate(stage: .responding))
             return try parseFoodAnalysis(from: text)
-        }
-        return try await askModels(photos: 0, progress: progress) { config in
-            try await dispatchFoodAnalysis(
-                provider: config.provider,
-                model: config.model,
-                baseURL: config.baseURL,
-                apiKey: config.apiKey,
-                prompt: prompt,
-                description: description
-            )
+        }, onDevice: ask)
+    }
+
+    /// Asks hosted AI, or its backup on this iPhone when it can't be reached (`HostedBackup`).
+    private static func askHosted<Answer>(
+        photos: Int,
+        progress: AnalysisProgressReporter?,
+        hosted: () async throws -> Answer,
+        onDevice: (AIProviderSettings.RequestConfig) async throws -> Answer
+    ) async throws -> Answer {
+        try await HostedBackup.answer(photos: photos, hosted: hosted) { config in
+            progress?(AnalysisProgressUpdate(stage: .fallback, attempt: 2, provider: config.provider, model: config.model))
+            let answer = try await onDevice(config)
+            progress?(AnalysisProgressUpdate(stage: .responding, attempt: 2, provider: config.provider, model: config.model))
+            return answer
         }
     }
 
@@ -815,27 +851,44 @@ struct GeminiService {
             model: primary.model,
             estimateSeconds: estimate
         ))
+        do {
+            return try await analyzePhotosWithAppleIntelligence(
+                images: images,
+                description: description,
+                progressiveMeal: progressiveMeal,
+                labelText: labelText,
+                portionScaleSection: portionScaleSection
+            )
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            // Let callAI retry / use the backups.
+            return nil
+        }
+    }
+
+    /// Uses the food schema of `OnDeviceFoodService`, which is more reliable than asking for JSON in the prompt.
+    private static func analyzePhotosWithAppleIntelligence(
+        images: [UIImage],
+        description: String?,
+        progressiveMeal: Bool = false,
+        labelText: OnDeviceLabelText? = nil,
+        portionScaleSection: String? = nil
+    ) async throws -> FoodAnalysis {
         #if canImport(FoundationModels)
         if #available(iOS 27.0, *) {
-            do {
-                var analysis = try await OnDeviceFoodService.analyzeImages(
-                    images: images,
-                    description: description,
-                    progressiveMeal: progressiveMeal,
-                    labelText: try await labelText?.section(),
-                    portionScaleSection: portionScaleSection
-                )
-                analysis.progressiveMeal = progressiveMeal
-                return analysis
-            } catch is CancellationError {
-                throw CancellationError()
-            } catch {
-                // Let callAI retry / use the backups.
-                return nil
-            }
+            var analysis = try await OnDeviceFoodService.analyzeImages(
+                images: images,
+                description: description,
+                progressiveMeal: progressiveMeal,
+                labelText: try await labelText?.section(),
+                portionScaleSection: portionScaleSection
+            )
+            analysis.progressiveMeal = progressiveMeal
+            return analysis
         }
         #endif
-        return nil
+        throw AnalysisError.requestFailed(.textOnly)
     }
 
     private static func dispatchFoodAnalysis(
@@ -871,15 +924,20 @@ struct GeminiService {
         skip: Bool = false,
         _ work: () async throws -> T
     ) async throws -> T {
-        if skip || !AIModeSettings.isHosted {
-            return try await AISession.run(work)
+        try await HostedBackup.track {
+            if skip || !AIModeSettings.isHosted {
+                return try await AISession.run(work)
+            }
+            return try await AIGate.runWithHostedQuota(action, work)
         }
-        return try await AIGate.runWithHostedQuota(action, work)
     }
 
     /// - Parameter labelText: adds the nutrition label text to `prompt` only
     ///   for a provider that runs on this iPhone, whether it is the selected
     ///   provider or a backup, so cloud requests keep the original prompt (#486).
+    /// - Parameter usesHostedBackup: false for what must not come from the backup of hosted AI.
+    /// - Parameter appleIntelligence: how Apple Intelligence answers as that backup, when it has a
+    ///   better way than `prompt`.
     /// - Parameter read: turns an answer into the result, or throws when it can't be used.
     ///   Every model's answer gets this same check.
     private static func callAI<Answer>(
@@ -888,29 +946,11 @@ struct GeminiService {
         jsonResponse: Bool = true,
         labelText: OnDeviceLabelText? = nil,
         progress: AnalysisProgressReporter? = nil,
+        usesHostedBackup: Bool = true,
+        appleIntelligence: (() async throws -> Answer)? = nil,
         read: (String) throws -> Answer
     ) async throws -> Answer {
-        if AIModeSettings.isHosted {
-            // The Worker rejects more photos than the plan allows (3 on the free scans, 10
-            // with a plan). Fail before encoding or sending anything (no hosted action is
-            // spent) instead of analyzing only some (#801).
-            let limit = HostedAIConstants.maxImagesForCurrentPlan
-            guard images.count <= limit else {
-                throw HostedAIServiceError.tooManyImages(limit: limit)
-            }
-            let imageDataList = try images.map { try encodedJPEGData(for: $0) }
-            progress?(AnalysisProgressUpdate(stage: .requesting))
-            let text = try await HostedAIService.generate(
-                prompt: prompt,
-                imageDataList: imageDataList,
-                systemInstruction: AIProviderSettings.currentUserContext,
-                maxImages: limit
-            )
-            progress?(AnalysisProgressUpdate(stage: .responding))
-            return try read(text)
-        }
-        let imageDataList = try images.map { try encodedJPEGData(for: $0) }
-        return try await askModels(photos: images.count, progress: progress) { config in
+        func ask(_ config: AIProviderSettings.RequestConfig, _ imageDataList: [Data]) async throws -> Answer {
             try read(try await dispatch(
                 provider: config.provider,
                 model: config.model,
@@ -921,6 +961,34 @@ struct GeminiService {
                 jsonResponse: jsonResponse
             ))
         }
+        if AIModeSettings.isHosted {
+            // The Worker rejects more photos than the plan allows (3 on the free scans, 10
+            // with a plan). Fail before encoding or sending anything (no hosted action is
+            // spent) instead of analyzing only some (#801).
+            let limit = HostedAIConstants.maxImagesForCurrentPlan
+            guard images.count <= limit else {
+                throw HostedAIServiceError.tooManyImages(limit: limit)
+            }
+            let imageDataList = try images.map { try encodedJPEGData(for: $0) }
+            func askService() async throws -> Answer {
+                progress?(AnalysisProgressUpdate(stage: .requesting))
+                let text = try await HostedAIService.generate(
+                    prompt: prompt,
+                    imageDataList: imageDataList,
+                    systemInstruction: AIProviderSettings.currentUserContext,
+                    maxImages: limit
+                )
+                progress?(AnalysisProgressUpdate(stage: .responding))
+                return try read(text)
+            }
+            guard usesHostedBackup else { return try await askService() }
+            return try await askHosted(photos: images.count, progress: progress, hosted: askService) { config in
+                if config.provider == .appleIntelligence, let appleIntelligence { return try await appleIntelligence() }
+                return try await ask(config, imageDataList)
+            }
+        }
+        let imageDataList = try images.map { try encodedJPEGData(for: $0) }
+        return try await askModels(photos: images.count, progress: progress) { try await ask($0, imageDataList) }
     }
 
     static func encodedJPEGData(for image: UIImage, maxDimension: CGFloat = 1_600) throws -> Data {
@@ -1813,6 +1881,9 @@ struct GeminiService {
     ) async -> FoodAnalysis {
         var updated = analysis
         updated.requiresServingUnitFallback = false
+        // Hosted AI can't be reached then, so it isn't asked for the units either.
+        updated.answeredBy = HostedBackup.request?.answeredBy
+        guard updated.answeredBy == nil else { return updated }
         guard ServingUnitRepairPolicy.shouldRepair(analysis) else { return updated }
         // The repair is a second request, and one scan never costs two free scans.
         guard !(await AIGate.hostedNeedsPlan) else { return updated }
@@ -1839,6 +1910,7 @@ struct GeminiService {
     ) async -> NutritionLabelAnalysis {
         var updated = analysis
         updated.requiresServingUnitFallback = false
+        guard HostedBackup.request?.answeredBy == nil else { return updated }
         guard ServingUnitRepairPolicy.shouldRepair(analysis) else { return updated }
         // The repair is a second request, and one scan never costs two free scans.
         guard !(await AIGate.hostedNeedsPlan) else { return updated }
@@ -1872,7 +1944,8 @@ struct GeminiService {
             "context": contextLine ?? "",
         ])
 
-        return try await callAI(prompt: prompt, images: image.map { [$0] } ?? [], progress: progress) {
+        // The food itself came from hosted AI, so a backup must not finish it unmentioned.
+        return try await callAI(prompt: prompt, images: image.map { [$0] } ?? [], progress: progress, usesHostedBackup: false) {
             try parseServingUnitOptions(from: $0, servingSizeGrams: servingSizeGrams)
         }
     }

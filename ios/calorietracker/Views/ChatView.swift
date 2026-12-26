@@ -613,34 +613,38 @@ struct ChatView: View {
         Task {
             defer { isSending = false }
             do {
-                let reply = try await ChatService.sendMessage(
-                    history: Array(historyForCall),
-                    newUserMessage: text,
-                    imageData: imageDataForAI,
-                    profile: userProfile,
-                    weights: weightStore.entries,
-                    bodyFats: bodyFatStore.entries,
-                    measurements: bodyMeasurementStore.entries,
-                    foods: foodStore.loggedEntries,
-                    fastingSessions: fastingStore.sessions,
-                    heightMetric: heightUnitRaw == "cm",
-                    weightMetric: weightUnitRaw == "kg",
-                    workoutSessions: strengthWorkoutStore.completedSessions,
-                    workoutPlans: Array(strengthWorkoutStore.dayPlans.values),
-                    workoutPreferences: strengthWorkoutStore.preferences,
-                    workoutAccessEnabled: true,
-                    exerciseLibrary: strengthWorkoutStore.exerciseLibrary.exercises,
-                    // No cards that add exercises to a diary they have hidden.
-                    proposals: userProfile.trainsOutsideApp ? nil : proposals,
-                    appData: appData,
-                    // Stays the same until the chat is cleared, because every chat starts with a message of its own.
-                    sessionID: sessionID
-                )
+                let request = HostedBackup.Request()
+                let reply = try await HostedBackup.track(request) {
+                    try await ChatService.sendMessage(
+                        history: Array(historyForCall),
+                        newUserMessage: text,
+                        imageData: imageDataForAI,
+                        profile: userProfile,
+                        weights: weightStore.entries,
+                        bodyFats: bodyFatStore.entries,
+                        measurements: bodyMeasurementStore.entries,
+                        foods: foodStore.loggedEntries,
+                        fastingSessions: fastingStore.sessions,
+                        heightMetric: heightUnitRaw == "cm",
+                        weightMetric: weightUnitRaw == "kg",
+                        workoutSessions: strengthWorkoutStore.completedSessions,
+                        workoutPlans: Array(strengthWorkoutStore.dayPlans.values),
+                        workoutPreferences: strengthWorkoutStore.preferences,
+                        workoutAccessEnabled: true,
+                        exerciseLibrary: strengthWorkoutStore.exerciseLibrary.exercises,
+                        // No cards that add exercises to a diary they have hidden.
+                        proposals: userProfile.trainsOutsideApp ? nil : proposals,
+                        appData: appData,
+                        // Stays the same until the chat is cleared, because every chat starts with a message of its own.
+                        sessionID: sessionID
+                    )
+                }
                 guard resetRevision == chatStore.resetRevision else { return }
                 chatStore.append(ChatMessage(
                     role: .assistant,
                     content: reply,
-                    exerciseProposals: proposals.proposals.isEmpty ? nil : proposals.proposals
+                    exerciseProposals: proposals.proposals.isEmpty ? nil : proposals.proposals,
+                    answeredBy: request.answeredBy?.rawValue
                 ))
             } catch {
                 guard resetRevision == chatStore.resetRevision else { return }
@@ -916,6 +920,11 @@ private struct MessageBubble: View {
                 MarkdownMessageText(text: message.content)
                     .textSelection(.enabled)
                     .foregroundStyle(.primary)
+                if let model = message.answeredBy.flatMap(AIProvider.init(rawValue:)) {
+                    Text(HostedBackupText.coachNote(model))
+                        .font(.system(.footnote, design: .rounded))
+                        .foregroundStyle(.secondary)
+                }
             }
         }
             .padding(.horizontal, 16)

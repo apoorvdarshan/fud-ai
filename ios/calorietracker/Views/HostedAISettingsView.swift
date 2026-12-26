@@ -69,6 +69,8 @@ struct HostedAISettingsView: View {
                 }
                 .listRowBackground(AppColors.appCard)
 
+                HostedBackupSection()
+
                 Section {
                     Button("Subscribe or Upgrade") { showPaywall = true }
                         .buttonStyle(AppPrimaryButtonStyle())
@@ -139,6 +141,41 @@ struct HostedAISettingsView: View {
             restoreMessage = String(localized: "Purchases restored.")
         } catch {
             restoreMessage = error.localizedDescription
+        }
+    }
+}
+
+/// Which model on this iPhone answers when hosted AI can't be reached. Hidden where none could.
+private struct HostedBackupSection: View {
+    // Read through `HostedBackup.choice`; this makes the section follow changes.
+    @AppStorage(HostedBackup.settingKey) private var saved: String?
+
+    var body: some View {
+        let offered = HostedBackup.offered
+        if !offered.isEmpty {
+            let selected = HostedBackup.choice().flatMap { offered.contains($0) ? $0 : nil }
+            Section {
+                SettingsMenu(
+                    title: "Backup", systemImage: "iphone",
+                    value: selected?.displayName ?? String(localized: "Off"),
+                    selection: Binding(get: { selected }, set: { HostedBackup.choose($0) })
+                ) {
+                    ForEach(offered) { Text(verbatim: $0.displayName).tag(Optional($0)) }
+                    Text("Off").tag(AIProvider?.none)
+                }
+                .accessibilityIdentifier("settings.hostedBackup")
+                if selected == .appleIntelligence, let issue = HostedBackup.appleIntelligenceIssue {
+                    SettingsNotice(text: Text(verbatim: issue))
+                }
+            } footer: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("If Fud AI’s service can’t be reached, this model on your iPhone answers instead. It can be less accurate, and its answers use no scans or credits.", tableName: HostedBackupText.table)
+                    if selected == .appleIntelligence, !AIProvider.appleIntelligence.supportsVision {
+                        Text("Apple Intelligence reads food photos on iOS 27 or later.", tableName: HostedBackupText.table)
+                    }
+                }
+            }
+            .listRowBackground(AppColors.appCard)
         }
     }
 }

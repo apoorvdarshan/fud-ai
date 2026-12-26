@@ -32,6 +32,15 @@ describe("guide blocks", () => {
     expect(renderBlock({ list: ["[A](/a)"] })).toBe('<ul><li><a href="/a">A</a></li></ul>');
   });
 
+  it("renders a table with a heading for each column and row", () => {
+    expect(renderBlock({ table: [["Model", "Free?"], ["`x`", "Yes & no"]] })).toBe('<div class="legal-table-scroll"><table class="legal-table"><thead><tr><th scope="col">Model</th><th scope="col">Free?</th></tr></thead><tbody><tr><th scope="row"><code>x</code></th><td>Yes &amp; no</td></tr></tbody></table></div>');
+    expect(blockText({ table: [["Model"], ["x"]] })).toEqual(["Model", "x"]);
+  });
+
+  it.each([[{ table: [["Only a heading"]] }], [{ table: [["A", "B"], ["Too short"]] }], [{ table: [["A"], [1]] }]])("rejects the table %j", (value) => {
+    expect(() => renderBlock(value)).toThrow("Unsupported guide table");
+  });
+
   it.each([[{}], [{ list: [] }], [{ list: [1] }], [[]]])("rejects the block %j", (value) => {
     expect(() => renderBlock(value)).toThrow("Unsupported guide block");
   });

@@ -31,9 +31,10 @@ export function inline(text) {
   return html + escapeHtml(text.slice(last));
 }
 
-/** A block is a paragraph (string), numbered steps (array), or a bullet list ({ list }). */
+/** A block is a paragraph (string), numbered steps (array), a bullet list ({ list }), or a table ({ table: [head, ...rows] }). */
 export function renderBlock(value) {
   if (typeof value === "string") return `<p>${inline(value)}</p>`;
+  if (value?.table) return renderTable(value.table);
   const [tag, items] = Array.isArray(value) ? ["ol", value] : ["ul", value?.list];
   if (!Array.isArray(items) || !items.length || items.some((item) => typeof item !== "string")) {
     throw new Error(`Unsupported guide block: ${JSON.stringify(value)}`);
@@ -41,9 +42,19 @@ export function renderBlock(value) {
   return `<${tag}>${items.map((item) => `<li>${inline(item)}</li>`).join("\n")}</${tag}>`;
 }
 
+function renderTable([head, ...rows]) {
+  if (!rows.length || [head, ...rows].some((row) => row.length !== head.length || row.some((cell) => typeof cell !== "string"))) {
+    throw new Error(`Unsupported guide table: ${JSON.stringify(head)}`);
+  }
+  const body = rows.map(([first, ...cells]) =>
+    `<tr><th scope="row">${inline(first)}</th>${cells.map((cell) => `<td>${inline(cell)}</td>`).join("")}</tr>`);
+  return `<div class="legal-table-scroll"><table class="legal-table"><thead><tr>${head.map((cell) =>
+    `<th scope="col">${inline(cell)}</th>`).join("")}</tr></thead><tbody>${body.join("\n")}</tbody></table></div>`;
+}
+
 /** The plain strings in a block or section, for the thin-content check. */
 export const blockText = (block) => typeof block === "string" ? [block]
-  : (Array.isArray(block) ? block : block?.list ?? []).flatMap(blockText);
+  : (Array.isArray(block) ? block : block?.list ?? block?.table ?? []).flatMap(blockText);
 
 /** A real YYYY-MM-DD day, the rule the sitemap applies to WebPage dateModified. */
 export function isCalendarDate(value) {

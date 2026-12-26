@@ -3777,6 +3777,124 @@
         }
       }
     },
+    "gemma.error.insufficientMemory": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد ذاكرة حرة كافية لبدء تشغيل Gemma 4. أغلق Fud AI تمامًا، ثم افتحه من جديد وحاول مرة أخرى."
+          }
+        },
+        "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4-ü işə salmaq üçün kifayət qədər boş yaddaş yoxdur. Fud AI-ni tamamilə bağlayın, yenidən açın və bir daha cəhd edin."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist nicht genug Arbeitsspeicher frei, um Gemma 4 zu starten. Schließe Fud AI vollständig, öffne es wieder und versuche es noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is not enough free memory to start Gemma 4. Close Fud AI completely, open it again, then try once more."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay suficiente memoria RAM libre para iniciar Gemma 4. Cierra Fud AI por completo, vuelve a abrirlo e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’y a pas assez de mémoire vive libre pour démarrer Gemma 4. Fermez complètement Fud AI, rouvrez-le, puis réessayez."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 शुरू करने के लिए पर्याप्त खाली मेमोरी (RAM) नहीं है। Fud AI को पूरी तरह बंद करें, फिर से खोलें और दोबारा कोशिश करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non c’è abbastanza memoria RAM libera per avviare Gemma 4. Chiudi completamente Fud AI, riaprilo e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 を起動するための空きメモリが足りません。Fud AI を完全に終了してから開き直し、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4를 시작하기에 여유 메모리(RAM)가 부족합니다. Fud AI를 완전히 종료한 후 다시 열고 한 번 더 시도해 주세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is niet genoeg vrij werkgeheugen om Gemma 4 te starten. Sluit Fud AI volledig af, open de app opnieuw en probeer het nog een keer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za mało wolnej pamięci RAM, aby uruchomić Gemma 4. Zamknij całkowicie Fud AI, otwórz ponownie i spróbuj jeszcze raz."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há memória RAM livre suficiente para iniciar o Gemma 4. Feche o Fud AI por completo, abra-o de novo e tente mais uma vez."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu există suficientă memorie RAM liberă pentru a porni Gemma 4. Închideți complet Fud AI, deschideți-l din nou și mai încercați o dată."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостаточно свободной оперативной памяти для запуска Gemma 4. Полностью закройте Fud AI, откройте снова и попробуйте ещё раз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостатньо вільної оперативної пам’яті для запуску Gemma 4. Повністю закрийте Fud AI, відкрийте знову та спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用内存不足，无法启动 Gemma 4。请完全关闭 Fud AI，重新打开后再试一次。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4'ü başlatmak için yeterli boş bellek (RAM) yok. Fud AI'ı tamamen kapatın, yeniden açın ve bir kez daha deneyin."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Není dost volné operační paměti pro spuštění Gemma 4. Úplně zavři Fud AI, znovu ho otevři a zkus to ještě jednou."
+          }
+        }
+      }
+    },
     "gemma.error.insufficientStorage": {
       "localizations": {
         "ar": {

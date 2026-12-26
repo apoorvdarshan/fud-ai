@@ -86,6 +86,48 @@ struct Gemma4LocalModelManagerTests {
         #expect(verification.sha256 == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
     }
 
+    /// #846: the checksum kept the whole downloaded model in memory, so iOS closed the app.
+    @Test func verificationDoesNotKeepTheFileInMemory() throws {
+        let root = makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let file = root.appendingPathComponent("large.bin")
+        #expect(FileManager.default.createFile(atPath: file.path, contents: nil))
+        let handle = try FileHandle(forWritingTo: file)
+        // An empty file of this length takes no space on disk.
+        let size: Int64 = 1_024 * 1_024 * 1_024
+        try handle.truncate(atOffset: UInt64(size))
+        try handle.close()
+
+        let before = peakMemoryBytes()
+        let verification = try Gemma4LocalModelManager.verifyArtifact(at: file)
+
+        #expect(verification.byteCount == size)
+        #expect(before > 0)
+        #expect(peakMemoryBytes() - before < size / 2)
+    }
+
+    @Test func engineOnlyUsesBackendsThatFitInMemory() {
+        let gb = 1_000_000_000
+        func backends(_ variant: Gemma4LocalModelManager.Variant, _ memory: Int) -> [Backend] {
+            Gemma4LocalModelManager.backends(for: variant, availableMemory: memory)
+        }
+
+        #expect(backends(.e4b, 6 * gb) == [.gpu, .cpu()])
+        #expect(backends(.e4b, 3 * gb) == [.cpu()])
+        #expect(backends(.e4b, 1 * gb) == [])
+        #expect(backends(.e2b, 3 * gb) == [.gpu, .cpu()])
+        #expect(backends(.e2b, 1 * gb) == [])
+        // The simulator doesn't know its limit.
+        #expect(backends(.e4b, 0) == [.gpu, .cpu()])
+    }
+
+    @Test func downloadReportsAboutOneProgressStepForEveryPercent() {
+        let e4b = Gemma4LocalModelManager.Variant.e4b.byteCount
+        let step = GemmaArtifactDownloadOperation.progressStepBytes(expectedByteCount: e4b)
+        #expect(e4b / step == 100)
+        #expect(GemmaArtifactDownloadOperation.progressStepBytes(expectedByteCount: 10) == 1_024 * 1_024)
+    }
+
     @Test func installRequiresBothExactSizeAndVerifiedMarker() throws {
         let root = makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -260,6 +302,18 @@ struct Gemma4LocalModelManagerTests {
         let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
         let size = try #require((attributes[.size] as? NSNumber)?.intValue)
         #expect(size > 1_000_000)
+    }
+
+    /// The most memory this process has used so far.
+    private func peakMemoryBytes() -> Int64 {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let result = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        return result == KERN_SUCCESS ? info.ledger_phys_footprint_peak : 0
     }
 
     private func makeTemporaryDirectory() -> URL {

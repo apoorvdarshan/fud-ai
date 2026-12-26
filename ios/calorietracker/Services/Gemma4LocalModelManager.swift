@@ -2,6 +2,7 @@ import CryptoKit
 import Foundation
 import LiteRTLM
 import Observation
+import os
 
 @MainActor
 @Observable
@@ -43,6 +44,7 @@ final class Gemma4LocalModelManager {
         case busy
         case insufficientStorage(required: Int64, available: Int64)
         case storageCapacityUnavailable
+        case insufficientMemory
         case invalidDownload(String)
         case emptyResponse
         case unusableResponse
@@ -79,6 +81,11 @@ final class Gemma4LocalModelManager {
                     "gemma.error.storageCapacityUnavailable",
                     defaultValue: "Available storage could not be checked, so the large model download was not started."
                 )
+            case .insufficientMemory:
+                LocalModelStrings.text(
+                    "gemma.error.insufficientMemory",
+                    defaultValue: "There is not enough free memory to start Gemma 4. Close Fud AI completely, open it again, then try once more."
+                )
             case .invalidDownload(let reason):
                 LocalModelStrings.format(
                     "gemma.error.invalidDownload",
@@ -113,6 +120,9 @@ final class Gemma4LocalModelManager {
         var directory: String { self == .e2b ? "Gemma4E2B" : "Gemma4E4B" }
         var name: String { self == .e2b ? "Gemma 4 E2B" : "Gemma 4 E4B" }
         var minimumRAM: UInt64 { self == .e2b ? 8 : 12 }
+        /// Memory the engine used on an iPhone 17 Pro in Google's model cards, on the graphics chip and on the processor.
+        var gpuMemoryBytes: Int64 { self == .e2b ? 1_450_000_000 : 3_380_000_000 }
+        var cpuMemoryBytes: Int64 { self == .e2b ? 607_000_000 : 961_000_000 }
         var modelID: String { self == .e2b ? Gemma4LocalModelManager.modelID : "gemma-4-E4B-it" }
         var filename: String { "\(modelID).litertlm" }
         var byteCount: Int64 { self == .e2b ? Gemma4LocalModelManager.artifactByteCount : 3_659_530_240 }
@@ -144,6 +154,8 @@ final class Gemma4LocalModelManager {
     nonisolated static let visionThreadCount = 4
     nonisolated static let artifactByteCount: Int64 = 2_588_147_712
     nonisolated static let installationHeadroomBytes: Int64 = 1_024 * 1_024 * 1_024
+    /// Kept free for the rest of the app and for a longer context than Google measured.
+    nonisolated static let memoryHeadroomBytes: Int64 = 512 * 1_024 * 1_024
     nonisolated static let artifactSHA256 = "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c"
     nonisolated static let artifactFilename = "gemma-4-E2B-it.litertlm"
     nonisolated static let modelID = "gemma-4-E2B-it"
@@ -471,6 +483,17 @@ final class Gemma4LocalModelManager {
         artifactBytes - min(max(keptBytes, 0), artifactBytes) + headroomBytes
     }
 
+    /// The backends that fit in the memory iOS still lets the app use, best first. iOS closes an app that goes
+    /// over its limit, and no error can be caught then. 0 means the limit is unknown, as in the simulator.
+    static func backends(for variant: Variant, availableMemory: Int) -> [Backend] {
+        guard availableMemory > 0 else { return [.gpu, .cpu()] }
+        let usable = Int64(availableMemory) - memoryHeadroomBytes
+        var backends: [Backend] = []
+        if variant.gpuMemoryBytes <= usable { backends.append(.gpu) }
+        if variant.cpuMemoryBytes <= usable { backends.append(.cpu()) }
+        return backends
+    }
+
     nonisolated static func engineConfig(
         modelPath: String,
         backend: Backend,
@@ -536,11 +559,19 @@ final class Gemma4LocalModelManager {
 
         var hasher = SHA256()
         var byteCount: Int64 = 0
-        while true {
+        var isAtEnd = false
+        while !isAtEnd {
             try Task.checkCancellation()
-            guard let data = try handle.read(upToCount: chunkSize), !data.isEmpty else { break }
-            byteCount += Int64(data.count)
-            hasher.update(data: data)
+            // Frees each chunk before the next one. Without it the whole multi-gigabyte file
+            // stays in memory until the end, and iOS closes the app.
+            try autoreleasepool {
+                guard let data = try handle.read(upToCount: chunkSize), !data.isEmpty else {
+                    isAtEnd = true
+                    return
+                }
+                byteCount += Int64(data.count)
+                hasher.update(data: data)
+            }
         }
 
         let digest = hasher.finalize().map { String(format: "%02x", $0) }.joined()
@@ -667,36 +698,11 @@ final class Gemma4LocalModelManager {
         guard other.state != .generating && other.state != .preparing else { throw LocalModelError.busy }
         other.engine = nil
         if other.state == .ready { other.refresh() }
+        let backends = Self.backends(for: variant, availableMemory: os_proc_available_memory())
+        guard !backends.isEmpty else { throw LocalModelError.insufficientMemory }
         state = .preparing
         do {
-            let loadedEngine: Engine
-            let gpuCache = cacheDirectory.appendingPathComponent("GPUText-CPUVision", isDirectory: true)
-            try fileManager.createDirectory(at: gpuCache, withIntermediateDirectories: true)
-            let gpuConfig = try Self.engineConfig(
-                modelPath: modelURL.path,
-                backend: .gpu,
-                cacheDir: gpuCache.path
-            )
-            let gpuEngine = Engine(engineConfig: gpuConfig)
-            do {
-                try await gpuEngine.initialize()
-                loadedEngine = gpuEngine
-            } catch {
-                // LiteRT-LM's documented multimodal path prefers Metal on iOS. Some
-                // devices/runtime combinations reject GPU engine creation, so retry
-                // once with an isolated XNNPACK cache before surfacing the error.
-                let cpuCache = cacheDirectory.appendingPathComponent("CPU", isDirectory: true)
-                try fileManager.createDirectory(at: cpuCache, withIntermediateDirectories: true)
-                let cpuConfig = try Self.engineConfig(
-                    modelPath: modelURL.path,
-                    backend: .cpu(),
-                    cacheDir: cpuCache.path
-                )
-                let cpuEngine = Engine(engineConfig: cpuConfig)
-                try await cpuEngine.initialize()
-                loadedEngine = cpuEngine
-            }
-
+            let loadedEngine = try await loadEngine(on: backends)
             try Data(variant.marker.utf8).write(to: preparedMarkerURL, options: .atomic)
             engine = loadedEngine
             state = .ready
@@ -705,6 +711,30 @@ final class Gemma4LocalModelManager {
             try? fileManager.removeItem(at: preparedMarkerURL)
             throw error
         }
+    }
+
+    /// LiteRT-LM's documented multimodal path prefers Metal on iOS. Some devices/runtime
+    /// combinations reject GPU engine creation, so the next backend gets one try with its own cache.
+    private func loadEngine(on backends: [Backend]) async throws -> Engine {
+        var failure: Error = LocalModelError.insufficientMemory
+        for backend in backends {
+            do {
+                let cache = cacheDirectory.appendingPathComponent(
+                    backend == .gpu ? "GPUText-CPUVision" : "CPU", isDirectory: true
+                )
+                try fileManager.createDirectory(at: cache, withIntermediateDirectories: true)
+                let engine = Engine(engineConfig: try Self.engineConfig(
+                    modelPath: modelURL.path,
+                    backend: backend,
+                    cacheDir: cache.path
+                ))
+                try await engine.initialize()
+                return engine
+            } catch {
+                failure = error
+            }
+        }
+        throw failure
     }
 
     private static func errorMessage(for error: Error) -> String {
@@ -802,12 +832,17 @@ final class GemmaArtifactDownloadOperation: NSObject, URLSessionDataDelegate, @u
         }
     }
 
-    private static let progressStepBytes: Int64 = 1_024 * 1_024
+    /// One report for every percent. Each one redraws the row in Settings, and one for every
+    /// megabyte did that thousands of times next to the text fields of the same list.
+    static func progressStepBytes(expectedByteCount: Int64) -> Int64 {
+        max(1_024 * 1_024, expectedByteCount / 100)
+    }
 
     private let fileURL: URL
     private let expectedByteCount: Int64
     private let fileManager: FileManager
     private let configuration: URLSessionConfiguration
+    private let progressStepBytes: Int64
     private let progressHandler: @Sendable (Double) -> Void
     private let lock = NSLock()
     private var continuation: CheckedContinuation<Void, Error>?
@@ -831,6 +866,7 @@ final class GemmaArtifactDownloadOperation: NSObject, URLSessionDataDelegate, @u
         self.expectedByteCount = expectedByteCount
         self.fileManager = fileManager
         self.configuration = configuration
+        self.progressStepBytes = Self.progressStepBytes(expectedByteCount: expectedByteCount)
         self.progressHandler = progressHandler
     }
 
@@ -954,7 +990,7 @@ final class GemmaArtifactDownloadOperation: NSObject, URLSessionDataDelegate, @u
 
         lock.lock()
         fileLength = length
-        let report = length - reportedLength >= Self.progressStepBytes || length == expectedByteCount
+        let report = length - reportedLength >= progressStepBytes || length == expectedByteCount
         if report { reportedLength = length }
         lock.unlock()
         if report { reportProgress(length) }

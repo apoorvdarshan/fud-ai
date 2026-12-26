@@ -12,6 +12,8 @@ enum HostedAIServiceError: LocalizedError {
     case serverError(String)
     case invalidResponse
     case upstreamUnavailable
+    /// The service itself failed (HTTP 500), with the message to show.
+    case serviceFailed(String)
     /// More photos than hosted AI takes on the user's plan (`limit`). Raised on the phone
     /// before any request is sent (so no hosted action is spent), never by trimming the
     /// selection (#801).
@@ -26,7 +28,7 @@ enum HostedAIServiceError: LocalizedError {
                 localized: "Hosted AI could not identify your subscription. Try Restore Purchases.",
                 comment: "Hosted AI error when the subscription can't be verified. Restore Purchases is the button name in the paywall."
             )
-        case .serverError(let msg): return msg
+        case .serverError(let msg), .serviceFailed(let msg): return msg
         case .invalidResponse:
             return String(localized: "Could not understand the hosted AI response.", comment: "Hosted AI error when the service's reply can't be read.")
         case .upstreamUnavailable:
@@ -175,8 +177,6 @@ enum HostedAIService {
         }
 
         switch http.statusCode {
-        case 401:
-            throw HostedAIServiceError.unauthorized
         case 402:
             let plan = await RevenueCatManager.shared.activePlan
             let quota = await HostedAIQuotaManager.shared.snapshot(plan: plan)
@@ -185,12 +185,17 @@ enum HostedAIService {
             throw HostedAIQuotaError.noActiveSubscription
         case 429:
             throw HostedAIQuotaError.rateLimited
-        case 502, 503, 504:
-            throw HostedAIServiceError.upstreamUnavailable
         default:
-            throw HostedAIServiceError.serverError(
-                Self.userFacingMessage(for: code, status: http.statusCode)
-            )
+            throw serviceError(status: http.statusCode, code: code)
+        }
+    }
+
+    static func serviceError(status: Int, code: String?) -> HostedAIServiceError {
+        switch status {
+        case 401: .unauthorized
+        case 502, 503, 504: .upstreamUnavailable
+        case 500...599: .serviceFailed(userFacingMessage(for: code, status: status))
+        default: .serverError(userFacingMessage(for: code, status: status))
         }
     }
 

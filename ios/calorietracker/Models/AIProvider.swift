@@ -715,6 +715,7 @@ struct AIProviderSettings {
         }
         setCustomHeaders([])
         AIModelGroup.allCases.forEach { UserDefaults.standard.removeObject(forKey: $0.backupsKey) }
+        UserDefaults.standard.removeObject(forKey: HostedBackup.settingKey)
         UserDefaults.standard.removeObject(forKey: providerKey)
         UserDefaults.standard.removeObject(forKey: modelKey)
         UserDefaults.standard.removeObject(forKey: separateTextProviderEnabledKey)

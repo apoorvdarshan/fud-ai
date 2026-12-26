@@ -66,12 +66,23 @@ struct SpeechService {
                 throw SpeechError.fileReadFailed
             }
             let language = SpeechSettings.selectedLanguage(for: .deepgram).apiLanguageCode
-            return try await AIGate.runWithHostedQuota(.hostedSTT) {
-                try await HostedAIService.transcribe(
-                    audioData: audioData,
-                    mimeType: mimeType(for: audioURL),
-                    language: language
-                )
+            do {
+                return try await AIGate.runWithHostedQuota(.hostedSTT) {
+                    try await HostedAIService.transcribe(
+                        audioData: audioData,
+                        mimeType: mimeType(for: audioURL),
+                        language: language
+                    )
+                }
+            } catch {
+                // Apple's own recognition, where the person has downloaded this language.
+                guard !Task.isCancelled, HostedBackup.choice() != nil, HostedBackup.stepsIn(for: error),
+                      #available(iOS 26.0, *),
+                      let text = try? await AppleSpeechAnalyzerService.transcribe(
+                          audioURL, language: SpeechSettings.selectedLanguage(for: .deepgram)
+                      )
+                else { throw error }
+                return text
             }
         }
 

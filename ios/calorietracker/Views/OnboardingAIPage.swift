@@ -421,6 +421,16 @@ struct OnboardingAIPage: View {
                     ? String(localized: "Your food log, weight history, and body-fat history stay on this device. Hosted AI does not store your BYOK keys.")
                     : String(localized: "Your food log, weight history, body-fat history, and BYOK API keys stay on this device.")
             )
+            if isHosted, HostedBackup.supportsAppleIntelligence {
+                noticeRow(
+                    icon: "iphone",
+                    title: String(localized: "Backup"),
+                    text: String(
+                        localized: "If our service can’t be reached, Apple Intelligence can answer on your iPhone instead. You can change this in Settings → AI Access.",
+                        table: HostedBackupText.table
+                    )
+                )
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .onboardingCard()

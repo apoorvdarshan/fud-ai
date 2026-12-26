@@ -25,6 +25,8 @@ struct FoodResultView: View {
     /// calories and macros that came with it, so the note goes once any of them is edited.
     let referenceFood: String?
     private let referenceMacros: MealIngredientTotals
+    /// The model on this iPhone that answered because hosted AI couldn't be reached.
+    let answeredBy: AIProvider?
     /// True when a barcode Open Food Facts could not use was prefilled from the
     /// user's own earlier nutrition-label scan (#485).
     let usesSavedBarcodeLabel: Bool
@@ -103,6 +105,7 @@ struct FoodResultView: View {
         productMetadata: FoodProductMetadata? = nil,
         aiAllergens: [String] = [],
         referenceFood: String? = nil,
+        answeredBy: AIProvider? = nil,
         usesSavedBarcodeLabel: Bool = false,
         isNewFood: Bool = true,
         allowsRecipeServings: Bool = true,
@@ -153,6 +156,7 @@ struct FoodResultView: View {
         self.referenceMacros = MealIngredientTotals(
             grams: servingSizeGrams, calories: headerCalories, protein: headerProtein, carbs: headerCarbs, fat: headerFat
         )
+        self.answeredBy = answeredBy
         self.usesSavedBarcodeLabel = usesSavedBarcodeLabel
         self.allowsRecipeServings = allowsRecipeServings
         self._baseServingSizeGrams = State(initialValue: servingSizeGrams)
@@ -346,11 +350,16 @@ struct FoodResultView: View {
                             )
                         )
                     } footer: {
-                        if let shownReferenceFood {
-                            Text(
-                                "Nutrition from USDA FoodData Central: \(shownReferenceFood)",
-                                comment: "Food review: note under the nutrition values of a single food whose values came from the bundled USDA database. The placeholder is USDA's English description of the food."
-                            )
+                        if shownReferenceFood != nil || answeredBy != nil {
+                            VStack(alignment: .leading, spacing: 6) {
+                                if let answeredBy { Text(HostedBackupText.foodNote(answeredBy)) }
+                                if let shownReferenceFood {
+                                    Text(
+                                        "Nutrition from USDA FoodData Central: \(shownReferenceFood)",
+                                        comment: "Food review: note under the nutrition values of a single food whose values came from the bundled USDA database. The placeholder is USDA's English description of the food."
+                                    )
+                                }
+                            }
                         }
                     }
                     .listRowBackground(AppColors.appCard)

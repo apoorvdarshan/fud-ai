@@ -32,6 +32,8 @@ struct EditFoodEntryView: View {
     @State private var savedNote: String
     @State private var isReprocessing: Bool = false
     @State private var reprocessingError: String? = nil
+    /// The model on this iPhone that reprocessed the food because hosted AI couldn't be reached.
+    @State private var answeredBy: AIProvider?
     @State private var isDeleteConfirmationPresented = false
     @State private var removedPhotoIDs = Set<FoodEntryPhoto.ID>()
     @State private var imagePreview: FullScreenImagePreview?
@@ -236,6 +238,8 @@ struct EditFoodEntryView: View {
                             carbs: scaledCarbs,
                             fat: scaledFat
                         )
+                    } footer: {
+                        if let answeredBy { Text(HostedBackupText.foodNote(answeredBy)) }
                     }
                     .listRowBackground(AppColors.appCard)
 
@@ -504,6 +508,7 @@ struct EditFoodEntryView: View {
                 baseIngredients = newAnalysis.ingredients
                 aiAllergens = newAnalysis.aiAllergens
                 emoji = newAnalysis.emoji
+                answeredBy = newAnalysis.answeredBy
 
                 servingUnitOptions = newAnalysis.servingSizeIsKnown
                     ? ServingUnitOption.normalizedOptions(

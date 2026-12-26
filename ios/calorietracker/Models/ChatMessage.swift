@@ -14,6 +14,8 @@ struct ChatMessage: Identifiable, Codable, Equatable {
     /// Workout changes Coach proposed in this reply, shown as Add / Dismiss cards. Optional so
     /// conversations saved before proposals still decode.
     var exerciseProposals: [CoachExerciseProposal]?
+    /// The model on this iPhone (`AIProvider.rawValue`) that replied because hosted AI couldn't be reached.
+    var answeredBy: String?
 
     init(
         id: UUID = UUID(),
@@ -21,7 +23,8 @@ struct ChatMessage: Identifiable, Codable, Equatable {
         content: String,
         timestamp: Date = .now,
         attachmentImageData: Data? = nil,
-        exerciseProposals: [CoachExerciseProposal]? = nil
+        exerciseProposals: [CoachExerciseProposal]? = nil,
+        answeredBy: String? = nil
     ) {
         self.id = id
         self.role = role
@@ -29,6 +32,7 @@ struct ChatMessage: Identifiable, Codable, Equatable {
         self.timestamp = timestamp
         self.attachmentImageData = attachmentImageData
         self.exerciseProposals = exerciseProposals
+        self.answeredBy = answeredBy
     }
 
     /// The text sent back to the model as history: the reply plus what became of each proposal.

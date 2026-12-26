@@ -1314,6 +1314,7 @@ struct HomeView: View {
                             productMetadata: result.productMetadata,
                             aiAllergens: result.aiAllergens,
                             referenceFood: result.referenceFood,
+                            answeredBy: result.answeredBy,
                             usesSavedBarcodeLabel: currentFoodResultUsesSavedLabel,
                             isNewFood: currentFoodResultIsNewFood,
                             allowsRecipeServings: !currentFoodResultIsLoggedPortion,

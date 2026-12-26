@@ -1,0 +1,1014 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "After about 3 weeks, Fud AI can estimate your real burn from your own results, wherever you work out." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد نحو 3 أسابيع، يستطيع Fud AI تقدير ما تحرقه فعلًا من نتائجك أنت، أينما تمرّنت."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Təxminən 3 həftədən sonra Fud AI, harada məşq etsən də, həqiqətən nə qədər yandırdığını öz nəticələrindən təxmin edə bilər."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asi po 3 týdnech dokáže Fud AI z tvých vlastních výsledků odhadnout, kolik opravdu spálíš, ať trénuješ kdekoli."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach etwa 3 Wochen kann Fud AI aus deinen eigenen Ergebnissen schätzen, was du wirklich verbrennst, egal wo du trainierst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En unas 3 semanas, Fud AI puede estimar lo que quemas de verdad a partir de tus propios resultados, entrenes donde entrenes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au bout de 3 semaines environ, Fud AI peut estimer ce que tu brûles vraiment à partir de tes propres résultats, où que tu t’entraînes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लगभग 3 हफ़्ते बाद Fud AI आपके अपने नतीजों से आपकी असली कैलोरी खपत का अनुमान लगा सकता है, चाहे आप कहीं भी वर्कआउट करें।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo circa 3 settimane, Fud AI può stimare quanto bruci davvero dai tuoi risultati, ovunque ti alleni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "約3週間後には、どこで運動していても、Fud AIがあなた自身の結果から実際の消費カロリーを推定できるようになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "약 3주 뒤면 어디서 운동하든 Fud AI가 내 결과를 바탕으로 실제 소모 칼로리를 추정할 수 있어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na ongeveer 3 weken kan Fud AI uit je eigen resultaten schatten wat je echt verbrandt, waar je ook traint."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po około 3 tygodniach Fud AI może oszacować z Twoich własnych wyników, ile naprawdę spalasz, gdziekolwiek trenujesz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois de cerca de 3 semanas, o Fud AI pode estimar o que você realmente queima pelos seus próprios resultados, onde quer que você treine."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "După aproximativ 3 săptămâni, Fud AI poate estima din propriile tale rezultate cât arzi cu adevărat, oriunde te antrenezi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примерно через 3 недели Fud AI сможет оценить по вашим результатам, сколько вы тратите на самом деле, где бы вы ни тренировались."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaklaşık 3 hafta sonra Fud AI, nerede antrenman yaparsan yap, gerçekte ne kadar yaktığını kendi sonuçlarından tahmin edebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизно за 3 тижні Fud AI зможе оцінити за вашими результатами, скільки ви витрачаєте насправді, хоч би де ви тренувалися."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大约 3 周后，无论你在哪里锻炼，Fud AI 都能根据你自己的结果估算实际消耗。"
+          }
+        }
+      }
+    },
+    "How workout calories count" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيف تُحتسب سعرات التمارين"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məşq kaloriləri necə hesablanır"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak se počítají kalorie z tréninků"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So zählen Trainingskalorien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo cuentan las calorías de tus entrenos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment comptent les calories de tes entraînements"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्कआउट की कैलोरी कैसे गिनी जाती है"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come contano le calorie degli allenamenti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトのカロリーの数え方"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 칼로리는 이렇게 계산돼요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zo tellen calorieën van trainingen mee"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak liczą się kalorie z treningów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como contam as calorias dos treinos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cum se numără caloriile din antrenamente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как считаются калории тренировок"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antrenman kalorileri nasıl sayılır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як рахуються калорії тренувань"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锻炼热量怎么算"
+          }
+        }
+      }
+    },
+    "It can include calories you’d burn at rest, which Fud AI’s workout estimates leave out." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد يشمل رقمها سعرات تحرقها حتى وأنت مرتاح، أما تقديرات Fud AI للتمارين فلا تشملها."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ora istirahətdə də yandıracağın kalorilər daxil ola bilər. Fud AI-nin məşq təxminlərinə isə onlar daxil deyil."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Může zahrnovat i kalorie, které tělo spálí v klidu. Odhady tréninků ve Fud AI je vynechávají."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darin können Kalorien stecken, die du auch in Ruhe verbrennst. Die Trainingsschätzungen von Fud AI lassen sie weg."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede incluir calorías que quemarías en reposo. Las estimaciones de entrenos de Fud AI no las cuentan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il peut inclure des calories que tu brûlerais au repos. Les estimations d’entraînement de Fud AI ne les comptent pas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उसमें वे कैलोरी भी हो सकती हैं जो आराम करते हुए भी खर्च होतीं। Fud AI के वर्कआउट अनुमानों में वे शामिल नहीं होतीं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Può includere calorie che bruceresti anche a riposo. Le stime degli allenamenti di Fud AI non le contano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウォッチの数値には、安静にしていても消費するカロリーが含まれることがあります。Fud AIのワークアウトの推定には含まれません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가만히 있어도 소모되는 칼로리가 포함될 수 있어요. Fud AI의 운동 추정값에는 들어가지 않아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daar kunnen calorieën in zitten die je in rust ook verbrandt. De trainingsschattingen van Fud AI laten die weg."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Może ona obejmować kalorie spalane także w spoczynku. Szacunki treningów w Fud AI ich nie liczą."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ele pode incluir calorias que você queimaria em repouso. As estimativas de treino do Fud AI não contam essas calorias."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poate include calorii pe care le-ai arde și în repaus. Estimările Fud AI pentru antrenamente nu le numără."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В него могут входить калории, которые вы потратили бы и в покое. В оценках тренировок Fud AI их нет."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sayı, dinlenirken de yakacağın kalorileri içerebilir. Fud AI’ın antrenman tahminleri bunları saymaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До нього можуть входити калорії, які ви витратили б і в спокої. В оцінках тренувань Fud AI їх немає."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它可能包含你休息时也会消耗的热量，而 Fud AI 的锻炼估算不含这部分。"
+          }
+        }
+      }
+    },
+    "Just log food and weight" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل طعامك ووزنك فقط"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sadəcə yeməyini və çəkini qeyd et"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stačí zapisovat jídlo a váhu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trag einfach Essen und Gewicht ein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo registra tu comida y tu peso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note simplement tes repas et ton poids"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बस खाना और वज़न लॉग करें"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra solo pasti e peso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食事と体重を記録するだけ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "식사와 체중만 기록하세요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log gewoon je eten en gewicht"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wystarczy zapisywać jedzenie i wagę"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É só registrar comida e peso"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notează doar mesele și greutatea"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просто записывайте еду и вес"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca yiyecek ve kilo kaydet"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просто записуйте їжу та вагу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只需记录饮食和体重"
+          }
+        }
+      }
+    },
+    "They’re part of your Activity Level, so adding them again would count them twice." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هي جزء من مستوى نشاطك، وإضافتها مرة أخرى تعني احتسابها مرتين."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onlar fəaliyyət səviyyənə daxildir, ona görə yenidən əlavə etsən, iki dəfə sayılar."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jsou součástí tvé úrovně aktivity, takže dalším přičtením by se započítaly dvakrát."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es steckt in deinem Aktivitätslevel. Rechnest du es noch einmal dazu, zählt es doppelt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forman parte de tu nivel de actividad, así que sumarlos otra vez sería contarlos dos veces."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils font partie de ton niveau d’activité : les ajouter reviendrait à les compter deux fois."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वे आपके गतिविधि स्तर का हिस्सा हैं, इसलिए दोबारा जोड़ने पर वे दो बार गिने जाएँगे।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fanno parte del tuo livello di attività, quindi aggiungerli di nuovo vorrebbe dire contarli due volte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動は活動レベルに含まれているため、さらに足すと二重に数えることになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동은 활동 수준에 들어 있어서, 또 더하면 두 번 계산돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ze horen bij je activiteitsniveau, dus als je ze nog eens optelt, tellen ze dubbel."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Są częścią Twojego poziomu aktywności, więc po ponownym dodaniu liczyłyby się podwójnie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eles fazem parte do seu nível de atividade, então somá-los de novo seria contar duas vezes."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fac parte din nivelul tău de activitate, așa că, dacă le-ai adăuga din nou, s-ar număra de două ori."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Они входят в уровень активности. Если добавить их ещё раз, они посчитаются дважды."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivite düzeyinin bir parçası oldukları için yeniden eklersen iki kez sayılırlar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вони входять у рівень активності. Якщо додати їх ще раз, вони порахуються двічі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锻炼已算在活动水平里，再加一次就会重复计算。"
+          }
+        }
+      }
+    },
+    "Turn on Energy Burn to use Apple Health until your own logs take over." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل «حرق الطاقة» لاستخدام Apple Health إلى أن تحل سجلاتك محله."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öz qeydlərin kifayət edənə qədər Apple Health-dən istifadə etmək üçün «Enerji sərfi» funksiyasını aktiv et."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapni „Spálená energie“ a bude se používat Apple Health, dokud ho nenahradí tvé vlastní záznamy."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte „Energieverbrauch“ ein, um Apple Health zu nutzen, bis deine eigenen Daten übernehmen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa «Quema de energía» para usar Apple Health hasta que lo sustituyan tus propios registros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active « Calories brûlées » pour utiliser Apple Health jusqu’à ce que tes propres données prennent le relais."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“एनर्जी बर्न” चालू करें, ताकि आपके अपने रिकॉर्ड काफ़ी होने तक Apple Health का डेटा इस्तेमाल हो।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva «Consumo energetico» per usare Apple Health finché non lo sostituiscono i tuoi dati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「消費エネルギー」をオンにすると、あなた自身の記録に切り替わるまでApple Healthのデータを使います。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘에너지 소모’를 켜면 내 기록이 충분해질 때까지 Apple Health를 사용해요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet ‘Energieverbruik’ aan om Apple Health te gebruiken tot je eigen gegevens het overnemen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Włącz „Spalanie energii”, aby używać Apple Health, dopóki nie zastąpią go Twoje własne dane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative “Queima de energia” para usar o Apple Health até que seus próprios registros assumam."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activează „Ardere de energie” ca să folosești Apple Health până când propriile tale date îi iau locul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите «Сжигание энергии», чтобы использовать Apple Health, пока не накопится достаточно ваших записей."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendi kayıtların yeterli olana kadar Apple Sağlık verilerini kullanmak için “Enerji Yakımı” ayarını aç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкніть «Витрати енергії», щоб використовувати Apple Health, доки не набереться досить ваших записів."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启“能量消耗”，在你自己的记录足够之前使用 Apple Health 的数据。"
+          }
+        }
+      }
+    },
+    "Want your goal to follow your watch?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد أن يتبع هدفك ساعتك؟"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfin saatına uyğun olsun?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chceš, aby se cíl řídil hodinkami?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soll dein Ziel deiner Uhr folgen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quieres que tu objetivo siga a tu reloj?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu veux que ton objectif suive ta montre ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चाहते हैं कि लक्ष्य आपकी घड़ी के हिसाब से चले?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi che l’obiettivo segua l’orologio?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標をウォッチに合わせたいですか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표를 워치에 맞추고 싶나요?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wil je dat je doel je horloge volgt?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chcesz, żeby cel podążał za zegarkiem?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quer que sua meta siga o relógio?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vrei ca obiectivul să-ți urmeze ceasul?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хотите, чтобы цель следовала за часами?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hedefin saatini takip etsin mi?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хочете, щоб ціль орієнтувалася на годинник?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想让目标跟着手表走？"
+          }
+        }
+      }
+    },
+    "Your goal already includes workouts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هدفك يشمل تمارينك بالفعل"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hədəfin məşqləri artıq nəzərə alır"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvůj cíl už s tréninky počítá"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Ziel enthält dein Training schon"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu objetivo ya incluye tus entrenos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton objectif inclut déjà tes entraînements"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके लक्ष्य में वर्कआउट पहले से शामिल हैं"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo obiettivo include già gli allenamenti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標にはもう運動が含まれています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표에는 이미 운동이 포함돼 있어요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je trainingen zitten al in je doel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój cel już uwzględnia treningi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua meta já inclui os treinos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obiectivul tău include deja antrenamentele"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша цель уже учитывает тренировки"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hedefin antrenmanlarını zaten içeriyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша ціль уже враховує тренування"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的目标已经包含锻炼"
+          }
+        }
+      }
+    },
+    "Your watch may show a different number" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد تعرض ساعتك رقمًا مختلفًا"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saatın fərqli rəqəm göstərə bilər"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodinky můžou ukazovat jiné číslo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Uhr zeigt vielleicht eine andere Zahl"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu reloj puede mostrar otra cifra"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta montre peut afficher un autre chiffre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी घड़ी अलग संख्या दिखा सकती है"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’orologio può mostrare un numero diverso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウォッチの数値とは違うことがあります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "워치에는 다른 숫자가 보일 수 있어요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je horloge kan een ander getal tonen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zegarek może pokazywać inną liczbę"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu relógio pode mostrar outro número"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ceasul poate arăta alt număr"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Часы могут показывать другое число"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saatin farklı bir sayı gösterebilir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Годинник може показувати інше число"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手表显示的数字可能不同"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

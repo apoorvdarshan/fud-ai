@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">锻炼热量怎么算</string>
+    <string name="workout_calories_goal_title">你的目标已经包含锻炼</string>
+    <string name="workout_calories_goal_text">锻炼已算在活动水平里，再加一次就会重复计算。</string>
+    <string name="workout_calories_logs_title">只需记录饮食和体重</string>
+    <string name="workout_calories_logs_text">大约 3 周后，无论你在哪里锻炼，Fud AI 都能根据你自己的结果估算实际消耗。</string>
+    <string name="workout_calories_watch_title">手表显示的数字可能不同</string>
+    <string name="workout_calories_watch_text">它可能包含你休息时也会消耗的热量，而 Fud AI 的锻炼估算不含这部分。</string>
+    <string name="workout_calories_energy_title">想让目标跟着手表走？</string>
+    <string name="workout_calories_energy_text">开启“能量消耗目标”，在你自己的记录足够之前使用 Health Connect 的数据。</string>
+</resources>

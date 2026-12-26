@@ -23,6 +23,8 @@ struct calorietrackerApp: App {
     ) && !SimulatorTestEnvironment.isRunningTests
     @AppStorage(PostUpdatePrompts.outsideWorkoutsSeenKey) private var outsideWorkoutsSeen = false
     @State private var showOutsideWorkoutsIntro = false
+    @AppStorage(PostUpdatePrompts.workoutCaloriesSeenKey) private var workoutCaloriesSeen = false
+    @State private var showWorkoutCaloriesIntro = false
     @AppStorage(PostUpdatePrompts.shortcutIntroStepKey) private var shortcutIntroStep = 0
     @State private var showShortcutIntro = false
     @State private var shortcutLaunchHasPriority = false
@@ -115,8 +117,9 @@ struct calorietrackerApp: App {
     }
 
     /// At most one introduction per launch: Wrapped 2026 in its season, then the offer for
-    /// people who work out elsewhere, then the Home shortcuts one until it is done, then the
-    /// Bluetooth scale one. None while the voice assistant has the screen.
+    /// people who work out elsewhere, then how workout calories count, then the Home shortcuts
+    /// one until it is done, then the Bluetooth scale one. None while the voice assistant has
+    /// the screen.
     private func presentUpdateIntroIfNeeded() {
         if openWrappedFromNotificationIfRequested() { return }
         let blocker = WrappedLaunchRules.blocker(
@@ -146,10 +149,11 @@ struct calorietrackerApp: App {
         let shortcutStep = PostUpdatePrompts.settledShortcutStep(shortcutIntroStep, asked: PostUpdatePrompts.asked())
         if shortcutStep != shortcutIntroStep { shortcutIntroStep = shortcutStep }
         switch PostUpdatePrompts.nextIntro(
-            outsideWorkouts: outsideWorkouts, shortcutIntroStep: shortcutStep,
-            bluetoothScaleIntroSeen: bluetoothScaleIntroSeen
+            outsideWorkouts: outsideWorkouts, workoutCaloriesSeen: workoutCaloriesSeen,
+            shortcutIntroStep: shortcutStep, bluetoothScaleIntroSeen: bluetoothScaleIntroSeen
         ) {
         case .outsideWorkouts: showOutsideWorkoutsIntro = true
+        case .workoutCalories: showWorkoutCaloriesIntro = true
         case .shortcuts: showShortcutIntro = true
         case .bluetoothScale: showBluetoothScaleIntro = true
         case .plus: Task { await presentPlusPromptsIfNeeded() }
@@ -246,8 +250,8 @@ struct calorietrackerApp: App {
             seen: plusIntroSeen, bluetoothScaleIntroSeen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
         ) {
             plusIntroAccess = await WhatsNewAccessCheck.current()
-            guard !showOutsideWorkoutsIntro, !showShortcutIntro, !showBluetoothScaleIntro,
-                  !shortcutLaunchHasPriority else { return }
+            guard !showOutsideWorkoutsIntro, !showWorkoutCaloriesIntro, !showShortcutIntro,
+                  !showBluetoothScaleIntro, !shortcutLaunchHasPriority else { return }
             switch WhatsNewPages.plusLaunch(access: plusIntroAccess, asked: PostUpdatePrompts.asked()) {
             case .show:
                 plusIntroPage = 0
@@ -346,6 +350,7 @@ struct calorietrackerApp: App {
             .onReceive(NotificationCenter.default.publisher(for: .deferShortcutIntro)) { _ in
                 shortcutLaunchHasPriority = true
                 showOutsideWorkoutsIntro = false
+                showWorkoutCaloriesIntro = false
                 showShortcutIntro = false
                 showBluetoothScaleIntro = false
                 showPlusIntro = false
@@ -386,6 +391,14 @@ struct calorietrackerApp: App {
                     outsideWorkoutsSeen = true
                     showOutsideWorkoutsIntro = false
                 }
+            }
+            .sheet(isPresented: $showWorkoutCaloriesIntro) {
+                WorkoutCaloriesIntro {
+                    workoutCaloriesSeen = true
+                    showWorkoutCaloriesIntro = false
+                }
+                // Only its own buttons count as having seen it.
+                .interactiveDismissDisabled()
             }
             .sheet(isPresented: $showShortcutIntro) {
                 ShortcutUpdateIntro(step: $shortcutIntroStep) {

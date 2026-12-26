@@ -1,9 +1,11 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.DirectionsRun
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.EggAlt
@@ -45,6 +47,7 @@ import com.apoorvdarshan.calorietracker.services.EmpiricalMaintenance
 import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.WaitingFactCard
+import com.apoorvdarshan.calorietracker.ui.components.WorkoutCaloriesDialog
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
@@ -120,16 +123,39 @@ internal fun GoalSettings(
                 onChange = vm::setAdaptiveGoalsEnabled
             )
             SettingsDivider()
-            ToggleRow(
-                stringResource(R.string.settings_energy_goals),
-                ui.healthEnergyGoalsEnabled,
-                icon = Icons.Outlined.LocalFireDepartment,
-                color = AppMeaning.EnergyBurn,
-                subtitle = if (ui.healthConnectEnabled) null else stringResource(R.string.settings_needs_health_connect),
-                help = R.string.settings_help_energy_burn,
-                busy = ui.recalculatingGoals,
-                onChange = onHealthEnergyGoalsToggle
-            )
+            Box(Modifier.settingsAnchor(SettingsTarget.ENERGY_BURN)) {
+                ToggleRow(
+                    stringResource(R.string.settings_energy_goals),
+                    ui.healthEnergyGoalsEnabled,
+                    icon = Icons.Outlined.LocalFireDepartment,
+                    color = AppMeaning.EnergyBurn,
+                    subtitle = if (ui.healthConnectEnabled) null else stringResource(R.string.settings_needs_health_connect),
+                    help = R.string.settings_help_energy_burn,
+                    busy = ui.recalculatingGoals,
+                    onChange = onHealthEnergyGoalsToggle
+                )
+            }
+            SettingsDivider()
+            var showWorkoutCalories by remember { mutableStateOf(false) }
+            SettingRow(
+                stringResource(R.string.workout_calories_title),
+                "",
+                icon = Icons.AutoMirrored.Outlined.HelpOutline,
+                color = AppMeaning.EnergyBurn
+            ) { showWorkoutCalories = true }
+            if (showWorkoutCalories) {
+                val close = { showWorkoutCalories = false }
+                WorkoutCaloriesDialog(
+                    onGotIt = close,
+                    onOpenEnergyBurn = if (ui.healthEnergyGoalsEnabled) null else {
+                        {
+                            close()
+                            vm.container.navigator.showSettings(SettingsCategory.GOALS_NUTRITION, SettingsTarget.ENERGY_BURN)
+                        }
+                    },
+                    onDismissRequest = close
+                )
+            }
         }
     }
 

@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">운동 칼로리는 이렇게 계산돼요</string>
+    <string name="workout_calories_goal_title">목표에는 이미 운동이 포함돼 있어요</string>
+    <string name="workout_calories_goal_text">운동은 활동 수준에 들어 있어서, 또 더하면 두 번 계산돼요.</string>
+    <string name="workout_calories_logs_title">식사와 체중만 기록하세요</string>
+    <string name="workout_calories_logs_text">약 3주 뒤면 어디서 운동하든 Fud AI가 내 결과를 바탕으로 실제 소모 칼로리를 추정할 수 있어요.</string>
+    <string name="workout_calories_watch_title">워치에는 다른 숫자가 보일 수 있어요</string>
+    <string name="workout_calories_watch_text">가만히 있어도 소모되는 칼로리가 포함될 수 있어요. Fud AI의 운동 추정값에는 들어가지 않아요.</string>
+    <string name="workout_calories_energy_title">목표를 워치에 맞추고 싶나요?</string>
+    <string name="workout_calories_energy_text">‘에너지 소모 목표’를 켜면 내 기록이 충분해질 때까지 Health Connect를 사용해요.</string>
+</resources>

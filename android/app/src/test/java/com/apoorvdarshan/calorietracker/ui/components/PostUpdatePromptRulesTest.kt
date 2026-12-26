@@ -1,5 +1,9 @@
 package com.apoorvdarshan.calorietracker.ui.components
 
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.mutablePreferencesOf
+import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.PlannedExercise
 import com.apoorvdarshan.calorietracker.models.PlannedSet
 import com.apoorvdarshan.calorietracker.models.UpdateAsk
@@ -79,12 +83,38 @@ class PostUpdatePromptRulesTest {
     @Test
     fun `the shortcuts introduction waits for the offer before it`() {
         for (step in 0..1) {
-            assertFalse(PostUpdatePromptRules.shouldIntroduceShortcuts(outsideWorkouts(), step))
+            assertFalse(shouldIntroduceShortcuts(outsideWorkouts(), step))
             // Not needed or already seen: it follows in the same launch.
-            assertTrue(PostUpdatePromptRules.shouldIntroduceShortcuts(outsideWorkouts(trainsOutsideApp = true), step))
-            assertTrue(PostUpdatePromptRules.shouldIntroduceShortcuts(outsideWorkouts(seen = true), step))
+            assertTrue(shouldIntroduceShortcuts(outsideWorkouts(trainsOutsideApp = true), step))
+            assertTrue(shouldIntroduceShortcuts(outsideWorkouts(seen = true), step))
         }
-        assertFalse(PostUpdatePromptRules.shouldIntroduceShortcuts(outsideWorkouts(seen = true), step = 2))
+        assertFalse(shouldIntroduceShortcuts(outsideWorkouts(seen = true), step = 2))
+    }
+
+    @Test
+    fun `workout calories are explained after the offer and before the shortcuts`() {
+        assertFalse(PostUpdatePromptRules.shouldExplainWorkoutCalories(outsideWorkouts(), seen = false))
+        // Not needed, already seen, or a profile that can't be read: it follows in the same launch.
+        for (offer in listOf(OutsideWorkouts.DONE, OutsideWorkouts.SEEN, null)) {
+            assertTrue(PostUpdatePromptRules.shouldExplainWorkoutCalories(offer, seen = false))
+            assertFalse(shouldIntroduceShortcuts(offer, step = 0, workoutCaloriesSeen = false))
+            // Once only; then the shortcuts get their turn.
+            assertFalse(PostUpdatePromptRules.shouldExplainWorkoutCalories(offer, seen = true))
+            assertTrue(shouldIntroduceShortcuts(offer, step = 0))
+        }
+    }
+
+    @Test
+    fun `a new user never gets the workout calories explanation or the other introductions`() {
+        val prefs = mutablePreferencesOf()
+        PreferencesStore.markUpdatePromptsSeen(prefs)
+        assertEquals(2, prefs[intPreferencesKey("updateIntro.homeShortcuts.step")])
+        for (key in listOf(
+            "updateIntro.outsideWorkouts.seen", "updateIntro.workoutCalories.seen",
+            "updateIntro.bluetoothScale.seen", "updateIntro.plus.seen"
+        )) {
+            assertEquals(key, true, prefs[booleanPreferencesKey(key)])
+        }
     }
 
     @Test
@@ -156,6 +186,9 @@ class PostUpdatePromptRulesTest {
         assertFalse(PostUpdatePromptRules.shouldOfferYearly(endingExpiryMillis = expiry - 1_000, shownForMillis = expiry))
         assertTrue(PostUpdatePromptRules.shouldOfferYearly(endingExpiryMillis = expiry + 1_001, shownForMillis = expiry))
     }
+
+    private fun shouldIntroduceShortcuts(offer: OutsideWorkouts?, step: Int, workoutCaloriesSeen: Boolean = true) =
+        PostUpdatePromptRules.shouldIntroduceShortcuts(offer, workoutCaloriesSeen, step)
 
     private val today = LocalDate.parse("2026-12-22")
 

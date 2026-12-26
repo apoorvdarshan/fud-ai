@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Як рахуються калорії тренувань</string>
+    <string name="workout_calories_goal_title">Ваша ціль уже враховує тренування</string>
+    <string name="workout_calories_goal_text">Вони входять у рівень активності. Якщо додати їх ще раз, вони порахуються двічі.</string>
+    <string name="workout_calories_logs_title">Просто записуйте їжу та вагу</string>
+    <string name="workout_calories_logs_text">Приблизно за 3 тижні Fud AI зможе оцінити за вашими результатами, скільки ви витрачаєте насправді, хоч би де ви тренувалися.</string>
+    <string name="workout_calories_watch_title">Годинник може показувати інше число</string>
+    <string name="workout_calories_watch_text">До нього можуть входити калорії, які ви витратили б і в спокої. В оцінках тренувань Fud AI їх немає.</string>
+    <string name="workout_calories_energy_title">Хочете, щоб ціль орієнтувалася на годинник?</string>
+    <string name="workout_calories_energy_text">Увімкніть «Цілі спалювання енергії», щоб використовувати Health Connect, доки не набереться досить ваших записів.</string>
+</resources>

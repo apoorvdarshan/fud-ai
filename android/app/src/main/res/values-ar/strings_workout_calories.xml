@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">كيف تُحتسب سعرات التمارين</string>
+    <string name="workout_calories_goal_title">هدفك يشمل تمارينك بالفعل</string>
+    <string name="workout_calories_goal_text">هي جزء من مستوى نشاطك، وإضافتها مرة أخرى تعني احتسابها مرتين.</string>
+    <string name="workout_calories_logs_title">سجّل طعامك ووزنك فقط</string>
+    <string name="workout_calories_logs_text">بعد نحو 3 أسابيع، يستطيع Fud AI تقدير ما تحرقه فعلًا من نتائجك أنت، أينما تمرّنت.</string>
+    <string name="workout_calories_watch_title">قد تعرض ساعتك رقمًا مختلفًا</string>
+    <string name="workout_calories_watch_text">قد يشمل رقمها سعرات تحرقها حتى وأنت مرتاح، أما تقديرات Fud AI للتمارين فلا تشملها.</string>
+    <string name="workout_calories_energy_title">هل تريد أن يتبع هدفك ساعتك؟</string>
+    <string name="workout_calories_energy_text">شغّل «أهداف حرق الطاقة» لاستخدام Health Connect إلى أن تحل سجلاتك محله.</string>
+</resources>

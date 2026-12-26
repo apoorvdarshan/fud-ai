@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">So zählen Trainingskalorien</string>
+    <string name="workout_calories_goal_title">Dein Ziel enthält dein Training schon</string>
+    <string name="workout_calories_goal_text">Es steckt in deinem Aktivitätslevel. Rechnest du es noch einmal dazu, zählt es doppelt.</string>
+    <string name="workout_calories_logs_title">Trag einfach Essen und Gewicht ein</string>
+    <string name="workout_calories_logs_text">Nach etwa 3 Wochen kann Fud AI aus deinen eigenen Ergebnissen schätzen, was du wirklich verbrennst, egal wo du trainierst.</string>
+    <string name="workout_calories_watch_title">Deine Uhr zeigt vielleicht eine andere Zahl</string>
+    <string name="workout_calories_watch_text">Darin können Kalorien stecken, die du auch in Ruhe verbrennst. Die Trainingsschätzungen von Fud AI lassen sie weg.</string>
+    <string name="workout_calories_energy_title">Soll dein Ziel deiner Uhr folgen?</string>
+    <string name="workout_calories_energy_text">Schalte „Energieverbrauchsziele“ ein, um Health Connect zu nutzen, bis deine eigenen Daten übernehmen.</string>
+</resources>

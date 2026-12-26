@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">Jak liczą się kalorie z treningów</string>
+    <string name="workout_calories_goal_title">Twój cel już uwzględnia treningi</string>
+    <string name="workout_calories_goal_text">Są częścią Twojego poziomu aktywności, więc po ponownym dodaniu liczyłyby się podwójnie.</string>
+    <string name="workout_calories_logs_title">Wystarczy zapisywać jedzenie i wagę</string>
+    <string name="workout_calories_logs_text">Po około 3 tygodniach Fud AI może oszacować z Twoich własnych wyników, ile naprawdę spalasz, gdziekolwiek trenujesz.</string>
+    <string name="workout_calories_watch_title">Zegarek może pokazywać inną liczbę</string>
+    <string name="workout_calories_watch_text">Może ona obejmować kalorie spalane także w spoczynku. Szacunki treningów w Fud AI ich nie liczą.</string>
+    <string name="workout_calories_energy_title">Chcesz, żeby cel podążał za zegarkiem?</string>
+    <string name="workout_calories_energy_text">Włącz „Cele spalania energii”, aby używać Health Connect, dopóki nie zastąpią go Twoje własne dane.</string>
+</resources>

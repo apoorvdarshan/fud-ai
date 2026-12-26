@@ -54,6 +54,8 @@ import com.apoorvdarshan.calorietracker.services.hosted.HostedPrompt
 import com.apoorvdarshan.calorietracker.services.study.WeightStudy
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleIntroDialog
+import com.apoorvdarshan.calorietracker.ui.settings.SettingsCategory
+import com.apoorvdarshan.calorietracker.ui.settings.SettingsTarget
 import com.apoorvdarshan.calorietracker.ui.study.WeightStudyDialog
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedData
 import com.apoorvdarshan.calorietracker.ui.wrapped.WrappedDebugHost
@@ -119,9 +121,13 @@ object PostUpdatePromptRules {
             workouts.dayPlans.any { (day, plan) -> lately(day) && plan.exercises.any { it.hasCalculableWork } }
     }
 
-    /** The Home shortcuts introduction comes after the offer above: one pop-up per launch. */
-    fun shouldIntroduceShortcuts(outsideWorkouts: OutsideWorkouts?, step: Int): Boolean =
-        outsideWorkouts != OutsideWorkouts.SHOW && step in 0..1
+    /** "How workout calories count" comes after the offer above: one pop-up per launch. */
+    fun shouldExplainWorkoutCalories(outsideWorkouts: OutsideWorkouts?, seen: Boolean): Boolean =
+        outsideWorkouts != OutsideWorkouts.SHOW && !seen
+
+    /** The Home shortcuts introduction comes after both. */
+    fun shouldIntroduceShortcuts(outsideWorkouts: OutsideWorkouts?, workoutCaloriesSeen: Boolean, step: Int): Boolean =
+        outsideWorkouts != OutsideWorkouts.SHOW && workoutCaloriesSeen && step in 0..1
 
     /**
      * The Home shortcuts introduction's step (see [ShortcutUpdateDialog]). Step 1, which asks to
@@ -163,7 +169,7 @@ object PostUpdatePromptRules {
  * the stories, then after Close the four pop-ups that follow them, as the launch's only chain.
  * Right after it, and before the Home shortcuts introduction and the rest, comes the one-time
  * offer to turn on "I work out outside Fud AI", also alone on its launch; whoever doesn't need it
- * goes straight on to the next one.
+ * goes straight on to the next one: how workout calories count, once for everyone, alone too.
  *
  * To follow and to tip are each asked once across all of these ([UpdateAsk]): a pop-up leaves
  * out what was already asked when it opened.
@@ -183,6 +189,8 @@ fun PostUpdatePromptsHost(
     var shortcutStep by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(2) }
     // Saved, so a rotation keeps it on screen.
     var showOutsideWorkouts by rememberSaveable { mutableStateOf(false) }
+    var showWorkoutCalories by rememberSaveable { mutableStateOf(false) }
+    var energyBurnOn by rememberSaveable { mutableStateOf(false) }
     var showMeetDeveloper by remember { mutableStateOf(false) }
     var showProductHuntLaunch by remember { mutableStateOf(false) }
     var showWhatsNew by remember { mutableStateOf(false) }
@@ -373,7 +381,7 @@ fun PostUpdatePromptsHost(
         // above opens it and nothing else here shows.
         if (WrappedLoader.launchStep(container) != WrappedLaunchStep.None) return@LaunchedEffect
         // Still open after a rotation: the asks it has just made must not count as done here.
-        if (showOutsideWorkouts || shortcutStep in 0..1) return@LaunchedEffect
+        if (showOutsideWorkouts || showWorkoutCalories || shortcutStep in 0..1) return@LaunchedEffect
         // Both reads wait for what is saved. Without a readable profile there is no setting to
         // offer, so this waits for a later launch.
         val outsideWorkouts = container.profileRepository.current()?.let { profile ->
@@ -393,11 +401,17 @@ fun PostUpdatePromptsHost(
             PostUpdatePromptRules.OutsideWorkouts.DONE -> prefs.setHasSeenOutsideWorkoutsIntro(true)
             PostUpdatePromptRules.OutsideWorkouts.SEEN, null -> Unit
         }
+        val workoutCaloriesSeen = prefs.hasSeenWorkoutCaloriesIntro.first()
+        if (PostUpdatePromptRules.shouldExplainWorkoutCalories(outsideWorkouts, workoutCaloriesSeen)) {
+            energyBurnOn = prefs.healthEnergyGoalsEnabled.first() && prefs.healthConnectEnabled.first()
+            if (canInterrupt()) showWorkoutCalories = true
+            return@LaunchedEffect
+        }
         val askedBefore = prefs.updateAsksMade()
         val savedStep = prefs.shortcutIntroStep.first()
         val pendingStep = PostUpdatePromptRules.settledShortcutStep(savedStep, askedBefore)
         if (pendingStep != savedStep) prefs.setShortcutIntroStep(pendingStep)
-        if (PostUpdatePromptRules.shouldIntroduceShortcuts(outsideWorkouts, pendingStep)) {
+        if (PostUpdatePromptRules.shouldIntroduceShortcuts(outsideWorkouts, workoutCaloriesSeen, pendingStep)) {
             if (!container.voiceAssistant.isActive) {
                 shortcutAskedBefore = askedBefore
                 shortcutStep = pendingStep
@@ -517,6 +531,24 @@ fun PostUpdatePromptsHost(
                 showOutsideWorkouts = false
                 scope.launch { prefs.setHasSeenOutsideWorkoutsIntro(true) }
             }
+        )
+    }
+
+    if (enabled && showWorkoutCalories) {
+        // Only its own buttons count as having seen it.
+        val finish = {
+            showWorkoutCalories = false
+            scope.launch { prefs.setHasSeenWorkoutCaloriesIntro(true) }
+        }
+        WorkoutCaloriesDialog(
+            onGotIt = { finish() },
+            onOpenEnergyBurn = if (energyBurnOn) null else {
+                {
+                    finish()
+                    container.navigator.showSettings(SettingsCategory.GOALS_NUTRITION, SettingsTarget.ENERGY_BURN)
+                }
+            },
+            onDismissRequest = {}
         )
     }
 

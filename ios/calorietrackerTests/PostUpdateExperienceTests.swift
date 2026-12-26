@@ -34,7 +34,7 @@ struct PostUpdateExperienceTests {
         #expect(defaults.integer(forKey: PostUpdatePrompts.shortcutIntroStepKey) == 2)
         for key in [
             PostUpdatePrompts.mascotCafeSeenKey, PostUpdatePrompts.outsideWorkoutsSeenKey,
-            PostUpdatePrompts.bluetoothScaleIntroSeenKey,
+            PostUpdatePrompts.workoutCaloriesSeenKey, PostUpdatePrompts.bluetoothScaleIntroSeenKey,
             PostUpdatePrompts.plusIntroSeenKey, PostUpdatePrompts.hostedUpsellSeenKey,
             PostUpdatePrompts.meetDeveloperSeenKey, PostUpdatePrompts.whatsNewSeenKey,
         ] {
@@ -166,7 +166,10 @@ struct PostUpdateExperienceTests {
 
     @Test func outsideWorkoutsComeBeforeTheOtherIntroductionsAndAloneOnTheirLaunch() {
         func next(_ offer: PostUpdatePrompts.OutsideWorkoutsOffer, step: Int, scaleSeen: Bool) -> PostUpdatePrompts.UpdateIntro {
-            PostUpdatePrompts.nextIntro(outsideWorkouts: offer, shortcutIntroStep: step, bluetoothScaleIntroSeen: scaleSeen)
+            PostUpdatePrompts.nextIntro(
+                outsideWorkouts: offer, workoutCaloriesSeen: true,
+                shortcutIntroStep: step, bluetoothScaleIntroSeen: scaleSeen
+            )
         }
         #expect(next(.show, step: 0, scaleSeen: false) == .outsideWorkouts)
         #expect(next(.show, step: 2, scaleSeen: true) == .outsideWorkouts)
@@ -176,6 +179,62 @@ struct PostUpdateExperienceTests {
             #expect(next(offer, step: 1, scaleSeen: false) == .shortcuts)
             #expect(next(offer, step: 2, scaleSeen: false) == .bluetoothScale)
             #expect(next(offer, step: 2, scaleSeen: true) == .plus)
+        }
+    }
+
+    @Test func workoutCaloriesComeAfterTheOutsideWorkoutsOfferAndBeforeTheOthers() {
+        func next(_ offer: PostUpdatePrompts.OutsideWorkoutsOffer, seen: Bool, step: Int, scaleSeen: Bool) -> PostUpdatePrompts.UpdateIntro {
+            PostUpdatePrompts.nextIntro(
+                outsideWorkouts: offer, workoutCaloriesSeen: seen,
+                shortcutIntroStep: step, bluetoothScaleIntroSeen: scaleSeen
+            )
+        }
+        #expect(next(.show, seen: false, step: 0, scaleSeen: false) == .outsideWorkouts)
+        for offer in [PostUpdatePrompts.OutsideWorkoutsOffer.markSeen, .skip] {
+            #expect(next(offer, seen: false, step: 0, scaleSeen: false) == .workoutCalories)
+            // Someone who finished every other introduction gets it too, once.
+            #expect(next(offer, seen: false, step: 2, scaleSeen: true) == .workoutCalories)
+            #expect(next(offer, seen: true, step: 2, scaleSeen: true) == .plus)
+        }
+    }
+
+    @Test func aNewUserNeverGetsTheWorkoutCaloriesIntroduction() throws {
+        let suite = "PostUpdateExperienceTests.workoutCalories.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        func next() -> PostUpdatePrompts.UpdateIntro {
+            PostUpdatePrompts.nextIntro(
+                outsideWorkouts: .skip, workoutCaloriesSeen: defaults.bool(forKey: PostUpdatePrompts.workoutCaloriesSeenKey),
+                shortcutIntroStep: 2, bluetoothScaleIntroSeen: true
+            )
+        }
+        #expect(PostUpdatePrompts.workoutCaloriesSeenKey == "updateIntro.workoutCalories.seen")
+        #expect(next() == .workoutCalories)
+        PostUpdatePrompts.markAllSeenForFreshInstall(defaults)
+        #expect(next() == .plus)
+    }
+
+    @Test func workoutCaloriesAreExplainedInEveryLanguage() throws {
+        for language in LocalizationCatalogTests.appLanguages {
+            let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"), "\(language)")
+            let bundle = try #require(Bundle(path: path))
+            func text(_ key: String, _ table: String? = WorkoutCaloriesIntro.table) -> String {
+                bundle.localizedString(forKey: key, value: "missing", table: table)
+            }
+            for key in [
+                "How workout calories count", "Your goal already includes workouts",
+                "They’re part of your Activity Level, so adding them again would count them twice.",
+                "Just log food and weight",
+                "After about 3 weeks, Fud AI can estimate your real burn from your own results, wherever you work out.",
+                "Your watch may show a different number",
+                "It can include calories you’d burn at rest, which Fud AI’s workout estimates leave out.",
+                "Want your goal to follow your watch?",
+            ] {
+                #expect(text(key) != "missing", "\(language): \(key)")
+            }
+            // It names the setting as the switch in Settings does.
+            #expect(text("Got it", nil) != "missing", "\(language)")
+            #expect(text("Turn on Energy Burn to use Apple Health until your own logs take over.").contains(text("Energy Burn", nil)), "\(language)")
         }
     }
 

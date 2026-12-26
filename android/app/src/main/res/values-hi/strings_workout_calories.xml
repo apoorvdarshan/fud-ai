@@ -1,0 +1,11 @@
+<resources>
+    <string name="workout_calories_title">वर्कआउट की कैलोरी कैसे गिनी जाती है</string>
+    <string name="workout_calories_goal_title">आपके लक्ष्य में वर्कआउट पहले से शामिल हैं</string>
+    <string name="workout_calories_goal_text">वे आपके गतिविधि स्तर का हिस्सा हैं, इसलिए दोबारा जोड़ने पर वे दो बार गिने जाएँगे।</string>
+    <string name="workout_calories_logs_title">बस खाना और वज़न लॉग करें</string>
+    <string name="workout_calories_logs_text">लगभग 3 हफ़्ते बाद Fud AI आपके अपने नतीजों से आपकी असली कैलोरी खपत का अनुमान लगा सकता है, चाहे आप कहीं भी वर्कआउट करें।</string>
+    <string name="workout_calories_watch_title">आपकी घड़ी अलग संख्या दिखा सकती है</string>
+    <string name="workout_calories_watch_text">उसमें वे कैलोरी भी हो सकती हैं जो आराम करते हुए भी खर्च होतीं। Fud AI के वर्कआउट अनुमानों में वे शामिल नहीं होतीं।</string>
+    <string name="workout_calories_energy_title">चाहते हैं कि लक्ष्य आपकी घड़ी के हिसाब से चले?</string>
+    <string name="workout_calories_energy_text">“एनर्जी बर्न लक्ष्य” चालू करें, ताकि आपके अपने रिकॉर्ड काफ़ी होने तक Health Connect का डेटा इस्तेमाल हो।</string>
+</resources>

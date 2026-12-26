@@ -1,0 +1,12 @@
+<resources>
+    <!-- Shares its words with the iOS app's WorkoutCalories.xcstrings. -->
+    <string name="workout_calories_title">How workout calories count</string>
+    <string name="workout_calories_goal_title">Your goal already includes workouts</string>
+    <string name="workout_calories_goal_text">They’re part of your Activity Level, so adding them again would count them twice.</string>
+    <string name="workout_calories_logs_title">Just log food and weight</string>
+    <string name="workout_calories_logs_text">After about 3 weeks, Fud AI can estimate your real burn from your own results, wherever you work out.</string>
+    <string name="workout_calories_watch_title">Your watch may show a different number</string>
+    <string name="workout_calories_watch_text">It can include calories you’d burn at rest, which Fud AI’s workout estimates leave out.</string>
+    <string name="workout_calories_energy_title">Want your goal to follow your watch?</string>
+    <string name="workout_calories_energy_text">Turn on Energy Burn Goals to use Health Connect until your own logs take over.</string>
+</resources>

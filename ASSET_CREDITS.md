@@ -4,6 +4,8 @@ Exercise data, names, instructions, and the Free Exercise DB catalogue IDs in th
 
 Workout illustration frames shown in the app (gender-aware transparent PNG sequences) are Fud AI–authored artwork. The canonical frames live in `shared/workout-vectors/`; the apps bundle only the frame manifest and download individual frames on demand from Fud AI's asset CDN (see `shared/workout-vectors/README.md`). Upstream Free Exercise DB JPEG photos are not shipped; every catalogue exercise uses the illustrated set.
 
+The food photos in `docs/readme/` are CC0 or public domain, mostly from Wikimedia Commons, and cut out by us. The ones on the website are listed in [`web/assets/food/README.md`](web/assets/food/README.md).
+
 Barcode product lookups are powered by the [Open Food Facts](https://world.openfoodfacts.org) database, queried live via its public API. Open Food Facts data is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); the database is made by a community of contributors. Fud AI does not bundle the database — nutrition facts are fetched per scanned barcode.
 
 The optional USDA reference values and the nutrition facts shown while an analysis runs use [USDA FoodData Central](https://fdc.nal.usda.gov/) SR Legacy (April 2018) data, which is in the public domain. A subset is bundled in both apps; see `shared/reference-foods/README.md` and `shared/waiting-facts/README.md`. U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, 2019. fdc.nal.usda.gov.
@@ -21,5 +23,3 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-
-The food photos in `docs/readme/` are CC0 or public domain, mostly from Wikimedia Commons, and cut out by us. The ones on the website are listed in [`web/assets/food/README.md`](web/assets/food/README.md).

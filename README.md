@@ -44,6 +44,10 @@ Most calorie apps make you search a list. This one listens.
 npx fud-ai demo
 ```
 
+Adding a meal on a computer looks like this:
+
+<img src="docs/readme/demo-computer.webp" width="100%" alt="Moving demo: typing 2 eggs and toast on a computer, checking 253 kcal and adding it to the diary">
+
 ## What you can do
 
 <table>
@@ -203,6 +207,8 @@ Real screens with made-up data, captured with [`scripts/screenshots/capture-ios.
 
 <img src="docs/readme/terminal.webp" width="100%" alt="Fud AI in a terminal: Home, Progress and Health">
 
+<p align="center"><img src="docs/readme/demo-terminal.webp" width="760" alt="Moving demo: fud-ai log 2 eggs and toast in a terminal, 253 kcal, saved"></p>
+
 ```sh
 npx fud-ai tui                    # the whole app, in your terminal
 fud-ai log 2 eggs and toast       # or one line at a time
@@ -218,14 +224,28 @@ fud-ai water 500ml
 
 ## New in this version
 
-<!-- NEWS -->
 **On the phone (9.3.0)**
 
-- **Your 2026 Wrapped.** Your year of logging, card by card. In Progress until January 31.
+<p align="center"><img src="docs/readme/news-wrapped.webp" width="100%" alt="Your 2026, in food: five Wrapped cards with days logged, calories, top foods and a summary to share"></p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/readme/news-forecast.webp" alt="See where you're heading: the Weight Forecast chart with dates for the next kilos and the goal"><br><b>Weight forecast.</b> When you may reach your goal, on your calorie goal and at your recent pace.</td>
+    <td width="50%" valign="top"><img src="docs/readme/news-water.webp" alt="Probably just water: a note under a sudden weight jump"><br><b>Calmer scale days.</b> A note tells you when a jump is probably water, not fat.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/readme/news-plan.webp" alt="Tuesday's breakfast? Done. A planned day in the diary"><br><b>Plan two weeks ahead.</b> Planned food counts once the day comes.</td>
+    <td width="50%" valign="top"><img src="docs/readme/news-repeat.webp" alt="Same latte? It logs itself. The Repeat screen with weekdays chosen"><br><b>Repeat a food.</b> Pick the days and the time, and it goes in by itself.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/readme/news-minerals.webp" alt="You ate metal today: the list of ten minerals"><br><b>12 more vitamins and minerals</b>, and optional USDA values for generic foods.</td>
+    <td width="50%" valign="top"><img src="docs/readme/news-unit.webp" alt="One blue mug. Works. The Add Unit screen"><br><b>Your own units.</b> A mug, a bowl, a handful. Say what one weighs and use it.</td>
+  </tr>
+</table>
+
+Also new:
+
 - **A new Home and food camera.** Maintenance and deficit beside the gauge, and a flashlight button for dark restaurants.
-- **Weight forecast.** When you may reach your goal, on your calorie goal and at your recent pace.
-- **Plan two weeks ahead**, or let a food log itself on the days you choose.
-- **12 more vitamins and minerals**, your own serving units, and optional USDA values.
 - **A Health page** with a diet quality score and a health age estimate. Not a medical assessment.
 - **Connect to Computer**, and as many backup AI models as you like.
 

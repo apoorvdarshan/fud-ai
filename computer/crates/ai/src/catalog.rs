@@ -1319,6 +1319,25 @@ mod tests {
     }
 
     #[test]
+    fn local_models_have_room_to_think() {
+        let mut local = 0;
+        for provider in all().iter().filter(|provider| provider.kind == Kind::Local) {
+            assert_eq!(
+                provider.token_limit("gemma4:e4b"),
+                ANSWER_TOKENS + THINKING_TOKENS,
+                "{}",
+                provider.id
+            );
+            local += 1;
+        }
+        assert!(local > 0);
+        assert_eq!(
+            find("groq").unwrap().token_limit("llama-3.3-70b"),
+            ANSWER_TOKENS
+        );
+    }
+
+    #[test]
     fn thinking_levels() {
         for (model, level) in [
             ("gemini-3.5-flash-lite", Some("minimal")),

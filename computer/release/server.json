@@ -3,7 +3,7 @@
   "name": "io.github.apoorvdarshan/fud-ai",
   "title": "Fud AI",
   "description": "Free calorie tracker. Log food and read your diary, on this computer or from the Fud AI phone app.",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "websiteUrl": "https://www.fud-ai.app/guides/connect-computer",
   "repository": {
     "url": "https://github.com/apoorvdarshan/fud-ai",
@@ -25,7 +25,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "fud-ai",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" }
     }

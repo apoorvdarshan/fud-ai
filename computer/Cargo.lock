@@ -1505,7 +1505,7 @@ dependencies = [
 
 [[package]]
 name = "fud-ai"
-version = "2.2.0"
+version = "2.2.1"
 dependencies = [
  "anstream",
  "anyhow",
@@ -1531,7 +1531,7 @@ dependencies = [
 
 [[package]]
 name = "fud-assistant"
-version = "2.2.0"
+version = "2.2.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1555,7 +1555,7 @@ dependencies = [
 
 [[package]]
 name = "fud-core"
-version = "2.2.0"
+version = "2.2.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1577,7 +1577,7 @@ dependencies = [
 
 [[package]]
 name = "fud-desktop"
-version = "2.2.0"
+version = "2.2.1"
 dependencies = [
  "anyhow",
  "block2",
@@ -1603,7 +1603,7 @@ dependencies = [
 
 [[package]]
 name = "fud-link"
-version = "2.2.0"
+version = "2.2.1"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -1629,7 +1629,7 @@ dependencies = [
 
 [[package]]
 name = "fud-tui"
-version = "2.2.0"
+version = "2.2.1"
 dependencies = [
  "anyhow",
  "arboard",
@@ -1655,7 +1655,7 @@ dependencies = [
 
 [[package]]
 name = "fud-types"
-version = "2.2.0"
+version = "2.2.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -1665,7 +1665,7 @@ dependencies = [
 
 [[package]]
 name = "fud-web"
-version = "2.2.0"
+version = "2.2.1"
 dependencies = [
  "anyhow",
  "async-trait",

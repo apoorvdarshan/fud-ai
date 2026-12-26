@@ -5,6 +5,15 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## computer-v2.2.1
+
+A small fix for AI that runs on your own computer, such as Ollama or LM Studio.
+
+• Some models think before they answer. They could run out of room while thinking, and you saw "Couldn't understand the answer". They have more room now.
+• **Mac:** `Fud-AI.dmg`. **Windows:** `Fud-AI-Setup.exe`. Open the new one and it takes the place of the old one. Your diary stays.
+
+The other files below are for the terminal. `npm install -g fud-ai@latest` or `brew upgrade fud-ai` gets that one.
+
 ## computer-v2.2.0
 
 Fud AI is a real app on Mac and Windows now. Download it, double-click it, and it opens in its own window. No terminal needed.

@@ -41,7 +41,7 @@ NUTRIENTS = {
     1185: ("vitamin_k", "UG", "1"),
     2000: ("sugar", "G", "1"),
 }
-LOCALES = "en ar az cs de es fr hi it ja ko nl pl pt-BR ro ru tr uk zh-Hans".split()
+LOCALES = "en ar az cs de es fr hi id it ja ko nl pl pt-BR ro ru tr uk zh-Hans".split()
 
 
 def read_table(archive, name):
@@ -111,7 +111,7 @@ def localized_resources():
     strings = {key: {"localizations": {}} for key in keys}
     for row in rows:
         locale = row["locale"]
-        qualifier = {"en": "", "pt-BR": "-pt-rBR", "zh-Hans": "-zh-rCN"}.get(locale, f"-{locale}")
+        qualifier = {"en": "", "id": "-in", "pt-BR": "-pt-rBR", "zh-Hans": "-zh-rCN"}.get(locale, f"-{locale}")
         lines = ['<?xml version="1.0" encoding="utf-8"?>', '<resources>']
         for key in keys:
             value = row[key]

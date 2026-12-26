@@ -38,12 +38,14 @@ struct WaitingFactCardTests {
     @Test func shipsTheWholeCatalogAndEveryLanguageHasTheSameFacts() async {
         let catalog = await WaitingFactCatalog.loaded.value
         #expect(catalog.foods.count == 140)
-        for language in ["en", "ar", "az", "cs", "de", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"] {
+        for language in ["en", "ar", "az", "cs", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"] {
             #expect(catalog.measurements(language: language).count == 1965)
         }
         let banana = catalog.foods.first { $0.id == 173944 }
         #expect(banana?.values["potassium"] == 358)
         #expect(banana?.names["hi"] == "केला")
+        #expect(banana?.names["id"] == "Pisang")
+        #expect(WaitingFactCatalog.language(for: Locale(identifier: "id_ID")) == "id")
     }
 
     @Test func shuffleUsesEveryFactOnceAndResumesFromTheSavedPosition() throws {

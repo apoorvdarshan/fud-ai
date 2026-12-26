@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/build_calculation_methods.py from shared/calculation-methods/text. -->
+<resources>
+    <string name="calc_intro_title" formatted="false">Cara Fud AI menentukan angkamu</string>
+    <string name="calc_intro_body" formatted="false">Rumus di ponselmu menghitung estimasi awal. Untuk targetmu, AI lalu menyesuaikannya dengan catatanmu, dan ponselmu memeriksa hasilnya. Kalau AI tidak tersedia, rumus menentukan targetmu sendiri.</string>
+    <string name="calc_intro_when" formatted="false">Target ditentukan saat penyiapan awal, saat kamu mengetuk Hitung Ulang Target, saat kamu mengaktifkan Target Adaptif atau mengaktifkan maupun menonaktifkan Energi Terbakar, dan sekitar seminggu sekali selama Target Adaptif aktif. Penyiapan awal dan pembaruan mingguan tidak pernah memakai jatah scan gratis Fud AI; tanpa paket langganan, keduanya memakai rumus.</string>
+    <string name="calc_sent_title" formatted="false">Yang diterima penyedia AI-mu</string>
+    <string name="calc_sent_body" formatted="false">Untuk target, Fud AI mengirim profilmu, target saat ini, hasil rumus, total nutrisi harian, ukuran berat badan, lemak tubuh, dan pita ukur beserta tanggalnya, jumlah latihan, durasi, set dan repetisi, Instruksi AI Khusus darimu, dan, jika Energi Terbakar aktif, energi dari Health Connect. Nama makanan, catatan yang kamu tulis, foto, bahan, dan nama gerakan tidak dikirim untuk ini.</string>
+    <string name="calc_sec_bmr" formatted="false">Metabolisme istirahat (BMR)</string>
+    <string name="calc_mifflin_name" formatted="false">Persamaan Mifflin-St Jeor</string>
+    <string name="calc_mifflin_body" formatted="false">Energi yang dipakai tubuhmu saat istirahat. Dipakai kalau profilmu tidak berisi % lemak tubuh.</string>
+    <string name="calc_mifflin_formula" formatted="false">Pria: 10×berat(kg) + 6,25×tinggi(cm) − 5×usia + 5\nWanita: 10×berat(kg) + 6,25×tinggi(cm) − 5×usia − 161</string>
+    <string name="calc_katch_name" formatted="false">Persamaan Katch-McArdle</string>
+    <string name="calc_katch_body" formatted="false">Dipakai kalau profilmu berisi % lemak tubuh. Persamaan ini menghitung dari massa tanpa lemak (LBM), bukan berat total. Estimasi dari pita ukur tidak dipakai di sini.</string>
+    <string name="calc_katch_formula" formatted="false">BMR = 370 + 21,6 × LBM(kg)\nLBM = berat × (1 − %lemakTubuh)</string>
+    <string name="calc_sec_maintenance" formatted="false">Kalori pemeliharaan (TDEE)</string>
+    <string name="calc_sec_maintenance_body" formatted="false">Kalori yang menjaga berat badanmu tetap stabil. Fud AI memakai estimasi terbaik yang ada: catatanmu dulu, lalu Energi Terbakar, lalu tingkat aktivitasmu.</string>
+    <string name="calc_logs_name" formatted="false">Dari catatan makanan dan berat badanmu</string>
+    <string name="calc_logs_body" formatted="false">Membandingkan yang kamu makan dengan perubahan berat badanmu selama 4 sampai 13 minggu terakhir. Perlu minimal 14 hari yang tercatat lengkap dan penimbangan pada 5 hari, jadi biasanya mulai setelah sekitar 3 minggu. Hasilnya digabungkan dengan estimasi rumus, dan tanda ± menunjukkan selisih yang biasa terjadi.</string>
+    <string name="calc_logs_formula" formatted="false">Pemeliharaan = rata-rata kalori yang dimakan − perubahan berat harian(kg) × 7.700</string>
+    <string name="calc_burn_name" formatted="false">Dari Energi Terbakar</string>
+    <string name="calc_burn_body" formatted="false">Jika Energi Terbakar aktif, Fud AI menghitung rata-rata energi yang dicatat Health Connect selama 14 hari penuh terakhirmu, setelah ada data untuk minimal 3 hari. Estimasi latihan dari Fud AI sendiri tidak dihitung. Jam tangan dan ponsel bisa salah menilai energi yang kamu bakar, jadi catatanmu mengambil alih begitu jumlahnya cukup.</string>
+    <string name="calc_burn_formula" formatted="false">Rata-rata energi total\natau BMR + rata-rata energi aktif</string>
+    <string name="calc_activity_name" formatted="false">Dari tingkat aktivitasmu</string>
+    <string name="calc_activity_body" formatted="false">Estimasi awal. Pilih tingkat yang sudah mencakup latihanmu, karena kalori latihan tidak ditambahkan lagi. Jika “Saya berolahraga di luar Fud AI” aktif, angka Energi Terbakar yang lebih rendah dari ini diabaikan. Faktornya adalah patokan umum; pedoman di sumbernya memakai 1,40 sampai 2,40.</string>
+    <string name="calc_activity_formula" formatted="false">Pemeliharaan = BMR × faktor aktivitas</string>
+    <string name="calc_activity_factors" formatted="false">Jarang Bergerak: 1,2 · Ringan: 1,375 · Sedang: 1,465 · Aktif: 1,55 · Sangat Aktif: 1,725 · Ekstra Aktif: 1,9</string>
+    <string name="calc_sec_target" formatted="false">Target kalori untuk tujuanmu</string>
+    <string name="calc_target_name" formatted="false">Tujuan dan laju</string>
+    <string name="calc_target_body" formatted="false">Laju mingguanmu diubah menjadi selisih harian: di bawah pemeliharaan untuk menurunkan berat badan, atau di atasnya untuk menaikkan. Target hasil perhitungan selalu antara 800 dan 6.000 kkal, jadi progresnya bisa lebih lambat dari laju yang kamu pilih. AI bisa menyempurnakan angkanya, tapi hanya sedikit: ponselmu menjaganya tetap dekat dengan catatanmu, Energi Terbakar, atau rumus, dan menolak jawaban yang tidak masuk hitungan.</string>
+    <string name="calc_target_formula" formatted="false">Selisih harian = laju mingguan(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kkal · 1 lb ≈ 3.500 kkal</string>
+    <string name="calc_forecast_name" formatted="false">Perkiraan berat badan</string>
+    <string name="calc_forecast_body" formatted="false">Menunjukkan kapan kamu bisa mencapai target berat badan kalau makan sesuai target kalori mulai besok, dan ke mana lajumu belakangan ini mengarah. Perlu 7 hari yang tercatat lengkap dalam 3 minggu terakhir dan 2 penimbangan. Tubuh yang lebih ringan butuh lebih sedikit energi dan yang lebih berat butuh lebih banyak, jadi progres melambat seiring waktu. Rentang tanggal menunjukkan seberapa tidak pasti perkiraan ini.</string>
+    <string name="calc_forecast_formula" formatted="false">Perubahan berat harian(kg) = (kalori yang dimakan − pemeliharaan) ÷ 7.700\nPemeliharaan berubah sebesar 10 × faktor aktivitas untuk setiap kg</string>
+    <string name="calc_balance_name" formatted="false">Total defisit atau surplus</string>
+    <string name="calc_balance_body" formatted="false">Progres menjumlahkan selisih antara pemeliharaan dan kalori yang dimakan untuk setiap hari saat kamu mencatat makanan, memakai angka pemeliharaan hari itu sendiri. Hari tanpa makanan tidak dihitung.</string>
+    <string name="calc_balance_formula" formatted="false">Total = pemeliharaan − kalori yang dimakan, dijumlahkan\nMasih tersisa = sisa kg × 7.700</string>
+    <string name="calc_sec_macros" formatted="false">Pembagian makronutrien</string>
+    <string name="calc_macros_name" formatted="false">Target protein, karbohidrat, lemak</string>
+    <string name="calc_macros_body" formatted="false">Titik awal berdasarkan berat badan dan tingkat aktivitasmu. AI bisa menyesuaikan protein dan lemak dalam batas tertentu, dan karbohidrat mendapat kalori yang tersisa. Jika Target Adaptif nonaktif, kamu bisa mengedit atau menguncinya sendiri. Studi di bawah membahas protein; jumlah lemak adalah titik awal dari Fud AI sendiri.</string>
+    <string name="calc_macros_formula" formatted="false">Protein: 0,8–2,2 g per kg menurut tingkat aktivitas, ditambah 0,2 saat menurunkan berat\nLemak: 0,6 g per kg\nKarbohidrat: kalori tersisa ÷ 4</string>
+    <string name="calc_nutrients_name" formatted="false">Target nutrisi lainnya</string>
+    <string name="calc_nutrients_body" formatted="false">Serat, gula, natrium, vitamin, mineral, dan target lainnya dimulai dari jumlah tetap yang sama untuk setiap orang dewasa, mendekati anjuran umum. AI bisa menyesuaikannya untukmu, dan target yang kamu atur sendiri tetap dipertahankan. Air dimulai dari 2.000 ml dan puasa dari 16 jam. Keduanya tidak dihitung dari tubuhmu.</string>
+    <string name="calc_nutrients_formula" formatted="false">Serat 30 g · Gula 50 g · Gula tambahan 25 g\nLemak jenuh 20 g · Natrium 2.300 mg\nKalium 3.500 mg · Kafein 400 mg</string>
+    <string name="calc_sec_food" formatted="false">Nilai gizi makanan</string>
+    <string name="calc_food_name" formatted="false">Asal nilai gizi makanan</string>
+    <string name="calc_food_photo" formatted="false">Foto, suara, dan teks: AI memperkirakan kalori, makro, dan nutrisi.</string>
+    <string name="calc_food_label" formatted="false">Label gizi: AI membaca labelnya dan ponselmu menyesuaikannya dengan porsimu.</string>
+    <string name="calc_food_barcode" formatted="false">Barcode: nilainya berasal dari Open Food Facts, atau dari USDA FoodData Central kalau kamu menambahkan kuncimu sendiri.</string>
+    <string name="calc_food_usda" formatted="false">Jika Nilai Referensi USDA aktif, kalori dan makro makanan yang cocok berasal dari data USDA, bukan dari AI.</string>
+    <string name="calc_food_check" formatted="false">AI bisa salah soal makanan dan porsi, jadi periksa label makanan yang sering kamu makan.</string>
+    <string name="calc_sec_workouts" formatted="false">Latihan</string>
+    <string name="calc_workouts_name" formatted="false">Kalori latihan</string>
+    <string name="calc_workouts_body" formatted="false">Diperkirakan dari gerakan, tingkat usahamu, waktu, dan berat badanmu, dengan hanya menghitung energi di atas kondisi istirahat. Untuk set kekuatan tanpa timer, Fud AI memperkirakan waktunya dari set dan repetisimu. Kalori ini hanya untuk informasi dan tidak pernah mengubah target kalorimu.</string>
+    <string name="calc_workouts_formula" formatted="false">kkal = (MET − 1) × 3,5 × berat(kg) ÷ 200 × menit\nUsaha sedang: jalan kaki 3,8 MET, lari 8,5 MET, latihan kekuatan dengan timer 5 MET</string>
+    <string name="calc_sec_scores" formatted="false">Skor kesehatan</string>
+    <string name="calc_diet_name" formatted="false">Kualitas pola makan</string>
+    <string name="calc_diet_body" formatted="false">Menilai nutrisi dalam makanan yang kamu catat dari 0 sampai 100. Lebih banyak serat, lemak tak jenuh, protein, omega-3, vitamin, dan mineral menaikkannya. Lebih banyak gula tambahan, lemak jenuh, dan natrium menurunkannya. Perlu 3 hari dengan data yang cukup rinci. Skor ini mengikuti pedoman gizi umum, tapi bukan Healthy Eating Index resmi, yang menghitung kelompok makanan.</string>
+    <string name="calc_diet_formula" formatted="false">Skor = poin yang didapat ÷ poin maksimal × 100</string>
+    <string name="calc_age_name" formatted="false">Usia kesehatan</string>
+    <string name="calc_age_body" formatted="false">Dimulai dari usiamu, lalu menambah atau mengurangi tahun untuk berat badan, aktivitas, kualitas pola makan, dan air, paling banyak turun 8 tahun atau naik 12 tahun. Jumlah tahunnya adalah tafsiran Fud AI sendiri atas studi-studi besar, yang sudah dibulatkan. Studi itu menggambarkan kelompok orang, bukan dirimu, jadi ini hanya panduan kasar dan bukan penilaian medis. Bukti untuk air masih lemah, jadi pengaruhnya paling banyak setengah tahun.</string>
+    <string name="calc_age_formula" formatted="false">Usia kesehatan = usiamu + berat badan + aktivitas + kualitas pola makan + air</string>
+    <string name="calc_sec_body" formatted="false">Ukuran tubuh</string>
+    <string name="calc_scale_name" formatted="false">Lemak tubuh dari timbangan Bluetooth</string>
+    <string name="calc_scale_body" formatted="false">Beberapa timbangan mengirim hambatan listrik tubuhmu. Fud AI mengubahnya menjadi lemak tubuh dengan persamaan yang sudah dipublikasikan, dan memakai persamaan atlet pada tingkat aktivitas tinggi. Persamaan itu dibuat dengan alat yang mengukur dari tangan ke kaki, jadi lebih percayai tren daripada angkanya. Hasilnya bisa berbeda dari aplikasi timbanganmu sendiri. Untuk “Lainnya”, hasil pria dan wanita dirata-ratakan.</string>
+    <string name="calc_scale_formula" formatted="false">Massa tanpa lemak, dengan H = tinggi(cm), R = ohm, W = berat(kg)\nPria: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nWanita: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nAtlet: −2,261 + 0,327×H²÷R + 0,525×W (pria + 5,462)\nLemak tubuh = 1 − massa tanpa lemak ÷ berat</string>
+    <string name="calc_tape_name" formatted="false">Lemak tubuh dari pita ukur</string>
+    <string name="calc_tape_body" formatted="false">Metode Angkatan Laut AS, dari leher, pinggang, dan tinggi badanmu, ditambah pinggul untuk wanita. Biasanya meleset 3 sampai 4 poin persentase.</string>
+    <string name="calc_tape_formula" formatted="false">Pria: 495 ÷ (1,0324 − 0,19077×log(pinggang − leher) + 0,15456×log(tinggi)) − 450\nWanita: 495 ÷ (1,29579 − 0,35004×log(pinggang + pinggul − leher) + 0,221×log(tinggi)) − 450</string>
+    <string name="calc_ratios_name" formatted="false">Rasio pinggang dan ukuran rangka</string>
+    <string name="calc_ratios_body" formatted="false">Pinggang ÷ pinggul dan pinggang ÷ tinggi menunjukkan di mana lemakmu tersimpan. Organisasi Kesehatan Dunia mengaitkan pinggang ÷ pinggul 0,90 atau lebih pada pria dan 0,85 atau lebih pada wanita dengan risiko kesehatan yang lebih tinggi. Pedoman Inggris menganjurkan lingkar pinggang di bawah setengah tinggi badanmu. Ukuran rangka adalah tinggi ÷ pergelangan tangan. Ini menggambarkan bentuk tubuhmu, bukan kesehatanmu.</string>
+    <string name="calc_ratios_formula" formatted="false">Rangka kecil: di atas 10,4 (pria) atau 11,0 (wanita)\nRangka besar: di bawah 9,6 (pria) atau 10,1 (wanita)</string>
+    <string name="calc_health_age_outside_workouts" formatted="false">Jika “Saya berolahraga di luar Fud AI” aktif, catatan yang menunjukkan lebih sedikit gerak sama sekali tidak menambah tahun.</string>
+</resources>

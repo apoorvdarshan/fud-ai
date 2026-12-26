@@ -33,7 +33,7 @@ struct SiriWeightParsingTests {
         "165 pounds", "165 lbs", "165 Pfund", "165 pond", "165 libras", "165 libbre",
         "165 livres", "165 de livre", "165 liber", "165 libry", "165 funtów", "165 funt",
         "165 pound", "165 libre", "165 фунтов", "165 磅", "165ポンド", "165파운드",
-        "165 رطل", "165 أرطال", "165 باوند", "165 पाउंड", "165 पौंड",
+        "165 pon", "165 رطل", "165 أرطال", "165 باوند", "165 पाउंड", "165 पौंड",
     ]
 
     /// How a weight in kilograms is said in each app language. An imperial user who
@@ -41,7 +41,7 @@ struct SiriWeightParsingTests {
     nonisolated static let kilogramPhrases = [
         "75 KG", "75 kilos", "75 Kilogramm", "75 kilogramos", "75 chili", "75 chilogrammi",
         "75 kilogrammes", "75 de kilograme", "75 kil", "75 kilogramů", "75 kilogramów",
-        "75 kiloqram", "75 kq", "75 кило", "75 кг", "75公斤", "75千克", "75キロ",
+        "75 kilogram", "berat badan 75 kilo", "75 kiloqram", "75 kq", "75 кило", "75 кг", "75公斤", "75千克", "75キロ",
         "75 キログラム", "75킬로그램", "75키로", "75 كيلو", "75 كغ", "75 किलो", "75 किलोग्राम",
     ]
 
@@ -90,6 +90,8 @@ struct SiriWeightParsingTests {
         #expect(kilograms.kg == 75)
         #expect(try SiriLoggingService.parseWeight("in pounds 165", defaultUnit: .kg).unitName == "pounds")
         #expect(try SiriLoggingService.parseWeight("kilos: 75", defaultUnit: .lbs).unitName == "kilograms")
+        // Spanish "pon" is "put"; only after the number is it the Indonesian pound.
+        #expect(try SiriLoggingService.parseWeight("pon 75", defaultUnit: .kg).unitName == "kilograms")
         // A unit after the number wins over one before it.
         #expect(try SiriLoggingService.parseWeight("not in kilograms, 165 pounds", defaultUnit: .kg).unitName == "pounds")
     }

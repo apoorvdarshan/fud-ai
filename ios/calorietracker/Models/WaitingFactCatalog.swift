@@ -83,7 +83,7 @@ nonisolated struct WaitingFactCatalog: Decodable, Sendable {
         switch locale.language.languageCode?.identifier {
         case "pt": "pt-BR"
         case "zh": "zh-Hans"
-        case "ar", "az", "cs", "de", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "ro", "ru", "tr", "uk":
+        case "ar", "az", "cs", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "ro", "ru", "tr", "uk":
             locale.language.languageCode?.identifier ?? "en"
         default: "en"
         }

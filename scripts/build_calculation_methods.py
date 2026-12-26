@@ -16,8 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TEXT = ROOT / "shared/calculation-methods/text"
 IOS = ROOT / "ios/calorietracker/CalculationMethods.xcstrings"
 ANDROID = ROOT / "android/app/src/main/res"
-LOCALES = "en ar az cs de es fr hi it ja ko nl pl pt-BR ro ru tr uk zh-Hans".split()
-ANDROID_CODES = {"en": "", "pt-BR": "-pt-rBR", "zh-Hans": "-zh-rCN"}
+LOCALES = "en ar az cs de es fr hi id it ja ko nl pl pt-BR ro ru tr uk zh-Hans".split()
+# Android keeps the old code "in" for Indonesian: it never looks in values-id.
+ANDROID_CODES = {"en": "", "id": "-in", "pt-BR": "-pt-rBR", "zh-Hans": "-zh-rCN"}
 NUMBER = re.compile(r"\d+")
 
 

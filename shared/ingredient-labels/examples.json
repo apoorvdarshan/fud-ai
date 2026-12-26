@@ -118,6 +118,15 @@
       "flagged": []
     },
     {
+      "name": "Indonesian, for someone who avoids milk",
+      "text": "Komposisi: tepung terigu, gula, susu bubuk 8,7%, garam. mengandung alergen",
+      "sensitivities": ["milk"],
+      "items": ["tepung terigu", "gula", "susu bubuk 8,7%", "garam"],
+      "notes": ["mengandung alergen"],
+      "paragraph": null,
+      "flagged": ["susu bubuk 8,7%"]
+    },
+    {
       "name": "Japanese",
       "text": "原材料：小麦粉（国内製造、米国産）、砂糖、ゴマ",
       "sensitivities": [],
@@ -216,6 +225,9 @@
     ["حَلِيب", "milk"],
     ["दूध", "milk"],
     ["우유", "milk"],
+    ["susu", "milk"],
+    ["kacang tanah", "peanut"],
+    ["Kedelai", "soy"],
     ["молоко", "milk"],
     ["Œuf", "egg"],
     ["яйцо", "egg"],

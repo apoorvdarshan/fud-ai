@@ -52,6 +52,12 @@
             "value" : "यह शुरुआती अनुमान है। ऐसा स्तर चुनें जिसमें आपके वर्कआउट भी शामिल हों, क्योंकि वर्कआउट की कैलोरी ऊपर से नहीं जोड़ी जाती। “मेरा वर्कआउट Fud AI के बाहर होता है” चालू होने पर, एनर्जी बर्न का आँकड़ा इस अनुमान से कम हो तो उसे नहीं लिया जाता। ये गुणक आम तौर पर इस्तेमाल होने वाले मोटे अनुमान हैं; स्रोत के दिशानिर्देशों में ये 1.40 से 2.40 तक हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimasi awal. Pilih tingkat yang sudah mencakup latihanmu, karena kalori latihan tidak ditambahkan lagi. Jika “Saya berolahraga di luar Fud AI” aktif, angka Energi Terbakar yang lebih rendah dari ini diabaikan. Faktornya adalah patokan umum; pedoman di sumbernya memakai 1,40 sampai 2,40."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -169,6 +175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "गतिहीन: 1.2 · हल्का: 1.375 · मध्यम: 1.465 · सक्रिय: 1.55 · बहुत सक्रिय: 1.725 · अत्यधिक सक्रिय: 1.9"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jarang Bergerak: 1,2 · Ringan: 1,375 · Sedang: 1,465 · Aktif: 1,55 · Sangat Aktif: 1,725 · Ekstra Aktif: 1,9"
           }
         },
         "it" : {
@@ -290,6 +302,12 @@
             "value" : "मेंटेनेंस = BMR × गतिविधि गुणक"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemeliharaan = BMR × faktor aktivitas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -407,6 +425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपके गतिविधि स्तर से"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dari tingkat aktivitasmu"
           }
         },
         "it" : {
@@ -528,6 +552,12 @@
             "value" : "यह आपकी उम्र से शुरू होती है और वज़न, गतिविधि, आहार गुणवत्ता और पानी के हिसाब से साल जोड़ती या घटाती है, ज़्यादा से ज़्यादा 8 साल नीचे या 12 साल ऊपर। ये साल Fud AI ने बड़े अध्ययनों के आधार पर खुद मोटे तौर पर तय किए हैं। वे अध्ययन लोगों के समूहों के बारे में हैं, आपके बारे में नहीं, इसलिए यह एक मोटा अंदाज़ा है, चिकित्सीय आकलन नहीं। पानी के असर के प्रमाण कमज़ोर हैं, इसलिए उससे ज़्यादा से ज़्यादा आधे साल का फ़र्क पड़ता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimulai dari usiamu, lalu menambah atau mengurangi tahun untuk berat badan, aktivitas, kualitas pola makan, dan air, paling banyak turun 8 tahun atau naik 12 tahun. Jumlah tahunnya adalah tafsiran Fud AI sendiri atas studi-studi besar, yang sudah dibulatkan. Studi itu menggambarkan kelompok orang, bukan dirimu, jadi ini hanya panduan kasar dan bukan penilaian medis. Bukti untuk air masih lemah, jadi pengaruhnya paling banyak setengah tahun."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -645,6 +675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्वास्थ्य आयु = आपकी उम्र + वज़न + गतिविधि + आहार गुणवत्ता + पानी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usia kesehatan = usiamu + berat badan + aktivitas + kualitas pola makan + air"
           }
         },
         "it" : {
@@ -766,6 +802,12 @@
             "value" : "स्वास्थ्य आयु"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usia kesehatan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -883,6 +925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“प्रगति” में हर उस दिन के मेंटेनेंस और खाई गई कैलोरी का अंतर जोड़ा जाता है जिस दिन आपने खाना लॉग किया, और इसके लिए उसी दिन का मेंटेनेंस लिया जाता है। जिन दिनों खाना लॉग नहीं हुआ, वे नहीं गिने जाते।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progres menjumlahkan selisih antara pemeliharaan dan kalori yang dimakan untuk setiap hari saat kamu mencatat makanan, memakai angka pemeliharaan hari itu sendiri. Hari tanpa makanan tidak dihitung."
           }
         },
         "it" : {
@@ -1004,6 +1052,12 @@
             "value" : "कुल = मेंटेनेंस − खाई गई कैलोरी, सभी दिनों का जोड़\nअभी बाकी = बचे हुए kg × 7,700"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total = pemeliharaan − kalori yang dimakan, dijumlahkan\nMasih tersisa = sisa kg × 7.700"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1121,6 +1175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कुल डेफ़िसिट या सरप्लस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total defisit atau surplus"
           }
         },
         "it" : {
@@ -1242,6 +1302,12 @@
             "value" : "एनर्जी बर्न चालू होने पर Fud AI पिछले 14 पूरे दिनों में Apple Health में दर्ज ऊर्जा का औसत निकालता है, बशर्ते कम से कम 3 दिनों का डेटा हो। वर्कआउट के लिए Fud AI के अपने अनुमान इसमें शामिल नहीं होते। घड़ियाँ और फ़ोन खर्च हुई ऊर्जा का गलत अंदाज़ा लगा सकते हैं, इसलिए पर्याप्त लॉग होते ही उनकी जगह आपके लॉग इस्तेमाल होते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika Energi Terbakar aktif, Fud AI menghitung rata-rata energi yang dicatat Apple Health selama 14 hari penuh terakhirmu, setelah ada data untuk minimal 3 hari. Estimasi latihan dari Fud AI sendiri tidak dihitung. Jam tangan dan ponsel bisa salah menilai energi yang kamu bakar, jadi catatanmu mengambil alih begitu jumlahnya cukup."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1359,6 +1425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "औसत कुल ऊर्जा\nया BMR + औसत सक्रिय ऊर्जा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rata-rata energi total\natau BMR + rata-rata energi aktif"
           }
         },
         "it" : {
@@ -1480,6 +1552,12 @@
             "value" : "एनर्जी बर्न से"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dari Energi Terbakar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1597,6 +1675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यह आपके लॉग किए खाने के पोषक तत्वों को 0 से 100 तक स्कोर देता है। फ़ाइबर, असंतृप्त फैट, प्रोटीन, ओमेगा-3, विटामिन और खनिज ज़्यादा होने पर स्कोर बढ़ता है। अतिरिक्त चीनी, संतृप्त फैट और सोडियम ज़्यादा होने पर घटता है। इसके लिए पर्याप्त पोषण विवरण वाले 3 दिन चाहिए। यह सामान्य आहार दिशानिर्देशों पर चलता है, लेकिन आधिकारिक Healthy Eating Index नहीं है, जो खाद्य समूहों को गिनता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menilai nutrisi dalam makanan yang kamu catat dari 0 sampai 100. Lebih banyak serat, lemak tak jenuh, protein, omega-3, vitamin, dan mineral menaikkannya. Lebih banyak gula tambahan, lemak jenuh, dan natrium menurunkannya. Perlu 3 hari dengan data yang cukup rinci. Skor ini mengikuti pedoman gizi umum, tapi bukan Healthy Eating Index resmi, yang menghitung kelompok makanan."
           }
         },
         "it" : {
@@ -1718,6 +1802,12 @@
             "value" : "स्कोर = मिले हुए अंक ÷ कुल संभव अंक × 100"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skor = poin yang didapat ÷ poin maksimal × 100"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1835,6 +1925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आहार गुणवत्ता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kualitas pola makan"
           }
         },
         "it" : {
@@ -1956,6 +2052,12 @@
             "value" : "बारकोड: मान Open Food Facts से आते हैं, या अगर आपने अपनी कुंजी जोड़ी है तो USDA FoodData Central से।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barcode: nilainya berasal dari Open Food Facts, atau dari USDA FoodData Central kalau kamu menambahkan kuncimu sendiri."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2073,6 +2175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI खाने और उसकी मात्रा को लेकर गलत हो सकता है, इसलिए जो चीज़ें आप अक्सर खाते हैं उनका लेबल जाँच लें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI bisa salah soal makanan dan porsi, jadi periksa label makanan yang sering kamu makan."
           }
         },
         "it" : {
@@ -2194,6 +2302,12 @@
             "value" : "पोषण लेबल: AI लेबल पढ़ता है और आपका फ़ोन आपकी सर्विंग के हिसाब से मान निकालता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label gizi: AI membaca labelnya dan ponselmu menyesuaikannya dengan porsimu."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2311,6 +2425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "खाने के पोषण मान कहाँ से आते हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asal nilai gizi makanan"
           }
         },
         "it" : {
@@ -2432,6 +2552,12 @@
             "value" : "फ़ोटो, आवाज़ और टेक्स्ट: AI कैलोरी, मैक्रो और पोषक तत्वों का अनुमान लगाता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto, suara, dan teks: AI memperkirakan kalori, makro, dan nutrisi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2549,6 +2675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "USDA संदर्भ मान चालू होने पर, मेल खाने वाले खाद्य पदार्थों की कैलोरी और मैक्रो AI के बजाय USDA डेटा से आते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika Nilai Referensi USDA aktif, kalori dan makro makanan yang cocok berasal dari data USDA, bukan dari AI."
           }
         },
         "it" : {
@@ -2670,6 +2802,12 @@
             "value" : "यह दिखाता है कि कल से अपने कैलोरी लक्ष्य के हिसाब से खाने पर आप लक्ष्य वज़न तक कब पहुँच सकते हैं, और आपकी हाल की गति आपको कहाँ ले जा रही है। इसके लिए पिछले 3 हफ़्तों में 7 पूरी तरह लॉग किए गए दिन और 2 वज़न रिकॉर्ड चाहिए। हल्के शरीर को कम और भारी शरीर को ज़्यादा ऊर्जा चाहिए, इसलिए समय के साथ प्रगति धीमी होती है। तारीखों की रेंज दिखाती है कि यह कितना अनिश्चित है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menunjukkan kapan kamu bisa mencapai target berat badan kalau makan sesuai target kalori mulai besok, dan ke mana lajumu belakangan ini mengarah. Perlu 7 hari yang tercatat lengkap dalam 3 minggu terakhir dan 2 penimbangan. Tubuh yang lebih ringan butuh lebih sedikit energi dan yang lebih berat butuh lebih banyak, jadi progres melambat seiring waktu. Rentang tanggal menunjukkan seberapa tidak pasti perkiraan ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2787,6 +2925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वज़न में रोज़ का बदलाव(kg) = (खाई गई कैलोरी − मेंटेनेंस) ÷ 7,700\nहर kg पर मेंटेनेंस में 10 × गतिविधि गुणक का बदलाव होता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahan berat harian(kg) = (kalori yang dimakan − pemeliharaan) ÷ 7.700\nPemeliharaan berubah sebesar 10 × faktor aktivitas untuk setiap kg"
           }
         },
         "it" : {
@@ -2908,6 +3052,12 @@
             "value" : "वज़न पूर्वानुमान"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan berat badan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3025,6 +3175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“मेरा वर्कआउट Fud AI के बाहर होता है” चालू होने पर, कम हलचल दिखाने वाले लॉग से कोई साल नहीं जुड़ता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika “Saya berolahraga di luar Fud AI” aktif, catatan yang menunjukkan lebih sedikit gerak sama sekali tidak menambah tahun."
           }
         },
         "it" : {
@@ -3146,6 +3302,12 @@
             "value" : "आपके फ़ोन पर फ़ॉर्मूले पहला अनुमान निकालते हैं। लक्ष्य तय करते समय AI उसे आपके लॉग के हिसाब से बदलता है, और आपका फ़ोन नतीजे की जाँच करता है। AI उपलब्ध न हो, तो फ़ॉर्मूले अकेले ही आपके लक्ष्य तय करते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rumus di ponselmu menghitung estimasi awal. Untuk targetmu, AI lalu menyesuaikannya dengan catatanmu, dan ponselmu memeriksa hasilnya. Kalau AI tidak tersedia, rumus menentukan targetmu sendiri."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3263,6 +3425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI आपके आँकड़े कैसे तय करता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara Fud AI menentukan angkamu"
           }
         },
         "it" : {
@@ -3384,6 +3552,12 @@
             "value" : "लक्ष्य सेटअप के दौरान, “लक्ष्य पुनः गणना करें” पर टैप करने पर, अनुकूली लक्ष्य चालू करने पर, एनर्जी बर्न चालू या बंद करने पर, और अनुकूली लक्ष्य चालू रहने पर हफ़्ते में लगभग एक बार तय होते हैं। सेटअप और साप्ताहिक अपडेट में Fud AI का मुफ़्त स्कैन कभी खर्च नहीं होता; प्लान न हो तो उनमें फ़ॉर्मूले इस्तेमाल होते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target ditentukan saat penyiapan awal, saat kamu mengetuk Hitung Ulang Target, saat kamu mengaktifkan Target Adaptif atau mengaktifkan maupun menonaktifkan Energi Terbakar, dan sekitar seminggu sekali selama Target Adaptif aktif. Penyiapan awal dan pembaruan mingguan tidak pernah memakai jatah scan gratis Fud AI; tanpa paket langganan, keduanya memakai rumus."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3501,6 +3675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इसका इस्तेमाल तब होता है जब आपकी प्रोफ़ाइल में बॉडी फैट % हो। यह कुल वज़न के बजाय लीन मास (LBM) से हिसाब लगाता है। टेप के माप से निकला अनुमान यहाँ इस्तेमाल नहीं होता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dipakai kalau profilmu berisi % lemak tubuh. Persamaan ini menghitung dari massa tanpa lemak (LBM), bukan berat total. Estimasi dari pita ukur tidak dipakai di sini."
           }
         },
         "it" : {
@@ -3622,6 +3802,12 @@
             "value" : "BMR = 370 + 21.6 × LBM(kg)\nLBM = वज़न × (1 − शरीर की वसा का प्रतिशत)"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMR = 370 + 21,6 × LBM(kg)\nLBM = berat × (1 − %lemakTubuh)"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3739,6 +3925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कैच-मैकआर्डल समीकरण"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persamaan Katch-McArdle"
           }
         },
         "it" : {
@@ -3860,6 +4052,12 @@
             "value" : "यह पिछले 4 से 13 हफ़्तों में खाई गई कैलोरी की तुलना आपके वज़न में आए बदलाव से करता है। इसके लिए कम से कम 14 पूरी तरह लॉग किए गए दिन और 5 दिनों का वज़न चाहिए, इसलिए यह आम तौर पर लगभग 3 हफ़्ते बाद शुरू होता है। नतीजे को फ़ॉर्मूले के अनुमान के साथ मिलाया जाता है, और ± बताता है कि इसमें आम तौर पर कितनी चूक हो सकती है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membandingkan yang kamu makan dengan perubahan berat badanmu selama 4 sampai 13 minggu terakhir. Perlu minimal 14 hari yang tercatat lengkap dan penimbangan pada 5 hari, jadi biasanya mulai setelah sekitar 3 minggu. Hasilnya digabungkan dengan estimasi rumus, dan tanda ± menunjukkan selisih yang biasa terjadi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3977,6 +4175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मेंटेनेंस = खाई गई औसत कैलोरी − वज़न में रोज़ का बदलाव(kg) × 7,700"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemeliharaan = rata-rata kalori yang dimakan − perubahan berat harian(kg) × 7.700"
           }
         },
         "it" : {
@@ -4098,6 +4302,12 @@
             "value" : "आपके खाने और वज़न के लॉग से"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dari catatan makanan dan berat badanmu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4215,6 +4425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ये आपके वज़न और गतिविधि स्तर पर आधारित शुरुआती मान हैं। AI प्रोटीन और फैट को एक सीमा के भीतर बदल सकता है, और बची हुई कैलोरी कार्ब्स को मिलती है। अनुकूली लक्ष्य बंद होने पर आप इन्हें खुद बदल या लॉक कर सकते हैं। नीचे दिए गए अध्ययन प्रोटीन के बारे में हैं; फैट की मात्रा Fud AI का अपना शुरुआती मान है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titik awal berdasarkan berat badan dan tingkat aktivitasmu. AI bisa menyesuaikan protein dan lemak dalam batas tertentu, dan karbohidrat mendapat kalori yang tersisa. Jika Target Adaptif nonaktif, kamu bisa mengedit atau menguncinya sendiri. Studi di bawah membahas protein; jumlah lemak adalah titik awal dari Fud AI sendiri."
           }
         },
         "it" : {
@@ -4336,6 +4552,12 @@
             "value" : "प्रोटीन: गतिविधि स्तर के अनुसार 0.8–2.2 g प्रति kg, वज़न घटाते समय 0.2 अतिरिक्त\nफैट: 0.6 g प्रति kg\nकार्ब्स: बची हुई कैलोरी ÷ 4"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein: 0,8–2,2 g per kg menurut tingkat aktivitas, ditambah 0,2 saat menurunkan berat\nLemak: 0,6 g per kg\nKarbohidrat: kalori tersisa ÷ 4"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4453,6 +4675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रोटीन, कार्ब्स और फैट के लक्ष्य"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target protein, karbohidrat, lemak"
           }
         },
         "it" : {
@@ -4574,6 +4802,12 @@
             "value" : "यह बताता है कि आराम की हालत में आपका शरीर कितनी ऊर्जा खर्च करता है। इसका इस्तेमाल तब होता है जब आपकी प्रोफ़ाइल में बॉडी फैट % न हो।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energi yang dipakai tubuhmu saat istirahat. Dipakai kalau profilmu tidak berisi % lemak tubuh."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4691,6 +4925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पुरुष: 10×वज़न(kg) + 6.25×ऊँचाई(cm) − 5×आयु + 5\nमहिलाएँ: 10×वज़न(kg) + 6.25×ऊँचाई(cm) − 5×आयु − 161"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pria: 10×berat(kg) + 6,25×tinggi(cm) − 5×usia + 5\nWanita: 10×berat(kg) + 6,25×tinggi(cm) − 5×usia − 161"
           }
         },
         "it" : {
@@ -4812,6 +5052,12 @@
             "value" : "मिफ्लिन-सेंट जियोर समीकरण"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persamaan Mifflin-St Jeor"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4929,6 +5175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़ाइबर, चीनी, सोडियम, विटामिन, खनिज और बाकी लक्ष्य हर वयस्क के लिए एक जैसी तय मात्राओं से शुरू होते हैं, जो सामान्य सिफ़ारिशों के करीब हैं। AI इन्हें आपके हिसाब से बदल सकता है, और आपके खुद तय किए लक्ष्य वैसे ही रहते हैं। पानी का लक्ष्य 2,000 ml और उपवास का 16 घंटे से शुरू होता है। इन दोनों की गणना आपके शरीर के हिसाब से नहीं होती।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serat, gula, natrium, vitamin, mineral, dan target lainnya dimulai dari jumlah tetap yang sama untuk setiap orang dewasa, mendekati anjuran umum. AI bisa menyesuaikannya untukmu, dan target yang kamu atur sendiri tetap dipertahankan. Air dimulai dari 2.000 ml dan puasa dari 16 jam. Keduanya tidak dihitung dari tubuhmu."
           }
         },
         "it" : {
@@ -5050,6 +5302,12 @@
             "value" : "फ़ाइबर 30 g · चीनी 50 g · अतिरिक्त चीनी 25 g\nसंतृप्त फैट 20 g · सोडियम 2,300 mg\nपोटैशियम 3,500 mg · कैफ़ीन 400 mg"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serat 30 g · Gula 50 g · Gula tambahan 25 g\nLemak jenuh 20 g · Natrium 2.300 mg\nKalium 3.500 mg · Kafein 400 mg"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5167,6 +5425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अन्य पोषक तत्वों के लक्ष्य"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target nutrisi lainnya"
           }
         },
         "it" : {
@@ -5288,6 +5552,12 @@
             "value" : "कमर ÷ कूल्हे और कमर ÷ ऊँचाई बताते हैं कि आपके शरीर में चर्बी कहाँ जमा है। विश्व स्वास्थ्य संगठन पुरुषों में 0.90 या उससे ज़्यादा और महिलाओं में 0.85 या उससे ज़्यादा कमर ÷ कूल्हे को स्वास्थ्य के ज़्यादा जोखिम से जोड़ता है। ब्रिटेन के दिशानिर्देश कमर को ऊँचाई के आधे से कम रखने की सलाह देते हैं। शारीरिक बनावट ऊँचाई ÷ कलाई से निकलती है। यह आपके शरीर का ढाँचा बताती है, सेहत नहीं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinggang ÷ pinggul dan pinggang ÷ tinggi menunjukkan di mana lemakmu tersimpan. Organisasi Kesehatan Dunia mengaitkan pinggang ÷ pinggul 0,90 atau lebih pada pria dan 0,85 atau lebih pada wanita dengan risiko kesehatan yang lebih tinggi. Pedoman Inggris menganjurkan lingkar pinggang di bawah setengah tinggi badanmu. Ukuran rangka adalah tinggi ÷ pergelangan tangan. Ini menggambarkan bentuk tubuhmu, bukan kesehatanmu."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5405,6 +5675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "छोटी बनावट: 10.4 (पुरुष) या 11.0 (महिलाएँ) से ऊपर\nबड़ी बनावट: 9.6 (पुरुष) या 10.1 (महिलाएँ) से नीचे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rangka kecil: di atas 10,4 (pria) atau 11,0 (wanita)\nRangka besar: di bawah 9,6 (pria) atau 10,1 (wanita)"
           }
         },
         "it" : {
@@ -5526,6 +5802,12 @@
             "value" : "कमर के अनुपात और शारीरिक बनावट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rasio pinggang dan ukuran rangka"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5643,6 +5925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कुछ वज़न मशीनें आपके शरीर का विद्युत प्रतिरोध भेजती हैं। Fud AI प्रकाशित समीकरणों से इसे बॉडी फैट में बदलता है, और ऊँचे गतिविधि स्तरों पर एथलीटों वाला समीकरण इस्तेमाल करता है। ये समीकरण हाथ से पैर तक मापने वाले उपकरणों से बनाए गए थे, इसलिए संख्या से ज़्यादा रुझान पर भरोसा करें। नतीजा आपकी मशीन के अपने ऐप से अलग हो सकता है। “अन्य” के लिए पुरुषों और महिलाओं के नतीजों का औसत लिया जाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beberapa timbangan mengirim hambatan listrik tubuhmu. Fud AI mengubahnya menjadi lemak tubuh dengan persamaan yang sudah dipublikasikan, dan memakai persamaan atlet pada tingkat aktivitas tinggi. Persamaan itu dibuat dengan alat yang mengukur dari tangan ke kaki, jadi lebih percayai tren daripada angkanya. Hasilnya bisa berbeda dari aplikasi timbanganmu sendiri. Untuk “Lainnya”, hasil pria dan wanita dirata-ratakan."
           }
         },
         "it" : {
@@ -5764,6 +6052,12 @@
             "value" : "लीन मास, जहाँ H = ऊँचाई(cm), R = ओम, W = वज़न(kg)\nपुरुष: −10.68 + 0.65×H²÷R + 0.26×W + 0.02×R\nमहिलाएँ: −9.53 + 0.69×H²÷R + 0.17×W + 0.02×R\nएथलीट: −2.261 + 0.327×H²÷R + 0.525×W (पुरुष + 5.462)\nबॉडी फैट = 1 − लीन मास ÷ वज़न"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Massa tanpa lemak, dengan H = tinggi(cm), R = ohm, W = berat(kg)\nPria: −10,68 + 0,65×H²÷R + 0,26×W + 0,02×R\nWanita: −9,53 + 0,69×H²÷R + 0,17×W + 0,02×R\nAtlet: −2,261 + 0,327×H²÷R + 0,525×W (pria + 5,462)\nLemak tubuh = 1 − massa tanpa lemak ÷ berat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5881,6 +6175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ब्लूटूथ वज़न मशीन से बॉडी फैट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemak tubuh dari timbangan Bluetooth"
           }
         },
         "it" : {
@@ -6002,6 +6302,12 @@
             "value" : "विश्राम चयापचय (BMR)"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metabolisme istirahat (BMR)"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6119,6 +6425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "शरीर के माप"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukuran tubuh"
           }
         },
         "it" : {
@@ -6240,6 +6552,12 @@
             "value" : "खाने के पोषण मान"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nilai gizi makanan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6357,6 +6675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मैक्रोन्यूट्रिएंट विभाजन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembagian makronutrien"
           }
         },
         "it" : {
@@ -6478,6 +6802,12 @@
             "value" : "मेंटेनेंस कैलोरी (TDEE)"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori pemeliharaan (TDEE)"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6595,6 +6925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इतनी कैलोरी पर आपका वज़न स्थिर रहता है। Fud AI उपलब्ध अनुमानों में से सबसे अच्छा लेता है: पहले आपके लॉग, फिर एनर्जी बर्न, फिर आपका गतिविधि स्तर।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori yang menjaga berat badanmu tetap stabil. Fud AI memakai estimasi terbaik yang ada: catatanmu dulu, lalu Energi Terbakar, lalu tingkat aktivitasmu."
           }
         },
         "it" : {
@@ -6716,6 +7052,12 @@
             "value" : "स्वास्थ्य स्कोर"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skor kesehatan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6833,6 +7175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लक्ष्य के लिए कैलोरी लक्ष्य"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target kalori untuk tujuanmu"
           }
         },
         "it" : {
@@ -6954,6 +7302,12 @@
             "value" : "वर्कआउट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latihan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7071,6 +7425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लक्ष्यों के लिए Fud AI आपकी प्रोफ़ाइल, मौजूदा लक्ष्य, फ़ॉर्मूलों के नतीजे, रोज़ के पोषण का कुल जोड़, तारीख के साथ वज़न, बॉडी फैट और टेप के माप, वर्कआउट की संख्या, अवधि, सेट और रेप्स, आपके कस्टम AI निर्देश और एनर्जी बर्न चालू होने पर Apple Health से मिली ऊर्जा का डेटा भेजता है। इसके लिए खाने के नाम, नोट्स, फ़ोटो, सामग्री और एक्सरसाइज़ के नाम नहीं भेजे जाते।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk target, Fud AI mengirim profilmu, target saat ini, hasil rumus, total nutrisi harian, ukuran berat badan, lemak tubuh, dan pita ukur beserta tanggalnya, jumlah latihan, durasi, set dan repetisi, Instruksi AI Khusus darimu, dan, jika Energi Terbakar aktif, energi dari Apple Health. Nama makanan, catatan yang kamu tulis, foto, bahan, dan nama gerakan tidak dikirim untuk ini."
           }
         },
         "it" : {
@@ -7192,6 +7552,12 @@
             "value" : "आपके AI प्रदाता को क्या मिलता है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yang diterima penyedia AI-mu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7309,6 +7675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यह अमेरिकी नौसेना का तरीका है, जिसमें गर्दन, कमर और ऊँचाई के माप लगते हैं, और महिलाओं के लिए कूल्हों का भी। इसमें आम तौर पर 3 से 4 प्रतिशत अंक की चूक होती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metode Angkatan Laut AS, dari leher, pinggang, dan tinggi badanmu, ditambah pinggul untuk wanita. Biasanya meleset 3 sampai 4 poin persentase."
           }
         },
         "it" : {
@@ -7430,6 +7802,12 @@
             "value" : "पुरुष: 495 ÷ (1.0324 − 0.19077×log(कमर − गर्दन) + 0.15456×log(ऊँचाई)) − 450\nमहिलाएँ: 495 ÷ (1.29579 − 0.35004×log(कमर + कूल्हे − गर्दन) + 0.221×log(ऊँचाई)) − 450"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pria: 495 ÷ (1,0324 − 0,19077×log(pinggang − leher) + 0,15456×log(tinggi)) − 450\nWanita: 495 ÷ (1,29579 − 0,35004×log(pinggang + pinggul − leher) + 0,221×log(tinggi)) − 450"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7547,6 +7925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "टेप के माप से बॉडी फैट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemak tubuh dari pita ukur"
           }
         },
         "it" : {
@@ -7668,6 +8052,12 @@
             "value" : "आपकी साप्ताहिक गति से रोज़ का अंतर निकलता है: वज़न घटाने के लिए मेंटेनेंस से कम, बढ़ाने के लिए उससे ज़्यादा। गणना से निकले लक्ष्य 800 से 6,000 kcal के बीच रहते हैं, इसलिए प्रगति आपकी चुनी हुई गति से धीमी हो सकती है। AI इन संख्याओं को बदल सकता है, लेकिन सिर्फ़ थोड़ा: आपका फ़ोन इन्हें आपके लॉग, एनर्जी बर्न या फ़ॉर्मूले के करीब रखता है, और जिस नतीजे का हिसाब न बैठे, उसे नहीं मानता।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laju mingguanmu diubah menjadi selisih harian: di bawah pemeliharaan untuk menurunkan berat badan, atau di atasnya untuk menaikkan. Target hasil perhitungan selalu antara 800 dan 6.000 kkal, jadi progresnya bisa lebih lambat dari laju yang kamu pilih. AI bisa menyempurnakan angkanya, tapi hanya sedikit: ponselmu menjaganya tetap dekat dengan catatanmu, Energi Terbakar, atau rumus, dan menolak jawaban yang tidak masuk hitungan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7785,6 +8175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "रोज़ का अंतर = साप्ताहिक गति(kg) × 7,700 ÷ 7\n1 kg ≈ 7,700 kcal · 1 lb ≈ 3,500 kcal"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selisih harian = laju mingguan(kg) × 7.700 ÷ 7\n1 kg ≈ 7.700 kkal · 1 lb ≈ 3.500 kkal"
           }
         },
         "it" : {
@@ -7906,6 +8302,12 @@
             "value" : "लक्ष्य और गति"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tujuan dan laju"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8023,6 +8425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इसका अनुमान एक्सरसाइज़, आपके प्रयास, समय और वज़न से लगाया जाता है, और सिर्फ़ वही ऊर्जा गिनी जाती है जो आराम की हालत से ज़्यादा खर्च हुई। बिना टाइमर वाले स्ट्रेंथ सेट के लिए Fud AI आपके सेट और रेप्स से समय का अनुमान लगाता है। यह कैलोरी सिर्फ़ जानकारी के लिए है और इससे आपका कैलोरी लक्ष्य कभी नहीं बदलता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diperkirakan dari gerakan, tingkat usahamu, waktu, dan berat badanmu, dengan hanya menghitung energi di atas kondisi istirahat. Untuk set kekuatan tanpa timer, Fud AI memperkirakan waktunya dari set dan repetisimu. Kalori ini hanya untuk informasi dan tidak pernah mengubah target kalorimu."
           }
         },
         "it" : {
@@ -8144,6 +8552,12 @@
             "value" : "kcal = (MET − 1) × 3.5 × वज़न(kg) ÷ 200 × मिनट\nमध्यम प्रयास: पैदल चलना 3.8 MET, दौड़ना 8.5 MET, टाइमर के साथ स्ट्रेंथ 5 MET"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kkal = (MET − 1) × 3,5 × berat(kg) ÷ 200 × menit\nUsaha sedang: jalan kaki 3,8 MET, lari 8,5 MET, latihan kekuatan dengan timer 5 MET"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8261,6 +8675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वर्कआउट कैलोरी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori latihan"
           }
         },
         "it" : {

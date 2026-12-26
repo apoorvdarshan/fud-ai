@@ -128,7 +128,7 @@ import Testing
             "Auto", "Flash", "Photo", "Point the camera at a barcode", "Switch to Barcode to scan a product.",
             "Turn AR on or off right here.", "Turn on Auto-detect barcodes in Settings to scan without switching.",
         ]
-        let languages = ["ar", "az", "cs", "de", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"]
+        let languages = ["ar", "az", "cs", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"]
         for language in languages {
             let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"), "\(language)")
             let bundle = try #require(Bundle(path: path))

@@ -53,7 +53,7 @@ object IngredientLabelParser {
     private val openers = setOf('(', '[', '{', '（', '［', '【')
     private val closers = setOf(')', ']', '}', '）', '］', '】')
     private val headingStems = listOf(
-        "ingred", "zutaten", "składnik", "skladnik", "slozeni", "icindekiler", "tərkib", "terkib",
+        "ingred", "zutaten", "składnik", "skladnik", "slozeni", "icindekiler", "tərkib", "terkib", "komposisi", "bahan",
         "состав", "склад", "配料", "原材料", "원재료", "المكونات", "सामग्री"
     )
     // Includes no-break spaces, which the JVM's \s leaves out but iOS (ICU) collapses.
@@ -70,7 +70,8 @@ object IngredientLabelParser {
         "puede contener", "contiene", "può contenere", "kan sporen", "kan bevatten", "bevat",
         "może zawierać", "zawiera", "pode conter", "contém", "poate conține", "conține",
         "может содержать", "содержит", "може містити", "містить", "může obsahovat", "obsahuje",
-        "eser miktarda", "قد يحتوي", "يحتوي"
+        "eser miktarda", "mengandung", "dapat mengandung", "mungkin mengandung", "diproduksi menggunakan",
+        "قد يحتوي", "يحتوي"
     ).map(::fold)
     private val allergenSpan = Regex(
         "<span\\s+class\\s*=\\s*[\"']allergen[\"']\\s*>(.*?)</span\\s*>",

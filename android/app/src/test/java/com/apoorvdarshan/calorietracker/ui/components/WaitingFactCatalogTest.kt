@@ -14,12 +14,14 @@ class WaitingFactCatalogTest {
             .first { it.isFile }
         val catalog = WaitingFactCatalog.decode(asset.readText())
         assertEquals(140, catalog.foods.size)
-        for (language in "en ar az cs de es fr hi it ja ko nl pl pt-BR ro ru tr uk zh-Hans".split(" ")) {
+        for (language in "en ar az cs de es fr hi id it ja ko nl pl pt-BR ro ru tr uk zh-Hans".split(" ")) {
             assertEquals(1965, catalog.measurements(language).size)
         }
         val banana = catalog.foods.single { it.id == 173944 }
         assertEquals(358.0, banana.values["potassium"])
         assertEquals("केला", banana.names["hi"])
+        assertEquals("Pisang", banana.names["id"])
+        assertEquals("id", WaitingFactCatalog.language(Locale.forLanguageTag("id-ID")))
         assertEquals("zh-Hans", WaitingFactCatalog.language(Locale.SIMPLIFIED_CHINESE))
         assertEquals("en", WaitingFactCatalog.language(Locale.CANADA))
     }

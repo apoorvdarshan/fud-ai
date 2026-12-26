@@ -51,6 +51,12 @@
             "value": "%1$@: प्रति 100 ग्राम %2$@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ per 100 g"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -167,6 +173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कच्चा"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentah"
           }
         },
         "it": {
@@ -287,6 +299,12 @@
             "value": "कच्चा, छिलके के साथ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentah, dengan kulit"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -403,6 +421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सूखा"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikeringkan"
           }
         },
         "it": {
@@ -523,6 +547,12 @@
             "value": "बिना नमक डाले उबला"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direbus, tanpa tambahan garam"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -639,6 +669,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बिना नमक डाले पका"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimasak, tanpa tambahan garam"
           }
         },
         "it": {
@@ -759,6 +795,12 @@
             "value": "पका हुआ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimasak"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -875,6 +917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "छिलके के साथ बेक किया, बिना नमक डाले"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipanggang dengan kulit, tanpa tambahan garam"
           }
         },
         "it": {
@@ -995,6 +1043,12 @@
             "value": "बेक किया हुआ गूदा, बिना नमक डाले"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagian daging, dipanggang, tanpa tambahan garam"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1111,6 +1165,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बिना नमक डाले भुना"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disangrai, tanpa tambahan garam"
           }
         },
         "it": {
@@ -1231,6 +1291,12 @@
             "value": "पूरी तरह उबला"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direbus matang"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1347,6 +1413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सादा, पूर्ण वसा वाले दूध से"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tawar, dari susu full cream"
           }
         },
         "it": {
@@ -1467,6 +1539,12 @@
             "value": "भुना हुआ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipanggang"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1583,6 +1661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बिना नमक डाले"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanpa tambahan garam"
           }
         },
         "it": {

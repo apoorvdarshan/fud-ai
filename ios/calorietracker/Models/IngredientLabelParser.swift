@@ -208,7 +208,7 @@ enum IngredientLabelParser {
     private static let openers: Set<Character> = ["(", "[", "{", "（", "［", "【"]
     private static let closers: Set<Character> = [")", "]", "}", "）", "］", "】"]
     private static let headingStems = [
-        "ingred", "zutaten", "składnik", "skladnik", "slozeni", "icindekiler", "tərkib", "terkib",
+        "ingred", "zutaten", "składnik", "skladnik", "slozeni", "icindekiler", "tərkib", "terkib", "komposisi", "bahan",
         "состав", "склад", "配料", "原材料", "원재료", "المكونات", "सामग्री"
     ]
     /// Precautionary statements that end the list after a full stop even in lower
@@ -219,7 +219,8 @@ enum IngredientLabelParser {
         "puede contener", "contiene", "può contenere", "kan sporen", "kan bevatten", "bevat",
         "może zawierać", "zawiera", "pode conter", "contém", "poate conține", "conține",
         "может содержать", "содержит", "може містити", "містить", "může obsahovat", "obsahuje",
-        "eser miktarda", "قد يحتوي", "يحتوي"
+        "eser miktarda", "mengandung", "dapat mengandung", "mungkin mengandung", "diproduksi menggunakan",
+        "قد يحتوي", "يحتوي"
     ].map(folded)
 
     private static let allergenSpan = try! NSRegularExpression(

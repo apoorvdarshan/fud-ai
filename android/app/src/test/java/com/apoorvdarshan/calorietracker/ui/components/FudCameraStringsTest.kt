@@ -13,7 +13,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 class FudCameraStringsTest {
     private val res = RepoFiles.find("src/main/res")
     private val languageFolders = listOf(
-        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi",
+        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi", "values-in",
         "values-it", "values-ja", "values-ko", "values-nl", "values-pl", "values-pt-rBR", "values-ro",
         "values-ru", "values-tr", "values-uk", "values-zh-rCN"
     )

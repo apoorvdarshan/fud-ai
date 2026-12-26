@@ -24,8 +24,8 @@ ANDROID_RESOURCES = ROOT / "android/app/src/main/res"
 ALLOWLIST = Path(__file__).resolve().with_name("shared_translations_allowlist.txt")
 
 # iOS code -> Android folder suffix, where they differ.
-ANDROID_CODES = {"pt-BR": "pt-rBR", "zh-Hans": "zh-rCN"}
-LANGUAGES = ["ar", "az", "cs", "de", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"]
+ANDROID_CODES = {"id": "in", "pt-BR": "pt-rBR", "zh-Hans": "zh-rCN"}
+LANGUAGES = ["ar", "az", "cs", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"]
 
 PLACEHOLDER = re.compile(r"%(?:(\d+)\$)?[-+0,]*(?:\d+)?(?:\.\d+)?(?:@|(?:ll|l)?[dufsx])|%%|%#@\w+@")
 SAME_CHARACTER = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "\u00a0": " ", "\u202f": " "})

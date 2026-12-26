@@ -12,7 +12,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 /** The health insights table in every language: same keys, same placeholders, and the wording rules. */
 class HealthInsightsResourcesTest {
     private val folders = listOf(
-        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi",
+        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi", "values-in",
         "values-it", "values-ja", "values-ko", "values-nl", "values-pl", "values-pt-rBR", "values-ro",
         "values-ru", "values-tr", "values-uk", "values-zh-rCN"
     )

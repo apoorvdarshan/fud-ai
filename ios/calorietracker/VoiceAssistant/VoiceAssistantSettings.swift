@@ -106,7 +106,7 @@ nonisolated enum VoiceAssistantLanguage: Equatable, Hashable, Sendable {
     }
 
     /// The languages Fud AI is translated into, offered as fixed reply languages.
-    static let choices = ["en", "ar", "az", "cs", "de", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"]
+    static let choices = ["en", "ar", "az", "cs", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans"]
 
     /// A language's name in English, for the model's instructions.
     static func englishName(for code: String) -> String {

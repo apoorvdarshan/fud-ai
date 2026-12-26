@@ -6,6 +6,7 @@ import com.apoorvdarshan.calorietracker.models.SupplementalNutrient
 import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.FoodProductMetadata
 import com.apoorvdarshan.calorietracker.models.IngredientLabelParser
+import com.apoorvdarshan.calorietracker.models.isoLanguage
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import com.apoorvdarshan.calorietracker.services.ai.AiErrorKind
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysisService
@@ -89,7 +90,7 @@ object OpenFoodFactsService {
             .addPathSegments("api/v2/product")
             .addPathSegment("$code.json")
             .addQueryParameter("fields", FIELDS)
-            .addQueryParameter("lc", Locale.getDefault().language)
+            .addQueryParameter("lc", Locale.getDefault().isoLanguage)
             .build()
         val request = Request.Builder()
             .url(url)

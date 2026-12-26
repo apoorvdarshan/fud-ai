@@ -14,7 +14,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 class WaterReminderStringsTest {
     private val res = RepoFiles.find("src/main/res")
     private val languageFolders = listOf(
-        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi",
+        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi", "values-in",
         "values-it", "values-ja", "values-ko", "values-nl", "values-pl", "values-pt-rBR", "values-ro",
         "values-ru", "values-tr", "values-uk", "values-zh-rCN"
     )
@@ -72,6 +72,7 @@ class WaterReminderStringsTest {
             "values-fr" to setOf("one", "many", "other"),
             "values-it" to setOf("one", "many", "other"),
             "values-pt-rBR" to setOf("one", "many", "other"),
+            "values-in" to setOf("other"),
             "values-ja" to setOf("other"),
             "values-ko" to setOf("other"),
             "values-zh-rCN" to setOf("other"),

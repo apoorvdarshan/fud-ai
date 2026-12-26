@@ -10,10 +10,10 @@ import org.w3c.dom.Element
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
-/** The free scans, the Plus introduction and the note about yearly, in English and all 18 app languages. */
+/** The free scans, the Plus introduction and the note about yearly, in English and all 19 app languages. */
 class PlusStringsTest {
     private val folders = listOf(
-        "values", "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi",
+        "values", "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi", "values-in",
         "values-it", "values-ja", "values-ko", "values-nl", "values-pl", "values-pt-rBR", "values-ro",
         "values-ru", "values-tr", "values-uk", "values-zh-rCN"
     )

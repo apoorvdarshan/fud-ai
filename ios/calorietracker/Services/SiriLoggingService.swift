@@ -108,7 +108,7 @@ enum SiriLoggingService {
         ("رطل", .pounds), ("أرطال", .pounds), ("ارطال", .pounds), ("باوند", .pounds),
         ("पाउंड", .pounds), ("पौंड", .pounds), ("पाउण्ड", .pounds),
 
-        // kg, and kilo/kilogram/kila/kil in the Latin-script languages; az kq
+        // kg, and kilo/kilogram/kila/kil in the Latin-script languages, Indonesian too; az kq
         ("kg", .kilograms), ("kil", .kilograms), ("kq", .kilograms),
         // it chilo/chili/chilogrammi
         ("chilo", .kilograms), ("chili", .kilograms),
@@ -122,6 +122,10 @@ enum SiriLoggingService {
         // zh 斤 (500 g), the everyday unit for body weight in China
         ("斤", .jin),
     ]
+
+    /// Indonesian "pon" (pound). Only the whole word right after the number counts:
+    /// Spanish "pon 75" is "put 75".
+    private static let indonesianPound: Substring = "pon"
 
     private static func unit(named word: Substring) -> SpokenWeightUnit? {
         unitWordPrefixes.first(where: { word.hasPrefix($0.prefix) })?.unit
@@ -141,6 +145,7 @@ enum SiriLoggingService {
     /// kilograms is 75").
     private static func spokenUnit(in text: String, around number: Range<String.Index>) -> SpokenWeightUnit? {
         let after = text[number.upperBound...].split(whereSeparator: { !$0.isLetter })
+        if after.first == indonesianPound { return .pounds }
         if let found = after.lazy.compactMap({ unit(named: $0) }).first {
             return found
         }

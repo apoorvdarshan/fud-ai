@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="waiting_fact_measure_per_100g">%1$s: %2$s per 100 g</string>
+    <string name="waiting_fact_prep_raw">Mentah</string>
+    <string name="waiting_fact_prep_raw_skin">Mentah, dengan kulit</string>
+    <string name="waiting_fact_prep_dried">Dikeringkan</string>
+    <string name="waiting_fact_prep_boiled_no_salt">Direbus, tanpa tambahan garam</string>
+    <string name="waiting_fact_prep_cooked_no_salt">Dimasak, tanpa tambahan garam</string>
+    <string name="waiting_fact_prep_cooked">Dimasak</string>
+    <string name="waiting_fact_prep_baked_skin_no_salt">Dipanggang dengan kulit, tanpa tambahan garam</string>
+    <string name="waiting_fact_prep_baked_flesh_no_salt">Bagian daging, dipanggang, tanpa tambahan garam</string>
+    <string name="waiting_fact_prep_roasted_no_salt">Disangrai, tanpa tambahan garam</string>
+    <string name="waiting_fact_prep_hard_boiled">Direbus matang</string>
+    <string name="waiting_fact_prep_plain_whole_milk">Tawar, dari susu full cream</string>
+    <string name="waiting_fact_prep_roasted">Dipanggang</string>
+    <string name="waiting_fact_prep_no_salt">Tanpa tambahan garam</string>
+</resources>

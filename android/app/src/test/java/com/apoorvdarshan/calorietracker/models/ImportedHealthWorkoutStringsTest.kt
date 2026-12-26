@@ -11,10 +11,10 @@ import org.junit.Test
 import java.io.File
 import java.lang.reflect.Modifier
 
-/** Health Connect workout import (#479) ships in English plus all 18 app languages. */
+/** Health Connect workout import (#479) ships in English plus all 19 app languages. */
 class ImportedHealthWorkoutStringsTest {
     private val languageFolders = listOf(
-        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi",
+        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi", "values-in",
         "values-it", "values-ja", "values-ko", "values-nl", "values-pl", "values-pt-rBR", "values-ro",
         "values-ru", "values-tr", "values-uk", "values-zh-rCN"
     )

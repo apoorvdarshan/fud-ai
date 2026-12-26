@@ -13,7 +13,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 /** The Bluetooth scale's words in every language, and what the app declares to use Bluetooth. */
 class BluetoothScaleResourcesTest {
     private val languageFolders = listOf(
-        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi",
+        "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi", "values-in",
         "values-it", "values-ja", "values-ko", "values-nl", "values-pl", "values-pt-rBR", "values-ro",
         "values-ru", "values-tr", "values-uk", "values-zh-rCN"
     )

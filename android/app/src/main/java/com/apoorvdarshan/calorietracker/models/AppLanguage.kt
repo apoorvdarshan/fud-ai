@@ -3,11 +3,21 @@ package com.apoorvdarshan.calorietracker.models
 import java.util.Locale
 
 /**
+ * The language's current ISO 639-1 code. Before Android 15, [Locale.getLanguage] gives
+ * Indonesian its old code "in", which web services and speech models don't know.
+ */
+val Locale.isoLanguage: String
+    get() = if (language == "in") "id" else language
+
+/**
  * In-app UI locales that ship as `values-*` folders. Distinct from [SpeechLanguage]
  * (speech-to-text only). Empty / null tag means follow the device locale.
  */
 object AppLanguage {
-    /** BCP-47 tags matching `res/xml/locales_config.xml` and `values-*`. */
+    /**
+     * BCP-47 tags matching `res/xml/locales_config.xml` and `values-*`. Indonesian is "id" here,
+     * but its folder is `values-in`: Android looks resources up under the old code only.
+     */
     val supportedTags: List<String> = listOf(
         "en",
         "ar",
@@ -17,6 +27,7 @@ object AppLanguage {
         "es",
         "fr",
         "hi",
+        "id",
         "it",
         "ja",
         "ko",

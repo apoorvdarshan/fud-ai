@@ -7,7 +7,7 @@ import Testing
 @MainActor
 struct LocalizationCatalogTests {
     static let appLanguages = [
-        "ar", "az", "cs", "de", "es", "fr", "hi", "it", "ja", "ko",
+        "ar", "az", "cs", "de", "es", "fr", "hi", "id", "it", "ja", "ko",
         "nl", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-Hans",
     ]
 

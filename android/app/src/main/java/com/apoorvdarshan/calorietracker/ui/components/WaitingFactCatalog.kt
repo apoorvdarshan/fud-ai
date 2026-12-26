@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.isoLanguage
 import java.util.Locale
 import java.util.Random
 import java.util.concurrent.ConcurrentHashMap
@@ -57,14 +58,14 @@ internal data class WaitingFactCatalog(val revision: String, val foods: List<Foo
     }
 
     companion object {
-        private val supported = setOf("ar", "az", "cs", "de", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "ro", "ru", "tr", "uk")
+        private val supported = setOf("ar", "az", "cs", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "ro", "ru", "tr", "uk")
         private val json = Json { ignoreUnknownKeys = true }
         val empty = WaitingFactCatalog("fallback", emptyList())
 
-        fun language(locale: Locale): String = when (locale.language) {
+        fun language(locale: Locale): String = when (val language = locale.isoLanguage) {
             "pt" -> "pt-BR"
             "zh" -> "zh-Hans"
-            in supported -> locale.language
+            in supported -> language
             else -> "en"
         }
 

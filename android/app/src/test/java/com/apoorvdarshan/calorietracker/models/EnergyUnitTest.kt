@@ -171,7 +171,7 @@ class EnergyUnitTest {
                 checked++
             }
         }
-        // English plus the 18 app languages.
-        assertEquals(19 * names.size, checked)
+        // English plus the 19 app languages.
+        assertEquals(20 * names.size, checked)
     }
 }

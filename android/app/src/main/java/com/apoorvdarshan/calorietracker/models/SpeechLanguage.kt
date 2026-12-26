@@ -27,7 +27,7 @@ enum class SpeechLanguage(
 
     fun remoteLanguageCode(): String? = when (this) {
         PROVIDER_AUTO -> null
-        DEVICE -> Locale.getDefault().language.takeIf { it.isNotBlank() }
+        DEVICE -> Locale.getDefault().isoLanguage.takeIf { it.isNotBlank() }
         else -> languageCode
     }
 

@@ -16,7 +16,8 @@ delay in completing analysis is involved.
 - Food display names were adapted from [Wikidata's CC0 structured labels](https://www.wikidata.org/wiki/Wikidata:Licensing)
   and edited for food names and variants. If a reliable, specific local label
   was unavailable, the exact English product name is used, not an ambiguous
-  translation. App labels, preparation, number and unit formatting are localized.
+  translation. The Indonesian names were written by hand, not taken from
+  Wikidata. App labels, preparation, number and unit formatting are localized.
 - The amounts are per 100 g edible food as represented in the source (not
   per serving). Zero/missing and small trace values are excluded; recorded
   values are rounded to at most two decimal places. Cards avoid personalized

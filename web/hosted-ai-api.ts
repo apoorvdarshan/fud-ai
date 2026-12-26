@@ -26,6 +26,7 @@
 
 import { audioContainerForMimeType, measureAudioDurationSeconds } from "./hosted-ai-audio";
 import { GEMINI_REQUEST_LIMITS, sanitizeGeminiRequestBody } from "./hosted-ai-gemini-request";
+import { VertexTokenError, needsVertex, vertexAccessToken, vertexBody, vertexGenerateUrl } from "./hosted-ai-vertex";
 import { createLiveResumptionCodec } from "./hosted-ai-live-resumption";
 import {
   D1LedgerStore,
@@ -108,6 +109,7 @@ const REFUND_RETRY_DELAYS_MS: readonly number[] = [100, 400, 1500];
 type HostedAIEnv = Pick<
   Env,
   | "GEMINI_API_KEY"
+  | "VERTEX_SIGNING_KEY"
   | "DEEPGRAM_API_KEY"
   | "REVENUECAT_API_KEY"
   | "HOSTED_AI_LIVE_MODEL"
@@ -152,13 +154,15 @@ class HostedAIError extends Error {
   }
 }
 
+type UpstreamProvider = "gemini" | "vertex" | "deepgram";
+
 /**
  * `detail` must already be safe to log: a short machine token or the output of
  * `summarizeUpstreamErrorBody`, never a raw provider body.
  */
 class UpstreamError extends Error {
   constructor(
-    readonly provider: "gemini" | "deepgram",
+    readonly provider: UpstreamProvider,
     readonly upstreamStatus: number,
     detail: string
   ) {
@@ -609,8 +613,7 @@ function quotaHeaders(quota: QuotaSnapshot): Record<string, string> {
 // MARK: Route handlers
 
 async function prepareGenerate(request: Request, env: HostedAIEnv, plan: HostedPlan): Promise<PreparedRequest> {
-  const geminiKey = env.GEMINI_API_KEY;
-  if (!geminiKey) throw new HostedAIError(503, "gemini_not_configured");
+  const route = geminiRoute(request, env);
 
   const body = await readJsonObjectBody(request, MAX_REQUEST_BODY_BYTES);
 
@@ -658,17 +661,16 @@ async function prepareGenerate(request: Request, env: HostedAIEnv, plan: HostedP
   return {
     imageCount: rawImages.length,
     execute: async (fetchImpl) => {
-      const upstream = await fetchGemini(geminiKey, geminiBody, fetchImpl);
+      const upstream = await fetchGemini(route, geminiBody, fetchImpl);
       const text = extractGeminiText(upstream);
-      if (!text) throw new UpstreamError("gemini", 200, "invalid_upstream_response");
+      if (!text) throw new UpstreamError(route.provider, 200, "invalid_upstream_response");
       return json({ text });
     },
   };
 }
 
 async function prepareGeminiPassthrough(request: Request, env: HostedAIEnv): Promise<PreparedRequest> {
-  const geminiKey = env.GEMINI_API_KEY;
-  if (!geminiKey) throw new HostedAIError(503, "gemini_not_configured");
+  const route = geminiRoute(request, env);
 
   const body = await readJsonObjectBody(request, MAX_GEMINI_PASSTHROUGH_BYTES);
   if (body.requestBody === undefined) {
@@ -685,7 +687,7 @@ async function prepareGeminiPassthrough(request: Request, env: HostedAIEnv): Pro
   }
 
   return {
-    execute: async (fetchImpl) => json(await fetchGemini(geminiKey, sanitized.body, fetchImpl)),
+    execute: async (fetchImpl) => json(await fetchGemini(route, sanitized.body, fetchImpl)),
   };
 }
 
@@ -756,27 +758,50 @@ async function prepareTranscribe(request: Request, env: HostedAIEnv): Promise<Pr
 
 // MARK: Upstream helpers
 
+type GeminiRoute = { provider: "gemini"; apiKey: string } | { provider: "vertex"; signingKey: string };
+
+/** The Gemini API for everyone, except where Google doesn't offer it (see hosted-ai-vertex.ts). */
+function geminiRoute(request: Request, env: HostedAIEnv): GeminiRoute {
+  if (env.VERTEX_SIGNING_KEY && needsVertex(request)) {
+    return { provider: "vertex", signingKey: env.VERTEX_SIGNING_KEY };
+  }
+  if (!env.GEMINI_API_KEY) throw new HostedAIError(503, "gemini_not_configured");
+  return { provider: "gemini", apiKey: env.GEMINI_API_KEY };
+}
+
 async function fetchGemini(
-  apiKey: string,
+  route: GeminiRoute,
   body: Record<string, unknown>,
   fetchImpl: typeof fetch
 ): Promise<Record<string, unknown>> {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${HOSTED_GEMINI_MODEL}:generateContent`;
+  let url = `https://generativelanguage.googleapis.com/v1beta/models/${HOSTED_GEMINI_MODEL}:generateContent`;
+  let payload = body;
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (route.provider === "vertex") {
+    url = vertexGenerateUrl(HOSTED_GEMINI_MODEL);
+    payload = vertexBody(body);
+    try {
+      headers.Authorization = `Bearer ${await vertexAccessToken(route.signingKey, fetchImpl, Date.now())}`;
+    } catch (error) {
+      // The model was not called, so this counts as an unbilled failure and is refunded.
+      if (error instanceof VertexTokenError) throw new UpstreamError("vertex", error.status, error.message);
+      throw error;
+    }
+  } else {
+    headers["X-goog-api-key"] = route.apiKey;
+  }
   const response = await fetchImpl(url, {
     method: "POST",
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-    headers: {
-      "Content-Type": "application/json",
-      "X-goog-api-key": apiKey,
-    },
-    body: JSON.stringify(body),
+    headers,
+    body: JSON.stringify(payload),
   });
-  return await readUpstreamJson(response, "gemini");
+  return await readUpstreamJson(response, route.provider);
 }
 
 async function readUpstreamJson(
   response: Response,
-  provider: "gemini" | "deepgram"
+  provider: UpstreamProvider
 ): Promise<Record<string, unknown>> {
   const raw = await response.text();
   if (!response.ok) {
@@ -823,7 +848,7 @@ export function summarizeUpstreamErrorBody(raw: string): string {
 /** Strips any configured provider secret out of text destined for the logs. */
 function redactSecrets(text: string, env: HostedAIEnv): string {
   let result = text;
-  for (const secret of [env.GEMINI_API_KEY, env.DEEPGRAM_API_KEY, env.REVENUECAT_API_KEY]) {
+  for (const secret of [env.GEMINI_API_KEY, env.VERTEX_SIGNING_KEY, env.DEEPGRAM_API_KEY, env.REVENUECAT_API_KEY]) {
     if (typeof secret === "string" && secret.length >= 8) {
       result = result.split(secret).join("[redacted]");
     }

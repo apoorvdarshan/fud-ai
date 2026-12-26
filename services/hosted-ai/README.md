@@ -181,6 +181,7 @@ Set on the `fud-ai` worker (Dashboard → Workers → fud-ai → Settings → Va
 |----------|-------------|------|
 | `REVENUECAT_API_KEY` | A RevenueCat key that can read `GET /v1/subscribers`: a **v1** secret key (`sk_…`), or the app's public SDK key (production currently uses the Android `goog_…` key, which is read-only and already ships in the app). A **v2** secret key does not work here (RevenueCat answers 403, code 7723), and every hosted request fails with `entitlement_unavailable`. Never ship a secret key in an app binary. | Before enabling hosted mode |
 | `GEMINI_API_KEY` | Google AI Studio key for Flash-Lite and for the voice relay (Gemini Live, sent in the `x-goog-api-key` header) | Production time |
+| `VERTEX_SIGNING_KEY` | Private key (JWK, ES256) for [Vertex AI in Hong Kong](#hong-kong-vertex-ai). Without it, hosted AI fails there. | Hong Kong |
 | `DEEPGRAM_API_KEY` | Deepgram API key for hosted voice STT | Production time |
 | `HOSTED_AI_LIVE_MODEL` | *Optional plain variable, not a secret.* Gemini Live model the voice relay pins, without the `models/` prefix; defaults to `gemini-3.8-live`. Set it under `[vars]` in `web/wrangler.toml` (a dashboard-only value is wiped by the next deploy). A malformed value makes `/live` answer 503 `voice_unavailable`. | Only to change the model |
 | `HOSTED_AI_TRANSCRIBE_MODEL` | *Optional plain variable, not a secret.* `nova-2` (default) or `nova-3`. Anything else fails before the request is charged. Compare WAV/m4a, fixed language, Automatic, latency and metering on staging before promoting `nova-3`. | Only to change recorded dictation |
@@ -194,6 +195,17 @@ npx wrangler secret delete FUD_HOSTED_AI_APP_SECRET   # retire the leaked shared
 ```
 
 Until the provider keys are set, the proxy responds `503 gemini_not_configured` / `deepgram_not_configured` without metering the request. No RevenueCat webhook is required for this design (entitlements are pulled, not pushed), so no webhook secret exists.
+
+## Hong Kong (Vertex AI)
+
+The Gemini API answers calls from Hong Kong with `400 FAILED_PRECONDITION` ("User location is not supported"), and its terms leave Hong Kong out. A Worker calls Google from the data center the request arrived in, so this also hit people elsewhere whose network enters Cloudflare in Hong Kong. For both (`request.cf.country` is `HK` or `request.cf.colo` is `HKG`), `web/hosted-ai-vertex.ts` sends `/generate` and `/gemini` to the same model on Vertex AI, which works there. Everyone else stays on the Gemini API. `/live` (voice) does not use Vertex AI yet, so it still fails in Hong Kong.
+
+No Google key is stored. The Worker signs a statement with `VERTEX_SIGNING_KEY`; Google's token service checks it against the public half and returns a one-hour pass, kept in memory. In the Google Cloud project `gen-lang-client-0739867291`:
+
+- workload identity pool `fud-ai-server`, OIDC provider `cloudflare`, issuer `https://www.fud-ai.app/hosted-ai` with an uploaded public key (nothing is served at that address), accepting only the subject `fud-ai-hosted`;
+- that subject has one custom role, `fudAiVertexPredict`, holding only `aiplatform.endpoints.predict`. A new grant takes a minute or two to work.
+
+To replace the key: make a new P-256 key pair with a new `kid`, upload the public half with `gcloud iam workload-identity-pools providers update-oidc cloudflare --workload-identity-pool fud-ai-server --location global --jwk-json-path <jwks.json>`, and set the private half with `wrangler secret put VERTEX_SIGNING_KEY`. Between the two steps hosted AI fails in Hong Kong only.
 
 ## Deploy checklist
 

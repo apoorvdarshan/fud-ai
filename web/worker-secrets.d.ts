@@ -16,6 +16,12 @@ interface Env {
    */
   GEMINI_API_KEY?: string;
   /**
+   * Private key (JWK) the Worker proves its identity to Google Cloud with, for
+   * people the Gemini API can't serve (hosted-ai-vertex.ts). Without it they get
+   * the Gemini API's refusal.
+   */
+  VERTEX_SIGNING_KEY?: string;
+  /**
    * Optional plain variable (not a secret): the Gemini Live model the voice
    * relay pins, without the `models/` prefix. Defaults to `gemini-3.8-live`;
    * override under `[vars]` in wrangler.toml.

@@ -979,6 +979,7 @@ impl Provider {
     }
 
     /// Models that always think count it against the limit, so they get more room.
+    /// Many local models think too, and their names don't tell, so all of them get it.
     pub fn token_limit(&self, model: &str) -> u32 {
         ANSWER_TOKENS
             + if self
@@ -987,6 +988,7 @@ impl Provider {
                 .iter()
                 .any(|known| known == model)
                 || self.probably_thinks(model)
+                || self.kind == Kind::Local
             {
                 THINKING_TOKENS
             } else {

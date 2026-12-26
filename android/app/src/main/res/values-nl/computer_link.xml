@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">Verbinden met computer</string>
-    <string name="computer_link_footer">Laat de AI op je computer, zoals Claude Code of Codex, Fud AI op deze telefoon gebruiken. Die kan je dagboek lezen, loggen, bewerken en verwijderen, en doelen en instellingen wijzigen. Beide moeten op hetzelfde wifi-netwerk zitten, met Fud AI open op het scherm. Er gaat niets via onze servers, maar wat je AI leest, wordt naar het bedrijf achter die AI gestuurd.</string>
-    <string name="computer_link_set_up">Je computer instellen</string>
+    <string name="computer_link_footer">Gebruik het dagboek van deze telefoon op je computer: in de Fud AI-app voor Mac en Windows of in een AI-app zoals Claude Code of Codex. Ze kunnen je dagboek lezen, loggen, bewerken en verwijderen, en doelen en instellingen wijzigen. Je computer en deze telefoon moeten op hetzelfde wifi-netwerk zitten, met Fud AI open op het scherm van deze telefoon. Er gaat niets via onze servers, maar wat een AI leest, wordt naar het bedrijf erachter gestuurd, tenzij de AI op je computer draait.</string>
+    <string name="computer_link_app">Fud AI voor Mac en Windows</string>
+    <string name="computer_link_ai_app">Een AI-app verbinden</string>
+    <string name="computer_link_set_up_footer">Open fud-ai.app/download op je computer om de app te downloaden. Op dezelfde pagina staan ook de manieren voor Linux en de terminal.</string>
     <string name="computer_link_computers">Verbonden computers</string>
     <string name="computer_link_asks_first">Vragen vóór verwijderen en instellingen</string>
     <string name="computer_link_asks_first_footer">Fud AI vraagt het op deze telefoon voordat een computer iets verwijdert of je doelen, profiel of instellingen wijzigt.</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">Tailscale-adres van deze telefoon: %1$s</string>
     <string name="computer_link_tailscale_off">Zet Tailscale aan op deze telefoon.</string>
     <string name="computer_link_later">Bewaren voor later</string>
-    <string name="computer_link_later_footer">Als je computer deze telefoon niet kan bereiken, bewaart hij wat je logt en voegt hij het toe zodra Fud AI weer open is. De AI-app moet dan op je computer draaien.</string>
-    <string name="computer_link_ready">Houd deze pagina open en zeg tegen de AI op je computer: “Maak verbinding met Fud AI op mijn telefoon.”</string>
-    <string name="computer_link_address">Als die deze telefoon niet kan vinden, geef dan dit adres: %1$s</string>
+    <string name="computer_link_later_footer">Als je computer deze telefoon niet kan bereiken, bewaart hij wat je logt en voegt hij het toe zodra Fud AI hier weer open is. Fud AI of de AI-app moet dan open zijn op je computer.</string>
+    <string name="computer_link_ready">Houd deze pagina open. Kies in de Fud AI-app op je computer “I use Fud AI on my phone” of open Settings → Phone.</string>
+    <string name="computer_link_ready_ai">Zeg in een AI-app: “Maak verbinding met Fud AI op mijn telefoon.”</string>
+    <string name="computer_link_address">Als je computer deze telefoon niet kan vinden, typ daar dan dit adres: %1$s</string>
     <string name="computer_link_connected">Nu verbonden</string>
     <string name="computer_link_last_used">Laatst gebruikt: %1$s</string>
     <string name="computer_link_remove">%1$s verwijderen</string>

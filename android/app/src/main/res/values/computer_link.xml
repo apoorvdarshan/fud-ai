@@ -2,8 +2,10 @@
 <!-- Settings → Connect to Computer, and what the phone asks when a computer wants something. -->
 <resources>
     <string name="computer_link_title">Connect to Computer</string>
-    <string name="computer_link_footer">Lets the AI on your computer, such as Claude Code or Codex, use Fud AI on this phone. It can read your diary, log, edit and delete, and change goals and settings. Both must be on the same Wi-Fi, with Fud AI open on screen. Nothing goes through our servers, but what your AI reads is sent to that AI\'s company.</string>
-    <string name="computer_link_set_up">Set Up Your Computer</string>
+    <string name="computer_link_footer">Use this phone\'s diary on your computer: in the Fud AI app for Mac and Windows, or in an AI app such as Claude Code or Codex. They can read your diary, log, edit and delete, and change goals and settings. Your computer and this phone must be on the same Wi-Fi, with Fud AI open on this phone\'s screen. Nothing goes through our servers, but what an AI reads is sent to its company, unless it runs on your computer.</string>
+    <string name="computer_link_app">Fud AI for Mac and Windows</string>
+    <string name="computer_link_ai_app">Connect an AI App</string>
+    <string name="computer_link_set_up_footer">Open fud-ai.app/download on your computer to get the app. The same page has the ways for Linux and the terminal.</string>
     <string name="computer_link_computers">Connected Computers</string>
     <string name="computer_link_asks_first">Ask Before Deletes and Settings</string>
     <string name="computer_link_asks_first_footer">Fud AI asks on this phone before a computer deletes something or changes your goals, profile or settings.</string>
@@ -15,9 +17,11 @@
     <string name="computer_link_tailscale_address">This phone\'s Tailscale address: %1$s</string>
     <string name="computer_link_tailscale_off">Turn on Tailscale on this phone.</string>
     <string name="computer_link_later">Save for Later</string>
-    <string name="computer_link_later_footer">When your computer can\'t reach this phone, it keeps what you log and adds it once Fud AI is open again. The AI app has to be running on your computer then.</string>
-    <string name="computer_link_ready">Keep this page open and tell the AI on your computer: “Connect to Fud AI on my phone.”</string>
-    <string name="computer_link_address">If it can\'t find this phone, give it this address: %1$s</string>
+    <string name="computer_link_later_footer">When your computer can\'t reach this phone, it keeps what you log and adds it once Fud AI is open here again. Fud AI or the AI app has to be open on your computer then.</string>
+    <!-- The quoted choice and Settings → Phone stay English: the computer app is only in English. -->
+    <string name="computer_link_ready">Keep this page open. In the Fud AI app on your computer, choose “I use Fud AI on my phone”, or open Settings → Phone.</string>
+    <string name="computer_link_ready_ai">In an AI app, say: “Connect to Fud AI on my phone.”</string>
+    <string name="computer_link_address">If your computer can\'t find this phone, type this address there: %1$s</string>
     <string name="computer_link_connected">Connected now</string>
     <!-- %1$s is a date and time. -->
     <string name="computer_link_last_used">Last used %1$s</string>

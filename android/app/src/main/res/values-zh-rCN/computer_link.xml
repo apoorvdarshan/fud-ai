@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">连接电脑</string>
-    <string name="computer_link_footer">让电脑上的 AI（例如 Claude Code 或 Codex）使用这部手机上的 Fud AI。它可以读取日记、记录、编辑和删除内容，并更改目标和设置。两台设备必须在同一 Wi-Fi 下，并且 Fud AI 要在屏幕上打开。内容不会经过我们的服务器，但 AI 读取的内容会发送给该 AI 的提供商。</string>
-    <string name="computer_link_set_up">设置电脑</string>
+    <string name="computer_link_footer">在电脑上使用这部手机的日记：可以用 Mac 和 Windows 版 Fud AI 应用，也可以用 Claude Code 或 Codex 等 AI 应用。它们可以读取日记、记录、编辑和删除内容，并更改目标和设置。电脑和这部手机必须在同一 Wi-Fi 下，并且 Fud AI 要在这部手机的屏幕上打开。内容不会经过我们的服务器，但 AI 读取的内容会发送给该 AI 的提供商，除非它就在你的电脑上运行。</string>
+    <string name="computer_link_app">Mac 和 Windows 版 Fud AI</string>
+    <string name="computer_link_ai_app">连接 AI 应用</string>
+    <string name="computer_link_set_up_footer">在电脑上打开 fud-ai.app/download 即可获取应用。同一页面也有 Linux 和终端的使用方法。</string>
     <string name="computer_link_computers">已连接的电脑</string>
     <string name="computer_link_asks_first">删除和更改设置前询问</string>
     <string name="computer_link_asks_first_footer">电脑删除内容或更改你的目标、个人资料或设置之前，Fud AI 会在这部手机上询问。</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">这部手机的 Tailscale 地址：%1$s</string>
     <string name="computer_link_tailscale_off">请在这部手机上开启 Tailscale。</string>
     <string name="computer_link_later">稍后添加</string>
-    <string name="computer_link_later_footer">当电脑无法连接这部手机时，它会保存你记录的内容，并在 Fud AI 再次打开后添加。届时 AI 应用必须在电脑上运行。</string>
-    <string name="computer_link_ready">保持此页面打开，并对电脑上的 AI 说：“连接我手机上的 Fud AI。”</string>
-    <string name="computer_link_address">如果找不到这部手机，请提供此地址：%1$s</string>
+    <string name="computer_link_later_footer">当电脑无法连接这部手机时，它会保存你记录的内容，并在这部手机再次打开 Fud AI 后添加。届时电脑上必须打开着 Fud AI 或 AI 应用。</string>
+    <string name="computer_link_ready">保持此页面打开。在电脑上的 Fud AI 应用中选择“I use Fud AI on my phone”，或打开 Settings → Phone。</string>
+    <string name="computer_link_ready_ai">在 AI 应用中说：“连接我手机上的 Fud AI。”</string>
+    <string name="computer_link_address">如果电脑找不到这部手机，请在电脑上输入此地址：%1$s</string>
     <string name="computer_link_connected">当前已连接</string>
     <string name="computer_link_last_used">上次使用：%1$s</string>
     <string name="computer_link_remove">移除%1$s</string>

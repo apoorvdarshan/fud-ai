@@ -151,8 +151,8 @@
       "android": "Tap the assistant button on Home. Settings → Voice Assistant has the provider, voice, language, mascot, saving conversations to Coach, and Open It Faster for the Quick Settings tile and Home Screen widget."
     },
     {
-      "topic": "Use the app from the AI on a computer, such as Claude or Codex",
-      "how": "Settings → Connect to Computer: turn it on, tap Set Up Your Computer for the steps, and approve the computer once. The computer has to be on the same Wi-Fi, with Fud AI open on the phone. On other networks it works with Tailscale on both: turn on Also Use Tailscale there. Save for Later there makes the computer keep what is logged while the phone is away, and add it when Fud AI is open again."
+      "topic": "Use Fud AI on a computer, or from an AI app there such as Claude or Codex",
+      "how": "There is a free Fud AI app for Mac and Windows: open fud-ai.app/download on the computer. That page also has the ways for Linux and the terminal. To use this phone's diary there, turn on Settings → Connect to Computer and keep that page open. In the Fud AI app on the computer, choose “I use Fud AI on my phone”, or open Settings → Phone. When both show the same code, tap Allow. For AI apps, tap Connect an AI App in Settings → Connect to Computer for the steps. The computer has to be on the same Wi-Fi, with Fud AI open on the phone. On other networks it works with Tailscale on both: turn on Also Use Tailscale there. Save for Later there makes the computer keep what is logged while the phone is away, and add it when Fud AI is open again."
     },
     {
       "topic": "Hide the assistant button on Home and Workouts",

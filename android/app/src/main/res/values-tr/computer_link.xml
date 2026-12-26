@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">Bilgisayara Bağlan</string>
-    <string name="computer_link_footer">Bilgisayarındaki yapay zekânın, örneğin Claude Code veya Codex’in, bu telefondaki Fud AI’ı kullanmasını sağlar. Günlüğünü okuyabilir, kayıt ekleyebilir, düzenleyip silebilir, hedefleri ve ayarları değiştirebilir. İkisi de aynı Wi-Fi’da olmalı ve Fud AI ekranda açık kalmalı. Hiçbir şey sunucularımızdan geçmez, ama yapay zekânın okudukları onu sunan şirkete gönderilir.</string>
-    <string name="computer_link_set_up">Bilgisayarını Ayarla</string>
+    <string name="computer_link_footer">Bu telefondaki günlüğünü bilgisayarında kullan: Mac ve Windows için Fud AI uygulamasında ya da Claude Code veya Codex gibi bir yapay zekâ uygulamasında. Günlüğünü okuyabilir, kayıt ekleyebilir, düzenleyip silebilir, hedefleri ve ayarları değiştirebilirler. Bilgisayarın ve bu telefon aynı Wi-Fi’da olmalı ve Fud AI bu telefonun ekranında açık kalmalı. Hiçbir şey sunucularımızdan geçmez, ama yapay zekânın okudukları, kendi bilgisayarında çalışmıyorsa, onu sunan şirkete gönderilir.</string>
+    <string name="computer_link_app">Mac ve Windows için Fud AI</string>
+    <string name="computer_link_ai_app">Yapay Zekâ Uygulaması Bağla</string>
+    <string name="computer_link_set_up_footer">Uygulamayı indirmek için bilgisayarında fud-ai.app/download adresini aç. Linux ve terminal için yollar da aynı sayfada.</string>
     <string name="computer_link_computers">Bağlı Bilgisayarlar</string>
     <string name="computer_link_asks_first">Silme ve Ayarlardan Önce Sor</string>
     <string name="computer_link_asks_first_footer">Bir bilgisayar bir şeyi silmeden veya hedeflerini, profilini ya da ayarlarını değiştirmeden önce Fud AI bu telefonda sorar.</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">Bu telefonun Tailscale adresi: %1$s</string>
     <string name="computer_link_tailscale_off">Bu telefonda Tailscale’i aç.</string>
     <string name="computer_link_later">Sonrası İçin Sakla</string>
-    <string name="computer_link_later_footer">Bilgisayarın bu telefona ulaşamadığında kaydettiklerini saklar ve Fud AI yeniden açılınca ekler. O sırada yapay zekâ uygulaması bilgisayarında çalışıyor olmalı.</string>
-    <string name="computer_link_ready">Bu sayfayı açık tut ve bilgisayarındaki yapay zekâya şunu söyle: “Telefonumdaki Fud AI’a bağlan.”</string>
-    <string name="computer_link_address">Bu telefonu bulamazsa ona şu adresi ver: %1$s</string>
+    <string name="computer_link_later_footer">Bilgisayarın bu telefona ulaşamadığında kaydettiklerini saklar ve Fud AI burada yeniden açılınca ekler. O sırada bilgisayarında Fud AI ya da yapay zekâ uygulaması açık olmalı.</string>
+    <string name="computer_link_ready">Bu sayfayı açık tut. Bilgisayarındaki Fud AI uygulamasında “I use Fud AI on my phone” seçeneğini seç ya da Settings → Phone bölümünü aç.</string>
+    <string name="computer_link_ready_ai">Bir yapay zekâ uygulamasında şunu söyle: “Telefonumdaki Fud AI’a bağlan.”</string>
+    <string name="computer_link_address">Bilgisayarın bu telefonu bulamazsa oraya şu adresi yaz: %1$s</string>
     <string name="computer_link_connected">Şu an bağlı</string>
     <string name="computer_link_last_used">Son kullanım: %1$s</string>
     <string name="computer_link_remove">%1$s öğesini kaldır</string>

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">Collega al computer</string>
-    <string name="computer_link_footer">Permette all’IA sul tuo computer, come Claude Code o Codex, di usare Fud AI su questo telefono. Può leggere il tuo diario, registrare, modificare ed eliminare, e cambiare obiettivi e impostazioni. Entrambi devono essere sulla stessa rete Wi-Fi, con Fud AI aperta sullo schermo. Nulla passa dai nostri server, ma ciò che la tua IA legge viene inviato all’azienda che la fornisce.</string>
-    <string name="computer_link_set_up">Configura il computer</string>
+    <string name="computer_link_footer">Usa il diario di questo telefono sul tuo computer: nell’app Fud AI per Mac e Windows o in un’app di IA come Claude Code o Codex. Possono leggere il tuo diario, registrare, modificare ed eliminare, e cambiare obiettivi e impostazioni. Il computer e questo telefono devono essere sulla stessa rete Wi-Fi, con Fud AI aperta sullo schermo di questo telefono. Nulla passa dai nostri server, ma ciò che un’IA legge viene inviato all’azienda che la fornisce, a meno che non funzioni sul tuo computer.</string>
+    <string name="computer_link_app">Fud AI per Mac e Windows</string>
+    <string name="computer_link_ai_app">Collega un’app di IA</string>
+    <string name="computer_link_set_up_footer">Apri fud-ai.app/download sul tuo computer per scaricare l’app. Nella stessa pagina trovi anche le opzioni per Linux e il terminale.</string>
     <string name="computer_link_computers">Computer collegati</string>
     <string name="computer_link_asks_first">Chiedi prima di eliminare o cambiare impostazioni</string>
     <string name="computer_link_asks_first_footer">Fud AI chiede conferma su questo telefono prima che un computer elimini qualcosa o cambi i tuoi obiettivi, il profilo o le impostazioni.</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">Indirizzo Tailscale di questo telefono: %1$s</string>
     <string name="computer_link_tailscale_off">Attiva Tailscale su questo telefono.</string>
     <string name="computer_link_later">Salva per dopo</string>
-    <string name="computer_link_later_footer">Quando il tuo computer non riesce a raggiungere questo telefono, conserva ciò che registri e lo aggiunge appena Fud AI è di nuovo aperta. In quel momento l’app di IA deve essere in esecuzione sul tuo computer.</string>
-    <string name="computer_link_ready">Tieni aperta questa pagina e di’ all’IA sul tuo computer: “Collegati a Fud AI sul mio telefono”.</string>
-    <string name="computer_link_address">Se non trova questo telefono, dalle questo indirizzo: %1$s</string>
+    <string name="computer_link_later_footer">Quando il tuo computer non riesce a raggiungere questo telefono, conserva ciò che registri e lo aggiunge appena Fud AI è di nuovo aperta qui. In quel momento Fud AI o l’app di IA deve essere aperta sul tuo computer.</string>
+    <string name="computer_link_ready">Tieni aperta questa pagina. Nell’app Fud AI sul tuo computer, scegli “I use Fud AI on my phone” oppure apri Settings → Phone.</string>
+    <string name="computer_link_ready_ai">In un’app di IA, di’: “Collegati a Fud AI sul mio telefono”.</string>
+    <string name="computer_link_address">Se il computer non trova questo telefono, scrivi sul computer questo indirizzo: %1$s</string>
     <string name="computer_link_connected">Collegato ora</string>
     <string name="computer_link_last_used">Ultimo utilizzo: %1$s</string>
     <string name="computer_link_remove">Rimuovi %1$s</string>

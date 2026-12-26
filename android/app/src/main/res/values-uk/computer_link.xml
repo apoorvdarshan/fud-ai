@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">Підключення до комп’ютера</string>
-    <string name="computer_link_footer">Дозволяє ШІ на вашому комп’ютері, наприклад Claude Code або Codex, користуватися Fud AI на цьому телефоні. Він може читати щоденник, додавати, змінювати й видаляти записи, змінювати цілі та налаштування. Обидва пристрої мають бути в одній мережі Wi-Fi, а Fud AI — відкритий на екрані. Ніщо не проходить через наші сервери, але те, що читає ШІ, надсилається компанії, яка його надає.</string>
-    <string name="computer_link_set_up">Налаштувати комп’ютер</string>
+    <string name="computer_link_footer">Користуйтеся щоденником із цього телефону на комп’ютері: у застосунку Fud AI для Mac і Windows або в застосунку зі ШІ, наприклад Claude Code чи Codex. Вони можуть читати щоденник, додавати, змінювати й видаляти записи, змінювати цілі та налаштування. Комп’ютер і цей телефон мають бути в одній мережі Wi-Fi, а Fud AI — відкритий на екрані цього телефону. Ніщо не проходить через наші сервери, але те, що читає ШІ, надсилається компанії, яка його надає, якщо тільки він не працює на самому комп’ютері.</string>
+    <string name="computer_link_app">Fud AI для Mac і Windows</string>
+    <string name="computer_link_ai_app">Підключити застосунок зі ШІ</string>
+    <string name="computer_link_set_up_footer">Щоб завантажити застосунок, відкрийте fud-ai.app/download на комп’ютері. На тій самій сторінці є способи для Linux і термінала.</string>
     <string name="computer_link_computers">Підключені комп’ютери</string>
     <string name="computer_link_asks_first">Питати перед видаленням і зміною налаштувань</string>
     <string name="computer_link_asks_first_footer">Fud AI питає на цьому телефоні, перш ніж комп’ютер щось видалить або змінить ваші цілі, профіль чи налаштування.</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">Адреса цього телефону в Tailscale: %1$s</string>
     <string name="computer_link_tailscale_off">Увімкніть Tailscale на цьому телефоні.</string>
     <string name="computer_link_later">Зберегти на потім</string>
-    <string name="computer_link_later_footer">Якщо комп’ютер не може зв’язатися з цим телефоном, він зберігає ваші записи й додає їх, коли Fud AI знову відкрито. Застосунок зі ШІ в цей час має працювати на комп’ютері.</string>
-    <string name="computer_link_ready">Не закривайте цю сторінку й скажіть ШІ на комп’ютері: «Підключись до Fud AI на моєму телефоні».</string>
-    <string name="computer_link_address">Якщо він не знайде цей телефон, повідомте йому цю адресу: %1$s</string>
+    <string name="computer_link_later_footer">Якщо комп’ютер не може зв’язатися з цим телефоном, він зберігає ваші записи й додає їх, коли Fud AI знову відкрито тут. На комп’ютері в цей час має бути відкритий Fud AI або застосунок зі ШІ.</string>
+    <string name="computer_link_ready">Не закривайте цю сторінку. У застосунку Fud AI на комп’ютері виберіть «I use Fud AI on my phone» або відкрийте Settings → Phone.</string>
+    <string name="computer_link_ready_ai">У застосунку зі ШІ скажіть: «Підключись до Fud AI на моєму телефоні».</string>
+    <string name="computer_link_address">Якщо комп’ютер не знайде цей телефон, введіть на комп’ютері цю адресу: %1$s</string>
     <string name="computer_link_connected">Зараз підключено</string>
     <string name="computer_link_last_used">Останнє використання: %1$s</string>
     <string name="computer_link_remove">Видалити %1$s</string>

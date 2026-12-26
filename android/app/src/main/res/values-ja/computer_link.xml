@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="computer_link_title">コンピュータに接続</string>
-    <string name="computer_link_footer">Claude CodeやCodexなど、コンピュータのAIがこのスマートフォンのFud AIを使えるようにします。日記の閲覧、記録、編集、削除、目標や設定の変更ができます。両方を同じWi-Fiに接続し、Fud AIを画面に表示しておいてください。当社のサーバーは経由しませんが、AIが読み取った内容はそのAIの提供会社に送信されます。</string>
-    <string name="computer_link_set_up">コンピュータを設定</string>
+    <string name="computer_link_footer">このスマートフォンの日記をコンピュータで使えます。MacとWindows用のFud AIアプリ、またはClaude CodeやCodexなどのAIアプリを使います。どちらも日記の閲覧、記録、編集、削除、目標や設定の変更ができます。コンピュータとこのスマートフォンを同じWi-Fiに接続し、このスマートフォンの画面にFud AIを表示しておいてください。当社のサーバーは経由しませんが、AIが読み取った内容は、そのAIがコンピュータ上で動いている場合を除き、提供会社に送信されます。</string>
+    <string name="computer_link_app">MacとWindows用のFud AI</string>
+    <string name="computer_link_ai_app">AIアプリを接続</string>
+    <string name="computer_link_set_up_footer">アプリを入手するには、コンピュータで fud-ai.app/download を開いてください。Linuxやターミナルで使う方法も同じページにあります。</string>
     <string name="computer_link_computers">接続したコンピュータ</string>
     <string name="computer_link_asks_first">削除や設定変更の前に確認</string>
     <string name="computer_link_asks_first_footer">コンピュータが何かを削除したり、目標、プロフィール、設定を変更したりする前に、Fud AIがこのスマートフォンで確認します。</string>
@@ -13,9 +15,10 @@
     <string name="computer_link_tailscale_address">このスマートフォンのTailscaleアドレス：%1$s</string>
     <string name="computer_link_tailscale_off">このスマートフォンでTailscaleをオンにしてください。</string>
     <string name="computer_link_later">あとで追加</string>
-    <string name="computer_link_later_footer">コンピュータがこのスマートフォンに接続できないとき、記録した内容をコンピュータが預かり、Fud AIを次に開いたときに追加します。そのときコンピュータでAIアプリが起動している必要があります。</string>
-    <string name="computer_link_ready">このページを開いたまま、コンピュータのAIに「スマートフォンのFud AIに接続して」と伝えてください。</string>
-    <string name="computer_link_address">このスマートフォンが見つからない場合は、このアドレスを伝えてください：%1$s</string>
+    <string name="computer_link_later_footer">コンピュータがこのスマートフォンに接続できないとき、記録した内容をコンピュータが預かり、このスマートフォンでFud AIを次に開いたときに追加します。そのときコンピュータでFud AIまたはAIアプリが開いている必要があります。</string>
+    <string name="computer_link_ready">このページを開いたままにしてください。コンピュータのFud AIアプリで「I use Fud AI on my phone」を選ぶか、Settings → Phone を開きます。</string>
+    <string name="computer_link_ready_ai">AIアプリでは「スマートフォンのFud AIに接続して」と伝えてください。</string>
+    <string name="computer_link_address">コンピュータがこのスマートフォンを見つけられない場合は、コンピュータでこのアドレスを入力してください：%1$s</string>
     <string name="computer_link_connected">接続中</string>
     <string name="computer_link_last_used">最終使用：%1$s</string>
     <string name="computer_link_remove">%1$sを削除</string>

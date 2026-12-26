@@ -1753,9 +1753,6 @@
     <string name="cloud_backup_error_corrupt">Het back-upbestand is beschadigd of onvolledig. Probeer het opnieuw.</string>
     <string name="cloud_backup_error_local_io">Een bestand op deze telefoon kon niet worden gelezen of geschreven.</string>
     <string name="cloud_backup_sign_in_unregistered">Google herkent deze versie van de app niet voor back-ups via Drive. Heb je de app via Google Play geïnstalleerd, neem dan contact op met Fud AI-support.</string>
-    <string name="cd_flash_on">Flits aan</string>
-    <string name="cd_flash_auto">Flits automatisch</string>
-    <string name="cd_flash_off">Flits uit</string>
     <string name="vm_goals_updated_format">Bijgewerkt naar %1$s.</string>
     <string name="about_sherpa_notices_load_error">De kennisgevingen voor Sherpa-ONNX konden niet worden geladen.</string>
     <string name="workout_day_push">Duwen</string>

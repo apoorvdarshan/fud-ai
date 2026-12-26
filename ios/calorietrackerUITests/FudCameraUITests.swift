@@ -39,14 +39,25 @@ final class FudCameraUITests: XCTestCase {
         XCTAssertEqual(ar.value as? String, "Off")
         XCTAssertEqual(flash.value as? String, "On")
 
-        // Barcode mode: no shutter or AR switch, a scan hint instead.
+        // Flash and AR share a row right above the shutter, under the switcher.
         let mode = app.segmentedControls["camera.mode"]
         XCTAssertTrue(mode.exists)
+        let flashFrame = flash.frame
+        XCTAssertLessThan(flashFrame.maxX, ar.frame.minX)
+        XCTAssertLessThanOrEqual(flashFrame.maxY, app.buttons["Take photo"].frame.minY)
+        XCTAssertLessThanOrEqual(mode.frame.maxY, flashFrame.minY)
+
+        // Barcode mode: no shutter or AR switch, a scan hint instead.
         mode.buttons["Barcode"].tap()
         XCTAssertTrue(app.staticTexts["Point the camera at a barcode"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Take photo"].exists)
         XCTAssertFalse(ar.exists)
-        XCTAssertFalse(flash.exists)
+        // The light stays on and in place, and turning it off here keeps the photo's choice.
+        XCTAssertEqual(flash.value as? String, "On")
+        XCTAssertEqual(flash.frame.minX, flashFrame.minX, accuracy: 1)
+        XCTAssertEqual(flash.frame.minY, flashFrame.minY, accuracy: 1)
+        flash.tap()
+        XCTAssertEqual(flash.value as? String, "Off")
         mode.buttons["Photo"].tap()
         XCTAssertTrue(app.buttons["Take photo"].waitForExistence(timeout: 5))
         XCTAssertEqual(flash.value as? String, "On")

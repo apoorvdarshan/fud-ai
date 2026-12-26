@@ -1791,9 +1791,6 @@
     <string name="cloud_backup_error_corrupt">Plik kopii zapasowej jest uszkodzony lub niekompletny. Spróbuj ponownie.</string>
     <string name="cloud_backup_error_local_io">Nie udało się odczytać lub zapisać pliku na tym telefonie.</string>
     <string name="cloud_backup_sign_in_unregistered">Google nie rozpoznaje tej wersji aplikacji i nie pozwala jej tworzyć kopii zapasowej na Dysku. Jeśli pochodzi z Google Play, skontaktuj się z pomocą Fud AI.</string>
-    <string name="cd_flash_on">Lampa błyskowa włączona</string>
-    <string name="cd_flash_auto">Lampa błyskowa automatyczna</string>
-    <string name="cd_flash_off">Lampa błyskowa wyłączona</string>
     <string name="vm_goals_updated_format">Zmieniono na %1$s.</string>
     <string name="about_sherpa_notices_load_error">Nie udało się wczytać informacji prawnych Sherpa-ONNX.</string>
     <string name="workout_day_push">Push</string>

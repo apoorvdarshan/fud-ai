@@ -1771,9 +1771,6 @@
     <string name="cloud_backup_error_corrupt">Fișierul de backup este deteriorat sau incomplet. Încearcă din nou.</string>
     <string name="cloud_backup_error_local_io">Un fișier de pe acest telefon nu a putut fi citit sau scris.</string>
     <string name="cloud_backup_sign_in_unregistered">Google nu recunoaște această versiune a aplicației pentru backupul în Drive. Dacă ai instalat-o din Google Play, contactează asistența Fud AI.</string>
-    <string name="cd_flash_on">Bliț pornit</string>
-    <string name="cd_flash_auto">Bliț automat</string>
-    <string name="cd_flash_off">Bliț oprit</string>
     <string name="vm_goals_updated_format">Actualizat la %1$s.</string>
     <string name="about_sherpa_notices_load_error">Notificările Sherpa-ONNX nu au putut fi încărcate.</string>
     <string name="workout_day_push">Împingere</string>

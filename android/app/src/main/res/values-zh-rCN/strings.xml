@@ -1738,9 +1738,6 @@
     <string name="cloud_backup_error_corrupt">备份文件已损坏或不完整。请重试。</string>
     <string name="cloud_backup_error_local_io">无法读取或写入此手机上的某个文件。</string>
     <string name="cloud_backup_sign_in_unregistered">Google 无法识别此版本的 App，因此不能使用云端硬盘备份。如果你是从 Google Play 安装的，请联系 Fud AI 支持团队。</string>
-    <string name="cd_flash_on">闪光灯开启</string>
-    <string name="cd_flash_auto">闪光灯自动</string>
-    <string name="cd_flash_off">闪光灯关闭</string>
     <string name="vm_goals_updated_format">已更新为 %1$s。</string>
     <string name="about_sherpa_notices_load_error">无法加载 Sherpa-ONNX 声明。</string>
     <string name="workout_day_push">推</string>

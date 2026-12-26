@@ -1825,9 +1825,6 @@
     <string name="cloud_backup_error_corrupt">ملف النسخة الاحتياطية تالف أو غير مكتمل. حاول مرة أخرى.</string>
     <string name="cloud_backup_error_local_io">تعذّرت قراءة ملف على هذا الهاتف أو الكتابة إليه.</string>
     <string name="cloud_backup_sign_in_unregistered">لا يتعرّف Google على هذا الإصدار من التطبيق للنسخ الاحتياطي على Drive. إذا ثبّتّه من Google Play، فتواصل مع دعم Fud AI.</string>
-    <string name="cd_flash_on">الفلاش مفعّل</string>
-    <string name="cd_flash_auto">الفلاش تلقائي</string>
-    <string name="cd_flash_off">الفلاش متوقف</string>
     <string name="vm_goals_updated_format">تم التحديث إلى %1$s.</string>
     <string name="about_sherpa_notices_load_error">تعذّر تحميل إشعارات Sherpa-ONNX.</string>
     <string name="workout_day_push">دفع</string>

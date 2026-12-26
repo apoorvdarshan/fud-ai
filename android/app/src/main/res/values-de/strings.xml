@@ -1753,9 +1753,6 @@
     <string name="cloud_backup_error_corrupt">Die Backup-Datei ist beschädigt oder unvollständig. Versuche es erneut.</string>
     <string name="cloud_backup_error_local_io">Eine Datei auf diesem Telefon konnte nicht gelesen oder geschrieben werden.</string>
     <string name="cloud_backup_sign_in_unregistered">Google erkennt diese App-Version nicht für das Drive-Backup. Wenn du sie über Google Play installiert hast, wende dich bitte an den Fud AI-Support.</string>
-    <string name="cd_flash_on">Blitz an</string>
-    <string name="cd_flash_auto">Blitz automatisch</string>
-    <string name="cd_flash_off">Blitz aus</string>
     <string name="vm_goals_updated_format">Auf %1$s aktualisiert.</string>
     <string name="about_sherpa_notices_load_error">Die Hinweise zu Sherpa-ONNX konnten nicht geladen werden.</string>
     <string name="workout_day_push">Push</string>

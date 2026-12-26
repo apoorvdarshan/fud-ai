@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>A free, open-source calorie tracker for iPhone, Android, Mac and Windows.</strong><br>
-  Say it, snap it, scan it or type it. You check the numbers, then they go in your diary.
+  Say it, snap it, scan it or type it. You check the numbers, then they go in your diary.<br>
+  No account. No ads. 19 languages.
 </p>
 
 <p align="center">
@@ -19,59 +20,83 @@
 
 <p align="center">
   <a href="https://github.com/apoorvdarshan/fud-ai/stargazers"><img src="https://img.shields.io/github/stars/apoorvdarshan/fud-ai?style=flat&logo=github&label=stars&color=ff375f" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/account-not%20needed-17553f" alt="No account needed">
-  <img src="https://img.shields.io/badge/ads-0-17553f" alt="0 ads">
-  <img src="https://img.shields.io/badge/languages-19-4d0f33" alt="19 languages">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4d0f33" alt="MIT license"></a>
   <a href="https://discord.gg/Py4VrFctP3"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Join the Discord"></a>
 </p>
 
 <p align="center">
-  <a href="#what-you-can-do">What you can do</a> · <a href="#on-every-screen">On every screen</a> · <a href="#new-in-this-version">What’s new</a> · <a href="#bring-your-own-ai">Your own AI</a> · <a href="#privacy">Privacy</a> · <a href="#questions">Questions</a> · <a href="#build-it-yourself">Build it</a>
+  <a href="#what-you-can-do">What you can do</a> · <a href="#on-every-screen">Get it</a> · <a href="#new-in-this-version">What’s new</a> · <a href="#everything-it-does">Everything it does</a> · <a href="#bring-your-own-ai">Your own AI</a> · <a href="#privacy">Privacy</a> · <a href="#questions">Questions</a> · <a href="#build-it-yourself">Build it</a>
 </p>
 
 ---
 
-Most calorie apps make you search a list. This one listens.
+<p align="center">Most calorie apps make you search a list. This one listens.</p>
 
 <p align="center">
-  <img src="docs/readme/meme-chicken.webp" width="560" alt="Meme in two panels. Brulee, a pink ice-cream character, looks away with closed eyes from: Searching “chicken breast, raw, skinless, 100 g” in a list of 4,000 chickens. Below, Brulee approves of: “I had chicken.”">
+  <img src="docs/readme/meme-chicken.webp" width="560" alt="Moving meme. Brulee, a pink ice-cream character, shakes its head at a list of 4,000 results for chicken: Chicken breast raw, Chicken brest, Linda’s chicken, Chicken breast FINAL 2, Chicken probably. Below, Brulee nods at: “I had chicken.”">
 </p>
 
-**Try it in one line**, with a made-up diary. Nothing to sign up for, and your own diary isn’t touched:
+Try it in one line, with a made-up diary. There’s nothing to sign up for, and your own diary isn’t touched:
 
 ```sh
 npx fud-ai demo
 ```
 
-Adding a meal on a computer looks like this:
-
-<img src="docs/readme/demo-computer.webp" width="100%" alt="Moving demo: typing 2 eggs and toast on a computer, checking 253 kcal and adding it to the diary">
-
 ## What you can do
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/readme/card-voice.webp" alt="Just say what you ate: Live Voice logs two eggs and a latte"><br><b>Say it.</b> Talk to log meals, water and weight, or ask about your day. Every change has an Undo.</td>
-    <td width="50%" valign="top"><img src="docs/readme/card-snap.webp" alt="Snap it, it's logged: a yogurt bowl with calories and macros"><br><b>Snap it.</b> A photo, a label or a barcode. Check the estimate, fix what’s off, save.</td>
-  </tr>
-  <tr>
-    <td valign="top"><img src="docs/readme/card-home.webp" alt="See what's left for dinner: Home with the calorie gauge and today's diary"><br><b>See what’s left.</b> Calories, macros, water, your maintenance and your deficit, all at the top.</td>
-    <td valign="top"><img src="docs/readme/card-coach.webp" alt="Ask it what to eat next: Coach suggests dinners that fit"><br><b>Ask what’s next.</b> Coach reads your diary before it answers, so “what’s for dinner?” gets a useful reply.</td>
-  </tr>
-  <tr>
-    <td valign="top"><img src="docs/readme/card-progress.webp" alt="Watch the line go down: the weight chart with its trend"><br><b>Follow the trend.</b> A smooth weight line, a forecast for your goal, and a note when a jump is probably water.</td>
-    <td valign="top"><img src="docs/readme/card-nutrients.webp" alt="Not just calories. Zinc, too: Nutrition Details"><br><b>Go past calories.</b> Fiber, iron, zinc, B vitamins, iodine and more, with goals or upper limits.</td>
-  </tr>
-  <tr>
-    <td valign="top"><img src="docs/readme/card-workouts.webp" alt="It counts your sets as well: the workout diary"><br><b>Log the gym, too.</b> 877 exercises with photos, and your sets, reps, weight and effort.</td>
-    <td valign="top"><img src="docs/readme/meme-pizza.webp" alt="How many does it serve? The box says 4, me says 1. Two pizzas, one cut in four and one whole."><br><b>Use your own servings.</b> Slices, cups, or a unit you name yourself. We don’t judge.</td>
-  </tr>
-</table>
+| You | Fud AI |
+| --- | --- |
+| **“Two eggs and a latte.”** | Live Voice logs it. Water and weight, too, or ask it about your day. Every change has an Undo. |
+| **Snap a photo, a label or a barcode** | Works out the numbers. You check them, fix what’s off, and save. |
+| **“What’s left today?”** | Home shows calories, macros, water, your maintenance and your deficit, all at the top. |
+| **“What’s for dinner?”** | Coach reads your diary before it answers, so you get a useful reply. |
+| **Step on the scale** | Draws a smooth weight line and a forecast for your goal, and says when a jump is probably water. |
+| **“Did I get any zinc?”** | Counts fiber, iron, zinc, B vitamins, iodine and more, with goals or upper limits. |
+| **Go to the gym** | Logs sets, reps, weight and effort. 877 exercises, with photos. |
+| **Eat the whole pizza** | The box says it serves 4. You say 1. Use slices, cups, or a unit you name yourself. We don’t judge. |
+
+<img src="docs/readme/iphone.webp" width="100%" alt="Five iPhone screens: Home, Live Voice, a meal, Progress and Coach">
+
+<details>
+<summary><b>What each screen does</b></summary>
+<br>
+
+| Screen | What it’s for |
+| --- | --- |
+| **Home** | What you've had and what's left, with maintenance and your deficit beside the gauge. Meals, water and fasts share one diary. |
+| **Live Voice** | Talk to log meals, scan food and ask about your day, with an Undo for every change. Runs on Plus or Pro, or your own Gemini, OpenAI, xAI or Qwen key. |
+| **Edit Food** | Every entry keeps its photo, serving and full nutrition. Change any value and the day's totals update. |
+| **Nutrition Details** | Everything you've had today against your goals, from water and macros to vitamins and minerals. |
+| **Progress** | Weight, body fat and calories over any dates, with a smooth trend and a forecast for your goal. |
+| **Weekly Challenge** | Optional, 18+. Earn points for logging and hitting your goals, and see where you rank this week. |
+| **Health** | An estimated health age and a diet quality score, worked out on your phone. Not a medical assessment. |
+| **Coach** | Ask about your own numbers. Coach looks up your diary, weight, workouts, water and steps to answer. |
+| **Workouts** | Log sets, reps, weight and effort, then work out the calories you burned. |
+| **Exercise Library** | 877 exercises with photos, filters by muscle and equipment, and a page for each one. |
+| **AI Models** | Use any of 18 providers with your own key, or a model on your phone. Add backups, and see the free options. |
+| **Voice Assistant** | Talk to the plain orb or one of eight characters, and give yours a name, a color and a personality. |
+
+There is a light mode, too. The screens are real, with made-up data, captured with [`scripts/screenshots/capture-ios.sh`](scripts/screenshots/capture-ios.sh). See them all on [fud-ai.app](https://www.fud-ai.app/#screens).
+
+</details>
+
+<details>
+<summary><b>Pictures of Android, iPad, Apple Watch, Mac, Windows and the terminal</b></summary>
+<br>
+
+<img src="docs/readme/everywhere.webp" width="100%" alt="Fud AI on every screen: iPhone, Android, iPad, Apple Watch, Mac, Windows and terminal">
+
+<img src="docs/readme/android.webp" width="100%" alt="Five Android screens: Home, Live Voice, Nutrition Details, Weekly Challenge and Workouts">
+
+<img src="docs/readme/ipad.webp" width="100%" alt="Home on an iPad, Home and Coach on an open iPhone Duo, and today's calories on an Apple Watch">
+
+<img src="docs/readme/desktop.webp" width="100%" alt="Fud AI in a Mac window with Home, and in Windows windows with Coach and Workouts">
+
+<img src="docs/readme/terminal.webp" width="100%" alt="Fud AI in a terminal: Home, Progress and Health">
+
+</details>
 
 ## On every screen
-
-<p align="center"><img src="docs/readme/everywhere.webp" width="100%" alt="Fud AI on every screen: iPhone, Android, iPad, Apple Watch, Mac, Windows and terminal"></p>
 
 | | Get it | Needs |
 | --- | --- | --- |
@@ -84,181 +109,53 @@ Adding a meal on a computer looks like this:
 
 The computer can keep its own diary, or show and change the one on your phone.
 
-### iPhone
+### On your computer
 
-<img src="docs/readme/iphone.webp" width="100%" alt="Five iPhone screens: Home, Live Voice, a meal, Progress and Coach">
-
-<details>
-<summary><b>More iPhone screens, with what each one does</b></summary>
-<br>
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/home.webp" width="230" alt="Home with the calorie gauge, macro bars, water and today's diary">
-      <br><br>
-      <b>Home</b>
-      <br>
-      <sub>What you've had and what's left, with maintenance and your deficit beside the gauge. Meals, water and fasts share one diary.</sub>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/live-voice.webp" width="230" alt="Live Voice confirming eggs and a latte, with an Undo button">
-      <br><br>
-      <b>Live Voice</b>
-      <br>
-      <sub>Talk to log meals, scan food and ask about your day, with an Undo for every change. Runs on Plus or Pro, or your own Gemini, OpenAI, xAI or Qwen key.</sub>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/food.webp" width="230" alt="A yogurt bowl entry with its photo, calories, macros and serving">
-      <br><br>
-      <b>Edit Food</b>
-      <br>
-      <sub>Every entry keeps its photo, serving and full nutrition. Change any value and the day's totals update.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/nutrition.webp" width="230" alt="Nutrition Details with water, macros and other nutrients">
-      <br><br>
-      <b>Nutrition Details</b>
-      <br>
-      <sub>Everything you've had today against your goals, from water and macros to vitamins and minerals.</sub>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/progress.webp" width="230" alt="Progress with the weight chart, trend line and forecast">
-      <br><br>
-      <b>Progress</b>
-      <br>
-      <sub>Weight, body fat and calories over any dates, with a smooth trend and a forecast for your goal.</sub>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/weekly-challenge.webp" width="230" alt="Weekly Challenge with rank, points and a bar for each day">
-      <br><br>
-      <b>Weekly Challenge</b>
-      <br>
-      <sub>Optional, 18+. Earn points for logging and hitting your goals, and see where you rank this week.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/health.webp" width="230" alt="Health page with an estimated health age and diet quality">
-      <br><br>
-      <b>Health</b>
-      <br>
-      <sub>An estimated health age and a diet quality score, worked out on your phone. Not a medical assessment.</sub>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/coach.webp" width="230" alt="Coach suggesting dinners that fit the calories and protein left">
-      <br><br>
-      <b>Coach</b>
-      <br>
-      <sub>Ask about your own numbers. Coach looks up your diary, weight, workouts, water and steps to answer.</sub>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/workouts.webp" width="230" alt="Workout diary with sets, reps, weight and the calorie burn button">
-      <br><br>
-      <b>Workouts</b>
-      <br>
-      <sub>Log sets, reps, weight and effort, then work out the calories you burned.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/exercise-library.webp" width="230" alt="Exercise library with search, filters and photos">
-      <br><br>
-      <b>Exercise Library</b>
-      <br>
-      <sub>877 exercises with photos, filters by muscle and equipment, and a page for each one.</sub>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/ai-models.webp" width="230" alt="AI Models settings with a provider, model, key and backup">
-      <br><br>
-      <b>AI Models</b>
-      <br>
-      <sub>Use any of 18 providers with your own key, or a model on your phone. Add backups, and see the free options.</sub>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="web/assets/screenshots/voice-settings.webp" width="230" alt="Voice Assistant settings with the orb and eight characters">
-      <br><br>
-      <b>Voice Assistant</b>
-      <br>
-      <sub>Talk to the plain orb or one of eight characters, and give yours a name, a color and a personality.</sub>
-    </td>
-  </tr>
-</table>
-
-Real screens with made-up data, captured with [`scripts/screenshots/capture-ios.sh`](scripts/screenshots/capture-ios.sh). There is a light mode, too.
-
-</details>
-
-### Android
-
-<img src="docs/readme/android.webp" width="100%" alt="Five Android screens: Home, Live Voice, Nutrition Details, Weekly Challenge and Workouts">
-
-### iPad, iPhone Duo and Apple Watch
-
-<img src="docs/readme/ipad.webp" width="100%" alt="Home on an iPad, Home and Coach on an open iPhone Duo, and today's calories on an Apple Watch">
-
-### Mac and Windows
-
-<img src="docs/readme/desktop.webp" width="100%" alt="Fud AI in a Mac window with Home, and in Windows windows with Coach and Workouts">
+<img src="docs/readme/demo-computer.webp" width="100%" alt="Moving demo: typing 2 eggs and toast on a computer, checking 253 kcal and adding it to the diary">
 
 ### In the terminal
 
-<img src="docs/readme/terminal.webp" width="100%" alt="Fud AI in a terminal: Home, Progress and Health">
-
-<p align="center"><img src="docs/readme/demo-terminal.webp" width="760" alt="Moving demo: fud-ai log 2 eggs and toast in a terminal, 253 kcal, saved"></p>
-
 ```sh
 npx fud-ai tui                    # the whole app, in your terminal
-fud-ai log 2 eggs and toast       # or one line at a time
+fud-ai log 2 eggs and toast       # or one line at a time: 253 kcal, saved
 fud-ai today
 fud-ai water 500ml
 ```
 
 `npm install -g fud-ai` keeps the short command. [Every command, and how to connect an AI](computer)
 
-<p align="center">
-  <img src="docs/readme/meme-levels.webp" width="460" alt="Four ways to track lunch, each bigger than the last: guessing, typing it into a spreadsheet, taking a photo of it, telling a pink ice cream about it">
-</p>
-
 ## New in this version
+
+<img src="docs/readme/meme-news.webp" align="right" width="40%" alt="Moving meme: Fud News, live. Breaking: scale up 0.8 kg. Experts say “no idea”. Salt flees the scene. Evacuate the bathroom? Then the app’s note: it’s probably water. Never mind. Sorry, scale.">
 
 **On the phone (9.3.0)**
 
-<p align="center"><img src="docs/readme/news-wrapped.webp" width="100%" alt="Your 2026, in food: five Wrapped cards with days logged, calories, top foods and a summary to share"></p>
-
-<table>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/readme/news-forecast.webp" alt="See where you're heading: the Weight Forecast chart with dates for the next kilos and the goal"><br><b>Weight forecast.</b> When you may reach your goal, on your calorie goal and at your recent pace.</td>
-    <td width="50%" valign="top"><img src="docs/readme/news-water.webp" alt="Probably just water: a note under a sudden weight jump"><br><b>Calmer scale days.</b> A note tells you when a jump is probably water, not fat.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/readme/news-plan.webp" alt="Tuesday's breakfast? Done. A planned day in the diary"><br><b>Plan two weeks ahead.</b> Planned food counts once the day comes.</td>
-    <td width="50%" valign="top"><img src="docs/readme/news-repeat.webp" alt="Same latte? It logs itself. The Repeat screen with weekdays chosen"><br><b>Repeat a food.</b> Pick the days and the time, and it goes in by itself.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/readme/news-minerals.webp" alt="You ate metal today: the list of ten minerals"><br><b>12 more vitamins and minerals</b>, and optional USDA values for generic foods.</td>
-    <td width="50%" valign="top"><img src="docs/readme/news-unit.webp" alt="One blue mug. Works. The Add Unit screen"><br><b>Your own units.</b> A mug, a bowl, a handful. Say what one weighs and use it.</td>
-  </tr>
-</table>
-
-Also new:
-
+- **Calmer scale days.** A note tells you when a sudden jump is probably water, not fat.
+- **Weight forecast.** When you may reach your goal, on your calorie goal and at your recent pace, with dates for the next kilos.
+- **Your 2026, in food.** Wrapped shows your days logged, calories and top foods, with a summary to share. It’s in Progress until January 31.
+- **Plan two weeks ahead.** Tuesday’s breakfast? Done. Planned food counts once the day comes.
+- **Repeat a food.** Same latte every morning? Pick the days and the time, and it goes in by itself.
+- **12 more vitamins and minerals.** You ate metal today. There are also optional USDA values for generic foods.
+- **Your own units.** One blue mug, a bowl, a handful. Say what one weighs and use it.
 - **A new Home and food camera.** Maintenance and deficit beside the gauge, and a flashlight button for dark restaurants.
 - **A Health page** with a diet quality score and a health age estimate. Not a medical assessment.
 - **Connect to Computer**, and as many backup AI models as you like.
 
-**On the computer (2.2.0)**
+**On the computer (2.2)**
 
 - **A real app for Mac and Windows.** Download it, double-click it. No terminal needed.
 - **About 50 AI services**, models on your own computer, or a program you’re signed in to already, such as Claude Code or Codex.
 
 [All release notes](RELEASE_NOTES.md)
 
+<br clear="both">
+
 ## How it works
 
-<img src="docs/readme/flow.webp" width="100%" alt="From plate to diary. You: say it, snap it, scan it or type it. Your AI works out the grams and nutrients. You, again: check the numbers, fix what's wrong. Your diary: saved on your own device.">
+1. **You** say it, snap it, scan it or type it.
+2. **Your AI** works out the grams and nutrients.
+3. **You, again,** check the numbers and fix what’s wrong.
+4. **Your diary** keeps it, on your own device.
 
 AI numbers are estimates, and they depend on the photo, your description and the model. That’s why you see every one before it’s saved, and can change any of them.
 
@@ -361,6 +258,7 @@ AI numbers are estimates, and they depend on the photo, your description and the
 
 </details>
 
+<a id="calorie--macro-calculation"></a>
 <details>
 <summary><b>The formulas behind your goals</b></summary>
 <br>
@@ -461,6 +359,10 @@ See [SECURITY.md](SECURITY.md). Use [private vulnerability reporting](https://gi
 
 ## Questions
 
+<img src="docs/readme/meme-coach.webp" align="right" width="33%" alt="Moving meme: 1:48 am, someone in bed asks Coach “What did I eat last Tuesday”. “Pizza.” “Twice.” At 1:49: “WHO TOLD YOU”. “You did.”">
+
+Coach takes questions at 1 am. These are the ones we get in daylight:
+
 <details><summary><b>Is it really free?</b></summary><br>Yes. The app is free on iPhone, Android, Mac and Windows, with no ads and no Fud AI account. With your own AI key you pay your provider, if it charges at all. Hosted Plus and Pro are optional.</details>
 
 <details><summary><b>How accurate are the numbers?</b></summary><br>They’re estimates. Clear photos and a few words about the portion help a lot. You can also turn on USDA values for generic foods, scan a label, or type exact numbers.</details>
@@ -474,6 +376,8 @@ See [SECURITY.md](SECURITY.md). Use [private vulnerability reporting](https://gi
 <details><summary><b>Who is the pink one?</b></summary><br>Brulee. One of eight characters you can talk to in Live Voice. A plain orb is there too, if you prefer your calorie tracker without a face.</details>
 
 More answers in the [guides](https://www.fud-ai.app/guides), or ask with `/ask` in the [Discord](https://discord.gg/Py4VrFctP3).
+
+<br clear="both">
 
 ## Build it yourself
 

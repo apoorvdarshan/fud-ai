@@ -557,7 +557,7 @@ ios/
     │   ├── FoodEntry.swift           # Food item with macros and expanded optional nutrients
     │   └── WeightEntry.swift         # Weight log entry
     ├── Views/
-    │   ├── OnboardingView.swift      # 15-step onboarding flow
+    │   ├── OnboardingView.swift      # Onboarding flow
     │   ├── ChatView.swift            # Coach tab: bubbles, prompt chips, reset
     │   ├── FoodResultView.swift      # AI result review & edit
     │   ├── RecentsView.swift         # Saved Meals (Recents / Frequent / Favorites)

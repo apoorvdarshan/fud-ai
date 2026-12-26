@@ -1138,7 +1138,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Používá to, co zatím napočítalo %@, takže se během dne mění. Hodinky se můžou hodně mýlit."
+            "value" : "Používá to, co zatím napočítal %@, takže se během dne mění. Hodinky se můžou hodně mýlit."
           }
         },
         "de" : {

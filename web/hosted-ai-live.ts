@@ -420,7 +420,7 @@ function sanitizeRealtimeInputConfig(value: unknown): JsonObject {
 /**
  * Validates the client's first message and returns the serialized `setup`
  * the Worker sends upstream: rebuilt from scratch with only the fields in the
- * contract, `model` replaced by `models/<model>`. Rejections read
+ * contract, `model` replaced by the given resource name. Rejections read
  * `<reason>:<json.path>`, like the `/gemini` allow-list.
  */
 export function sanitizeLiveSetup(input: unknown, model: string): LiveSetupResult {
@@ -432,7 +432,7 @@ export function sanitizeLiveSetup(input: unknown, model: string): LiveSetupResul
     assertOnlyKeys(setup, SETUP_KEYS, "setup");
 
     // The client's `model` is accepted and ignored: hosted sessions always use the Worker's model.
-    const rebuilt: JsonObject = { model: `models/${model}` };
+    const rebuilt: JsonObject = { model };
     if (setup.generationConfig !== undefined) rebuilt.generationConfig = sanitizeGenerationConfig(setup.generationConfig);
     if (setup.systemInstruction !== undefined) {
       rebuilt.systemInstruction = sanitizeSystemInstruction(setup.systemInstruction);

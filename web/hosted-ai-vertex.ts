@@ -45,6 +45,15 @@ export function vertexGenerateUrl(model: string): string {
   return `https://aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/publishers/google/models/${model}:generateContent`;
 }
 
+/** The voice model isn't on the global endpoint; Mumbai is the closest region to Hong Kong that has it. */
+const LIVE_REGION = "asia-south1";
+export const VERTEX_LIVE_URL =
+  `https://${LIVE_REGION}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent`;
+
+export function vertexLiveModel(model: string): string {
+  return `projects/${PROJECT_ID}/locations/${LIVE_REGION}/publishers/google/models/${model}`;
+}
+
 /** Vertex refuses contents without a role, which the Gemini API reads as the user's. */
 export function vertexBody(body: Record<string, unknown>): Record<string, unknown> {
   const contents = body.contents as Array<Record<string, unknown>>;

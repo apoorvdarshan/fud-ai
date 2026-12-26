@@ -12,6 +12,7 @@ import {
   handleChallengeRequest,
 } from "./challenge-api";
 import { HOSTED_AI_API_PREFIX, handleHostedAIRequest } from "./hosted-ai-api";
+import { cleanupHostedFailures, reportHostedFailure } from "./hosted-ai-alerts";
 import { cleanupHostedAILedger } from "./hosted-ai-ledger";
 import {
   DISCORD_INTERACTIONS_PATH,
@@ -87,7 +88,12 @@ export default {
       return handleHostedAIRequest(
         request,
         env,
-        context ? { waitUntil: (promise) => context.waitUntil(promise) } : {},
+        context
+          ? {
+              waitUntil: (promise) => context.waitUntil(promise),
+              reportFailure: (failure) => context.waitUntil(reportHostedFailure(env, failure)),
+            }
+          : {},
       );
     }
 
@@ -173,6 +179,7 @@ async function runScheduledMaintenance(env: Env): Promise<void> {
     { name: "challenge_cleanup", promise: cleanupChallengeData(env.CHALLENGE_DB) },
     { name: "challenge_rank_snapshot", promise: snapshotChallengeRanks(env.CHALLENGE_DB) },
     { name: "hosted_ai_ledger_cleanup", promise: cleanupHostedAILedger(env.CHALLENGE_DB) },
+    { name: "hosted_ai_failure_cleanup", promise: cleanupHostedFailures(env.CHALLENGE_DB) },
     { name: "android_play_announcements", promise: announceAndroidPlayReleases(env) },
     { name: "ios_appstore_announcements", promise: announceIOSAppStoreRelease(env) },
     { name: "computer_announcements", promise: announceComputerRelease(env) },

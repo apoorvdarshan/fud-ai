@@ -196,6 +196,10 @@ npx wrangler secret delete FUD_HOSTED_AI_APP_SECRET   # retire the leaked shared
 
 Until the provider keys are set, the proxy responds `503 gemini_not_configured` / `deepgram_not_configured` without metering the request. No RevenueCat webhook is required for this design (entitlements are pulled, not pushed), so no webhook secret exists.
 
+## Failure alerts
+
+`web/hosted-ai-alerts.ts` posts to the private Discord moderation log channel when hosted AI fails twice in a UTC day with the same feature, country and error, and again at 10, 50, 250 and 1000. The table `hosted_ai_failures` (migration `0010`) holds only those counts for 30 days: no user id or hash, and nothing from the request. Invalid requests, spent quotas and missing plans are not counted.
+
 ## Hong Kong (Vertex AI)
 
 The Gemini API answers calls from Hong Kong with `400 FAILED_PRECONDITION` ("User location is not supported"), and its terms leave Hong Kong out. A Worker calls Google from the data center the request arrived in, so this also hit people elsewhere whose network enters Cloudflare in Hong Kong. For both (`request.cf.country` is `HK` or `request.cf.colo` is `HKG`), `web/hosted-ai-vertex.ts` sends `/generate` and `/gemini` to the same model on Vertex AI, which works there. Everyone else stays on the Gemini API. `/live` (voice) does not use Vertex AI yet, so it still fails in Hong Kong.
@@ -204,6 +208,8 @@ No Google key is stored. The Worker signs a statement with `VERTEX_SIGNING_KEY`;
 
 - workload identity pool `fud-ai-server`, OIDC provider `cloudflare`, issuer `https://www.fud-ai.app/hosted-ai` with an uploaded public key (nothing is served at that address), accepting only the subject `fud-ai-hosted`;
 - that subject has one custom role, `fudAiVertexPredict`, holding only `aiplatform.endpoints.predict`. A new grant takes a minute or two to work.
+
+Voice (`/live`) uses the same pass against `asia-south1` (Mumbai): `gemini-3.8-live` isn't on Vertex AI's global endpoint, and that is the closest region that has it. Resumption handles are signed with `VERTEX_SIGNING_KEY` there, since a handle only works where it was issued.
 
 To replace the key: make a new P-256 key pair with a new `kid`, upload the public half with `gcloud iam workload-identity-pools providers update-oidc cloudflare --workload-identity-pool fud-ai-server --location global --jwk-json-path <jwks.json>`, and set the private half with `wrangler secret put VERTEX_SIGNING_KEY`. Between the two steps hosted AI fails in Hong Kong only.
 

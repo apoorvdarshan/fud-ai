@@ -26,7 +26,16 @@
 
 import { audioContainerForMimeType, measureAudioDurationSeconds } from "./hosted-ai-audio";
 import { GEMINI_REQUEST_LIMITS, sanitizeGeminiRequestBody } from "./hosted-ai-gemini-request";
-import { VertexTokenError, needsVertex, vertexAccessToken, vertexBody, vertexGenerateUrl } from "./hosted-ai-vertex";
+import {
+  VERTEX_LIVE_URL,
+  VertexTokenError,
+  needsVertex,
+  vertexAccessToken,
+  vertexBody,
+  vertexGenerateUrl,
+  vertexLiveModel,
+} from "./hosted-ai-vertex";
+import type { HostedFailure } from "./hosted-ai-alerts";
 import { createLiveResumptionCodec } from "./hosted-ai-live-resumption";
 import {
   D1LedgerStore,
@@ -132,6 +141,8 @@ export interface HostedAIDependencies {
   sleep?: (ms: number) => Promise<void>;
   /** Workers-only WebSocket APIs used by the voice relay. */
   live?: LiveRuntime;
+  /** Counts failures that are ours or a provider's, never a refused or invalid request. */
+  reportFailure?: (failure: HostedFailure) => void;
 }
 
 export interface LiveRuntime {
@@ -309,8 +320,26 @@ export async function handleHostedAIRequest(
       throw error;
     }
   } catch (error) {
+    const reason = failureReason(error, env);
+    if (reason) deps.reportFailure?.({ area: subpath, country: countryOf(request), reason });
     return errorResponse(error, client, env);
   }
+}
+
+/** Why the service failed, in words safe to store, or null when the request itself was refused. */
+function failureReason(error: unknown, env: HostedAIEnv): string | null {
+  if (error instanceof HostedAIError) return error.status >= 500 ? error.code : null;
+  if (error instanceof UpstreamError) {
+    return `${error.provider} ${error.upstreamStatus} ${redactSecrets(error.message, env)}`;
+  }
+  const name = error instanceof Error ? error.name : typeof error;
+  const message = error instanceof Error ? error.message : "";
+  return message.startsWith("revenuecat_") ? message : name;
+}
+
+function countryOf(request: Request): string {
+  const country = (request as { cf?: { country?: unknown } }).cf?.country;
+  return typeof country === "string" ? country : "unknown";
 }
 
 /**
@@ -401,23 +430,23 @@ async function openLiveSession(
   const voice = voiceQuotaFromRow(row, at);
   if (row.plan === "none") throw new HostedAIError(403, "subscription_required", { quota, voice });
 
-  const apiKey = env.GEMINI_API_KEY;
+  const route = routeFor(request, env);
   const model = resolveLiveModel(env.HOSTED_AI_LIVE_MODEL);
-  if (!apiKey || !model) {
-    if (apiKey) console.error(JSON.stringify({ event: "hosted_ai_live_misconfigured", setting: "HOSTED_AI_LIVE_MODEL" }));
+  if (!route || !model) {
+    if (route) console.error(JSON.stringify({ event: "hosted_ai_live_misconfigured", setting: "HOSTED_AI_LIVE_MODEL" }));
     throw new HostedAIError(503, "voice_unavailable");
   }
   if (voiceBlocksRemaining(voice) < 1) throw new HostedAIError(402, "voice_quota_exceeded", { quota, voice });
 
   const runtime = deps.live ?? {};
   const setTimer = runtime.setTimer ?? setRuntimeTimer;
-  const upstream = await connectGeminiLive(apiKey, fetchImpl, setTimer, client, env);
+  const upstream = await connectGeminiLive(route, fetchImpl, setTimer, client, env);
   try {
     const pair = (runtime.webSocketPair ?? createWebSocketPair)();
     startLiveRelay({
       client: pair.server,
       upstream,
-      model,
+      model: route.provider === "vertex" ? vertexLiveModel(model) : `models/${model}`,
       ledger,
       userIdHash: client.userIdHash,
       row,
@@ -425,10 +454,21 @@ async function openLiveSession(
       setTimer,
       sleep: deps.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))),
       ...(deps.waitUntil ? { waitUntil: deps.waitUntil } : {}),
-      log: (event) => console.error(JSON.stringify(event)),
+      log: (event) => {
+        console.error(JSON.stringify(event));
+        // A session the app got wrong is logged as rejected; everything else is a failure.
+        if (event.event === "hosted_ai_live_rejected") return;
+        const reason = [event.event, event.reason ?? event.errorType, event.upstreamCode].filter(Boolean).join(" ");
+        deps.reportFailure?.({ area: "/live", country: countryOf(request), reason });
+      },
       redact: (text) => redactSecrets(text, env),
       platform: clientPlatform(request),
-      resumption: createLiveResumptionCodec(apiKey, client.userIdHash, () => ledger.now().getTime()),
+      resumption: createLiveResumptionCodec(
+        // A handle only works where it was issued, so each route signs its own.
+        route.provider === "vertex" ? route.signingKey : route.apiKey,
+        client.userIdHash,
+        () => ledger.now().getTime()
+      ),
     });
     return (runtime.upgradeResponse ?? webSocketUpgradeResponse)(pair.client);
   } catch (error) {
@@ -448,25 +488,36 @@ async function openLiveSession(
  * structured fields only and surface as 503 `voice_unavailable`.
  */
 async function connectGeminiLive(
-  apiKey: string,
+  route: GeminiRoute,
   fetchImpl: typeof fetch,
   setTimer: (callback: () => void, ms: number) => () => void,
   client: HostedClientContext,
   env: HostedAIEnv
 ): Promise<WebSocket> {
+  let url = GEMINI_LIVE_URL;
+  const headers: Record<string, string> = { Upgrade: "websocket" };
+  if (route.provider === "vertex") {
+    url = VERTEX_LIVE_URL;
+    try {
+      headers.Authorization = `Bearer ${await vertexAccessToken(route.signingKey, fetchImpl, Date.now())}`;
+    } catch (error) {
+      if (error instanceof VertexTokenError) throw liveConnectFailure(error.status, error.message, true, client, env, "vertex");
+      throw error;
+    }
+  } else {
+    headers["x-goog-api-key"] = route.apiKey;
+  }
+
   const controller = new AbortController();
   const cancelTimeout = setTimer(() => controller.abort(), LIVE_CONNECT_TIMEOUT_MS);
   let response: Response;
   try {
-    response = await fetchImpl(GEMINI_LIVE_URL, {
-      headers: { Upgrade: "websocket", "x-goog-api-key": apiKey },
-      signal: controller.signal,
-    });
+    response = await fetchImpl(url, { headers, signal: controller.signal });
   } catch (error) {
     const detail = controller.signal.aborted
       ? "connect_timeout"
       : `connect_failed:${error instanceof Error ? error.name : typeof error}`;
-    throw liveConnectFailure(0, detail, true, client, env);
+    throw liveConnectFailure(0, detail, true, client, env, route.provider);
   } finally {
     cancelTimeout();
   }
@@ -475,7 +526,7 @@ async function connectGeminiLive(
   if (!socket) {
     const raw = await response.text().catch(() => "");
     const transient = response.status === 429 || response.status >= 500;
-    throw liveConnectFailure(response.status, summarizeUpstreamErrorBody(raw), transient, client, env);
+    throw liveConnectFailure(response.status, summarizeUpstreamErrorBody(raw), transient, client, env, route.provider);
   }
   return socket;
 }
@@ -485,11 +536,13 @@ function liveConnectFailure(
   detail: string,
   transient: boolean,
   client: HostedClientContext,
-  env: HostedAIEnv
+  env: HostedAIEnv,
+  provider: GeminiRoute["provider"]
 ): HostedAIError {
   console.error(
     JSON.stringify({
       event: "hosted_ai_live_connect_failed",
+      provider,
       upstreamStatus,
       detail: redactSecrets(detail.slice(0, 200), env),
       userIdHash: client.userIdHash.slice(0, 12),
@@ -761,12 +814,17 @@ async function prepareTranscribe(request: Request, env: HostedAIEnv): Promise<Pr
 type GeminiRoute = { provider: "gemini"; apiKey: string } | { provider: "vertex"; signingKey: string };
 
 /** The Gemini API for everyone, except where Google doesn't offer it (see hosted-ai-vertex.ts). */
-function geminiRoute(request: Request, env: HostedAIEnv): GeminiRoute {
+function routeFor(request: Request, env: HostedAIEnv): GeminiRoute | null {
   if (env.VERTEX_SIGNING_KEY && needsVertex(request)) {
     return { provider: "vertex", signingKey: env.VERTEX_SIGNING_KEY };
   }
-  if (!env.GEMINI_API_KEY) throw new HostedAIError(503, "gemini_not_configured");
-  return { provider: "gemini", apiKey: env.GEMINI_API_KEY };
+  return env.GEMINI_API_KEY ? { provider: "gemini", apiKey: env.GEMINI_API_KEY } : null;
+}
+
+function geminiRoute(request: Request, env: HostedAIEnv): GeminiRoute {
+  const route = routeFor(request, env);
+  if (!route) throw new HostedAIError(503, "gemini_not_configured");
+  return route;
 }
 
 async function fetchGemini(

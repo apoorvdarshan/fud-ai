@@ -303,7 +303,7 @@ describe("hosted voice relay: setup", () => {
           generationConfig: { responseModalities: ["AUDIO", "TEXT"] },
         },
       },
-      "gemini-3.8-live"
+      "models/gemini-3.8-live"
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -315,7 +315,7 @@ describe("hosted voice relay: setup", () => {
   it("accepts NON_BLOCKING function declarations", () => {
     const result = sanitizeLiveSetup(
       { setup: { tools: [{ functionDeclarations: [{ name: "pick_photos", behavior: "NON_BLOCKING" }] }] } },
-      "m"
+      "models/m"
     );
     expect(result).toEqual({
       ok: true,
@@ -339,7 +339,7 @@ describe("hosted voice relay: setup", () => {
     const result = sanitizeLiveSetup({ setup: {
       generationConfig: { responseModalities: ["AUDIO"], speechConfig },
       realtimeInputConfig,
-    } }, "gemini-3.8-live");
+    } }, "models/gemini-3.8-live");
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(JSON.parse(result.message).setup).toMatchObject({ realtimeInputConfig, generationConfig: { speechConfig } });

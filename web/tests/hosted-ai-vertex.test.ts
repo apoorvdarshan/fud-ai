@@ -1,5 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { BASE, USER_ID, call, captureLogs, createHarness, type Harness } from "./hosted-ai-harness";
+import { GEMINI_LIVE_URL } from "../hosted-ai-api";
+import { VERTEX_LIVE_URL } from "../hosted-ai-vertex";
+import { BASE, USER_ID, call, captureLogs, createHarness, settle, type Harness } from "./hosted-ai-harness";
 
 const TOKEN_URL = "https://sts.googleapis.com/v1/token";
 const VERTEX = "https://aiplatform.googleapis.com/";
@@ -36,6 +38,10 @@ async function harnessWith(google: Google = {}): Promise<Harness> {
   const inner = harness.deps.fetch!;
   harness.deps.fetch = async (input, init) => {
     const url = String(input);
+    if (url === VERTEX_LIVE_URL) {
+      harness.calls.push({ url, init });
+      return inner(GEMINI_LIVE_URL);
+    }
     const reply = url === TOKEN_URL
       ? google.token ?? { status: 200, body: { access_token: "pass-1", expires_in: 3600 } }
       : url.startsWith(VERTEX)
@@ -149,5 +155,54 @@ describe("Vertex AI failures", () => {
     expect(response.status).toBe(503);
     expect(harness.store.only().daily_used).toBe(0);
     expect(logs.lines.join("\n")).toContain("signing_key_unusable");
+  });
+});
+
+describe("the voice assistant in Hong Kong", () => {
+  const voice = (cf: { country: string; colo: string }): Request => {
+    const request = new Request(`${BASE}/live`, { headers: { Upgrade: "websocket", "X-Fud-User-Id": USER_ID } });
+    Object.defineProperty(request, "cf", { value: cf });
+    return request;
+  };
+
+  it("talks to Vertex AI with the pass and the full model name, and picks up again after a drop", async () => {
+    const harness = await harnessWith();
+    expect((await call(harness, voice(HONG_KONG))).status).toBe(101);
+    const [opened] = to(harness, VERTEX_LIVE_URL);
+    const headers = opened.init!.headers as Record<string, string>;
+    expect(headers).toEqual({ Upgrade: "websocket", Authorization: "Bearer pass-1" });
+
+    const [app, google] = [harness.appSockets.at(-1)!, harness.upstreamSockets.at(-1)!];
+    app.receiveJson({ setup: {} });
+    const model = "projects/gen-lang-client-0739867291/locations/asia-south1/publishers/google/models/gemini-3.8-live";
+    expect(google.sentJson()[0]).toEqual({ setup: { model } });
+    google.receiveJson({ setupComplete: {} });
+    await settle();
+    google.receiveJson({ sessionResumptionUpdate: { newHandle: "h1", resumable: true } });
+    await settle();
+    const update = app.sentJson().find((m) => "sessionResumptionUpdate" in (m as object)) as { sessionResumptionUpdate: { newHandle: string } };
+
+    await call(harness, voice(HONG_KONG));
+    harness.appSockets.at(-1)!.receiveJson({ setup: { sessionResumption: { handle: update.sessionResumptionUpdate.newHandle } } });
+    await settle();
+    expect(harness.upstreamSockets.at(-1)!.sentJson()[0]).toEqual({ setup: { model, sessionResumption: { handle: "h1" } } });
+  });
+
+  it("stays on the Gemini API everywhere else", async () => {
+    const harness = await harnessWith();
+    expect((await call(harness, voice({ country: "IN", colo: "BOM" }))).status).toBe(101);
+    expect(to(harness, VERTEX_LIVE_URL)).toHaveLength(0);
+    expect(to(harness, TOKEN_URL)).toHaveLength(0);
+  });
+
+  it("answers voice_unavailable without charging when the pass is refused", async () => {
+    const harness = await harnessWith({ token: { status: 400, body: { error_description: "secret detail" } } });
+    const logs = captureLogs();
+    const response = await call(harness, voice(HONG_KONG));
+    logs.restore();
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "voice_unavailable" });
+    expect(harness.store.only().voice_seconds_used).toBe(0);
+    expect(logs.lines.join("\n")).not.toContain("secret detail");
   });
 });

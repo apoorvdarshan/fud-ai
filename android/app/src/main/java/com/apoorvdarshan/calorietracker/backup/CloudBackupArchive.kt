@@ -25,6 +25,8 @@ object CloudBackupPolicy {
     const val PHOTOS_DIR = "photos/"
     const val FILE_NAME = "fudai-backup.zip"
     const val MIN_AUTO_BACKUP_INTERVAL_MS = 15 * 60 * 1000L
+    const val HEALTH_WATER_START_KEY = "healthWaterImportStart"
+    const val HEALTH_WATER_REMOVED_KEY = "healthWaterImportRemoved"
 
     val excludedKeys: Set<String> = setOf(
         "healthChangesToken",
@@ -51,6 +53,10 @@ object CloudBackupPolicy {
         // The Bluetooth scale chosen on this phone. Its address is only valid on the
         // device that found it, so another phone has to find the scale itself.
         BLUETOOTH_SCALE_PAIRED_KEY,
+        // Counting other apps' water follows this phone's Health Connect records. On another
+        // phone those records are missing, and the sync would drop the restored drinks.
+        HEALTH_WATER_START_KEY,
+        HEALTH_WATER_REMOVED_KEY,
     )
 
     /** Longest photo file name a backup carries; real ones are a UUID and an extension. */

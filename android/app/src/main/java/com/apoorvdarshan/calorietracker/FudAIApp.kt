@@ -789,6 +789,8 @@ class AppContainer(app: FudAIApp) {
         // yet other apps' workouts copied in earlier must still go (#479). Removal only.
         importedHealthWorkoutRepository.removeIfAccessRevoked()
         waterRepository.retryHealthWrites()
+        // Also ahead of the guards: reading water may be the only access granted.
+        waterRepository.importFromHealth()
         if (!prefs.healthConnectEnabled.first()) return
         if (!health.isAvailable()) return
 

@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import android.text.BidiFormatter
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -424,7 +425,11 @@ private fun WaterLogRow(entry: WaterEntry, unit: WaterUnit) {
         color = AppMeaning.Water,
         title = stringResource(R.string.water),
         value = unit.format(entry.milliliters),
-        detail = remember(entry.date, clock) { clock.format(entry.date) },
+        detail = remember(entry, clock) {
+            // Wrapped, so a Latin app name doesn't pull an Arabic time apart.
+            val source = entry.source?.let { BidiFormatter.getInstance().unicodeWrap(it) }
+            listOfNotNull(source, clock.format(entry.date)).joinToString(" · ")
+        },
         modifier = Modifier.testTag("diary.water.${entry.id}")
     )
 }

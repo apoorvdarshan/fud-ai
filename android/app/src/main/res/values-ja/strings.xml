@@ -1683,6 +1683,8 @@
     <string name="delete_food_failed">食事の記録の削除を完了できませんでした。日記を確認してから、もう一度お試しください。</string>
     <string name="settings_health_water_sync">水分の記録をHealth Connectに書き込む</string>
     <string name="settings_health_water_sync_note">デフォルトはオフです。Fud AIで新しく記録した水分や変更した水分（日記のインポートによる変更を含む）を書き込みます。オフにしても、すでに共有した記録は削除されません。</string>
+    <string name="settings_health_water_import">他のアプリの水分を合計に含める</string>
+    <string name="settings_health_water_import_note">オンにした日から、他のアプリがHealth Connectに保存した水分を追加します。オフにしても、すでにここにある水分は残ります。</string>
     <string name="failed_meal_draft_save">下書きとして保存</string>
     <string name="failed_meal_draft_retry">保存した下書きを再試行</string>
     <string name="failed_meal_draft_error">保存した食事の下書きを開けませんでした。</string>

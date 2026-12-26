@@ -1736,6 +1736,8 @@
     <string name="delete_food_failed">Nie udało się dokończyć usuwania wpisów jedzenia. Zanim spróbujesz ponownie, sprawdź dziennik.</string>
     <string name="settings_health_water_sync">Zapisuj wodę w Health Connect</string>
     <string name="settings_health_water_sync_note">Domyślnie wyłączone. Zapisuje nowe i zmienione wpisy wody z Fud AI, także zmiany z importu dziennika. Wyłączenie nie usuwa już udostępnionych zapisów.</string>
+    <string name="settings_health_water_import">Licz wodę z innych aplikacji</string>
+    <string name="settings_health_water_import_note">Dodaje wodę, którą inne aplikacje zapisują w Health Connect, od dnia włączenia tej opcji. Po wyłączeniu woda, która już tu jest, pozostaje.</string>
     <string name="failed_meal_draft_save">Zapisz jako wersję roboczą</string>
     <string name="failed_meal_draft_retry">Ponów analizę zapisanej wersji roboczej</string>
     <string name="failed_meal_draft_error">Nie udało się uzyskać dostępu do zapisanej wersji roboczej posiłku.</string>

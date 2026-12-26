@@ -68,7 +68,7 @@ object DiaryImporter {
     private data class Day(val date: String, val meals: List<Meal>, val water_entries: List<WaterItem>? = null)
 
     @Serializable
-    private data class WaterItem(val entry_id: String, val time: String, @Serializable(with = WholeNumber::class) val milliliters: Int)
+    private data class WaterItem(val entry_id: String, val time: String, @Serializable(with = WholeNumber::class) val milliliters: Int, val source: String? = null)
 
     @Serializable
     private data class Meal(val type: String, val items: List<Item>)
@@ -197,7 +197,8 @@ object DiaryImporter {
                     val entry = runCatching {
                         WaterEntry(id = UUID.fromString(water.entry_id),
                             date = LocalDateTime.of(date, parseTime(water.time)).atZone(zone).toInstant(),
-                            milliliters = water.milliliters)
+                            milliliters = water.milliliters,
+                            source = water.source?.takeIf { it.isNotBlank() })
                     }.getOrElse { throw DiaryImportException(R.string.import_error_invalid_water) }
                     waterEntries += entry
                 }

@@ -1708,6 +1708,8 @@
     <string name="delete_food_failed">Impossibile completare l’eliminazione delle voci alimentari. Controlla il diario prima di riprovare.</string>
     <string name="settings_health_water_sync">Scrivi l’acqua in Health Connect</string>
     <string name="settings_health_water_sync_note">Disattivato per impostazione predefinita. Scrive le registrazioni di acqua di Fud AI nuove o modificate, incluse le modifiche dovute alle importazioni del diario. Se lo disattivi, i dati già condivisi non vengono rimossi.</string>
+    <string name="settings_health_water_import">Conta l’acqua da altre app</string>
+    <string name="settings_health_water_import_note">Aggiunge l’acqua che altre app salvano in Health Connect, dal giorno in cui attivi questa opzione. Se la disattivi, l’acqua già presente qui rimane.</string>
     <string name="failed_meal_draft_save">Salva come bozza</string>
     <string name="failed_meal_draft_retry">Riprova con la bozza salvata</string>
     <string name="failed_meal_draft_error">Impossibile accedere alla bozza del pasto salvata.</string>

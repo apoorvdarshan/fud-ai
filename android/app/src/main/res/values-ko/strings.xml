@@ -1683,6 +1683,8 @@
     <string name="delete_food_failed">음식 항목 삭제를 완료하지 못했습니다. 일기를 확인한 후 다시 시도하세요.</string>
     <string name="settings_health_water_sync">Health Connect에 물 기록 쓰기</string>
     <string name="settings_health_water_sync_note">기본적으로 꺼져 있습니다. Fud AI에서 새로 추가하거나 변경한 물 기록(일기 가져오기로 인한 변경 포함)을 Health Connect에 씁니다. 꺼도 이미 공유된 기록은 삭제되지 않습니다.</string>
+    <string name="settings_health_water_import">다른 앱의 물 기록 포함</string>
+    <string name="settings_health_water_import_note">이 설정을 켠 날부터 다른 앱이 Health Connect에 저장한 물을 추가합니다. 꺼도 이미 여기에 있는 물 기록은 유지됩니다.</string>
     <string name="failed_meal_draft_save">초안으로 저장</string>
     <string name="failed_meal_draft_retry">저장된 초안 다시 시도</string>
     <string name="failed_meal_draft_error">저장된 식사 초안을 열 수 없습니다.</string>

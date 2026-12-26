@@ -13,6 +13,8 @@ import com.apoorvdarshan.calorietracker.models.OptionalNutrient
 import com.apoorvdarshan.calorietracker.models.SupplementalNutrients
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightEntry
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.time.DayOfWeek
@@ -183,7 +185,12 @@ object DiaryExporter {
         val ingredients: List<IngredientDto> = emptyList(),
     )
     @Serializable private data class MealDto(val type: String, val items: List<ItemDto>)
-    @Serializable private data class WaterDto(val entry_id: String, val time: String, val milliliters: Int)
+    /** `source` is written only for a drink another app saved to Health Connect. */
+    @OptIn(ExperimentalSerializationApi::class)
+    @Serializable private data class WaterDto(
+        val entry_id: String, val time: String, val milliliters: Int,
+        @EncodeDefault(EncodeDefault.Mode.NEVER) val source: String? = null,
+    )
     @Serializable private data class WeightDto(val entry_id: String, val time: String, val weight_kg: Double)
     @Serializable private data class DayDto(val date: String, val totals: Macro, val targets: Macro, val remaining: Macro, val meals: List<MealDto>, val water_entries: List<WaterDto>, val water_total_ml: Long, val weight_entries: List<WeightDto>)
     @Serializable private data class RangeDto(val start: String, val end: String)
@@ -255,7 +262,7 @@ object DiaryExporter {
                     r1(max(0.0, t.fat - tot[3])),
                 ),
                 meals = mealDtos,
-                water_entries = water[date].orEmpty().map { WaterDto(it.id.toString(), timeFmt.format(it.date.atZone(zone)), it.milliliters) },
+                water_entries = water[date].orEmpty().map { WaterDto(it.id.toString(), timeFmt.format(it.date.atZone(zone)), it.milliliters, it.source) },
                 water_total_ml = water[date].orEmpty().sumOf { it.milliliters.toLong() },
                 weight_entries = weight[date].orEmpty().map { WeightDto(it.id.toString(), timeFmt.format(it.date.atZone(zone)), r2(it.weightKg)) },
             )

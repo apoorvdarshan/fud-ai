@@ -130,7 +130,8 @@ object WeightStudy {
                 fatG = entries?.let { list -> tenth(list.sumOf { it.fat }) },
                 fiberG = entries?.mapNotNull { it.fiber }?.takeIf { it.isNotEmpty() }?.let { tenth(it.sum()) },
                 sodiumMg = entries?.mapNotNull { it.sodium }?.takeIf { it.isNotEmpty() }?.let { tenth(it.sum()) },
-                waterMl = water[date]?.sumOf { it.milliliters },
+                // Health app data is never shared, and a day's total without it would mislead.
+                waterMl = water[date]?.takeIf { drinks -> drinks.all { it.source == null } }?.sumOf { it.milliliters },
                 workoutMinutes = workouts[date]?.sumOf { it.durationMinutes }?.coerceAtMost(1_440),
                 foodLogs = entries?.size,
                 estimatedLogs = entries?.count { it.source == FoodSource.SNAP_FOOD || it.source == FoodSource.TEXT_INPUT }

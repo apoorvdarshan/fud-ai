@@ -40,6 +40,7 @@ import java.time.LocalDate
 import java.time.Period
 import java.time.ZoneId
 import java.time.ZoneOffset
+import java.time.temporal.ChronoUnit
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.cancellation.CancellationException
@@ -243,6 +244,29 @@ class HealthConnectManager(
     val hydrationWritePermissions = setOf(HealthPermission.getWritePermission(HydrationRecord::class))
     suspend fun hasHydrationWrite(): Boolean = granted().containsAll(hydrationWritePermissions)
 
+    /** Only the switch that counts other apps' water asks for this; no connect flow does. */
+    val hydrationReadPermissions = setOf(HealthPermission.getReadPermission(HydrationRecord::class))
+    suspend fun hasHydrationRead(): Boolean = granted().containsAll(hydrationReadPermissions)
+
+    /** Water other apps saved in [from, to). Null when a page can't be read, so a partial read
+     *  never looks like removed drinks. */
+    suspend fun readExternalWater(from: Instant, to: Instant): List<ExternalWater>? {
+        val c = client ?: return null
+        val names = mutableMapOf<String, String?>()
+        return readAllPages { pageToken ->
+            val response = c.readRecords(
+                ReadRecordsRequest(
+                    recordType = HydrationRecord::class,
+                    timeRangeFilter = TimeRangeFilter.between(from, to),
+                    pageToken = pageToken
+                )
+            )
+            response.records.mapNotNull { record ->
+                record.toExternalWater(context.packageName) { names.getOrPut(it) { appLabel(it) } }
+            } to response.pageToken
+        }
+    }
+
     /** A repository-owned durable queue retries these operations on later foregrounds. */
     suspend fun syncHydration(id: UUID, entry: WaterEntry?): Boolean {
         val provider = client ?: return false
@@ -334,9 +358,12 @@ class HealthConnectManager(
      *  are valid — a read-only user still syncs the read direction. A hydration-only
      *  grant counts too: without it, Settings' reconcile turned the connection off
      *  right after a user enabled only water sharing. */
-    suspend fun hasAnyPermission(): Boolean = granted().any { it in permissions || it in hydrationWritePermissions }
+    suspend fun hasAnyPermission(): Boolean = connects(granted())
 
-    suspend fun anyPermissionGrant(): Boolean? = grantedOrNull()?.any { it in permissions }
+    suspend fun anyPermissionGrant(): Boolean? = grantedOrNull()?.let(::connects)
+
+    private fun connects(granted: Set<String>): Boolean =
+        granted.any { it in permissions || it in hydrationWritePermissions || it in hydrationReadPermissions }
 
     suspend fun hasWeightRead(): Boolean = weightRead in granted()
     suspend fun hasWeightWrite(): Boolean = weightWrite in granted()
@@ -1392,6 +1419,26 @@ data class ExternalBodyFat(
     /** Stable Health Connect record id (Metadata.id) — see [ExternalWeight.recordId]. */
     val recordId: String = ""
 )
+
+/** A drink another app saved to Health Connect. */
+data class ExternalWater(
+    val recordId: String,
+    val time: Instant,
+    val milliliters: Int,
+    val originPackage: String,
+    /** Null when Android can't name the app, for example after it was uninstalled. */
+    val appName: String? = null
+)
+
+/** Null for water any Fud AI build wrote, and for records without an id, a source or an amount. */
+internal fun HydrationRecord.toExternalWater(ownPackage: String, appLabel: (String) -> String?): ExternalWater? {
+    val origin = metadata.dataOrigin.packageName
+    if (origin.isBlank() || isFudAiHealthOrigin(origin, ownPackage) || metadata.id.isBlank()) return null
+    val milliliters = volume.inMilliliters.roundToInt()
+    if (milliliters <= 0) return null
+    // The diary keeps milliseconds; anything finer would look like a change on every sync.
+    return ExternalWater(metadata.id, startTime.truncatedTo(ChronoUnit.MILLIS), milliliters, origin, appLabel(origin))
+}
 
 data class HealthEnergySummary(
     val activeAverageCalories: Int,

@@ -57,6 +57,7 @@ import com.apoorvdarshan.calorietracker.backup.CloudBackupPolicy
 import com.apoorvdarshan.calorietracker.backup.CloudBackupValue
 import com.apoorvdarshan.calorietracker.models.WaterUnit
 import com.apoorvdarshan.calorietracker.models.WorkoutPersistedState
+import com.apoorvdarshan.calorietracker.services.health.ExternalWater
 import com.apoorvdarshan.calorietracker.services.voice.LiveProvider
 import com.apoorvdarshan.calorietracker.services.voice.VoiceProviderChoice
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
@@ -73,6 +74,9 @@ import kotlinx.serialization.builtins.SetSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 @Serializable
 private data class HealthEnergyGoalTargetSnapshot(
@@ -162,11 +166,30 @@ internal fun executableSpeechProviderOrDefault(
  */
 private val hydrationSyncKey = booleanPreferencesKey("healthHydrationSyncEnabled")
 private val hydrationPendingKey = stringSetPreferencesKey("healthHydrationPending")
+/** Start of the day counting other apps' water was turned on; missing while it is off. */
+private val healthWaterStartKey = longPreferencesKey(CloudBackupPolicy.HEALTH_WATER_START_KEY)
+private val healthWaterRemovedKey = stringSetPreferencesKey(CloudBackupPolicy.HEALTH_WATER_REMOVED_KEY)
 
 /** Enabling water sharing keeps pending writes; disabling clears them. Pure for tests. */
 internal fun applyHydrationSync(enabled: Boolean, prefs: androidx.datastore.preferences.core.MutablePreferences) {
     prefs[hydrationSyncKey] = enabled
     if (!enabled) prefs.remove(hydrationPendingKey)
+}
+
+/** What a change to the water diary leaves for later: Fud AI's own drinks to write to Health
+ *  Connect, and other apps' removed drinks for the next sync to leave out. Pure for tests. */
+internal fun noteWaterChange(
+    before: List<WaterEntry>,
+    after: List<WaterEntry>,
+    healthConnected: Boolean,
+    prefs: androidx.datastore.preferences.core.MutablePreferences,
+    now: Instant = Instant.now()
+) {
+    if (healthConnected && prefs[hydrationSyncKey] == true) {
+        prefs[hydrationPendingKey] = prefs[hydrationPendingKey].orEmpty() + changedWaterIds(before, after)
+    }
+    val removed = removedHealthWater(prefs[healthWaterRemovedKey].orEmpty(), before, after, now)
+    if (removed.isEmpty()) prefs.remove(healthWaterRemovedKey) else prefs[healthWaterRemovedKey] = removed
 }
 
 internal data class StartupPreferences(
@@ -625,9 +648,41 @@ class PreferencesStore(
             val before = decoded.itemsOrEmpty
             val after = transform(before)
             prefs[key] = json.encodeToString(ListSerializer(WaterEntry.serializer()), after)
-            if (prefs[hydrationSyncKey] == true && prefs[Keys.HEALTH_CONNECT_ENABLED] == true) {
-                prefs[hydrationPendingKey] = prefs[hydrationPendingKey].orEmpty() + changedWaterIds(before, after)
+            noteWaterChange(before, after, prefs[Keys.HEALTH_CONNECT_ENABLED] == true, prefs)
+        }
+    }
+
+    /** Null while water from other apps is not counted. */
+    val healthWaterImportStart: Flow<Instant?> = ds.data.map { it[healthWaterStartKey]?.let(Instant::ofEpochMilli) }
+
+    suspend fun setHealthWaterImport(enabled: Boolean) {
+        ds.edit {
+            if (enabled) {
+                it[healthWaterStartKey] = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            } else {
+                it.remove(healthWaterStartKey)
             }
+        }
+    }
+
+    /** Applies [mirroredHealthWater] to the stored diary, writing only when it changes something. */
+    suspend fun mirrorHealthWater(records: List<ExternalWater>, from: Instant, to: Instant) {
+        ds.edit { prefs ->
+            // Checked again with the write: Delete All Data, or the switch turned off, may have
+            // landed while Health Connect was being read.
+            if (prefs[healthWaterStartKey] == null || prefs[Keys.HEALTH_CONNECT_ENABLED] != true ||
+                prefs[Keys.WATER_TRACKING_ENABLED] != true
+            ) return@edit
+            val key = Keys.WATER_ENTRIES
+            val decoded = decodeList(prefs[key], WaterEntry.serializer(), key.name)
+            // An unreadable diary must not be replaced by other apps' water alone.
+            if (decoded is PersistedListDecode.Corrupt) return@edit
+            val before = decoded.itemsOrEmpty
+            val removed = removedHealthWaterIds(prefs[healthWaterRemovedKey].orEmpty())
+            val after = mirroredHealthWater(before, records, removed, from, to)
+            if (after == before) return@edit
+            preserveIfUnreadable(prefs, key, decoded)
+            prefs[key] = json.encodeToString(ListSerializer(WaterEntry.serializer()), after)
         }
     }
 
@@ -802,11 +857,15 @@ class PreferencesStore(
 
     suspend fun restoreCloudBackupValues(values: Map<String, CloudBackupValue>) {
         ds.edit { prefs ->
-            // The scale chosen on this phone is not part of a backup, and a restore is no
-            // reason to make the user find it again.
+            // The scale and the water import set up on this phone are not part of a backup, and
+            // a restore is no reason to make the user set them up again.
             val pairedScale = prefs[Keys.BLUETOOTH_SCALE_PAIRED]
+            val healthWaterStart = prefs[healthWaterStartKey]
+            val healthWaterRemoved = prefs[healthWaterRemovedKey]
             prefs.clear()
             pairedScale?.let { prefs[Keys.BLUETOOTH_SCALE_PAIRED] = it }
+            healthWaterStart?.let { prefs[healthWaterStartKey] = it }
+            healthWaterRemoved?.let { prefs[healthWaterRemovedKey] = it }
             for ((name, value) in values) {
                 if (name in CloudBackupPolicy.excludedKeys) continue
                 when (value.t) {

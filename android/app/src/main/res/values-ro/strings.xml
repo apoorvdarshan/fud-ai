@@ -1716,6 +1716,8 @@
     <string name="delete_food_failed">Ștergerea intrărilor alimentare nu a putut fi finalizată. Verifică jurnalul înainte să încerci din nou.</string>
     <string name="settings_health_water_sync">Scrie înregistrările de apă în Health Connect</string>
     <string name="settings_health_water_sync_note">Dezactivat implicit. Scrie înregistrările de apă noi sau modificate din Fud AI, inclusiv modificările din importurile jurnalului. Dezactivarea nu elimină înregistrările deja partajate.</string>
+    <string name="settings_health_water_import">Numără apa din alte aplicații</string>
+    <string name="settings_health_water_import_note">Adaugă apa pe care alte aplicații o salvează în Health Connect, din ziua în care activezi opțiunea. Dacă o dezactivezi, apa aflată deja aici rămâne.</string>
     <string name="failed_meal_draft_save">Salvează ca ciornă</string>
     <string name="failed_meal_draft_retry">Reîncearcă ciorna salvată</string>
     <string name="failed_meal_draft_error">Ciorna de masă salvată nu a putut fi accesată.</string>

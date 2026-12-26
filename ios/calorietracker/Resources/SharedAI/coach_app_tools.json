@@ -85,6 +85,11 @@
       "android": "Settings → Goals & Nutrition → Other Nutrient Goals."
     },
     {
+      "topic": "Choose how Home shows the calorie deficit, or hide it",
+      "ios": "Settings → Goals & Nutrition → Deficit on Home. Estimated, the recommended one, compares the food with estimated maintenance, which starts from the profile and learns from food and weight logs. Burned today uses the calories Apple Health has counted that day. Hidden shows neither maintenance nor deficit.",
+      "android": "Settings → Goals & Nutrition → Deficit on Home. Estimated, the recommended one, compares the food with estimated maintenance, which starts from the profile and learns from food and weight logs. Burned today uses the calories Health Connect has counted that day. Hidden shows neither maintenance nor deficit."
+    },
+    {
       "topic": "Choose the nutrients shown on Home",
       "how": "On Home, tap View More, then Home Nutrient Cards."
     },

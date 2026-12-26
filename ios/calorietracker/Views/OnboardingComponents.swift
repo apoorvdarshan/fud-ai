@@ -286,10 +286,27 @@ struct OnboardingCheckmark: View {
     }
 }
 
+/// "Recommended" or "Free" beside a choice's name.
+struct OnboardingBadge: View {
+    let text: String
+
+    init(_ text: String) { self.text = text }
+
+    var body: some View {
+        Text(text)
+            .font(.system(.caption, design: .rounded, weight: .semibold))
+            .foregroundStyle(AppColors.calorie)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(AppColors.calorie.opacity(0.12), in: Capsule())
+    }
+}
+
 /// A full-width choice: icon, title, optional text, check mark.
 struct OnboardingChoiceCard: View {
     let icon: String
     let title: String
+    var badge: String?
     var detail: String?
     /// A second line that only the selected card shows.
     var selectedDetail: String?
@@ -311,10 +328,7 @@ struct OnboardingChoiceCard: View {
                 VStack(alignment: .leading, spacing: 3) {
                     // The texts below run under the check mark, so they need fewer lines.
                     HStack(spacing: 12) {
-                        Text(title)
-                            .font(.system(.body, design: .rounded, weight: .semibold))
-                            .foregroundStyle(.primary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        heading.frame(maxWidth: .infinity, alignment: .leading)
                         OnboardingCheckmark(isSelected: isSelected)
                     }
                     if let detail {
@@ -342,6 +356,20 @@ struct OnboardingChoiceCard: View {
         }
         .buttonStyle(OnboardingCardButtonStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    @ViewBuilder private var heading: some View {
+        let name = Text(title)
+            .font(.system(.body, design: .rounded, weight: .semibold))
+            .foregroundStyle(.primary)
+        if let badge {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { name; OnboardingBadge(badge) }
+                VStack(alignment: .leading, spacing: 5) { OnboardingBadge(badge); name }
+            }
+        } else {
+            name
+        }
     }
 }
 

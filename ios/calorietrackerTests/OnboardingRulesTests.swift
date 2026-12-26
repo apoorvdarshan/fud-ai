@@ -25,10 +25,17 @@ struct OnboardingRulesTests {
         #expect(OnboardingRules.previous(before: .notifications, goal: .lose) == .pace)
     }
 
+    @Test func theDeficitIsAskedRightAfterHealth() {
+        for goal in [WeightGoal.lose, .gain, .maintain] {
+            #expect(OnboardingRules.next(after: .health, goal: goal) == .homeDeficit)
+            #expect(OnboardingRules.previous(before: .homeDeficit, goal: goal) == .health)
+        }
+    }
+
     @Test func theWeightStudyIsSkippedUnlessItTakesPeople() {
         #expect(!pages(for: .lose, offersStudy: false).contains(.weightStudy))
-        #expect(OnboardingRules.next(after: .health, goal: .lose) == .ai)
-        #expect(OnboardingRules.previous(before: .ai, goal: .lose) == .health)
+        #expect(OnboardingRules.next(after: .homeDeficit, goal: .lose) == .ai)
+        #expect(OnboardingRules.previous(before: .ai, goal: .lose) == .homeDeficit)
         #expect(OnboardingRules.previous(before: .ai, goal: .lose, offersStudy: true) == .weightStudy)
     }
 

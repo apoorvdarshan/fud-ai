@@ -452,7 +452,7 @@ struct HomeWeightForecast: Equatable {
 struct CalorieGauge: View {
     let eaten: Int
     let goal: Int
-    let maintenance: Int
+    let deficit: HomeDeficit
     /// Health energy is independent of the full-day maintenance estimate.
     var healthEnergy: HealthDailyEnergy?
     var steps: Int?
@@ -482,7 +482,7 @@ struct CalorieGauge: View {
     private var shownGoal: Int { energyUnit.displayValue(kcal: goal) }
 
     private var burn: String? {
-        if let total = healthEnergy?.totalCalories, total > 0 {
+        if let total = deficit.burned ?? healthEnergy?.totalCalories, total > 0 {
             return String(localized: "\(energyUnit.number(kcal: total)) burned")
         }
         if let active = healthEnergy?.activeCalories, active > 0 {
@@ -509,13 +509,13 @@ struct CalorieGauge: View {
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            if maintenance > 0 || hasActivity || forecast != nil {
+            if hasEstimates || hasActivity || forecast != nil {
                 summaryBesideDial(wrapMaintenance: false)
             }
-            if maintenance > 0 { summaryBesideDial(wrapMaintenance: true) }
+            if hasEstimates { summaryBesideDial(wrapMaintenance: true) }
             VStack(spacing: 12) {
                 dial
-                if maintenance > 0 { summaryRow { estimates() } }
+                if hasEstimates { summaryRow { estimates() } }
                 if hasActivity { summaryRow { activityValues } }
                 if let forecast { forecastRow(forecast) }
             }
@@ -591,17 +591,18 @@ struct CalorieGauge: View {
         .frame(width: dynamicTypeSize.isAccessibilitySize ? nil : diameter)
     }
 
+    private var hasEstimates: Bool { deficit.maintenance > 0 || deficit.balance != nil }
     private var hasActivity: Bool { burn != nil || steps != nil }
 
     private func summaryBesideDial(wrapMaintenance: Bool) -> some View {
         HStack(spacing: 12) {
             dial
             VStack(alignment: .leading, spacing: 8) {
-                if maintenance > 0 { estimates(wrapMaintenance: wrapMaintenance) }
-                if maintenance > 0 && hasActivity { Divider() }
+                if hasEstimates { estimates(wrapMaintenance: wrapMaintenance) }
+                if hasEstimates && hasActivity { Divider() }
                 activityValues
                 if let forecast {
-                    if maintenance > 0 || hasActivity { Divider() }
+                    if hasEstimates || hasActivity { Divider() }
                     forecastRow(forecast)
                 }
             }
@@ -610,11 +611,13 @@ struct CalorieGauge: View {
     }
 
     @ViewBuilder private func estimates(wrapMaintenance: Bool = false) -> some View {
-        let value = energyUnit.number(kcal: maintenance)
-        energyValue(String(localized: "Maintenance"), value, symbol: "≈", wrap: wrapMaintenance)
-            .accessibilityValue(Text(verbatim: "≈\(value)"))
-            .accessibilityIdentifier("home.maintenance")
-        if eaten > 0 { balanceValue }
+        if deficit.maintenance > 0 {
+            let value = energyUnit.number(kcal: deficit.maintenance)
+            energyValue(String(localized: "Maintenance"), value, symbol: "≈", wrap: wrapMaintenance)
+                .accessibilityValue(Text(verbatim: "≈\(value)"))
+                .accessibilityIdentifier("home.maintenance")
+        }
+        if let balance = deficit.balance { balanceValue(balance) }
     }
 
     @ViewBuilder private var activityValues: some View {
@@ -628,8 +631,7 @@ struct CalorieGauge: View {
         }
     }
 
-    private var balanceValue: some View {
-        let balance = DailySummaryPolicy.balance(eatenCalories: eaten, burnedCalories: maintenance)
+    private func balanceValue(_ balance: DailyCalorieBalance) -> some View {
         let (label, symbol) = switch balance.direction {
         case .deficit: (String(localized: "Deficit"), "↘")
         case .surplus: (String(localized: "Surplus"), "↗")

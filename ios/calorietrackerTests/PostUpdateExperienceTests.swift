@@ -167,7 +167,7 @@ struct PostUpdateExperienceTests {
     @Test func outsideWorkoutsComeBeforeTheOtherIntroductionsAndAloneOnTheirLaunch() {
         func next(_ offer: PostUpdatePrompts.OutsideWorkoutsOffer, step: Int, scaleSeen: Bool) -> PostUpdatePrompts.UpdateIntro {
             PostUpdatePrompts.nextIntro(
-                outsideWorkouts: offer, workoutCaloriesSeen: true,
+                outsideWorkouts: offer, homeDeficitSeen: true, workoutCaloriesSeen: true,
                 shortcutIntroStep: step, bluetoothScaleIntroSeen: scaleSeen
             )
         }
@@ -185,7 +185,7 @@ struct PostUpdateExperienceTests {
     @Test func workoutCaloriesComeAfterTheOutsideWorkoutsOfferAndBeforeTheOthers() {
         func next(_ offer: PostUpdatePrompts.OutsideWorkoutsOffer, seen: Bool, step: Int, scaleSeen: Bool) -> PostUpdatePrompts.UpdateIntro {
             PostUpdatePrompts.nextIntro(
-                outsideWorkouts: offer, workoutCaloriesSeen: seen,
+                outsideWorkouts: offer, homeDeficitSeen: true, workoutCaloriesSeen: seen,
                 shortcutIntroStep: step, bluetoothScaleIntroSeen: scaleSeen
             )
         }
@@ -204,7 +204,8 @@ struct PostUpdateExperienceTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         func next() -> PostUpdatePrompts.UpdateIntro {
             PostUpdatePrompts.nextIntro(
-                outsideWorkouts: .skip, workoutCaloriesSeen: defaults.bool(forKey: PostUpdatePrompts.workoutCaloriesSeenKey),
+                outsideWorkouts: .skip, homeDeficitSeen: true,
+                workoutCaloriesSeen: defaults.bool(forKey: PostUpdatePrompts.workoutCaloriesSeenKey),
                 shortcutIntroStep: 2, bluetoothScaleIntroSeen: true
             )
         }
@@ -212,6 +213,22 @@ struct PostUpdateExperienceTests {
         #expect(next() == .workoutCalories)
         PostUpdatePrompts.markAllSeenForFreshInstall(defaults)
         #expect(next() == .plus)
+    }
+
+    @Test func theDeficitChoiceComesFirstAndOnce() throws {
+        let suite = "PostUpdateExperienceTests.homeDeficit"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        func next(_ offer: PostUpdatePrompts.OutsideWorkoutsOffer = .skip) -> PostUpdatePrompts.UpdateIntro {
+            PostUpdatePrompts.nextIntro(
+                outsideWorkouts: offer, homeDeficitSeen: defaults.bool(forKey: PostUpdatePrompts.homeDeficitSeenKey),
+                workoutCaloriesSeen: false, shortcutIntroStep: 0, bluetoothScaleIntroSeen: false
+            )
+        }
+        #expect(next(.show) == .outsideWorkouts)
+        #expect(next() == .homeDeficit)
+        PostUpdatePrompts.markAllSeenForFreshInstall(defaults)
+        #expect(next() == .workoutCalories, "a new user chose in onboarding")
     }
 
     @Test func workoutCaloriesAreExplainedInEveryLanguage() throws {

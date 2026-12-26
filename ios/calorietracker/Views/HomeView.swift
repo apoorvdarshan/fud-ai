@@ -241,6 +241,7 @@ struct HomeView: View {
     @AppStorage(FoodLogSortOrder.storageKey) private var foodLogSortOrderRaw = FoodLogSortOrder.defaultOrder.rawValue
     @AppStorage(HomeTopNutrient.storageKey) private var homeTopNutrientsRaw = HomeTopNutrient.storageValue(for: HomeTopNutrient.defaultSelection)
     @AppStorage(OptionalNutrientGoals.storageKey) private var optionalNutrientGoalsData = Data()
+    @AppStorage(HomeDeficitSource.storageKey) private var homeDeficitSource = HomeDeficitSource.estimated
     @AppStorage(WaterSettings.enabledKey) private var waterTrackingEnabled = false
     @AppStorage(WaterSettings.dailyGoalKey) private var waterDailyGoal = WaterSettings.defaultDailyGoalMl
     @AppStorage(WaterSettings.unitKey) private var waterUnitRaw = WaterUnit.defaultUnit.rawValue
@@ -825,7 +826,10 @@ struct HomeView: View {
                         CalorieGauge(
                             eaten: selectedCalories,
                             goal: calorieGoal,
-                            maintenance: selectedMaintenance,
+                            deficit: HomeDeficit(
+                                source: homeDeficitSource, eaten: selectedCalories, maintenance: selectedMaintenance,
+                                energy: selectedEnergy, bmr: Int(userProfile.bmr.rounded())
+                            ),
                             healthEnergy: selectedEnergy,
                             steps: isPlannedDay ? nil : dailySteps,
                             launchFillEpoch: launchFillEpoch,

@@ -23,6 +23,8 @@ struct calorietrackerApp: App {
     ) && !SimulatorTestEnvironment.isRunningTests
     @AppStorage(PostUpdatePrompts.outsideWorkoutsSeenKey) private var outsideWorkoutsSeen = false
     @State private var showOutsideWorkoutsIntro = false
+    @AppStorage(PostUpdatePrompts.homeDeficitSeenKey) private var homeDeficitSeen = false
+    @State private var showHomeDeficitIntro = false
     @AppStorage(PostUpdatePrompts.workoutCaloriesSeenKey) private var workoutCaloriesSeen = false
     @State private var showWorkoutCaloriesIntro = false
     @AppStorage(PostUpdatePrompts.shortcutIntroStepKey) private var shortcutIntroStep = 0
@@ -151,10 +153,11 @@ struct calorietrackerApp: App {
         let shortcutStep = PostUpdatePrompts.settledShortcutStep(shortcutIntroStep, asked: PostUpdatePrompts.asked())
         if shortcutStep != shortcutIntroStep { shortcutIntroStep = shortcutStep }
         switch PostUpdatePrompts.nextIntro(
-            outsideWorkouts: outsideWorkouts, workoutCaloriesSeen: workoutCaloriesSeen,
+            outsideWorkouts: outsideWorkouts, homeDeficitSeen: homeDeficitSeen, workoutCaloriesSeen: workoutCaloriesSeen,
             shortcutIntroStep: shortcutStep, bluetoothScaleIntroSeen: bluetoothScaleIntroSeen
         ) {
         case .outsideWorkouts: showOutsideWorkoutsIntro = true
+        case .homeDeficit: showHomeDeficitIntro = true
         case .workoutCalories: showWorkoutCaloriesIntro = true
         case .shortcuts: showShortcutIntro = true
         case .bluetoothScale: showBluetoothScaleIntro = true
@@ -252,7 +255,7 @@ struct calorietrackerApp: App {
             seen: plusIntroSeen, bluetoothScaleIntroSeen: bluetoothScaleIntroSeen, shortcutIntroStep: shortcutIntroStep
         ) {
             plusIntroAccess = await WhatsNewAccessCheck.current()
-            guard !showOutsideWorkoutsIntro, !showWorkoutCaloriesIntro, !showShortcutIntro,
+            guard !showOutsideWorkoutsIntro, !showHomeDeficitIntro, !showWorkoutCaloriesIntro, !showShortcutIntro,
                   !showBluetoothScaleIntro, !shortcutLaunchHasPriority else { return }
             switch WhatsNewPages.plusLaunch(access: plusIntroAccess, asked: PostUpdatePrompts.asked()) {
             case .show:
@@ -353,6 +356,7 @@ struct calorietrackerApp: App {
             .onReceive(NotificationCenter.default.publisher(for: .deferShortcutIntro)) { _ in
                 shortcutLaunchHasPriority = true
                 showOutsideWorkoutsIntro = false
+                showHomeDeficitIntro = false
                 showWorkoutCaloriesIntro = false
                 showShortcutIntro = false
                 showBluetoothScaleIntro = false
@@ -394,6 +398,14 @@ struct calorietrackerApp: App {
                     outsideWorkoutsSeen = true
                     showOutsideWorkoutsIntro = false
                 }
+            }
+            .sheet(isPresented: $showHomeDeficitIntro) {
+                HomeDeficitSheet(showsSettingsHint: true) {
+                    homeDeficitSeen = true
+                    showHomeDeficitIntro = false
+                }
+                // Only its own button counts as having seen it.
+                .interactiveDismissDisabled()
             }
             .sheet(isPresented: $showWorkoutCaloriesIntro) {
                 WorkoutCaloriesIntro {

@@ -3,7 +3,7 @@ import Foundation
 /// The onboarding pages, in order. The raw value drives the progress bar.
 enum OnboardingStep: Int, CaseIterable {
     case welcome, sex, birthday, heightWeight, bodyFat, activity, goal
-    case targetWeight, pace, notifications, health, weightStudy, ai, building, plan
+    case targetWeight, pace, notifications, health, homeDeficit, weightStudy, ai, building, plan
 }
 
 /// The onboarding rules that need no screen. Android follows the same ones.

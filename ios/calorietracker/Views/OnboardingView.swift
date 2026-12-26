@@ -222,6 +222,7 @@ struct OnboardingView: View {
         case .pace: pacePage
         case .notifications: notificationsPage
         case .health: healthPage
+        case .homeDeficit: homeDeficitPage
         case .weightStudy: weightStudyPage
         case .ai: aiPage
         case .building: buildingPage
@@ -923,6 +924,17 @@ struct OnboardingView: View {
             }
             isAskingPermission = false
             advance(from: .health)
+        }
+    }
+
+    // MARK: - Deficit on Home
+
+    /// After Health, which "Burned today" needs.
+    private var homeDeficitPage: some View {
+        OnboardingPage(title: HomeDeficitText.question, subtitle: HomeDeficitText.subtitle) {
+            HomeDeficitPicker()
+        } footer: {
+            OnboardingFooter(title: String(localized: "Continue")) { advance(from: .homeDeficit) }
         }
     }
 

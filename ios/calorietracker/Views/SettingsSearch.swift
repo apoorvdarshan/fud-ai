@@ -6,14 +6,14 @@ enum SettingsTarget: Hashable {
     case top, targets, notifications, water, fasting, logging, units
     case text, keys, freeOptions, downloads, advanced, instructions, fallback
     case provider, voice, behavior, minutes, launch, mascot, transfer, deletion, storage, scale, allergens
-    case products, quickActions, addMenu, tabBar, nutrients, measurements, meals, energyBurn
+    case products, quickActions, addMenu, tabBar, nutrients, measurements, meals, energyBurn, homeDeficit
     /// The rows that add a backup model.
     case photoBackups, textBackups
 
     /// Where on the screen it goes when a page opens at it. A single row goes in the middle,
     /// with the rows above it still in view.
     var anchor: UnitPoint {
-        [.photoBackups, .textBackups, .energyBurn].contains(self) ? .center : .top
+        [.photoBackups, .textBackups, .energyBurn, .homeDeficit].contains(self) ? .center : .top
     }
 }
 
@@ -44,6 +44,7 @@ private struct SettingsIndex {
         add(.personalInfo, ["Body Measurements"], "waist hips chest neck tape", .measurements)
         add(.goalsNutrition, ["Weight Goal", "Goal Weight", "Weekly Change", "Activity Level", "Adaptive Goals", "Energy Burn"], "target lose gain maintain")
         add(.goalsNutrition, ["How workout calories count"], "exercise burn watch", .energyBurn, table: WorkoutCaloriesIntro.table)
+        add(.goalsNutrition, ["Deficit on Home"], "surplus net calories burned maintenance hide", .homeDeficit, table: HomeDeficitText.table)
         add(.goalsNutrition, ["Daily Targets", "Optional Calorie Range", "Calories", "Estimated Maintenance", "Protein", "Carbs", "Fat", "Recalculate Goals", "Calculation Methods"], "macros BMR TDEE kcal lock", .targets)
         add(.goalsNutrition, ["Other Nutrients", "Amino acids"], "fibre salt vitamins minerals", .nutrients,
             choices: OptionalNutrient.allCases.map(\.displayName))

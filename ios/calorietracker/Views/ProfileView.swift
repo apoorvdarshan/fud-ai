@@ -474,6 +474,9 @@ struct ProfileView: View {
                     .id(SettingsTarget.energyBurn)
 
                     WorkoutCaloriesRow()
+
+                    HomeDeficitRow()
+                        .id(SettingsTarget.homeDeficit)
                 }
                 .listRowBackground(AppColors.appCard)
 

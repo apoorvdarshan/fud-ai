@@ -94,10 +94,10 @@ struct OnboardingAIPage: View {
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: 8) {
                             choiceTitle(title)
-                            choiceBadge(badge)
+                            OnboardingBadge(badge)
                         }
                         VStack(alignment: .leading, spacing: 5) {
-                            choiceBadge(badge)
+                            OnboardingBadge(badge)
                             choiceTitle(title)
                         }
                     }
@@ -122,15 +122,6 @@ struct OnboardingAIPage: View {
         Text(text)
             .font(.system(.body, design: .rounded, weight: .semibold))
             .foregroundStyle(.primary)
-    }
-
-    private func choiceBadge(_ text: String) -> some View {
-        Text(text)
-            .font(.system(.caption, design: .rounded, weight: .semibold))
-            .foregroundStyle(AppColors.calorie)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .background(AppColors.calorie.opacity(0.12), in: Capsule())
     }
 
     // MARK: Free scans

@@ -3286,7 +3286,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yemek Kaydet"
+            "value" : "Yiyecek Kaydet"
           }
         },
         "uk" : {
@@ -3398,7 +3398,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yemek Kaydet Araç Takımı"
+            "value" : "Yiyecek Kaydet Araç Takımı"
           }
         },
         "uk" : {

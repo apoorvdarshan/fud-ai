@@ -1,6 +1,6 @@
 # Play Store Listing
 
-Google Play Console listing copy prepared for Fud AI Android v9.3.0 / versionCode 56. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
+Google Play Console listing copy prepared for Fud AI Android v9.4.0 / versionCode 57. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
 
 **Pending Play Console updates**
 - [x] Health Connect declaration includes **Exercise (READ)** with the §7 `READ_EXERCISE` rationale (submitted with 8.0, 2026-10-24). Play lists a new health permission in the declaration only once a release containing it is uploaded, and a store-release upload that adds one fails until the declaration is updated, so upload such a release through Play Console first.
@@ -66,7 +66,7 @@ CHOOSE HOW AI RUNS
 Try up to 3 free AI scans with no key, then choose the optional paid Plus plan for Hosted AI, or bring your own API key for a supported provider, free and unlimited. AI Coach can answer questions about your goals and relevant diary or workout history when you ask. Estimates and coaching are informational, not medical advice.
 
 CONNECT YOUR COMPUTER
-Optionally let AI apps on your computer, such as Claude Code or Codex, use your diary over your own network. It’s off until you turn it on, and the phone asks before anything is deleted.
+Optionally use your diary from the Fud AI app for Mac and Windows, or let AI apps such as Claude Code or Codex use it, over your own network. It’s off until you turn it on, and the phone asks before anything is deleted.
 
 OPEN SOURCE, NO ADS
 Core tracking has no required Fud AI account. Your diary is stored on your device unless you choose a feature such as backup, sharing, or health sync. AI requests use the provider or Hosted AI service you choose. The optional Weekly Challenge is 18+ and uses aggregate scores, not raw meal or workout logs.
@@ -81,22 +81,22 @@ English-only on Play Console — non-English Play Store browsers (ar, az-AZ, cs-
 
 ---
 
-## 4. What's New (v9.3.0 / versionCode 56)
+## 4. What's New (v9.4.0 / versionCode 57)
 
 **500 char hard cap per language.** English is the fallback for other store locales.
 
 ```
 <en-US>
-• Your 2026 Wrapped, in Progress until January 31
-• New look, Home and food camera
-• Weight forecast and trend line
-• Plan meals 2 weeks ahead, or let foods log themselves
-• 12 more vitamins and minerals, and your own units
-• Health page: diet quality and health age
-• Fairer Weekly Challenge
-• Connect to Computer: use Fud AI from Claude Code or Codex
-• Several backup AI models, and sign in with OpenRouter or Hugging Face
-• Faster, with fixes for crashes and freezes
+• Fud AI now speaks Indonesian
+• Our app for Mac and Windows: see Connect to Computer
+• Log Food widget
+• Samsung Health workout calories are right
+• Count water from other apps (off until you turn it on)
+• Choose how Home shows your deficit
+• Recent foods search your whole diary
+• Flash and AR right above the shutter, and a light for barcodes
+• AI model lists stay up to date by themselves
+• Custom headers for your own AI server, and clearer AI errors
 </en-US>
 ```
 

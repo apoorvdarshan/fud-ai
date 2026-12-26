@@ -1,6 +1,6 @@
 # App Store Listing
 
-App Store listing source for Fud AI 9.3.0 on iPhone, iPad, and Apple Watch. App Store Connect is the source of truth for submission status.
+App Store listing source for Fud AI 9.4.0 on iPhone, iPad, and Apple Watch. App Store Connect is the source of truth for submission status.
 
 ## App Name
 ```
@@ -49,7 +49,7 @@ AI ACCESS
 Bring Your Own Key supports Gemini, OpenAI, Claude, Grok, Meta, Groq, OpenRouter, Hugging Face, Mistral, Qwen, Z.ai, Ollama, any OpenAI-compatible endpoint, and more. Add backup models. Or start with up to 3 free AI scans, then optional Plus, with no key.
 
 CONNECT TO COMPUTER
-Off by default. Let AI apps on your computer, such as Claude Code or Codex, use your diary over your own network.
+Off by default. Use your diary from the Fud AI app for Mac and Windows, or let AI apps such as Claude Code or Codex use it, over your own network.
 
 6 SPEECH-TO-TEXT OPTIONS
 Native iOS, Gemini Audio, OpenAI Whisper, Groq, Deepgram, and AssemblyAI, with selectable language handling.
@@ -92,25 +92,20 @@ Source: https://github.com/apoorvdarshan/fud-ai
 
 ```
 
-## What's New (v9.3.0)
+## What's New (v9.4.0)
 ```
-A big update: Fud AI looks new and does more.
+• Fud AI now speaks Indonesian.
+• Fud AI has an app for Mac and Windows. Settings → Connect to Computer shows how to get it and use it with your phone's diary.
+• Plus and Pro: when our AI can't be reached, a model on your iPhone answers instead, such as Apple Intelligence. Change it in Settings → AI Access.
+• Water from other apps: count what a smart bottle or another app saves to Apple Health. Off until you turn it on.
+• Choose how Home shows your deficit.
+• Recent foods search your whole diary and show each food and amount once.
+• Food camera: Flash and AR sit right above the shutter, and Barcode mode has a light.
+• The lists of AI models stay up to date without an app update. New setups start with GPT-6 Luna or Claude Haiku 5.5, which cost much less. Your choice stays.
+• Your own AI server can use custom headers, and the app says more clearly why an AI refused a request.
+• A short explanation of how workout calories count toward your day.
 
-• Your 2026 Wrapped: look back at your year of logging. Open it from Progress until January 31.
-• A new Home, with your estimated maintenance and your deficit beside the calorie gauge.
-• A new food camera for photos and barcodes, with a flashlight button.
-• Weight forecast: see when you may reach your goal weight, a smoother trend line, and a note when a sudden change is probably water.
-• Plan meals up to two weeks ahead, or let a food log itself on the days you choose.
-• 12 more vitamins and minerals, your own serving units, and optional USDA values for AI estimates.
-• A new Health page in Progress, with a diet quality score and a health age estimate.
-• Weekly Challenge is fairer: up to 100 points a day for food, calories and protein, a workout, and water.
-• Connect to Computer: let Claude Code, Codex or another AI app on your computer use Fud AI. It's off until you turn it on. Save for Later keeps what you log while your phone is away.
-• Add several backup AI models, or sign in with OpenRouter or Hugging Face instead of pasting a key. Meta and Z.ai are new.
-• Coach and Live Voice can look up more of what's in your app, including your forecast.
-• The Daily Summary tells you the calories and protein you have left.
-• New Shortcuts actions, water reminders that repeat, and a water button on the widget.
-
-The app is also faster with a long diary, and more of it is translated.
+Also fixed: Gemma could run out of memory when its download finished.
 ```
 
 ## Privacy URL
@@ -170,7 +165,7 @@ Free forever = full app + BYOK. Hosted AI is optional: up to 3 free hosted scans
 
 ## Reviewer Notes
 ```
-Fud AI 9.3.0 supports iPhone and iPad, with a companion Apple Watch app. The app uses bottom tabs and a shared diary date for its week strip and calendar.
+Fud AI 9.4.0 supports iPhone and iPad, with a companion Apple Watch app. The app uses bottom tabs and a shared diary date for its week strip and calendar.
 
 Onboarding: There is no Fud AI account or required purchase. The AI setup step offers Start Free (up to 3 free AI scans on Fud AI's hosted service with no key, while that day's shared free allowance lasts; after them the app offers the Plus plan or your own key) and Bring Your Own Key. To review with your own key, choose Bring Your Own Key and Google Gemini, keep the default model, and paste the review key from App Review Information into the in-app API Key field before continuing. This is a provider key, not a Fud AI account password. If the app is already set up, choose Bring Your Own Key in Settings → AI Access, then select Google Gemini and paste the key in Settings → AI Models.
 
@@ -182,7 +177,7 @@ Optional purchases: the Plus Hosted AI subscription is available from AI Access,
 
 Optional Weekly Challenge: Open Progress and select Weekly Challenge. Participation requires confirming age 18+ and accepting the Community Rules. Leaderboards receive a public display name and aggregate scores, not raw meal, workout, or Apple Health records. Participants can report or block other users and leave to delete their remote challenge data.
 
-Optional Connect to Computer (Settings): off by default. It lets AI software on a computer the person approves use the app's diary over the local network while Fud AI is open, which is why the app asks for Local Network access and lists a Bonjour service. Nothing passes through our servers. No computer is needed to review the rest of the app.
+Optional Connect to Computer (Settings): off by default. It lets the Fud AI computer app, or AI software, on a computer the person approves use the app's diary over the local network while Fud AI is open, which is why the app asks for Local Network access and lists a Bonjour service. Nothing passes through our servers. No computer is needed to review the rest of the app.
 
 Optional Health and fasting: Apple Health is opt-in. Fasting can be enabled in Settings and started from Home → +. Fasting is local-only and can be ended or cancelled.
 ```

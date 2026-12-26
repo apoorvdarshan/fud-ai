@@ -5,6 +5,34 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## android-v9.4.0
+
+• Fud AI now speaks Indonesian
+• Our app for Mac and Windows: see Connect to Computer
+• Log Food widget
+• Samsung Health workout calories are right
+• Count water from other apps (off until you turn it on)
+• Choose how Home shows your deficit
+• Recent foods search your whole diary
+• Flash and AR right above the shutter, and a light for barcodes
+• AI model lists stay up to date by themselves
+• Custom headers for your own AI server, and clearer AI errors
+
+## ios-v9.4.0
+
+• Fud AI now speaks Indonesian.
+• Fud AI has an app for Mac and Windows. Settings → Connect to Computer shows how to get it and use it with your phone's diary.
+• Plus and Pro: when our AI can't be reached, a model on your iPhone answers instead, such as Apple Intelligence. Change it in Settings → AI Access.
+• Water from other apps: count what a smart bottle or another app saves to Apple Health. Off until you turn it on.
+• Choose how Home shows your deficit.
+• Recent foods search your whole diary and show each food and amount once.
+• Food camera: Flash and AR sit right above the shutter, and Barcode mode has a light.
+• The lists of AI models stay up to date without an app update. New setups start with GPT-6 Luna or Claude Haiku 5.5, which cost much less. Your choice stays.
+• Your own AI server can use custom headers, and the app says more clearly why an AI refused a request.
+• A short explanation of how workout calories count toward your day.
+
+Also fixed: Gemma could run out of memory when its download finished.
+
 ## computer-v2.2.1
 
 A small fix for AI that runs on your own computer, such as Ollama or LM Studio.

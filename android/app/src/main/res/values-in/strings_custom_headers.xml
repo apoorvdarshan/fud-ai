@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models, for the custom provider. {{session_id}} stays as it is. -->
+    <string name="custom_headers_title">Header Kustom</string>
+    <string name="custom_headers_name">Nama</string>
+    <string name="custom_headers_value">Nilai</string>
+    <string name="custom_headers_add">Tambah Header</string>
+    <string name="custom_headers_help">Header adalah informasi tambahan yang dikirim bersama setiap permintaan AI ke servermu sendiri. Tambahkan hanya kalau server memintanya. Semua model dari penyedia kustom memakai header yang sama, dan header disimpan seperti kunci API kamu.</string>
+    <string name="custom_headers_session">Tulis {{session_id}} di nilai untuk mengirim ID di sana. ID itu tetap sama selama satu obrolan Coach atau satu analisis makanan.</string>
+    <string name="custom_headers_problem_name">Gunakan hanya huruf, angka, dan tanda hubung di nama.</string>
+    <string name="custom_headers_problem_not_allowed">Header ini diatur oleh aplikasi sendiri, jadi tidak bisa diubah.</string>
+    <string name="custom_headers_problem_repeated">Header ini sudah ada di daftar.</string>
+    <string name="custom_headers_problem_value">Masukkan nilai yang hanya berisi huruf, angka, dan simbol biasa.</string>
+    <string name="custom_headers_problem_too_long">Header ini terlalu panjang.</string>
+</resources>

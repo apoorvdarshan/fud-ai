@@ -45,6 +45,12 @@
             "value" : "आज बर्न हुई"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terbakar hari ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -155,6 +161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "होम पर डेफ़िसिट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defisit di Beranda"
           }
         },
         "it" : {
@@ -269,6 +281,12 @@
             "value" : "अनुमानित"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -379,6 +397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "छिपा हुआ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disembunyikan"
           }
         },
         "it" : {
@@ -493,6 +517,12 @@
             "value" : "आप जितना बर्न करते हैं, उससे कितना कम खाते हैं। ज़्यादा खाने पर सरप्लस दिखता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selisih antara kalori yang kamu bakar dan yang kamu makan. Kalau kamu makan lebih banyak, yang tampil adalah surplus."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -603,6 +633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "होम पर आपका डेफ़िसिट कैसे दिखे?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana Beranda menampilkan defisitmu?"
           }
         },
         "it" : {
@@ -717,6 +753,12 @@
             "value" : "इसके लिए %@ चाहिए। इसे सेटिंग्स → स्वास्थ्य और डेटा में कनेक्ट करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perlu %@. Hubungkan di Pengaturan → Kesehatan & Data."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -827,6 +869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "होम पर मेंटेनेंस और डेफ़िसिट नहीं दिखेगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanpa kalori pemeliharaan atau defisit di Beranda."
           }
         },
         "it" : {
@@ -941,6 +989,12 @@
             "value" : "सुझाया गया"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disarankan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1051,6 +1105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी प्रोफ़ाइल से शुरू होता है, फिर आपके रिकॉर्ड से सीखता है। आप क्या खाते हैं और आपका वज़न कैसे बदलता है, इसी से पता चलता है कि आप असल में कितना बर्न करते हैं। घड़ी सिर्फ़ अंदाज़ा लगा सकती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berawal dari profilmu, lalu belajar dari catatanmu. Apa yang kamu makan dan perubahan berat badanmu menunjukkan berapa yang benar-benar kamu bakar. Jam tangan hanya bisa menebak."
           }
         },
         "it" : {
@@ -1165,6 +1225,12 @@
             "value" : "%@ ने अब तक जितना गिना है, उसका इस्तेमाल करता है, इसलिए दिन भर बदलता रहता है। घड़ियाँ काफ़ी ग़लत हो सकती हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memakai hitungan %@ sejauh ini, jadi angkanya berubah sepanjang hari. Hitungan jam tangan bisa jauh meleset."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1275,6 +1341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आप इसे कभी भी सेटिंग्स → लक्ष्य और पोषण में बदल सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu bisa mengubahnya kapan saja di Pengaturan → Target & Nutrisi."
           }
         },
         "it" : {

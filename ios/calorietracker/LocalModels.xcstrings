@@ -45,6 +45,12 @@
             "value": "रद्द करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -161,6 +167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "हटाएं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus"
           }
         },
         "it": {
@@ -281,6 +293,12 @@
             "value": "मॉडल हटाएं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Model"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -397,6 +415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डाउनलोड करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduh"
           }
         },
         "it": {
@@ -517,6 +541,12 @@
             "value": "डाउनलोड किया गया"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah diunduh"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -633,6 +663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "उपयोग में"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang dipakai"
           }
         },
         "it": {
@@ -753,6 +789,12 @@
             "value": "ध्यान देने की आवश्यकता है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perlu perhatian"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -869,6 +911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डाउनलोड नहीं किया गया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum diunduh"
           }
         },
         "it": {
@@ -989,6 +1037,12 @@
             "value": "तैयार करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siapkan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1105,6 +1159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "तैयार किया जा रहा है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyiapkan"
           }
         },
         "it": {
@@ -1225,6 +1285,12 @@
             "value": "तैयार"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siap"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1343,6 +1409,12 @@
             "value": "पुष्टि की जा रही है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memverifikasi"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1456,6 +1528,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 E2B"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Gemma 4 E2B"
@@ -1579,6 +1657,12 @@
             "value": "Gemma 4 E2B (डिवाइस पर)"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 E2B (Di Perangkat)"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1695,6 +1779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gemma 4 डाउनलोड की प्रगति"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progres unduhan Gemma 4"
           }
         },
         "it": {
@@ -1815,6 +1905,12 @@
             "value": "Gemma 4 डाउनलोड की पुष्टि की जा रही है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memverifikasi unduhan Gemma 4"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1931,6 +2027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मॉडल का स्रोत"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sumber model"
           }
         },
         "it": {
@@ -2051,6 +2153,12 @@
             "value": "Gemma 4 को हटाएं?"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Gemma 4?"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2167,6 +2275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डाउनलोड किया गया मॉडल और उसका कंपाइल किया हुआ कैश इस iPhone से हटा दिया जाएगा। आप इसे बाद में फिर से डाउनलोड कर सकते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model yang diunduh dan cache hasil kompilasinya akan dihapus dari iPhone ini. Kamu bisa mengunduhnya lagi nanti."
           }
         },
         "it": {
@@ -2287,6 +2401,12 @@
             "value": "8 GB RAM वाले डिवाइस की आवश्यकता है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memerlukan perangkat dengan RAM 8 GB"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2403,6 +2523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डिवाइस पर चलने वाला यह इमेज और टेक्स्ट मॉडल कम से कम 8 GB फ़िज़िकल मेमोरी वाले iPhone पर उपलब्ध है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model gambar dan teks di perangkat ini tersedia di iPhone dengan memori fisik minimal 8 GB."
           }
         },
         "it": {
@@ -2523,6 +2649,12 @@
             "value": "2.59 GB का डाउनलोड। Fud AI इंस्टॉलेशन के लिए 1 GB अतिरिक्त खाली जगह की जांच करता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduhan 2,59 GB. Pemasangannya memerlukan ruang kosong 1 GB lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2639,6 +2771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पुष्टि करके स्थानीय रूप से स्टोर किया गया (%@)। अभी तैयार करें पर टैप करें, नहीं तो यह पहली बार उपयोग करने पर लोड होगा।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terverifikasi dan tersimpan secara lokal (%@). Ketuk Siapkan sekarang, atau model akan dimuat saat pertama kali dipakai."
           }
         },
         "it": {
@@ -2759,6 +2897,12 @@
             "value": "पुष्टि करके स्थानीय रूप से स्टोर किया गया। अभी तैयार करें पर टैप करें, नहीं तो यह पहली बार उपयोग करने पर लोड होगा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terverifikasi dan tersimpan secara lokal. Ketuk Siapkan sekarang, atau model akan dimuat saat pertama kali dipakai."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2875,6 +3019,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पिन किया गया Gemma 4 मॉडल डाउनलोड हो रहा है… पूरा होने तक Fud AI खुला रखें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengunduh model Gemma 4 versi yang ditentukan… Biarkan Fud AI terbuka sampai selesai."
           }
         },
         "it": {
@@ -2995,6 +3145,12 @@
             "value": "इंस्टॉल करने से पहले फ़ाइल के सटीक आकार और SHA-256 की जांच की जा रही है…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memeriksa ukuran persis file dan SHA-256 sebelum pemasangan…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3111,6 +3267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "LiteRT-LM Metal रनटाइम को कंपाइल और लोड किया जा रहा है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengompilasi dan memuat runtime LiteRT-LM Metal…"
           }
         },
         "it": {
@@ -3231,6 +3393,12 @@
             "value": "निजी, ऑफ़लाइन भोजन की तस्वीरों और टेक्स्ट के लिए तैयार।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siap memproses gambar makanan dan teks secara privat dan offline."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3347,6 +3515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस iPhone पर स्थानीय रूप से जनरेट किया जा रहा है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memproses secara lokal di iPhone ini…"
           }
         },
         "it": {
@@ -3467,6 +3641,12 @@
             "value": "Gemma 4 के लिए कम से कम 8 GB मेमोरी वाला iPhone आवश्यक है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 memerlukan iPhone dengan memori minimal 8 GB."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3583,6 +3763,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gemma 4 डाउनलोड नहीं किया गया है। इसे सेटिंग्स → AI मॉडल में डाउनलोड करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 belum diunduh. Unduh di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -3703,6 +3889,12 @@
             "value": "Gemma 4 पहले से व्यस्त है। कृपया मौजूदा प्रक्रिया पूरी होने तक प्रतीक्षा करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 sedang sibuk. Tunggu sampai proses yang sedang berjalan selesai."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3819,6 +4011,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gemma 4 शुरू करने के लिए पर्याप्त खाली मेमोरी (RAM) नहीं है। Fud AI को पूरी तरह बंद करें, फिर से खोलें और दोबारा कोशिश करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memori kosong tidak cukup untuk menjalankan Gemma 4. Tutup Fud AI sepenuhnya, buka lagi, lalu coba sekali lagi."
           }
         },
         "it": {
@@ -3939,6 +4137,12 @@
             "value": "Gemma 4 को इंस्टॉलेशन की अतिरिक्त जगह सहित %@ खाली स्थान चाहिए। इस iPhone पर अभी %@ उपलब्ध है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 memerlukan ruang kosong %@, termasuk ruang ekstra untuk instalasi. Di iPhone ini saat ini tersedia %@."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4055,6 +4259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "उपलब्ध स्टोरेज की जांच नहीं हो सकी, इसलिए बड़े मॉडल का डाउनलोड शुरू नहीं किया गया।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruang penyimpanan yang tersedia tidak bisa dicek, jadi unduhan model besar ini tidak dimulai."
           }
         },
         "it": {
@@ -4175,6 +4385,12 @@
             "value": "Gemma 4 डाउनलोड की पुष्टि नहीं की जा सकी (%@)। कृपया फिर से प्रयास करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduhan Gemma 4 tidak bisa diverifikasi (%@). Silakan coba lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4291,6 +4507,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gemma 4 ने खाली जवाब दिया। कृपया फिर से प्रयास करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemma 4 memberikan respons kosong. Silakan coba lagi."
           }
         },
         "it": {
@@ -4411,6 +4633,12 @@
             "value": "%@ बाइट अपेक्षित थे, %@ मिले"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seharusnya %@ byte, diterima %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4527,6 +4755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "SHA-256 मेल नहीं खाता"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHA-256 tidak cocok"
           }
         },
         "it": {
@@ -4647,6 +4881,12 @@
             "value": "मॉडल सर्वर ने अमान्य जवाब दिया।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server model memberikan respons yang tidak valid."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4763,6 +5003,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मॉडल सर्वर ने HTTP %@ लौटाया।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server model memberikan respons HTTP %@."
           }
         },
         "it": {
@@ -4883,6 +5129,12 @@
             "value": "मॉडल डाउनलोड बिना किसी फ़ाइल के पूरा हुआ।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduhan model selesai, tetapi filenya tidak ada."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4996,6 +5248,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whisper Base"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "Whisper Base"
@@ -5119,6 +5377,12 @@
             "value": "Whisper Base (डिवाइस पर)"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whisper Base (di Perangkat)"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5235,6 +5499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बहुभाषी Whisper Base पूरी तरह इस iPhone पर चलता है। निजी ऑफ़लाइन ट्रांसक्रिप्शन के लिए इसे एक बार डाउनलोड करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whisper Base multibahasa yang berjalan sepenuhnya di iPhone ini. Cukup unduh sekali untuk transkripsi offline yang privat."
           }
         },
         "it": {
@@ -5355,6 +5625,12 @@
             "value": "Whisper Base डाउनलोड की प्रगति"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progres unduhan Whisper Base"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5471,6 +5747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Whisper Base को हटाएं?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus Whisper Base?"
           }
         },
         "it": {
@@ -5591,6 +5873,12 @@
             "value": "डाउनलोड किया गया मॉडल इस iPhone से हटा दिया जाएगा। आप इसे बाद में फिर से डाउनलोड कर सकते हैं।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model yang sudah diunduh akan dihapus dari iPhone ini. Kamu bisa mengunduhnya lagi nanti."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5707,6 +5995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "लगभग 147 MB। डाउनलोड होने के बाद पूरी तरह डिवाइस पर चलता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekitar 147 MB. Berjalan sepenuhnya di perangkat setelah diunduh."
           }
         },
         "it": {
@@ -5827,6 +6121,12 @@
             "value": "स्थानीय रूप से स्टोर किया गया (%@)। कोई भी ऑडियो इस iPhone से बाहर नहीं जाता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan secara lokal (%@). Tidak ada audio yang keluar dari iPhone ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5943,6 +6243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्थानीय रूप से स्टोर किया गया। कोई भी ऑडियो इस iPhone से बाहर नहीं जाता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan secara lokal. Tidak ada audio yang keluar dari iPhone ini."
           }
         },
         "it": {
@@ -6063,6 +6369,12 @@
             "value": "बहुभाषी Core ML मॉडल डाउनलोड हो रहा है…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengunduh model Core ML multibahasa…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6179,6 +6491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस iPhone के लिए मॉडल को ऑप्टिमाइज़ किया जा रहा है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengoptimalkan model untuk iPhone ini…"
           }
         },
         "it": {
@@ -6299,6 +6617,12 @@
             "value": "स्थानीय रूप से ट्रांसक्राइब किया जा रहा है…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentranskripsi secara lokal…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6415,6 +6739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Whisper Base डाउनलोड नहीं किया गया है। इसे सेटिंग्स → स्पीच-टू-टेक्स्ट में डाउनलोड करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whisper Base belum diunduh. Unduh di Pengaturan → Ucapan ke Teks."
           }
         },
         "it": {
@@ -6535,6 +6865,12 @@
             "value": "Whisper Base पहले से व्यस्त है। कृपया मौजूदा प्रक्रिया पूरी होने तक प्रतीक्षा करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whisper Base sedang dipakai. Tunggu sampai proses saat ini selesai."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6651,6 +6987,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Whisper Base इस रिकॉर्डिंग में कोई बोली नहीं पहचान सका।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whisper Base tidak mendeteksi ucapan apa pun di rekaman ini."
           }
         },
         "it": {
@@ -6771,6 +7113,12 @@
             "value": "नोटिस लोड हो रहे हैं…"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memuat pemberitahuan…"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6887,6 +7235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "LiteRT-LM के तृतीय-पक्ष नोटिस"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemberitahuan pihak ketiga LiteRT-LM"
           }
         },
         "it": {
@@ -7007,6 +7361,12 @@
             "value": "नोटिस उपलब्ध नहीं हैं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemberitahuan Tidak Tersedia"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7123,6 +7483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "LiteRT-LM नोटिस"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemberitahuan LiteRT-LM"
           }
         },
         "it": {
@@ -7243,6 +7609,12 @@
             "value": "ऐप में शामिल नोटिस फ़ाइल नहीं मिली।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File pemberitahuan bawaan tidak ditemukan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7359,6 +7731,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ऐप में शामिल नोटिस फ़ाइल खोली नहीं जा सकी।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File pemberitahuan bawaan tidak bisa dibuka."
           }
         },
         "it": {
@@ -7479,6 +7857,12 @@
             "value": "LiteRT-LM के तृतीय-पक्ष नोटिस"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemberitahuan Pihak Ketiga LiteRT-LM"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7595,6 +7979,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डिवाइस पर मॉडल"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model di Perangkat"
           }
         },
         "it": {

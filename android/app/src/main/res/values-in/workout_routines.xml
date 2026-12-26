@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Workout log + menu item that fills the selected day from a saved routine. -->
+    <string name="workout_routine_start">Mulai dari rutinitas</string>
+    <!-- Workout log + menu item that saves the selected day's exercises as a routine. -->
+    <string name="workout_routine_save">Simpan sebagai rutinitas</string>
+    <!-- Title of the dialog that names a new routine. -->
+    <string name="workout_routine_save_title">Simpan Rutinitas</string>
+    <!-- Text field for a routine's name. -->
+    <string name="workout_routine_name">Nama rutinitas</string>
+    <!-- Explains what Save Routine stores. -->
+    <string name="workout_routine_save_message">Menyimpan gerakan pada hari yang dipilih beserta set, repetisi, dan beban yang direncanakan.</string>
+    <!-- Title of the saved routines list. -->
+    <string name="workout_routines_title">Rutinitas</string>
+    <!-- Empty state of the routines list. -->
+    <string name="workout_routines_empty_title">Belum Ada Rutinitas</string>
+    <!-- Empty routines list hint. Save as routine is the + menu item of the same name. -->
+    <string name="workout_routines_empty_message">Catat latihan, lalu pilih Simpan sebagai rutinitas dari menu +.</string>
+    <!-- Explains how starting a day from a routine merges with what is already logged. -->
+    <string name="workout_routines_footer">Menambahkan gerakan dalam rutinitas ke hari yang dipilih. Set yang sudah kamu catat tidak berubah.</string>
+    <!-- Action that renames a saved routine. -->
+    <string name="workout_routine_rename">Ganti Nama</string>
+    <!-- Title of the dialog that renames a routine. -->
+    <string name="workout_routine_rename_title">Ganti Nama Rutinitas</string>
+    <!-- Confirmation title before deleting a routine. -->
+    <string name="workout_routine_delete_title">Hapus Rutinitas?</string>
+    <!-- Confirmation message before deleting a routine. -->
+    <string name="workout_routine_delete_message">Latihan yang sudah kamu catat tetap ada.</string>
+</resources>

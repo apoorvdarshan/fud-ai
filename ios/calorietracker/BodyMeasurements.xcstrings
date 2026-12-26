@@ -52,6 +52,12 @@
             "value" : "फैट %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemak tubuh %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -169,6 +175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बॉडी फैट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemak tubuh"
           }
         },
         "it" : {
@@ -290,6 +302,12 @@
             "value" : "पिंडली"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betis"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -407,6 +425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "छाती"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dada"
           }
         },
         "it" : {
@@ -528,6 +552,12 @@
             "value" : "साफ़ करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kosongkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -645,6 +675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "शारीरिक बनावट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kerangka tubuh"
           }
         },
         "it" : {
@@ -766,6 +802,12 @@
             "value" : "कूल्हे"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinggul"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -883,6 +925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बड़ी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besar"
           }
         },
         "it" : {
@@ -1004,6 +1052,12 @@
             "value" : "मध्यम"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sedang"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1121,6 +1175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "गर्दन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leher"
           }
         },
         "it" : {
@@ -1242,6 +1302,12 @@
             "value" : "छोटी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kecil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1359,6 +1425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "जांघ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paha"
           }
         },
         "it" : {
@@ -1480,6 +1552,12 @@
             "value" : "ऊपरी बांह"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lengan Atas"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1597,6 +1675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कमर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingkar Pinggang"
           }
         },
         "it" : {
@@ -1718,6 +1802,12 @@
             "value" : "कमर %@ cm"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingkar pinggang %@ cm"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1835,6 +1925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कमर %@ इंच"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingkar pinggang %@ in"
           }
         },
         "it" : {
@@ -1956,6 +2052,12 @@
             "value" : "कमर-से-लंबाई"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rasio pinggang-tinggi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2073,6 +2175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कमर-से-कूल्हा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rasio pinggang-pinggul"
           }
         },
         "it" : {
@@ -2194,6 +2302,12 @@
             "value" : "कलाई"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergelangan Tangan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2313,6 +2427,12 @@
             "value" : "cm"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2427,6 +2547,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "in"

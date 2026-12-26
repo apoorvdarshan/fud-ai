@@ -1,0 +1,45 @@
+<resources>
+    <!-- Welcome back: the onboarding screen for people who used Fud AI before. -->
+    <string name="returning_entry">Pernah pakai Fud AI?</string>
+    <string name="returning_title">Selamat datang kembali</string>
+    <string name="returning_subtitle">Kembalikan makanan, berat badan, dan latihanmu, atau mulai dari awal.</string>
+    <string name="returning_pick_hint">Pilih salah satu atau keduanya.</string>
+    <string name="returning_drive_title">Pulihkan dari Google Drive</string>
+    <string name="returning_drive_detail">Cadangan lengkapmu: diari, foto, latihan, dan pengaturan, jika sebelumnya kamu mengaktifkan pencadangan Drive.</string>
+    <string name="returning_drive_note">Proses masuk hanya dipakai untuk menemukan cadanganmu. Google mungkin menampilkan peringatan tambahan sampai aplikasi ini diverifikasi.</string>
+    <string name="returning_health_title">Impor dari Health Connect</string>
+    <string name="returning_health_detail">Makanan, berat badan, lemak tubuh, dan kalori latihan yang disimpan Fud AI ke Health Connect. Jika ada cadangan, hanya yang belum ada di dalamnya yang ditambahkan.</string>
+    <string name="returning_health_update">Instal atau perbarui Health Connect dari Play Store dulu.</string>
+    <string name="returning_start_fresh">Mulai dari awal</string>
+    <string name="returning_continue_setup">Lanjutkan penyiapan</string>
+    <!-- The progress list after Continue: one row per chosen source. -->
+    <string name="returning_step_waiting">Berikutnya</string>
+    <string name="returning_step_drive_done">Cadangan dipulihkan.</string>
+    <string name="returning_step_drive_cancelled">Pemulihan dibatalkan.</string>
+    <string name="returning_step_failed">Tidak selesai</string>
+    <string name="returning_drive_checking">Memeriksa Google Drive…</string>
+    <string name="returning_drive_confirm_title">Pulihkan cadanganmu?</string>
+    <string name="returning_drive_confirm_message_dated">Cadanganmu dari %1$s akan menggantikan semua data di ponsel ini. Kunci API tidak ikut dicadangkan, jadi kamu mungkin perlu menambahkannya lagi.</string>
+    <string name="returning_drive_confirm_message">Cadanganmu akan menggantikan semua data di ponsel ini. Kunci API tidak ikut dicadangkan, jadi kamu mungkin perlu menambahkannya lagi.</string>
+    <string name="returning_drive_restoring">Memulihkan…</string>
+    <string name="returning_drive_no_backup">Tidak ada cadangan Google Drive untuk akun ini.</string>
+    <string name="returning_drive_unreachable">Tidak bisa menghubungi Google Drive. Periksa koneksimu, lalu coba lagi.</string>
+    <string name="returning_drive_not_a_backup">File ini bukan cadangan Fud AI.</string>
+    <string name="returning_drive_needs_update">Cadangan ini berasal dari Fud AI versi lebih baru. Perbarui aplikasi, lalu coba lagi.</string>
+    <string name="returning_drive_setup_missing">Cadangan ini tidak berisi penyiapan yang sudah selesai, jadi ayo selesaikan sekarang.</string>
+    <string name="returning_health_importing">Mengimpor dari Health Connect…</string>
+    <string name="returning_health_nothing">Belum ada yang bisa diimpor dari Health Connect.</string>
+    <string name="returning_health_nothing_new">Cadanganmu sudah berisi semua data dari Health Connect.</string>
+    <string name="returning_health_denied">Health Connect tidak membagikan data apa pun. Kamu bisa menghubungkannya nanti di Pengaturan.</string>
+    <string name="returning_health_read_failed">Tidak semua data dari Health Connect bisa dibaca. Coba lagi.</string>
+    <!-- %1$s and %2$s are returning_health_meals and returning_health_weigh_ins. -->
+    <string name="returning_health_imported_both">%1$s dan %2$s diimpor.</string>
+    <string name="returning_health_imported_one">%1$s diimpor.</string>
+    <string name="returning_health_imported_other">Data Health Connect-mu sudah diimpor.</string>
+    <plurals name="returning_health_meals">
+        <item quantity="other">%1$d makanan</item>
+    </plurals>
+    <plurals name="returning_health_weigh_ins">
+        <item quantity="other">%1$d penimbangan</item>
+    </plurals>
+</resources>

@@ -11,6 +11,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Respuesta háptica" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Retour haptique" } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "हैप्टिक फ़ीडबैक" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Haptik" } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Feedback aptico" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "触覚フィードバック" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "햅틱 피드백" } },

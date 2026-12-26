@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weight forecast (Progress card and Home line). Kept in step with iOS WeightForecast.xcstrings. -->
+<resources>
+    <string name="weight_forecast_title">Perkiraan Berat Badan</string>
+    <string name="weight_forecast_locked">Catat makanan selama 7 hari dan timbang badan pada 2 hari untuk melihat kapan kamu mencapai berat badan berikutnya.</string>
+    <string name="weight_forecast_progress">Catatan makanan %1$d/7 · Penimbangan %2$d/2</string>
+    <string name="weight_forecast_last_week">Minggu lalu: %1$s</string>
+    <string name="weight_forecast_footnote">Kedua garis menghitung makanan yang dicatat sejak penimbangan terakhirmu, termasuk hari ini. Air dan garam membuat angka timbangan naik turun dari hari ke hari, jadi tanggalnya hanya perkiraan.</string>
+    <string name="weight_forecast_next">Berikutnya</string>
+    <string name="weight_forecast_steady">Stabil</string>
+    <string name="weight_forecast_levels_here">Akan stabil di sini</string>
+    <string name="weight_forecast_goal">Target</string>
+    <string name="weight_forecast_reached">Target tercapai</string>
+    <string name="weight_forecast_away">Menjauh dari targetmu</string>
+    <string name="weight_forecast_levels_near">Stabil di sekitar %1$s</string>
+    <string name="weight_forecast_beyond">Tidak tercapai dalam 2 tahun dengan asupan ini</string>
+    <string name="weight_forecast_from">Paling cepat %1$s</string>
+    <string name="weight_forecast_home_a11y">Berat badan berikutnya %1$s sekitar %2$s</string>
+    <string name="weight_forecast_no_weigh_ins_in_range">Tidak ada penimbangan dalam periode ini</string>
+    <string name="weight_forecast_legend_plan">Target kalorimu (%1$s kkal)</string>
+    <string name="weight_forecast_legend_habit">3 minggu terakhir (%1$s kkal)</string>
+    <string name="weight_forecast_habit_date">Laju terkini ≈ %1$s</string>
+    <string name="weight_forecast_habit_next">Laju terkini: %1$s ≈ %2$s</string>
+    <string name="weight_forecast_habit_levels">Laju terkini: stabil di sekitar %1$s</string>
+    <string name="weight_forecast_habit_not_reached">Laju terkini: tidak tercapai</string>
+    <string name="weight_forecast_today_extra">Kelebihan %1$s kkal hari ini menggeser %2$s dari %3$s ke %4$s.</string>
+    <string name="weight_forecast_habit_over">Belakangan ini rata-ratamu %1$s kkal sehari, di atas target %2$s kkal.</string>
+    <string name="weight_forecast_habit_under">Belakangan ini rata-ratamu %1$s kkal sehari, di bawah target %2$s kkal.</string>
+    <string name="weight_jump_up_yesterday">Naik %1$s sejak kemarin</string>
+    <string name="weight_jump_up">Naik %1$s sejak penimbangan terakhir</string>
+    <string name="weight_jump_down_yesterday">Turun %1$s sejak kemarin</string>
+    <string name="weight_jump_down">Turun %1$s sejak penimbangan terakhir</string>
+    <string name="weight_jump_ate_less">Kamu makan lebih sedikit daripada yang kamu bakar, jadi ini kemungkinan air, bukan lemak. Garam, karbohidrat, dan latihan berat bisa menahan air selama beberapa hari.</string>
+    <string name="weight_jump_ate_more">Kamu makan lebih banyak daripada yang kamu bakar, jadi ini kemungkinan air, bukan lemak.</string>
+    <string name="weight_jump_mostly_water">Perubahannya lebih besar daripada yang bisa dijelaskan oleh makananmu. Kemungkinan sebagian besar air, bukan lemak.</string>
+    <string name="weight_chart_trend">Tren</string>
+    <string name="weight_chart_weigh_ins">Penimbangan</string>
+</resources>

@@ -45,6 +45,12 @@
             "value": "वॉइस मैस्कॉट से मिलें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kenalan dengan maskot suara"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -155,6 +161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "वीडियो चलाएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Putar video"
           }
         },
         "it": {

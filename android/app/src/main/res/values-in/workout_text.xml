@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workout_text_title">Deskripsikan latihan</string>
+    <string name="workout_text_intro">Ceritakan latihan yang kamu lakukan. Tinjau detailnya sebelum menambahkannya ke diari latihanmu.</string>
+    <string name="workout_text_description">Deskripsi latihan</string>
+    <string name="workout_text_example">Lompat tali 20 menit, lalu bench press 3 set 10 repetisi dengan beban 40 kg</string>
+    <string name="workout_text_voice">Suara</string>
+    <string name="workout_text_preparing">Mencari gerakan…</string>
+    <string name="workout_text_preview">Analisis</string>
+    <string name="workout_text_retry">Coba Lagi</string>
+    <string name="workout_text_review">Periksa latihan</string>
+    <string name="workout_text_date">Tanggal (YYYY-MM-DD)</string>
+    <string name="workout_text_custom">Aktivitas khusus berbasis waktu · perkiraan kalori memakai angka aktivitas umum</string>
+    <string name="workout_text_minutes">Menit</string>
+    <string name="workout_text_reps">Rep</string>
+    <string name="workout_text_remove">Hapus gerakan</string>
+    <string name="workout_text_calories_note">Kalori hanyalah perkiraan. Gunakan Hitung di diari setelah menambahkan latihanmu.</string>
+    <string name="workout_text_edit">Edit deskripsi</string>
+    <string name="workout_text_adding">Menambahkan…</string>
+    <string name="workout_text_add">Tambahkan ke diari</string>
+    <string name="workout_text_menu">Teks</string>
+    <string name="workout_text_set_weight">Set %1$d · %2$s</string>
+    <string name="workout_text_estimate">Perkiraan terbakar: %1$d kkal</string>
+    <string name="workout_text_estimate_kj">Perkiraan terbakar: %1$d kJ</string>
+    <string name="workout_text_effort">Intensitas (sedang jika tidak disebutkan)</string>
+    <string name="workout_text_light">Ringan</string>
+    <string name="workout_text_moderate">Sedang</string>
+    <string name="workout_text_vigorous">Berat</string>
+    <string name="workout_text_rpe">RPE 1–10</string>
+</resources>

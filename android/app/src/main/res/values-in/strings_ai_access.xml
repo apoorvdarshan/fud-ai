@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_error_access_refused">Penyedia AI menolak akses. Kuncimu mungkin tidak mencakup model, paket, atau wilayah ini. Periksa akunmu di penyedia tersebut, atau pilih model lain di Pengaturan → Model AI.</string>
+    <!-- %s is the reason in the words of the AI provider. -->
+    <string name="ai_error_access_refused_reason">Penyedia AI menolak akses: “%1$s”. Periksa akunmu di penyedia tersebut, atau pilih model lain di Pengaturan → Model AI.</string>
+</resources>

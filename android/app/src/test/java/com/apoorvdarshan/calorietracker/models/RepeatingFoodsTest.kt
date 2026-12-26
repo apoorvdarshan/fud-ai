@@ -621,7 +621,7 @@ class RepeatingFoodsTest {
         val english = strings("values")
         assertEquals(20, english.size)
         val folders = res.listFiles { f -> f.isDirectory && Regex("values-[a-z]{2,3}(-r[A-Z]{2})?").matches(f.name) }!!.map { it.name }
-        assertEquals(18, folders.size)
+        assertEquals(19, folders.size)
         for (folder in folders) {
             val translated = strings(folder)
             assertEquals("$folder keys", english.keys, translated.keys)

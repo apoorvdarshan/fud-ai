@@ -51,6 +51,12 @@
             "value": "%1$@ को %2$@ बजे"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ pukul %2$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -167,6 +173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रद्द करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal"
           }
         },
         "it": {
@@ -287,6 +299,12 @@
             "value": "कम से कम एक दिन चुनें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih minimal satu hari."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -403,6 +421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "यह बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perubahan ini tidak bisa disimpan. Coba lagi."
           }
         },
         "it": {
@@ -523,6 +547,12 @@
             "value": "दिन"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -639,6 +669,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "शेड्यूल संपादित करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit jadwal"
           }
         },
         "it": {
@@ -759,6 +795,12 @@
             "value": "पहले से लॉग की गई प्रविष्टियाँ आपकी डायरी में बनी रहती हैं।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entri yang sudah tercatat tetap ada di diarimu."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -875,6 +917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "हर दिन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setiap hari"
           }
         },
         "it": {
@@ -995,6 +1043,12 @@
             "value": "हर दिन %@ बजे"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setiap hari pukul %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1111,6 +1165,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जो चीज़ें आप हर दिन लेते हैं, जैसे विटामिन या सुबह की कॉफ़ी, वे अपने आप लॉग हो सकती हैं। कोई लॉग किया गया भोजन खोलें और दोहराएँ चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makanan yang kamu konsumsi setiap hari, seperti vitamin atau kopi pagi, bisa tercatat sendiri. Buka makanan yang sudah tercatat, lalu pilih Ulangi."
           }
         },
         "it": {
@@ -1231,6 +1291,12 @@
             "value": "Fud AI आपके चुने हुए दिनों में इसी समय यह भोजन आपकी डायरी में जोड़ता है। अगर उस समय ऐप बंद हो, तो इसे अगली बार ऐप खोलने पर जोड़ा जाता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI menambahkan makanan ini ke diarimu pada jam ini di hari-hari yang kamu pilih. Kalau aplikasi sedang tertutup saat itu, makanan akan ditambahkan saat kamu membukanya lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1347,6 +1413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "भोजन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu Makan"
           }
         },
         "it": {
@@ -1467,6 +1539,12 @@
             "value": "रुका हुआ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dijeda"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1583,6 +1661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दोहराएं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulangi"
           }
         },
         "it": {
@@ -1703,6 +1787,12 @@
             "value": "%@ दोहराएँ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulangi %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1819,6 +1909,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दोहराए जाने वाले"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berulang"
           }
         },
         "it": {
@@ -1939,6 +2035,12 @@
             "value": "दोहराया जाता है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berulang"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2055,6 +2157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दोहराएँ…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulangi…"
           }
         },
         "it": {
@@ -2175,6 +2283,12 @@
             "value": "सहेजें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2291,6 +2405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अगला छोड़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lewati berikutnya"
           }
         },
         "it": {
@@ -2411,6 +2531,12 @@
             "value": "%@ को छोड़ा जाएगा"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melewati %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2527,6 +2653,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दोहराना बंद करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berhenti mengulang"
           }
         },
         "it": {
@@ -2647,6 +2779,12 @@
             "value": "दोहराना बंद करें?"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berhenti mengulang?"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2763,6 +2901,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "समय"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu"
           }
         },
         "it": {
@@ -2883,6 +3027,12 @@
             "value": "पूर्ववत करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urungkan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2999,6 +3149,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "छोड़ना पूर्ववत करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal lewati"
           }
         },
         "it": {

@@ -45,6 +45,12 @@
             "value" : "लगभग 3 हफ़्ते बाद Fud AI आपके अपने नतीजों से आपकी असली कैलोरी खपत का अनुमान लगा सकता है, चाहे आप कहीं भी वर्कआउट करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setelah sekitar 3 minggu, Fud AI bisa memperkirakan kalori yang benar-benar kamu bakar dari hasilmu sendiri, di mana pun kamu latihan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -155,6 +161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वर्कआउट की कैलोरी कैसे गिनी जाती है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara kalori latihan dihitung"
           }
         },
         "it" : {
@@ -269,6 +281,12 @@
             "value" : "उसमें वे कैलोरी भी हो सकती हैं जो आराम करते हुए भी खर्च होतीं। Fud AI के वर्कआउट अनुमानों में वे शामिल नहीं होतीं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angkanya bisa mencakup kalori yang tetap kamu bakar saat istirahat, yang tidak disertakan dalam perkiraan latihan Fud AI."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -379,6 +397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बस खाना और वज़न लॉग करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cukup catat makanan dan berat badan"
           }
         },
         "it" : {
@@ -493,6 +517,12 @@
             "value" : "वे आपके गतिविधि स्तर का हिस्सा हैं, इसलिए दोबारा जोड़ने पर वे दो बार गिने जाएँगे।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latihan sudah termasuk dalam Tingkat Aktivitasmu, jadi kalau ditambahkan lagi, hitungannya jadi dobel."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -603,6 +633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“एनर्जी बर्न” चालू करें, ताकि आपके अपने रिकॉर्ड काफ़ी होने तक Apple Health का डेटा इस्तेमाल हो।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktifkan Energi Terbakar untuk memakai Apple Health sampai catatanmu sendiri mengambil alih."
           }
         },
         "it" : {
@@ -717,6 +753,12 @@
             "value" : "चाहते हैं कि लक्ष्य आपकी घड़ी के हिसाब से चले?"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mau targetmu mengikuti jam tanganmu?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -829,6 +871,12 @@
             "value" : "आपके लक्ष्य में वर्कआउट पहले से शामिल हैं"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Targetmu sudah mencakup latihan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -939,6 +987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी घड़ी अलग संख्या दिखा सकती है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jam tanganmu mungkin menampilkan angka berbeda"
           }
         },
         "it" : {

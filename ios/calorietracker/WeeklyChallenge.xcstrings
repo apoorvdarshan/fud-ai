@@ -45,6 +45,12 @@
             "value": "#%1$@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%1$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -158,6 +164,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ / 300"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ / 300"
@@ -281,6 +293,12 @@
             "value": "%1$@ – %2$@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -394,6 +412,12 @@
           }
         },
         "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "@%1$@ · %2$@"
+          }
+        },
+        "id": {
           "stringUnit": {
             "state": "translated",
             "value": "@%1$@ · %2$@"
@@ -517,6 +541,12 @@
             "value": "के लिए और कार्रवाइयाँ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tindakan untuk"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -633,6 +663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "गतिविधि"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktivitas"
           }
         },
         "it": {
@@ -753,6 +789,12 @@
             "value": "ब्लॉक करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokir"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -869,6 +911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ब्लॉक किए गए प्रतिभागी"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peserta yang Diblokir"
           }
         },
         "it": {
@@ -989,6 +1037,12 @@
             "value": "रद्द करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1105,6 +1159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डिलीट करने के लिए कनेक्शन की प्रतीक्षा"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penghapusan Tantangan Tertunda"
           }
         },
         "it": {
@@ -1225,6 +1285,12 @@
             "value": "चुनौती की श्रेणी"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori tantangan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1341,6 +1407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस डिवाइस पर आपकी चुनौती प्रोफ़ाइल छिपा दी गई है। ऑनलाइन होने पर Fud AI रिमोट प्रोफ़ाइल और साप्ताहिक स्कोर डिलीट करने की फिर कोशिश करेगा।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penghapusan tantangan tertunda dan akan dicoba lagi otomatis saat Fud AI online."
           }
         },
         "it": {
@@ -1461,6 +1533,12 @@
             "value": "कम्युनिटी नियमों का पालन करने वाला कोई दूसरा डिस्प्ले नाम चुनें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih nama tampilan lain yang sesuai dengan Aturan Komunitas."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1577,6 +1655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "डिस्प्ले नाम"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama tampilan"
           }
         },
         "it": {
@@ -1697,6 +1781,12 @@
             "value": "पूर्ण"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selesai"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1813,6 +1903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "प्रोफ़ाइल बदलें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Profil Publik"
           }
         },
         "it": {
@@ -1933,6 +2029,12 @@
             "value": "पात्रता और कम्युनिटी"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syarat Ikut & Komunitas"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2049,6 +2151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "@ या लिंक के बिना केवल यूज़रनेम लिखें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan username saja—tanpa @, spasi, atau URL profil."
           }
         },
         "it": {
@@ -2169,6 +2277,12 @@
             "value": "@ या लिंक के बिना केवल यूज़रनेम लिखें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan username, bukan URL."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2285,6 +2399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "चुने गए सोशल नेटवर्क का यूज़रनेम दर्ज करें, या कोई सोशल लिंक नहीं चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan username media sosial yang dipilih, atau pilih “Tanpa tautan sosial”."
           }
         },
         "it": {
@@ -2405,6 +2525,12 @@
             "value": "त्रुटि"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2521,6 +2647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "त्रुटि: %1$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: %1$@"
           }
         },
         "it": {
@@ -2641,6 +2773,12 @@
             "value": "Fud AI चुनौती में शामिल नहीं हो सका। फिर से कोशिश करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI tidak bisa bergabung ke tantangan. Coba lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2757,6 +2895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fud AI इस पुष्टि के लिए आपकी जन्मतिथि न पढ़ता है, न अपलोड करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI tidak membaca atau mengunggah tanggal lahirmu untuk konfirmasi ini."
           }
         },
         "it": {
@@ -2877,6 +3021,12 @@
             "value": "इस डिवाइस पर आपकी चुनौती प्रोफ़ाइल छिपा दी गई है। ऑनलाइन होने पर Fud AI रिमोट प्रोफ़ाइल और साप्ताहिक स्कोर डिलीट करने की फिर कोशिश करेगा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI hanya menyimpan kredensial penghapusan yang aman dan akan mencoba lagi menghapus data tantanganmu di server saat kamu online."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2993,6 +3143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "यूज़रनेम"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Username tanpa @"
           }
         },
         "it": {
@@ -3113,6 +3269,12 @@
             "value": "अंक कैसे मिलते हैं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cara kerja poin"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3229,6 +3391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जल सेवन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidrasi"
           }
         },
         "it": {
@@ -3349,6 +3517,12 @@
             "value": "मैं कम्युनिटी नियम स्वीकार करता/करती हूँ और किसी की नकल न करने वाली सम्मानजनक प्रोफ़ाइल का उपयोग करूँगा/करूँगी।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya menyetujui Aturan Komunitas"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3465,6 +3639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मेरी उम्र 18 वर्ष या उससे अधिक है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya berusia 18 tahun atau lebih"
           }
         },
         "it": {
@@ -3585,6 +3765,12 @@
             "value": "किसी और की पहचान अपनाना"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyamar sebagai orang lain"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3701,6 +3887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अनुचित नाम"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama tidak pantas"
           }
         },
         "it": {
@@ -3821,6 +4013,12 @@
             "value": "चुनौती में शामिल हों"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gabung"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3937,6 +4135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "साप्ताहिक चुनौती में शामिल हों"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikuti Tantangan Mingguan"
           }
         },
         "it": {
@@ -4057,6 +4261,12 @@
             "value": "एक वैकल्पिक, प्राइवेसी-फ़र्स्ट लीडरबोर्ड से जुड़ें जो शरीर के वज़न पर नहीं, बल्कि हफ़्ते की सेहतमंद आदतों पर आधारित है। आपकी उम्र 18 वर्ष या उससे अधिक होनी चाहिए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gabung ke papan peringkat opsional yang mengutamakan privasi dan didasarkan pada kebiasaan sehat mingguan—bukan berat badan. Kamu harus berusia 18 tahun atau lebih."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4173,6 +4383,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अंतिम अपडेट"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terakhir diperbarui"
           }
         },
         "it": {
@@ -4293,6 +4509,12 @@
             "value": "अंतिम अपडेट: %1$@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terakhir diperbarui %1$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4409,6 +4631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "लीडरबोर्ड के नतीजे केवल शामिल होने वालों को दिखते हैं। आप कभी भी छोड़कर अपना रिमोट चुनौती डेटा हटा सकते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasil papan peringkat hanya terlihat oleh orang yang bergabung. Kamu bisa keluar dan menghapus data tantanganmu di server kapan saja."
           }
         },
         "it": {
@@ -4529,6 +4757,12 @@
             "value": "छोड़ें और डिलीट करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keluar & Hapus Data di Server"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4645,6 +4879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "छोड़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keluar dari Tantangan"
           }
         },
         "it": {
@@ -4765,6 +5005,12 @@
             "value": "चुनौती छोड़ें?"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keluar dari Tantangan Mingguan?"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -4881,6 +5127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "लीडरबोर्ड लोड हो रहा है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memuat papan peringkat"
           }
         },
         "it": {
@@ -5001,6 +5253,12 @@
             "value": "ब्लॉक किए गए लोगों को मैनेज करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelola Peserta yang Diblokir"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5117,6 +5375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ के लिए और कार्रवाइयाँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tindakan lainnya untuk %1$@"
           }
         },
         "it": {
@@ -5237,6 +5501,12 @@
             "value": "मेरी प्रगति"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progresku"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5353,6 +5623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अगला"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berikutnya"
           }
         },
         "it": {
@@ -5473,6 +5749,12 @@
             "value": "आपने किसी को ब्लॉक नहीं किया है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Ada Peserta yang Diblokir"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5589,6 +5871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अभी कोई अन्य रैंक वाला प्रतिभागी नहीं है। रीफ़्रेश करने के लिए नीचे खींचें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada hasil papan peringkat."
           }
         },
         "it": {
@@ -5709,6 +5997,12 @@
             "value": "कोई नहीं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanpa tautan sosial"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -5825,6 +6119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पोषण"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutrisi"
           }
         },
         "it": {
@@ -5945,6 +6245,12 @@
             "value": "ठीक है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6061,6 +6367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ऑफ़लाइन · पिछली सहेजी गई रैंकिंग दिखाई जा रही है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline — menampilkan hasil tersimpan"
           }
         },
         "it": {
@@ -6181,6 +6493,12 @@
             "value": "ऑफ़लाइन · पिछली सहेजी गई रैंकिंग दिखाई जा रही है · अंतिम अपडेट: %1$@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline — menampilkan hasil tersimpan · Terakhir diperbarui %1$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6297,6 +6615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@ पर @%1$@ खोलें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka @%1$@ di %2$@"
           }
         },
         "it": {
@@ -6417,6 +6741,12 @@
             "value": "वैकल्पिक सार्वजनिक प्रोफ़ाइल और सहमति फ़ॉर्म खोलता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membuka formulir profil publik opsional dan persetujuan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6533,6 +6863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "वैकल्पिक विवरण"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail opsional"
           }
         },
         "it": {
@@ -6653,6 +6989,12 @@
             "value": "वैकल्पिक विवरण"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail laporan opsional"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -6769,6 +7111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अन्य"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lainnya"
           }
         },
         "it": {
@@ -6889,6 +7237,12 @@
             "value": "कुल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keseluruhan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7005,6 +7359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "प्रतिभागी"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peserta"
           }
         },
         "it": {
@@ -7125,6 +7485,12 @@
             "value": "पिछला"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebelumnya"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7241,6 +7607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मेरी प्रगति"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progresku"
           }
         },
         "it": {
@@ -7361,6 +7733,12 @@
             "value": "सार्वजनिक प्रोफ़ाइल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil Publik"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7477,6 +7855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रैंकिंग"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringkat"
           }
         },
         "it": {
@@ -7597,6 +7981,12 @@
             "value": "कम्युनिटी नियम पढ़ें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca Aturan Komunitas"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7713,6 +8103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कारण"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alasan"
           }
         },
         "it": {
@@ -7833,6 +8229,12 @@
             "value": "रिमोट चुनौती डेटा नहीं हटाया गया। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data tantangan di server belum terhapus. Periksa koneksimu dan coba lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -7949,6 +8351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रिपोर्ट करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporkan"
           }
         },
         "it": {
@@ -8069,6 +8477,12 @@
             "value": "प्रतिभागी की रिपोर्ट करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporkan Peserta"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8185,6 +8599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रिपोर्ट भेज दी गई"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporan Terkirim"
           }
         },
         "it": {
@@ -8305,6 +8725,12 @@
             "value": "रिपोर्ट का कारण"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alasan laporan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8421,6 +8847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपकी रिपोर्ट में केवल प्रतिभागी ID, चुना गया कारण और वैकल्पिक विवरण शामिल होते हैं—आपका स्वास्थ्य डेटा कभी नहीं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporan hanya berisi ID peserta, alasan yang dipilih, dan detail opsional yang kamu ketik. Tidak ada data kesehatan atau makanan yang disertakan."
           }
         },
         "it": {
@@ -8541,6 +8973,12 @@
             "value": "हटाने की फिर से कोशिश करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coba Hapus Lagi"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8657,6 +9095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सहेजें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan"
           }
         },
         "it": {
@@ -8777,6 +9221,12 @@
             "value": "सार्वजनिक प्रोफ़ाइल सहेजी जा रही है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan profil publik"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -8893,6 +9343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रिपोर्ट भेजें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirim Laporan"
           }
         },
         "it": {
@@ -9013,6 +9469,12 @@
             "value": "वैकल्पिक सोशल यूज़रनेम (एक चुनें)"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tautan sosial"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9129,6 +9591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्पैम"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spam"
           }
         },
         "it": {
@@ -9249,6 +9717,12 @@
             "value": "धन्यवाद। रिपोर्ट समीक्षा के लिए भेज दी गई है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima kasih. Laporanmu sudah dikirim untuk ditinjau."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9365,6 +9839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "साप्ताहिक चुनौती अपडेट नहीं हो सकी। थोड़ी देर बाद फिर कोशिश करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papan peringkat tidak bisa diperbarui. Tarik ke bawah untuk mencoba lagi."
           }
         },
         "it": {
@@ -9485,6 +9965,12 @@
             "value": "रिपोर्ट नहीं भेजी जा सकी। फिर से कोशिश करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporan tidak bisa dikirim. Coba lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9601,6 +10087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अनब्लॉक करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Blokir"
           }
         },
         "it": {
@@ -9721,6 +10213,12 @@
             "value": "अज्ञात प्रतिभागी"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peserta tidak dikenal"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -9837,6 +10335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "असुरक्षित सामग्री"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konten tidak aman"
           }
         },
         "it": {
@@ -9957,6 +10461,12 @@
             "value": "लीडरबोर्ड अपडेट हो रहा है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memperbarui papan peringkat"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10073,6 +10583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "2–40 वर्ण: अक्षर, अंक, स्पेस, बिंदु, अंडरस्कोर, एपॉस्ट्रॉफ़ी या हाइफ़न"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan 2 sampai 40 huruf atau angka."
           }
         },
         "it": {
@@ -10193,6 +10709,12 @@
             "value": "2–40 वर्ण: अक्षर, अंक, स्पेस, बिंदु, अंडरस्कोर, एपॉस्ट्रॉफ़ी या हाइफ़न"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan 2–40 huruf atau angka. Spasi, titik, garis bawah, apostrof, dan tanda hubung diperbolehkan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10309,6 +10831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "साप्ताहिक चुनौती"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tantangan Mingguan"
           }
         },
         "it": {
@@ -10429,6 +10957,12 @@
             "value": "आप"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamu"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10545,6 +11079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "प्रतिभागियों को केवल आपका डिस्प्ले नाम और वैकल्पिक रूप से X या Instagram का कोई एक यूज़रनेम दिखाई देता है। वज़न और वज़न घटाने की कभी रैंकिंग नहीं होती।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama tampilanmu dan satu username media sosial (opsional) terlihat oleh peserta yang bergabung."
           }
         },
         "it": {
@@ -10665,6 +11205,12 @@
             "value": "आपके नवीनतम साप्ताहिक कुल इस डिवाइस पर सहेजे गए हैं और अपने-आप फिर से भेजे जाएंगे।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total mingguan terbarumu tersimpan di perangkat ini dan akan dikirim ulang otomatis."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -10781,6 +11327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपकी सार्वजनिक चुनौती प्रोफ़ाइल अपडेट नहीं हो सकी।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil tantangan publikmu tidak bisa diperbarui."
           }
         },
         "it": {
@@ -10901,6 +11453,12 @@
             "value": "इससे आपकी रिमोट चुनौती प्रोफ़ाइल और सभी साप्ताहिक स्कोर डिलीट हो जाते हैं। आपका निजी भोजन, वज़न, वर्कआउट और Apple Health डेटा आपके डिवाइस पर रहता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil publik, skor mingguan, dan laporan tantanganmu akan dihapus dari Fud AI. Riwayat pribadi makanan, air, dan latihanmu tetap ada di perangkat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11017,6 +11575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दिन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hari"
           }
         },
         "it": {
@@ -11137,6 +11701,12 @@
             "value": "kcal"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kkal"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11253,6 +11823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अंक"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "poin"
           }
         },
         "it": {
@@ -11373,6 +11949,12 @@
             "value": "की प्रोफ़ाइल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "profil milik"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11489,6 +12071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्वास्थ्य"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kesehatan"
           }
         },
         "it": {
@@ -11609,6 +12197,12 @@
             "value": "प्रगति"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progres"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11725,6 +12319,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "चुनौती"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tantangan"
           }
         },
         "it": {
@@ -11846,6 +12446,12 @@
             "value": "%2$@ में से %1$@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dari %2$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -11957,6 +12563,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@ में से %1$@ g प्रोटीन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dari %2$@ g protein"
           }
         },
         "it": {
@@ -12216,6 +12828,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld फ़ूड आइटम"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld makanan"
                 }
               }
             }
@@ -12651,6 +13275,18 @@
             }
           }
         },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld orang di papan peringkat"
+                }
+              }
+            }
+          }
+        },
         "it": {
           "variations": {
             "plural": {
@@ -13076,6 +13712,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld अंक"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld poin"
                 }
               }
             }
@@ -13511,6 +14159,18 @@
             }
           }
         },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tertinggal %lld poin dari %@"
+                }
+              }
+            }
+          }
+        },
         "it": {
           "variations": {
             "plural": {
@@ -13791,6 +14451,12 @@
             "value": "Fud AI में लॉग किया गया वर्कआउट, या चालू करने पर Apple Health का वर्कआउट।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latihan di Fud AI, atau dari Apple Health kalau kamu mengaktifkannya."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -13901,6 +14567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "उस दिन लॉग किया गया कोई भी खाना।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makanan apa pun yang dicatat hari itu."
           }
         },
         "it": {
@@ -14015,6 +14687,12 @@
             "value": "कैलोरी और प्रोटीन"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalori dan protein"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14127,6 +14805,12 @@
             "value": "Apple Health के वर्कआउट गिनें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitung latihan dari Apple Health"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14237,6 +14921,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कल से %lld स्थान नीचे"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turun %lld sejak kemarin"
           }
         },
         "it": {
@@ -14496,6 +15186,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld दिनों में समाप्त"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Berakhir dalam %lld hari"
                 }
               }
             }
@@ -14781,6 +15483,12 @@
             "value": "आज आख़िरी दिन"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berakhir hari ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -14891,6 +15599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अंतिम नतीजे"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasil akhir"
           }
         },
         "it": {
@@ -15005,6 +15719,12 @@
             "value": "खाना लॉग करना"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makanan tercatat"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15115,6 +15835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पानी का लक्ष्य पूरा होने पर पूरे अंक, उससे पहले प्रगति के हिसाब से कुछ अंक।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poin penuh saat target airmu tercapai, sebagian poin selama menuju ke sana."
           }
         },
         "it": {
@@ -15229,6 +15955,12 @@
             "value": "पिछला सप्ताह"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minggu lalu"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15339,6 +16071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "लीडरबोर्ड पर आने के लिए इस सप्ताह का अपना पहला खाना लॉग करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catat makanan pertamamu minggu ini untuk masuk papan peringkat."
           }
         },
         "it": {
@@ -15453,6 +16191,12 @@
             "value": "अभी लीडरबोर्ड पर कोई नहीं है। खाना लॉग करें और सबसे पहले जगह बनाएँ।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada siapa pun di papan peringkat. Catat makanan dan jadilah yang pertama."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15563,6 +16307,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अभी तक नहीं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum"
           }
         },
         "it": {
@@ -15677,6 +16427,12 @@
             "value": "अभी तक कुछ लॉग नहीं हुआ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada catatan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -15787,6 +16543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "सिर्फ़ यह गिना जाता है कि उस दिन वर्कआउट हुआ या नहीं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang dihitung hanya apakah kamu latihan hari itu."
           }
         },
         "it": {
@@ -15901,6 +16663,12 @@
             "value": "फिर से कोशिश करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coba Lagi"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -16011,6 +16779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कल जैसा ही स्थान"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posisi sama seperti kemarin"
           }
         },
         "it": {
@@ -16125,6 +16899,12 @@
             "value": "इस सप्ताह"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minggu ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -16235,6 +17015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आज"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari Ini"
           }
         },
         "it": {
@@ -16349,6 +17135,12 @@
             "value": "चालू करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -16459,6 +17251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कल से %lld स्थान ऊपर"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naik %lld sejak kemarin"
           }
         },
         "it": {
@@ -16573,6 +17371,12 @@
             "value": "दिन में 100 अंक तक, सप्ताह में 700 तक। लॉग करने के साथ आज के अंक बदलते रहते हैं। दो लोगों के अंक बराबर हों, तो ज़्यादा दिन खाना लॉग करने वाला आगे रहता है, और फिर भी बराबरी हो तो जो वहाँ पहले पहुँचा।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksimal 100 poin sehari, 700 seminggu. Poin hari ini berubah seiring kamu mencatat. Kalau dua orang seri, yang menang adalah yang lebih banyak hari mencatat makanan, lalu yang lebih dulu mencapai poin itu."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -16683,6 +17487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कैलोरी के लिए 25 अंक तक: लक्ष्य के 5% के भीतर रहने पर पूरे अंक, लक्ष्य से जितना दूर उतने कम। प्रोटीन के लिए 15 अंक तक, लक्ष्य पूरा होने पर पूरे।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksimal 25 untuk kalori: poin penuh kalau selisihnya dalam 5% dari targetmu, makin jauh makin sedikit. Maksimal 15 untuk protein, penuh saat targetmu tercapai."
           }
         },
         "it": {
@@ -16797,6 +17607,12 @@
             "value": "पानी"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -16907,6 +17723,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पानी ट्रैकिंग बंद है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelacakan air nonaktif"
           }
         },
         "it": {
@@ -17021,6 +17843,12 @@
             "value": "दूसरों को क्या दिखता है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang dilihat orang lain"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -17131,6 +17959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "वर्कआउट"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latihan"
           }
         },
         "it": {
@@ -17246,6 +18080,12 @@
             "value": "आपकी रैंक %@ रही"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringkat akhirmu: %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -17358,6 +18198,12 @@
             "value": "पिछले सप्ताह आपको रैंक नहीं मिली।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamu tidak masuk peringkat minggu lalu."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -17468,6 +18314,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आप पहले स्थान पर हैं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamu memimpin"
           }
         },
         "it": {
@@ -17727,6 +18579,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "आप पहले स्थान पर हैं, %2$@ से %1$lld अंक आगे"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kamu memimpin, unggul %lld poin dari %@"
                 }
               }
             }
@@ -18012,6 +18876,12 @@
             "value": "आपका नाम और लिंक, आपका स्थान, आपके अंक, और आपने कितने दिन खाना लॉग किया, अपने लक्ष्य पूरे किए और वर्कआउट किया। आपने क्या खाया, आपका वज़न या आपके Health रिकॉर्ड कभी नहीं दिखते।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama dan tautanmu, posisimu, poinmu, serta berapa hari kamu mencatat makanan, mencapai target, dan latihan. Apa yang kamu makan, berat badanmu, dan data Kesehatanmu tidak pernah terlihat."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -18124,6 +18994,12 @@
             "value": "इस सप्ताह अब तक आपके अंक"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poinmu minggu ini sampai sekarang"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -18234,6 +19110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपका सप्ताह"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minggumu"
           }
         },
         "it": {
@@ -18354,6 +19236,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "हो गया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selesai"
           }
         },
         "it": {

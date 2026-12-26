@@ -1,0 +1,45 @@
+<resources>
+    <!-- Settings › Health &amp; Data › Bluetooth Scale. Shares its words with the iOS app's BluetoothScale.xcstrings. -->
+    <string name="bluetooth_scale_title">Timbangan Bluetooth</string>
+    <string name="bluetooth_scale_summary">Naik ke timbangan saat Fud AI terbuka dan berat badanmu akan tercatat otomatis, termasuk lemak tubuh kalau timbanganmu mengukurnya.</string>
+    <!-- Beside Bluetooth Scale in Settings when no scale has been chosen yet, and the button that goes there. -->
+    <string name="bluetooth_scale_set_up">Siapkan</string>
+    <string name="bluetooth_scale_enable">Catat Berat Badan dari Timbangan Saya</string>
+    <string name="bluetooth_scale_enable_footer">Berfungsi saat Fud AI terbuka. Fud AI hanya membaca data dari timbanganmu dan tidak pernah mengubah pengaturannya.</string>
+    <string name="bluetooth_scale_my_scale">Timbangan Saya</string>
+    <string name="bluetooth_scale_find">Cari Timbangan Saya</string>
+    <string name="bluetooth_scale_searching">Mencari timbangan…</string>
+    <string name="bluetooth_scale_stop">Hentikan Pencarian</string>
+    <string name="bluetooth_scale_wake_hint">Naik ke timbanganmu untuk menyalakannya.</string>
+    <string name="bluetooth_scale_pick_hint">Pilih yang menampilkan berat yang sama dengan layar timbanganmu.</string>
+    <string name="bluetooth_scale_tap_to_use">Ketuk untuk memakai timbangan ini</string>
+    <!-- Status under the chosen scale when Fud AI is listening for it. -->
+    <string name="bluetooth_scale_ready">Siap. Naik ke timbanganmu.</string>
+    <string name="bluetooth_scale_forget">Lupakan Timbangan Ini</string>
+    <string name="bluetooth_scale_standard">Timbangan Bluetooth standar</string>
+    <string name="bluetooth_scale_supported">Timbangan yang Didukung</string>
+    <string name="bluetooth_scale_supported_footer">Timbangan yang hanya bekerja lewat Wi-Fi, atau yang mengenkripsi hasil ukurnya, tidak bisa dibaca.</string>
+    <string name="bluetooth_scale_not_listed">Timbangan Tidak Ada di Daftar?</string>
+    <string name="bluetooth_scale_copy_details">Salin Detail Pencarian</string>
+    <string name="bluetooth_scale_copied">Disalin</string>
+    <string name="bluetooth_scale_details_footer">Lakukan pencarian sambil berdiri di atas timbangan, lalu salin detailnya dan kirimkan ke kami supaya bisa kami tambahkan. Detail itu mencakup nama perangkat Bluetooth di dekatmu.</string>
+    <string name="bluetooth_scale_problem_off">Bluetooth mati. Nyalakan untuk membaca timbanganmu.</string>
+    <string name="bluetooth_scale_problem_unauthorized">Fud AI memerlukan akses Bluetooth untuk membaca timbanganmu.</string>
+    <string name="bluetooth_scale_problem_unsupported">Timbangan Bluetooth tidak bisa dipakai di perangkat ini.</string>
+    <!-- Beside Log Weight in Progress, and the title of the weigh-in it opens. -->
+    <string name="bluetooth_scale_from_scale">Dari Timbangan</string>
+    <!-- Shown after a weigh-in is saved. %1$s is a weight with its unit, such as 72.4 kg. -->
+    <string name="bluetooth_scale_logged">%1$s dari timbanganmu sudah dicatat</string>
+    <!-- Asked when a scale reading is far from the last logged weight. %1$s is a weight with its unit, such as 58.2 kg. -->
+    <string name="bluetooth_scale_question">Timbanganmu menunjukkan %1$s. Catat?</string>
+    <string name="bluetooth_scale_ignore">Abaikan</string>
+    <!-- The one-time introduction. %1$s is the way there: Settings › Health &amp; Data › Bluetooth Scale. -->
+    <string name="bluetooth_scale_intro_path">Untuk mengaktifkannya, buka %1$s dan pilih timbanganmu.</string>
+    <!-- Android 11 and older only: a Bluetooth search needs Location there. -->
+    <string name="bluetooth_scale_problem_location_permission">Versi Android ini memerlukan izin Lokasi untuk menemukan perangkat Bluetooth. Fud AI tidak menggunakan lokasimu.</string>
+    <string name="bluetooth_scale_problem_location_off">Lokasi nonaktif. Versi Android ini memerlukan Lokasi aktif untuk menemukan perangkat Bluetooth.</string>
+    <string name="bluetooth_scale_body_fat_note">Lemak tubuh diperkirakan dari hasil ukur timbangan, kalau timbangan mengirimkannya, dan bisa berbeda dari aplikasi timbangan itu sendiri.</string>
+    <string name="bluetooth_scale_logged_with_body_fat">%1$s dan lemak tubuh %2$s dari timbanganmu sudah dicatat</string>
+    <string name="bluetooth_scale_step_off">Selesai. Kamu boleh turun.</string>
+    <string name="bluetooth_scale_barefoot">Lemak tubuh tidak bisa diukur. Naik ke timbangan dengan kaki telanjang dan kering.</string>
+</resources>

@@ -60,7 +60,7 @@ class TranslationFormatTest {
 
     private fun localeDirectories(): List<File> =
         res.listFiles { file -> file.isDirectory && LOCALE.matches(file.name) }.orEmpty().sortedBy { it.name }
-            .also { assertEquals(18, it.size) }
+            .also { assertEquals(19, it.size) }
 
     private fun load(directory: File): List<Entry> {
         val entries = mutableListOf<Entry>()

@@ -160,6 +160,18 @@
             "value" : "लगातार %lld दिन"
           }
         },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hari berturut-turut"
+                }
+              }
+            }
+          }
+        },
         "it" : {
           "variations" : {
             "plural" : {
@@ -399,6 +411,12 @@
             "value" : "%lld मिनट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mnt"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -624,6 +642,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld मिनट की हलचल"
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld menit bergerak"
+                }
+              }
+            }
           }
         },
         "it" : {
@@ -979,6 +1009,18 @@
             "value" : "%lld बार वज़न लॉग किया"
           }
         },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld penimbangan tercatat"
+                }
+              }
+            }
+          }
+        },
         "it" : {
           "variations" : {
             "plural" : {
@@ -1218,6 +1260,12 @@
             "value" : "सौ खाने और गिनती जारी है। आपकी प्लेट एक पासपोर्ट है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seratus makanan dan terus bertambah. Piringmu adalah paspormu."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1329,6 +1377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "एक छोटी-सी रेटिंग से दूसरों को Fud AI ढूँढने में मदद मिलती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rating singkat darimu membantu orang lain menemukan Fud AI."
           }
         },
         "it" : {
@@ -1556,6 +1610,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लगभग %lld पिज़्ज़ा के बराबर"
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Setara sekitar %lld pizza"
+                }
+              }
+            }
           }
         },
         "it" : {
@@ -1797,6 +1863,12 @@
             "value" : "कार्ड सेव करने के लिए Settings में Fud AI को फ़ोटो जोड़ने की अनुमति दें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan Fud AI menambahkan foto di Pengaturan untuk menyimpan kartu."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1908,6 +1980,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "खाने से आगे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lebih dari makanan"
           }
         },
         "it" : {
@@ -2023,6 +2101,12 @@
             "value" : "सबसे व्यस्त महीना"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulan tersibuk"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2134,6 +2218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "रद्द करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batal"
           }
         },
         "it" : {
@@ -2255,6 +2345,12 @@
             "value" : "कार्ड %1$lld / %2$lld"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartu %1$lld dari %2$lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2366,6 +2462,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बंद करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutup"
           }
         },
         "it" : {
@@ -2481,6 +2583,12 @@
             "value" : "आगे बढ़ें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjut"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2592,6 +2700,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कार्ड सेव नहीं हो सका। फिर से कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartu tidak bisa disimpan. Coba lagi."
           }
         },
         "it" : {
@@ -2707,6 +2821,12 @@
             "value" : "लॉग किए गए दिन"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hari tercatat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2818,6 +2938,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "जल्दी उठने वाले"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulai pagi"
           }
         },
         "it" : {
@@ -2933,6 +3059,12 @@
             "value" : "लॉग की गई ऊर्जा"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energi tercatat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3044,6 +3176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI पसंद आ रहा है?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suka dengan Fud AI?"
           }
         },
         "it" : {
@@ -3159,6 +3297,12 @@
             "value" : "Fud AI को फ़ॉलो करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikuti Fud AI"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3267,6 +3411,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI Wrapped"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI Wrapped"
@@ -3385,6 +3535,12 @@
             "value" : "Fud AI को एक ही व्यक्ति बनाता है। आपकी टिप इसे आगे बढ़ाती है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI dibuat oleh satu orang. Tip darimu membantunya terus berkembang."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3496,6 +3652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "गिलास दर गिलास, आपने पानी पीना जारी रखा। ताज़गी बनाए रखें!"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelas demi gelas, airmu terus mengalir. Tetap segar!"
           }
         },
         "it" : {
@@ -3611,6 +3773,12 @@
             "value" : "छिपाएँ"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sembunyikan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3722,6 +3890,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wrapped छिपाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sembunyikan Wrapped"
           }
         },
         "it" : {
@@ -3837,6 +4011,12 @@
             "value" : "अपना 2026 Wrapped छिपाएँ?"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sembunyikan Wrapped 2026-mu?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3948,6 +4128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कम्युनिटी से जुड़ें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gabung ke komunitas"
           }
         },
         "it" : {
@@ -4063,6 +4249,12 @@
             "value" : "देर से शुरुआत"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulai siang"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4174,6 +4366,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI का काम Fud AI पर छोड़ दें। न API कुंजी, न कोई सेटअप।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biar Fud AI yang menjalankan AI untukmu. Tanpa kunci API, tanpa pengaturan."
           }
         },
         "it" : {
@@ -4289,6 +4487,12 @@
             "value" : "आइए, आपके साल पर एक नज़र डालें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuk, lihat lagi perjalananmu tahun ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4400,6 +4604,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सबसे लंबी स्ट्रीक"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtunan terpanjang"
           }
         },
         "it" : {
@@ -4515,6 +4725,12 @@
             "value" : "भोजन"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makanan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4626,6 +4842,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "नए फ़ीचर, टिप्स और पर्दे के पीछे की झलक, सबसे पहले।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jadi yang pertama tahu fitur baru, tips, dan cerita di balik layar."
           }
         },
         "it" : {
@@ -4741,6 +4963,12 @@
             "value" : "अगला"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berikutnya"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4852,6 +5080,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अभी नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nanti saja"
           }
         },
         "it" : {
@@ -4967,6 +5201,12 @@
             "value" : "समय के पाबंद"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tepat waktu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5078,6 +5318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus और Pro"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus dan Pro"
           }
         },
         "it" : {
@@ -5193,6 +5439,12 @@
             "value" : "पिछला"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebelumnya"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5304,6 +5556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रोटीन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein"
           }
         },
         "it" : {
@@ -5419,6 +5677,12 @@
             "value" : "Fud AI को रेट करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beri Rating Fud AI"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5530,6 +5794,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI पर अपना साल फिर से जिएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kenang lagi tahunmu di Fud AI"
           }
         },
         "it" : {
@@ -5645,6 +5915,12 @@
             "value" : "सेव करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5756,6 +6032,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Photos में सेव हो गया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tersimpan di Foto"
           }
         },
         "it" : {
@@ -5871,6 +6153,12 @@
             "value" : "प्लान देखें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat paket"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5982,6 +6270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI पर अपना साल देखें: आपके टॉप फ़ूड, स्ट्रीक्स और फ़ूड पर्सनैलिटी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat tahunmu di Fud AI: makanan teratas, runtunan, dan kepribadian makanmu."
           }
         },
         "it" : {
@@ -6097,6 +6391,12 @@
             "value" : "शेयर करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagikan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6208,6 +6508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "डटे रहना ही आपकी सुपरपावर है। दिन-ब-दिन, आपने स्ट्रीक ज़िंदा रखी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konsisten adalah kekuatan supermu. Hari demi hari, kamu menjaga runtunanmu tetap hidup."
           }
         },
         "it" : {
@@ -6323,6 +6629,12 @@
             "value" : "दिन की शुरुआत"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Awal hari"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6434,6 +6746,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI का साथ दें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dukung Fud AI"
           }
         },
         "it" : {
@@ -6549,6 +6867,12 @@
             "value" : "धन्यवाद! आपके सहयोग से Fud AI सबके लिए मुफ़्त रहता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terima kasih! Dukunganmu membuat Fud AI tetap gratis untuk semua orang."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6660,6 +6984,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यानी इस साल अब तक के %@ दिन।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itu %@ dari semua hari yang sudah lewat tahun ini."
           }
         },
         "it" : {
@@ -6775,6 +7105,12 @@
             "value" : "जिज्ञासु फ़ूडी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si Foodie Penasaran"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6886,6 +7222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सुबह का पंछी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si Paling Pagi"
           }
         },
         "it" : {
@@ -7001,6 +7343,12 @@
             "value" : "फ़ूड एक्सप्लोरर"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si Penjelajah"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7112,6 +7460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हाइड्रेशन हीरो"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si Pahlawan Hidrasi"
           }
         },
         "it" : {
@@ -7227,6 +7581,12 @@
             "value" : "प्रोटीन प्रो"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si Jago Protein"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7338,6 +7698,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्ट्रीक मास्टर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si Jago Runtunan"
           }
         },
         "it" : {
@@ -7453,6 +7819,12 @@
             "value" : "वो खाने, जिन पर आप बार-बार लौटे।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makanan yang selalu bikin kamu kembali."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7564,6 +7936,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पानी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Air"
           }
         },
         "it" : {
@@ -7679,6 +8057,12 @@
             "value" : "वज़न"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berat Badan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7790,6 +8174,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपने क्या खाया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yang kamu makan"
           }
         },
         "it" : {
@@ -7905,6 +8295,12 @@
             "value" : "वर्कआउट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latihan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8018,6 +8414,12 @@
             "value" : "आप इसे सेटिंग्स में फिर से चालू कर सकते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu bisa mengaktifkannya lagi di Pengaturan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8129,6 +8531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपने प्रोटीन लक्ष्य ऐसे पूरा किया जैसे यही आपका काम हो। आपकी मांसपेशियाँ शुक्रिया कहती हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu mencapai target protein seolah itu pekerjaanmu. Ototmu bilang terima kasih."
           }
         },
         "it" : {
@@ -8356,6 +8764,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपने %lld दिन अपना पानी का लक्ष्य पूरा किया"
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kamu mencapai target air pada %lld hari"
+                }
+              }
+            }
           }
         },
         "it" : {
@@ -8597,6 +9017,12 @@
             "value" : "आपने लॉग किया, सीखा और स्वाद बनाए रखा। आगे भी ऐसे ही अच्छे खाने के नाम!"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu mencatat, belajar, dan tetap makan enak. Semoga makin banyak makanan lezat menanti!"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8708,6 +9134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आप अपने लक्ष्य की ओर %@ आगे बढ़े"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu %@ lebih dekat ke targetmu"
           }
         },
         "it" : {
@@ -8823,6 +9255,12 @@
             "value" : "आपका 2026 Wrapped"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrapped 2026-mu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8934,6 +9372,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपका 2026 Wrapped तैयार है 🎉"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrapped 2026-mu sudah siap 🎉"
           }
         },
         "it" : {
@@ -9049,6 +9493,12 @@
             "value" : "Fud AI पर आपका 2026"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2026-mu di Fud AI"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9160,6 +9610,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपका 2026, एक नज़र में"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rangkuman 2026-mu"
           }
         },
         "it" : {
@@ -9275,6 +9731,12 @@
             "value" : "आपका औसत दिन: %lld g"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rata-rata harianmu: %lld g"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9386,6 +9848,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपका दिन ज़्यादातर लोगों की कॉफ़ी से पहले शुरू हो जाता है। नाश्ते के चैंपियन।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harimu dimulai sebelum kebanyakan orang minum kopi. Juara sarapan."
           }
         },
         "it" : {
@@ -9501,6 +9969,12 @@
             "value" : "आपका दिन आमतौर पर %@ पर शुरू होता है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harimu biasanya dimulai pukul %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9612,6 +10086,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी फ़ूड पर्सनैलिटी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kepribadian makanmu"
           }
         },
         "it" : {
@@ -9727,6 +10207,12 @@
             "value" : "आपका पसंदीदा मील"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu makan andalanmu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9838,6 +10324,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी लय"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritmemu"
           }
         },
         "it" : {
@@ -9953,6 +10445,12 @@
             "value" : "आपके टॉप फ़ूड"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makanan teratasmu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10064,6 +10562,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लॉग में आपका साल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahunmu dalam catatan"
           }
         },
         "it" : {
@@ -10291,6 +10795,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "और %lld मील"
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "dan %lld makanan"
+                }
+              }
+            }
           }
         },
         "it" : {
@@ -10532,6 +11048,12 @@
             "value" : "लक्ष्य की ओर"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "menuju targetmu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10643,6 +11165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वज़न एंट्री"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "penimbangan"
           }
         },
         "it" : {

@@ -64,6 +64,12 @@
             "value": "लगता है आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और फिर से स्कैन करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sepertinya kamu sedang offline. Periksa koneksimu dan coba pindai lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -183,6 +189,12 @@
             "value": "Open Food Facts ने जवाब देने में बहुत समय लिया। फिर से स्कैन करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Food Facts terlalu lama merespons. Coba pindai lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -283,6 +295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "यह बारकोड पढ़ा नहीं जा सका। इसे फिर से स्कैन करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barcode itu tidak terbaca. Coba pindai lagi."
           }
         },
         "it": {
@@ -405,6 +423,12 @@
             "value": "Open Food Facts से एक अनपेक्षित प्रतिक्रिया मिली।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Food Facts memberikan respons yang tidak terduga."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -523,6 +547,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "यह बारकोड मिल गया, लेकिन पोषण डेटा अधूरा है। इसके बजाय पोषण लेबल स्कैन करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barcode ini ditemukan, tetapi data nutrisinya tidak lengkap. Pindai label nutrisinya saja."
           }
         },
         "it": {
@@ -645,6 +675,12 @@
             "value": "बारकोड खोज विफल रही। अपना कनेक्शन जाँचें और फिर प्रयास करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pencarian barcode gagal. Periksa koneksimu dan coba lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -763,6 +799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "उत्पाद Open Food Facts में नहीं मिला। इसके बजाय पोषण लेबल स्कैन करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produk tidak ditemukan di Open Food Facts. Pindai label nutrisinya saja."
           }
         },
         "it": {
@@ -885,6 +927,12 @@
             "value": "बहुत अधिक बारकोड खोजें की गई हैं। कुछ देर प्रतीक्षा करके फिर प्रयास करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terlalu banyak pencarian barcode. Tunggu sebentar dan coba lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1005,6 +1053,12 @@
             "value": "Open Food Facts अस्थायी रूप से उपलब्ध नहीं है। बाद में फिर प्रयास करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Food Facts sedang tidak tersedia untuk sementara. Coba lagi nanti."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1123,6 +1177,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बारकोड %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barcode %@"
           }
         },
         "it": {
@@ -1249,6 +1309,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "USDA FoodData Central ने आपकी API कुंजी अस्वीकार कर दी। इसे सेटिंग्स > उत्पाद जानकारी में जाँचें, या इसके बजाय पोषण लेबल स्कैन करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USDA FoodData Central menolak kunci API kamu. Periksa di Pengaturan > Informasi Produk, atau pindai label nutrisinya saja."
           }
         },
         "it": {

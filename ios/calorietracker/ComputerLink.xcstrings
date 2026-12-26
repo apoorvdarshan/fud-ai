@@ -45,6 +45,12 @@
             "value": "%@ एक बदलाव करना चाहता है"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ingin membuat perubahan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -155,6 +161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अनुमति दें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan"
           }
         },
         "it": {
@@ -269,6 +281,12 @@
             "value": "%@ को Fud AI इस्तेमाल करने दें?"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan %@ memakai Fud AI?"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -379,6 +397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tailscale भी इस्तेमाल करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakai Tailscale Juga"
           }
         },
         "it": {
@@ -493,6 +517,12 @@
             "value": "हटाने और सेटिंग्स बदलने से पहले पूछें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanya Sebelum Menghapus dan Mengubah Pengaturan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -603,6 +633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कंप्यूटर"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komputer"
           }
         },
         "it": {
@@ -717,6 +753,12 @@
             "value": "AI ऐप कनेक्ट करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan Aplikasi AI"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -827,6 +869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कंप्यूटर से कनेक्ट करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan ke Komputer"
           }
         },
         "it": {
@@ -941,6 +989,12 @@
             "value": "कनेक्ट किए गए कंप्यूटर"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komputer yang Terhubung"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1051,6 +1105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अभी कनेक्ट है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang terhubung"
           }
         },
         "it": {
@@ -1165,6 +1225,12 @@
             "value": "%1$@ · %2$@ हटाएं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus %@ · %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1275,6 +1341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अनुमति न दें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan Izinkan"
           }
         },
         "it": {
@@ -1389,6 +1461,12 @@
             "value": "कंप्यूटर के कुछ हटाने या आपके लक्ष्य, प्रोफ़ाइल या सेटिंग्स बदलने से पहले Fud AI इस फ़ोन पर पूछता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI bertanya di ponsel ini sebelum komputer menghapus sesuatu atau mengubah target, profil, atau pengaturanmu."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1499,6 +1577,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mac और Windows के लिए Fud AI"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI untuk Mac dan Windows"
           }
         },
         "it": {
@@ -1613,6 +1697,12 @@
             "value": "अगर आपके कंप्यूटर को यह फ़ोन न मिले, तो वहाँ यह पता लिखें: %@"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalau komputermu tidak bisa menemukan ponsel ini, ketik alamat ini di sana: %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1723,6 +1813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "किसी AI ऐप में कहें: “मेरे फ़ोन पर Fud AI से कनेक्ट करो।”"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di aplikasi AI, katakan: “Hubungkan ke Fud AI di ponsel saya.”"
           }
         },
         "it": {
@@ -1837,6 +1933,12 @@
             "value": "वह Fud AI में सब कुछ पढ़ और बदल सकेगा। अगर कोड अलग है, तो अनुमति न दें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komputer itu akan bisa membaca dan mengubah semua yang ada di Fud AI. Kalau kodenya berbeda, jangan izinkan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1947,6 +2049,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "उसी वाई-फ़ाई से जुड़ें जिसे आपका कंप्यूटर इस्तेमाल करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sambungkan ke Wi-Fi yang dipakai komputermu."
           }
         },
         "it": {
@@ -2061,6 +2169,12 @@
             "value": "यह पेज खुला रखें। अपने कंप्यूटर के Fud AI ऐप में “I use Fud AI on my phone” चुनें, या Settings → Phone खोलें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biarkan halaman ini terbuka. Di aplikasi Fud AI di komputermu, pilih “I use Fud AI on my phone”, atau buka Settings → Phone."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2171,6 +2285,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "पिछली बार इस्तेमाल: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terakhir dipakai %@"
           }
         },
         "it": {
@@ -2285,6 +2405,12 @@
             "value": "Fud AI के लिए लोकल नेटवर्क का एक्सेस बंद है। इसे सेटिंग्स ऐप में चालू करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses Jaringan Lokal untuk Fud AI nonaktif. Aktifkan di aplikasi Pengaturan."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2395,6 +2521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ऐप पाने के लिए अपने कंप्यूटर पर fud-ai.app/download खोलें। Linux और टर्मिनल के तरीके भी उसी पेज पर हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka fud-ai.app/download di komputermu untuk mendapatkan aplikasinya. Di halaman yang sama ada cara untuk Linux dan terminal."
           }
         },
         "it": {
@@ -2509,6 +2641,12 @@
             "value": "%@ हटाएं"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus %@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2619,6 +2757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बाद के लिए सहेजें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan untuk Nanti"
           }
         },
         "it": {
@@ -2733,6 +2877,12 @@
             "value": "यह शुरू नहीं हो सका। इसे बंद करके फिर चालू करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitur ini tidak bisa dimulai. Matikan lalu nyalakan lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2843,6 +2993,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस फ़ोन का Tailscale पता: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alamat Tailscale ponsel ini: %@"
           }
         },
         "it": {
@@ -2957,6 +3113,12 @@
             "value": "इस फ़ोन पर Tailscale चालू करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyalakan Tailscale di ponsel ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3067,6 +3229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इस फ़ोन की डायरी अपने कंप्यूटर पर इस्तेमाल करें: Mac और Windows के लिए Fud AI ऐप में, या Claude Code या Codex जैसे किसी AI ऐप में। वे आपकी डायरी पढ़ सकते हैं, लॉग कर सकते हैं, बदल और हटा सकते हैं, और लक्ष्य व सेटिंग्स बदल सकते हैं। आपका कंप्यूटर और यह फ़ोन एक ही वाई-फ़ाई पर हों और Fud AI इस फ़ोन की स्क्रीन पर खुला हो। कुछ भी हमारे सर्वर से नहीं गुज़रता, लेकिन AI जो पढ़ता है वह उसकी कंपनी को भेजा जाता है, जब तक कि वह AI आपके कंप्यूटर पर ही न चलता हो।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakai diari di ponsel ini dari komputermu: di aplikasi Fud AI untuk Mac dan Windows, atau di aplikasi AI seperti Claude Code atau Codex. Aplikasi itu bisa membaca diarimu, mencatat, mengedit, dan menghapus, serta mengubah target dan pengaturan. Komputermu dan ponsel ini harus memakai Wi-Fi yang sama, dan Fud AI harus terbuka di layar ponsel ini. Tidak ada yang melewati server kami, tetapi apa yang dibaca AI dikirim ke perusahaannya, kecuali AI itu berjalan di komputermu."
           }
         },
         "it": {
@@ -3181,6 +3349,12 @@
             "value": "जब इस फ़ोन और आपके कंप्यूटर दोनों पर Tailscale चालू हो, तो वे अलग-अलग नेटवर्क पर भी अपने आप कनेक्ट हो जाते हैं। Fud AI फिर भी स्क्रीन पर खुला होना चाहिए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalau Tailscale menyala di ponsel ini dan di komputermu, keduanya terhubung sendiri, bahkan di jaringan yang berbeda. Fud AI tetap harus terbuka di layar."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3291,6 +3465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जब आपका कंप्यूटर इस फ़ोन तक नहीं पहुँच पाता, तो वह आपका लॉग किया हुआ अपने पास रखता है और यहाँ Fud AI दोबारा खुलने पर जोड़ देता है। उस समय आपके कंप्यूटर पर Fud AI या AI ऐप खुला होना चाहिए।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalau komputermu tidak bisa menjangkau ponsel ini, komputer menyimpan catatanmu dan menambahkannya begitu Fud AI terbuka lagi di sini. Saat itu, Fud AI atau aplikasi AI harus terbuka di komputermu."
           }
         },
         "it": {
@@ -3405,6 +3585,12 @@
             "value": "आपका नाम"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namamu"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3515,6 +3701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपके कंप्यूटर पर यह कोड दिखना चाहिए:"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komputermu seharusnya menampilkan kode ini:"
           }
         },
         "it": {

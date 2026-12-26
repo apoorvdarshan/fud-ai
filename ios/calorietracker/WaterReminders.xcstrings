@@ -186,6 +186,12 @@
             "value": "दिन में %1$lld रिमाइंडर, %2$@ से %3$@ तक"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld pengingat sehari, %2$@ sampai %3$@"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -587,6 +593,18 @@
             "value": "हर %lld घंटे"
           }
         },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Setiap %lld jam"
+                }
+              }
+            }
+          }
+        },
         "it": {
           "variations": {
             "plural": {
@@ -820,6 +838,12 @@
             "value": "हर घंटे"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setiap jam"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -937,6 +961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "से"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dari"
           }
         },
         "it": {
@@ -1058,6 +1088,12 @@
             "value": "दिन में एक बार"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekali sehari"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1175,6 +1211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दोहराएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulangi"
           }
         },
         "it": {
@@ -1296,6 +1338,12 @@
             "value": "तक"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sampai"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1413,6 +1461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“तक” का समय “से” के बाद नहीं है, इसलिए आपको दिन में एक ही रिमाइंडर मिलेगा: %@।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Sampai” tidak lebih lambat dari “Dari”, jadi kamu mendapat satu pengingat sehari, pukul %@."
           }
         },
         "it": {

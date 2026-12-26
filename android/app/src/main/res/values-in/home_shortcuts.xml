@@ -1,0 +1,7 @@
+<resources>
+    <string name="settings_workout_shortcuts">Pintasan Latihan</string>
+    <string name="settings_home_food_shortcuts">Pintasan Beranda</string>
+    <string name="settings_home_food_shortcut">Pintasan %1$d</string>
+    <string name="settings_home_food_shortcuts_detail">Lebih banyak pintasan muncul di layar yang lebih lebar.</string>
+    <string name="shortcut_update_body">Kamera dan Suara sekarang ada di samping + di Beranda. Di Pengaturan → Menu + → Pintasan Beranda, pilih tindakan lain atau matikan salah satu pintasan.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food camera's Photo / Barcode modes and the Auto-detect barcodes setting. -->
+<resources>
+    <string name="fud_camera_mode_photo">Foto</string>
+    <string name="fud_camera_mode_barcode">Barcode</string>
+    <string name="settings_auto_detect_barcodes">Deteksi barcode otomatis</string>
+    <string name="fud_camera_barcode_hint">Arahkan kamera ke barcode</string>
+    <string name="fud_camera_tip_title">Baru di kamera</string>
+    <string name="fud_camera_tip_switch">Beralih ke Barcode untuk memindai produk.</string>
+    <string name="fud_camera_tip_auto_detect">Aktifkan Deteksi barcode otomatis di Pengaturan untuk memindai tanpa beralih mode.</string>
+    <string name="fud_camera_tip_dismiss">Mengerti</string>
+    <string name="fud_camera_flash">Flash</string>
+    <string name="fud_camera_flash_auto">Otomatis</string>
+    <string name="fud_camera_flash_on">Aktif</string>
+    <string name="fud_camera_flash_off">Nonaktif</string>
+</resources>

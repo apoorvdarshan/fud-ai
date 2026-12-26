@@ -11,6 +11,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Calorías" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Calories" } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "कैलोरी" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Kalori" } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Calorie" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "カロリー" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "칼로리" } },
@@ -34,6 +35,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Calorías" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Calories" } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI कैलोरी" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Kalori Fud AI" } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Calorie" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI カロリー" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI 칼로리" } },
@@ -57,6 +59,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Macros" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Macros" } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI मैक्रो" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Makro Fud AI" } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Macro" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI マクロ" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI 매크로" } },
@@ -80,6 +83,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Proteína" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Protéines" } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI प्रोटीन" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Protein Fud AI" } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI Proteine" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI たんぱく質" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "Fud AI 단백질" } },
@@ -103,6 +107,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Macros" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Macros" } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "मैक्रो" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Makro" } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Macro" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "マクロ" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "매크로" } },
@@ -126,6 +131,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Proteína" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Protéines" } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "प्रोटीन" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Protein" } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Proteine" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "たんぱく質" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "단백질" } },
@@ -149,6 +155,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Proteína, carbohidratos y grasa en tu esfera." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Protéines, glucides et lipides sur ton cadran." } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "आपके वॉच फ़ेस पर प्रोटीन, कार्ब्स और फैट।" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Protein, karbohidrat, dan lemak di tampilan jam tanganmu." } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Proteine, carboidrati e grassi sul quadrante." } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "たんぱく質、炭水化物、脂質を文字盤に表示します。" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "워치 페이스에 단백질, 탄수화물, 지방을 표시합니다." } },
@@ -172,6 +179,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Las calorías de hoy en tu esfera." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les calories du jour sur ton cadran." } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "आपके वॉच फ़ेस पर आज की कैलोरी।" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Kalori hari ini di tampilan jam tanganmu." } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Le calorie di oggi sul quadrante." } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "今日のカロリーを文字盤に表示します。" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "워치 페이스에 오늘의 칼로리를 표시합니다." } },
@@ -195,6 +203,7 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "La proteína de hoy en tu esfera." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les protéines du jour sur ton cadran." } },
         "hi" : { "stringUnit" : { "state" : "translated", "value" : "आपके वॉच फ़ेस पर आज का प्रोटीन।" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Protein hari ini di tampilan jam tanganmu." } },
         "it" : { "stringUnit" : { "state" : "translated", "value" : "Le proteine di oggi sul quadrante." } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "今日のたんぱく質を文字盤に表示します。" } },
         "ko" : { "stringUnit" : { "state" : "translated", "value" : "워치 페이스에 오늘의 단백질을 표시합니다." } },
@@ -250,6 +259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@g / %lldg प्रोटीन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@g / %lldg protein"
           }
         },
         "it": {
@@ -364,6 +379,12 @@
             "value": "%@ ग्रा बाकी"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@g tersisa"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -474,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld %@ में से"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dari %lld %@"
           }
         },
         "it": {
@@ -588,6 +615,12 @@
             "value": "%lldg में से"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dari %lldg"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -698,6 +731,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "प्रोटीन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "prot"
           }
         },
         "it": {

@@ -1,0 +1,26 @@
+<resources>
+    <string name="health_import_range_summary">Tanggal yang diminta: %1$s sampai dengan %2$s. Tanggal perangkat: %3$s. Zona waktu: %4$s.</string>
+    <string name="health_import_history_unsupported">Health Connect di perangkat ini mungkin tidak mendukung pembacaan data lama. Tanggal yang kamu pilih lebih dari 30 hari yang lalu, jadi aplikasi tidak bisa memastikan semua data akan terbaca. Tidak ada yang diimpor.</string>
+    <string name="health_import_rate_limited">Health Connect menolak permintaan untuk sementara karena kuotanya terlampaui. Tanggal pilihanmu tidak bermasalah. Tunggu beberapa saat, lalu coba lagi. Tidak ada yang diimpor.</string>
+    <string name="health_import_read_failed">Pratinjau nutrisi tidak bisa dibaca sepenuhnya. Penyebabnya belum tentu tanggal atau izin. Tidak ada yang diimpor.</string>
+    <string name="health_import_title">Impor riwayat nutrisi</string>
+    <string name="health_import_action">Impor</string>
+    <string name="health_import_description">Masukkan catatan makanan dari aplikasi lain ke diarimu. Lihat pratinjau catatan yang tersedia, lalu pilih satu aplikasi sumber agar catatan yang sama tidak dihitung dua kali.</string>
+    <string name="health_import_from">Dari (TTTT-BB-HH)</string>
+    <string name="health_import_to">Sampai (TTTT-BB-HH)</string>
+    <string name="health_import_history_hint">Tanpa akses riwayat, pilih tanggal dalam 30 hari terakhir. Catatan yang lebih lama memerlukan akses riwayat di perangkat yang didukung.</string>
+    <string name="health_import_grant">Izinkan akses nutrisi dan riwayat</string>
+    <string name="health_import_access_result">Pengaturan akses diperbarui. Buka pratinjau lagi untuk mengecek catatan yang tersedia.</string>
+    <string name="health_import_access_needed">Izinkan akses baca nutrisi di Health Connect, lalu buka pratinjau lagi.</string>
+    <string name="health_import_invalid_dates">Masukkan tanggal yang valid dengan format TTTT-BB-HH. Tanggal akhir harus sama dengan atau setelah tanggal mulai, dan tidak boleh melewati hari ini.</string>
+    <string name="health_import_history_needed">Rentang ini memerlukan akses riwayat. Izinkan aksesnya di perangkat yang didukung, atau pilih tanggal dalam 30 hari terakhir.</string>
+    <string name="health_import_preview">Lihat pratinjau catatan yang tersedia</string>
+    <string name="health_import_failed">Impor tidak bisa diselesaikan. Periksa akses Health Connect, lalu coba lagi.</string>
+    <string name="health_import_empty">Tidak ada catatan nutrisi baru dari aplikasi lain dalam rentang ini. Pastikan aplikasi sumbermu sudah membagikan data nutrisi ke Health Connect. Catatan yang pernah diimpor akan dilewati, termasuk yang sudah dihapus dari diarimu.</string>
+    <string name="health_import_count">%1$d catatan baru · %2$d kkal</string>
+    <string name="health_import_count_kj">%1$d catatan baru · %2$d kJ</string>
+    <string name="health_import_unnamed">Makanan yang diimpor</string>
+    <string name="health_import_local_only">Ini adalah salinan lokal. Perubahan dan penghapusan hanya berlaku di Fud AI. Mengulang impor akan melewati catatan yang pernah diimpor, bukan memperbaruinya.</string>
+    <string name="health_import_done">%1$d catatan diimpor ke diarimu.</string>
+    <string name="health_import_close">Tutup</string>
+</resources>

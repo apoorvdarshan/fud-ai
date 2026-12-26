@@ -52,6 +52,12 @@
             "value": "Fud AI भोजन और बारकोड स्कैन करने और आपके कस्टम व्यायामों की फ़ोटो लेने के लिए कैमरे का उपयोग करता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI memakai kamera untuk memindai makanan dan barcode serta mengambil foto gerakan kustommu."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -163,6 +169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जब आप सहेजें पर टैप करते हैं, तो Fud AI भोजन की तस्वीरें आपकी फोटो लाइब्रेरी में सहेजता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI menyimpan foto makanan ke galeri fotomu saat kamu mengetuk Simpan."
           }
         },
         "it": {
@@ -290,6 +302,12 @@
             "value": "Fud AI माइक्रोफ़ोन का उपयोग करता है ताकि आप आवाज़ से खाना लॉग कर सकें और वॉइस असिस्टेंट से बात कर सकें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI memakai mikrofon supaya kamu bisa mencatat makanan dengan suara dan bicara dengan asisten suara."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -409,6 +427,12 @@
             "value": "ऐप खुला होने पर Fud AI आपके स्मार्ट स्केल से आपका वज़न पढ़ने के लिए ब्लूटूथ का उपयोग करता है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI memakai Bluetooth untuk membaca berat badanmu dari timbangan pintar saat aplikasi terbuka."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -520,6 +544,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "जब आप इसे सेट अप करें, तब आपके वाई-फ़ाई पर आपके अपने कंप्यूटर या Ollama सर्वर से कनेक्ट करने के लिए।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terhubung ke komputermu sendiri atau ke server Ollama di Wi-Fi kamu, kalau kamu menyiapkannya."
           }
         },
         "it": {

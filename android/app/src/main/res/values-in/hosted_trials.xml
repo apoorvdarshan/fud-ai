@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hosted_trial_limits">Uji coba: 20 aksi AI dan %1$d menit suara/hari (UTC). Batas paket penuh berlaku setelah uji coba. Kredit tambahan berbayar.</string>
+    <string name="hosted_trial_ends">Uji coba berakhir</string>
+    <string name="hosted_trial_reminder_title">Uji coba berakhir besok</string>
+    <string name="hosted_trial_reminder_body">Paket tahunanmu diperpanjang setelah uji coba. Tinjau atau batalkan di pengaturan toko aplikasi.</string>
+</resources>

@@ -190,7 +190,7 @@ class AminoAcidTest {
         val res = RepoFiles.find("src/main/res")
         val folders = res.listFiles { file -> file.name == "values" || file.name.startsWith("values-") }!!
             .filter { File(it, "strings.xml").isFile }
-        assertEquals(19, folders.size)
+        assertEquals(20, folders.size)
         for (folder in folders) {
             val text = File(folder, "strings.xml").readText()
             for (name in listOf(

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Live Voice "What's new" pop-up and its update notification. -->
+<resources>
+    <string name="whats_new_title">Baru: Live Voice</string>
+    <string name="whats_new_body">Bicara dengan Fud AI untuk mencatat makanan, memindai barcode, dan mengecek progresmu.</string>
+    <string name="whats_new_tap_orb">Ketuk bola di Beranda untuk mulai.</string>
+    <string name="whats_new_access_line">Termasuk dalam Plus dan Pro, atau pakai kunci AI-mu sendiri.</string>
+    <string name="whats_new_video_cd">Video demo Live Voice</string>
+    <string name="whats_new_sound_on">Nyalakan suara</string>
+    <string name="whats_new_sound_off">Matikan suara</string>
+    <string name="whats_new_access_title_setup">Dapatkan Live Voice</string>
+    <string name="whats_new_access_title_plans">Beralih ke Plus atau Pro</string>
+    <string name="whats_new_access_body_setup">Pilih Plus atau Pro dan kami yang menjalankan AI-nya untukmu, atau tambahkan kunci API Gemini, OpenAI, xAI, atau Qwen milikmu sendiri.</string>
+    <string name="whats_new_access_body_key_only">Tambahkan kunci API Gemini, OpenAI, xAI, atau Qwen milikmu sendiri untuk mulai memakai Live Voice.</string>
+    <string name="whats_new_access_body_plans">Plus dan Pro menjalankan AI untukmu, sudah termasuk Live Voice dan tanpa perlu mengurus kunci API. Fud AI tetap gratis dengan kuncimu sendiri.</string>
+    <string name="whats_new_support_body">Fud AI gratis dan dibuat oleh satu developer. Memberi rating, membagikan aplikasi, atau memberi tip kecil membantu Fud AI terus berjalan.</string>
+    <string name="whats_new_community_title">Gabung ke komunitas Fud AI</string>
+    <string name="whats_new_community_body">Dapatkan bantuan, bagikan ide, dan kenalan dengan pengguna Fud AI lainnya di Discord.</string>
+    <string name="whats_new_next">Berikutnya</string>
+    <string name="whats_new_previous">Sebelumnya</string>
+    <string name="notif_whats_new_title">Baru di Fud AI: Live Voice</string>
+    <string name="notif_whats_new_text">Bicara untuk mencatat makanan, memindai barcode, dan mengecek progresmu. Ketuk untuk melihat yang baru.</string>
+</resources>

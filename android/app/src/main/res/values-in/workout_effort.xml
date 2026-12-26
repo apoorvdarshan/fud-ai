@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workout_effort">Intensitas</string>
+    <string name="workout_effort_value">Intensitas: %1$s</string>
+    <string name="workout_effort_light">Ringan</string>
+    <string name="workout_effort_moderate">Sedang</string>
+    <string name="workout_effort_vigorous">Berat</string>
+</resources>

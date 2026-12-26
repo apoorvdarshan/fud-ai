@@ -46,6 +46,12 @@
             "value" : "अमेरिकन फ़ुटबॉल"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sepak Bola Amerika"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -157,6 +163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "तीरंदाज़ी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panahan"
           }
         },
         "it" : {
@@ -272,6 +284,12 @@
             "value" : "ऑस्ट्रेलियन फ़ुटबॉल"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sepak Bola Australia"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बैडमिंटन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulu Tangkis"
           }
         },
         "it" : {
@@ -498,6 +522,12 @@
             "value" : "बार (Barre)"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barre"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -609,6 +639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बेसबॉल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bisbol"
           }
         },
         "it" : {
@@ -724,6 +760,12 @@
             "value" : "बास्केटबॉल"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bola Basket"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -835,6 +877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बोलिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bowling"
           }
         },
         "it" : {
@@ -950,6 +998,12 @@
             "value" : "बॉक्सिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinju"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1061,6 +1115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कार्डियो डांस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tari Kardio"
           }
         },
         "it" : {
@@ -1176,6 +1236,12 @@
             "value" : "क्लाइंबिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memanjat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1287,6 +1353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कूलडाउन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendinginan"
           }
         },
         "it" : {
@@ -1402,6 +1474,12 @@
             "value" : "कोर ट्रेनिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latihan Otot Inti"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1513,6 +1591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "क्रिकेट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kriket"
           }
         },
         "it" : {
@@ -1628,6 +1712,12 @@
             "value" : "क्रॉस ट्रेनिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cross Training"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1739,6 +1829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "क्रॉस-कंट्री स्कीइंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ski Lintas Alam"
           }
         },
         "it" : {
@@ -1854,6 +1950,12 @@
             "value" : "कर्लिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curling"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1965,6 +2067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "साइकिलिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bersepeda"
           }
         },
         "it" : {
@@ -2080,6 +2188,12 @@
             "value" : "डांस"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menari"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2191,6 +2305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़्रिस्बी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olahraga Frisbee"
           }
         },
         "it" : {
@@ -2306,6 +2426,12 @@
             "value" : "डाउनहिल स्कीइंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ski Menurun"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2417,6 +2543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "एलिप्टिकल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliptikal"
           }
         },
         "it" : {
@@ -2532,6 +2664,12 @@
             "value" : "घुड़सवारी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olahraga Berkuda"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2643,6 +2781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़ेंसिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anggar"
           }
         },
         "it" : {
@@ -2758,6 +2902,12 @@
             "value" : "फ़िशिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memancing"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2869,6 +3019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़िटनेस गेमिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Kebugaran"
           }
         },
         "it" : {
@@ -2984,6 +3140,12 @@
             "value" : "फ़्लेक्सिबिलिटी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelenturan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3095,6 +3257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़ंक्शनल स्ट्रेंथ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latihan Kekuatan Fungsional"
           }
         },
         "it" : {
@@ -3210,6 +3378,12 @@
             "value" : "गोल्फ़"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Golf"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3323,6 +3497,12 @@
             "value" : "जिम्नास्टिक्स"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senam"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3431,6 +3611,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HIIT"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "HIIT"
@@ -3549,6 +3735,12 @@
             "value" : "हैंड साइकिलिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sepeda Tangan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3660,6 +3852,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हैंडबॉल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bola Tangan"
           }
         },
         "it" : {
@@ -3775,6 +3973,12 @@
             "value" : "हाइकिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mendaki"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3886,6 +4090,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हॉकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoki"
           }
         },
         "it" : {
@@ -4001,6 +4211,12 @@
             "value" : "शिकार"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berburu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4112,6 +4328,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "रस्सी कूदना"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lompat Tali"
           }
         },
         "it" : {
@@ -4227,6 +4449,12 @@
             "value" : "किकबॉक्सिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kickboxing"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4338,6 +4566,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लैक्रोस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lacrosse"
           }
         },
         "it" : {
@@ -4453,6 +4687,12 @@
             "value" : "मार्शल आर्ट्स"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bela Diri"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4564,6 +4804,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मन और शरीर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pikiran & Tubuh"
           }
         },
         "it" : {
@@ -4679,6 +4925,12 @@
             "value" : "मिक्स्ड कार्डियो"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kardio Campuran"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4790,6 +5042,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पैडल स्पोर्ट्स"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olahraga Dayung"
           }
         },
         "it" : {
@@ -4905,6 +5163,12 @@
             "value" : "पिकलबॉल"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pickleball"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5016,6 +5280,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पिलाटेस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilates"
           }
         },
         "it" : {
@@ -5131,6 +5401,12 @@
             "value" : "खेलकूद"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bermain"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5242,6 +5518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "तैयारी और रिकवरी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persiapan & Pemulihan"
           }
         },
         "it" : {
@@ -5357,6 +5639,12 @@
             "value" : "रैकेटबॉल"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Racquetball"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5468,6 +5756,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "रोइंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mendayung"
           }
         },
         "it" : {
@@ -5583,6 +5877,12 @@
             "value" : "रग्बी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rugby"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5694,6 +5994,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "रनिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lari"
           }
         },
         "it" : {
@@ -5809,6 +6115,12 @@
             "value" : "सेलिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berlayar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5920,6 +6232,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्केटिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skating"
           }
         },
         "it" : {
@@ -6035,6 +6353,12 @@
             "value" : "स्नो स्पोर्ट्स"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olahraga Salju"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6146,6 +6470,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्नोबोर्डिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snowboarding"
           }
         },
         "it" : {
@@ -6261,6 +6591,12 @@
             "value" : "फ़ुटबॉल"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sepak Bola"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6372,6 +6708,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सोशल डांस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dansa Sosial"
           }
         },
         "it" : {
@@ -6487,6 +6829,12 @@
             "value" : "सॉफ़्टबॉल"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofbol"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6598,6 +6946,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्क्वैश"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squash"
           }
         },
         "it" : {
@@ -6713,6 +7067,12 @@
             "value" : "सीढ़ियाँ चढ़ना"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naik Tangga"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6824,6 +7184,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सीढ़ियाँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tangga"
           }
         },
         "it" : {
@@ -6939,6 +7305,12 @@
             "value" : "स्टेप ट्रेनिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latihan Step"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7050,6 +7422,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्ट्रेंथ ट्रेनिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latihan Kekuatan"
           }
         },
         "it" : {
@@ -7165,6 +7543,12 @@
             "value" : "सर्फ़िंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selancar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7276,6 +7660,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्विम-बाइक-रन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renang-Sepeda-Lari"
           }
         },
         "it" : {
@@ -7391,6 +7781,12 @@
             "value" : "स्विमिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renang"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7502,6 +7898,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "टेबल टेनिस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenis Meja"
           }
         },
         "it" : {
@@ -7617,6 +8019,12 @@
             "value" : "ताई ची"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tai Chi"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7728,6 +8136,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "टेनिस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenis"
           }
         },
         "it" : {
@@ -7843,6 +8257,12 @@
             "value" : "ट्रैक और फ़ील्ड"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atletik"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7954,6 +8374,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉलीबॉल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bola Voli"
           }
         },
         "it" : {
@@ -8069,6 +8495,12 @@
             "value" : "वॉकिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jalan Kaki"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8180,6 +8612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉटर फ़िटनेस"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kebugaran Air"
           }
         },
         "it" : {
@@ -8295,6 +8733,12 @@
             "value" : "वॉटर पोलो"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polo Air"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8406,6 +8850,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वॉटर स्पोर्ट्स"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olahraga Air"
           }
         },
         "it" : {
@@ -8521,6 +8971,12 @@
             "value" : "व्हीलचेयर रन"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kursi Roda (Lari)"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8632,6 +9088,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "व्हीलचेयर वॉक"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kursi Roda (Jalan)"
           }
         },
         "it" : {
@@ -8747,6 +9209,12 @@
             "value" : "वर्कआउट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latihan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8860,6 +9328,12 @@
             "value" : "कुश्ती"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gulat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8971,6 +9445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "योग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoga"
           }
         },
         "it" : {

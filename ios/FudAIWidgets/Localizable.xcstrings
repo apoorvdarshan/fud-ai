@@ -45,6 +45,12 @@
             "value" : "%1$lld / %2$lld kcal · %3$lld बाकी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld kkal · %lld tersisa"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -157,6 +163,12 @@
             "value" : "%1$lld / %2$lld kJ · %3$lld बाकी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld kJ · %lld tersisa"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -267,6 +279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@%2$@ बाकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%@ tersisa"
           }
         },
         "it" : {
@@ -403,6 +421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld बाकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tersisa"
           }
         },
         "it" : {
@@ -547,6 +571,12 @@
             "value" : "%lld kcal बाकी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kkal tersisa"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -657,6 +687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld kJ बाकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kJ tersisa"
           }
         },
         "it" : {
@@ -771,6 +807,12 @@
             "value" : "%1$@ %2$@ · %3$@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ · %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -883,6 +925,12 @@
             "value" : "%1$@ %2$@ बाकी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ tersisa"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -990,6 +1038,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ %@"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "/ %@"
@@ -1107,6 +1161,12 @@
             "value" : "/ %1$@ %2$@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ %@ %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1219,6 +1279,12 @@
             "value" : "/ %lld kcal"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ %lld kkal"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1326,6 +1392,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ %lld kJ"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "/ %lld kJ"
@@ -1443,6 +1515,12 @@
             "value" : "बारकोड"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barcode"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1553,6 +1631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कैमरा + नोट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera + Catatan"
           }
         },
         "it" : {
@@ -1667,6 +1751,12 @@
             "value" : "कैलोरी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1777,6 +1867,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "किलोजूल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilojoule"
           }
         },
         "it" : {
@@ -1891,6 +1987,12 @@
             "value" : "कार्ब्स"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karbo"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2001,6 +2103,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "किसी दिन से कॉपी करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin dari Hari Lain"
           }
         },
         "it" : {
@@ -2115,6 +2223,12 @@
             "value" : "Fud AI में चालू करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktifkan di Fud AI"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2225,6 +2339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI में पानी ट्रैकिंग चालू करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktifkan Pelacakan Air di Fud AI"
           }
         },
         "it" : {
@@ -2339,6 +2459,12 @@
             "value" : "पसंदीदा"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorit"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2449,6 +2575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फैट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemak"
           }
         },
         "it" : {
@@ -2563,6 +2695,12 @@
             "value" : "फाइबर"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2675,6 +2813,12 @@
             "value" : "अक्सर"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sering Dicatat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2782,6 +2926,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fud AI"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI"
@@ -2899,6 +3049,12 @@
             "value" : "Fud AI प्रोटीन"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein Fud AI"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3009,6 +3165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI पानी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Air Fud AI"
           }
         },
         "it" : {
@@ -3123,6 +3285,12 @@
             "value" : "लक्ष्य पूरा हुआ"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target tercapai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3233,6 +3401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "खाना लॉग करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catat Makanan"
           }
         },
         "it" : {
@@ -3347,6 +3521,12 @@
             "value" : "खाना लॉग विजेट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget Catat Makanan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3457,6 +3637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लॉग करने का तरीका"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metode Pencatatan"
           }
         },
         "it" : {
@@ -3571,6 +3757,12 @@
             "value" : "चुनें कि विजेट पर टैप करने पर लॉग करने का कौन-सा तरीका खुले।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih metode pencatatan yang terbuka saat kamu mengetuk widget."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3681,6 +3873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मैनुअल एंट्री"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input Manual"
           }
         },
         "it" : {
@@ -3795,6 +3993,12 @@
             "value" : "तरीका"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metode"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3905,6 +4109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पोषण"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutrisi"
           }
         },
         "it" : {
@@ -4019,6 +4229,12 @@
             "value" : "फ़ोटो"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4129,6 +4345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रोटीन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein"
           }
         },
         "it" : {
@@ -4243,6 +4465,12 @@
             "value" : "हाल के"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terbaru"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4353,6 +4581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आज की कैलोरी और मैक्रो एक नज़र में देखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat sekilas kalori dan makro hari ini."
           }
         },
         "it" : {
@@ -4467,6 +4701,12 @@
             "value" : "आज की प्रोटीन प्रगति एक नज़र में देखें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat sekilas progres protein hari ini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4577,6 +4817,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आज पानी की प्रगति एक नज़र में देखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat sekilas progres air hari ini."
           }
         },
         "it" : {
@@ -4691,6 +4937,12 @@
             "value" : "Siri वाक्यांश"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frasa Siri"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4801,6 +5053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "टेक्स्ट इनपुट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input Teks"
           }
         },
         "it" : {
@@ -4915,6 +5173,12 @@
             "value" : "आज"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hari Ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5025,6 +5289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI को सीधे अपने चुने हुए लॉग करने के तरीके में खोलने के लिए टैप करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk untuk membuka Fud AI langsung ke metode pencatatan pilihanmu."
           }
         },
         "it" : {
@@ -5139,6 +5409,12 @@
             "value" : "आवाज़"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suara"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5249,6 +5525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पानी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Air"
           }
         },
         "it" : {
@@ -5363,6 +5645,12 @@
             "value" : "पानी ट्रैकिंग"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelacakan Air"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5473,6 +5761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पानी %1$@ / %2$@ %3$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Air %@ / %@ %@"
           }
         },
         "it" : {
@@ -5587,6 +5881,12 @@
             "value" : "Fud AI से बात करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bicara dengan Fud AI"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5697,6 +5997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI खोलता है और असिस्टेंट के साथ वॉइस बातचीत शुरू करता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuka Fud AI dan memulai percakapan suara dengan asisten."
           }
         },
         "it" : {
@@ -5811,6 +6117,12 @@
             "value" : "वॉइस असिस्टेंट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asisten Suara"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5921,6 +6233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI को सीधे वॉइस बातचीत में खोलता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuka Fud AI langsung ke percakapan suara."
           }
         },
         "it" : {
@@ -6035,6 +6353,12 @@
             "value" : "पानी जोड़ें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tambah Air"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6145,6 +6469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ पानी जोड़ें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tambah %@ air"
           }
         },
         "it" : {

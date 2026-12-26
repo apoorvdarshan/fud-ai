@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_error_no_key">Belum ada kunci API. Tambahkan kuncimu di Pengaturan → Model AI.</string>
+    <string name="ai_error_image_conversion">Gambar gagal diproses. Coba foto lain.</string>
+    <string name="ai_error_invalid_response">Respons AI tidak bisa dipahami. Silakan coba lagi.</string>
+    <string name="ai_error_invalid_url">URL API tidak valid. Periksa pengaturan penyediamu.</string>
+    <string name="ai_error_offline">Sepertinya kamu sedang offline. Periksa koneksimu dan coba lagi.</string>
+    <string name="ai_error_connection">Tidak bisa terhubung ke penyedia AI. Periksa koneksi dan URL penyediamu, lalu coba lagi.</string>
+    <string name="ai_error_timeout">AI terlalu lama merespons. Coba lagi, atau perpanjang batas waktu permintaan di Pengaturan → Model AI.</string>
+    <string name="ai_error_credits">Kredit akun AI kamu habis. Isi ulang, atau ganti penyedia di Pengaturan → Model AI.</string>
+    <string name="ai_error_daily_quota">Kuota harian akun AI kamu sudah habis. Coba lagi besok, atau ganti penyedia di Pengaturan → Model AI.</string>
+    <string name="ai_error_quota">Kuota pemakaian akun AI kamu terlampaui. Periksa batas dari penyediamu, atau ganti penyedia di Pengaturan → Model AI.</string>
+    <string name="ai_error_model">Model atau endpoint API yang dipilih tidak tersedia. Periksa model dan URL API di Pengaturan → Model AI.</string>
+    <string name="ai_error_rate_limit">Batas permintaan untuk kunci API kamu tercapai. Tunggu satu menit, atau ganti penyedia di Pengaturan → Model AI. Kalau kamu memakai paket gratis, periksa apakah kuota hariannya sudah habis.</string>
+    <string name="ai_error_key_rejected">Kunci API kamu ditolak. Buka Pengaturan → Model AI dan tempel ulang kunci yang valid.</string>
+    <string name="ai_error_overloaded">Penyedia AI sedang kelebihan beban. Kami sudah mencoba beberapa kali — coba lagi dalam satu menit, atau ganti penyedia/model di Pengaturan → Model AI.</string>
+    <string name="ai_error_generic">Permintaan AI gagal. Coba lagi, atau ganti penyedia di Pengaturan → Model AI.</string>
+    <string name="ai_error_local_unavailable">Runtime AI di perangkat tidak tersedia. Periksa model yang sudah diunduh di Pengaturan → Model AI.</string>
+    <string name="ai_error_truncated">Respons AI terpotong dua kali. Coba input yang lebih pendek atau model lain.</string>
+    <string name="ai_error_photo_limit">Penyedia AI yang dipilih menerima maksimal %1$d foto per permintaan. Jangan pilih lebih dari jumlah itu.</string>
+    <string name="ai_error_both_failed">%1$s dan cadangannya, %2$s, sama-sama gagal. %3$s</string>
+</resources>

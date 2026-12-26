@@ -53,6 +53,12 @@
             "value" : "हेडर जोड़ें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tambah Header"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कस्टम हेडर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Header Kustom"
           }
         },
         "it" : {
@@ -293,6 +305,12 @@
             "value" : "मान में सिर्फ़ अंग्रेज़ी अक्षर, अंक और सामान्य चिह्न डालें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masukkan nilai yang hanya berisi huruf, angka, dan simbol biasa."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हेडर वह अतिरिक्त जानकारी है जो आपके अपने सर्वर को हर AI अनुरोध के साथ भेजी जाती है। इन्हें तभी जोड़ें जब सर्वर माँगे। कस्टम प्रदाता के सभी मॉडल इन्हें साझा करते हैं, और ये आपकी API कुंजी की तरह ही सहेजे जाते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Header adalah informasi tambahan yang dikirim bersama setiap permintaan AI ke servermu sendiri. Tambahkan hanya kalau server memintanya. Semua model dari penyedia kustom memakai header yang sama, dan header disimpan seperti kunci API kamu."
           }
         },
         "it" : {
@@ -533,6 +557,12 @@
             "value" : "नाम"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -651,6 +681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यह हेडर ऐप खुद तय करता है, इसलिए इसे बदला नहीं जा सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Header ini diatur oleh aplikasi sendiri, jadi tidak bisa diubah."
           }
         },
         "it" : {
@@ -773,6 +809,12 @@
             "value" : "यह हेडर सूची में पहले से है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Header ini sudah ada di daftar."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -891,6 +933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यह हेडर बहुत लंबा है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Header ini terlalu panjang."
           }
         },
         "it" : {
@@ -1013,6 +1061,12 @@
             "value" : "नाम में सिर्फ़ अंग्रेज़ी अक्षर, अंक और डैश इस्तेमाल करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan hanya huruf, angka, dan tanda hubung di nama."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1133,6 +1187,12 @@
             "value" : "मान"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nilai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1251,6 +1311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "किसी मान में {{session_id}} लिखें, तो उसकी जगह एक ID भेजी जाएगी। कोच की एक चैट या एक भोजन विश्लेषण के दौरान यह वही रहती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tulis {{session_id}} di nilai untuk mengirim ID di sana. ID itu tetap sama selama satu obrolan Coach atau satu analisis makanan."
           }
         },
         "it" : {

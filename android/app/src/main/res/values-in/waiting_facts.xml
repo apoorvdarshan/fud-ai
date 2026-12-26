@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="waiting_fact_heading">Tahukah kamu?</string>
+    <string name="waiting_fact_vitamin_c">Vitamin C membantu tubuhmu menyerap zat besi dari makanan nabati.</string>
+    <string name="waiting_fact_beans">Kacang-kacangan dan lentil mengandung protein sekaligus serat.</string>
+    <string name="waiting_fact_oats">Oat mengandung beta-glukan, sejenis serat larut.</string>
+    <string name="waiting_fact_vegetables" formatted="false">Lebih dari 90% berat mentimun dan tomat adalah air.</string>
+    <string name="waiting_fact_strength">Latihan kekuatan berarti bekerja melawan beban. Berat badanmu sendiri juga termasuk.</string>
+</resources>

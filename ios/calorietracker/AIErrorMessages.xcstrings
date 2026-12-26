@@ -12,6 +12,7 @@
         "es": { "stringUnit": { "state": "translated", "value": "Vuelve a iniciar sesión en OpenRouter en Ajustes → Modelos de IA." } },
         "fr": { "stringUnit": { "state": "translated", "value": "Reconnectez-vous à OpenRouter dans Réglages → Modèles d’IA." } },
         "hi": { "stringUnit": { "state": "translated", "value": "सेटिंग्स → AI मॉडल में OpenRouter में फिर से साइन इन करें।" } },
+        "id": { "stringUnit": { "state": "translated", "value": "Masuk lagi ke OpenRouter di Pengaturan → Model AI." } },
         "it": { "stringUnit": { "state": "translated", "value": "Accedi di nuovo a OpenRouter in Impostazioni → Modelli IA." } },
         "ja": { "stringUnit": { "state": "translated", "value": "設定 → AIモデルで、OpenRouterにもう一度サインインしてください。" } },
         "ko": { "stringUnit": { "state": "translated", "value": "설정 → AI 모델에서 OpenRouter에 다시 로그인하세요." } },
@@ -36,6 +37,7 @@
         "es": { "stringUnit": { "state": "translated", "value": "Vuelve a iniciar sesión en Hugging Face en Ajustes → Modelos de IA." } },
         "fr": { "stringUnit": { "state": "translated", "value": "Reconnectez-vous à Hugging Face dans Réglages → Modèles d’IA." } },
         "hi": { "stringUnit": { "state": "translated", "value": "सेटिंग्स → AI मॉडल में Hugging Face में फिर से साइन इन करें।" } },
+        "id": { "stringUnit": { "state": "translated", "value": "Masuk lagi ke Hugging Face di Pengaturan → Model AI." } },
         "it": { "stringUnit": { "state": "translated", "value": "Accedi di nuovo a Hugging Face in Impostazioni → Modelli IA." } },
         "ja": { "stringUnit": { "state": "translated", "value": "設定 → AIモデルで、Hugging Faceにもう一度サインインしてください。" } },
         "ko": { "stringUnit": { "state": "translated", "value": "설정 → AI 모델에서 Hugging Face에 다시 로그인하세요." } },
@@ -60,6 +62,7 @@
         "es": { "stringUnit": { "state": "translated", "value": "Este modelo de IA solo acepta texto. Describe la comida o elige un modelo que acepte fotos." } },
         "fr": { "stringUnit": { "state": "translated", "value": "Ce modèle d’IA accepte uniquement du texte. Décrivez le repas ou choisissez un modèle qui accepte les photos." } },
         "hi": { "stringUnit": { "state": "translated", "value": "यह AI मॉडल केवल टेक्स्ट स्वीकार करता है। भोजन का वर्णन करें या फ़ोटो स्वीकार करने वाला मॉडल चुनें।" } },
+        "id": { "stringUnit": { "state": "translated", "value": "Model AI ini hanya menerima teks. Jelaskan makananmu atau pilih model yang menerima foto." } },
         "it": { "stringUnit": { "state": "translated", "value": "Questo modello di IA accetta solo testo. Descrivi il pasto o scegli un modello che accetta foto." } },
         "ja": { "stringUnit": { "state": "translated", "value": "このAIモデルはテキスト入力専用です。食事を文章で説明するか、写真に対応したモデルを選んでください。" } },
         "ko": { "stringUnit": { "state": "translated", "value": "이 AI 모델은 텍스트만 입력할 수 있습니다. 식사를 설명하거나 사진을 지원하는 모델을 선택하세요." } },
@@ -134,6 +137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "कोई API कुंजी सेट नहीं है। सेटिंग्स → AI मॉडल में अपनी कुंजी जोड़ें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada kunci API. Tambahkan kuncimu di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -255,6 +264,12 @@
             "value": "छवि प्रोसेस नहीं हो सकी। कोई दूसरी फ़ोटो आज़माएं।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar gagal diproses. Coba foto lain."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -372,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI का जवाब समझ नहीं आया। कृपया फिर से कोशिश करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respons AI tidak bisa dipahami. Silakan coba lagi."
           }
         },
         "it": {
@@ -493,6 +514,12 @@
             "value": "अमान्य API URL। अपनी प्रदाता सेटिंग्स जाँचें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL API tidak valid. Periksa pengaturan penyediamu."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -610,6 +637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "लगता है आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sepertinya kamu sedang offline. Periksa koneksimu dan coba lagi."
           }
         },
         "it": {
@@ -731,6 +764,12 @@
             "value": "AI प्रदाता से कनेक्ट नहीं हो सका। अपना कनेक्शन और प्रदाता URL जाँचें, फिर से कोशिश करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak bisa terhubung ke penyedia AI. Periksa koneksi dan URL penyediamu, lalu coba lagi."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -848,6 +887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI ने जवाब देने में बहुत समय लिया। फिर से कोशिश करें, या सेटिंग्स → AI मॉडल में अनुरोध टाइमआउट बढ़ाएं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI terlalu lama merespons. Coba lagi, atau perpanjang batas waktu permintaan di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -969,6 +1014,12 @@
             "value": "आपके AI खाते के क्रेडिट खत्म हो गए हैं। टॉप अप करें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredit akun AI kamu habis. Isi ulang, atau ganti penyedia di Pengaturan → Model AI."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1086,6 +1137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपके AI खाते का दैनिक कोटा खत्म हो गया है। कल फिर कोशिश करें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuota harian akun AI kamu sudah habis. Coba lagi besok, atau ganti penyedia di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -1207,6 +1264,12 @@
             "value": "आपके AI खाते का उपयोग कोटा पार हो गया है। अपने प्रदाता की सीमाएँ जाँचें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuota pemakaian akun AI kamu terlampaui. Periksa batas dari penyediamu, atau ganti penyedia di Pengaturan → Model AI."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1324,6 +1387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "चुना गया मॉडल या API एंडपॉइंट उपलब्ध नहीं है। सेटिंग्स → AI मॉडल में मॉडल और API URL जाँचें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model atau endpoint API yang dipilih tidak tersedia. Periksa model dan URL API di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -1445,6 +1514,12 @@
             "value": "आपकी API कुंजी की रेट लिमिट पूरी हो गई है। एक मिनट रुकें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें। अगर आप फ़्री टियर इस्तेमाल करते हैं, तो जाँचें कि उसका दैनिक कोटा खत्म तो नहीं हुआ।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batas permintaan untuk kunci API kamu tercapai. Tunggu satu menit, atau ganti penyedia di Pengaturan → Model AI. Kalau kamu memakai paket gratis, periksa apakah kuota hariannya sudah habis."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1550,6 +1625,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI प्रदाता ने एक्सेस देने से मना कर दिया। हो सकता है कि आपकी कुंजी में यह मॉडल, प्लान या क्षेत्र शामिल न हो। प्रदाता के पास अपना खाता जाँचें, या सेटिंग्स → AI मॉडल में दूसरा मॉडल चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyedia AI menolak akses. Kuncimu mungkin tidak mencakup model, paket, atau wilayah ini. Periksa akunmu di penyedia tersebut, atau pilih model lain di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -1670,6 +1751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI प्रदाता ने एक्सेस देने से मना कर दिया: “%@”। प्रदाता के पास अपना खाता जाँचें, या सेटिंग्स → AI मॉडल में दूसरा मॉडल चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyedia AI menolak akses: “%@”. Periksa akunmu di penyedia tersebut, atau pilih model lain di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -1803,6 +1890,12 @@
             "value": "आपकी API कुंजी अस्वीकार कर दी गई। सेटिंग्स → AI मॉडल खोलें और एक मान्य कुंजी फिर से पेस्ट करें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci API kamu ditolak. Buka Pengaturan → Model AI dan tempel ulang kunci yang valid."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1920,6 +2013,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI प्रदाता अभी ओवरलोड है। हमने कुछ बार दोबारा कोशिश की — एक मिनट बाद फिर कोशिश करें, या सेटिंग्स → AI मॉडल में प्रदाता/मॉडल बदलें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyedia AI sedang kelebihan beban. Kami sudah mencoba beberapa kali — coba lagi dalam satu menit, atau ganti penyedia/model di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -2041,6 +2140,12 @@
             "value": "AI अनुरोध विफल हुआ। फिर से कोशिश करें, या सेटिंग्स → AI मॉडल में प्रदाता बदलें।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan AI gagal. Coba lagi, atau ganti penyedia di Pengaturan → Model AI."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2158,6 +2263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ऑन-डिवाइस AI रनटाइम उपलब्ध नहीं है। सेटिंग्स → AI मॉडल में डाउनलोड किया गया मॉडल जाँचें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runtime AI di perangkat tidak tersedia. Periksa model yang sudah diunduh di Pengaturan → Model AI."
           }
         },
         "it": {
@@ -2279,6 +2390,12 @@
             "value": "Apple Intelligence के लिए समर्थित iPhone पर iOS 26 या उसके बाद का संस्करण चाहिए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence memerlukan iOS 26 atau lebih baru di iPhone yang didukung."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2396,6 +2513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI का जवाब दो बार अधूरा कट गया। छोटा इनपुट या कोई दूसरा मॉडल आज़माएं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respons AI terpotong dua kali. Coba input yang lebih pendek atau model lain."
           }
         },
         "it": {
@@ -2517,6 +2640,12 @@
             "value": "Apple Intelligence केवल टेक्स्ट वाले अनुरोधों के लिए उपलब्ध है।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence hanya tersedia untuk permintaan teks."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2622,6 +2751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ और सभी बैकअप विफल रहे। %2$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ dan semua AI cadangan gagal. %2$@"
           }
         },
         "it" : {
@@ -2753,6 +2888,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ और फ़ॉलबैक %2$@ दोनों विफल रहे। %3$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dan cadangannya, %2$@, sama-sama gagal. %3$@"
           }
         },
         "it": {

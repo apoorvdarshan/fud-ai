@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings → Connect to Computer, and what the phone asks when a computer wants something. -->
+<resources>
+    <string name="computer_link_title">Hubungkan ke Komputer</string>
+    <string name="computer_link_footer">Pakai diari di ponsel ini dari komputermu: di aplikasi Fud AI untuk Mac dan Windows, atau di aplikasi AI seperti Claude Code atau Codex. Aplikasi itu bisa membaca diarimu, mencatat, mengedit, dan menghapus, serta mengubah target dan pengaturan. Komputermu dan ponsel ini harus memakai Wi-Fi yang sama, dan Fud AI harus terbuka di layar ponsel ini. Tidak ada yang melewati server kami, tetapi apa yang dibaca AI dikirim ke perusahaannya, kecuali AI itu berjalan di komputermu.</string>
+    <string name="computer_link_app">Fud AI untuk Mac dan Windows</string>
+    <string name="computer_link_ai_app">Hubungkan Aplikasi AI</string>
+    <string name="computer_link_set_up_footer">Buka fud-ai.app/download di komputermu untuk mendapatkan aplikasinya. Di halaman yang sama ada cara untuk Linux dan terminal.</string>
+    <string name="computer_link_computers">Komputer yang Terhubung</string>
+    <string name="computer_link_asks_first">Tanya Sebelum Menghapus dan Mengubah Pengaturan</string>
+    <string name="computer_link_asks_first_footer">Fud AI bertanya di ponsel ini sebelum komputer menghapus sesuatu atau mengubah target, profil, atau pengaturanmu.</string>
+    <string name="computer_link_failed">Fitur ini tidak bisa dimulai. Matikan lalu nyalakan lagi.</string>
+    <string name="computer_link_no_wifi">Sambungkan ke Wi-Fi yang dipakai komputermu.</string>
+    <string name="computer_link_tailscale">Pakai Tailscale Juga</string>
+    <string name="computer_link_tailscale_footer">Kalau Tailscale menyala di ponsel ini dan di komputermu, keduanya terhubung sendiri, bahkan di jaringan yang berbeda. Fud AI tetap harus terbuka di layar.</string>
+    <!-- An address such as 100.100.1.2 -->
+    <string name="computer_link_tailscale_address">Alamat Tailscale ponsel ini: %1$s</string>
+    <string name="computer_link_tailscale_off">Nyalakan Tailscale di ponsel ini.</string>
+    <string name="computer_link_later">Simpan untuk Nanti</string>
+    <string name="computer_link_later_footer">Kalau komputermu tidak bisa menjangkau ponsel ini, komputer menyimpan catatanmu dan menambahkannya begitu Fud AI terbuka lagi di sini. Saat itu, Fud AI atau aplikasi AI harus terbuka di komputermu.</string>
+    <!-- The quoted choice and Settings → Phone stay English: the computer app is only in English. -->
+    <string name="computer_link_ready">Biarkan halaman ini terbuka. Di aplikasi Fud AI di komputermu, pilih “I use Fud AI on my phone”, atau buka Settings → Phone.</string>
+    <string name="computer_link_ready_ai">Di aplikasi AI, katakan: “Hubungkan ke Fud AI di ponsel saya.”</string>
+    <string name="computer_link_address">Kalau komputermu tidak bisa menemukan ponsel ini, ketik alamat ini di sana: %1$s</string>
+    <string name="computer_link_connected">Sedang terhubung</string>
+    <!-- %1$s is a date and time. -->
+    <string name="computer_link_last_used">Terakhir dipakai %1$s</string>
+    <!-- Read by TalkBack. %1$s is the computer's name. -->
+    <string name="computer_link_remove">Hapus %1$s</string>
+    <!-- A computer that gave no name. -->
+    <string name="computer_link_unnamed">Komputer</string>
+
+    <!-- %1$s is the computer's name. -->
+    <string name="computer_link_ask_connect">Izinkan %1$s memakai Fud AI?</string>
+    <string name="computer_link_code">Komputermu seharusnya menampilkan kode ini:</string>
+    <string name="computer_link_code_footer">Komputer itu akan bisa membaca dan mengubah semua yang ada di Fud AI. Kalau kodenya berbeda, jangan izinkan.</string>
+    <string name="computer_link_ask_change">%1$s ingin membuat perubahan</string>
+    <string name="computer_link_allow">Izinkan</string>
+    <string name="computer_link_dont_allow">Jangan Izinkan</string>
+    <!-- What is deleted, then its date. -->
+    <string name="computer_link_delete">Hapus %1$s · %2$s</string>
+    <!-- %1$s is a food. -->
+    <string name="computer_link_delete_food">Hapus %1$s</string>
+    <string name="computer_link_water">Air</string>
+    <string name="computer_link_fasting">Puasa</string>
+    <string name="computer_link_name">Namamu</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Workouts setting: how long the rest countdown after a logged set runs. -->
+    <string name="settings_rest_timer">Timer Istirahat</string>
+    <!-- Footnote under the Rest Timer setting. Fud AI is the app name. -->
+    <string name="settings_rest_timer_footer">Menghitung mundur setelah kamu mencatat set hari ini. Kalau notifikasi aktif, Fud AI memberi tahu saat istirahat selesai meski aplikasi sedang di latar belakang.</string>
+    <!-- Rest Timer setting value when the countdown is turned off. -->
+    <string name="workout_rest_off">Nonaktif</string>
+    <!-- Label beside the rest countdown in the workout log. -->
+    <string name="workout_rest_label">Istirahat</string>
+    <!-- Short button that adds 15 seconds to the rest countdown. -->
+    <string name="workout_rest_add_15">+15 dtk</string>
+    <!-- Accessibility label of the +15s rest button. -->
+    <string name="workout_rest_add_15_description">Tambah 15 detik</string>
+    <!-- Button that ends the rest countdown early. -->
+    <string name="workout_rest_skip">Lewati</string>
+    <!-- Accessibility label of the rest Skip button. -->
+    <string name="workout_rest_skip_description">Lewati istirahat</string>
+    <!-- Accessibility label of the per-set rest button. The argument is the set number. -->
+    <string name="workout_rest_start_after_set">Mulai istirahat setelah set %1$d</string>
+    <!-- Android notification channel for rest timer alerts. -->
+    <string name="notif_channel_workout_rest">Timer istirahat</string>
+    <!-- Description of the rest timer notification channel. -->
+    <string name="notif_channel_workout_rest_desc">Memberi tahu saat waktu istirahat latihan berakhir.</string>
+    <!-- Title of the notification sent when a workout rest countdown ends. -->
+    <string name="notif_workout_rest_title">Istirahat Selesai</string>
+    <!-- Body of the rest timer notification. The argument is the exercise name, such as Bench Press. -->
+    <string name="notif_workout_rest_text">Waktunya set %1$s berikutnya.</string>
+</resources>

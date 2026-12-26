@@ -52,6 +52,12 @@
             "value": "सहेजे गए भोजन का ड्राफ़्ट बदलें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganti draf makanan yang tersimpan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -169,6 +175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ड्राफ़्ट हटाएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buang draf"
           }
         },
         "it": {

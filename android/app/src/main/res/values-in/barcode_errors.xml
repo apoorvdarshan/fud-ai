@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_barcode_invalid">Barcode itu tidak terbaca. Coba pindai lagi.</string>
+    <string name="error_barcode_product_not_found">Produk tidak ditemukan di Open Food Facts. Pindai label nutrisinya saja.</string>
+    <string name="error_barcode_missing_nutrition">Barcode ini ditemukan, tetapi data nutrisinya tidak lengkap. Pindai label nutrisinya saja.</string>
+    <string name="error_barcode_usda_key_rejected">USDA FoodData Central menolak kunci API-mu. Periksa di Pengaturan &gt; Informasi produk, atau pindai label nutrisinya saja.</string>
+    <string name="barcode_saved_label_title">Memakai label yang kamu simpan untuk barcode ini</string>
+    <string name="barcode_saved_label_footer">Open Food Facts tidak punya data nutrisi untuk produk ini. Untuk melupakan label ini, hapus catatan makanan yang memakainya.</string>
+    <string name="error_barcode_rate_limited">Terlalu banyak pencarian barcode. Tunggu sebentar, lalu coba lagi.</string>
+    <string name="error_barcode_service_unavailable">Open Food Facts sedang tidak tersedia untuk sementara. Coba lagi nanti.</string>
+    <string name="error_barcode_unexpected_response">Open Food Facts memberikan respons yang tidak terduga.</string>
+    <string name="error_barcode_network">Tidak bisa terhubung ke Open Food Facts. Periksa koneksimu, lalu coba lagi.</string>
+    <string name="error_barcode_offline">Sepertinya kamu sedang offline. Periksa koneksimu dan coba pindai lagi.</string>
+    <string name="error_barcode_timeout">Open Food Facts terlalu lama merespons. Coba pindai lagi.</string>
+</resources>

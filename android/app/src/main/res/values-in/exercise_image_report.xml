@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workout_image_report">Laporkan masalah gambar</string>
+    <string name="workout_image_report_note">Apa yang tampak salah di gambar?</string>
+    <string name="workout_image_report_review">Laporan akan menjadi publik. Jangan sertakan informasi pribadi.</string>
+    <string name="workout_image_report_discord_help">Aplikasi menyalin laporannya. Di server Discord Fud AI, jalankan /bug dan tempel di kolom laporan.</string>
+    <string name="workout_image_report_open_failed">Tidak bisa membuka link.</string>
+</resources>

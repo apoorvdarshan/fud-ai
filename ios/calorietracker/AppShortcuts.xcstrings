@@ -84,6 +84,16 @@
             ]
           }
         },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kalori hari ini di ${applicationName}",
+              "Berapa kalori di ${applicationName}",
+              "Nutrisi hari ini di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -279,6 +289,16 @@
             ]
           }
         },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Catat makanan di ${applicationName}",
+              "Tambah makanan di ${applicationName}",
+              "Lacak makanan di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -466,6 +486,15 @@
             ]
           }
         },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Catat berat badanku di ${applicationName}",
+              "Rekam berat badan di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -642,6 +671,15 @@
             ]
           }
         },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Catat air di ${applicationName}",
+              "Tambah air di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -810,6 +848,14 @@
             ]
           }
         },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tindakan cepat satu di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -967,6 +1013,14 @@
             ]
           }
         },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tindakan cepat tiga di ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -1121,6 +1175,14 @@
             "state" : "translated",
             "values" : [
               "${applicationName} में क्विक एक्शन दो"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tindakan cepat dua di ${applicationName}"
             ]
           }
         },
@@ -1286,6 +1348,15 @@
             "values" : [
               "${applicationName} से बात करो",
               "${applicationName} में वॉइस चैट शुरू करो"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Bicara dengan ${applicationName}",
+              "Mulai obrolan suara di ${applicationName}"
             ]
           }
         },

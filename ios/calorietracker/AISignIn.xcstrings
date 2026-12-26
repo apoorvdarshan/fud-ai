@@ -53,6 +53,12 @@
             "value" : "%@ ने साइन इन की अनुमति नहीं दी। कुछ नहीं बदला।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tidak mengizinkan proses masuk. Tidak ada yang berubah."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak bisa menghubungi %@. Periksa koneksimu, lalu coba lagi."
           }
         },
         "it" : {
@@ -293,6 +305,12 @@
             "value" : "%@ से साइन इन नहीं हो सका। फिर से कोशिश करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak bisa masuk dengan %@. Silakan coba lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OpenRouter खोलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka OpenRouter"
           }
         },
         "it" : {
@@ -533,6 +557,12 @@
             "value" : "बदलें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -651,6 +681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "सहेजी गई कुंजी बदलें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti kunci yang tersimpan?"
           }
         },
         "it" : {
@@ -773,6 +809,12 @@
             "value" : "साइन इन को बदलें?"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganti akun yang sedang masuk?"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -891,6 +933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कुंजी सहेजने पर आप Fud AI में %@ से साइन आउट हो जाएँगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalau kamu menyimpan kunci, kamu akan keluar dari %@ di Fud AI."
           }
         },
         "it" : {
@@ -1013,6 +1061,12 @@
             "value" : "%@ से साइन इन करें"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masuk dengan %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1131,6 +1185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "साइन आउट करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keluar"
           }
         },
         "it" : {
@@ -1253,6 +1313,12 @@
             "value" : "पहले %@ से साइन इन करें या कुंजी पेस्ट करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masuk dengan %@ atau tempel kunci dulu."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1371,6 +1437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "साइन इन रद्द हुआ। कुछ नहीं बदला।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proses masuk dibatalkan. Tidak ada yang berubah."
           }
         },
         "it" : {
@@ -1493,6 +1565,12 @@
             "value" : "साइन इन है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah masuk"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1611,6 +1689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ से साइन इन हो गया।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berhasil masuk dengan %@."
           }
         },
         "it" : {
@@ -1733,6 +1817,12 @@
             "value" : "साइन आउट हो गया"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah keluar"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1851,6 +1941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "साइन इन करने पर आपकी सहेजी गई %@ कुंजी बदल जाएगी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalau kamu masuk, kunci %@ yang kamu simpan akan diganti."
           }
         },
         "it" : {
@@ -1973,6 +2069,12 @@
             "value" : "इस साइन इन का समय समाप्त हो गया। फिर से कोशिश करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesi masuk itu sudah kedaluwarsa. Silakan coba lagi."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2091,6 +2193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कुंजी इस फ़ोन से हट गई है, लेकिन आपके OpenRouter खाते में अब भी मौजूद है। आप उसे वहाँ मिटा सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci sudah dihapus dari ponsel ini, tetapi masih ada di akun OpenRouter kamu. Kamu bisa menghapusnya di sana."
           }
         },
         "it" : {
@@ -2213,6 +2321,12 @@
             "value" : "यह आपके अपने Hugging Face खाते का उपयोग करता है। वहाँ पेड क्रेडिट चाहिए। Pro में हर महीने थोड़ा क्रेडिट शामिल है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memakai akun Hugging Face milikmu sendiri. Kamu perlu kredit berbayar di sana. Pro mencakup sedikit kredit setiap bulan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2333,6 +2447,12 @@
             "value" : "यह आपके अपने OpenRouter खाते और क्रेडिट का उपयोग करता है। कुछ मॉडल मुफ़्त हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memakai akun dan kredit OpenRouter milikmu sendiri. Beberapa model gratis."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2451,6 +2571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "या कुंजी पेस्ट करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "atau tempel kunci"
           }
         },
         "it" : {

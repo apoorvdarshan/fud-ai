@@ -1,0 +1,15 @@
+<resources>
+    <!-- Shares its words with the iOS app. %1$s is Health Connect. -->
+    <string name="home_deficit_title">Defisit di Beranda</string>
+    <string name="home_deficit_question">Bagaimana Beranda menampilkan defisitmu?</string>
+    <string name="home_deficit_subtitle">Selisih antara kalori yang kamu bakar dan yang kamu makan. Kalau kamu makan lebih banyak, yang tampil adalah surplus.</string>
+    <string name="home_deficit_estimated">Perkiraan</string>
+    <string name="home_deficit_recommended">Disarankan</string>
+    <string name="home_deficit_estimated_text">Berawal dari profilmu, lalu belajar dari catatanmu. Apa yang kamu makan dan perubahan berat badanmu menunjukkan berapa yang benar-benar kamu bakar. Jam tangan hanya bisa menebak.</string>
+    <string name="home_deficit_burned">Terbakar hari ini</string>
+    <string name="home_deficit_burned_text">Memakai hitungan %1$s sejauh ini, jadi angkanya berubah sepanjang hari. Hitungan jam tangan bisa jauh meleset.</string>
+    <string name="home_deficit_needs">Perlu %1$s. Hubungkan di Pengaturan → Kesehatan &amp; Data.</string>
+    <string name="home_deficit_hidden">Disembunyikan</string>
+    <string name="home_deficit_hidden_text">Tanpa kalori pemeliharaan atau defisit di Beranda.</string>
+    <string name="home_deficit_footer">Kamu bisa mengubahnya kapan saja di Pengaturan → Target &amp; Nutrisi.</string>
+</resources>

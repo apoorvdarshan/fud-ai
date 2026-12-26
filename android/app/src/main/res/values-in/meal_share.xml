@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Meal share link style: Settings row and the one-time choice on first share. -->
+<resources>
+    <string name="share_links_title">Link Berbagi</string>
+    <string name="share_link_short">Link Pendek</string>
+    <string name="share_link_short_detail">Menampilkan pratinjau dulu dan kedaluwarsa setelah 7 hari.</string>
+    <string name="share_link_direct">Link Langsung</string>
+    <string name="share_link_direct_detail">Langsung membuka Fud AI dan tidak pernah kedaluwarsa, tetapi link-nya lebih panjang.</string>
+    <string name="share_link_choice_title">Mau pakai link makanan yang seperti apa?</string>
+    <string name="share_link_choice_footer">Kamu bisa mengubahnya kapan saja di %1$s.</string>
+</resources>

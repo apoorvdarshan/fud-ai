@@ -1,0 +1,12 @@
+<resources>
+    <!-- Shares its words with the iOS app's WorkoutCalories.xcstrings. -->
+    <string name="workout_calories_title">Cara kalori latihan dihitung</string>
+    <string name="workout_calories_goal_title">Targetmu sudah mencakup latihan</string>
+    <string name="workout_calories_goal_text">Latihan sudah termasuk dalam Tingkat Aktivitasmu, jadi kalau ditambahkan lagi, hitungannya jadi dobel.</string>
+    <string name="workout_calories_logs_title">Cukup catat makanan dan berat badan</string>
+    <string name="workout_calories_logs_text">Setelah sekitar 3 minggu, Fud AI bisa memperkirakan kalori yang benar-benar kamu bakar dari hasilmu sendiri, di mana pun kamu latihan.</string>
+    <string name="workout_calories_watch_title">Jam tanganmu mungkin menampilkan angka berbeda</string>
+    <string name="workout_calories_watch_text">Angkanya bisa mencakup kalori yang tetap kamu bakar saat istirahat, yang tidak disertakan dalam perkiraan latihan Fud AI.</string>
+    <string name="workout_calories_energy_title">Mau targetmu mengikuti jam tanganmu?</string>
+    <string name="workout_calories_energy_text">Aktifkan Target Energi Terbakar untuk memakai Health Connect sampai catatanmu sendiri bisa dipakai.</string>
+</resources>

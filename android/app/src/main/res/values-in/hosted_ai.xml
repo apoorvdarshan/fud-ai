@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hosted AI (Plus/Pro), Google Play billing, and the tip jar. -->
+<resources>
+    <!-- Errors -->
+    <string name="hosted_error_subscription_required">Scan gratismu sudah habis. Berlangganan Plus, atau beralih ke kuncimu sendiri di Pengaturan → Akses AI.</string>
+    <string name="hosted_error_quota_exceeded">Aksi AI Hosted-mu untuk hari ini sudah habis. Beli kredit, upgrade, atau beralih ke BYOK.</string>
+    <string name="hosted_error_rate_limited">AI Hosted sedang sibuk. Tunggu sebentar lalu coba lagi.</string>
+    <string name="hosted_error_unavailable">AI Hosted tidak tersedia untuk sementara. Coba lagi sebentar lagi.</string>
+    <string name="hosted_error_unauthorized">AI Hosted tidak bisa mengenali langgananmu. Coba Pulihkan Pembelian.</string>
+    <string name="hosted_error_too_many_images">AI Hosted menerima hingga 3 foto per permintaan.</string>
+    <string name="hosted_error_too_large">Permintaan itu terlalu besar untuk AI Hosted. Coba foto yang lebih kecil atau teks yang lebih pendek.</string>
+    <string name="hosted_error_audio_too_long">Rekaman untuk AI Hosted maksimal 2 menit. Coba yang lebih singkat.</string>
+    <string name="hosted_error_rejected">AI Hosted menolak permintaan ini. Perbarui Fud AI lalu coba lagi.</string>
+    <string name="hosted_error_failed">Permintaan AI Hosted gagal. Coba lagi.</string>
+
+    <!-- Settings → AI Access -->
+    <string name="settings_category_ai_access">Akses AI</string>
+    <string name="hosted_mode_title">Mode AI</string>
+    <string name="hosted_mode_byok">BYOK (kuncimu sendiri)</string>
+    <string name="hosted_mode_hosted">Hosted (Plus/Pro)</string>
+    <string name="hosted_mode_footer">BYOK memakai kunci penyediamu sendiri tanpa batas. Hosted memakai paket Fud AI Plus atau Pro: setiap permintaan AI memakai jatah harianmu dulu, lalu kreditmu.</string>
+    <string name="hosted_plan_label">Paket</string>
+    <string name="hosted_plan_none">Tidak ada</string>
+    <string name="hosted_plan_plus">Plus</string>
+    <string name="hosted_plan_pro">Pro</string>
+    <string name="hosted_free_scans_left_label">Sisa scan gratis</string>
+    <string name="hosted_today_label">Hari Ini (UTC)</string>
+    <string name="hosted_today_value">%1$d / %2$d</string>
+    <string name="hosted_credits_label">Kredit</string>
+    <string name="hosted_usage_footer">Server Fud AI menghitung setiap permintaan AI, dan jatah harian direset pada tengah malam UTC. Balasan Coach yang perlu beberapa pencarian memakai beberapa aksi.</string>
+    <string name="hosted_view_plans">Lihat Paket</string>
+    <string name="hosted_change_plan">Ganti Paket</string>
+    <string name="hosted_buy_credits">Beli Kredit</string>
+    <string name="hosted_restore">Pulihkan Pembelian</string>
+    <string name="hosted_manage_subscription">Kelola Langganan</string>
+    <string name="hosted_restore_success">Pembelian dipulihkan.</string>
+    <string name="hosted_restore_none">Tidak ada langganan Plus atau Pro aktif untuk akun Google ini.</string>
+    <string name="hosted_restore_failed">Tidak bisa memulihkan pembelian. Periksa koneksimu dan coba lagi.</string>
+
+    <!-- Paywall -->
+    <string name="hosted_paywall_title">AI Hosted</string>
+    <string name="hosted_paywall_subtitle">Fud AI yang menjalankan modelnya. Tanpa kunci API, tanpa penyiapan.</string>
+    <string name="hosted_free_scans_left_format">Sisa scan gratis: %1$d</string>
+    <!-- The paywall's title and text once the free scans are used up; "short" is for someone with fewer than 2 meals logged. -->
+    <plurals name="hosted_free_done_title">
+        <item quantity="other">Kamu sudah mencatat %d makanan</item>
+    </plurals>
+    <string name="hosted_free_done_body">3 scan gratismu sudah habis. Lanjutkan dengan Plus, atau pakai kunci AI milikmu sendiri secara gratis.</string>
+    <string name="hosted_free_done_title_short">Scan gratismu sudah habis</string>
+    <string name="hosted_free_done_body_short">Lanjutkan dengan Plus, atau pakai kunci AI milikmu sendiri secara gratis.</string>
+    <string name="hosted_period_monthly">Bulanan</string>
+    <string name="hosted_period_yearly">Tahunan</string>
+    <string name="hosted_save_percent">Hemat %d%%</string>
+    <string name="hosted_plan_actions">%d aksi AI setiap hari</string>
+    <string name="hosted_current_plan">Paket saat ini</string>
+    <string name="hosted_per_month">per bulan</string>
+    <string name="hosted_per_year">per tahun</string>
+    <string name="hosted_included_title">Yang kamu dapatkan</string>
+    <string name="hosted_feature_all_title">Semua fitur AI</string>
+    <string name="hosted_feature_all_body">Pencatatan lewat foto, suara, dan teks, Coach, serta AI latihan.</string>
+    <string name="hosted_feature_daily_title">Jatah harian</string>
+    <string name="hosted_feature_daily_body">Direset pada tengah malam UTC. Paket kredit siap membantu di hari-hari sibuk.</string>
+    <string name="hosted_feature_private_title">Hanya permintaanmu yang dikirim</string>
+    <string name="hosted_feature_private_body">Diari dan riwayatmu tetap di perangkat ini. Batalkan kapan saja di Google Play.</string>
+    <string name="hosted_cta_subscribe">Berlangganan %s</string>
+    <string name="hosted_cta_upgrade">Upgrade ke Pro</string>
+    <string name="hosted_cta_switch">Ganti Paket</string>
+    <string name="hosted_cta_current">Paket Saat Ini</string>
+    <string name="hosted_upgrade_note">Pro langsung aktif. Google Play menagih selisih harga secara prorata untuk sisa periode penagihan ini.</string>
+    <string name="hosted_switch_note">Paket baru dimulai saat perpanjangan berikutnya. Sampai saat itu, paketmu yang sekarang tetap berlaku.</string>
+    <string name="hosted_disclosure">%1$s %2$s · Diperpanjang otomatis sampai kamu membatalkannya di Google Play.</string>
+    <string name="hosted_optional_note">Opsional — Fud AI tetap gratis dengan kunci API milikmu sendiri.</string>
+    <string name="hosted_use_own_key">Pakai kunci AI-ku sendiri saja (gratis)</string>
+    <string name="hosted_terms">Ketentuan</string>
+    <string name="hosted_privacy">Privasi</string>
+    <string name="hosted_close">Tutup</string>
+    <string name="hosted_plans_loading">Memuat paket…</string>
+    <string name="hosted_plans_unavailable_title">Paket sedang tidak tersedia.</string>
+    <string name="hosted_plans_unavailable_body">Periksa koneksimu dan coba lagi.</string>
+    <string name="hosted_try_again">Coba Lagi</string>
+    <string name="hosted_purchase_success_title">Semua sudah siap</string>
+    <string name="hosted_purchase_success_body">AI Hosted aktif. Kamu bisa kembali ke BYOK kapan saja di Pengaturan → Akses AI.</string>
+    <string name="hosted_purchase_pending">Pembelianmu masih tertunda. AI Hosted terbuka begitu Google Play mengonfirmasi pembayarannya.</string>
+    <string name="hosted_purchase_failed">Pembelian tidak bisa diselesaikan. Coba lagi.</string>
+    <string name="hosted_purchase_already_owned">Kamu sudah memiliki ini. Ketuk “Pulihkan Pembelian” untuk membukanya.</string>
+
+    <!-- Credits -->
+    <string name="hosted_credits_title">Beli Kredit</string>
+    <string name="hosted_credits_subtitle">Isi ulang sekali bayar untuk hari yang sibuk. Kredit dipakai setelah jatah harianmu habis, hanya selama paket Plus atau Pro aktif, dan tidak pernah kedaluwarsa.</string>
+    <string name="hosted_credits_amount">%d kredit</string>
+    <string name="hosted_credits_added">Kredit ditambahkan.</string>
+    <string name="hosted_credits_pending">Pembelian selesai. Kreditmu akan segera muncul.</string>
+    <string name="hosted_credits_unavailable">Paket kredit sedang tidak tersedia.</string>
+
+    <!-- Out of quota -->
+    <string name="hosted_out_title">Aksi Hosted Habis</string>
+    <string name="hosted_out_body">Beli kredit, upgrade paketmu, atau beralih ke BYOK dengan kunci API sendiri.</string>
+    <string name="hosted_out_buy">Beli Kredit atau Upgrade</string>
+    <string name="hosted_out_byok">Beralih ke BYOK</string>
+
+    <!-- One-time post-update upsell (existing users) -->
+    <string name="hosted_upsell_title">Opsional: biar kami yang urus kunci AI-nya</string>
+    <string name="hosted_upsell_body">Fud AI gratis dengan kunci API milikmu sendiri (BYOK) — dan akan selalu begitu. Kalau mengurus kunci terasa membingungkan, paket Plus dan Pro menjalankan AI untukmu tanpa kunci yang perlu diurus. Sepenuhnya opsional, tidak ada yang berubah kecuali kamu beralih.</string>
+    <string name="hosted_upsell_cta">Lihat paket Plus &amp; Pro</string>
+
+    <!-- Onboarding: Hosted path -->
+    <string name="onboarding_ai_hosted_subtitle">Fud AI menjalankan AI untukmu, tanpa perlu menyiapkan kunci API. Kamu bisa beralih ke kuncimu sendiri kapan saja di Pengaturan.</string>
+    <string name="onboarding_ai_hosted_active">Paket aktif: %s</string>
+    <string name="onboarding_ai_hosted_inactive">Kamu dapat 3 scan AI gratis untuk mencoba Fud AI. Setelah itu, pilih Plus atau beralih ke kuncimu sendiri di Pengaturan. Tidak ada fitur aplikasi yang dikunci.</string>
+    <string name="onboarding_ai_hosted_notice_analysis_body">Foto makanan, transkrip suara, dan makanan yang diketik diproses lewat layanan hosted Fud AI.</string>
+    <string name="onboarding_ai_hosted_notice_local_body">Catatan makanan, riwayat berat badan, dan riwayat lemak tubuhmu tetap di perangkat ini.</string>
+
+    <!-- Tip jar (Google Play) -->
+    <string name="tip_jar_title">Beri Tip</string>
+    <string name="tip_snack">Camilan</string>
+    <string name="tip_proteinshake">Protein Shake</string>
+    <string name="tip_lunch">Makan Siang</string>
+    <string name="tip_feast">Pesta Makan</string>
+    <string name="tip_supporter">Pendukung</string>
+    <string name="tip_thanks_title">Terima kasih!</string>
+    <string name="tip_thanks_body">Dukunganmu membuat Fud AI tetap gratis untuk semua orang.</string>
+    <string name="tip_unavailable">Tip sedang tidak tersedia.</string>
+</resources>

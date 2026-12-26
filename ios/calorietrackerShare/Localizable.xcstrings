@@ -46,6 +46,12 @@
             "value" : "त्रुटि"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -159,6 +165,12 @@
             "value" : "ठीक है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -270,6 +282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "शेयर की गई इमेज प्रोसेस नहीं की जा सकी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gambar yang dibagikan tidak bisa diproses."
           }
         },
         "it" : {

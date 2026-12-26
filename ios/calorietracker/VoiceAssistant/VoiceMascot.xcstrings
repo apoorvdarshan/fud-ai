@@ -45,6 +45,12 @@
             "value": "क्लासिक गोला"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orb Klasik"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -155,6 +161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "शांत"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenang"
           }
         },
         "it": {
@@ -269,6 +281,12 @@
             "value": "बदलाव अगली बातचीत से लागू होंगे।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perubahan berlaku mulai percakapan berikutnya."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -379,6 +397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "रंग"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warna"
           }
         },
         "it": {
@@ -493,6 +517,12 @@
             "value": "सीधा"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugas"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -603,6 +633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "दोस्ताना"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramah"
           }
         },
         "it": {
@@ -717,6 +753,12 @@
             "value": "मैस्कॉट"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maskot"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -827,6 +869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मूल रंग"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warna asli"
           }
         },
         "it": {
@@ -941,6 +989,12 @@
             "value": "बात करने का अंदाज़"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kepribadian"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1053,6 +1107,12 @@
             "value": "गुलाबी"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pink"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1163,6 +1223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मज़ाकिया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jenaka"
           }
         },
         "it": {

@@ -46,6 +46,12 @@
             "value" : "दोनों लाइनें आपके पिछले वज़न के बाद से, आज समेत, लॉग किया गया खाना गिनती हैं। पानी और नमक से तराज़ू रोज़ बदलता है, इसलिए तारीखें अनुमान हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kedua garis menghitung makanan yang dicatat sejak penimbangan terakhirmu, termasuk hari ini. Air dan garam membuat angka timbangan naik turun dari hari ke hari, jadi tanggalnya hanya perkiraan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -157,6 +163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कल से %@ कम"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turun %@ sejak kemarin"
           }
         },
         "it" : {
@@ -272,6 +284,12 @@
             "value" : "पिछले वज़न से %@ कम"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turun %@ sejak penimbangan terakhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "खाने के लॉग %1$lld/7 · वज़न %2$lld/2"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan makanan %lld/7 · Penimbangan %lld/2"
           }
         },
         "it" : {
@@ -498,6 +522,12 @@
             "value" : "%1$@ से"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paling cepat %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -609,6 +639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लक्ष्य"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target"
           }
         },
         "it" : {
@@ -724,6 +760,12 @@
             "value" : "लक्ष्य पूरा"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target tercapai"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -835,6 +877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आप लक्ष्य से दूर जा रहे हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menjauh dari targetmu"
           }
         },
         "it" : {
@@ -950,6 +998,12 @@
             "value" : "स्थिर"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stabil"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1061,6 +1115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पिछले 3 हफ़्ते (%@ kcal)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 minggu terakhir (%@ kkal)"
           }
         },
         "it" : {
@@ -1176,6 +1236,12 @@
             "value" : "पिछले हफ़्ते: %1$@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu lalu: %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1287,6 +1353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हाल में आपने औसतन रोज़ %1$@ kcal खाईं, जो आपके %2$@ kcal लक्ष्य से ज़्यादा है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belakangan ini rata-ratamu %@ kkal sehari, di atas target %@ kkal."
           }
         },
         "it" : {
@@ -1402,6 +1474,12 @@
             "value" : "हाल में आपने औसतन रोज़ %1$@ kcal खाईं, जो आपके %2$@ kcal लक्ष्य से कम है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belakangan ini rata-ratamu %@ kkal sehari, di bawah target %@ kkal."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1513,6 +1591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "यहीं स्थिर होगा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akan stabil di sini"
           }
         },
         "it" : {
@@ -1628,6 +1712,12 @@
             "value" : "लगभग %1$@ पर स्थिर होगा"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stabil di sekitar %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1739,6 +1829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अपना अगला वज़न कब पहुँचेगा यह देखने के लिए 7 दिन खाना लॉग करें और 2 दिन वज़न करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catat makanan selama 7 hari dan timbang badan pada 2 hari untuk melihat kapan kamu mencapai berat badan berikutnya."
           }
         },
         "it" : {
@@ -1854,6 +1950,12 @@
             "value" : "अगला"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berikutnya"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1965,6 +2067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अगला वज़न %1$@, लगभग %2$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berat badan berikutnya %@ sekitar %@"
           }
         },
         "it" : {
@@ -2080,6 +2188,12 @@
             "value" : "इस अवधि में कोई वज़न दर्ज नहीं"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada penimbangan dalam periode ini"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2191,6 +2305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इस सेवन पर 2 साल में नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak tercapai dalam 2 tahun dengan asupan ini"
           }
         },
         "it" : {
@@ -2306,6 +2426,12 @@
             "value" : "हाल की रफ़्तार ≈ %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laju terkini ≈ %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2417,6 +2543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हाल की रफ़्तार: %1$@ ≈ %2$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laju terkini: %@ ≈ %@"
           }
         },
         "it" : {
@@ -2532,6 +2664,12 @@
             "value" : "हाल की रफ़्तार: %@ के आसपास रुक जाएगा"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laju terkini: stabil di sekitar %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2643,6 +2781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हाल की रफ़्तार: नहीं पहुँचेंगे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laju terkini: tidak tercapai"
           }
         },
         "it" : {
@@ -2758,6 +2902,12 @@
             "value" : "यह आपके खाने से जितना होना चाहिए उससे ज़्यादा है। इसमें ज़्यादातर शायद पानी है, फ़ैट नहीं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perubahannya lebih besar daripada yang bisa dijelaskan oleh makananmu. Kemungkinan sebagian besar air, bukan lemak."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2869,6 +3019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आज की अतिरिक्त %1$@ kcal से %2$@ %3$@ से खिसककर %4$@ हो गया है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelebihan %@ kkal hari ini menggeser %@ dari %@ ke %@."
           }
         },
         "it" : {
@@ -2984,6 +3140,12 @@
             "value" : "ट्रेंड"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tren"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3095,6 +3257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कल से %@ ज़्यादा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naik %@ sejak kemarin"
           }
         },
         "it" : {
@@ -3210,6 +3378,12 @@
             "value" : "पिछले वज़न से %@ ज़्यादा"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naik %@ sejak penimbangan terakhir"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3321,6 +3495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वज़न"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penimbangan"
           }
         },
         "it" : {
@@ -3436,6 +3616,12 @@
             "value" : "वज़न पूर्वानुमान"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan Berat Badan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3547,6 +3733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपने जितना बर्न करते हैं उससे कम खाया, इसलिए यह शायद पानी है, फ़ैट नहीं। नमक, कार्ब्स और कड़ी ट्रेनिंग से शरीर में कुछ दिन पानी रुक सकता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu makan lebih sedikit daripada yang kamu bakar, jadi ini kemungkinan air, bukan lemak. Garam, karbohidrat, dan latihan berat bisa menahan air selama beberapa hari."
           }
         },
         "it" : {
@@ -3662,6 +3854,12 @@
             "value" : "आपने जितना बर्न करते हैं उससे ज़्यादा खाया, इसलिए यह शायद पानी है, फ़ैट नहीं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu makan lebih banyak daripada yang kamu bakar, jadi ini kemungkinan air, bukan lemak."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3773,6 +3971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपका कैलोरी लक्ष्य (%@ kcal)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target kalorimu (%@ kkal)"
           }
         },
         "it" : {

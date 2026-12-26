@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress health insights: health age and diet quality score (#817, #820). Rules in shared/health-insights/README.md. -->
+    <string name="health_insights_age_title">Usia kesehatan</string>
+    <string name="health_insights_your_age">Usiamu: %1$d</string>
+    <string name="health_insights_younger">Lebih muda dari usiamu</string>
+    <string name="health_insights_older">Lebih tua dari usiamu</string>
+    <string name="health_insights_matches">Sesuai dengan usiamu</string>
+    <string name="health_insights_factor_weight">Berat Badan</string>
+    <string name="health_insights_factor_activity">Aktivitas</string>
+    <string name="health_insights_factor_diet">Kualitas pola makan</string>
+    <string name="health_insights_factor_water">Air</string>
+    <string name="health_insights_reason_bmi">BMI %1$s</string>
+    <string name="health_insights_reason_body_fat">Lemak tubuh %1$d%%</string>
+    <string name="health_insights_reason_workouts">%1$s mnt latihan per minggu</string>
+    <string name="health_insights_reason_steps">%1$s langkah per hari</string>
+    <string name="health_insights_reason_activity_level">Dari tingkat aktivitasmu</string>
+    <string name="health_insights_reason_diet_score">Kualitas pola makan %1$d</string>
+    <string name="health_insights_reason_diet_not_enough">Hari yang tercatat belum cukup</string>
+    <string name="health_insights_reason_water_percent">%1$d%% dari target airmu</string>
+    <string name="health_insights_reason_water_off">Pelacakan air nonaktif</string>
+    <string name="health_insights_reason_water_not_enough">Catatan air belum cukup</string>
+    <string name="health_insights_since_start">Sejak kamu mulai: %1$s</string>
+    <string name="health_insights_since_start_caption">dari perubahan berat badanmu</string>
+    <string name="health_insights_age_footer">Perkiraan dari catatanmu, berdasarkan studi populasi. Ini bukan penilaian medis.</string>
+    <string name="health_insights_how_calculated">Cara menghitungnya</string>
+    <string name="health_insights_age_sheet_intro">Usia kesehatanmu berawal dari usiamu, lalu ditambah atau dikurangi beberapa tahun berdasarkan empat hal yang kamu catat: berat badan, aktivitas, kualitas pola makan, dan air. Data yang dipakai adalah 28 hari terakhir. Secara keseluruhan, keempatnya bisa menurunkannya paling banyak 8 tahun atau menaikkannya paling banyak 12 tahun, dan hasilnya tidak pernah di bawah 18.</string>
+    <string name="health_insights_age_sheet_weight">Berat badan: dari BMI, yaitu berat badanmu dibagi kuadrat tinggi badanmu. BMI 20 sampai 25 tidak menambah apa pun, dan makin jauh di bawah atau di atas rentang itu, makin banyak tahun yang ditambahkan. Jika BMI-mu 25 atau lebih dan kamu sudah mencatat lemak tubuh, lemak tubuhmu yang dipakai bila tambahan tahunnya lebih sedikit, supaya tubuh berotot tidak dihitung sebagai kelebihan berat badan.</string>
+    <string name="health_insights_age_sheet_activity">Aktivitas: dari latihan yang kamu catat di Fud AI atau impor dari Health Connect, atau dari langkah harianmu jika akses langkah Health Connect sudah aktif, mana pun yang nilainya lebih besar. Jika keduanya tidak ada, tingkat aktivitas di profilmu yang dipakai. Aktivitas yang tercatat tidak pernah memperburuk hasil lebih dari 1 tahun dibanding hasil dari tingkat aktivitasmu, karena jarang ada orang yang mencatat setiap gerakannya.</string>
+    <string name="health_insights_age_sheet_diet">Kualitas pola makan: skor kualitas pola makanmu selama 28 hari terakhir, setelah setidaknya 5 hari memiliki skor. Skor 100 mengurangi 3 tahun, 50 tidak mengubah apa pun, dan 0 menambah 3 tahun.</string>
+    <string name="health_insights_age_sheet_water">Air: rata-rata asupanmu pada hari-hari kamu mencatat air, dibandingkan dengan target air harianmu, setelah ada 7 hari dengan catatan air. Pengaruhnya paling banyak setengah tahun, naik atau turun, karena bukti ilmiahnya masih lemah.</string>
+    <string name="health_insights_age_sheet_limits">Besarnya pengaruh ini adalah angka yang dibulatkan dari studi populasi besar tentang berat badan, aktivitas, langkah harian, dan pola makan. Studi itu menggambarkan kelompok orang, bukan kamu. Ini adalah perkiraan dari apa yang kamu catat, bukan penilaian medis.</string>
+    <string name="health_insights_diet_title">Kualitas pola makan</string>
+    <string name="health_insights_out_of_100">dari 100</string>
+    <string name="health_insights_grade_excellent">Sangat baik</string>
+    <string name="health_insights_grade_good">Baik</string>
+    <string name="health_insights_grade_fair">Cukup</string>
+    <string name="health_insights_grade_needs_work">Perlu ditingkatkan</string>
+    <plurals name="health_insights_scored_days">
+        <item quantity="other">%1$d hari dengan skor</item>
+    </plurals>
+    <string name="health_insights_component_fiber">Serat</string>
+    <string name="health_insights_component_fat_quality">Kualitas lemak</string>
+    <string name="health_insights_component_micronutrients">Vitamin dan mineral</string>
+    <string name="health_insights_component_protein">Protein</string>
+    <string name="health_insights_component_omega3">Omega-3</string>
+    <string name="health_insights_component_added_sugar">Gula tambahan</string>
+    <string name="health_insights_component_saturated_fat">Lemak jenuh</string>
+    <string name="health_insights_component_sodium">Natrium</string>
+    <string name="health_insights_component_a11y">%1$s: %2$d dari 100</string>
+    <string name="health_insights_furthest">Paling jauh dari pedoman: %1$s</string>
+    <string name="health_insights_diet_not_enough">Catat minimal 3 hari dengan detail nutrisi untuk melihat skor.</string>
+    <string name="health_insights_diet_footer">Skor dihitung dari zat gizi dalam makanan yang kamu catat, dibandingkan dengan pedoman gizi umum. Hari dengan kurang dari 500 kkal atau tanpa detail zat gizi tidak disertakan.</string>
+    <string name="health_insights_diet_sheet_intro">Skor ini membandingkan nutrisi dalam makanan yang kamu catat dengan pedoman gizi umum. Yang dipakai adalah jumlah per 1.000 kkal dan porsi energi, jadi hari yang hanya tercatat sebagian tidak dinilai rendah karena makanan yang belum dicatat.</string>
+    <string name="health_insights_diet_sheet_parts">Ada delapan bagian: serat (15 poin), kualitas lemak, yaitu perbandingan lemak tak jenuh dan lemak jenuh (15), vitamin dan mineral dibandingkan dengan Nilai Hariannya (20), protein (10), omega-3 (5), gula tambahan (15), lemak jenuh (10), dan natrium (10). Suatu bagian hanya dinilai jika sebagian besar energi hari itu berasal dari makanan yang mencantumkan nutrisi tersebut.</string>
+    <string name="health_insights_diet_sheet_days">Suatu hari mendapat skor jika ada setidaknya 500 kkal yang tercatat dan setidaknya separuh poinnya bisa dinilai. Skor untuk satu minggu atau satu bulan adalah rata-rata dari hari-hari yang memiliki skor, dan butuh setidaknya 3 hari. Setiap batang adalah rata-rata untuk bagian itu, dan bagian yang paling jauh dari anjuran adalah yang kehilangan poin paling banyak.</string>
+    <string name="health_insights_diet_sheet_labels">80 ke atas berarti Sangat baik, 60 sampai 79 Baik, 40 sampai 59 Cukup, dan di bawah 40 Perlu ditingkatkan.</string>
+    <string name="health_insights_diet_sheet_limits">Standarnya berasal dari standar penilaian Healthy Eating Index, Dietary Guidelines for Americans, dan Nilai Harian FDA. Ini bukan Healthy Eating Index itu sendiri: indeks tersebut menghitung porsi kelompok makanan, yang tidak dicatat dalam diari makanan.</string>
+    <string name="health_insights_settings_age">Usia kesehatan</string>
+    <string name="health_insights_settings_age_desc">Menampilkan perkiraan usia kesehatan di Progres.</string>
+    <string name="health_insights_settings_diet">Skor kualitas pola makan</string>
+    <string name="health_insights_settings_diet_desc">Menampilkan skor kualitas pola makan di Progres.</string>
+    <string name="health_insights_age_needs_profile">Usia kesehatan memerlukan usia (18 tahun ke atas), tinggi badan, dan berat badan di profilmu.</string>
+</resources>

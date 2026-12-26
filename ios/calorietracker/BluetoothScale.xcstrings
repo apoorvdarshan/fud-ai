@@ -45,6 +45,12 @@
             "value": "ब्लूटूथ स्केल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timbangan Bluetooth"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -155,6 +161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ब्लूटूथ बंद है। अपना स्केल पढ़ने के लिए इसे चालू करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth mati. Nyalakan untuk membaca timbanganmu."
           }
         },
         "it": {
@@ -269,6 +281,12 @@
             "value": "इस डिवाइस पर ब्लूटूथ स्केल का उपयोग नहीं किया जा सकता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timbangan Bluetooth tidak bisa dipakai di perangkat ini."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -379,6 +397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बॉडी फैट का अनुमान स्केल के माप से लगाया जाता है, जब स्केल उसे भेजता है, और यह स्केल के अपने ऐप से अलग हो सकता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lemak tubuh diperkirakan dari hasil ukur timbangan, kalau timbangan mengirimkannya, dan bisa berbeda dari aplikasi timbangan itu sendiri."
           }
         },
         "it": {
@@ -493,6 +517,12 @@
             "value": "कॉपी हो गया"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disalin"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -605,6 +635,12 @@
             "value": "खोज का विवरण कॉपी करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin Detail Pencarian"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -715,6 +751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "बॉडी फैट नहीं मापा जा सका। स्केल पर नंगे और सूखे पैरों से खड़े हों।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lemak tubuh tidak bisa diukur. Naik ke timbangan dengan kaki telanjang dan kering."
           }
         },
         "it": {
@@ -830,6 +872,12 @@
             "value": "हो गया। आप उतर सकते हैं।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selesai. Kamu boleh turun."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -940,6 +988,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "मेरा स्केल खोजें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cari Timbangan Saya"
           }
         },
         "it": {
@@ -1054,6 +1108,12 @@
             "value": "यह स्केल भूल जाएँ"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lupakan Timbangan Ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1164,6 +1224,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्केल से"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dari Timbangan"
           }
         },
         "it": {
@@ -1278,6 +1344,12 @@
             "value": "आपका स्केल पढ़ने के लिए Fud AI को ब्लूटूथ की अनुमति चाहिए।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fud AI memerlukan akses Bluetooth untuk membaca timbanganmu."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1388,6 +1460,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अनदेखा करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abaikan"
           }
         },
         "it": {
@@ -1502,6 +1580,12 @@
             "value": "मेरे स्केल से वज़न दर्ज करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catat Berat Badan dari Timbangan Saya"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1612,6 +1696,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपके स्केल से %1$@ और %2$@ बॉडी फैट दर्ज किया गया"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dan lemak tubuh %2$@ dari timbanganmu tercatat"
           }
         },
         "it": {
@@ -1728,6 +1818,12 @@
             "value": "आपके स्केल से %@ दर्ज किया गया"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dari timbanganmu sudah dicatat"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -1838,6 +1934,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्केल खोजे जा रहे हैं…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mencari timbangan…"
           }
         },
         "it": {
@@ -1952,6 +2054,12 @@
             "value": "मेरा स्केल"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timbangan Saya"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2062,6 +2170,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "वह स्केल चुनें जो आपके स्केल के डिस्प्ले जितना ही वज़न दिखा रहा हो।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih yang menampilkan berat yang sama dengan layar timbanganmu."
           }
         },
         "it": {
@@ -2177,6 +2291,12 @@
             "value": "तैयार। अपने स्केल पर खड़े हों।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siap. Naik ke timbanganmu."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2287,6 +2407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपका स्केल सूची में नहीं है?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timbangan Tidak Ada di Daftar?"
           }
         },
         "it": {
@@ -2401,6 +2527,12 @@
             "value": "जो स्केल केवल Wi-Fi पर चलते हैं या अपनी रीडिंग एन्क्रिप्ट करते हैं, उन्हें पढ़ा नहीं जा सकता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timbangan yang hanya bekerja lewat Wi-Fi, atau yang mengenkripsi hasil ukurnya, tidak bisa dibaca."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2511,6 +2643,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "अपने स्केल पर खड़े होकर खोजें, फिर विवरण कॉपी करके हमें भेजें ताकि हम उसे जोड़ सकें। विवरण में आपके आस-पास के ब्लूटूथ डिवाइस के नाम शामिल होते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lakukan pencarian sambil berdiri di atas timbangan, lalu salin detailnya dan kirimkan ke kami supaya bisa kami tambahkan. Detail itu mencakup nama perangkat Bluetooth di dekatmu."
           }
         },
         "it": {
@@ -2626,6 +2764,12 @@
             "value": "सेट अप करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siapkan"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2736,6 +2880,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "स्टैंडर्ड ब्लूटूथ स्केल"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timbangan Bluetooth standar"
           }
         },
         "it": {
@@ -2850,6 +3000,12 @@
             "value": "स्केल को चालू करने के लिए उस पर खड़े हों।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naik ke timbanganmu untuk menyalakannya."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -2960,6 +3116,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fud AI खुला रखकर अपने स्केल पर खड़े हों और आपका वज़न अपने आप दर्ज हो जाएगा, साथ में बॉडी फैट भी, अगर आपका स्केल उसे मापता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naik ke timbangan saat Fud AI terbuka dan berat badanmu akan tercatat otomatis, termasuk lemak tubuh kalau timbanganmu mengukurnya."
           }
         },
         "it": {
@@ -3074,6 +3236,12 @@
             "value": "खोज रोकें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hentikan Pencarian"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3184,6 +3352,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "समर्थित स्केल"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timbangan yang Didukung"
           }
         },
         "it": {
@@ -3298,6 +3472,12 @@
             "value": "इस स्केल का उपयोग करने के लिए टैप करें"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketuk untuk memakai timbangan ini"
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3408,6 +3588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "इसे चालू करने के लिए %@ में जाएँ और अपना स्केल चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk mengaktifkannya, buka %@ dan pilih timbanganmu."
           }
         },
         "it": {
@@ -3522,6 +3708,12 @@
             "value": "Fud AI खुला होने पर काम करता है। Fud AI आपके स्केल को केवल सुनता है और उसकी सेटिंग्स कभी नहीं बदलता।"
           }
         },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berfungsi saat Fud AI terbuka. Fud AI hanya membaca data dari timbanganmu dan tidak pernah mengubah pengaturannya."
+          }
+        },
         "it": {
           "stringUnit": {
             "state": "translated",
@@ -3633,6 +3825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपके स्केल ने %@ दिखाया। दर्ज करें?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timbanganmu menunjukkan %@. Catat?"
           }
         },
         "it": {

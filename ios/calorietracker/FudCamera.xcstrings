@@ -46,6 +46,12 @@
             "value" : "AR"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AR"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -157,6 +163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AR पोर्शन मोड"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode porsi AR"
           }
         },
         "it" : {
@@ -272,6 +284,12 @@
             "value" : "ऑटो"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otomatis"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बारकोड अपने-आप पहचानें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deteksi barcode otomatis"
           }
         },
         "it" : {
@@ -498,6 +522,12 @@
             "value" : "बारकोड"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barcode"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -609,6 +639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़्लैश"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flash"
           }
         },
         "it" : {
@@ -724,6 +760,12 @@
             "value" : "समझ गया"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengerti"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -835,6 +877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कैमरे में नया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baru di kamera"
           }
         },
         "it" : {
@@ -950,6 +998,12 @@
             "value" : "बंद"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonaktif"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1061,6 +1115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "चालू"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktif"
           }
         },
         "it" : {
@@ -1176,6 +1236,12 @@
             "value" : "फ़ोटो"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1287,6 +1353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "कैमरे को बारकोड की ओर करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arahkan kamera ke barcode"
           }
         },
         "it" : {
@@ -1402,6 +1474,12 @@
             "value" : "किसी प्रोडक्ट को स्कैन करने के लिए बारकोड पर जाएँ।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beralih ke Barcode untuk memindai produk."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1515,6 +1593,12 @@
             "value" : "AR को यहीं चालू या बंद करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktifkan atau nonaktifkan AR langsung di sini."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1626,6 +1710,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "मोड बदले बिना स्कैन करने के लिए सेटिंग्स में “बारकोड अपने-आप पहचानें” चालू करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktifkan Deteksi barcode otomatis di Pengaturan untuk memindai tanpa beralih mode."
           }
         },
         "it" : {

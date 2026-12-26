@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opt-in weight study: web/WEIGHT_STUDY_API.md. -->
+<resources>
+    <string name="weight_study_title">Bantu buat rumus berat badan yang lebih baik</string>
+    <string name="weight_study_intro">Berat badanmu bisa melonjak dari satu hari ke hari berikutnya, sering kali karena air. Bagikan angka harianmu dan bantu kami mencoba membuat rumus untuk berat badanmu yang sebenarnya.</string>
+    <string name="weight_study_share_title">Yang kamu bagikan</string>
+    <string name="weight_study_share_text">Berat badan harian, total makanan, air, dan latihan, ditambah rentang usia, jenis kelamin, tinggi badan, dan tingkat aktivitasmu.</string>
+    <string name="weight_study_never_title">Tidak pernah dibagikan</string>
+    <string name="weight_study_never_text">Nama, email, foto, nama makanan, catatan, atau lokasimu, maupun berat badan yang dibaca dari Health Connect.</string>
+    <string name="weight_study_stop_title">Berhenti kapan saja</string>
+    <string name="weight_study_stop_text">Matikan di Pengaturan. Data yang sudah kamu bagikan tetap ada di studi, kecuali kamu menghapusnya. Data ini tidak pernah dijual atau dipakai untuk iklan.</string>
+    <string name="weight_study_past">Catatan lama dan mendatang</string>
+    <string name="weight_study_today">Hanya mulai hari ini</string>
+    <string name="weight_study_agree">Dengan berbagi, kamu menyatakan bahwa kamu berusia 18 tahun atau lebih dan setuju untuk ikut serta.</string>
+    <string name="weight_study_button">Bagikan Angkaku</string>
+    <string name="weight_study_people">Orang yang berbagi saat ini: %1$s</string>
+    <string name="weight_study_section">Studi Berat Badan</string>
+    <string name="weight_study_toggle">Bagikan Angka Harianku</string>
+    <string name="weight_study_footer">Dikirim kira-kira seminggu sekali, tanpa namamu. Kalau dimatikan, data yang sudah kamu bagikan tetap ada di studi.</string>
+    <string name="weight_study_delete">Hapus yang Sudah Kubagikan</string>
+    <string name="weight_study_delete_message">Ini menghapus semua yang sudah kamu bagikan dari studi dan menghentikan berbagi. Rumus yang sudah dipublikasikan tidak berubah.</string>
+    <string name="weight_study_failed">Tidak bisa terhubung. Coba lagi.</string>
+</resources>

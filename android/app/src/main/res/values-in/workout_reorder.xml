@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workout_reorder">Ubah urutan</string>
+    <string name="workout_move_up">Pindahkan ke atas</string>
+    <string name="workout_move_down">Pindahkan ke bawah</string>
+    <string name="workout_move_up_named">Pindahkan %1$s ke atas</string>
+    <string name="workout_move_down_named">Pindahkan %1$s ke bawah</string>
+</resources>

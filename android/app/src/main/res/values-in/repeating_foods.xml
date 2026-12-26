@@ -1,0 +1,32 @@
+<resources>
+    <!-- Foods that log themselves on a schedule (#805). Shares its words with the iOS app's RepeatingFoods.xcstrings. -->
+    <!-- Title of the list of repeating foods, opened from Saved Meals. -->
+    <string name="repeating_title">Berulang</string>
+    <!-- In a logged food's actions: opens the schedule editor. -->
+    <string name="repeating_action_repeat">Ulangi…</string>
+    <string name="repeating_editor_title">Ulangi Makanan</string>
+    <string name="repeating_days">Hari</string>
+    <string name="repeating_every_day">Setiap hari</string>
+    <string name="repeating_chosen_days">Hari Pilihan</string>
+    <string name="repeating_pick_days">Pilih minimal satu hari.</string>
+    <!-- Joins short weekday names: Mon, Wed, Fri. -->
+    <string name="repeating_day_separator">", "</string>
+    <!-- A schedule. %1$s is Every day or weekdays such as Mon, Wed, Fri; %2$s is a time such as 8:00 AM. -->
+    <string name="repeating_schedule_format">%1$s pukul %2$s</string>
+    <!-- %1$s is a short date such as Tue, Dec 16. -->
+    <string name="repeating_skips_format">Melewati %1$s</string>
+    <string name="repeating_skip_next">Lewati Berikutnya</string>
+    <string name="repeating_undo">Urungkan</string>
+    <string name="repeating_edit">Edit Jadwal</string>
+    <string name="repeating_stop">Berhenti Mengulang</string>
+    <string name="repeating_paused">Dijeda</string>
+    <!-- Accessibility label of the switch that pauses a repeating food. %1$s is the food\'s name. -->
+    <string name="repeating_switch_label">Ulangi %1$s</string>
+    <!-- Accessibility label of a repeating food\'s menu. %1$s is the food\'s name. -->
+    <string name="repeating_more_actions">Tindakan lainnya untuk %1$s</string>
+    <string name="repeating_empty">Makanan yang kamu konsumsi setiap hari, seperti vitamin atau kopi pagi, bisa tercatat sendiri. Buka makanan yang sudah tercatat, lalu pilih Ulangi.</string>
+    <!-- Small caption on an entry a repeating food logged. -->
+    <string name="repeating_caption">Berulang</string>
+    <!-- Shown after a repeating food is saved. -->
+    <string name="repeating_saved">Makanan ini akan tercatat otomatis sesuai jadwal.</string>
+</resources>

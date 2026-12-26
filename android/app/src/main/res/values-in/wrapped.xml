@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fud AI Wrapped 2026 (shared/wrapped/README.md): the year-in-review stories and the pop-ups after them. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="wrapped_banner_title">Wrapped 2026-mu</string>
+    <string name="wrapped_banner_body">Tahunmu bersama Fud AI, cerita demi cerita</string>
+    <string name="wrapped_previous">Sebelumnya</string>
+    <string name="wrapped_next">Berikutnya</string>
+    <string name="wrapped_save">Simpan</string>
+    <string name="wrapped_share">Bagikan</string>
+    <string name="wrapped_close">Tutup</string>
+    <string name="wrapped_saved">Disimpan ke galerimu</string>
+    <string name="wrapped_save_failed">Tidak bisa menyimpan gambar</string>
+    <string name="wrapped_share_failed">Tidak bisa membagikan gambar</string>
+    <string name="wrapped_progress">Kartu %1$d dari %2$d</string>
+    <string name="wrapped_intro_kicker">Fud AI Wrapped</string>
+    <string name="wrapped_intro_title">2026-mu di Fud AI</string>
+    <string name="wrapped_intro_body">Yuk, lihat lagi perjalananmu tahun ini</string>
+    <string name="wrapped_intro_hint">Ketuk untuk mulai →</string>
+    <string name="wrapped_logs_kicker">Tahunmu dalam catatan</string>
+    <string name="wrapped_days_percent">Itu %1$s dari semua hari yang sudah lewat tahun ini.</string>
+    <string name="wrapped_streak_title">Runtunan terpanjang</string>
+    <string name="wrapped_date_range">%1$s – %2$s</string>
+    <string name="wrapped_food_kicker">Yang kamu makan</string>
+    <string name="wrapped_energy_pizza_note">1 pizza ≈ %1$s</string>
+    <string name="wrapped_protein_total">%1$s g protein</string>
+    <string name="wrapped_protein_average">Rata-rata %1$s g sehari</string>
+    <string name="wrapped_grams">%1$s g</string>
+    <string name="wrapped_top_kicker">Makanan teratasmu</string>
+    <string name="wrapped_top_title">Paling sering diulang</string>
+    <string name="wrapped_top_count">×%1$s</string>
+    <string name="wrapped_rhythm_kicker">Ritmemu</string>
+    <string name="wrapped_rhythm_start">Harimu biasanya dimulai pukul %1$s</string>
+    <string name="wrapped_rhythm_favorite">Waktu makan favorit</string>
+    <string name="wrapped_badge_early_bird">Mulai pagi</string>
+    <string name="wrapped_badge_on_time">Tepat waktu</string>
+    <string name="wrapped_badge_late_starter">Mulai siang</string>
+    <string name="wrapped_busiest_month">Bulan tersibuk</string>
+    <string name="wrapped_beyond_kicker">Lebih dari makanan</string>
+    <string name="wrapped_beyond_title">Kamu mencatat lebih dari itu</string>
+    <string name="wrapped_water_title">Air</string>
+    <string name="wrapped_liters">%1$s L</string>
+    <string name="wrapped_fluid_ounces">%1$s fl oz</string>
+    <string name="wrapped_weight_title">Berat Badan</string>
+    <string name="wrapped_weight_towards">Kamu %1$s lebih dekat ke targetmu</string>
+    <string name="wrapped_kg">%1$s kg</string>
+    <string name="wrapped_lbs">%1$s lbs</string>
+    <string name="wrapped_workouts_title">Latihan</string>
+    <string name="wrapped_personality_kicker">Kepribadian makanmu</string>
+    <string name="wrapped_personality_streak_master">Si Jago Runtunan</string>
+    <string name="wrapped_personality_streak_master_body">30 hari atau lebih berturut-turut. Konsisten adalah kekuatan supermu.</string>
+    <string name="wrapped_personality_protein_pro">Si Jago Protein</string>
+    <string name="wrapped_personality_protein_pro_body">Rata-rata harianmu memenuhi target protein. Mantap.</string>
+    <string name="wrapped_personality_hydration_hero">Si Pahlawan Hidrasi</string>
+    <string name="wrapped_personality_hydration_hero_body">Kamu mencapai target air setidaknya di separuh hari kamu mencatat air. Pertahankan!</string>
+    <string name="wrapped_personality_early_bird">Si Paling Pagi</string>
+    <string name="wrapped_personality_early_bird_body">Harimu dimulai pagi-pagi, begitu juga catatanmu.</string>
+    <string name="wrapped_personality_explorer">Si Penjelajah</string>
+    <string name="wrapped_personality_explorer_body">Lebih dari 100 makanan berbeda. Piringmu keliling dunia.</string>
+    <string name="wrapped_personality_curious_foodie">Si Foodie Penasaran</string>
+    <string name="wrapped_personality_curious_foodie_body">Setiap catatan mengajarkanmu hal baru tentang apa yang kamu makan.</string>
+    <string name="wrapped_poster_kicker">Rangkuman 2026-mu</string>
+    <string name="wrapped_summary_days">Hari tercatat</string>
+    <string name="wrapped_summary_meals">Makanan</string>
+    <string name="wrapped_summary_energy">Energi</string>
+    <string name="wrapped_summary_protein">Protein</string>
+    <string name="wrapped_summary_top_foods">Makanan teratas</string>
+    <string name="wrapped_poster_percent">%1$s dari setahun</string>
+    <string name="wrapped_poster_per_day">%1$s sehari</string>
+    <string name="wrapped_poster_day_starts">Hari dimulai</string>
+    <string name="wrapped_poster_towards_goal">menuju targetmu</string>
+    <string name="wrapped_not_now">Nanti saja</string>
+    <string name="wrapped_follow_title">Ikuti Fud AI</string>
+    <string name="wrapped_follow_body">Fitur baru, tips, dan bocoran, langsung dari pengembangnya.</string>
+    <string name="wrapped_follow_discord">Gabung ke komunitas</string>
+    <string name="wrapped_support_title">Dukung Fud AI</string>
+    <string name="wrapped_support_body">Fud AI dibuat oleh satu pengembang independen. Tip darimu membantunya terus berkembang di 2027.</string>
+    <string name="wrapped_plans_title">Plus dan Pro</string>
+    <string name="wrapped_plans_body">Biar Fud AI yang menjalankan AI untukmu. Tanpa kunci API, tanpa pengaturan.</string>
+    <string name="wrapped_rate_title">Suka dengan Fud AI?</string>
+    <string name="wrapped_rate_body">Rating di Google Play membantu lebih banyak orang menemukan Fud AI.</string>
+    <string name="wrapped_rate_cta">Beri Rating Fud AI</string>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="other">hari tercatat</item>
+    </plurals>
+    <plurals name="wrapped_meals_logged">
+        <item quantity="other">%1$s makanan tercatat</item>
+    </plurals>
+    <plurals name="wrapped_streak_days">
+        <item quantity="other">%1$s hari berturut-turut</item>
+    </plurals>
+    <plurals name="wrapped_energy_pizzas">
+        <item quantity="other">Setara sekitar %1$s pizza</item>
+    </plurals>
+    <plurals name="wrapped_entries">
+        <item quantity="other">%1$s item makanan tercatat</item>
+    </plurals>
+    <plurals name="wrapped_water_goal_days">
+        <item quantity="other">Target harian tercapai dalam %1$s hari</item>
+    </plurals>
+    <plurals name="wrapped_weigh_ins">
+        <item quantity="other">%1$s penimbangan tercatat</item>
+    </plurals>
+    <plurals name="wrapped_workouts_count">
+        <item quantity="other">%1$s sesi</item>
+    </plurals>
+    <plurals name="wrapped_workouts_minutes">
+        <item quantity="other">%1$s menit</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_days" tools:ignore="ImpliedQuantity">
+        <item quantity="other">hari berturut-turut</item>
+    </plurals>
+    <plurals name="wrapped_poster_pizzas">
+        <item quantity="other">≈ %1$s pizza</item>
+    </plurals>
+    <plurals name="wrapped_poster_goal_days">
+        <item quantity="other">target tercapai %1$s hari</item>
+    </plurals>
+    <!-- A label under the number, which is shown on its own. -->
+    <plurals name="wrapped_poster_weigh_ins" tools:ignore="ImpliedQuantity">
+        <item quantity="other">penimbangan</item>
+    </plurals>
+
+    <!-- "Your Wrapped is ready" notification -->
+    <string name="wrapped_notification_title">Wrapped 2026-mu sudah siap 🎉</string>
+    <string name="wrapped_notification_body">Lihat tahunmu di Fud AI: makanan teratas, runtunan, dan kepribadian makanmu.</string>
+
+    <!-- Hiding Wrapped -->
+    <string name="wrapped_hide_action">Sembunyikan Wrapped</string>
+    <string name="wrapped_hide_title">Sembunyikan Wrapped 2026-mu?</string>
+    <string name="wrapped_hide_body">Banner, tampilan otomatis, dan notifikasinya berhenti. Kamu bisa mengaktifkannya lagi di Pengaturan.</string>
+    <string name="wrapped_hide_confirm">Sembunyikan</string>
+    <string name="wrapped_hide_cancel">Batal</string>
+    <string name="wrapped_setting_subtitle">Kilas balik tahunmu, sampai 31 Januari</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > AI Models: the backups of Photos & Images and Text & Chat -->
+    <string name="model_same_as_photos">Sama dengan Foto &amp; Gambar</string>
+    <string name="model_backup_number">Cadangan %1$d</string>
+    <string name="model_add_backup">Tambah Cadangan</string>
+    <string name="model_remove_backup">Hapus Cadangan</string>
+    <string name="model_choose">Pilih</string>
+    <string name="model_order_note">Dicoba dari atas ke bawah saat model sebelumnya gagal atau mencapai batasnya.</string>
+    <string name="model_repeated">Sudah dipakai di atas, jadi dilewati</string>
+
+    <!-- Settings > AI Models > Free Options -->
+    <string name="free_options_title">Opsi Gratis</string>
+    <string name="free_options_gemini">Batas harian gratisnya jauh lebih tinggi daripada Gemini Flash. Paling cocok untuk mulai.</string>
+    <string name="free_options_groq">Limitnya terpisah dari limit Gemini, jadi cocok sebagai cadangan. Hingga 3 foto per scan.</string>
+    <string name="free_options_openrouter">Batas harian gratisnya kecil. Bagus sebagai cadangan terakhir.</string>
+    <string name="free_options_use">Pakai Model Ini</string>
+    <string name="free_options_use_primary">Pakai sebagai Utama</string>
+    <string name="free_options_use_backup">Tambah sebagai Cadangan</string>
+    <string name="free_options_order">Setiap model punya batasnya sendiri, jadi menambahkan beberapa secara berurutan membuat scan gratis lebih awet.</string>
+    <string name="free_options_limits">Limit bisa berubah. Cek limit terkini di penyedianya.</string>
+    <string name="free_options_google">Di paket gratisnya, Google bisa menggunakan data yang kamu kirim untuk meningkatkan produknya.</string>
+
+    <!-- While another model is tried, and when all of them failed -->
+    <string name="analysis_stage_trying">Mencoba %1$s…</string>
+    <string name="ai_error_all_failed">%1$s dan semua AI cadangan gagal. %2$s</string>
+    <string name="ai_limit_add_backup">Tambah Cadangan</string>
+    <string name="ai_limit_hosted">Biar Fud AI yang Jalankan AI</string>
+    <string name="ai_limit_meal_kept">Makananmu masih ada di sini</string>
+</resources>

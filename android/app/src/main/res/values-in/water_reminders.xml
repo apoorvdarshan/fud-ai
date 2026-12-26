@@ -1,0 +1,18 @@
+<resources>
+    <!-- Settings › Tracking &amp; Notifications › Water Reminder: how often it repeats (#815). Shares its words with the iOS app. -->
+    <string name="water_reminders_repeat">Ulangi</string>
+    <string name="water_reminders_once_a_day">Sekali sehari</string>
+    <string name="water_reminders_every_hour">Setiap jam</string>
+    <string name="water_reminders_every_2_hours">Setiap 2 jam</string>
+    <string name="water_reminders_every_3_hours">Setiap 3 jam</string>
+    <string name="water_reminders_every_4_hours">Setiap 4 jam</string>
+    <!-- The hours a repeating reminder covers: the first time of day it may arrive, and the last. -->
+    <string name="water_reminders_from">Dari</string>
+    <string name="water_reminders_until">Sampai</string>
+    <!-- Under From and Until. %1$d is how many reminders arrive each day, %2$s the first one's time and %3$s the last one's, such as 9:00 AM and 9:00 PM. -->
+    <plurals name="water_reminders_summary">
+        <item quantity="other">%1$d pengingat sehari, %2$s sampai %3$s</item>
+    </plurals>
+    <!-- The same line when only one reminder fits between From and Until. %1$s is its time, such as 10:00 PM. -->
+    <string name="water_reminders_summary_single">Satu pengingat sehari, pukul %1$s</string>
+</resources>

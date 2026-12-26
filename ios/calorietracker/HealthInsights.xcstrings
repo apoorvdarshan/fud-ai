@@ -51,6 +51,12 @@
             "value" : "आपके पानी लक्ष्य का %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dari target airmu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -167,6 +173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हर हफ़्ते %lld मिनट वर्कआउट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mnt latihan per minggu"
           }
         },
         "it" : {
@@ -393,6 +405,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "स्कोर वाले %lld दिन"
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hari dengan skor"
+                }
+              }
+            }
           }
         },
         "it" : {
@@ -747,6 +771,18 @@
             "value" : "रोज़ %lld कदम"
           }
         },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld langkah per hari"
+                }
+              }
+            }
+          }
+        },
         "it" : {
           "variations" : {
             "plural" : {
@@ -991,6 +1027,12 @@
             "value" : "10 अंक: कैलोरी का %1$@ या कम होने पर पूरे, %2$@ या अधिक पर कोई नहीं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 poin: penuh jika %@ dari total kalori atau kurang, nol jika %@ atau lebih."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1107,6 +1149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "10 अंक: कैलोरी का %@ या उससे अधिक होने पर पूरे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 poin: penuh jika %@ dari total kalori atau lebih."
           }
         },
         "it" : {
@@ -1227,6 +1275,12 @@
             "value" : "10 अंक: हर 1,000 kcal पर 1,100 mg या कम होने पर पूरे, 2,000 mg या अधिक पर कोई नहीं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 poin: penuh jika 1.100 mg per 1.000 kkal atau kurang, nol jika 2.000 mg atau lebih."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1343,6 +1397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "15 अंक: कैलोरी का %1$@ या कम होने पर पूरे, %2$@ या अधिक पर कोई नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 poin: penuh jika %@ dari total kalori atau kurang, nol jika %@ atau lebih."
           }
         },
         "it" : {
@@ -1463,6 +1523,12 @@
             "value" : "15 अंक: हर 1,000 kcal पर 14 g होने पर पूरे।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 poin: penuh pada 14 g per 1.000 kkal."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1579,6 +1645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "15 अंक: जब असंतृप्त फैट संतृप्त फैट का कम से कम 2.5 गुना हो, तो पूरे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 poin: penuh jika lemak tak jenuh minimal 2,5 kali lemak jenuh."
           }
         },
         "it" : {
@@ -1699,6 +1771,12 @@
             "value" : "20 अंक: 12 विटामिन और खनिज अपने दैनिक मानों के कितने क़रीब पहुंचते हैं। इनमें से कम से कम 4 चाहिए।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20 poin: seberapa dekat 12 vitamin dan mineral dengan Nilai Hariannya. Perlu minimal 4 di antaranya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1815,6 +1893,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "5 अंक: हर 1,000 kcal पर 0.8 g होने पर पूरे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 poin: penuh pada 0,8 g per 1.000 kkal."
           }
         },
         "it" : {
@@ -1935,6 +2019,12 @@
             "value" : "किसी दिन को आंकने के लिए 100 में से कम से कम 50 अंक जांचे जा सकने चाहिए। किसी अवधि का स्कोर उसके आंके गए दिनों का औसत है और इसके लिए कम से कम 3 दिन चाहिए। 80 और ऊपर उत्कृष्ट, 60 से 79 अच्छा, 40 से 59 ठीक-ठाक और 40 से कम सुधार की ज़रूरत है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satu hari baru dinilai kalau minimal 50 dari 100 poinnya bisa dihitung. Skor suatu periode adalah rata-rata dari hari-hari yang dinilai, dan perlu minimal 3 hari. 80 ke atas berarti Sangat baik, 60 sampai 79 Baik, 40 sampai 59 Cukup, dan di bawah 40 Perlu ditingkatkan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2051,6 +2141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "गतिविधि"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivitas"
           }
         },
         "it" : {
@@ -2171,6 +2267,12 @@
             "value" : "गतिविधि पिछले 28 दिनों के आपके वर्कआउट मिनट या रोज़ के कदमों का उपयोग करती है, जो भी ज़्यादा गिना जाए। दोनों न हों तो आपकी प्रोफ़ाइल का गतिविधि स्तर उपयोग होता है। जो लॉग आपके गतिविधि स्तर से कम हलचल दिखाते हैं, वे उसमें अधिकतम 1 साल जोड़ते हैं, क्योंकि कम लोग हर हलचल दर्ज करते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivitas memakai menit latihan atau langkah harianmu selama 28 hari terakhir, mana pun yang nilainya lebih besar. Kalau keduanya tidak ada, tingkat aktivitas di profilmu yang dipakai. Catatan yang menunjukkan gerak lebih sedikit daripada tingkat aktivitasmu hanya menambah maksimal 1 tahun, karena jarang ada orang yang mencatat setiap gerakannya."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2287,6 +2389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अतिरिक्त चीनी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gula tambahan"
           }
         },
         "it" : {
@@ -2407,6 +2515,12 @@
             "value" : "आप जो लॉग करते हैं उससे बना अनुमान, जनसंख्या अध्ययनों पर आधारित। यह चिकित्सीय आकलन नहीं है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkiraan dari catatanmu, berdasarkan studi populasi. Ini bukan penilaian medis."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2520,6 +2634,12 @@
           }
         },
         "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMI %@"
+          }
+        },
+        "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "BMI %@"
@@ -2643,6 +2763,12 @@
             "value" : "बॉडी फैट %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemak tubuh %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2759,6 +2885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आहार गुणवत्ता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kualitas pola makan"
           }
         },
         "it" : {
@@ -2879,6 +3011,12 @@
             "value" : "आहार गुणवत्ता %lld"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kualitas pola makan %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2995,6 +3133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आहार गुणवत्ता स्कोर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skor kualitas pola makan"
           }
         },
         "it" : {
@@ -3115,6 +3259,12 @@
             "value" : "आहार गुणवत्ता पिछले 28 दिनों के आपके आहार गुणवत्ता स्कोर का उपयोग करती है, जब कम से कम 5 दिन आंके जा चुके हों। 50 का स्कोर कुछ नहीं बदलता, 100 तीन साल घटाता है और 0 तीन साल जोड़ता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kualitas pola makan memakai skor kualitas pola makanmu selama 28 hari terakhir setelah minimal 5 hari dinilai. Skor 50 tidak mengubah apa pun, 100 mengurangi 3 tahun, dan 0 menambah 3 tahun."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3231,6 +3381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पूर्ण"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selesai"
           }
         },
         "it" : {
@@ -3351,6 +3507,12 @@
             "value" : "जिस दिन कम से कम 500 kcal दर्ज हों, उसे 0 से 100 तक आंका जाता है। मात्राओं की तुलना हर 1,000 kcal पर होती है, इसलिए आंशिक रूप से दर्ज दिन के कम अंक नहीं होते। कोई पोषक तत्व तभी गिना जाता है जब उसे बताने वाले खाद्य दिन की कैलोरी का कम से कम %@ हों।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setiap hari dengan minimal 500 kkal tercatat diberi skor dari 0 sampai 100. Jumlah dibandingkan per 1.000 kkal, jadi hari yang hanya tercatat sebagian tidak dikurangi nilainya karena ada yang belum dicatat. Suatu zat gizi hanya dipakai kalau makanan yang memuat datanya mencakup minimal %@ dari kalori hari itu."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3467,6 +3629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बेहतरीन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sangat baik"
           }
         },
         "it" : {
@@ -3587,6 +3755,12 @@
             "value" : "ठीक-ठाक"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cukup"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3703,6 +3877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फैट की गुणवत्ता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kualitas lemak"
           }
         },
         "it" : {
@@ -3823,6 +4003,12 @@
             "value" : "फ़ाइबर"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3939,6 +4125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपके गतिविधि स्तर से"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dari tingkat aktivitasmu"
           }
         },
         "it" : {
@@ -4059,6 +4251,12 @@
             "value" : "अपने दिशानिर्देश से सबसे दूर: %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paling jauh dari pedoman: %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4175,6 +4373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अच्छा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baik"
           }
         },
         "it" : {
@@ -4295,6 +4499,12 @@
             "value" : "स्वास्थ्य आयु"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usia kesehatan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4411,6 +4621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "हेल्थ एज के लिए आपकी प्रोफ़ाइल में आपकी उम्र (18 या अधिक), लंबाई और वज़न होना ज़रूरी है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usia kesehatan memerlukan usia (18 tahun ke atas), tinggi badan, dan berat badan di profilmu."
           }
         },
         "it" : {
@@ -4531,6 +4747,12 @@
             "value" : "स्वास्थ्य आयु आपकी आयु से शुरू होती है और चार कारकों के आधार पर साल जोड़ती या घटाती है: वज़न, गतिविधि, आहार गुणवत्ता और पानी। मिलकर ये इसे अधिकतम 8 साल नीचे या 12 साल ऊपर ले जाते हैं, और यह कभी 18 से कम नहीं होती।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usia kesehatan berawal dari usiamu, lalu ditambah atau dikurangi beberapa tahun berdasarkan empat faktor: berat badan, aktivitas, kualitas pola makan, dan air. Gabungan semuanya menggeser usia paling banyak 8 tahun ke bawah atau 12 tahun ke atas, dan hasilnya tidak pernah di bawah 18."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4647,6 +4869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "इसकी गणना कैसे होती है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara menghitungnya"
           }
         },
         "it" : {
@@ -4767,6 +4995,12 @@
             "value" : "स्कोर देखने के लिए कम से कम 3 दिन पोषण विवरण के साथ लॉग करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catat minimal 3 hari dengan detail nutrisi untuk melihat skor."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4883,6 +5117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी उम्र के बराबर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesuai dengan usiamu"
           }
         },
         "it" : {
@@ -5003,6 +5243,12 @@
             "value" : "सुधार की ज़रूरत"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perlu ditingkatkan"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5119,6 +5365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अभी पर्याप्त लॉग किए गए दिन नहीं हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hari yang tercatat belum cukup"
           }
         },
         "it" : {
@@ -5239,6 +5491,12 @@
             "value" : "अभी पर्याप्त पानी लॉग नहीं हैं"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan air belum cukup"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5355,6 +5613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी उम्र से ज़्यादा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lebih tua dari usiamu"
           }
         },
         "it" : {
@@ -5475,6 +5739,12 @@
             "value" : "ओमेगा-3"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omega-3"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5591,6 +5861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रोटीन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein"
           }
         },
         "it" : {
@@ -5711,6 +5987,12 @@
             "value" : "संतृप्त फैट"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemak jenuh"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5827,6 +6109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपके लॉग किए भोजन के पोषक तत्वों की सामान्य आहार दिशानिर्देशों से तुलना करके स्कोर किया गया। 500 kcal से कम या पोषक विवरण के बिना वाले दिन छोड़ दिए जाते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skor dihitung dari zat gizi dalam makanan yang kamu catat, dibandingkan dengan pedoman gizi umum. Hari dengan kurang dari 500 kkal atau tanpa detail zat gizi tidak disertakan."
           }
         },
         "it" : {
@@ -5947,6 +6235,12 @@
             "value" : "प्रगति में आहार गुणवत्ता स्कोर दिखाता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menampilkan skor kualitas pola makan di Progres."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6063,6 +6357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "प्रगति में अनुमानित स्वास्थ्य आयु दिखाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menampilkan perkiraan usia kesehatan di Progres."
           }
         },
         "it" : {
@@ -6183,6 +6483,12 @@
             "value" : "“शुरुआत से” दिखाता है कि आपके पहले वज़न के बाद से वज़न में बदलाव अनुमान का कितना हिस्सा समझाता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Sejak kamu mulai” menunjukkan seberapa besar bagian perkiraan ini yang berasal dari perubahan berat badanmu sejak penimbangan pertama."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6299,6 +6605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "शुरुआत से: %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sejak kamu mulai: %@"
           }
         },
         "it" : {
@@ -6419,6 +6731,12 @@
             "value" : "सोडियम"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natrium"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6535,6 +6853,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ये मानक USDA और NCI के HEI-2020 स्कोरिंग मानकों, Dietary Guidelines for Americans और FDA के दैनिक मानों से लिए गए हैं। यह स्कोर स्वयं HEI नहीं है, जो खाद्य समूहों की सर्विंग गिनता है, जिन्हें फ़ूड डायरी दर्ज नहीं करती।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standarnya berasal dari standar penilaian HEI-2020 milik USDA dan NCI, Dietary Guidelines for Americans, dan Nilai Harian FDA. Skor ini bukan HEI itu sendiri, yang menghitung porsi kelompok makanan yang tidak dicatat oleh diari makanan."
           }
         },
         "it" : {
@@ -6655,6 +6979,12 @@
             "value" : "ये साल शरीर के वज़न, गतिविधि, कदमों और खान-पान के तरीकों पर बड़े जनसंख्या अध्ययनों के गोल किए गए आंकड़े हैं। ये लोगों के समूहों के बारे में हैं, आपके बारे में नहीं, और नींद व पारिवारिक इतिहास जैसी कई बातें इनमें शामिल नहीं हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angka tahunnya adalah pembulatan hasil studi populasi besar tentang berat badan, aktivitas, langkah, dan pola makan. Studi itu menggambarkan kelompok orang, bukan kamu, dan tidak memperhitungkan banyak hal lain, seperti tidur dan riwayat keluarga."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6771,6 +7101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "विटामिन और खनिज"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitamin dan mineral"
           }
         },
         "it" : {
@@ -6891,6 +7227,12 @@
             "value" : "पानी"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Air"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7007,6 +7349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "पानी उन दिनों के आपके औसत सेवन की तुलना आपके दैनिक लक्ष्य से करता है जिनमें आपने पानी दर्ज किया, जब कम से कम 7 दिनों में पानी हो। यह अनुमान को अधिकतम आधा साल बदलता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Air membandingkan rata-rata asupanmu di hari-hari saat kamu mencatat air dengan target harianmu, setelah minimal 7 hari punya catatan air. Pengaruhnya pada perkiraan paling banyak setengah tahun."
           }
         },
         "it" : {
@@ -7127,6 +7475,12 @@
             "value" : "पानी ट्रैकिंग बंद है"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelacakan air nonaktif"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7243,6 +7597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वजन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berat Badan"
           }
         },
         "it" : {
@@ -7363,6 +7723,12 @@
             "value" : "वज़न आपके आख़िरी वज़न और आपकी ऊंचाई से निकले BMI का उपयोग करता है। जब BMI 25 या अधिक हो और आपने बॉडी फैट दर्ज किया हो, तो कम साल देने पर उसकी जगह बॉडी फैट का उपयोग होता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berat badan memakai BMI dari penimbangan terakhir dan tinggi badanmu. Kalau BMI kamu 25 atau lebih dan kamu sudah mencatat lemak tubuh, lemak tubuh yang dipakai jika hasil tahunnya lebih sedikit."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7479,6 +7845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी उम्र से कम"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lebih muda dari usiamu"
           }
         },
         "it" : {
@@ -7599,6 +7971,12 @@
             "value" : "आपकी उम्र: %lld"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usiamu: %lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7717,6 +8095,12 @@
             "value" : "आपके वज़न में बदलाव से"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dari perubahan berat badanmu"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7833,6 +8217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "100 में से"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dari 100"
           }
         },
         "it" : {

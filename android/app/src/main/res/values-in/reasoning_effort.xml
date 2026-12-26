@@ -1,0 +1,12 @@
+<resources>
+    <string name="settings_reasoning_effort">Tingkat Penalaran OpenRouter</string>
+    <string name="settings_reasoning_effort_help">Berlaku untuk semua permintaan OpenRouter. Tingkat yang didukung berbeda-beda tiap model. Tingkat lebih tinggi bisa lebih lama dan lebih mahal. Otomatis memakai bawaan model; respons yang tidak lengkap dicoba lagi dengan Rendah.</string>
+    <string name="reasoning_effort_auto">Default / Otomatis</string>
+    <string name="reasoning_effort_none">Tidak ada</string>
+    <string name="reasoning_effort_minimal">Minimal</string>
+    <string name="reasoning_effort_low">Rendah</string>
+    <string name="reasoning_effort_medium">Sedang</string>
+    <string name="reasoning_effort_high">Tinggi</string>
+    <string name="reasoning_effort_xhigh">Ekstra Tinggi</string>
+    <string name="reasoning_effort_max">Maks</string>
+</resources>

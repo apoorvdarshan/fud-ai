@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voice assistant: the orb, its overlay and cards, Settings → Voice Assistant,
+     and the Quick Settings tile, launcher shortcut and widget. -->
+<resources>
+    <string name="voice_talk_to_fud_ai">Bicara dengan Fud AI</string>
+    <string name="voice_shortcut_short">Bicara</string>
+    <string name="voice_shortcut_disabled">Pintasan ini tidak tersedia.</string>
+    <string name="voice_widget_description">Membuka Fud AI dan memulai percakapan suara dengan asisten.</string>
+
+    <!-- Providers -->
+    <string name="voice_provider_automatic">Otomatis</string>
+    <string name="voice_provider_hosted">Fud AI (Plus/Pro)</string>
+    <string name="voice_provider_gemini">Google Gemini</string>
+    <string name="voice_provider_openai">OpenAI</string>
+    <string name="voice_provider_xai">xAI Grok</string>
+    <string name="voice_provider_qwen">Alibaba Qwen</string>
+    <string name="voice_provider_gpt_live">OpenAI GPT-Live</string>
+
+    <!-- Overlay -->
+    <string name="voice_status_ended">Berakhir</string>
+    <string name="voice_status_preparing">Memuat…</string>
+    <string name="voice_status_connecting">Menghubungkan…</string>
+    <string name="voice_status_listening">Mendengarkan…</string>
+    <string name="voice_status_thinking">Berpikir…</string>
+    <string name="voice_status_speaking">Berbicara…</string>
+    <string name="voice_listening_hint">Silakan bicara, aku mendengarkan.</string>
+    <string name="voice_time_left">%1$s tersisa</string>
+    <string name="voice_minutes_short">%1$d mnt</string>
+    <string name="voice_less_than_a_minute">Kurang dari 1 mnt</string>
+    <string name="voice_minimize">Kecilkan</string>
+    <string name="voice_expand">Buka percakapan</string>
+    <string name="voice_close">Tutup</string>
+    <string name="voice_end">Akhiri percakapan</string>
+    <string name="voice_close_camera">Tutup kamera</string>
+    <string name="voice_take_photo">Ambil foto</string>
+    <string name="voice_barcode_hint">Arahkan kamera ke barcode</string>
+
+    <!-- Cards -->
+    <string name="voice_card_draft">Draf</string>
+    <string name="voice_card_workout_draft">Draf latihan</string>
+    <string name="voice_card_dismiss">Abaikan</string>
+    <string name="voice_card_totals">%1$d kkal · P %2$dg · K %3$dg · L %4$dg</string>
+    <string name="voice_card_totals_kj">%1$d kJ · P %2$dg · K %3$dg · L %4$dg</string>
+    <string name="voice_card_log">Catat</string>
+    <string name="voice_card_logged">Tercatat</string>
+    <string name="voice_card_confirm_title">Konfirmasi</string>
+    <string name="voice_card_delete_title">Hapus</string>
+    <string name="voice_card_confirm">Simpan</string>
+    <string name="voice_card_saved">Tersimpan</string>
+    <string name="voice_card_undo">Urungkan</string>
+    <string name="voice_kcal">%1$d kkal</string>
+    <string name="voice_kj">%1$d kJ</string>
+    <string name="voice_change_log_food">Catat %1$s · %2$d kkal · %3$s</string>
+    <string name="voice_change_log_food_kj">Catat %1$s · %2$d kJ · %3$s</string>
+    <string name="voice_change_food">%1$s · %2$d kkal</string>
+    <string name="voice_change_food_kj">%1$s · %2$d kJ</string>
+    <string name="voice_change_water">Catat %1$s air</string>
+    <string name="voice_change_start_fast">Mulai puasa %1$d jam</string>
+    <string name="voice_change_end_fast">Akhiri puasa · %1$s</string>
+    <string name="voice_change_weight">Catat berat badan · %1$s</string>
+    <string name="voice_change_body_fat">Catat lemak tubuh · %1$s</string>
+    <plurals name="voice_change_workout">
+        <item quantity="other">Latihan · %d gerakan</item>
+    </plurals>
+    <string name="voice_change_cardio">Catat %1$s · %2$d mnt</string>
+    <string name="voice_change_setting">Ubah %1$s menjadi %2$s</string>
+    <string name="voice_setting_units">Satuan</string>
+    <string name="voice_units_metric">Metrik</string>
+    <string name="voice_units_imperial">Imperial</string>
+    <string name="voice_on">Aktif</string>
+    <string name="voice_off">Nonaktif</string>
+
+    <!-- Notices -->
+    <string name="voice_action_try_again">Coba Lagi</string>
+    <string name="voice_action_talk_again">Bicara dengan Fud AI</string>
+    <string name="voice_action_see_plans">Lihat Paket Plus &amp; Pro</string>
+    <string name="voice_action_buy_credits">Beli Kredit</string>
+    <string name="voice_action_add_key">Tambah Kunci API</string>
+    <string name="voice_action_open_ai_providers">Pengaturan AI</string>
+    <string name="voice_action_voice_settings">Asisten Suara</string>
+    <string name="voice_action_open_settings">Buka Pengaturan</string>
+    <string name="voice_notice_setup_title">Asisten Suara</string>
+    <string name="voice_notice_setup_body">Bicara untuk mencatat makanan, memindai makanan dan barcode, serta menanyakan progresmu. Asisten suara berjalan dengan paket Fud AI Plus atau Pro, atau dengan kunci API Gemini, OpenAI, xAI, atau Qwen milikmu sendiri.</string>
+    <string name="voice_notice_missing_key_title">Tambahkan kunci %1$s</string>
+    <string name="voice_notice_missing_key_body">Asisten suara diatur ke %1$s, yang memerlukan kunci API-mu. Tambahkan di Model AI, atau pilih penyedia lain di pengaturan Asisten Suara.</string>
+    <string name="voice_notice_subscription_title">Fitur suara Fud AI memerlukan paket Plus atau Pro</string>
+    <string name="voice_notice_subscription_body">Suara yang disediakan Fud AI termasuk dalam Plus (20 menit per bulan) dan Pro (100 menit per bulan). Kamu juga bisa memakai kunci Gemini, OpenAI, xAI, atau Qwen milikmu sendiri.</string>
+    <string name="voice_notice_minutes_title">Menit suaramu sudah habis</string>
+    <string name="voice_notice_minutes_body">Menit suara paketmu untuk bulan ini sudah habis. Beli kredit untuk terus berbicara (4 kredit per menit), atau pakai kunci Gemini, OpenAI, xAI, atau Qwen milikmu sendiri.</string>
+    <string name="voice_notice_limit_title">Batas percakapan tercapai</string>
+    <string name="voice_notice_limit_body">Percakapan ini sudah mencapai batas 15 menit. Mulai percakapan baru untuk melanjutkan.</string>
+    <string name="voice_notice_mic_title">Perlu akses mikrofon</string>
+    <string name="voice_notice_mic_body">Izinkan Fud AI memakai mikrofon di pengaturan sistem untuk berbicara dengan asisten.</string>
+    <string name="voice_notice_mic_busy_title">Mikrofon tidak tersedia.</string>
+    <string name="voice_notice_mic_busy_body">Mungkin ada aplikasi lain yang sedang memakai mikrofon. Tutup aplikasi itu, lalu coba lagi.</string>
+    <string name="voice_notice_key_rejected_title">%1$s menolak kuncinya</string>
+    <string name="voice_notice_key_rejected_body">Periksa kunci API %1$s di Model AI, termasuk penagihannya dan aksesnya ke model suara live.</string>
+    <string name="voice_notice_unauthorized_title">Paketmu tidak bisa diverifikasi</string>
+    <string name="voice_notice_unauthorized_body">Fud AI tidak bisa memverifikasi langgananmu. Coba Pulihkan Pembelian di Pengaturan → Akses AI.</string>
+    <string name="voice_notice_busy_title">Terlalu banyak permintaan</string>
+    <string name="voice_notice_busy_body">Terlalu banyak sesi suara saat ini. Coba lagi dalam satu menit.</string>
+    <string name="voice_notice_unavailable_title">Fitur suara sedang tidak tersedia. Coba lagi nanti.</string>
+    <string name="voice_notice_unavailable_body">Layanan suara mengalami masalah. Coba lagi.</string>
+    <string name="voice_notice_connect_title">Tidak bisa terhubung</string>
+    <string name="voice_notice_connect_body">Tidak bisa terhubung ke layanan suara. Periksa koneksimu, lalu coba lagi.</string>
+    <string name="voice_notice_lost_title">Koneksi suara terputus.</string>
+    <string name="voice_notice_lost_body">Koneksi suara terputus. Periksa koneksi internetmu, lalu coba lagi.</string>
+
+    <!-- Settings → Voice Assistant -->
+    <string name="settings_category_voice_assistant">Asisten Suara</string>
+    <string name="voice_settings_provider">Penyedia</string>
+    <string name="voice_settings_model">Model</string>
+    <string name="voice_settings_voice">Suara</string>
+    <string name="voice_settings_language">Bahasa Jawaban</string>
+    <string name="voice_settings_language_auto">Otomatis</string>
+    <string name="voice_settings_language_app">Bahasa Aplikasi</string>
+    <string name="voice_settings_using">Menggunakan %1$s</string>
+    <string name="voice_settings_add_key">Tambahkan kunci %1$s di Model AI</string>
+    <string name="voice_settings_key_missing">Belum ada kunci API %1$s yang tersimpan</string>
+    <string name="voice_settings_needs_plan">Fitur suara Fud AI memerlukan paket Plus atau Pro</string>
+    <string name="voice_settings_needs_setup">Berlangganan Plus atau Pro, atau tambahkan kunci API Gemini, OpenAI, xAI, atau Qwen</string>
+    <string name="voice_settings_automatic_footer">Otomatis memakai penyedia AI pilihanmu yang mendukung suara jika sudah diatur. Jika belum, yang dipakai adalah Fud AI dengan paket Plus atau Pro.</string>
+    <string name="voice_settings_auto_capture">Ambil Foto Otomatis</string>
+    <string name="voice_settings_auto_capture_footer">Saat kamera terbuka, asisten langsung mengambil foto begitu melihat makanannya. Gemini, Qwen, dan Fud AI melihat kamera terus-menerus; OpenAI setiap kali kamu berbicara; xAI dan GPT-Live tidak bisa melihatnya.</string>
+    <string name="voice_settings_confirm_saves">Konfirmasi Sebelum Menyimpan</string>
+    <string name="voice_settings_confirm_saves_footer">Tampilkan kartu untuk menyetujui setiap catatan atau perubahan. Jika nonaktif, perubahan langsung disimpan dan bisa diurungkan selama 8 detik.</string>
+    <string name="voice_settings_save_to_coach">Simpan Percakapan ke Coach</string>
+    <string name="voice_settings_save_to_coach_footer">Menyimpan percakapan suara ke Coach dan membagikan pesan Coach terbaru ke penyedia suaramu saat diperlukan.</string>
+    <string name="voice_settings_minutes_left">Sisa Menit Paket</string>
+    <string name="voice_settings_minutes_with_credits">%1$s + %2$s dari kredit</string>
+    <string name="voice_settings_minutes_footer">Plus mencakup 20 menit dan Pro 100 menit per bulan (UTC). Setelah itu, fitur suara memakai kredit: 1 kredit per 15 detik.</string>
+    <string name="voice_settings_open_title">Buka Lebih Cepat</string>
+    <string name="voice_settings_open_body">Ketuk bola di Beranda, tambahkan kartu Bicara dengan Fud AI ke Setelan Cepat, tekan lama ikon aplikasi lalu pilih Bicara dengan Fud AI, atau tambahkan widget ke layar utama. Semuanya langsung mulai mendengarkan.</string>
+    <string name="voice_settings_add_tile">Tambahkan Kartu Setelan Cepat</string>
+    <string name="voice_settings_add_widget">Tambahkan Widget Layar Utama</string>
+    <string name="voice_settings_privacy_footer">Suaramu, teks percakapan, gambar kamera yang dilihat asisten, dan hasil tindakannya dikirim ke penyedia yang kamu pakai (Google untuk Fud AI Plus/Pro). Server Fud AI menyimpan hitungan pemakaian dan bukti penagihan, bukan isi percakapan.</string>
+
+    <!-- Voice preview -->
+    <string name="voice_preview_start">Dengarkan Contoh Suara</string>
+    <string name="voice_preview_stop">Hentikan Contoh</string>
+    <string name="voice_preview_preparing">Menyiapkan contoh suara…</string>
+    <string name="voice_preview_sample">Hai, aku asisten Fud AI-mu. Beginilah suaraku.</string>
+    <string name="voice_preview_failed">Contoh suara ini tidak bisa diputar. Coba lagi.</string>
+    <string name="voice_preview_busy">Akhiri percakapan suara yang sedang berlangsung sebelum mendengarkan contoh suara.</string>
+    <string name="voice_preview_usage">Memutar contoh singkat tanpa memakai mikrofonmu. Memakai kredit API atau menit suara Fud AI.</string>
+</resources>

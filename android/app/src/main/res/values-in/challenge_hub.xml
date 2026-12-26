@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_hub_title">Tantangan</string>
+    <string name="challenge_hub_daily">Harian</string>
+    <string name="challenge_hub_weekly">Mingguan</string>
+    <string name="challenge_hub_monthly">Bulanan</string>
+    <string name="challenge_hub_your_points">Poinmu</string>
+    <string name="challenge_hub_points">Poin: %1$d</string>
+    <string name="challenge_hub_days">Hari: %1$d</string>
+    <string name="challenge_hub_participants">Peserta: %1$d</string>
+    <string name="challenge_hub_join">Ikut dan bagikan skor</string>
+    <string name="challenge_hub_remove">Keluar dan hapus skor</string>
+    <string name="challenge_hub_go_weekly">Buka Mingguan</string>
+    <string name="challenge_hub_habits">Bangun kebiasaan, bukan angka yang lebih besar</string>
+    <string name="challenge_hub_profile_first">Ikut Mingguan dulu untuk membuat profil tantanganmu.</string>
+    <string name="challenge_hub_service">Papan peringkat ini memerlukan layanan tantangan versi terbaru.</string>
+    <string name="challenge_hub_consent">Dengan ikut, nama dan total kebiasaanmu untuk periode ini dibagikan ke peserta lain. Entri diari, berat badan, dan jumlah kalori tidak dibagikan.</string>
+    <string name="challenge_hub_rules_base">Dapatkan satu poin per kebiasaan setiap hari: bergerak, mencatat makanan, target nutrisi, dan target air.</string>
+    <string name="challenge_hub_rules_bonus">Dapatkan satu poin bonus di hari dengan tiga kebiasaan atau lebih.</string>
+    <string name="challenge_hub_rules_streak">Runtunan hari terpanjangmu dengan dua kebiasaan atau lebih memberi satu poin untuk setiap hari setelah hari pertama.</string>
+    <string name="challenge_hub_leave">Keluar dari tantangan ini?</string>
+    <string name="challenge_hub_leave_detail">Ini hanya menghapus skormu untuk periode ini. Tantangan lain dan diarimu tidak berubah.</string>
+    <string name="challenge_hub_leave_all">Keluar dari semua tantangan?</string>
+    <string name="challenge_hub_leave_all_detail">Profil publik, semua skor, dan laporan tantanganmu akan dihapus. Diari pribadimu tetap ada di perangkat ini.</string>
+    <string name="challenge_hub_jump_to_rank">Lihat peringkat saya</string>
+    <string name="challenge_hub_week_rank">Skor yang dipilih dihitung lebih dulu. Kalau seri, yang diunggulkan adalah kebiasaan yang lebih beragam, hasil yang lebih merata di semua kebiasaan, dan jumlah hari lainnya. Kalau semua itu juga sama, orang yang lebih dulu mencapainya mendapat peringkat lebih tinggi. Kalori latihan tidak menentukan peringkat saat seri.</string>
+    <string name="challenge_shared_boards_disclosure">Kalau ikut Mingguan, skormu juga dibagikan di papan peringkat Harian dan Bulanan. Kamu bisa keluar dari masing-masing papan secara terpisah.</string>
+</resources>

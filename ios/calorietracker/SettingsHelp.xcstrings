@@ -45,6 +45,12 @@
             "value" : "जानकारी: %@"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info: %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -156,6 +162,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लगभग हफ़्ते में एक बार, ऐप खोलने पर AI आपके हाल के खाने और वज़न के रिकॉर्ड से मेंटेनेंस, कैलोरी, मैक्रो और दूसरे पोषक तत्व अपडेट करता है। AI उपलब्ध न हो तो फ़ॉर्मूले यह काम करते हैं। आपके खुद तय किए पोषक लक्ष्य बने रहते हैं। इसे बंद करने पर आपका पिछला प्लान वापस आ जाता है। यह चिकित्सीय सलाह नहीं है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kira-kira seminggu sekali, saat kamu membuka aplikasi, AI memperbarui kalori pemeliharaan, kalori, makro, dan nutrisi lainnya berdasarkan catatan makanan dan berat badanmu belakangan ini. Kalau AI tidak tersedia, rumus yang menggantikannya. Target nutrisi yang kamu atur sendiri tetap dipertahankan. Kalau fitur ini dimatikan, rencanamu yang sebelumnya kembali dipakai. Ini bukan saran medis."
           }
         },
         "it" : {
@@ -270,6 +282,12 @@
             "value" : "होम और + मेन्यू में उपवास टाइमर जोड़ता है। उपवास के दौरान खाना लॉग नहीं किया जा सकता। बंद करने पर चल रहा उपवास खत्म हो जाता है और पुराने बने रहते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menambahkan timer puasa ke Beranda dan menu +. Makanan tidak bisa dicatat selama puasa. Kalau dimatikan, puasa yang sedang berjalan berakhir dan riwayat puasamu tetap tersimpan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -380,6 +398,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "होम और + मेन्यू में दैनिक लक्ष्य के साथ पानी जोड़ता है। बंद करने पर पानी छिप जाता है, लेकिन आपके रिकॉर्ड बने रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menambahkan air ke Beranda dan menu +, lengkap dengan target harian. Kalau dimatikan, air disembunyikan, tetapi catatanmu tetap tersimpan."
           }
         },
         "it" : {
@@ -494,6 +518,12 @@
             "value" : "बारकोड से स्कैन किए गए खाने उत्पाद की फ़ोटो के बिना सेव होते हैं। पोषण की जानकारी वही रहती है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makanan yang kamu pindai lewat barcode disimpan tanpa foto produknya. Nilai gizinya tetap sama."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -604,6 +634,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "होम और वर्कआउट पर वॉइस असिस्टेंट का बटन छिपाता है। आप असिस्टेंट को उसकी सेटिंग में दिए शॉर्टकट से अब भी खोल सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyembunyikan tombol asisten suara di Beranda dan Latihan. Kamu tetap bisa membuka asisten lewat pintasan yang tercantum di pengaturannya."
           }
         },
         "it" : {
@@ -718,6 +754,12 @@
             "value" : "जिम, तैराकी, बॉक्सिंग या ऐसी किसी भी ट्रेनिंग के लिए जो आप Fud AI में लॉग नहीं करते। तब AI लक्ष्य और कोच जानते हैं कि आप ट्रेनिंग करते हैं, और वर्कआउट में सिर्फ़ एक्सरसाइज़ की सूची दिखती है। इससे कैलोरी नहीं जुड़ती, इसलिए ऐसा गतिविधि स्तर चुनें जिसमें आपकी ट्रेनिंग शामिल हो। आपके सेव किए वर्कआउट बने रहते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk gym, renang, tinju, atau latihan apa pun yang tidak kamu catat di Fud AI. Target AI dan Coach jadi tahu bahwa kamu berlatih, dan Latihan hanya menampilkan daftar gerakan. Kalori tidak ditambahkan, jadi pilih Tingkat Aktivitas yang sudah mencakup latihanmu. Latihanmu yang tersimpan tetap ada."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -828,6 +870,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वर्कआउट मिलाकर आप आम हफ़्ते में कितने सक्रिय रहते हैं। इससे आपकी खर्च होने वाली कैलोरी का पहला अनुमान बनता है। पर्याप्त खाना और वज़न लॉग करने के बाद उसकी जगह आपके अपने रिकॉर्ड ले लेते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seberapa aktif kamu dalam minggu yang normal, termasuk latihan. Ini menentukan perkiraan awal kalori yang kamu bakar. Setelah catatan makanan dan berat badanmu cukup, catatanmu sendiri yang dipakai."
           }
         },
         "it" : {
@@ -942,6 +990,12 @@
             "value" : "आप कितनी तेज़ी से वज़न घटाना या बढ़ाना चाहते हैं। तेज़ रफ़्तार के लिए हर दिन कैलोरी की ज़्यादा कमी या अधिकता चाहिए, इसलिए इसे निभाना मुश्किल होता है। बदलने के बाद “लक्ष्य पुनः गणना करें” पर टैप करें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seberapa cepat kamu ingin menurunkan atau menaikkan berat badan. Laju yang lebih cepat butuh defisit atau surplus kalori yang lebih besar setiap hari, jadi lebih sulit dipertahankan. Setelah mengubahnya, ketuk Hitung Ulang Target."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1052,6 +1106,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "अपनी कुंजी इस्तेमाल करने पर Gemini का कितनी देर इंतज़ार किया जाए। अगर बड़ी फ़ोटो अक्सर विफल होती हैं तो इसे बढ़ाएँ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berapa lama menunggu Gemini saat kamu memakai kunci sendiri. Naikkan kalau foto besar sering gagal."
           }
         },
         "it" : {
@@ -1166,6 +1226,12 @@
             "value" : "Ollama या आपके अपने सर्वर का कितनी देर इंतज़ार किया जाए, 30 से 600 सेकंड। अगर धीमा सर्वर अक्सर विफल होता है तो इसे बढ़ाएँ।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berapa lama menunggu Ollama atau servermu sendiri sebelum menyerah, dari 30 sampai 600 detik. Naikkan kalau server yang lambat sering gagal."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1276,6 +1342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आप अपनी ट्रेनिंग कैसे बाँटते हैं, जैसे पुश, पुल और लेग्स। इससे वे ग्रुप तय होते हैं जिनसे आप एक्सरसाइज़ चुनते हैं। पुराने वर्कआउट वही रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara kamu membagi latihan, misalnya push, pull, dan kaki. Ini menentukan kelompok tempat kamu memilih gerakan. Latihan sebelumnya tidak berubah."
           }
         },
         "it" : {
@@ -1390,6 +1462,12 @@
             "value" : "फ़ोटो मोड में कैमरा बारकोड भी ढूँढता है, इसलिए आप बारकोड पर स्विच किए बिना उत्पाद स्कैन कर सकते हैं। इसके चालू रहने पर फ़ोटो / बारकोड का स्विच छिपा रहता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam mode Foto, kamera juga mencari barcode, jadi kamu bisa memindai produk tanpa beralih ke Barcode. Tombol Foto / Barcode disembunyikan selama opsi ini aktif."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1500,6 +1578,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "फ़ोटो मोड में कैमरा AR से आपके भोजन का आकार मापता है, जिससे AI को मात्रा का अंदाज़ा लगाने में मदद मिलती है। इसे कैमरे में भी चालू या बंद कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam mode Foto, kamera memakai AR untuk mengukur besar makananmu, sehingga AI lebih mudah menilai porsinya. Kamu juga bisa menyalakan atau mematikannya di kamera."
           }
         },
         "it" : {
@@ -1614,6 +1698,12 @@
             "value" : "नए खाने ग्राम में खुलते हैं, भले ही AI को कप, स्लाइस या सर्विंग मिली हों। आप हर खाने की इकाई अब भी बदल सकते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makanan yang baru ditambahkan langsung memakai satuan gram, meskipun AI menemukan cangkir, potong, atau porsi. Kamu tetap bisa mengganti satuan untuk setiap makanan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1724,6 +1814,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fud AI से एक्सपोर्ट की गई JSON फ़ाइल पढ़ता है। पहले आप देखते हैं कि उसमें क्या है, फिर उसे डायरी में जोड़ना या उन्हीं तारीख़ों को बदलना चुनते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membaca file JSON yang diekspor dari Fud AI. Kamu melihat isinya dulu, lalu memilih untuk menambahkannya ke diari atau mengganti tanggal yang sama."
           }
         },
         "it" : {
@@ -1838,6 +1934,12 @@
             "value" : "अगर आज आपने कोई खाना लॉग नहीं किया है तो इस समय याद दिलाता है, ताकि आपकी स्ट्रीक न टूटे।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengingatkanmu pada jam ini kalau kamu belum mencatat makanan hari ini, supaya runtunanmu tidak putus."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1948,6 +2050,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "दिन में एक बार, या आपके चुने समय के बीच हर कुछ घंटों में पानी पीने की याद दिलाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengingatkanmu minum air sekali sehari, atau setiap beberapa jam di antara waktu yang kamu pilih."
           }
         },
         "it" : {
@@ -2062,6 +2170,12 @@
             "value" : "आपके तय समय पर हर भोजन लॉग करने की याद दिलाता है। ये हर दिन आते हैं, भले ही आप वह भोजन लॉग कर चुके हों।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengingatkanmu mencatat setiap waktu makan pada jam yang kamu atur. Pengingat ini muncul setiap hari, meskipun makanannya sudah kamu catat."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2172,6 +2286,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "बॉडी फैट लॉग करने की याद दिलाता है। जिन दिनों आप इसे लॉग कर चुके हों, उन दिनों नहीं आता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengingatkanmu mencatat lemak tubuh. Dilewati pada hari ketika kamu sudah mencatatnya."
           }
         },
         "it" : {
@@ -2286,6 +2406,12 @@
             "value" : "वज़न लेने की याद दिलाता है। जिन दिनों आप वज़न लॉग कर चुके हों, उन दिनों नहीं आता।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengingatkanmu menimbang badan. Dilewati pada hari ketika kamu sudah mencatat berat badan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2396,6 +2522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी फ़ूड डायरी को रखने या शेयर करने के लिए फ़ाइल में सेव करता है। बाद में फिर इंपोर्ट करना हो तो JSON चुनें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan diari makananmu sebagai file untuk disimpan atau dibagikan. Pilih JSON kalau kamu ingin mengimpornya lagi nanti."
           }
         },
         "it" : {
@@ -2510,6 +2642,12 @@
             "value" : "ऊर्जा को कैलोरी या किलोजूल में दिखाता है। सिर्फ़ दिखाने का तरीका बदलता है; आपके रिकॉर्ड और लक्ष्य वही रहते हैं। 1 kcal लगभग 4.2 kJ के बराबर है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menampilkan energi dalam kalori atau kilojoule. Hanya tampilannya yang berubah; catatan dan targetmu tetap sama. 1 kkal kira-kira 4,2 kJ."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2620,6 +2758,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "दिखाता है कि आज आपने कितना खाया और लक्ष्य में कितना बचा है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menampilkan apa yang sudah kamu makan hari ini dan berapa sisa targetmu."
           }
         },
         "it" : {
@@ -2734,6 +2878,12 @@
             "value" : "Fud AI में कुछ टैप करने या बदलने पर हल्के कंपन। दूसरे ऐप पर असर नहीं पड़ता।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getaran kecil saat kamu mengetuk atau mengubah sesuatu di Fud AI. Aplikasi lain tidak terpengaruh."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2844,6 +2994,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "टाइप किए गए खाने, कोच, वॉइस ट्रांसक्रिप्ट और अनुकूली लक्ष्यों के लिए AI मॉडल। फ़ोटो वाले मॉडल ही इस्तेमाल करें, या दूसरे चुनें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model AI untuk makanan yang diketik, Coach, transkrip suara, dan Target Adaptif. Pakai model yang sama dengan untuk foto, atau pilih yang lain."
           }
         },
         "it" : {
@@ -2958,6 +3114,12 @@
             "value" : "वह AI मॉडल जो आपके खाने की फ़ोटो और पोषण लेबल पढ़ता है। उसके विफल होने या उसकी सीमा पूरी होने पर आपके बैकअप क्रम से आज़माए जाते हैं।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model AI yang membaca foto makanan dan label nutrisimu. Kalau model ini gagal atau mencapai batasnya, model cadanganmu dicoba secara berurutan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3068,6 +3230,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वह बॉडी फैट प्रतिशत जिस तक आप पहुँचना चाहते हैं। प्रगति और कोच इसका इस्तेमाल करते हैं। इससे आपकी कैलोरी नहीं बदलती।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persentase lemak tubuh yang ingin kamu capai. Dipakai oleh Progres dan Coach. Kalorimu tidak berubah karenanya."
           }
         },
         "it" : {
@@ -3182,6 +3350,12 @@
             "value" : "आपकी डायरी और साप्ताहिक चार्ट व सारांश में हफ़्ते का पहला दिन।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hari pertama dalam seminggu di diarimu serta di grafik dan ringkasan mingguan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3292,6 +3466,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI ज़्यादा से ज़्यादा कितना लंबा जवाब लिख सकता है। जवाब बीच में कट जाएँ तो इसे बढ़ाएँ। अपनी कुंजी के साथ लंबे जवाब महँगे हो सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jawaban terpanjang yang bisa ditulis AI. Naikkan kalau jawaban sering terpotong. Jawaban yang lebih panjang bisa lebih mahal kalau kamu memakai kunci sendiri."
           }
         },
         "it" : {
@@ -3406,6 +3586,12 @@
             "value" : "रिमाइंडर का मुख्य स्विच। इसे चालू करें, फिर नीचे से अपनी पसंद के रिमाइंडर चुनें।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tombol utama untuk pengingat. Nyalakan, lalu pilih yang kamu mau di bawah."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3516,6 +3702,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "वह वज़न जिस तक आप पहुँचना चाहते हैं। Fud AI इससे अनुमान लगाता है कि आप वहाँ कब पहुँचेंगे, और खाना या वज़न लॉग करने पर तारीख़ अपडेट करता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berat badan yang ingin kamu capai. Fud AI memakainya untuk memperkirakan kapan kamu akan mencapainya, dan memperbarui tanggalnya saat kamu mencatat makanan atau menimbang badan."
           }
         },
         "it" : {
@@ -3630,6 +3822,12 @@
             "value" : "यह संख्या धीरे-धीरे बदलती है, इसलिए एक बड़ा भोजन या एक बार वज़न लेने से यह मुश्किल से बदलती है। अनुकूली लक्ष्य चालू होने पर यह लगभग हफ़्ते में एक बार अपडेट होती है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angka ini berubah perlahan, jadi satu kali makan besar atau satu penimbangan hampir tidak mengubahnya. Kalau Target Adaptif aktif, angka ini diperbarui kira-kira seminggu sekali."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3740,6 +3938,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपकी बोली को टेक्स्ट में बदलता है, जिसे फिर आपका टेक्स्ट और चैट मॉडल पढ़ता है। अगर इस प्रदाता की कुंजी पहले से सेव है, तो अलग कुंजी न जोड़ने तक यहाँ भी वही इस्तेमाल होती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengubah ucapanmu menjadi teks, yang lalu dibaca oleh model Teks & Chat. Kalau kamu sudah menyimpan kunci untuk penyedia ini, kunci itu juga dipakai di sini, kecuali kamu menambahkan kunci terpisah."
           }
         },
         "it" : {
@@ -3854,6 +4058,12 @@
             "value" : "मुख्य स्पीच प्रदाता के विफल होने पर इस्तेमाल होता है। आपके फ़ोन की अपनी स्पीच पहचान खुद सँभल जाती है, इसलिए उसे बैकअप नहीं चाहिए।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dipakai saat penyedia suara utama gagal. Pengenalan ucapan bawaan ponselmu bisa pulih sendiri, jadi tidak perlu cadangan."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3964,6 +4174,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आप दिन में कितनी कैलोरी खर्च करते हैं, यह फ़ॉर्मूले के बजाय पिछले 14 दिनों में आपके डिवाइस से मापी गई कैलोरी से निकालता है। पर्याप्त खाना और वज़न लॉग करने के बाद इसकी जगह आपके अपने रिकॉर्ड इस्तेमाल होते हैं। इसके लिए Apple Health और कम से कम 3 हालिया दिनों का डेटा चाहिए। इसे चालू या बंद करने पर आपके लक्ष्य फिर से गिने जाते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memakai kalori yang diukur perangkatmu selama 14 hari terakhir, bukan rumus, untuk menghitung kalori yang kamu bakar dalam sehari. Setelah catatan makanan dan berat badanmu cukup, catatanmu sendiri yang dipakai. Perlu Apple Health dan data minimal 3 hari belakangan ini. Menyalakan atau mematikannya akan menghitung ulang targetmu."
           }
         },
         "it" : {
@@ -4078,6 +4294,12 @@
             "value" : "हर दिन किस चीज़ का लक्ष्य रखें। अपनी संख्या तय करने के लिए किसी लक्ष्य पर टैप करें। रीसेट करने तक वह लॉक रहती है और बाकी लक्ष्य उसी के हिसाब से बदलते हैं। अनुकूली लक्ष्य चालू होने पर Fud AI इन्हें आपके लिए तय करता है।"
           }
         },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yang perlu kamu kejar setiap hari. Ketuk target untuk mengatur angkamu sendiri. Angka itu tetap terkunci sampai kamu meresetnya, dan target lainnya menyesuaikan. Selama Target Adaptif aktif, Fud AI yang mengaturnya untukmu."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4188,6 +4410,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "आपका बॉडी फैट प्रतिशत। इसे भरने पर Fud AI आराम की स्थिति में खर्च होने वाली कैलोरी का अनुमान सिर्फ़ कद, वज़न, उम्र और लिंग से नहीं, बल्कि आपके लीन मास से लगाता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persentase lemak tubuhmu. Kalau diisi, Fud AI memperkirakan kalori istirahatmu dari massa tubuh tanpa lemak, bukan hanya dari tinggi badan, berat badan, usia, dan jenis kelamin."
           }
         },
         "it" : {

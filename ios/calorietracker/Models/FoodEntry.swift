@@ -420,13 +420,13 @@ struct FoodEntry: Identifiable, nonisolated Codable {
     /// HealthKit/Health Connect can restore nutrition totals without restoring
     /// the food's original mass. Keep that state explicit instead of silently
     /// turning an unknown amount into 100 g in edit and re-log screens.
-    var hasKnownServingSize: Bool {
+    nonisolated var hasKnownServingSize: Bool {
         servingSizeGrams.map { $0.isFinite && $0 > 0 } ?? false
     }
 
     /// Working scale used by serving editors. For an unknown mass this is the
     /// number of logged servings, so an unchanged edit keeps nutrition at 1x.
-    var reviewServingReference: Double {
+    nonisolated var reviewServingReference: Double {
         if let servingSizeGrams, servingSizeGrams.isFinite, servingSizeGrams > 0 {
             return servingSizeGrams
         }

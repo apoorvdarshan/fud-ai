@@ -40,6 +40,7 @@ import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -78,7 +79,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.data.FrequentFoodGroup
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.ui.components.AppCard
@@ -90,6 +90,10 @@ import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.components.rememberFoodThumbnail
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 enum class SavedTab { RECENTS, FREQUENT, FAVORITES }
@@ -122,42 +126,36 @@ fun SavedMealsSheet(
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
 
-    var recents by remember { mutableStateOf<List<FoodEntry>>(emptyList()) }
-    var frequent by remember { mutableStateOf<List<FrequentFoodGroup>>(emptyList()) }
-
     // Favorites are a reactive Flow now (ordered list of FoodEntry copies),
     // so the UI updates as soon as toggleFavorite/moveFavorite writes back.
     val favorites by container.foodRepository.favorites.collectAsState(initial = emptyList())
     val favKeys by container.foodRepository.favoriteKeys.collectAsState(initial = emptySet())
 
-    // Substring + case-insensitive match against entry.name (or the Frequent
-    // group's template name).
     var searchQuery by remember { mutableStateOf("") }
     val isSearching = searchQuery.isNotBlank()
-    val filteredRecents = remember(recents, searchQuery) {
-        if (searchQuery.isBlank()) recents
-        else recents.filter { it.name.contains(searchQuery.trim(), ignoreCase = true) }
-    }
-    val filteredFrequent = remember(frequent, searchQuery) {
-        if (searchQuery.isBlank()) frequent
-        else frequent.filter { it.template.name.contains(searchQuery.trim(), ignoreCase = true) }
-    }
-    val filteredFavorites = remember(favorites, searchQuery) {
-        if (searchQuery.isBlank()) favorites
-        else favorites.filter { it.name.contains(searchQuery.trim(), ignoreCase = true) }
+    // The foods to search, prepared off the main thread. Null until they are ready.
+    val history by remember(tab) {
+        val repository = container.foodRepository
+        when (tab) {
+            SavedTab.RECENTS -> repository.loggedEntries.map { FoodHistory.recent(it) }
+            SavedTab.FREQUENT -> repository.loggedEntries.map { FoodHistory.frequent(it) }
+            SavedTab.FAVORITES -> repository.favorites.map { FoodHistory.favorites(it) }
+        }.flowOn(Dispatchers.Default)
+    }.collectAsState(initial = null)
+    // The rows on screen, which stay until those for the next letter are ready.
+    var results by remember(tab) { mutableStateOf<FoodHistory.Results?>(null) }
+    val listState = rememberLazyListState()
+    LaunchedEffect(history, searchQuery) {
+        val found = history?.search(searchQuery) ?: return@LaunchedEffect
+        // Results start at the first food, however far down the list was before.
+        if (found.query != results?.query) listState.requestScrollToItem(0)
+        results = found
     }
 
     // Run the legacy → ordered favorites migration once on mount so existing
     // users see their previous favorites in the new ordered list.
     LaunchedEffect(Unit) { container.foodRepository.migratedFavorites() }
 
-    LaunchedEffect(tab, favKeys) {
-        when (tab) {
-            SavedTab.RECENTS -> recents = container.foodRepository.recent(days = 30)
-            SavedTab.FREQUENT -> frequent = container.foodRepository.frequent(days = 90)
-            SavedTab.FAVORITES -> Unit  // driven by `favorites` Flow above
-        }
-    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
@@ -219,89 +217,77 @@ fun SavedMealsSheet(
                 Spacer(Modifier.height(14.dp))
             }
 
-            when (tab) {
-                SavedTab.RECENTS -> {
-                    if (filteredRecents.isEmpty()) {
-                        val msg = if (isSearching) stringResource(R.string.saved_meals_no_match)
-                                  else stringResource(R.string.saved_meals_no_logs)
-                        EmptyState(icon = if (isSearching) Icons.Outlined.Search else Icons.Outlined.Schedule, text = msg)
-                    } else {
-                        SavedList(items = filteredRecents, key = { it.id }) { entry ->
-                            SavedMealRow(
-                                entry = entry,
-                                isFavorite = entry.favoriteKey in favKeys,
-                                subtitle = null,
-                                imageStore = container.imageStore,
-                                onClick = { onRelogEntry(entry); onDismiss() }
-                            )
+            val shown = results
+            when {
+                shown == null -> QuietProgress()
+                // Drag-to-reorder is hidden during search since the
+                // filtered indices don't map back to the unfiltered
+                // favorites array — letting reorder run on a filtered
+                // list would silently swap the wrong items.
+                tab == SavedTab.FAVORITES && !isSearching && favorites.isNotEmpty() -> {
+                    FavoritesReorderableList(
+                        favorites = favorites,
+                        imageStore = container.imageStore,
+                        onTap = { entry -> onRelogEntry(entry); onDismiss() },
+                        onRemove = { entry ->
+                            scope.launch { container.foodRepository.toggleFavorite(entry) }
+                        },
+                        onMove = { from, to ->
+                            scope.launch { container.foodRepository.moveFavorite(from, to) }
                         }
-                    }
+                    )
                 }
-                SavedTab.FREQUENT -> {
-                    if (filteredFrequent.isEmpty()) {
-                        val msg = if (isSearching) stringResource(R.string.saved_meals_no_match)
-                                  else stringResource(R.string.saved_meals_no_logs)
-                        EmptyState(icon = if (isSearching) Icons.Outlined.Search else Icons.Outlined.Refresh, text = msg)
-                    } else {
-                        SavedList(items = filteredFrequent, key = { it.id }) { group ->
-                            SavedMealRow(
-                                entry = group.template,
-                                isFavorite = group.template.favoriteKey in favKeys,
-                                subtitle = stringResource(R.string.saved_meals_count_format, group.count),
-                                imageStore = container.imageStore,
-                                onClick = { onRelogEntry(group.template); onDismiss() }
-                            )
-                        }
-                    }
-                }
-                SavedTab.FAVORITES -> {
-                    if (favorites.isEmpty()) {
-                        EmptyState(
-                            icon = Icons.Outlined.Favorite,
-                            text = stringResource(R.string.saved_meals_no_favorites)
-                        )
-                    } else if (filteredFavorites.isEmpty()) {
-                        EmptyState(icon = Icons.Outlined.Search, text = stringResource(R.string.saved_meals_no_match))
-                    } else if (isSearching) {
-                        // Drag-to-reorder is hidden during search since the
-                        // filtered indices don't map back to the unfiltered
-                        // favorites array — letting reorder run on a filtered
-                        // list would silently swap the wrong items.
-                        SavedList(items = filteredFavorites, key = { it.id }) { entry ->
-                            SavedMealRow(
-                                entry = entry,
-                                isFavorite = true,
-                                subtitle = null,
-                                imageStore = container.imageStore,
-                                onClick = { onRelogEntry(entry); onDismiss() }
-                            )
-                        }
-                    } else {
-                        FavoritesReorderableList(
-                            favorites = favorites,
-                            imageStore = container.imageStore,
-                            onTap = { entry -> onRelogEntry(entry); onDismiss() },
-                            onRemove = { entry ->
-                                scope.launch { container.foodRepository.toggleFavorite(entry) }
-                            },
-                            onMove = { from, to ->
-                                scope.launch { container.foodRepository.moveFavorite(from, to) }
+                shown.foods.isEmpty() -> {
+                    val searched = shown.query.isNotEmpty()
+                    EmptyState(
+                        icon = when {
+                            searched -> Icons.Outlined.Search
+                            tab == SavedTab.RECENTS -> Icons.Outlined.Schedule
+                            tab == SavedTab.FREQUENT -> Icons.Outlined.Refresh
+                            else -> Icons.Outlined.Favorite
+                        },
+                        text = stringResource(
+                            when {
+                                searched -> R.string.saved_meals_no_match
+                                tab == SavedTab.FAVORITES -> R.string.saved_meals_no_favorites
+                                else -> R.string.saved_meals_no_logs
                             }
                         )
-                    }
+                    )
+                }
+                else -> SavedList(shown.foods, listState) { food ->
+                    SavedMealRow(
+                        entry = food.entry,
+                        isFavorite = food.entry.favoriteKey in favKeys,
+                        subtitle = food.count?.let { stringResource(R.string.saved_meals_count_format, it) } ?: food.date,
+                        imageStore = container.imageStore,
+                        onClick = { onRelogEntry(food.entry); onDismiss() }
+                    )
                 }
             }
         }
     }
 }
 
+/** Stays empty at first, so a list that is ready in a moment never flashes a spinner. */
 @Composable
-private fun <T> SavedList(
-    items: List<T>,
-    key: (T) -> Any,
-    row: @Composable (T) -> Unit
+private fun QuietProgress() {
+    var isSlow by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(400)
+        isSlow = true
+    }
+    Box(Modifier.fillMaxWidth().heightConstraint(), contentAlignment = Alignment.Center) {
+        if (isSlow) CircularProgressIndicator(color = AppColors.Calorie)
+    }
+}
+
+@Composable
+private fun SavedList(
+    foods: List<FoodHistory.Food>,
+    listState: LazyListState,
+    row: @Composable (FoodHistory.Food) -> Unit
 ) {
-    val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
         modifier = Modifier
@@ -309,17 +295,17 @@ private fun <T> SavedList(
             .heightConstraint()
             .blockSheetDragAtLazyListEdges(listState)
     ) {
-        itemsIndexed(items = items, key = { _, item -> key(item) }) { index, item ->
+        itemsIndexed(items = foods, key = { _, food -> food.key }) { index, food ->
             // The rows read as one card.
             val top = if (index == 0) AppLayout.CardCorner else 0.dp
-            val bottom = if (index == items.lastIndex) AppLayout.CardCorner else 0.dp
+            val bottom = if (index == foods.lastIndex) AppLayout.CardCorner else 0.dp
             Column(
                 Modifier
                     .clip(RoundedCornerShape(top, top, bottom, bottom))
                     .background(MaterialTheme.colorScheme.surface)
             ) {
                 if (index > 0) Divider()
-                row(item)
+                row(food)
             }
         }
     }

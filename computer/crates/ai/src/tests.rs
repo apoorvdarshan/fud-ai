@@ -1103,6 +1103,108 @@ async fn claude_gets_its_thoughts_back_after_a_tool() {
     }
 }
 
+/// GMI Cloud sells OpenAI's models as `openai/…`: GPT-6.2 and 6.3 take functions on the
+/// Responses API only, and every GPT takes `max_completion_tokens`.
+#[tokio::test]
+async fn gmi_cloud_gets_openai_models_the_way_it_documents_them() {
+    let server = Server::start(|asked| {
+        let body = asked.body();
+        if asked.line.ends_with("/responses") {
+            let results = body["input"].as_array().unwrap().iter().filter(|item| item["type"] == "function_call_output").count();
+            let output = if results == 0 {
+                json!([{ "type": "function_call", "call_id": "c0", "name": "get_steps", "arguments": "{\"from\":\"2026-01-01\",\"to\":\"2026-01-02\"}" },
+                    { "type": "function_call", "call_id": "c1", "name": "log_water", "arguments": "{\"amount\":250,\"unit\":\"ml\"}" }])
+            } else {
+                json!([{ "type": "message", "content": [{ "type": "output_text", "text": "You walked 4321 steps." }] }])
+            };
+            return (200, JSON, json!({ "status": "completed", "output": output }).to_string());
+        }
+        if body["messages"].to_string().contains("only the word OK") { chat("OK") } else { chat(&egg()) }
+    })
+    .await;
+    let setup = Setup::new().at("gmi", format!("{}/v1", server.url));
+    let ai = setup.open();
+
+    for model in [
+        "openai/gpt-6.2-sol",
+        "openai/gpt-6.2-astra",
+        "openai/gpt-6.3-astra",
+    ] {
+        let connected = ai
+            .connect(json!({ "provider": "gmi", "key": "k", "model": model }))
+            .await;
+        assert_eq!(connected["ok"], true, "{connected}");
+        let food = ai.analyze_food(say("an egg"), None).await;
+        assert_eq!(food["ok"], true, "{food}");
+        let asked = server.asked().pop().unwrap();
+        assert_eq!(asked.line, "POST /v1/chat/completions", "{model}");
+        let body = asked.body();
+        assert_eq!(body["max_completion_tokens"], 2048, "{body}");
+        assert!(body["max_tokens"].is_null(), "{body}");
+
+        let diary = Arc::new(Notes::default());
+        let (answer, events) = talk(
+            &ai,
+            diary.clone(),
+            json!([{ "role": "user", "content": "How far did I walk? And log 250 ml" }]),
+        )
+        .await;
+        check_coach(&diary, &answer, &events, "You walked 4321 steps.");
+        let asked = server.asked().pop().unwrap();
+        assert_eq!(
+            (asked.line.as_str(), asked.header("authorization")),
+            ("POST /v1/responses", Some("Bearer k")),
+            "{model}"
+        );
+        let body = asked.body();
+        assert_eq!(
+            (&body["model"], &body["tools"][0]["type"]),
+            (&json!(model), &json!("function"))
+        );
+        assert!(
+            body["messages"].is_null() && body["max_tokens"].is_null(),
+            "{body}"
+        );
+    }
+}
+
+/// Where GMI Cloud's own examples keep functions on Chat Completions, so does Coach.
+#[tokio::test]
+async fn gmi_cloud_keeps_other_models_on_chat_completions() {
+    let server = Server::start(|asked| {
+        if asked.body()["stream"] != true {
+            return chat("OK");
+        }
+        stream(&[
+            json!({ "choices": [{ "delta": { "content": "Hello." }, "finish_reason": "stop" }] }),
+        ])
+    })
+    .await;
+    let setup = Setup::new().at("gmi", format!("{}/v1", server.url));
+    let ai = setup.open();
+    for (model, limit, effort) in [
+        ("openai/gpt-6-sol", "max_completion_tokens", json!("none")),
+        ("openai/gpt-6.1-sol", "max_completion_tokens", Value::Null),
+        ("Qwen/Qwen3.8-Flash", "max_tokens", Value::Null),
+    ] {
+        ai.connect(json!({ "provider": "gmi", "key": "k", "model": model }))
+            .await;
+        let (answer, _) = talk(
+            &ai,
+            Arc::new(Notes::default()),
+            json!([{ "role": "user", "content": "Hi" }]),
+        )
+        .await;
+        assert_eq!(answer["ok"], true, "{answer}");
+        let asked = server.asked().pop().unwrap();
+        assert_eq!(asked.line, "POST /v1/chat/completions", "{model}");
+        let body = asked.body();
+        assert!(body[limit].is_number(), "{model}: {body}");
+        assert_eq!(body["reasoning_effort"], effort, "{model}");
+        assert!(!body["tools"].as_array().unwrap().is_empty());
+    }
+}
+
 #[tokio::test]
 async fn coach_works_with_a_model_that_knows_no_functions() {
     let server = Server::start(|asked| {

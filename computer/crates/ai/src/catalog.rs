@@ -859,7 +859,7 @@ impl Provider {
     pub fn token_limit_key(&self, model: &str) -> &'static str {
         let own_name = matches!(self.id, "openai" | "meta");
         if own_name
-            || (self.kind == Kind::Custom
+            || ((self.kind == Kind::Custom || self.id == "gmi")
                 && openai()
                     .completion_token_prefixes
                     .iter()
@@ -892,7 +892,7 @@ impl Provider {
         {
             return vec![("thinking", json!({ "type": "disabled" }))];
         }
-        if tools && (self.id == "openai" || self.kind == Kind::Custom) {
+        if tools && (matches!(self.id, "openai" | "gmi") || self.kind == Kind::Custom) {
             let name = bare(model);
             let plain = openai()
                 .tools_without_reasoning

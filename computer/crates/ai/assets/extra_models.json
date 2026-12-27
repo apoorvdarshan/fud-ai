@@ -92,7 +92,8 @@
     },
     {
       "id": "gmi",
-      "photoModels": ["google/gemini-3.5-flash-lite", "Qwen/Qwen3.8-Flash"]
+      "photoModels": ["google/gemini-3.5-flash-lite", "Qwen/Qwen3.8-Flash"],
+      "responsesForToolsPrefixes": ["openai/gpt-6.2-", "openai/gpt-6.3-"]
     },
     {
       "id": "bedrock",

@@ -33,6 +33,18 @@ same marketing version can share a feature summary while identifying different b
 
 Also fixed: Gemma could run out of memory when its download finished.
 
+## computer-v2.3.0
+
+The lists of AI models now stay up to date by themselves.
+
+• **New models without a new download.** Once a day at most, Fud AI gets the current list from fud-ai.app. It only holds model names. Nothing about you or your diary is sent. To turn it off, start Fud AI with `FUD_AI_NO_UPDATE_CHECK=1`.
+• **Lower cost for new setups.** OpenAI now starts with GPT-6 Luna and Anthropic with Claude Haiku 5.5. What you chose yourself stays.
+• **More models:** Gemini 3.8 Flash on OpenRouter, Kimi K3.2 Flash and Tencent Hy4.1 Flash. For your voice, Gemini Transcribe 1 and ElevenLabs Scribe v3.
+• A model that its company switched off is replaced by the current one.
+• **Mac:** `Fud-AI.dmg`. **Windows:** `Fud-AI-Setup.exe`. Open the new one and it takes the place of the old one. Your diary stays.
+
+The other files below are for the terminal. `npm install -g fud-ai@latest` or `brew upgrade fud-ai` gets that one.
+
 ## computer-v2.2.1
 
 A small fix for AI that runs on your own computer, such as Ollama or LM Studio.

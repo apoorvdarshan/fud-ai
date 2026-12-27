@@ -17,7 +17,7 @@ Every step can run again after a failure. What is public already is left alone.
 | npm | `fud-ai` and six `fud-ai-<system>-<cpu>` packages (Windows on ARM: `@apoorvdarshan/fud-ai-win32-arm64`) | `COMPUTER_PUBLISH_NPM` |
 | macOS signature | in the archives, npm, Homebrew and `Fud-AI.dmg` | `COMPUTER_SIGN_MACOS` |
 | crates.io | `fud-ai` and `fud-ai-*` | `COMPUTER_PUBLISH_CRATES` |
-| Homebrew tap | `Formula/fud-ai.rb` | `COMPUTER_UPDATE_TAP` |
+| Homebrew | builds it from the source on the release and follows new versions by itself | none |
 | winget, Scoop | files in the `packages` artifact, sent by hand. winget has two packages: `ApoorvDarshan.FudAI` is the app, `ApoorvDarshan.FudAI.CLI` the program for the terminal | none |
 
 ## Before the first release
@@ -25,7 +25,7 @@ Every step can run again after a failure. What is public already is left alone.
 - Make the GitHub environment `computer-release` that only `computer-v*` tags may use.
 - **npm:** done, all seven packages trust this workflow and environment. A new package has to be published once by hand from the artifact with `publish-npm.sh`, then `npm trust github <package> --file computer-release.yml --repo apoorvdarshan/fud-ai --env computer-release --allow-publish`.
 - **crates.io:** the same. The first time, run `release.py crates` in a throwaway checkout and `cargo publish --workspace --allow-dirty`. The parts are called `fud-ai-core` and so on there, because `fud-core` belongs to someone else.
-- **Homebrew:** nothing to set up. The tap looks at npm every six hours and updates its formula by itself. To have it at once, make a fine-grained token that can write the contents of `apoorvdarshan/homebrew-tap` and nothing else, save it as the secret `HOMEBREW_TAP_TOKEN` of the environment, and turn the switch on.
+- **Homebrew:** nothing to set up. `fud-ai` is in Homebrew's own list ([formula](https://github.com/Homebrew/homebrew-core/blob/main/Formula/f/fud-ai.rb)), which looks for new `computer-v*` tags. `fud-ai-<version>-source.tar.gz` has to stay on every release.
 - The JavaScript program in `plugins/fud-ai/server` is no longer on npm. The Claude and Cursor plugins and the download for Claude Desktop still use it, because it needs no program per system.
 - **macOS:** `sign-macos.sh` signs both programs, the app and its image and has Apple check them, so a download from the browser opens without a warning. The certificate (`DEVELOPER_ID_APPLICATION_P12` and `_PASSWORD`) ends on 1 February 2027. Releases stop at that step then, until a new one is saved; what was signed before keeps working.
 

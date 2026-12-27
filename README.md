@@ -105,7 +105,7 @@ There is a light mode, too. The screens are real, with made-up data, captured wi
 | **Mac** | [Download](https://www.fud-ai.app/download) | macOS 12 or newer, Apple silicon or Intel |
 | **Windows** | [Download](https://www.fud-ai.app/download) | Windows 10 or 11, also on ARM |
 | **Browser** | `npx fud-ai web` | macOS, Windows or Linux |
-| **Terminal** | `npx fud-ai tui`, or `brew install apoorvdarshan/tap/fud-ai` | macOS, Windows or Linux |
+| **Terminal** | `npx fud-ai tui`, or `brew install fud-ai` | macOS, Windows or Linux |
 
 The computer can keep its own diary, or show and change the one on your phone.
 

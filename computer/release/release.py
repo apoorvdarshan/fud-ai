@@ -4,7 +4,7 @@
     release.py version [TAG]                 print the version; fail when the tag is another one
     release.py archive TARGET PROGRAM OUT    one download, such as fud-ai-macos-arm64.tar.gz
     release.py npm ARCHIVES OUT              the npm packages, one folder each, from the downloads
-    release.py manifests ARCHIVES OUT        SHA256SUMS, Homebrew, Scoop and winget files
+    release.py manifests ARCHIVES OUT        SHA256SUMS, Scoop and winget files
     release.py crates                        rename and version the crates in this checkout for crates.io
 """
 
@@ -140,11 +140,6 @@ def manifests(archives: Path, out: Path) -> None:
     if len(notes) == 2:
         write(out / "NOTES.md", notes[1].split("\n## ")[0].strip() + "\n")
     write(out / "SHA256SUMS", "".join(f"{digest}  {name}\n" for name, digest in digests.items()))
-
-    formula = (HERE / "homebrew.rb.in").read_text().replace("@VERSION@", number)
-    for name in ["darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64"]:
-        formula = formula.replace(f"@URL {name}@", urls[name]).replace(f"@SHA {name}@", sums[name])
-    write(out / "homebrew/fud-ai.rb", formula)
 
     windows = {"64bit": "win32-x64", "arm64": "win32-arm64"}
     download = f"{REPOSITORY}/releases/download/computer-v$version/"

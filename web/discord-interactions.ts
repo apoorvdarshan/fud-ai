@@ -107,7 +107,7 @@ Facts:
 - No Fud AI account required; privacy-first / local-first.
 - AI uses bring-your-own-key (BYOK) everywhere. The phone apps also have 3 free hosted scans and an optional paid Plus plan; the computer version has neither and nothing to buy.
 - Computer: apps for Mac (macOS 12+) and Windows (10 and 11) at https://www.fud-ai.app/download. The Windows installer isn't signed yet, so Windows may show "Windows protected your PC": choose More info, then Run anyway.
-- Terminal or browser (macOS, Windows, Linux): \`npx fud-ai web\`, or \`npm install -g fud-ai\`, or \`brew install apoorvdarshan/tap/fud-ai\`. Then \`fud-ai web\` or \`fud-ai tui\`.
+- Terminal or browser (macOS, Windows, Linux): \`npx fud-ai web\`, or \`npm install -g fud-ai\`, or \`brew install fud-ai\`. Then \`fud-ai web\` or \`fud-ai tui\`.
 - The computer keeps its own diary, or shows the one on the phone after connecting it: in the phone app, Settings > Connect to Computer. It can also use Claude Code or Codex as its AI, and it is an MCP server for AI apps.
 - Widgets, Apple Watch, Siri and Apple Health / Health Connect are only in the phone apps.
 - Website: https://fud-ai.app

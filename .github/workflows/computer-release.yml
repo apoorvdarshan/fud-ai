@@ -8,7 +8,6 @@
 #   COMPUTER_PUBLISH_CRATES  crates.io (trusted publishing, no secret)
 #   COMPUTER_SIGN_MACOS      signs the macOS programs and the app and has Apple check them, also when
 #                            started by hand (secrets DEVELOPER_ID_APPLICATION_* and APP_STORE_CONNECT_*)
-#   COMPUTER_UPDATE_TAP      the Homebrew tap (secret HOMEBREW_TAP_TOKEN: contents of the tap only)
 name: Computer release
 
 on:
@@ -52,10 +51,9 @@ jobs:
           RELEASE: ${{ vars.COMPUTER_RELEASE }}
           NPM: ${{ vars.COMPUTER_PUBLISH_NPM }}
           CRATES: ${{ vars.COMPUTER_PUBLISH_CRATES }}
-          TAP: ${{ vars.COMPUTER_UPDATE_TAP }}
           SIGN: ${{ vars.COMPUTER_SIGN_MACOS }}
         run: |
-          for switch in "$RELEASE" "$NPM" "$CRATES" "$TAP" "$SIGN"; do
+          for switch in "$RELEASE" "$NPM" "$CRATES" "$SIGN"; do
             [[ "$switch" =~ ^(true|false|)$ ]] || { echo "::error::A switch must be true or false"; exit 1; }
           done
           publishes=false
@@ -465,26 +463,3 @@ jobs:
           # The names in Cargo.toml were just changed, so the checkout isn't clean.
           cd computer
           cargo publish --workspace --allow-dirty
-
-  homebrew:
-    needs: [check, github]
-    if: needs.check.outputs.publishes == 'true' && vars.COMPUTER_UPDATE_TAP == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: computer-release
-    permissions: {}
-    env:
-      VERSION: ${{ needs.check.outputs.version }}
-      GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-      FORMULA: repos/apoorvdarshan/homebrew-tap/contents/Formula/fud-ai.rb
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: packages
-      - name: Update the formula
-        run: |
-          new=$(base64 -w0 manifests/homebrew/fud-ai.rb)
-          old=$(gh api "$FORMULA")
-          if [[ "$(jq -r .content <<< "$old" | tr -d '\n')" == "$new" ]]; then echo "The tap has it already"; exit 0; fi
-          gh api --method PUT "$FORMULA" --silent \
-            -f message="fud-ai $VERSION" -f content="$new" -f sha="$(jq -r .sha <<< "$old")"

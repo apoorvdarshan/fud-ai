@@ -100,11 +100,6 @@ class Release(unittest.TestCase):
         sums = dict(reversed(line.split()) for line in (out / "SHA256SUMS").read_text().splitlines())
         self.assertEqual(set(sums), {file.name for file in self.archives.iterdir()})
         self.assertEqual(sums["Fud-AI.dmg"], hashlib.sha256(b"Fud-AI.dmg").hexdigest())
-        formula = (out / "homebrew/fud-ai.rb").read_text()
-        self.assertNotIn("@", formula)
-        for system in ["macos", "linux"]:
-            for cpu in ["arm64", "x64"]:
-                self.assertIn(sums[f"fud-ai-{system}-{cpu}.tar.gz"], formula)
         scoop = json.loads((out / "scoop/fud-ai.json").read_text())
         self.assertEqual(scoop["architecture"]["arm64"]["hash"], sums["fud-ai-windows-arm64.zip"])
         self.assertIn("$version/fud-ai-windows-x64.zip", scoop["autoupdate"]["architecture"]["64bit"]["url"])

@@ -70,7 +70,7 @@ export default {
     ] },
     { title: "Fud AI no computador", blocks: [
       "O Fud AI também tem um [app grátis para Mac e Windows](/download) (página em inglês). Ele usa a sua própria IA e funciona sozinho ou junto com o diário do celular. Por enquanto, está só em inglês.",
-      "Usa Linux ou prefere o terminal? Instale com `npm install -g fud-ai` ou `brew install apoorvdarshan/tap/fud-ai`. Depois, `fud-ai web` abre o Fud AI no navegador e `fud-ai tui`, no próprio terminal.",
+      "Usa Linux ou prefere o terminal? Instale com `npm install -g fud-ai` ou `brew install fud-ai`. Depois, `fud-ai web` abre o Fud AI no navegador e `fud-ai tui`, no próprio terminal.",
     ] },
     { title: "Em português e de código aberto", blocks: [
       "O app para iPhone, iPad e Android está disponível em 19 idiomas, incluindo o português do Brasil. O código-fonte está no [GitHub](https://github.com/apoorvdarshan/fud-ai), aberto para quem quiser conferir.",

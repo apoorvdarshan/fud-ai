@@ -5,6 +5,27 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## android-v9.6.0
+
+• Speak instead of typing: a microphone on the note for meal photos, on Reprocess with AI, and on your custom instructions for the AI.
+• Type a sum like 250−30 when you edit an ingredient, enter a food by hand, or correct a nutrition number.
+• Nutrients widget with up to 8 nutrients, and a color for each nutrient in Settings → App Settings → Nutrient Colors.
+• Google Drive backup keeps running after the first hour, says what went wrong when it can't, and never replaces a backup it hasn't seen.
+• A quick slide on the tab bar lands on the tab under your finger.
+• Fixed: Gemma on the phone could give unreadable answers. It now runs on the processor.
+• Import from Health Connect says more clearly why nothing was found.
+
+## ios-v9.6.0
+
+• Talk instead of typing: a microphone on the note for meal photos, on Reprocess with AI, and on your custom instructions for the AI.
+• Type a sum like 250−30 when you edit an ingredient, enter a food by hand, or correct a nutrition number.
+• Nutrients widget: choose up to 8 nutrients for your Home Screen. Each nutrient can have its own color in Settings → App Settings → Nutrient Colors.
+• Edit Food: change a food's emoji, or add a photo.
+• Foods from a barcode or typed by hand get a matching emoji. It comes from your diary, your own AI if you set one up (it gets the food's name), or a built-in list. It never uses a Plus or Pro scan. Turn it off in Settings → App Settings → Automatic Food Emojis.
+• Day Starts At: if you eat after midnight, your food and water day can begin later. Settings → Tracking & Notifications.
+
+Fixed: Gemma on the iPhone could give unreadable answers, and the box for typing a meal could flicker on iOS 27.0.
+
 ## android-v9.5.0
 
 • Edit Food: change a food's emoji, or add a photo.

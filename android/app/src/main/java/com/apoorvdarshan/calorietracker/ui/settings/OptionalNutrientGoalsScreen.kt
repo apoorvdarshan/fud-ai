@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -50,7 +51,7 @@ import com.apoorvdarshan.calorietracker.models.OptionalNutrient
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
-import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.theme.nutrientColor
 import com.apoorvdarshan.calorietracker.ui.util.valueWithUnit
 
 @Composable
@@ -125,11 +126,13 @@ private fun OptionalNutrientGoalRow(
     value: Int,
     onClick: () -> Unit
 ) {
+    val color = nutrientColor(nutrient.food)
     SettingRow(
         stringResource(nutrient.displayNameRes),
         valueWithUnit(if (nutrient.goalScale == 1) value.toString() else nutrient.goalText(value), nutrient.unit),
         icon = nutrient.icon(),
-        leadingContent = nutrient.letters()?.let { letters -> { NutrientLetters(letters) } },
+        color = color,
+        leadingContent = nutrient.letters()?.let { letters -> { NutrientLetters(letters, color) } },
         onClick = onClick
     )
 }
@@ -179,14 +182,14 @@ private fun OptionalNutrient.letters(): String? = when (this) {
 
 /** One or two letters in a ring, drawn like the outline icons around it. */
 @Composable
-private fun NutrientLetters(letters: String) {
+private fun NutrientLetters(letters: String, color: Color) {
     Box(
-        Modifier.size(19.dp).border(1.7.dp, AppColors.Calorie, CircleShape).clearAndSetSemantics {},
+        Modifier.size(19.dp).border(1.7.dp, color, CircleShape).clearAndSetSemantics {},
         contentAlignment = Alignment.Center
     ) {
         // Sized like an icon, so it doesn't outgrow its ring with large text.
         val size = with(LocalDensity.current) { (if (letters.length == 1) 11.dp else 9.dp).toSp() }
-        Text(letters, fontSize = size, lineHeight = size, fontWeight = FontWeight.Bold, color = AppColors.Calorie)
+        Text(letters, fontSize = size, lineHeight = size, fontWeight = FontWeight.Bold, color = color)
     }
 }
 

@@ -8,6 +8,8 @@
     <string name="widget_protein_description">一目了然查看今日的蛋白质进度。</string>
     <string name="widget_water_label">Fud AI 饮水</string>
     <string name="widget_water_description">一眼查看今天的饮水进度。</string>
+    <string name="widget_nutrients_label">营养素</string>
+    <string name="widget_nutrients_description">以列表显示你选择的最多 8 种营养素。</string>
     <string name="widget_log_food_label">记录食物</string>
     <string name="widget_log_food_description">轻点即可直接以所选记录方式打开 Fud AI。</string>
     <string name="widget_log_food_choose">选择轻点小组件时打开哪种记录方式。</string>
@@ -800,6 +802,11 @@
     <string name="settings_app_language_system">系统默认</string>
     <string name="sheet_app_language">语言</string>
     <string name="settings_theme_color">主题颜色</string>
+    <string name="settings_nutrient_colors">营养素颜色</string>
+    <string name="nutrient_color_same">与主题颜色相同</string>
+    <string name="nutrient_colors_changed_format">已更改 %1$d 项</string>
+    <string name="nutrient_colors_reset_all">全部重置</string>
+    <string name="nutrient_colors_footer">用于主页、营养详情和小组件。卡路里保持主题颜色。</string>
     <string name="sheet_theme_color">主题颜色</string>
     <string name="sheet_theme_color_footer">更改用于标签页、按钮、图标、图表和进度环的 App 主色调。</string>
     <string name="theme_color_fud_pink">Fud 粉</string>
@@ -1488,6 +1495,9 @@
     <string name="share_meal">分享餐食</string>
     <string name="label_total">总计</string>
     <string name="home_nutrient_cards">主页营养卡片</string>
+    <string name="nutrients_widget">营养素小组件</string>
+    <string name="nutrients_widget_pick">选择 1–8 种营养素</string>
+    <string name="nutrients_widget_footer">这些会显示在主屏幕的“营养素”小组件中。</string>
     <string name="home_nutrients">主页营养素</string>
     <string name="measurement_history">测量历史</string>
     <string name="body_measurements_title">身体测量</string>

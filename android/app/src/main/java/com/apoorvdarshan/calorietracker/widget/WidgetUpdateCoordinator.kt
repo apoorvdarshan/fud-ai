@@ -23,6 +23,7 @@ object WidgetUpdateCoordinator {
         ProteinAppWidget(),
         AllMetricsAppWidget(),
         WaterAppWidget(),
+        NutrientsAppWidget(),
         // No data, but they follow the theme colour.
         VoiceAssistantAppWidget(),
         LogFoodAppWidget()

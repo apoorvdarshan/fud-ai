@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
@@ -36,13 +37,12 @@ import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider as GlanceColorProvider
 import com.apoorvdarshan.calorietracker.MainActivity
 import com.apoorvdarshan.calorietracker.ui.util.valueWithUnit
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.WidgetNutrient
 import com.apoorvdarshan.calorietracker.models.WidgetSnapshot
-import kotlinx.coroutines.flow.first
 
 class CalorieAppWidget : FudGlanceAppWidget() {
 
@@ -51,15 +51,12 @@ class CalorieAppWidget : FudGlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        // Never let a data-read failure leave the widget stuck on the loading layout — fall back to
-        // an empty snapshot so provideContent always runs and the widget renders.
-        val snapshot = runCatching {
-            PreferencesStore(context).widgetSnapshot.first()?.takeUnless { it.isStale }
-        }.getOrNull() ?: WidgetSnapshot.empty()
-
+        val snapshots = storedSnapshots(context)
+        val initial = snapshots.current()
         provideContent {
             GlanceTheme {
-                CalorieWidgetContent(snapshot)
+                val stored = snapshots.latest(initial)
+                CalorieWidgetContent(stored?.takeUnless { it.isStale } ?: WidgetSnapshot.empty())
             }
         }
     }
@@ -182,11 +179,12 @@ internal fun energyLeftText(snapshot: WidgetSnapshot): String {
 }
 
 @Composable
-internal fun WidgetHeader(iconRes: Int, label: String) {
+internal fun WidgetHeader(iconRes: Int, label: String, tint: GlanceColorProvider? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Image(
             provider = ImageProvider(iconRes),
             contentDescription = null,
+            colorFilter = tint?.let { ColorFilter.tint(it) },
             modifier = GlanceModifier.size(12.dp)
         )
         Spacer(modifier = GlanceModifier.width(4.dp))
@@ -304,8 +302,8 @@ internal fun NutrientBarsRow(
                     Box(modifier = GlanceModifier.defaultWeight()) {
                         NutrientLoadingBarCell(
                             nutrient = nutrient,
-                            startHex = snapshot.themeStartHex,
-                            endHex = snapshot.themeEndHex,
+                            startHex = nutrient.colorStartHex ?: snapshot.themeStartHex,
+                            endHex = nutrient.colorEndHex ?: snapshot.themeEndHex,
                             widthDp = cellWidth,
                             barHeightDp = barHeightDp,
                             valueFontSp = valueFontSp

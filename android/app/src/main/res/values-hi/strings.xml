@@ -8,6 +8,8 @@
     <string name="widget_protein_description">आज की प्रोटीन प्रगति एक नज़र में देखें।</string>
     <string name="widget_water_label">Fud AI पानी</string>
     <string name="widget_water_description">आज पानी की प्रगति एक नज़र में देखें।</string>
+    <string name="widget_nutrients_label">पोषक तत्व</string>
+    <string name="widget_nutrients_description">आपके चुने हुए 8 तक पोषक तत्व, एक सूची में।</string>
     <string name="widget_log_food_label">खाना लॉग करें</string>
     <string name="widget_log_food_description">Fud AI को सीधे अपने चुने हुए लॉग करने के तरीके में खोलने के लिए टैप करें।</string>
     <string name="widget_log_food_choose">चुनें कि विजेट पर टैप करने पर लॉग करने का कौन-सा तरीका खुले।</string>
@@ -806,6 +808,11 @@
     <string name="settings_app_language_system">सिस्टम डिफ़ॉल्ट</string>
     <string name="sheet_app_language">भाषा</string>
     <string name="settings_theme_color">थीम का रंग</string>
+    <string name="settings_nutrient_colors">पोषक तत्वों के रंग</string>
+    <string name="nutrient_color_same">थीम के रंग जैसा</string>
+    <string name="nutrient_colors_changed_format">%1$d बदले गए</string>
+    <string name="nutrient_colors_reset_all">सभी रीसेट करें</string>
+    <string name="nutrient_colors_footer">होम, पोषण विवरण और विजेट में इस्तेमाल होते हैं। कैलोरी थीम के रंग में ही रहती है।</string>
     <string name="sheet_theme_color">थीम का रंग</string>
     <string name="sheet_theme_color_footer">टैब, बटन, आइकन, चार्ट और प्रगति रिंग में उपयोग होने वाला ऐप का मुख्य रंग बदलता है।</string>
     <string name="theme_color_fud_pink">फ़ड पिंक</string>
@@ -1499,6 +1506,9 @@
     <string name="share_meal">भोजन शेयर करें</string>
     <string name="label_total">कुल</string>
     <string name="home_nutrient_cards">होम के पोषक तत्व कार्ड</string>
+    <string name="nutrients_widget">पोषक तत्व विजेट</string>
+    <string name="nutrients_widget_pick">1–8 पोषक तत्व चुनें</string>
+    <string name="nutrients_widget_footer">ये आपकी होम स्क्रीन के पोषक तत्व विजेट में दिखते हैं।</string>
     <string name="home_nutrients">होम के पोषक तत्व</string>
     <string name="measurement_history">माप इतिहास</string>
     <string name="body_measurements_title">शरीर के माप</string>

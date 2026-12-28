@@ -33,6 +33,8 @@
     <string name="widget_protein_description">See today\'s protein progress at a glance.</string>
     <string name="widget_water_label">Fud AI Water</string>
     <string name="widget_water_description">See today\'s water progress at a glance.</string>
+    <string name="widget_nutrients_label">Nutrients</string>
+    <string name="widget_nutrients_description">Up to 8 nutrients of your choice, as a list.</string>
     <string name="widget_log_food_label">Log Food</string>
     <string name="widget_log_food_description">Tap to open Fud AI directly into your chosen logging method.</string>
     <string name="widget_log_food_choose">Choose which logging flow opens when you tap the widget.</string>
@@ -906,6 +908,11 @@
     <string name="settings_app_language_system">System default</string>
     <string name="sheet_app_language">Language</string>
     <string name="settings_theme_color">Theme Color</string>
+    <string name="settings_nutrient_colors">Nutrient Colors</string>
+    <string name="nutrient_color_same">Same as Theme Color</string>
+    <string name="nutrient_colors_changed_format">%1$d changed</string>
+    <string name="nutrient_colors_reset_all">Reset All</string>
+    <string name="nutrient_colors_footer">Used on Home, in Nutrition Details and in the widgets. Calories keep the Theme Color.</string>
     <string name="sheet_theme_color">Theme Color</string>
     <string name="sheet_theme_color_footer">Changes the main app color used for tabs, buttons, icons, charts, and progress rings.</string>
     <string name="theme_color_fud_pink">Fud Pink</string>
@@ -1349,6 +1356,9 @@
     <string name="share_meal">Share Meal</string>
     <string name="label_total">Total</string>
     <string name="home_nutrient_cards">Home Nutrient Cards</string>
+    <string name="nutrients_widget">Nutrients Widget</string>
+    <string name="nutrients_widget_pick">Choose 1–8 Nutrients</string>
+    <string name="nutrients_widget_footer">These show in the Nutrients widget on your home screen.</string>
     <string name="home_nutrients">Home Nutrients</string>
     <string name="measurement_history">Measurement History</string>
     <string name="body_measurements_title">Body Measurements</string>

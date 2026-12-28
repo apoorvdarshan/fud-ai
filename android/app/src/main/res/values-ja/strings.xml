@@ -8,6 +8,8 @@
     <string name="widget_protein_description">今日のタンパク質の進捗をひと目で確認。</string>
     <string name="widget_water_label">Fud AI 水分</string>
     <string name="widget_water_description">今日の水分補給の進捗をひと目で確認できます。</string>
+    <string name="widget_nutrients_label">栄養素</string>
+    <string name="widget_nutrients_description">選んだ栄養素を8個までリストで表示します。</string>
     <string name="widget_log_food_label">食事を記録</string>
     <string name="widget_log_food_description">タップすると、選んだ記録方法でFud AIが直接開きます。</string>
     <string name="widget_log_food_choose">ウィジェットをタップしたときに開く記録方法を選択します。</string>
@@ -800,6 +802,11 @@
     <string name="settings_app_language_system">システムのデフォルト</string>
     <string name="sheet_app_language">言語</string>
     <string name="settings_theme_color">テーマカラー</string>
+    <string name="settings_nutrient_colors">栄養素の色</string>
+    <string name="nutrient_color_same">テーマカラーと同じ</string>
+    <string name="nutrient_colors_changed_format">%1$d個を変更</string>
+    <string name="nutrient_colors_reset_all">すべてリセット</string>
+    <string name="nutrient_colors_footer">ホーム、栄養詳細、ウィジェットで使われます。カロリーはテーマカラーのままです。</string>
     <string name="sheet_theme_color">テーマカラー</string>
     <string name="sheet_theme_color_footer">タブ、ボタン、アイコン、グラフ、進捗リングに使われるアプリのメインカラーを変更します。</string>
     <string name="theme_color_fud_pink">Fudピンク</string>
@@ -1488,6 +1495,9 @@
     <string name="share_meal">食事を共有</string>
     <string name="label_total">合計</string>
     <string name="home_nutrient_cards">ホームの栄養素カード</string>
+    <string name="nutrients_widget">栄養素ウィジェット</string>
+    <string name="nutrients_widget_pick">栄養素を1〜8個選択</string>
+    <string name="nutrients_widget_footer">ホーム画面の「栄養素」ウィジェットに表示されます。</string>
     <string name="home_nutrients">ホームの栄養素</string>
     <string name="measurement_history">測定履歴</string>
     <string name="body_measurements_title">身体測定値</string>

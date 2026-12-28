@@ -29,6 +29,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -39,6 +40,7 @@ import androidx.navigation.NavHostController
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.ActivityLevel
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
+import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MaintenanceBreakdown
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.WeightDisplayFormatter
@@ -51,6 +53,7 @@ import com.apoorvdarshan.calorietracker.ui.components.WorkoutCaloriesDialog
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.theme.nutrientColor
 import java.util.Locale
 import kotlin.math.abs
 
@@ -196,6 +199,7 @@ internal fun GoalSettings(
                 label = stringResource(R.string.macro_protein),
                 value = stringResource(R.string.grams_value_format, p.effectiveProtein),
                 icon = Icons.Outlined.EggAlt,
+                color = nutrientColor(HomeTopNutrient.PROTEIN),
                 locked = p.isMacroLocked(AutoBalanceMacro.PROTEIN),
                 lockEnabled = lockEnabled,
                 onClick = { openGoal(SettingsSheet.PROTEIN) }
@@ -205,6 +209,7 @@ internal fun GoalSettings(
                 label = stringResource(R.string.macro_carbs),
                 value = stringResource(R.string.grams_value_format, p.effectiveCarbs),
                 icon = Icons.Outlined.Grain,
+                color = nutrientColor(HomeTopNutrient.CARBS),
                 locked = p.isMacroLocked(AutoBalanceMacro.CARBS),
                 lockEnabled = lockEnabled,
                 onClick = { openGoal(SettingsSheet.CARBS) }
@@ -214,6 +219,7 @@ internal fun GoalSettings(
                 label = stringResource(R.string.macro_fat),
                 value = stringResource(R.string.grams_value_format, p.effectiveFat),
                 icon = Icons.Outlined.WaterDrop,
+                color = nutrientColor(HomeTopNutrient.FAT),
                 locked = p.isMacroLocked(AutoBalanceMacro.FAT),
                 lockEnabled = lockEnabled,
                 onClick = { openGoal(SettingsSheet.FAT) }
@@ -287,11 +293,12 @@ private fun LockableGoalRow(
     label: String,
     value: String,
     icon: ImageVector,
+    color: Color = AppColors.Calorie,
     locked: Boolean,
     lockEnabled: Boolean,
     onClick: () -> Unit
 ) {
-    SettingRow(label, value, icon = icon, onClick = onClick, trailing = {
+    SettingRow(label, value, icon = icon, color = color, onClick = onClick, trailing = {
         Icon(
             if (locked) Icons.Filled.Lock else Icons.Outlined.LockOpen,
             contentDescription = stringResource(

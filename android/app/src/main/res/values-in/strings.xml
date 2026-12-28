@@ -33,6 +33,8 @@
     <string name="widget_protein_description">Lihat sekilas progres protein hari ini.</string>
     <string name="widget_water_label">Air Fud AI</string>
     <string name="widget_water_description">Lihat sekilas progres air hari ini.</string>
+    <string name="widget_nutrients_label">Nutrisi</string>
+    <string name="widget_nutrients_description">Sampai 8 nutrisi pilihanmu dalam satu daftar.</string>
     <string name="widget_log_food_label">Catat Makanan</string>
     <string name="widget_log_food_description">Ketuk untuk membuka Fud AI langsung ke metode pencatatan pilihanmu.</string>
     <string name="widget_log_food_choose">Pilih metode pencatatan yang terbuka saat kamu mengetuk widget.</string>
@@ -893,6 +895,11 @@
     <string name="settings_app_language_system">Default sistem</string>
     <string name="sheet_app_language">Bahasa</string>
     <string name="settings_theme_color">Warna Tema</string>
+    <string name="settings_nutrient_colors">Warna Nutrisi</string>
+    <string name="nutrient_color_same">Sama dengan Warna Tema</string>
+    <string name="nutrient_colors_changed_format">%1$d diubah</string>
+    <string name="nutrient_colors_reset_all">Reset Semua</string>
+    <string name="nutrient_colors_footer">Dipakai di Beranda, Detail Nutrisi, dan widget. Kalori tetap memakai Warna Tema.</string>
     <string name="sheet_theme_color">Warna Tema</string>
     <string name="sheet_theme_color_footer">Mengubah warna utama aplikasi untuk tab, tombol, ikon, grafik, dan cincin progres.</string>
     <string name="theme_color_fud_pink">Pink Fud</string>
@@ -1333,6 +1340,9 @@
     <string name="share_meal">Bagikan Makanan</string>
     <string name="label_total">Total</string>
     <string name="home_nutrient_cards">Kartu Nutrisi Beranda</string>
+    <string name="nutrients_widget">Widget Nutrisi</string>
+    <string name="nutrients_widget_pick">Pilih 1–8 Nutrisi</string>
+    <string name="nutrients_widget_footer">Ini tampil di widget Nutrisi di layar utamamu.</string>
     <string name="home_nutrients">Nutrisi di Beranda</string>
     <string name="measurement_history">Riwayat Ukuran</string>
     <string name="body_measurements_title">Ukuran Tubuh</string>

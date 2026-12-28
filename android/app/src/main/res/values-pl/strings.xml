@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Zobacz dzisiejszy postęp białka w skrócie.</string>
     <string name="widget_water_label">Fud AI Woda</string>
     <string name="widget_water_description">Dzisiejsze postępy w piciu wody w jednym spojrzeniu.</string>
+    <string name="widget_nutrients_label">Składniki odżywcze</string>
+    <string name="widget_nutrients_description">Do 8 wybranych składników odżywczych na liście.</string>
     <string name="widget_log_food_label">Dodaj posiłek</string>
     <string name="widget_log_food_description">Stuknij, aby otworzyć Fud AI od razu w wybranej metodzie dodawania.</string>
     <string name="widget_log_food_choose">Wybierz, która metoda dodawania otworzy się po stuknięciu widżetu.</string>
@@ -824,6 +826,11 @@
     <string name="settings_app_language_system">Domyślny systemowy</string>
     <string name="sheet_app_language">Język</string>
     <string name="settings_theme_color">Kolor motywu</string>
+    <string name="settings_nutrient_colors">Kolory składników</string>
+    <string name="nutrient_color_same">Taki jak kolor motywu</string>
+    <string name="nutrient_colors_changed_format">Zmieniono: %1$d</string>
+    <string name="nutrient_colors_reset_all">Resetuj wszystkie</string>
+    <string name="nutrient_colors_footer">Używane na ekranie głównym, w szczegółach odżywiania i w widżetach. Kalorie zachowują kolor motywu.</string>
     <string name="sheet_theme_color">Kolor motywu</string>
     <string name="sheet_theme_color_footer">Zmienia główny kolor aplikacji używany w kartach, przyciskach, ikonach, wykresach i pierścieniach postępu.</string>
     <string name="theme_color_fud_pink">Róż Fud</string>
@@ -1529,6 +1536,9 @@
     <string name="share_meal">Udostępnij posiłek</string>
     <string name="label_total">Suma</string>
     <string name="home_nutrient_cards">Karty składników na ekranie głównym</string>
+    <string name="nutrients_widget">Widżet składników</string>
+    <string name="nutrients_widget_pick">Wybierz 1–8 składników</string>
+    <string name="nutrients_widget_footer">Pokazują się w widżecie Składniki odżywcze na ekranie głównym telefonu.</string>
     <string name="home_nutrients">Składniki na ekranie głównym</string>
     <string name="measurement_history">Historia pomiarów</string>
     <string name="body_measurements_title">Pomiary ciała</string>

@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Bugünün protein ilerlemesine tek bakışta göz atın.</string>
     <string name="widget_water_label">Fud AI Su</string>
     <string name="widget_water_description">Bugünün su ilerlemesine tek bakışta göz atın.</string>
+    <string name="widget_nutrients_label">Besinler</string>
+    <string name="widget_nutrients_description">Seçtiğiniz en fazla 8 besin, liste halinde.</string>
     <string name="widget_log_food_label">Yiyecek Kaydet</string>
     <string name="widget_log_food_description">Seçtiğiniz kayıt yöntemini doğrudan Fud AI\'da açmak için dokunun.</string>
     <string name="widget_log_food_choose">Araç takımına dokunduğunuzda hangi kayıt akışının açılacağını seçin.</string>
@@ -823,6 +825,11 @@
     <string name="settings_app_language_system">Sistem varsayılanı</string>
     <string name="sheet_app_language">Dil</string>
     <string name="settings_theme_color">Tema Rengi</string>
+    <string name="settings_nutrient_colors">Besin Renkleri</string>
+    <string name="nutrient_color_same">Tema Rengiyle Aynı</string>
+    <string name="nutrient_colors_changed_format">%1$d değiştirildi</string>
+    <string name="nutrient_colors_reset_all">Tümünü Sıfırla</string>
+    <string name="nutrient_colors_footer">Ana Sayfa, Beslenme Ayrıntıları ve widget\'larda kullanılır. Kalori, Tema Rengi\'nde kalır.</string>
     <string name="sheet_theme_color">Tema Rengi</string>
     <string name="sheet_theme_color_footer">Sekmeler, düğmeler, simgeler, grafikler ve ilerleme halkaları için kullanılan ana uygulama rengini değiştirir.</string>
     <string name="theme_color_fud_pink">Fud Pembe</string>
@@ -1251,6 +1258,9 @@
     <string name="share_meal">Öğünü Paylaş</string>
     <string name="label_total">Toplam</string>
     <string name="home_nutrient_cards">Ana Sayfa Besin Kartları</string>
+    <string name="nutrients_widget">Besinler Widget\'ı</string>
+    <string name="nutrients_widget_pick">1–8 Besin Seçin</string>
+    <string name="nutrients_widget_footer">Bunlar ana ekranınızdaki Besinler widget\'ında gösterilir.</string>
     <string name="home_nutrients">Ana Sayfa Besinleri</string>
     <string name="measurement_history">Ölçüm Geçmişi</string>
     <string name="body_measurements_title">Vücut Ölçüleri</string>

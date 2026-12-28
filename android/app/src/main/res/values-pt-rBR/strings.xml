@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Veja seu progresso de proteína de hoje em um piscar.</string>
     <string name="widget_water_label">Fud AI Água</string>
     <string name="widget_water_description">Veja seu progresso de água de hoje num relance.</string>
+    <string name="widget_nutrients_label">Nutrientes</string>
+    <string name="widget_nutrients_description">Até 8 nutrientes à sua escolha, em uma lista.</string>
     <string name="widget_log_food_label">Registrar comida</string>
     <string name="widget_log_food_description">Toque para abrir o Fud AI direto no método de registro escolhido.</string>
     <string name="widget_log_food_choose">Escolha qual método de registro abre ao tocar no widget.</string>
@@ -807,6 +809,11 @@
     <string name="settings_app_language_system">Padrão do sistema</string>
     <string name="sheet_app_language">Idioma</string>
     <string name="settings_theme_color">Cor do tema</string>
+    <string name="settings_nutrient_colors">Cores dos nutrientes</string>
+    <string name="nutrient_color_same">Igual à cor do tema</string>
+    <string name="nutrient_colors_changed_format">Alterados: %1$d</string>
+    <string name="nutrient_colors_reset_all">Redefinir tudo</string>
+    <string name="nutrient_colors_footer">Usadas no Início, em Detalhes nutricionais e nos widgets. As calorias mantêm a cor do tema.</string>
     <string name="sheet_theme_color">Cor do tema</string>
     <string name="sheet_theme_color_footer">Muda a cor principal do app usada em abas, botões, ícones, gráficos e anéis de progresso.</string>
     <string name="theme_color_fud_pink">Rosa Fud</string>
@@ -1505,6 +1512,9 @@
     <string name="share_meal">Compartilhar refeição</string>
     <string name="label_total">Total</string>
     <string name="home_nutrient_cards">Cartões de nutrientes do Início</string>
+    <string name="nutrients_widget">Widget de nutrientes</string>
+    <string name="nutrients_widget_pick">Escolha de 1 a 8 nutrientes</string>
+    <string name="nutrients_widget_footer">Eles aparecem no widget Nutrientes da sua tela inicial.</string>
     <string name="home_nutrients">Nutrientes do Início</string>
     <string name="measurement_history">Histórico de medições</string>
     <string name="body_measurements_title">Medidas corporais</string>

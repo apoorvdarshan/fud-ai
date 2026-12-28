@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Переглядайте сьогоднішній прогрес споживання білка.</string>
     <string name="widget_water_label">Вода Fud AI</string>
     <string name="widget_water_description">Переглядайте сьогоднішній прогрес споживання води.</string>
+    <string name="widget_nutrients_label">Нутрієнти</string>
+    <string name="widget_nutrients_description">До 8 нутрієнтів на ваш вибір у вигляді списку.</string>
     <string name="widget_log_food_label">Записати їжу</string>
     <string name="widget_log_food_description">Торкніться, щоб відкрити Fud AI одразу у вибраному способі запису.</string>
     <string name="widget_log_food_choose">Виберіть, який спосіб запису відкриється після торкання віджета.</string>
@@ -839,6 +841,11 @@
     <string name="settings_app_language_system">Як у системі</string>
     <string name="sheet_app_language">Мова</string>
     <string name="settings_theme_color">Колір теми</string>
+    <string name="settings_nutrient_colors">Кольори нутрієнтів</string>
+    <string name="nutrient_color_same">Як колір теми</string>
+    <string name="nutrient_colors_changed_format">Змінено: %1$d</string>
+    <string name="nutrient_colors_reset_all">Скинути все</string>
+    <string name="nutrient_colors_footer">Використовуються на Головній, у деталях харчування та у віджетах. Калорії зберігають колір теми.</string>
     <string name="sheet_theme_color">Колір теми</string>
     <string name="sheet_theme_color_footer">Змінює основний колір застосунку, що використовується для вкладок, кнопок, піктограм, діаграм та кілець прогресу.</string>
     <string name="theme_color_fud_pink">Рожевий Fud</string>
@@ -1273,6 +1280,9 @@
     <string name="share_meal">Поділитися стравою</string>
     <string name="label_total">Разом</string>
     <string name="home_nutrient_cards">Картки нутрієнтів (Головна)</string>
+    <string name="nutrients_widget">Віджет «Нутрієнти»</string>
+    <string name="nutrients_widget_pick">Виберіть 1–8 нутрієнтів</string>
+    <string name="nutrients_widget_footer">Відображаються у віджеті «Нутрієнти» на головному екрані телефону.</string>
     <string name="home_nutrients">Нутрієнти на головній</string>
     <string name="measurement_history">Історія вимірювань</string>
     <string name="body_measurements_title">Вимірювання тіла</string>

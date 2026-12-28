@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Voyez votre progression en protéines du jour en un coup d\'œil.</string>
     <string name="widget_water_label">Fud AI Eau</string>
     <string name="widget_water_description">Vois ta progression d’hydratation du jour en un coup d’œil.</string>
+    <string name="widget_nutrients_label">Nutriments</string>
+    <string name="widget_nutrients_description">Jusqu’à 8 nutriments de votre choix, sous forme de liste.</string>
     <string name="widget_log_food_label">Ajouter un repas</string>
     <string name="widget_log_food_description">Touche pour ouvrir Fud AI directement sur la méthode d’ajout choisie.</string>
     <string name="widget_log_food_choose">Choisis la méthode d’ajout qui s’ouvre quand tu touches le widget.</string>
@@ -807,6 +809,11 @@
     <string name="settings_app_language_system">Valeur par défaut du système</string>
     <string name="sheet_app_language">Langue</string>
     <string name="settings_theme_color">Couleur du thème</string>
+    <string name="settings_nutrient_colors">Couleurs des nutriments</string>
+    <string name="nutrient_color_same">Comme la couleur du thème</string>
+    <string name="nutrient_colors_changed_format">Modifiées : %1$d</string>
+    <string name="nutrient_colors_reset_all">Tout réinitialiser</string>
+    <string name="nutrient_colors_footer">Utilisées dans l’accueil, les détails nutritionnels et les widgets. Les calories gardent la couleur du thème.</string>
     <string name="sheet_theme_color">Couleur du thème</string>
     <string name="sheet_theme_color_footer">Modifie la couleur principale de l’app utilisée pour les onglets, boutons, icônes, graphiques et anneaux de progression.</string>
     <string name="theme_color_fud_pink">Rose Fud</string>
@@ -1505,6 +1512,9 @@
     <string name="share_meal">Partager le repas</string>
     <string name="label_total">Total</string>
     <string name="home_nutrient_cards">Cartes nutriments de l’accueil</string>
+    <string name="nutrients_widget">Widget Nutriments</string>
+    <string name="nutrients_widget_pick">Choisissez 1 à 8 nutriments</string>
+    <string name="nutrients_widget_footer">Ils s’affichent dans le widget Nutriments de votre écran d’accueil.</string>
     <string name="home_nutrients">Nutriments de l’accueil</string>
     <string name="measurement_history">Historique des mesures</string>
     <string name="body_measurements_title">Mesures corporelles</string>

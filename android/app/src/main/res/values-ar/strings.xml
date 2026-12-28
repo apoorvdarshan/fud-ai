@@ -8,6 +8,8 @@
     <string name="widget_protein_description">اطّلع على تقدم البروتين اليوم في لمحة.</string>
     <string name="widget_water_label">ماء Fud AI</string>
     <string name="widget_water_description">اطّلع على تقدّم شرب الماء اليوم بلمحة سريعة.</string>
+    <string name="widget_nutrients_label">العناصر الغذائية</string>
+    <string name="widget_nutrients_description">حتى 8 عناصر غذائية من اختيارك في قائمة.</string>
     <string name="widget_log_food_label">تسجيل الطعام</string>
     <string name="widget_log_food_description">اضغط لفتح Fud AI مباشرةً على طريقة التسجيل التي اخترتها.</string>
     <string name="widget_log_food_choose">اختر طريقة التسجيل التي تُفتح عند الضغط على الأداة.</string>
@@ -838,6 +840,11 @@
     <string name="settings_app_language_system">الإعداد الافتراضي للنظام</string>
     <string name="sheet_app_language">اللغة</string>
     <string name="settings_theme_color">لون السمة</string>
+    <string name="settings_nutrient_colors">ألوان العناصر الغذائية</string>
+    <string name="nutrient_color_same">مثل لون السمة</string>
+    <string name="nutrient_colors_changed_format">تم تغيير: %1$d</string>
+    <string name="nutrient_colors_reset_all">إعادة تعيين الكل</string>
+    <string name="nutrient_colors_footer">تُستخدم في الرئيسية وتفاصيل التغذية والأدوات. تحتفظ السعرات الحرارية بلون السمة.</string>
     <string name="sheet_theme_color">لون السمة</string>
     <string name="sheet_theme_color_footer">يغيّر اللون الرئيسي للتطبيق المستخدم في علامات التبويب والأزرار والأيقونات والرسوم البيانية وحلقات التقدم.</string>
     <string name="theme_color_fud_pink">وردي Fud</string>
@@ -1555,6 +1562,9 @@
     <string name="share_meal">مشاركة الوجبة</string>
     <string name="label_total">الإجمالي</string>
     <string name="home_nutrient_cards">بطاقات العناصر الغذائية في الرئيسية</string>
+    <string name="nutrients_widget">أداة العناصر الغذائية</string>
+    <string name="nutrients_widget_pick">اختر من 1 إلى 8 عناصر غذائية</string>
+    <string name="nutrients_widget_footer">تظهر هذه في أداة العناصر الغذائية على شاشتك الرئيسية.</string>
     <string name="home_nutrients">العناصر الغذائية في الرئيسية</string>
     <string name="measurement_history">سجلّ القياسات</string>
     <string name="body_measurements_title">مقاييس الجسم</string>

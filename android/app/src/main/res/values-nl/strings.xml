@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Bekijk in één oogopslag je eiwitvoortgang van vandaag.</string>
     <string name="widget_water_label">Fud AI Water</string>
     <string name="widget_water_description">Bekijk je watervoortgang van vandaag in één oogopslag.</string>
+    <string name="widget_nutrients_label">Voedingsstoffen</string>
+    <string name="widget_nutrients_description">Tot 8 voedingsstoffen naar keuze, in een lijst.</string>
     <string name="widget_log_food_label">Eten loggen</string>
     <string name="widget_log_food_description">Tik om Fud AI direct te openen met je gekozen logmethode.</string>
     <string name="widget_log_food_choose">Kies welke logmethode opent als je op de widget tikt.</string>
@@ -806,6 +808,11 @@
     <string name="settings_app_language_system">Systeemstandaard</string>
     <string name="sheet_app_language">Taal</string>
     <string name="settings_theme_color">Themakleur</string>
+    <string name="settings_nutrient_colors">Kleuren voedingsstoffen</string>
+    <string name="nutrient_color_same">Zelfde als themakleur</string>
+    <string name="nutrient_colors_changed_format">%1$d gewijzigd</string>
+    <string name="nutrient_colors_reset_all">Alles resetten</string>
+    <string name="nutrient_colors_footer">Gebruikt op Home, in Voedingsdetails en in de widgets. Calorieën houden de themakleur.</string>
     <string name="sheet_theme_color">Themakleur</string>
     <string name="sheet_theme_color_footer">Wijzigt de hoofdkleur van de app voor tabbladen, knoppen, symbolen, grafieken en voortgangsringen.</string>
     <string name="theme_color_fud_pink">Fud-roze</string>
@@ -1499,6 +1506,9 @@
     <string name="share_meal">Maaltijd delen</string>
     <string name="label_total">Totaal</string>
     <string name="home_nutrient_cards">Voedingsstofkaarten op Home</string>
+    <string name="nutrients_widget">Widget Voedingsstoffen</string>
+    <string name="nutrients_widget_pick">Kies 1–8 voedingsstoffen</string>
+    <string name="nutrients_widget_footer">Deze staan in de widget Voedingsstoffen op je startscherm.</string>
     <string name="home_nutrients">Voedingsstoffen op Home</string>
     <string name="measurement_history">Metingsgeschiedenis</string>
     <string name="body_measurements_title">Lichaamsmetingen</string>

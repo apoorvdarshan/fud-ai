@@ -8,6 +8,8 @@
     <string name="widget_protein_description">오늘의 단백질 진행 상황을 한눈에 확인하세요.</string>
     <string name="widget_water_label">Fud AI 수분</string>
     <string name="widget_water_description">오늘의 수분 섭취 진행 상황을 한눈에 확인하세요.</string>
+    <string name="widget_nutrients_label">영양소</string>
+    <string name="widget_nutrients_description">원하는 영양소를 최대 8개까지 목록으로 표시합니다.</string>
     <string name="widget_log_food_label">음식 기록</string>
     <string name="widget_log_food_description">탭하면 선택한 기록 방법으로 Fud AI가 바로 열립니다.</string>
     <string name="widget_log_food_choose">위젯을 탭했을 때 열릴 기록 방법을 선택하세요.</string>
@@ -800,6 +802,11 @@
     <string name="settings_app_language_system">시스템 기본값</string>
     <string name="sheet_app_language">언어</string>
     <string name="settings_theme_color">테마 색상</string>
+    <string name="settings_nutrient_colors">영양소 색상</string>
+    <string name="nutrient_color_same">테마 색상과 동일</string>
+    <string name="nutrient_colors_changed_format">%1$d개 변경됨</string>
+    <string name="nutrient_colors_reset_all">모두 초기화</string>
+    <string name="nutrient_colors_footer">홈, 영양 상세, 위젯에 사용됩니다. 칼로리는 테마 색상을 유지합니다.</string>
     <string name="sheet_theme_color">테마 색상</string>
     <string name="sheet_theme_color_footer">탭, 버튼, 아이콘, 차트, 진행률 링에 사용되는 앱의 기본 색상을 변경합니다.</string>
     <string name="theme_color_fud_pink">Fud 핑크</string>
@@ -1488,6 +1495,9 @@
     <string name="share_meal">식사 공유</string>
     <string name="label_total">합계</string>
     <string name="home_nutrient_cards">홈 영양소 카드</string>
+    <string name="nutrients_widget">영양소 위젯</string>
+    <string name="nutrients_widget_pick">영양소 1~8개 선택</string>
+    <string name="nutrients_widget_footer">홈 화면의 영양소 위젯에 표시됩니다.</string>
     <string name="home_nutrients">홈 영양소</string>
     <string name="measurement_history">측정 기록</string>
     <string name="body_measurements_title">신체 측정</string>

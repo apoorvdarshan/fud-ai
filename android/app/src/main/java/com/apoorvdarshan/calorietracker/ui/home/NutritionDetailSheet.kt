@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -41,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -82,6 +84,7 @@ import com.apoorvdarshan.calorietracker.ui.components.amountText
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import com.apoorvdarshan.calorietracker.ui.components.homeNumber
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.theme.nutrientColor
 import com.apoorvdarshan.calorietracker.ui.util.formattedWholeNumber
 
 /** The day's nutrients in full, opened from View More on Home. Mirrors iOS `NutritionDetailView`. */
@@ -91,6 +94,7 @@ fun NutritionDetailSheet(
     entries: List<FoodEntry>,
     profile: UserProfile?,
     homeTopNutrients: List<HomeTopNutrient>,
+    widgetNutrients: List<HomeTopNutrient>,
     optionalGoals: OptionalNutrientGoals,
     waterTrackingEnabled: Boolean,
     /** Null on a planned day: only food can be planned. */
@@ -99,10 +103,12 @@ fun NutritionDetailSheet(
     waterUnit: WaterUnit,
     aminoAcidsEnabled: Boolean = false,
     onHomeTopNutrientsChange: (List<HomeTopNutrient>) -> Unit,
+    onWidgetNutrientsChange: (List<HomeTopNutrient>) -> Unit,
     onDismiss: () -> Unit
 ) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var showHomeCardsPicker by remember { mutableStateOf(false) }
+    var showWidgetPicker by remember { mutableStateOf(false) }
     val calories = entries.sumOf { it.calories }
     val protein = entries.sumOf { it.protein }
     val carbs = entries.sumOf { it.carbs }
@@ -137,10 +143,21 @@ fun NutritionDetailSheet(
             item { SectionHeader(stringResource(R.string.nutrition_section_home_cards)) }
             item {
                 Card {
-                    HomeCardsRow(
-                        selected = homeTopNutrients,
-                        waterTrackingEnabled = waterTrackingEnabled,
+                    PicksRow(
+                        title = stringResource(R.string.home_nutrient_cards),
+                        icon = Icons.Filled.GridView,
+                        selected = homeTopNutrients.take(4),
+                        alsoShown = if (waterTrackingEnabled) stringResource(R.string.water) else null,
+                        tag = "nutrition.homeCards",
                         onClick = { showHomeCardsPicker = true }
+                    )
+                    Hairline()
+                    PicksRow(
+                        title = stringResource(R.string.nutrients_widget),
+                        icon = Icons.Filled.Widgets,
+                        selected = widgetNutrients,
+                        tag = "nutrition.widget",
+                        onClick = { showWidgetPicker = true }
                     )
                 }
             }
@@ -176,11 +193,11 @@ fun NutritionDetailSheet(
                 Card {
                     DetailRow(stringResource(R.string.nutrition_label_calories), LocalEnergyUnit.current.displayValue(calories).formattedWholeNumber(), energyUnitLabel(), goal = LocalEnergyUnit.current.displayValue(profile?.effectiveCalories ?: 2000).formattedWholeNumber(), progress = fraction(calories.toDouble(), profile?.effectiveCalories ?: 2000))
                     Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_protein), homeNumber(protein), stringResource(R.string.unit_g), goal = (profile?.effectiveProtein ?: 150).formattedWholeNumber(), progress = fraction(protein, profile?.effectiveProtein ?: 150))
+                    DetailRow(stringResource(R.string.nutrition_label_protein), homeNumber(protein), stringResource(R.string.unit_g), goal = (profile?.effectiveProtein ?: 150).formattedWholeNumber(), progress = fraction(protein, profile?.effectiveProtein ?: 150), color = nutrientColor(HomeTopNutrient.PROTEIN))
                     Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_carbs), homeNumber(carbs), stringResource(R.string.unit_g), goal = (profile?.effectiveCarbs ?: 220).formattedWholeNumber(), progress = fraction(carbs, profile?.effectiveCarbs ?: 220))
+                    DetailRow(stringResource(R.string.nutrition_label_carbs), homeNumber(carbs), stringResource(R.string.unit_g), goal = (profile?.effectiveCarbs ?: 220).formattedWholeNumber(), progress = fraction(carbs, profile?.effectiveCarbs ?: 220), color = nutrientColor(HomeTopNutrient.CARBS))
                     Hairline()
-                    DetailRow(stringResource(R.string.nutrition_label_fat), homeNumber(fat), stringResource(R.string.unit_g), goal = (profile?.effectiveFat ?: 70).formattedWholeNumber(), progress = fraction(fat, profile?.effectiveFat ?: 70))
+                    DetailRow(stringResource(R.string.nutrition_label_fat), homeNumber(fat), stringResource(R.string.unit_g), goal = (profile?.effectiveFat ?: 70).formattedWholeNumber(), progress = fraction(fat, profile?.effectiveFat ?: 70), color = nutrientColor(HomeTopNutrient.FAT))
                 }
             }
 
@@ -246,6 +263,13 @@ fun NutritionDetailSheet(
             onDismiss = { showHomeCardsPicker = false }
         )
     }
+    if (showWidgetPicker) {
+        WidgetNutrientPickerDialog(
+            selected = widgetNutrients,
+            onSave = onWidgetNutrientsChange,
+            onDismiss = { showWidgetPicker = false }
+        )
+    }
 }
 
 @Composable
@@ -254,29 +278,33 @@ private fun Card(content: @Composable ColumnScope.() -> Unit) = AppCard(padding 
 @Composable
 private fun SectionHeader(title: String) = AppSectionTitle(title, Modifier.padding(start = 14.dp, top = 12.dp))
 
+/** Opens a picker and names what is picked in it. */
 @Composable
-private fun HomeCardsRow(
+private fun PicksRow(
+    title: String,
+    icon: ImageVector,
     selected: List<HomeTopNutrient>,
-    waterTrackingEnabled: Boolean,
+    tag: String,
+    /** Stands after the picks without being one of them. */
+    alsoShown: String? = null,
     onClick: () -> Unit
 ) {
-    val names = selected.take(4).map { stringResource(it.displayNameRes) } +
-        listOfNotNull(if (waterTrackingEnabled) stringResource(R.string.water) else null)
+    val names = selected.map { stringResource(it.displayNameRes) } + listOfNotNull(alsoShown)
     Row(
         Modifier
             .fillMaxWidth()
-            .testTag("nutrition.homeCards")
+            .testTag(tag)
             .clickable(onClick = onClick)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        AppIconTile(Icons.Filled.GridView)
+        AppIconTile(icon)
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.home_nutrient_cards), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+            Text(title, fontSize = 17.sp, fontWeight = FontWeight.Medium)
             Text(
                 names.joinToString(", "),
-                modifier = Modifier.testTag("nutrition.homeCards.summary"),
+                modifier = Modifier.testTag("$tag.summary"),
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -313,23 +341,73 @@ private fun HomeTopNutrientPickerDialog(
         }
     }
 
+    NutrientPickerDialog(
+        title = stringResource(R.string.home_nutrients),
+        hint = stringResource(
+            if (waterTrackingEnabled) R.string.home_nutrients_pick_three_water
+            else R.string.home_nutrients_pick_four
+        ),
+        draft = draft,
+        showsFixedWater = waterTrackingEnabled,
+        onToggle = ::toggle,
+        canSave = draft.size in 1..selectionLimit,
+        onSave = { onSave(HomeTopNutrient.normalized(draft)) },
+        onDismiss = onDismiss
+    )
+}
+
+/** What the Nutrients widget lists. When it is full, the other nutrients can't be tapped. */
+@Composable
+private fun WidgetNutrientPickerDialog(
+    selected: List<HomeTopNutrient>,
+    onSave: (List<HomeTopNutrient>) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var draft by remember(selected) { mutableStateOf(selected) }
+    val isFull = draft.size >= HomeTopNutrient.WIDGET_LIMIT
+
+    NutrientPickerDialog(
+        title = stringResource(R.string.nutrients_widget),
+        hint = stringResource(R.string.nutrients_widget_pick),
+        footer = stringResource(R.string.nutrients_widget_footer),
+        draft = draft,
+        isEnabled = { it in draft || !isFull },
+        onToggle = { nutrient ->
+            draft = when {
+                nutrient !in draft -> if (isFull) draft else draft + nutrient
+                draft.size > 1 -> draft - nutrient
+                else -> draft
+            }
+        },
+        canSave = draft.isNotEmpty(),
+        onSave = { onSave(draft) },
+        onDismiss = onDismiss
+    )
+}
+
+@Composable
+private fun NutrientPickerDialog(
+    title: String,
+    hint: String,
+    draft: List<HomeTopNutrient>,
+    onToggle: (HomeTopNutrient) -> Unit,
+    canSave: Boolean,
+    onSave: () -> Unit,
+    onDismiss: () -> Unit,
+    footer: String? = null,
+    isEnabled: (HomeTopNutrient) -> Boolean = { true },
+    showsFixedWater: Boolean = false
+) {
     FudGlassDialog(onDismissRequest = onDismiss) {
-        Text(stringResource(R.string.home_nutrients), fontSize = 22.sp, fontWeight = FontWeight.Bold)
-        Text(
-            stringResource(
-                if (waterTrackingEnabled) R.string.home_nutrients_pick_three_water
-                else R.string.home_nutrients_pick_four
-            ),
-            fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Text(title, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text(hint, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         LazyColumn(
             Modifier
                 .fillMaxWidth()
                 .heightIn(max = 430.dp).weight(1f, fill = false).testTag("nutrition.picker.options"),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            if (waterTrackingEnabled) {
+            if (showsFixedWater) {
                 item(key = "fixed-water") {
                     Row(
                         Modifier
@@ -372,36 +450,42 @@ private fun HomeTopNutrientPickerDialog(
                     )
                 }
                 items(nutrients, key = { it.name }) { nutrient ->
-                    PickerRow(nutrient, checked = nutrient in draft, onToggle = { toggle(nutrient) })
+                    PickerRow(
+                        nutrient, checked = nutrient in draft, enabled = isEnabled(nutrient), onToggle = { onToggle(nutrient) }
+                    )
                 }
             }
+        }
+        if (footer != null) {
+            Text(footer, fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         FudGlassDialogActions(
             primaryText = stringResource(R.string.action_done),
             modifier = Modifier.testTag("nutrition.picker.actions"),
             onPrimary = {
-                onSave(HomeTopNutrient.normalized(draft))
+                onSave()
                 onDismiss()
             },
             dismissText = stringResource(R.string.action_cancel),
             onDismiss = onDismiss,
-            primaryEnabled = draft.size in 1..selectionLimit
+            primaryEnabled = canSave
         )
     }
 }
 
 @Composable
-private fun PickerRow(nutrient: HomeTopNutrient, checked: Boolean, onToggle: () -> Unit) {
+private fun PickerRow(nutrient: HomeTopNutrient, checked: Boolean, enabled: Boolean, onToggle: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.4f)
             .clip(RoundedCornerShape(AppLayout.FieldCorner))
             .background(
                 if (checked) AppColors.Calorie.copy(alpha = 0.1f)
                 else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
             )
             .testTag("nutrition.picker.${nutrient.name}")
-            .toggleable(value = checked, role = Role.Checkbox) { onToggle() }
+            .toggleable(value = checked, enabled = enabled, role = Role.Checkbox) { onToggle() }
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -450,7 +534,8 @@ private fun NutrientRow(nutrient: FoodNutrient, amount: Double?, goal: OptionalN
         amount?.let { nutrient.amountText(it) } ?: UNKNOWN_AMOUNT,
         stringResource(nutrient.unitRes),
         goal = goal?.let { it.goalText(goals.valueFor(it)) },
-        progress = goal?.let { fraction(amount ?: 0.0, goals.goalFor(it)) }
+        progress = goal?.let { fraction(amount ?: 0.0, goals.goalFor(it)) },
+        color = nutrientColor(nutrient)
     )
 }
 

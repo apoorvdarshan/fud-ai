@@ -57,6 +57,7 @@ import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
 import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
+import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
 import com.apoorvdarshan.calorietracker.models.MealType
@@ -79,6 +80,7 @@ import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.theme.nutrientColor
 import com.apoorvdarshan.calorietracker.ui.util.gramsText
 import java.time.Instant
 import java.time.ZoneId
@@ -749,21 +751,24 @@ private fun WhatIfMealImpactDialog(
                         label = stringResource(R.string.nutrition_label_protein),
                         added = "+${whatIfGrams(entry.protein)}",
                         total = profile?.let { "${whatIfGrams(after.protein)} / ${stringResource(R.string.grams_value_format, it.effectiveProtein)}" }
-                            ?: whatIfGrams(after.protein)
+                            ?: whatIfGrams(after.protein),
+                        color = nutrientColor(HomeTopNutrient.PROTEIN)
                     )
                     SheetHairline()
                     WhatIfImpactRow(
                         label = stringResource(R.string.nutrition_label_carbs),
                         added = "+${whatIfGrams(entry.carbs)}",
                         total = profile?.let { "${whatIfGrams(after.carbs)} / ${stringResource(R.string.grams_value_format, it.effectiveCarbs)}" }
-                            ?: whatIfGrams(after.carbs)
+                            ?: whatIfGrams(after.carbs),
+                        color = nutrientColor(HomeTopNutrient.CARBS)
                     )
                     SheetHairline()
                     WhatIfImpactRow(
                         label = stringResource(R.string.nutrition_label_fat),
                         added = "+${whatIfGrams(entry.fat)}",
                         total = profile?.let { "${whatIfGrams(after.fat)} / ${stringResource(R.string.grams_value_format, it.effectiveFat)}" }
-                            ?: whatIfGrams(after.fat)
+                            ?: whatIfGrams(after.fat),
+                        color = nutrientColor(HomeTopNutrient.FAT)
                     )
                 }
 
@@ -819,14 +824,15 @@ private fun WhatIfMealImpactDialog(
 private fun WhatIfImpactRow(
     label: String,
     added: String,
-    total: String
+    total: String,
+    color: Color = AppColors.Calorie
 ) {
     SheetRow {
         Column(Modifier.weight(1f)) {
             Text(label, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
             Text(total, fontSize = 13.sp, lineHeight = 18.sp, color = sheetGrey)
         }
-        Text(added, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = AppColors.Calorie)
+        Text(added, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = color)
     }
 }
 

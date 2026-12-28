@@ -149,7 +149,7 @@ private fun NutrientLineCell(line: NutrientLine, snapshot: WidgetSnapshot, plan:
                 style = TextStyle(
                     color = WidgetTheme.primaryTextProvider,
                     fontWeight = FontWeight.Medium,
-                    fontSize = plan.nameSp(line).sp
+                    fontSize = plan.nameSp.sp
                 ),
                 maxLines = 1,
                 modifier = modifier
@@ -238,22 +238,20 @@ private class WidgetTextMeasure(resources: Resources) : WidgetText {
 
 /**
  * How the widget lists its nutrients: as many as fit, in order, without cutting a text. Two columns
- * when the widget is wide, one when it is narrow or tall. A long name first gets smaller, then
- * every amount moves below its name.
+ * when the widget is wide, one when it is narrow or tall. For long names the text gets smaller, then
+ * every amount moves below its name. All names have one size, so the rows line up.
  */
 internal data class NutrientsWidgetLayout(
     val columns: Int,
     val count: Int,
     val stacked: Boolean,
     val textSp: Int,
+    val nameSp: Int,
     val cellWidthDp: Float,
     val gapDp: Float,
-    val showsTitle: Boolean,
-    private val smallerNames: Map<String, Int>
+    val showsTitle: Boolean
 ) {
     val restSp: Int get() = restSp(textSp)
-
-    fun nameSp(line: NutrientLine): Int = smallerNames[line.nutrient.id] ?: nameSp(textSp)
 
     companion object {
         const val COLUMN_GAP = 14f
@@ -268,6 +266,8 @@ internal data class NutrientsWidgetLayout(
         /** Between a name and its amount on one line. */
         private const val NAME_GAP = 6f
         private const val SMALLEST_NAME_SP = 9
+        /** How much smaller than usual the names may be next to their amounts. */
+        private const val NAME_SHRINK_SP = 2
         private val TEXT_SIZES = listOf(15, 14, 13, 12, 11)
 
         private fun nameSp(textSp: Int) = textSp - 1
@@ -289,7 +289,7 @@ internal data class NutrientsWidgetLayout(
             }
             val best = choices.maxByOrNull { it.count }
                 // Smaller than any launcher allows, or enormous text: show the first one anyway.
-                ?: NutrientsWidgetLayout(1, 1, true, TEXT_SIZES.last(), widthDp, 0f, false, emptyMap())
+                ?: NutrientsWidgetLayout(1, 1, true, TEXT_SIZES.last(), SMALLEST_NAME_SP, widthDp, 0f, false)
             return best.spread(heightDp, lines, title, text)
         }
 
@@ -302,16 +302,15 @@ internal data class NutrientsWidgetLayout(
             val rows = ((heightDp + MIN_GAP) / (rowHeight + MIN_GAP)).toInt()
             val count = minOf(lines.size, rows * columns)
             if (count == 0) return null
-            val smaller = mutableMapOf<String, Int>()
+            var nameSp = nameSp(textSp)
+            val smallest = (nameSp - NAME_SHRINK_SP).coerceAtLeast(SMALLEST_NAME_SP)
             for (line in lines.take(count)) {
                 val amount = text.width(line.amount, textSp, bold = true) + text.width(line.rest, restSp(textSp), bold = false)
                 val room = if (stacked) cell else cell - amount - NAME_GAP
                 if (amount > cell) return null
-                val size = (nameSp(textSp) downTo SMALLEST_NAME_SP).firstOrNull { text.width(line.name, it, bold = true) <= room }
-                    ?: return null
-                if (size != nameSp(textSp)) smaller[line.nutrient.id] = size
+                nameSp = (nameSp downTo smallest).firstOrNull { text.width(line.name, it, bold = true) <= room } ?: return null
             }
-            return NutrientsWidgetLayout(columns, count, stacked, textSp, cell, MIN_GAP, false, smaller)
+            return NutrientsWidgetLayout(columns, count, stacked, textSp, nameSp, cell, MIN_GAP, false)
         }
 
         private fun rowHeight(lines: List<NutrientLine>, stacked: Boolean, textSp: Int, text: WidgetText): Float {

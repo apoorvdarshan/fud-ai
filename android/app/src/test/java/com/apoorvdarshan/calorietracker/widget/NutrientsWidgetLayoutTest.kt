@@ -45,7 +45,7 @@ class NutrientsWidgetLayoutTest {
             val plan = plan(width, height, long, text)
             if (plan.textSp == 11 && plan.count == 1 && plan.stacked) continue // The last resort.
             for (line in long.take(plan.count)) {
-                val name = text.width(line.name, plan.nameSp(line), true)
+                val name = text.width(line.name, plan.nameSp, true)
                 val amount = text.width(line.amount, plan.textSp, true) + text.width(line.rest, plan.restSp, false)
                 val used = if (plan.stacked) maxOf(name, amount) else name + amount
                 assertTrue("$width×$height: ${line.name}", used <= plan.cellWidthDp)

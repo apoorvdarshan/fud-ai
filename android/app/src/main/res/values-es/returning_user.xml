@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Elige una o ambas.</string>
     <string name="returning_drive_title">Restaurar desde Google Drive</string>
     <string name="returning_drive_detail">Tu copia completa: diario, fotos, entrenamientos y ajustes, si antes activaste la copia de seguridad en Drive.</string>
-    <string name="returning_drive_note">El inicio de sesión solo se usa para encontrar tu copia. Google puede mostrar una advertencia adicional hasta que se verifique la app.</string>
+    <string name="returning_drive_note">El inicio de sesión solo se usa para encontrar tu copia.</string>
     <string name="returning_health_title">Importar desde Health Connect</string>
     <string name="returning_health_detail">Comidas, peso, grasa corporal y calorías de entrenamiento que Fud AI guardó en Health Connect. Con una copia de seguridad, solo se añade lo que le falta.</string>
     <string name="returning_health_update">Primero instala o actualiza Health Connect desde la Play Store.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Esta copia es de una versión más reciente de Fud AI. Actualiza la app e inténtalo de nuevo.</string>
     <string name="returning_drive_setup_missing">Esta copia no incluye una configuración terminada, así que vamos a terminarla ahora.</string>
     <string name="returning_health_importing">Importando desde Health Connect…</string>
-    <string name="returning_health_nothing">Aún no hay nada que importar desde Health Connect.</string>
+    <string name="returning_health_nothing">Health Connect en este teléfono no tiene nada de Fud AI. Si tus comidas siguen en tu teléfono anterior, activa allí la copia en Google Drive y luego restáurala aquí.</string>
     <string name="returning_health_nothing_new">Tu copia de seguridad ya tenía todo lo de Health Connect.</string>
     <string name="returning_health_denied">Health Connect no compartió ningún dato. Puedes conectarlo más tarde en Ajustes.</string>
     <string name="returning_health_read_failed">No se pudo leer todo desde Health Connect. Inténtalo de nuevo.</string>

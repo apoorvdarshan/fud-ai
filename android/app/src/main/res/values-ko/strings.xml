@@ -1164,8 +1164,8 @@
     <string name="whats_new_v30_widgets">위젯 개편: 홈의 속도계 스타일을 각 위젯의 실제 크기로 그립니다.</string>
     <string name="whats_new_v30_restore">재설치했거나 휴대폰을 바꿨나요? 이제 음식 기록, 체중, 체지방이 Health Connect에서 자동으로 복원됩니다.</string>
     <string name="cloud_backup_title">Google 드라이브 백업</string>
-    <string name="cloud_backup_footer">직접 켜기 전까지는 꺼져 있습니다. 로그인은 이 백업에만 사용됩니다. API 키는 휴대폰에 남아 있습니다. 순차 출시 중이므로 앱 인증이 완료될 때까지 Google에서 추가 경고를 표시할 수 있습니다.</string>
-    <string name="cloud_backup_enable_message">일기, 운동, 단식, 사진, 설정을 Google 드라이브에 업로드합니다. API 키는 휴대폰에 남아 있습니다.\n\nGoogle 드라이브 백업은 순차 출시 중입니다. 앱 인증이 완료될 때까지 로그인 시 Google의 추가 경고가 표시될 수 있습니다.</string>
+    <string name="cloud_backup_footer">직접 켜기 전까지는 꺼져 있습니다. 로그인은 이 백업에만 사용됩니다. API 키는 휴대폰에 남아 있습니다.</string>
+    <string name="cloud_backup_enable_message">일기, 운동, 단식, 사진, 설정을 Google 드라이브에 업로드합니다. API 키는 휴대폰에 남아 있습니다.</string>
     <string name="cloud_backup_restore_title">백업을 복원할까요?</string>
     <string name="cloud_backup_restore_message">복원하거나 이 휴대폰의 데이터를 유지하세요.</string>
     <string name="cloud_backup_restore">복원</string>
@@ -1179,7 +1179,7 @@
     <string name="cloud_backup_sign_out">로그아웃</string>
     <string name="cloud_backup_switch_account">Google 계정 전환</string>
     <string name="cloud_backup_turn_on">켜기</string>
-    <string name="cloud_backup_sign_in_failed">Google 로그인을 열 수 없습니다.</string>
+    <string name="cloud_backup_sign_in_failed">Google 로그인이 완료되지 않았습니다. 다시 시도하세요.</string>
     <string name="cloud_backup_error_not_backup">Fud AI 백업이 아닙니다.</string>
     <string name="cloud_backup_error_needs_newer_app">이 백업을 사용하려면 최신 버전의 Fud AI가 필요합니다.</string>
     <string name="cloud_backup_restore_no_space">이 백업을 복원할 저장 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.</string>

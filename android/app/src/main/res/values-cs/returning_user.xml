@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Vyber jedno nebo obojí.</string>
     <string name="returning_drive_title">Obnovit z Disku Google</string>
     <string name="returning_drive_detail">Tvoje úplná záloha: deník, fotky, tréninky a nastavení, pokud byla dřív zapnutá záloha na Disk Google.</string>
-    <string name="returning_drive_note">Přihlášení slouží jen k nalezení tvé zálohy. Dokud nebude aplikace ověřena, může Google zobrazit další upozornění.</string>
+    <string name="returning_drive_note">Přihlášení slouží jen k nalezení tvé zálohy.</string>
     <string name="returning_health_title">Importovat z Health Connect</string>
     <string name="returning_health_detail">Jídla, hmotnost, tělesný tuk a kalorie z tréninků uložené aplikací Fud AI v Health Connect. Spolu se zálohou se přidá jen to, co v ní chybí.</string>
     <string name="returning_health_update">Nejdřív nainstaluj nebo aktualizuj Health Connect z Google Play.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Tato záloha pochází z novější verze Fud AI. Aktualizuj aplikaci a zkus to znovu.</string>
     <string name="returning_drive_setup_missing">Tato záloha neobsahuje dokončené nastavení, tak ho teď dokončíme.</string>
     <string name="returning_health_importing">Importuji z Health Connect…</string>
-    <string name="returning_health_nothing">V Health Connect zatím není co importovat.</string>
+    <string name="returning_health_nothing">V Health Connect na tomto telefonu nic z Fud AI není. Pokud máš jídla ještě na starém telefonu, zapni tam zálohu na Disk Google a pak ji obnov tady.</string>
     <string name="returning_health_nothing_new">Tvoje záloha už obsahovala vše z Health Connect.</string>
     <string name="returning_health_denied">Health Connect nesdílel žádná data. Připojit ho můžeš později v Nastavení.</string>
     <string name="returning_health_read_failed">Z Health Connect se nepodařilo načíst všechno. Zkus to znovu.</string>

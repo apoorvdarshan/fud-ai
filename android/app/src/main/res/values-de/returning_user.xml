@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Wähle eins oder beides.</string>
     <string name="returning_drive_title">Aus Google Drive wiederherstellen</string>
     <string name="returning_drive_detail">Dein komplettes Backup: Tagebuch, Fotos, Trainings und Einstellungen, falls du das Drive-Backup früher eingeschaltet hattest.</string>
-    <string name="returning_drive_note">Die Anmeldung dient nur dazu, dein Backup zu finden. Google zeigt eventuell eine zusätzliche Warnung, bis die App verifiziert ist.</string>
+    <string name="returning_drive_note">Die Anmeldung dient nur dazu, dein Backup zu finden.</string>
     <string name="returning_health_title">Aus Health Connect importieren</string>
     <string name="returning_health_detail">Mahlzeiten, Gewicht, Körperfett und Trainingskalorien, die Fud AI in Health Connect gespeichert hat. Mit einem Backup kommt nur hinzu, was darin fehlt.</string>
     <string name="returning_health_update">Installiere oder aktualisiere Health Connect zuerst über den Play Store.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Dieses Backup stammt von einer neueren Fud AI-Version. Aktualisiere die App und versuche es dann erneut.</string>
     <string name="returning_drive_setup_missing">Dieses Backup enthält keine abgeschlossene Einrichtung, also schließen wir sie jetzt ab.</string>
     <string name="returning_health_importing">Import aus Health Connect…</string>
-    <string name="returning_health_nothing">In Health Connect gibt es noch nichts zu importieren.</string>
+    <string name="returning_health_nothing">Health Connect auf diesem Telefon enthält nichts von Fud AI. Wenn deine Mahlzeiten noch auf dem alten Telefon sind, schalte dort das Google Drive-Backup ein und stelle es dann hier wieder her.</string>
     <string name="returning_health_nothing_new">Dein Backup enthielt schon alles aus Health Connect.</string>
     <string name="returning_health_denied">Health Connect hat keine Daten freigegeben. Du kannst es später in den Einstellungen verbinden.</string>
     <string name="returning_health_read_failed">Nicht alles konnte aus Health Connect gelesen werden. Versuch es erneut.</string>

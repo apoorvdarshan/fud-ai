@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Choisissez une option ou les deux.</string>
     <string name="returning_drive_title">Restaurer depuis Google Drive</string>
     <string name="returning_drive_detail">Votre sauvegarde complète : journal, photos, entraînements et réglages, si vous aviez activé la sauvegarde Drive.</string>
-    <string name="returning_drive_note">La connexion sert uniquement à trouver votre sauvegarde. Google peut afficher un avertissement supplémentaire tant que l’app n’est pas vérifiée.</string>
+    <string name="returning_drive_note">La connexion sert uniquement à trouver votre sauvegarde.</string>
     <string name="returning_health_title">Importer depuis Health Connect</string>
     <string name="returning_health_detail">Repas, poids, masse grasse et calories d’entraînement que Fud AI a enregistrés dans Health Connect. Avec une sauvegarde, seul ce qui lui manque est ajouté.</string>
     <string name="returning_health_update">Installez ou mettez d’abord à jour Health Connect depuis le Play Store.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Cette sauvegarde provient d’une version plus récente de Fud AI. Mettez l’app à jour, puis réessayez.</string>
     <string name="returning_drive_setup_missing">Cette sauvegarde ne contient pas de configuration terminée : terminons-la maintenant.</string>
     <string name="returning_health_importing">Importation depuis Health Connect…</string>
-    <string name="returning_health_nothing">Rien à importer depuis Health Connect pour l’instant.</string>
+    <string name="returning_health_nothing">Health Connect ne contient rien de Fud AI sur ce téléphone. Si vos repas sont encore sur l’ancien téléphone, activez-y la sauvegarde Google Drive, puis restaurez-la ici.</string>
     <string name="returning_health_nothing_new">Votre sauvegarde contenait déjà tout ce qui était dans Health Connect.</string>
     <string name="returning_health_denied">Health Connect n’a partagé aucune donnée. Vous pourrez le connecter plus tard dans Réglages.</string>
     <string name="returning_health_read_failed">Impossible de tout lire depuis Health Connect. Réessaie.</string>

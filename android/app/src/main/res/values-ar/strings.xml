@@ -1221,8 +1221,8 @@
     <string name="whats_new_v30_widgets">تصميم جديد للودجات: نمط عدّاد السرعة من الرئيسية، مرسوم بالحجم الحقيقي لكل ودجة.</string>
     <string name="whats_new_v30_restore">أعدت التثبيت أو غيّرت هاتفك؟ يُستعاد الآن سجل طعامك ووزنك ودهون جسمك تلقائيًا من Health Connect.</string>
     <string name="cloud_backup_title">النسخ الاحتياطي على Google Drive</string>
-    <string name="cloud_backup_footer">متوقف حتى تشغّله. تسجيل الدخول لهذه النسخة الاحتياطية فقط. تبقى مفاتيح API على الهاتف. قيد الطرح — قد تعرض Google تحذيرًا إضافيًا حتى يتم التحقق من التطبيق.</string>
-    <string name="cloud_backup_enable_message">يرفع يومياتك وتمارينك وصيامك وصورك وإعداداتك إلى Google Drive الخاص بك. تبقى مفاتيح API على الهاتف.\n\nالنسخ الاحتياطي على Google Drive قيد الطرح. قد يعرض تسجيل الدخول تحذيرًا إضافيًا من Google حتى يتم التحقق من تطبيقنا.</string>
+    <string name="cloud_backup_footer">متوقف حتى تشغّله. تسجيل الدخول لهذه النسخة الاحتياطية فقط. تبقى مفاتيح API على الهاتف.</string>
+    <string name="cloud_backup_enable_message">يرفع يومياتك وتمارينك وصيامك وصورك وإعداداتك إلى Google Drive الخاص بك. تبقى مفاتيح API على الهاتف.</string>
     <string name="cloud_backup_restore_title">استعادة النسخة الاحتياطية؟</string>
     <string name="cloud_backup_restore_message">استعدها، أو احتفظ ببيانات هذا الهاتف.</string>
     <string name="cloud_backup_restore">استعادة</string>
@@ -1236,7 +1236,7 @@
     <string name="cloud_backup_sign_out">تسجيل الخروج</string>
     <string name="cloud_backup_switch_account">تبديل حساب Google</string>
     <string name="cloud_backup_turn_on">تشغيل</string>
-    <string name="cloud_backup_sign_in_failed">تعذّر فتح تسجيل الدخول إلى Google.</string>
+    <string name="cloud_backup_sign_in_failed">لم يكتمل تسجيل الدخول إلى Google. حاول مرة أخرى.</string>
     <string name="cloud_backup_error_not_backup">هذه ليست نسخة احتياطية من Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">تحتاج هذه النسخة الاحتياطية إلى إصدار أحدث من Fud AI.</string>
     <string name="cloud_backup_restore_no_space">لا توجد مساحة تخزين كافية لاستعادة هذه النسخة الاحتياطية. أفرغ بعض المساحة وحاول مرة أخرى.</string>

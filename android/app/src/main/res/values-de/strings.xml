@@ -1183,8 +1183,8 @@
     <string name="whats_new_v30_widgets">Widget-Redesign: der Tacho-Stil vom Home-Tab, gezeichnet in der echten Größe jedes Widgets.</string>
     <string name="whats_new_v30_restore">Neu installiert oder neues Handy? Ernährungstagebuch, Gewicht und Körperfett werden jetzt automatisch aus Health Connect wiederhergestellt.</string>
     <string name="cloud_backup_title">Google Drive-Backup</string>
-    <string name="cloud_backup_footer">Aus, bis du es einschaltest. Die Anmeldung dient nur diesem Backup. API-Schlüssel bleiben auf dem Telefon. Wird schrittweise eingeführt – Google zeigt eventuell eine zusätzliche Warnung, bis die App verifiziert ist.</string>
-    <string name="cloud_backup_enable_message">Lädt dein Tagebuch, deine Trainings, dein Fasten, Fotos und Einstellungen in dein Google Drive hoch. API-Schlüssel bleiben auf dem Telefon.\n\nDas Google Drive-Backup wird schrittweise eingeführt. Bei der Anmeldung kann eine zusätzliche Google-Warnung erscheinen, bis unsere App verifiziert ist.</string>
+    <string name="cloud_backup_footer">Aus, bis du es einschaltest. Die Anmeldung dient nur diesem Backup. API-Schlüssel bleiben auf dem Telefon.</string>
+    <string name="cloud_backup_enable_message">Lädt dein Tagebuch, deine Trainings, dein Fasten, Fotos und Einstellungen in dein Google Drive hoch. API-Schlüssel bleiben auf dem Telefon.</string>
     <string name="cloud_backup_restore_title">Backup wiederherstellen?</string>
     <string name="cloud_backup_restore_message">Stelle es wieder her oder behalte die Daten dieses Telefons.</string>
     <string name="cloud_backup_restore">Wiederherstellen</string>
@@ -1198,7 +1198,7 @@
     <string name="cloud_backup_sign_out">Abmelden</string>
     <string name="cloud_backup_switch_account">Google-Konto wechseln</string>
     <string name="cloud_backup_turn_on">Einschalten</string>
-    <string name="cloud_backup_sign_in_failed">Google-Anmeldung konnte nicht geöffnet werden.</string>
+    <string name="cloud_backup_sign_in_failed">Die Google-Anmeldung wurde nicht abgeschlossen. Versuch es noch einmal.</string>
     <string name="cloud_backup_error_not_backup">Das ist kein Fud AI-Backup.</string>
     <string name="cloud_backup_error_needs_newer_app">Für dieses Backup brauchst du eine neuere Version von Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Nicht genug freier Speicher, um dieses Backup wiederherzustellen. Gib etwas Speicher frei und versuche es erneut.</string>

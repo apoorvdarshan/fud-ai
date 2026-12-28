@@ -1173,8 +1173,8 @@
     <string name="whats_new_v30_widgets">विजेट नए रूप में: होम का स्पीडोमीटर स्टाइल, हर विजेट के असली आकार में।</string>
     <string name="whats_new_v30_restore">दोबारा इंस्टॉल किया या फ़ोन बदला? आपका फ़ूड लॉग, वज़न और बॉडी फ़ैट अब Health Connect से अपने आप बहाल हो जाते हैं।</string>
     <string name="cloud_backup_title">Google Drive बैकअप</string>
-    <string name="cloud_backup_footer">जब तक आप इसे चालू नहीं करते, यह बंद रहता है। साइन-इन केवल इसी बैकअप के लिए है। API कुंजियाँ फ़ोन पर ही रहती हैं। धीरे-धीरे उपलब्ध कराया जा रहा है — ऐप सत्यापित होने तक Google एक अतिरिक्त चेतावनी दिखा सकता है।</string>
-    <string name="cloud_backup_enable_message">आपकी डायरी, वर्कआउट, उपवास, फ़ोटो और सेटिंग्स आपके Google Drive पर अपलोड करता है। API कुंजियाँ फ़ोन पर ही रहती हैं।\n\nGoogle Drive बैकअप धीरे-धीरे उपलब्ध कराया जा रहा है। हमारे ऐप के सत्यापित होने तक साइन-इन में Google की एक अतिरिक्त चेतावनी दिख सकती है।</string>
+    <string name="cloud_backup_footer">जब तक आप इसे चालू नहीं करते, यह बंद रहता है। साइन-इन केवल इसी बैकअप के लिए है। API कुंजियाँ फ़ोन पर ही रहती हैं।</string>
+    <string name="cloud_backup_enable_message">आपकी डायरी, वर्कआउट, उपवास, फ़ोटो और सेटिंग्स आपके Google Drive पर अपलोड करता है। API कुंजियाँ फ़ोन पर ही रहती हैं।</string>
     <string name="cloud_backup_restore_title">बैकअप पुनर्स्थापित करें?</string>
     <string name="cloud_backup_restore_message">इसे पुनर्स्थापित करें, या इस फ़ोन का डेटा रखें।</string>
     <string name="cloud_backup_restore">पुनर्स्थापित करें</string>
@@ -1188,7 +1188,7 @@
     <string name="cloud_backup_sign_out">साइन आउट करें</string>
     <string name="cloud_backup_switch_account">Google खाता बदलें</string>
     <string name="cloud_backup_turn_on">चालू करें</string>
-    <string name="cloud_backup_sign_in_failed">Google साइन-इन नहीं खुल सका।</string>
+    <string name="cloud_backup_sign_in_failed">Google साइन-इन पूरा नहीं हुआ। फिर से कोशिश करें।</string>
     <string name="cloud_backup_error_not_backup">यह Fud AI बैकअप नहीं है।</string>
     <string name="cloud_backup_error_needs_newer_app">इस बैकअप के लिए Fud AI का नया संस्करण चाहिए।</string>
     <string name="cloud_backup_restore_no_space">इस बैकअप को रीस्टोर करने के लिए पर्याप्त खाली स्टोरेज नहीं है। थोड़ी जगह खाली करें और फिर से कोशिश करें।</string>

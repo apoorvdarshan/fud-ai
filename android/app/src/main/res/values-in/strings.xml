@@ -1271,8 +1271,8 @@
     <string name="whats_new_v30_widgets">Desain baru widget: gaya spidometer dari Beranda, digambar sesuai ukuran asli setiap widget.</string>
     <string name="whats_new_v30_restore">Instal ulang atau ganti ponsel? Catatan makanan, berat badan, dan lemak tubuhmu kini dipulihkan otomatis dari Health Connect.</string>
     <string name="cloud_backup_title">Cadangan Google Drive</string>
-    <string name="cloud_backup_footer">Nonaktif sampai kamu mengaktifkannya. Kamu masuk ke Google hanya untuk cadangan ini. Kunci API tetap di ponsel. Diluncurkan bertahap — Google mungkin menampilkan peringatan tambahan sampai aplikasi ini diverifikasi.</string>
-    <string name="cloud_backup_enable_message">Mengunggah diari, latihan, puasa, foto, dan pengaturanmu ke Google Drive milikmu. Kunci API tetap di ponsel.\n\nCadangan Google Drive diluncurkan bertahap. Saat masuk, Google mungkin menampilkan peringatan tambahan sampai aplikasi kami diverifikasi.</string>
+    <string name="cloud_backup_footer">Nonaktif sampai kamu mengaktifkannya. Kamu masuk ke Google hanya untuk cadangan ini. Kunci API tetap di ponsel.</string>
+    <string name="cloud_backup_enable_message">Mengunggah diari, latihan, puasa, foto, dan pengaturanmu ke Google Drive milikmu. Kunci API tetap di ponsel.</string>
     <string name="cloud_backup_restore_title">Pulihkan cadangan?</string>
     <string name="cloud_backup_restore_message">Pulihkan cadangannya, atau tetap pakai data di ponsel ini.</string>
     <string name="cloud_backup_restore">Pulihkan</string>
@@ -1286,7 +1286,7 @@
     <string name="cloud_backup_sign_out">Keluar</string>
     <string name="cloud_backup_switch_account">Ganti akun Google</string>
     <string name="cloud_backup_turn_on">Aktifkan</string>
-    <string name="cloud_backup_sign_in_failed">Tidak bisa membuka halaman masuk Google.</string>
+    <string name="cloud_backup_sign_in_failed">Proses masuk ke Google belum selesai. Coba lagi.</string>
     <string name="cloud_backup_error_not_backup">Ini bukan cadangan Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Cadangan ini memerlukan Fud AI versi lebih baru.</string>
     <string name="cloud_backup_error_no_backup">Cadangan Google Drive tidak ditemukan.</string>

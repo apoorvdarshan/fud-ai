@@ -1177,8 +1177,8 @@
     <string name="whats_new_v30_widgets">Widget ridisegnati: lo stile tachimetro della Home, disegnato alla dimensione reale di ogni widget.</string>
     <string name="whats_new_v30_restore">Hai reinstallato o cambiato telefono? Diario alimentare, peso e grasso corporeo ora si ripristinano automaticamente da Health Connect.</string>
     <string name="cloud_backup_title">Backup su Google Drive</string>
-    <string name="cloud_backup_footer">Disattivato finché non lo attivi. L’accesso serve solo per questo backup. Le chiavi API restano sul telefono. In fase di distribuzione: Google potrebbe mostrare un avviso aggiuntivo finché l’app non sarà verificata.</string>
-    <string name="cloud_backup_enable_message">Carica diario, allenamenti, digiuni, foto e impostazioni sul tuo Google Drive. Le chiavi API restano sul telefono.\n\nIl backup su Google Drive è in fase di distribuzione. Durante l’accesso potrebbe comparire un avviso aggiuntivo di Google finché la nostra app non sarà verificata.</string>
+    <string name="cloud_backup_footer">Disattivato finché non lo attivi. L’accesso serve solo per questo backup. Le chiavi API restano sul telefono.</string>
+    <string name="cloud_backup_enable_message">Carica diario, allenamenti, digiuni, foto e impostazioni sul tuo Google Drive. Le chiavi API restano sul telefono.</string>
     <string name="cloud_backup_restore_title">Ripristinare il backup?</string>
     <string name="cloud_backup_restore_message">Ripristinalo oppure mantieni i dati di questo telefono.</string>
     <string name="cloud_backup_restore">Ripristina</string>
@@ -1192,7 +1192,7 @@
     <string name="cloud_backup_sign_out">Esci</string>
     <string name="cloud_backup_switch_account">Cambia account Google</string>
     <string name="cloud_backup_turn_on">Attiva</string>
-    <string name="cloud_backup_sign_in_failed">Impossibile aprire l’accesso a Google.</string>
+    <string name="cloud_backup_sign_in_failed">L’accesso a Google non è stato completato. Riprova.</string>
     <string name="cloud_backup_error_not_backup">Questo non è un backup di Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Questo backup richiede una versione più recente di Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Spazio libero insufficiente per ripristinare questo backup. Libera un po’ di spazio e riprova.</string>

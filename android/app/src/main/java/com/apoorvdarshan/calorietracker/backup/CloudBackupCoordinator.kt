@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.backup
 
+import android.accounts.Account
 import android.app.Activity
 import android.content.Context
 import android.net.ConnectivityManager
@@ -8,6 +9,7 @@ import com.apoorvdarshan.calorietracker.BuildConfig
 import com.apoorvdarshan.calorietracker.data.KeyStore
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +28,8 @@ data class CloudBackupUi(
     val busy: Boolean = false,
     val message: String? = null,
     val existingCloudBackup: Boolean = false,
+    /** Backup is on, but Google wants the user to sign in again before it can go on. */
+    val needsSignIn: Boolean = false,
 )
 
 /** The signed-in account has no Fud AI backup in Drive. */
@@ -58,6 +62,8 @@ class CloudBackupCoordinator(
     private val _ui = MutableStateFlow(CloudBackupUi())
     val ui: StateFlow<CloudBackupUi> = _ui.asStateFlow()
     @Volatile private var accessToken: String? = keyStore.cloudBackupAccessToken()
+    /** The account picked for the sign-in that is running. */
+    @Volatile private var pickedAccount: String? = null
 
     suspend fun refresh() {
         _ui.value = _ui.value.copy(
@@ -71,6 +77,7 @@ class CloudBackupCoordinator(
         activity: Activity,
         account: android.accounts.Account,
     ): DriveCloudBackupClient.AuthOutcome {
+        pickedAccount = account.name
         val outcome = drive.authorize(activity, account)
         if (outcome is DriveCloudBackupClient.AuthOutcome.Token) {
             onAccessToken(outcome.accessToken)
@@ -92,14 +99,10 @@ class CloudBackupCoordinator(
     private suspend fun onAccessToken(token: String) {
         accessToken = token
         keyStore.setCloudBackupAccessToken(token)
-        val email = runCatching { drive.accountEmail(token) }.getOrNull()
+        // Later tokens are asked for by account, so it has to be known even when this request fails.
+        val email = runCatching { drive.accountEmail(token) }.getOrNull() ?: pickedAccount
         prefs.setCloudBackupAccountEmail(email)
-        val fileId = runCatching { drive.findBackupFileId(token) }.getOrNull()
-        if (fileId != null) prefs.setCloudBackupFileId(fileId)
-        _ui.value = _ui.value.copy(
-            accountEmail = email,
-            existingCloudBackup = fileId != null,
-        )
+        _ui.value = _ui.value.copy(accountEmail = email, needsSignIn = false)
     }
 
     suspend fun enableAfterAuth(restoreIfPresent: Boolean): Result<Unit> = mutex.withLock {
@@ -109,12 +112,13 @@ class CloudBackupCoordinator(
             // backup already on, the next auto-backup would replace the Drive
             // copy with this phone's data.
             if (!restoreIfPresent) prefs.setCloudBackupEnabled(true)
-            val token = requireToken()
-            val fileId = prefs.cloudBackupFileId.first() ?: drive.findBackupFileId(token)
-            if (fileId != null && restoreIfPresent) {
-                restoreFromDrive(token, fileId)
-            } else {
-                upload(token)
+            withToken { token ->
+                val fileId = prefs.cloudBackupFileId.first() ?: drive.findBackupFileId(token)
+                if (fileId != null && restoreIfPresent) {
+                    restoreFromDrive(token, fileId)
+                } else {
+                    upload(token)
+                }
             }
             refresh()
         }.also { busy(false) }
@@ -136,7 +140,7 @@ class CloudBackupCoordinator(
         prefs.setCloudBackupFileId(null)
         prefs.setCloudBackupLastAt(null)
         prefs.setCloudBackupLastHash(null)
-        _ui.value = _ui.value.copy(existingCloudBackup = false)
+        _ui.value = _ui.value.copy(existingCloudBackup = false, needsSignIn = false)
         val sessionContext = activity ?: context
         drive.clearSignInSession(sessionContext)
         refresh()
@@ -145,7 +149,7 @@ class CloudBackupCoordinator(
     suspend fun backupNow(): Result<Unit> = mutex.withLock {
         runCatching {
             busy(true)
-            upload(requireToken())
+            withToken { upload(it) }
             refresh()
         }.also { busy(false) }
     }
@@ -153,24 +157,25 @@ class CloudBackupCoordinator(
     suspend fun restoreNow(): Result<Unit> = mutex.withLock {
         runCatching {
             busy(true)
-            val token = requireToken()
-            val fileId = prefs.cloudBackupFileId.first()
-                ?: drive.findBackupFileId(token)
-                ?: throw CloudBackupNotFoundException()
-            restoreFromDrive(token, fileId)
+            withToken { token ->
+                val fileId = prefs.cloudBackupFileId.first()
+                    ?: drive.findBackupFileId(token)
+                    ?: throw CloudBackupNotFoundException()
+                restoreFromDrive(token, fileId)
+            }
             refresh()
         }.also { busy(false) }
     }
 
     /**
      * Looks up the signed-in account's backup without restoring or uploading anything, and
-     * remembers its file for [restoreNow]. Unlike the lookup right after sign-in, a failed
-     * request is a failure here, never "no backup".
+     * remembers its file for [restoreNow]. A failed request is a failure, never "no backup":
+     * turning backup on then could replace a backup the user was not told about.
      */
     suspend fun findBackup(): Result<DriveCloudBackupClient.BackupFile?> = mutex.withLock {
         runCatching {
-            val file = drive.findBackupFile(requireToken())
-            if (file != null) prefs.setCloudBackupFileId(file.id)
+            val file = withToken { drive.findBackupFile(it) }
+            prefs.setCloudBackupFileId(file?.id)
             _ui.value = _ui.value.copy(existingCloudBackup = file != null)
             file
         }
@@ -190,16 +195,17 @@ class CloudBackupCoordinator(
         prefs.setCloudBackupFileId(null)
         prefs.setCloudBackupLastAt(null)
         prefs.setCloudBackupLastHash(null)
-        _ui.value = _ui.value.copy(existingCloudBackup = false, message = null)
+        _ui.value = _ui.value.copy(existingCloudBackup = false, message = null, needsSignIn = false)
         refresh()
     }
 
     suspend fun deleteCloudBackup(): Result<Unit> = mutex.withLock {
         runCatching {
             busy(true)
-            val token = requireToken()
-            val fileId = prefs.cloudBackupFileId.first() ?: drive.findBackupFileId(token)
-            if (fileId != null) drive.delete(token, fileId)
+            withToken { token ->
+                val fileId = prefs.cloudBackupFileId.first() ?: drive.findBackupFileId(token)
+                if (fileId != null) drive.delete(token, fileId)
+            }
             prefs.setCloudBackupFileId(null)
             prefs.setCloudBackupLastAt(null)
             prefs.setCloudBackupLastHash(null)
@@ -224,7 +230,7 @@ class CloudBackupCoordinator(
             // Checked again under the lock: a restore, delete or sign-out that
             // ran while this waited may have turned backup off.
             if (prefs.cloudBackupEnabled.first()) {
-                runCatching { upload(requireToken(), skipIfUnchanged = true) }
+                runCatching { withToken { upload(it, skipIfUnchanged = true) } }
             }
         }
         refresh()
@@ -300,9 +306,28 @@ class CloudBackupCoordinator(
         return CloudBackupArchive.withTempArchive(dir, block)
     }
 
-    private suspend fun requireToken(): String =
-        accessToken ?: keyStore.cloudBackupAccessToken()?.also { accessToken = it }
-        ?: throw CloudBackupSignInRequiredException()
+    private suspend fun <T> withToken(action: suspend (String) -> T): T = try {
+        withDriveToken(accessToken ?: keyStore.cloudBackupAccessToken(), ::renewToken, action)
+            .also { _ui.value = _ui.value.copy(needsSignIn = false) }
+    } catch (failure: CloudBackupSignInRequiredException) {
+        _ui.value = _ui.value.copy(needsSignIn = true)
+        throw failure
+    }
+
+    /** Null when Google has no answer for the signed-in account without asking the user. */
+    private suspend fun renewToken(rejected: String?): String? {
+        val account = prefs.cloudBackupAccountEmail.first()?.takeIf { it.isNotBlank() } ?: return null
+        val token = try {
+            drive.renewToken(context, Account(account, "com.google"), rejected)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        } ?: return null
+        accessToken = token
+        keyStore.setCloudBackupAccessToken(token)
+        return token
+    }
 
     private fun busy(value: Boolean) {
         _ui.value = _ui.value.copy(busy = value, message = if (value) null else _ui.value.message)

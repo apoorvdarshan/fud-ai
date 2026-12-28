@@ -1185,8 +1185,8 @@
     <string name="whats_new_v30_widgets">Widgeturi reproiectate: stilul vitezometru din ecranul principal, desenat la dimensiunea reală a fiecărui widget.</string>
     <string name="whats_new_v30_restore">Ai reinstalat sau ai schimbat telefonul? Jurnalul alimentar, greutatea și grăsimea corporală se restaurează acum automat din Health Connect.</string>
     <string name="cloud_backup_title">Backup Google Drive</string>
-    <string name="cloud_backup_footer">Dezactivat până când îl activezi. Conectarea este doar pentru acest backup. Cheile API rămân pe telefon. Se lansează treptat — Google poate afișa un avertisment suplimentar până când aplicația este verificată.</string>
-    <string name="cloud_backup_enable_message">Încarcă jurnalul, antrenamentele, posturile, fotografiile și setările tale în Google Drive. Cheile API rămân pe telefon.\n\nBackupul Google Drive se lansează treptat. Conectarea poate afișa un avertisment Google suplimentar până când aplicația noastră este verificată.</string>
+    <string name="cloud_backup_footer">Dezactivat până când îl activezi. Conectarea este doar pentru acest backup. Cheile API rămân pe telefon.</string>
+    <string name="cloud_backup_enable_message">Încarcă jurnalul, antrenamentele, posturile, fotografiile și setările tale în Google Drive. Cheile API rămân pe telefon.</string>
     <string name="cloud_backup_restore_title">Restaurezi backupul?</string>
     <string name="cloud_backup_restore_message">Restaurează-l sau păstrează datele de pe acest telefon.</string>
     <string name="cloud_backup_restore">Restaurează</string>
@@ -1200,7 +1200,7 @@
     <string name="cloud_backup_sign_out">Deconectează-te</string>
     <string name="cloud_backup_switch_account">Schimbă contul Google</string>
     <string name="cloud_backup_turn_on">Activează</string>
-    <string name="cloud_backup_sign_in_failed">Nu s-a putut deschide conectarea Google.</string>
+    <string name="cloud_backup_sign_in_failed">Conectarea Google nu s-a finalizat. Încearcă din nou.</string>
     <string name="cloud_backup_error_not_backup">Aceasta nu este o copie de rezervă Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Această copie de rezervă necesită o versiune mai nouă de Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Nu există suficient spațiu liber pentru a restaura această copie de rezervă. Eliberează spațiu și încearcă din nou.</string>

@@ -1173,8 +1173,8 @@
     <string name="whats_new_v30_widgets">Vidcetlər yeniləndi: Ana səhifənin spidometr üslubu, hər vidcetin real ölçüsündə çəkilir.</string>
     <string name="whats_new_v30_restore">Yenidən quraşdırmısınız və ya telefonu dəyişmisiniz? Yemək jurnalınız, çəkiniz və bədən yağınız indi Health Connect-dən avtomatik bərpa olunur.</string>
     <string name="cloud_backup_title">Google Drive ehtiyat nüsxəsi</string>
-    <string name="cloud_backup_footer">Siz aktiv edənə qədər söndürülüb. Giriş yalnız bu ehtiyat nüsxə üçündür. API açarları telefonda qalır. Tədricən təqdim olunur — tətbiq təsdiqlənənə qədər Google əlavə xəbərdarlıq göstərə bilər.</string>
-    <string name="cloud_backup_enable_message">Gündəliyinizi, məşqlərinizi, oruc qeydlərinizi, fotolarınızı və ayarlarınızı Google Drive-a yükləyir. API açarları telefonda qalır.\n\nGoogle Drive ehtiyat nüsxəsi tədricən təqdim olunur. Tətbiqimiz təsdiqlənənə qədər girişdə əlavə Google xəbərdarlığı görünə bilər.</string>
+    <string name="cloud_backup_footer">Siz aktiv edənə qədər söndürülüb. Giriş yalnız bu ehtiyat nüsxə üçündür. API açarları telefonda qalır.</string>
+    <string name="cloud_backup_enable_message">Gündəliyinizi, məşqlərinizi, oruc qeydlərinizi, fotolarınızı və ayarlarınızı Google Drive-a yükləyir. API açarları telefonda qalır.</string>
     <string name="cloud_backup_restore_title">Ehtiyat nüsxə bərpa edilsin?</string>
     <string name="cloud_backup_restore_message">Onu bərpa edin və ya bu telefondakı məlumatları saxlayın.</string>
     <string name="cloud_backup_restore">Bərpa et</string>
@@ -1188,7 +1188,7 @@
     <string name="cloud_backup_sign_out">Çıxış et</string>
     <string name="cloud_backup_switch_account">Google hesabını dəyiş</string>
     <string name="cloud_backup_turn_on">Aktiv et</string>
-    <string name="cloud_backup_sign_in_failed">Google girişini açmaq mümkün olmadı.</string>
+    <string name="cloud_backup_sign_in_failed">Google girişi tamamlanmadı. Yenidən cəhd edin.</string>
     <string name="cloud_backup_error_not_backup">Bu, Fud AI ehtiyat nüsxəsi deyil.</string>
     <string name="cloud_backup_error_needs_newer_app">Bu ehtiyat nüsxə üçün Fud AI-ın daha yeni versiyası lazımdır.</string>
     <string name="cloud_backup_restore_no_space">Bu ehtiyat nüsxəni bərpa etmək üçün kifayət qədər boş yaddaş yoxdur. Bir az yer boşaldın və yenidən cəhd edin.</string>

@@ -1164,8 +1164,8 @@
     <string name="whats_new_v30_widgets">ウィジェットを刷新：ホームのスピードメーターデザインを各ウィジェットの実サイズで描画。</string>
     <string name="whats_new_v30_restore">再インストールや機種変更をしても、食事記録・体重・体脂肪がHealth Connectから自動的に復元されるようになりました。</string>
     <string name="cloud_backup_title">Googleドライブへのバックアップ</string>
-    <string name="cloud_backup_footer">オンにするまでオフのままです。サインインはこのバックアップのためだけに使われます。APIキーは電話に残ります。段階的に提供中のため、アプリの確認が完了するまでGoogleが追加の警告を表示する場合があります。</string>
-    <string name="cloud_backup_enable_message">日記、ワークアウト、断食、写真、設定をGoogleドライブにアップロードします。APIキーは電話に残ります。\n\nGoogleドライブへのバックアップは段階的に提供中です。アプリの確認が完了するまで、サインイン時にGoogleの追加の警告が表示される場合があります。</string>
+    <string name="cloud_backup_footer">オンにするまでオフのままです。サインインはこのバックアップのためだけに使われます。APIキーは電話に残ります。</string>
+    <string name="cloud_backup_enable_message">日記、ワークアウト、断食、写真、設定をGoogleドライブにアップロードします。APIキーは電話に残ります。</string>
     <string name="cloud_backup_restore_title">バックアップを復元しますか？</string>
     <string name="cloud_backup_restore_message">復元するか、この電話のデータをそのまま使います。</string>
     <string name="cloud_backup_restore">復元</string>
@@ -1179,7 +1179,7 @@
     <string name="cloud_backup_sign_out">サインアウト</string>
     <string name="cloud_backup_switch_account">Googleアカウントを切り替え</string>
     <string name="cloud_backup_turn_on">オンにする</string>
-    <string name="cloud_backup_sign_in_failed">Googleのサインインを開けませんでした。</string>
+    <string name="cloud_backup_sign_in_failed">Googleのサインインが完了しませんでした。もう一度お試しください。</string>
     <string name="cloud_backup_error_not_backup">これはFud AIのバックアップではありません。</string>
     <string name="cloud_backup_error_needs_newer_app">このバックアップには新しいバージョンのFud AIが必要です。</string>
     <string name="cloud_backup_restore_no_space">このバックアップを復元するための空き容量が足りません。空き容量を増やしてから、もう一度お試しください。</string>

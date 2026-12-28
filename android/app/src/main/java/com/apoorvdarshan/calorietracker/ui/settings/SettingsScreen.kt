@@ -105,6 +105,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.filled.CheckCircle
 
@@ -253,21 +254,23 @@ fun SettingsScreen(
     val finishDriveSignIn: () -> Unit = {
         settingsScope.launch {
             container.cloudBackup.refresh()
-            if (container.cloudBackup.ui.value.existingCloudBackup) {
-                showCloudRestoreChoice = true
-            } else {
-                container.cloudBackup.enableAfterAuth(restoreIfPresent = false)
-                    .onFailure { cloudBackupError = cloudBackupFailure(it) }
-            }
+            // Only a sure "no backup" may upload without asking.
+            container.cloudBackup.findBackup()
+                .onSuccess { existing ->
+                    if (existing != null) {
+                        showCloudRestoreChoice = true
+                    } else {
+                        container.cloudBackup.enableAfterAuth(restoreIfPresent = false)
+                            .onFailure { cloudBackupError = cloudBackupFailure(it) }
+                    }
+                }
+                .onFailure { cloudBackupError = cloudBackupFailure(it) }
         }
     }
     val driveAuthLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
     ) { result ->
-        if (result.resultCode != Activity.RESULT_OK) {
-            cloudBackupError = cloudBackupSignInFailed
-            return@rememberLauncherForActivityResult
-        }
+        // A refused sign-in isn't RESULT_OK either; its data says why.
         settingsScope.launch {
             val activity = activityContext as? Activity
             if (activity == null) {
@@ -307,10 +310,8 @@ fun SettingsScreen(
     val driveAccountPickerLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        if (result.resultCode != Activity.RESULT_OK) {
-            cloudBackupError = cloudBackupSignInFailed
-            return@rememberLauncherForActivityResult
-        }
+        // Closing the list of accounts isn't an error.
+        if (result.resultCode == Activity.RESULT_CANCELED) return@rememberLauncherForActivityResult
         val account = container.cloudBackup.accountFromPickerResult(result.data)
         if (account == null) {
             cloudBackupError = cloudBackupSignInFailed
@@ -793,6 +794,13 @@ fun SettingsScreen(
                         Modifier.padding(start = SettingsTextInset, end = AppLayout.CardPadding, bottom = 12.dp),
                         icon = Icons.Filled.CheckCircle
                     )
+                }
+                if (cloudBackup.enabled && cloudBackup.needsSignIn) {
+                    SettingsDivider()
+                    SettingsActionRow(
+                        stringResource(R.string.cloud_backup_error_sign_in_required), Icons.AutoMirrored.Outlined.Login,
+                        enabled = !cloudBackup.busy
+                    ) { startDriveSignIn() }
                 }
                 if (cloudBackup.enabled) {
                     SettingsDivider()

@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Выберите один вариант или оба.</string>
     <string name="returning_drive_title">Восстановить из Google Диска</string>
     <string name="returning_drive_detail">Полная резервная копия: дневник, фото, тренировки и настройки, если вы раньше включали резервное копирование на Google Диск.</string>
-    <string name="returning_drive_note">Вход нужен только для поиска вашей копии. Пока приложение не проверено, Google может показывать дополнительное предупреждение.</string>
+    <string name="returning_drive_note">Вход нужен только для поиска вашей копии.</string>
     <string name="returning_health_title">Импорт из Health Connect</string>
     <string name="returning_health_detail">Приёмы пищи, вес, процент жира и калории тренировок, которые Fud AI сохранил в Health Connect. Вместе с резервной копией добавится только то, чего в ней нет.</string>
     <string name="returning_health_update">Сначала установите или обновите Health Connect из Play Store.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Эта копия создана более новой версией Fud AI. Обновите приложение и попробуйте ещё раз.</string>
     <string name="returning_drive_setup_missing">В этой резервной копии нет завершённой настройки, поэтому давайте закончим её сейчас.</string>
     <string name="returning_health_importing">Импортируем из Health Connect…</string>
-    <string name="returning_health_nothing">В Health Connect пока нечего импортировать.</string>
+    <string name="returning_health_nothing">В Health Connect на этом телефоне нет данных Fud AI. Если ваши приёмы пищи ещё на старом телефоне, включите там резервное копирование на Google Диск, а затем восстановите копию здесь.</string>
     <string name="returning_health_nothing_new">В резервной копии уже было всё из Health Connect.</string>
     <string name="returning_health_denied">Health Connect не предоставил данные. Подключить его можно позже в настройках.</string>
     <string name="returning_health_read_failed">Не удалось прочитать все данные из Health Connect. Попробуйте ещё раз.</string>

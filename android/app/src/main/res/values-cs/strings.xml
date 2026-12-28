@@ -1173,8 +1173,8 @@
     <string name="whats_new_v30_widgets">Nový design widgetů: tachometr jako na Domů, vykreslený ve skutečné velikosti každého widgetu.</string>
     <string name="whats_new_v30_restore">Přeinstalace nebo nový telefon? Deník jídel, váha i tělesný tuk se teď automaticky obnoví z Health Connect.</string>
     <string name="cloud_backup_title">Záloha na Disk Google</string>
-    <string name="cloud_backup_footer">Vypnuto, dokud ji nezapneš. Přihlášení slouží jen pro tuto zálohu. API klíče zůstávají v telefonu. Postupně se zavádí — dokud nebude aplikace ověřena, může Google zobrazit další upozornění.</string>
-    <string name="cloud_backup_enable_message">Nahraje tvůj deník, tréninky, půsty, fotky a nastavení na tvůj Disk Google. API klíče zůstávají v telefonu.\n\nZáloha na Disk Google se postupně zavádí. Dokud nebude naše aplikace ověřena, může přihlášení zobrazit další upozornění Googlu.</string>
+    <string name="cloud_backup_footer">Vypnuto, dokud ji nezapneš. Přihlášení slouží jen pro tuto zálohu. API klíče zůstávají v telefonu.</string>
+    <string name="cloud_backup_enable_message">Nahraje tvůj deník, tréninky, půsty, fotky a nastavení na tvůj Disk Google. API klíče zůstávají v telefonu.</string>
     <string name="cloud_backup_restore_title">Obnovit zálohu?</string>
     <string name="cloud_backup_restore_message">Obnov ji, nebo si ponech data v tomto telefonu.</string>
     <string name="cloud_backup_restore">Obnovit</string>
@@ -1188,7 +1188,7 @@
     <string name="cloud_backup_sign_out">Odhlásit se</string>
     <string name="cloud_backup_switch_account">Přepnout účet Google</string>
     <string name="cloud_backup_turn_on">Zapnout</string>
-    <string name="cloud_backup_sign_in_failed">Přihlášení přes Google se nepodařilo otevřít.</string>
+    <string name="cloud_backup_sign_in_failed">Přihlášení přes Google se nedokončilo. Zkus to znovu.</string>
     <string name="cloud_backup_error_not_backup">Toto není záloha Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Tato záloha vyžaduje novější verzi Fud AI.</string>
     <string name="cloud_backup_error_no_backup">Na Disku Google nebyla nalezena žádná záloha.</string>

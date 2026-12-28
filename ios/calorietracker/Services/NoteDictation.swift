@@ -63,7 +63,7 @@ final class NoteDictation {
             _ = recorder.phase
             _ = recorder.submittedTranscript
         } onChange: { [weak self, weak recorder] in
-            Task { @MainActor in
+            Task { @MainActor [weak self, weak recorder] in
                 guard let self, let recorder, self.isActive, recorder === self.recorder else { return }
                 if let transcript = recorder.submittedTranscript {
                     if let text = self.text {

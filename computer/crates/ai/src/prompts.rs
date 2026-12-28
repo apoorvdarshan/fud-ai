@@ -1,4 +1,5 @@
-//! The wording both phone apps send (`shared/ai-prompts`).
+//! The wording both phone apps send (`shared/ai-prompts`). `assets/ai_prompts.json` is a copy of
+//! the one in `ios/calorietracker/Resources/SharedAI`.
 use std::{collections::HashMap, sync::LazyLock};
 
 use serde::Deserialize;

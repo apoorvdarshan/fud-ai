@@ -46,6 +46,29 @@ struct FoodSumField: View {
     }
 }
 
+/// Writes a sum smaller once it is wider than its box, and scrolls only when that isn't enough.
+/// `adjustsFontSizeToFitWidth` doesn't do this while typing.
+final class FittingTextField: UITextField {
+    private let look: FoodSumField.Look
+
+    init(look: FoodSumField.Look) {
+        self.look = look
+        super.init(frame: .zero)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func layoutSubviews() {
+        let full = look.font
+        let width = ((text ?? "") as NSString).size(withAttributes: [.font: full]).width + 4
+        let scale = bounds.width > 0 ? min(1, max(0.6, bounds.width / width)) : 1
+        let size = full.pointSize * scale
+        if abs((font?.pointSize ?? 0) - size) > 0.1 { font = full.withSize(size) }
+        super.layoutSubviews()
+    }
+}
+
 extension EnvironmentValues {
     /// Set by an open nutrition number while it holds a sum without a result, so the page isn't saved.
     @Entry var hasUnfinishedFoodSum: Binding<Bool> = .constant(false)

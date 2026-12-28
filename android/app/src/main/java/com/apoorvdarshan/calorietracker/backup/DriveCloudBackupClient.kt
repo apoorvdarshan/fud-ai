@@ -3,10 +3,12 @@ package com.apoorvdarshan.calorietracker.backup
 import android.accounts.Account
 import android.accounts.AccountManager
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.AuthorizationResult
+import com.google.android.gms.auth.api.identity.ClearTokenRequest
 import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.AccountPicker
 import com.google.android.gms.common.api.ApiException
@@ -62,24 +64,36 @@ class DriveCloudBackupClient(
         return Account(name, type)
     }
 
-    suspend fun authorize(activity: Activity, account: Account): AuthOutcome {
-        val scopes = listOf(
-            Scope(DRIVE_APPDATA_SCOPE),
-            Scope(EMAIL_SCOPE),
-        )
-        // Drive calls run on this device. Do not request an unused server auth code.
-        val request = AuthorizationRequest.builder()
-            .setRequestedScopes(scopes)
-            .setAccount(account)
-            .setOptOutIncludingGrantedScopes(true)
-            .build()
+    suspend fun authorize(activity: Activity, account: Account): AuthOutcome = mapAuthorizationFailure {
+        outcome(Identity.getAuthorizationClient(activity).authorize(authorizationRequest(account)).await())
+    }
+
+    /**
+     * A working access token without showing anything, or null when the user has to sign in again.
+     * Google's tokens end after about an hour; the grant behind them stays. [rejected] is a token
+     * Drive just refused: Play services forgets it, so it can't hand out the same one again.
+     */
+    suspend fun renewToken(context: Context, account: Account, rejected: String?): String? {
+        val client = Identity.getAuthorizationClient(context)
+        if (rejected != null) {
+            runCatching { client.clearToken(ClearTokenRequest.builder().setToken(rejected).build()).await() }
+        }
         return mapAuthorizationFailure {
-            outcome(Identity.getAuthorizationClient(activity).authorize(request).await())
+            val result = client.authorize(authorizationRequest(account)).await()
+            result.accessToken.takeIf { result.pendingIntent == null }
         }
     }
 
+    private fun authorizationRequest(account: Account): AuthorizationRequest =
+        // Drive calls run on this device. Do not request an unused server auth code.
+        AuthorizationRequest.builder()
+            .setRequestedScopes(listOf(Scope(DRIVE_APPDATA_SCOPE), Scope(EMAIL_SCOPE)))
+            .setAccount(account)
+            .setOptOutIncludingGrantedScopes(true)
+            .build()
+
     /** Clears One Tap / Identity cached Google session so the next pick is fresh. */
-    suspend fun clearSignInSession(context: android.content.Context) {
+    suspend fun clearSignInSession(context: Context) {
         runCatching { Identity.getSignInClient(context).signOut().await() }
     }
 
@@ -136,6 +150,7 @@ class DriveCloudBackupClient(
             "?spaces=appDataFolder" +
             "&q=${DRIVE_FILE_QUERY}" +
             "&fields=files(id,modifiedTime,name)" +
+            "&orderBy=modifiedTime%20desc" +
             "&pageSize=1"
         val request = Request.Builder()
             .url(url)
@@ -159,10 +174,13 @@ class DriveCloudBackupClient(
 
     suspend fun upload(accessToken: String, zip: File, existingFileId: String?): String =
         withContext(Dispatchers.IO) {
-            if (existingFileId != null) {
+            if (existingFileId == null) return@withContext create(accessToken, zip)
+            try {
                 update(accessToken, existingFileId, zip)
                 existingFileId
-            } else {
+            } catch (failure: CloudBackupDriveException) {
+                // The user removed the file in Drive's settings: start a new one.
+                if (failure.httpCode != 404) throw failure
                 create(accessToken, zip)
             }
         }

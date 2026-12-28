@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Bugünün protein ilerlemesine tek bakışta göz atın.</string>
     <string name="widget_water_label">Fud AI Su</string>
     <string name="widget_water_description">Bugünün su ilerlemesine tek bakışta göz atın.</string>
+    <string name="widget_nutrients_label">Besinler</string>
+    <string name="widget_nutrients_description">Seçtiğiniz en fazla 8 besin, liste halinde.</string>
     <string name="widget_log_food_label">Yiyecek Kaydet</string>
     <string name="widget_log_food_description">Seçtiğiniz kayıt yöntemini doğrudan Fud AI\'da açmak için dokunun.</string>
     <string name="widget_log_food_choose">Araç takımına dokunduğunuzda hangi kayıt akışının açılacağını seçin.</string>
@@ -823,6 +825,11 @@
     <string name="settings_app_language_system">Sistem varsayılanı</string>
     <string name="sheet_app_language">Dil</string>
     <string name="settings_theme_color">Tema Rengi</string>
+    <string name="settings_nutrient_colors">Besin Renkleri</string>
+    <string name="nutrient_color_same">Tema Rengiyle Aynı</string>
+    <string name="nutrient_colors_changed_format">%1$d değiştirildi</string>
+    <string name="nutrient_colors_reset_all">Tümünü Sıfırla</string>
+    <string name="nutrient_colors_footer">Ana Sayfa, Beslenme Ayrıntıları ve widget\'larda kullanılır. Kalori, Tema Rengi\'nde kalır.</string>
     <string name="sheet_theme_color">Tema Rengi</string>
     <string name="sheet_theme_color_footer">Sekmeler, düğmeler, simgeler, grafikler ve ilerleme halkaları için kullanılan ana uygulama rengini değiştirir.</string>
     <string name="theme_color_fud_pink">Fud Pembe</string>
@@ -1204,8 +1211,8 @@
     <string name="whats_new_v30_widgets">Widget\'lar yenilendi: her widget\'ın gerçek boyutunda çizilen Ana Sayfa hız göstergesi stili.</string>
     <string name="whats_new_v30_restore">Yeniden mi kurdunuz veya telefon mu değiştirdiniz? Yiyecek günlüğünüz, kilonuz ve vücut yağınız artık Health Connect\'ten otomatik olarak geri yükleniyor.</string>
     <string name="cloud_backup_title">Google Drive Yedekleme</string>
-    <string name="cloud_backup_footer">Siz açana kadar kapalıdır. Oturum açma yalnızca bu yedekleme içindir. API anahtarları telefonda kalır. Kademeli olarak sunuluyor — uygulama doğrulanana kadar Google ekstra bir uyarı gösterebilir.</string>
-    <string name="cloud_backup_enable_message">Günlüğünüzü, antrenmanlarınızı, orucunuzu, fotoğraflarınızı ve ayarlarınızı Google Drive\'ınıza yükler. API anahtarları telefonda kalır.\n\nGoogle Drive yedekleme kademeli olarak sunuluyor. Uygulama doğrulanana kadar oturum açma ekstra bir Google uyarısı gösterebilir.</string>
+    <string name="cloud_backup_footer">Siz açana kadar kapalıdır. Oturum açma yalnızca bu yedekleme içindir. API anahtarları telefonda kalır.</string>
+    <string name="cloud_backup_enable_message">Günlüğünüzü, antrenmanlarınızı, orucunuzu, fotoğraflarınızı ve ayarlarınızı Google Drive\'ınıza yükler. API anahtarları telefonda kalır.</string>
     <string name="cloud_backup_restore_title">Yedek geri yüklensin mi?</string>
     <string name="cloud_backup_restore_message">Yedeği geri yükleyin veya bu telefondaki verileri koruyun.</string>
     <string name="cloud_backup_restore">Geri Yükle</string>
@@ -1219,7 +1226,7 @@
     <string name="cloud_backup_sign_out">Oturumu kapat</string>
     <string name="cloud_backup_switch_account">Google hesabını değiştir</string>
     <string name="cloud_backup_turn_on">Aç</string>
-    <string name="cloud_backup_sign_in_failed">Google oturum açma açılamadı.</string>
+    <string name="cloud_backup_sign_in_failed">Google oturum açma tamamlanmadı. Tekrar deneyin.</string>
     <string name="cloud_backup_error_not_backup">Bu bir Fud AI yedeği değil.</string>
     <string name="cloud_backup_error_needs_newer_app">Bu yedek için Fud AI\'ın daha yeni bir sürümü gerekiyor.</string>
     <string name="cloud_backup_restore_no_space">Bu yedeği geri yüklemek için yeterli boş depolama alanı yok. Biraz yer açıp tekrar deneyin.</string>
@@ -1251,6 +1258,9 @@
     <string name="share_meal">Öğünü Paylaş</string>
     <string name="label_total">Toplam</string>
     <string name="home_nutrient_cards">Ana Sayfa Besin Kartları</string>
+    <string name="nutrients_widget">Besinler Widget\'ı</string>
+    <string name="nutrients_widget_pick">1–8 Besin Seçin</string>
+    <string name="nutrients_widget_footer">Bunlar ana ekranınızdaki Besinler widget\'ında gösterilir.</string>
     <string name="home_nutrients">Ana Sayfa Besinleri</string>
     <string name="measurement_history">Ölçüm Geçmişi</string>
     <string name="body_measurements_title">Vücut Ölçüleri</string>

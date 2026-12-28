@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Wybierz jedno lub oba.</string>
     <string name="returning_drive_title">Przywróć z Dysku Google</string>
     <string name="returning_drive_detail">Pełna kopia zapasowa: dziennik, zdjęcia, treningi i ustawienia, jeśli wcześniej była włączona kopia na Dysku Google.</string>
-    <string name="returning_drive_note">Logowanie służy tylko do znalezienia kopii zapasowej. Do czasu weryfikacji aplikacji Google może wyświetlać dodatkowe ostrzeżenie.</string>
+    <string name="returning_drive_note">Logowanie służy tylko do znalezienia kopii zapasowej.</string>
     <string name="returning_health_title">Importuj z Health Connect</string>
     <string name="returning_health_detail">Posiłki, waga, tkanka tłuszczowa i kalorie z treningów zapisane przez Fud AI w Health Connect. Razem z kopią zapasową dodawane jest tylko to, czego w niej brakuje.</string>
     <string name="returning_health_update">Najpierw zainstaluj lub zaktualizuj Health Connect ze Sklepu Play.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Ta kopia pochodzi z nowszej wersji Fud AI. Zaktualizuj aplikację i spróbuj ponownie.</string>
     <string name="returning_drive_setup_missing">Ta kopia zapasowa nie zawiera ukończonej konfiguracji, więc dokończmy ją teraz.</string>
     <string name="returning_health_importing">Importowanie z Health Connect…</string>
-    <string name="returning_health_nothing">W Health Connect nie ma jeszcze nic do zaimportowania.</string>
+    <string name="returning_health_nothing">W Health Connect na tym telefonie nie ma nic z Fud AI. Jeśli Twoje posiłki są nadal na starym telefonie, włącz tam kopię na Dysku Google, a potem przywróć ją tutaj.</string>
     <string name="returning_health_nothing_new">Kopia zapasowa zawierała już wszystko z Health Connect.</string>
     <string name="returning_health_denied">Health Connect nie udostępnił żadnych danych. Możesz połączyć go później w Ustawieniach.</string>
     <string name="returning_health_read_failed">Nie udało się odczytać wszystkiego z Health Connect. Spróbuj ponownie.</string>

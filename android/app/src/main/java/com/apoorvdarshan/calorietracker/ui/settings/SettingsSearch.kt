@@ -51,7 +51,7 @@ internal enum class SettingsTarget(val route: String? = null) {
     MEASUREMENTS(FudAIRoutes.BODY_MEASUREMENTS), ALLERGENS(FudAIRoutes.ALLERGEN_SENSITIVITIES),
     NUTRIENTS(FudAIRoutes.OPTIONAL_NUTRIENT_GOALS), METHODS(FudAIRoutes.CALCULATION_METHODS),
     PRODUCTS(FudAIRoutes.PRODUCT_INFO), QUICK_ACTIONS(FudAIRoutes.QUICK_ACTIONS), ADD_MENU(FudAIRoutes.ADD_MENU),
-    TAB_BAR(FudAIRoutes.TAB_BAR), SCALE(FudAIRoutes.BLUETOOTH_SCALE)
+    TAB_BAR(FudAIRoutes.TAB_BAR), NUTRIENT_COLORS(FudAIRoutes.NUTRIENT_COLORS), SCALE(FudAIRoutes.BLUETOOTH_SCALE)
 }
 
 internal val LocalSettingsTarget = compositionLocalOf { SettingsTarget.TOP }
@@ -197,6 +197,7 @@ private class SettingsIndex(res: Resources) {
                 S.settings_appearance, S.settings_appearance_dark, S.settings_appearance_light, S.settings_app_language,
                 S.settings_theme_color, S.health_insights_settings_age, S.health_insights_settings_diet, aliases = "vibration mode",
                 choices = AppLanguage.supportedTags.map(AppLanguage::displayName))
+            add(S.settings_nutrient_colors, target = SettingsTarget.NUTRIENT_COLORS, aliases = "colours macros theme")
             add(S.settings_default_to_grams, S.settings_save_photos_to_gallery, S.settings_auto_detect_barcodes,
                 S.settings_automatic_emojis,
                 target = SettingsTarget.LOGGING, aliases = "camera icon")

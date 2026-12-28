@@ -64,6 +64,7 @@ import com.apoorvdarshan.calorietracker.services.health.ExternalWater
 import com.apoorvdarshan.calorietracker.services.voice.LiveProvider
 import com.apoorvdarshan.calorietracker.services.voice.VoiceProviderChoice
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
+import com.apoorvdarshan.calorietracker.ui.theme.NutrientColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -199,6 +200,7 @@ internal data class StartupPreferences(
     val startOnboarding: Boolean,
     val appearanceMode: String,
     val themeColorKey: String,
+    val nutrientColors: NutrientColors,
     val energyUnit: EnergyUnit,
     val profile: UserProfile?,
     val hiddenTabs: Set<String>,
@@ -368,6 +370,7 @@ class PreferencesStore(
             startOnboarding = startOnboarding,
             appearanceMode = prefs[Keys.APPEARANCE_MODE] ?: "system",
             themeColorKey = prefs[Keys.APP_THEME_COLOR] ?: AppThemeColor.DEFAULT_KEY,
+            nutrientColors = NutrientColors.fromStorage(prefs[Keys.NUTRIENT_COLORS]),
             energyUnit = EnergyUnit.fromStorage(prefs[Keys.ENERGY_UNIT]),
             profile = if (startOnboarding) null else decodeProfile(prefs[Keys.USER_PROFILE]),
             hiddenTabs = TabBarSettings.decode(prefs[Keys.HIDDEN_TABS]),
@@ -1207,6 +1210,23 @@ class PreferencesStore(
     }
     suspend fun setHomeTopNutrients(v: String) {
         ds.edit { it[Keys.HOME_TOP_NUTRIENTS] = v }
+    }
+
+    /** Comma-separated [HomeTopNutrient.storageKey] values for the Nutrients widget. */
+    val widgetNutrients: Flow<List<HomeTopNutrient>> = ds.data.map {
+        HomeTopNutrient.widgetFromStorage(it[Keys.WIDGET_NUTRIENTS])
+    }
+    suspend fun setWidgetNutrients(selection: List<HomeTopNutrient>) {
+        ds.edit { it[Keys.WIDGET_NUTRIENTS] = HomeTopNutrient.widgetToStorage(selection) }
+    }
+
+    /** Colours of single nutrients; the others have the theme colour. Mirrors iOS "nutrientColors". */
+    val nutrientColors: Flow<NutrientColors> = ds.data
+        .map { it[Keys.NUTRIENT_COLORS] }
+        .distinctUntilChanged()
+        .map(NutrientColors::fromStorage)
+    suspend fun updateNutrientColors(change: (NutrientColors) -> NutrientColors) {
+        ds.edit { it[Keys.NUTRIENT_COLORS] = change(NutrientColors.fromStorage(it[Keys.NUTRIENT_COLORS])).toStorage() }
     }
 
     /** Opt-in essential amino acid estimates in AI food analyses (#491). Mirrors iOS "aminoAcidEstimatesEnabled"; off by default. */
@@ -2282,6 +2302,8 @@ class PreferencesStore(
         val LAST_SAVED_MEALS_SEGMENT = stringPreferencesKey("lastRecentsSegment")
         val FOOD_LOG_SORT_ORDER = stringPreferencesKey("foodLogSortOrder")
         val HOME_TOP_NUTRIENTS = stringPreferencesKey("homeTopNutrients")
+        val WIDGET_NUTRIENTS = stringPreferencesKey("widgetNutrients")
+        val NUTRIENT_COLORS = stringPreferencesKey("nutrientColors")
         val OPTIONAL_NUTRIENT_GOALS = stringPreferencesKey("optionalNutrientGoals")
         val SELECTED_AI_PROVIDER = stringPreferencesKey("selectedAIProvider")
         val SELECTED_AI_MODEL = stringPreferencesKey("selectedAIModel")

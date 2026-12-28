@@ -8,6 +8,8 @@
     <string name="widget_protein_description">اطّلع على تقدم البروتين اليوم في لمحة.</string>
     <string name="widget_water_label">ماء Fud AI</string>
     <string name="widget_water_description">اطّلع على تقدّم شرب الماء اليوم بلمحة سريعة.</string>
+    <string name="widget_nutrients_label">العناصر الغذائية</string>
+    <string name="widget_nutrients_description">حتى 8 عناصر غذائية من اختيارك في قائمة.</string>
     <string name="widget_log_food_label">تسجيل الطعام</string>
     <string name="widget_log_food_description">اضغط لفتح Fud AI مباشرةً على طريقة التسجيل التي اخترتها.</string>
     <string name="widget_log_food_choose">اختر طريقة التسجيل التي تُفتح عند الضغط على الأداة.</string>
@@ -838,6 +840,11 @@
     <string name="settings_app_language_system">الإعداد الافتراضي للنظام</string>
     <string name="sheet_app_language">اللغة</string>
     <string name="settings_theme_color">لون السمة</string>
+    <string name="settings_nutrient_colors">ألوان العناصر الغذائية</string>
+    <string name="nutrient_color_same">مثل لون السمة</string>
+    <string name="nutrient_colors_changed_format">تم تغيير: %1$d</string>
+    <string name="nutrient_colors_reset_all">إعادة تعيين الكل</string>
+    <string name="nutrient_colors_footer">تُستخدم في الرئيسية وتفاصيل التغذية والأدوات. تحتفظ السعرات الحرارية بلون السمة.</string>
     <string name="sheet_theme_color">لون السمة</string>
     <string name="sheet_theme_color_footer">يغيّر اللون الرئيسي للتطبيق المستخدم في علامات التبويب والأزرار والأيقونات والرسوم البيانية وحلقات التقدم.</string>
     <string name="theme_color_fud_pink">وردي Fud</string>
@@ -1221,8 +1228,8 @@
     <string name="whats_new_v30_widgets">تصميم جديد للودجات: نمط عدّاد السرعة من الرئيسية، مرسوم بالحجم الحقيقي لكل ودجة.</string>
     <string name="whats_new_v30_restore">أعدت التثبيت أو غيّرت هاتفك؟ يُستعاد الآن سجل طعامك ووزنك ودهون جسمك تلقائيًا من Health Connect.</string>
     <string name="cloud_backup_title">النسخ الاحتياطي على Google Drive</string>
-    <string name="cloud_backup_footer">متوقف حتى تشغّله. تسجيل الدخول لهذه النسخة الاحتياطية فقط. تبقى مفاتيح API على الهاتف. قيد الطرح — قد تعرض Google تحذيرًا إضافيًا حتى يتم التحقق من التطبيق.</string>
-    <string name="cloud_backup_enable_message">يرفع يومياتك وتمارينك وصيامك وصورك وإعداداتك إلى Google Drive الخاص بك. تبقى مفاتيح API على الهاتف.\n\nالنسخ الاحتياطي على Google Drive قيد الطرح. قد يعرض تسجيل الدخول تحذيرًا إضافيًا من Google حتى يتم التحقق من تطبيقنا.</string>
+    <string name="cloud_backup_footer">متوقف حتى تشغّله. تسجيل الدخول لهذه النسخة الاحتياطية فقط. تبقى مفاتيح API على الهاتف.</string>
+    <string name="cloud_backup_enable_message">يرفع يومياتك وتمارينك وصيامك وصورك وإعداداتك إلى Google Drive الخاص بك. تبقى مفاتيح API على الهاتف.</string>
     <string name="cloud_backup_restore_title">استعادة النسخة الاحتياطية؟</string>
     <string name="cloud_backup_restore_message">استعدها، أو احتفظ ببيانات هذا الهاتف.</string>
     <string name="cloud_backup_restore">استعادة</string>
@@ -1236,7 +1243,7 @@
     <string name="cloud_backup_sign_out">تسجيل الخروج</string>
     <string name="cloud_backup_switch_account">تبديل حساب Google</string>
     <string name="cloud_backup_turn_on">تشغيل</string>
-    <string name="cloud_backup_sign_in_failed">تعذّر فتح تسجيل الدخول إلى Google.</string>
+    <string name="cloud_backup_sign_in_failed">لم يكتمل تسجيل الدخول إلى Google. حاول مرة أخرى.</string>
     <string name="cloud_backup_error_not_backup">هذه ليست نسخة احتياطية من Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">تحتاج هذه النسخة الاحتياطية إلى إصدار أحدث من Fud AI.</string>
     <string name="cloud_backup_restore_no_space">لا توجد مساحة تخزين كافية لاستعادة هذه النسخة الاحتياطية. أفرغ بعض المساحة وحاول مرة أخرى.</string>
@@ -1555,6 +1562,9 @@
     <string name="share_meal">مشاركة الوجبة</string>
     <string name="label_total">الإجمالي</string>
     <string name="home_nutrient_cards">بطاقات العناصر الغذائية في الرئيسية</string>
+    <string name="nutrients_widget">أداة العناصر الغذائية</string>
+    <string name="nutrients_widget_pick">اختر من 1 إلى 8 عناصر غذائية</string>
+    <string name="nutrients_widget_footer">تظهر هذه في أداة العناصر الغذائية على شاشتك الرئيسية.</string>
     <string name="home_nutrients">العناصر الغذائية في الرئيسية</string>
     <string name="measurement_history">سجلّ القياسات</string>
     <string name="body_measurements_title">مقاييس الجسم</string>

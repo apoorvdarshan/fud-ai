@@ -101,6 +101,7 @@ data class HomeUiState(
     val profile: UserProfile? = null,
     val todayEntries: List<FoodEntry> = emptyList(),
     val homeTopNutrients: List<HomeTopNutrient> = HomeTopNutrient.DefaultSelection,
+    val widgetNutrients: List<HomeTopNutrient> = HomeTopNutrient.DefaultWidgetSelection,
     val optionalNutrientGoals: OptionalNutrientGoals = OptionalNutrientGoals.Default,
     val foodLogSortOrder: FoodLogSortOrder = FoodLogSortOrder.STANDARD,
     val preferGramsByDefault: Boolean = false,
@@ -306,6 +307,10 @@ class HomeViewModel(
             .onEach { raw ->
                 _ui.value = _ui.value.copy(homeTopNutrients = HomeTopNutrient.fromStorage(raw))
             }
+            .launchIn(viewModelScope)
+
+        container.prefs.widgetNutrients
+            .onEach { _ui.value = _ui.value.copy(widgetNutrients = it) }
             .launchIn(viewModelScope)
 
         container.prefs.homeDeficitSource
@@ -574,6 +579,11 @@ viewModelScope.launch {
         viewModelScope.launch {
             container.prefs.setHomeTopNutrients(HomeTopNutrient.toStorage(selection))
         }
+    }
+
+    /** The widgets follow by themselves (WidgetSnapshotWriter). */
+    fun setWidgetNutrients(selection: List<HomeTopNutrient>) {
+        viewModelScope.launch { container.prefs.setWidgetNutrients(selection) }
     }
 
     /** Hosted AI quota / no-plan errors open the paywall flow instead of an error dialog. */

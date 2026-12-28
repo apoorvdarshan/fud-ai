@@ -6,7 +6,7 @@ import java.time.ZoneId
 
 /**
  * One user-selected Home nutrient carried in the widget snapshot. Mirrors the
- * iOS WidgetNutrientValue payload shape.
+ * iOS WidgetNutrientValue payload shape. Also used for the Nutrients widget's list.
  */
 @Serializable
 data class WidgetNutrient(
@@ -14,7 +14,10 @@ data class WidgetNutrient(
     val label: String,
     val unit: String,
     val value: Double,
-    val goal: Double
+    val goal: Double,
+    /** The nutrient's own colour as raw RGB hex; null draws it in the snapshot's theme colour. */
+    val colorStartHex: Int? = null,
+    val colorEndHex: Int? = null
 ) {
     val progress: Double get() = if (goal > 0) minOf(1.0, value / goal) else 0.0
 
@@ -54,7 +57,9 @@ data class WidgetSnapshot(
     /** Energy display unit. Calorie fields stay kcal; widgets convert. Default keeps old snapshots kcal. */
     val energyUnitRaw: String = EnergyUnit.Default.storageValue,
     /** Minutes after midnight the diary's day starts at (#860). Midnight in older snapshots. */
-    val dayStartMinutes: Int = 0
+    val dayStartMinutes: Int = 0,
+    /** What the Nutrients widget lists, in order. Null in snapshots written before that widget. */
+    val widgetNutrients: List<WidgetNutrient>? = null
 ) {
     val caloriesRemaining: Int get() = maxOf(0, calorieGoal - calories)
     val energyUnit: EnergyUnit get() = EnergyUnit.fromStorage(energyUnitRaw)
@@ -113,10 +118,17 @@ data class WidgetSnapshot(
     /** First selected nutrient — what the "Protein" widget actually tracks. */
     val primaryHomeNutrient: WidgetNutrient get() = displayedHomeNutrients.first()
 
+    /** The Nutrients widget's list; the default nutrients at 0 when none was written yet. */
+    val listedNutrients: List<WidgetNutrient>
+        get() = widgetNutrients?.takeIf { it.isNotEmpty() } ?: HomeTopNutrient.DefaultWidgetSelection.map {
+            WidgetNutrient(it.storageKey, it.displayName, it.unit, 0.0, it.goal(null, OptionalNutrientGoals.Default))
+        }
+
     fun emptyForToday(): WidgetSnapshot = copy(
         date = Instant.now(),
         dayStart = todayStart(dayStartMinutes),
-        waterCurrentMl = 0
+        waterCurrentMl = 0,
+        widgetNutrients = widgetNutrients?.map { it.copy(value = 0.0) }
     )
 
     companion object {

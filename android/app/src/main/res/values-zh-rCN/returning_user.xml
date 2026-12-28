@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">可选择其一或两者。</string>
     <string name="returning_drive_title">从 Google 云端硬盘恢复</string>
     <string name="returning_drive_detail">完整备份：日记、照片、训练和设置（如果你之前开启了云端硬盘备份）。</string>
-    <string name="returning_drive_note">登录仅用于查找你的备份。在 App 通过验证前，Google 可能会显示额外警告。</string>
+    <string name="returning_drive_note">登录仅用于查找你的备份。</string>
     <string name="returning_health_title">从 Health Connect 导入</string>
     <string name="returning_health_detail">Fud AI 保存到 Health Connect 的饮食、体重、体脂和训练消耗。与备份一起选择时，只会添加备份中缺少的内容。</string>
     <string name="returning_health_update">请先从 Play Store 安装或更新 Health Connect。</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">此备份来自更新版本的 Fud AI。请更新 App 后重试。</string>
     <string name="returning_drive_setup_missing">此备份不包含已完成的设置，我们现在来完成它。</string>
     <string name="returning_health_importing">正在从 Health Connect 导入…</string>
-    <string name="returning_health_nothing">Health Connect 中暂时没有可导入的数据。</string>
+    <string name="returning_health_nothing">这部手机的 Health Connect 中没有 Fud AI 的数据。如果你的餐食记录还在旧手机上，请先在旧手机上开启 Google 云端硬盘备份，然后在这里恢复。</string>
     <string name="returning_health_nothing_new">你的备份已包含 Health Connect 中的所有数据。</string>
     <string name="returning_health_denied">Health Connect 未共享任何数据。你可以稍后在设置中连接。</string>
     <string name="returning_health_read_failed">无法从 Health Connect 读取全部数据。请重试。</string>

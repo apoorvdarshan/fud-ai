@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Zobacz dzisiejszy postęp białka w skrócie.</string>
     <string name="widget_water_label">Fud AI Woda</string>
     <string name="widget_water_description">Dzisiejsze postępy w piciu wody w jednym spojrzeniu.</string>
+    <string name="widget_nutrients_label">Składniki odżywcze</string>
+    <string name="widget_nutrients_description">Do 8 wybranych składników odżywczych na liście.</string>
     <string name="widget_log_food_label">Dodaj posiłek</string>
     <string name="widget_log_food_description">Stuknij, aby otworzyć Fud AI od razu w wybranej metodzie dodawania.</string>
     <string name="widget_log_food_choose">Wybierz, która metoda dodawania otworzy się po stuknięciu widżetu.</string>
@@ -824,6 +826,11 @@
     <string name="settings_app_language_system">Domyślny systemowy</string>
     <string name="sheet_app_language">Język</string>
     <string name="settings_theme_color">Kolor motywu</string>
+    <string name="settings_nutrient_colors">Kolory składników</string>
+    <string name="nutrient_color_same">Taki jak kolor motywu</string>
+    <string name="nutrient_colors_changed_format">Zmieniono: %1$d</string>
+    <string name="nutrient_colors_reset_all">Resetuj wszystkie</string>
+    <string name="nutrient_colors_footer">Używane na ekranie głównym, w szczegółach odżywiania i w widżetach. Kalorie zachowują kolor motywu.</string>
     <string name="sheet_theme_color">Kolor motywu</string>
     <string name="sheet_theme_color_footer">Zmienia główny kolor aplikacji używany w kartach, przyciskach, ikonach, wykresach i pierścieniach postępu.</string>
     <string name="theme_color_fud_pink">Róż Fud</string>
@@ -1199,8 +1206,8 @@
     <string name="whats_new_v30_widgets">Przebudowa widżetów: styl prędkościomierza na ekranie głównym, rysowany w rzeczywistym rozmiarze widżetu.</string>
     <string name="whats_new_v30_restore">Przeinstalowałeś lub zmieniłeś telefon? Dziennik jedzenia, waga i tkanka tłuszczowa przywracają się automatycznie z Health Connect.</string>
     <string name="cloud_backup_title">Kopia zapasowa na Dysku Google</string>
-    <string name="cloud_backup_footer">Wyłączone, dopóki tego nie włączysz. Logowanie służy tylko tej kopii. Klucze API pozostają w telefonie. Funkcja jest stopniowo udostępniana — do czasu weryfikacji aplikacji Google może wyświetlać dodatkowe ostrzeżenie.</string>
-    <string name="cloud_backup_enable_message">Przesyła Twój dziennik, treningi, posty, zdjęcia i ustawienia na Twój Dysk Google. Klucze API pozostają w telefonie.\n\nKopia zapasowa na Dysku Google jest stopniowo udostępniana. Do czasu weryfikacji naszej aplikacji przy logowaniu może pojawić się dodatkowe ostrzeżenie Google.</string>
+    <string name="cloud_backup_footer">Wyłączone, dopóki tego nie włączysz. Logowanie służy tylko tej kopii. Klucze API pozostają w telefonie.</string>
+    <string name="cloud_backup_enable_message">Przesyła Twój dziennik, treningi, posty, zdjęcia i ustawienia na Twój Dysk Google. Klucze API pozostają w telefonie.</string>
     <string name="cloud_backup_restore_title">Przywrócić kopię zapasową?</string>
     <string name="cloud_backup_restore_message">Przywróć ją lub zachowaj dane z tego telefonu.</string>
     <string name="cloud_backup_restore">Przywróć</string>
@@ -1214,7 +1221,7 @@
     <string name="cloud_backup_sign_out">Wyloguj się</string>
     <string name="cloud_backup_switch_account">Zmień konto Google</string>
     <string name="cloud_backup_turn_on">Włącz</string>
-    <string name="cloud_backup_sign_in_failed">Nie udało się otworzyć logowania Google.</string>
+    <string name="cloud_backup_sign_in_failed">Logowanie Google nie zostało ukończone. Spróbuj ponownie.</string>
     <string name="cloud_backup_error_not_backup">To nie jest kopia zapasowa Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Ta kopia zapasowa wymaga nowszej wersji Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Za mało wolnego miejsca, aby przywrócić tę kopię zapasową. Zwolnij trochę miejsca i spróbuj ponownie.</string>
@@ -1529,6 +1536,9 @@
     <string name="share_meal">Udostępnij posiłek</string>
     <string name="label_total">Suma</string>
     <string name="home_nutrient_cards">Karty składników na ekranie głównym</string>
+    <string name="nutrients_widget">Widżet składników</string>
+    <string name="nutrients_widget_pick">Wybierz 1–8 składników</string>
+    <string name="nutrients_widget_footer">Pokazują się w widżecie Składniki odżywcze na ekranie głównym telefonu.</string>
     <string name="home_nutrients">Składniki na ekranie głównym</string>
     <string name="measurement_history">Historia pomiarów</string>
     <string name="body_measurements_title">Pomiary ciała</string>

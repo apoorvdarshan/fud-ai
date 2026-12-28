@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Bu günkü protein irəliləyişini bir baxışda görün.</string>
     <string name="widget_water_label">Fud AI Su</string>
     <string name="widget_water_description">Bugünkü su irəliləyişini bir baxışda görün.</string>
+    <string name="widget_nutrients_label">Qida maddələri</string>
+    <string name="widget_nutrients_description">Seçdiyiniz 8-ə qədər qida maddəsi, siyahı şəklində.</string>
     <string name="widget_log_food_label">Yemək qeyd et</string>
     <string name="widget_log_food_description">Fud AI-ı birbaşa seçdiyiniz qeyd üsulunda açmaq üçün toxunun.</string>
     <string name="widget_log_food_choose">Vidcetə toxunduqda hansı qeyd üsulunun açılacağını seçin.</string>
@@ -806,6 +808,11 @@
     <string name="settings_app_language_system">Sistem defoltu</string>
     <string name="sheet_app_language">Dil</string>
     <string name="settings_theme_color">Mövzu rəngi</string>
+    <string name="settings_nutrient_colors">Qida maddələrinin rəngləri</string>
+    <string name="nutrient_color_same">Mövzu rəngi ilə eyni</string>
+    <string name="nutrient_colors_changed_format">Dəyişdirilib: %1$d</string>
+    <string name="nutrient_colors_reset_all">Hamısını sıfırla</string>
+    <string name="nutrient_colors_footer">Ana səhifədə, Qidalanma Təfərrüatlarında və vidcetlərdə istifadə olunur. Kalorilər mövzu rəngində qalır.</string>
     <string name="sheet_theme_color">Mövzu rəngi</string>
     <string name="sheet_theme_color_footer">Tablar, düymələr, ikonlar, qrafiklər və irəliləyiş halqaları üçün istifadə olunan əsas tətbiq rəngini dəyişir.</string>
     <string name="theme_color_fud_pink">Fud çəhrayısı</string>
@@ -1173,8 +1180,8 @@
     <string name="whats_new_v30_widgets">Vidcetlər yeniləndi: Ana səhifənin spidometr üslubu, hər vidcetin real ölçüsündə çəkilir.</string>
     <string name="whats_new_v30_restore">Yenidən quraşdırmısınız və ya telefonu dəyişmisiniz? Yemək jurnalınız, çəkiniz və bədən yağınız indi Health Connect-dən avtomatik bərpa olunur.</string>
     <string name="cloud_backup_title">Google Drive ehtiyat nüsxəsi</string>
-    <string name="cloud_backup_footer">Siz aktiv edənə qədər söndürülüb. Giriş yalnız bu ehtiyat nüsxə üçündür. API açarları telefonda qalır. Tədricən təqdim olunur — tətbiq təsdiqlənənə qədər Google əlavə xəbərdarlıq göstərə bilər.</string>
-    <string name="cloud_backup_enable_message">Gündəliyinizi, məşqlərinizi, oruc qeydlərinizi, fotolarınızı və ayarlarınızı Google Drive-a yükləyir. API açarları telefonda qalır.\n\nGoogle Drive ehtiyat nüsxəsi tədricən təqdim olunur. Tətbiqimiz təsdiqlənənə qədər girişdə əlavə Google xəbərdarlığı görünə bilər.</string>
+    <string name="cloud_backup_footer">Siz aktiv edənə qədər söndürülüb. Giriş yalnız bu ehtiyat nüsxə üçündür. API açarları telefonda qalır.</string>
+    <string name="cloud_backup_enable_message">Gündəliyinizi, məşqlərinizi, oruc qeydlərinizi, fotolarınızı və ayarlarınızı Google Drive-a yükləyir. API açarları telefonda qalır.</string>
     <string name="cloud_backup_restore_title">Ehtiyat nüsxə bərpa edilsin?</string>
     <string name="cloud_backup_restore_message">Onu bərpa edin və ya bu telefondakı məlumatları saxlayın.</string>
     <string name="cloud_backup_restore">Bərpa et</string>
@@ -1188,7 +1195,7 @@
     <string name="cloud_backup_sign_out">Çıxış et</string>
     <string name="cloud_backup_switch_account">Google hesabını dəyiş</string>
     <string name="cloud_backup_turn_on">Aktiv et</string>
-    <string name="cloud_backup_sign_in_failed">Google girişini açmaq mümkün olmadı.</string>
+    <string name="cloud_backup_sign_in_failed">Google girişi tamamlanmadı. Yenidən cəhd edin.</string>
     <string name="cloud_backup_error_not_backup">Bu, Fud AI ehtiyat nüsxəsi deyil.</string>
     <string name="cloud_backup_error_needs_newer_app">Bu ehtiyat nüsxə üçün Fud AI-ın daha yeni versiyası lazımdır.</string>
     <string name="cloud_backup_restore_no_space">Bu ehtiyat nüsxəni bərpa etmək üçün kifayət qədər boş yaddaş yoxdur. Bir az yer boşaldın və yenidən cəhd edin.</string>
@@ -1499,6 +1506,9 @@
     <string name="share_meal">Yeməyi Paylaş</string>
     <string name="label_total">Cəmi</string>
     <string name="home_nutrient_cards">Ana səhifənin qida kartları</string>
+    <string name="nutrients_widget">Qida maddələri vidceti</string>
+    <string name="nutrients_widget_pick">1–8 qida maddəsi seçin</string>
+    <string name="nutrients_widget_footer">Bunlar əsas ekrandakı Qida maddələri vidcetində göstərilir.</string>
     <string name="home_nutrients">Ana səhifənin qida maddələri</string>
     <string name="measurement_history">Ölçü tarixçəsi</string>
     <string name="body_measurements_title">Bədən Ölçüləri</string>

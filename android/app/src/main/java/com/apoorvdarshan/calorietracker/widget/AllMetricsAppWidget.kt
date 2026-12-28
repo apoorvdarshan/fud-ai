@@ -33,9 +33,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.apoorvdarshan.calorietracker.MainActivity
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.WidgetSnapshot
-import kotlinx.coroutines.flow.first
 
 /**
  * Single "all today's metrics" widget — calories ring + protein / carbs / fat together, so users
@@ -48,14 +46,12 @@ class AllMetricsAppWidget : FudGlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        // Never let a data-read failure leave the widget stuck on the loading layout.
-        val snapshot = runCatching {
-            PreferencesStore(context).widgetSnapshot.first()?.takeUnless { it.isStale }
-        }.getOrNull() ?: WidgetSnapshot.empty()
-
+        val snapshots = storedSnapshots(context)
+        val initial = snapshots.current()
         provideContent {
             GlanceTheme {
-                AllMetricsContent(snapshot)
+                val stored = snapshots.latest(initial)
+                AllMetricsContent(stored?.takeUnless { it.isStale } ?: WidgetSnapshot.empty())
             }
         }
     }

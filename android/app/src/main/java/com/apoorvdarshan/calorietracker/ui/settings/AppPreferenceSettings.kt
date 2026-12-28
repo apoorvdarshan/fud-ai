@@ -1,14 +1,12 @@
 package com.apoorvdarshan.calorietracker.ui.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.ColorLens
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.HideImage
@@ -26,8 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -39,7 +35,7 @@ import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.MealShareLinkStyle
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAIRoutes
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
-import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
+import com.apoorvdarshan.calorietracker.ui.theme.LocalNutrientColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -94,14 +90,20 @@ internal fun AppPreferenceSettings(
         InlinePicker(stringResource(R.string.settings_theme_color), stringResource(ui.appThemeColor.displayNameRes), {
             Icon(Icons.Outlined.Palette, null, Modifier.size(22.dp), tint = AppColors.Calorie)
         }) { close ->
-            AppThemeColor.entries.forEach { themeColor ->
-                MenuOption(stringResource(themeColor.displayNameRes), themeColor == ui.appThemeColor,
-                    leading = { ThemeColorSwatch(themeColor, Modifier.size(22.dp)) }) {
-                    vm.setAppThemeColor(themeColor)
-                    close()
-                }
+            ThemeColorOptions(ui.appThemeColor) { themeColor ->
+                vm.setAppThemeColor(themeColor)
+                close()
             }
         }
+        SettingsDivider()
+        val nutrientColors = LocalNutrientColors.current
+        SettingRow(
+            stringResource(R.string.settings_nutrient_colors), "",
+            icon = Icons.Outlined.ColorLens,
+            modifier = Modifier.testTag("settings.nutrientColors"),
+            subtitle = if (nutrientColors.count == 0) stringResource(R.string.nutrient_color_same)
+            else stringResource(R.string.nutrient_colors_changed_format, nutrientColors.count)
+        ) { nav.navigate(FudAIRoutes.NUTRIENT_COLORS) }
     }
     SectionCard(target = SettingsTarget.LOGGING) {
         ToggleRow(
@@ -177,13 +179,4 @@ internal fun AppPreferenceSettings(
             icon = Icons.Outlined.Tab
         ) { nav.navigate(FudAIRoutes.TAB_BAR) }
     }
-}
-
-@Composable
-private fun ThemeColorSwatch(themeColor: AppThemeColor, modifier: Modifier = Modifier) {
-    Box(
-        modifier
-            .clip(CircleShape)
-            .background(Brush.linearGradient(listOf(themeColor.start, themeColor.end)))
-    )
 }

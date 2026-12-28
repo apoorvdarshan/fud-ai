@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Birini və ya hər ikisini seçin.</string>
     <string name="returning_drive_title">Google Drive-dan bərpa et</string>
     <string name="returning_drive_detail">Tam ehtiyat nüsxəniz: gündəlik, fotolar, məşqlər və ayarlar, əgər əvvəllər Drive ehtiyat nüsxəsini aktiv etmisinizsə.</string>
-    <string name="returning_drive_note">Giriş yalnız ehtiyat nüsxənizi tapmaq üçün istifadə olunur. Tətbiq təsdiqlənənə qədər Google əlavə xəbərdarlıq göstərə bilər.</string>
+    <string name="returning_drive_note">Giriş yalnız ehtiyat nüsxənizi tapmaq üçün istifadə olunur.</string>
     <string name="returning_health_title">Health Connect-dən idxal et</string>
     <string name="returning_health_detail">Fud AI-ın Health Connect-ə saxladığı yeməklər, çəki, bədən yağı və məşq kaloriləri. Ehtiyat nüsxə ilə birlikdə yalnız onda çatışmayanlar əlavə olunur.</string>
     <string name="returning_health_update">Əvvəlcə Health Connect-i Play Store-dan quraşdırın və ya yeniləyin.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Bu ehtiyat nüsxə Fud AI-ın daha yeni versiyasındandır. Tətbiqi yeniləyin, sonra yenidən cəhd edin.</string>
     <string name="returning_drive_setup_missing">Bu ehtiyat nüsxədə tamamlanmış quraşdırma yoxdur, gəlin onu indi tamamlayaq.</string>
     <string name="returning_health_importing">Health Connect-dən idxal edilir…</string>
-    <string name="returning_health_nothing">Health Connect-də hələ idxal ediləcək heç nə yoxdur.</string>
+    <string name="returning_health_nothing">Bu telefondakı Health Connect-də Fud AI-dan heç nə yoxdur. Yeməkləriniz hələ köhnə telefondadırsa, orada Google Drive ehtiyat nüsxəsini yandırın, sonra burada bərpa edin.</string>
     <string name="returning_health_nothing_new">Ehtiyat nüsxənizdə Health Connect-dəki hər şey artıq var idi.</string>
     <string name="returning_health_denied">Health Connect heç bir məlumat paylaşmadı. Onu sonra Parametrlər bölməsində qoşa bilərsiniz.</string>
     <string name="returning_health_read_failed">Health Connect-dən bütün məlumatları oxumaq alınmadı. Yenidən cəhd edin.</string>

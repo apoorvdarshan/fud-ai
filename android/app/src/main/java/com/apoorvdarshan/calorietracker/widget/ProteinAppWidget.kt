@@ -34,10 +34,8 @@ import androidx.glance.text.TextStyle
 import com.apoorvdarshan.calorietracker.MainActivity
 import com.apoorvdarshan.calorietracker.ui.util.valueWithUnit
 import com.apoorvdarshan.calorietracker.R
-import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.WidgetSnapshot
-import kotlinx.coroutines.flow.first
 
 class ProteinAppWidget : FudGlanceAppWidget() {
 
@@ -45,15 +43,12 @@ class ProteinAppWidget : FudGlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        // Never let a data-read failure leave the widget stuck on the loading layout — fall back to
-        // an empty snapshot so provideContent always runs and the widget renders.
-        val snapshot = runCatching {
-            PreferencesStore(context).widgetSnapshot.first()?.takeUnless { it.isStale }
-        }.getOrNull() ?: WidgetSnapshot.empty()
-
+        val snapshots = storedSnapshots(context)
+        val initial = snapshots.current()
         provideContent {
             GlanceTheme {
-                ProteinWidgetContent(snapshot)
+                val stored = snapshots.latest(initial)
+                ProteinWidgetContent(stored?.takeUnless { it.isStale } ?: WidgetSnapshot.empty())
             }
         }
     }
@@ -90,6 +85,8 @@ private fun ProteinWidgetContent(snapshot: WidgetSnapshot) {
 @Composable
 private fun ProteinSmall(snapshot: WidgetSnapshot) {
     val nutrient = snapshot.primaryHomeNutrient
+    val startHex = nutrient.colorStartHex ?: snapshot.themeStartHex
+    val endHex = nutrient.colorEndHex ?: snapshot.themeEndHex
     val remaining = maxOf(0.0, nutrient.goal - nutrient.value)
     val size = LocalSize.current
     val contentW = size.width.value - 28f
@@ -97,7 +94,11 @@ private fun ProteinSmall(snapshot: WidgetSnapshot) {
     val gaugeW = minOf(contentW, (contentH - 44f) / 0.58f).toInt().coerceAtLeast(80)
 
     Column(modifier = GlanceModifier.fillMaxSize()) {
-        WidgetHeader(iconRes = R.drawable.ic_widget_bolt, label = nutrient.label)
+        WidgetHeader(
+            iconRes = R.drawable.ic_widget_bolt,
+            label = nutrient.label,
+            tint = nutrient.colorStartHex?.let { WidgetTheme.themeTextProvider(it) }
+        )
         Box(
             modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
             contentAlignment = Alignment.Center
@@ -105,8 +106,8 @@ private fun ProteinSmall(snapshot: WidgetSnapshot) {
             SpeedometerWithCenter(
                 progress = nutrient.progress.toFloat(),
                 gaugeWidthDp = gaugeW,
-                startHex = snapshot.themeStartHex,
-                endHex = snapshot.themeEndHex,
+                startHex = startHex,
+                endHex = endHex,
                 centerLarge = LocalContext.current.valueWithUnit(MacroValueFormatter.display(nutrient.value), nutrient.unit),
                 centerSmall = "/ " + LocalContext.current.valueWithUnit(MacroValueFormatter.display(nutrient.goal), nutrient.unit)
             )
@@ -114,7 +115,7 @@ private fun ProteinSmall(snapshot: WidgetSnapshot) {
         Text(
             text = AppLocalization.context(LocalContext.current).getString(R.string.widget_left_format, LocalContext.current.valueWithUnit(MacroValueFormatter.display(remaining), nutrient.unit)),
             style = TextStyle(
-                color = WidgetTheme.themeTextProvider(snapshot.themeStartHex),
+                color = WidgetTheme.themeTextProvider(startHex),
                 fontWeight = FontWeight.Medium,
                 fontSize = 12.sp
             )
@@ -125,6 +126,8 @@ private fun ProteinSmall(snapshot: WidgetSnapshot) {
 @Composable
 private fun ProteinMedium(snapshot: WidgetSnapshot) {
     val nutrient = snapshot.primaryHomeNutrient
+    val startHex = nutrient.colorStartHex ?: snapshot.themeStartHex
+    val endHex = nutrient.colorEndHex ?: snapshot.themeEndHex
     val remaining = maxOf(0.0, nutrient.goal - nutrient.value)
     val size = LocalSize.current
     val contentH = size.height.value - 28f
@@ -138,8 +141,8 @@ private fun ProteinMedium(snapshot: WidgetSnapshot) {
             SpeedometerWithCenter(
                 progress = nutrient.progress.toFloat(),
                 gaugeWidthDp = gaugeW,
-                startHex = snapshot.themeStartHex,
-                endHex = snapshot.themeEndHex,
+                startHex = startHex,
+                endHex = endHex,
                 centerLarge = LocalContext.current.valueWithUnit(MacroValueFormatter.display(nutrient.value), nutrient.unit),
                 centerSmall = "/ " + LocalContext.current.valueWithUnit(MacroValueFormatter.display(nutrient.goal), nutrient.unit)
             )
@@ -147,7 +150,7 @@ private fun ProteinMedium(snapshot: WidgetSnapshot) {
             Text(
                 text = AppLocalization.context(LocalContext.current).getString(R.string.widget_left_format, LocalContext.current.valueWithUnit(MacroValueFormatter.display(remaining), nutrient.unit)),
                 style = TextStyle(
-                    color = WidgetTheme.themeTextProvider(snapshot.themeStartHex),
+                    color = WidgetTheme.themeTextProvider(startHex),
                     fontWeight = FontWeight.Medium,
                     fontSize = 12.sp
                 )

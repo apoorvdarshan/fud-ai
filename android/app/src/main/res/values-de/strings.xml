@@ -8,6 +8,8 @@
     <string name="widget_protein_description">Sieh dir den heutigen Protein-Fortschritt auf einen Blick an.</string>
     <string name="widget_water_label">Fud AI Wasser</string>
     <string name="widget_water_description">Sieh deinen Wasser-Fortschritt von heute auf einen Blick.</string>
+    <string name="widget_nutrients_label">Nährstoffe</string>
+    <string name="widget_nutrients_description">Bis zu 8 Nährstoffe deiner Wahl als Liste.</string>
     <string name="widget_log_food_label">Essen eintragen</string>
     <string name="widget_log_food_description">Tippe, um Fud AI direkt mit deiner gewählten Erfassungsmethode zu öffnen.</string>
     <string name="widget_log_food_choose">Wähle, welche Erfassungsmethode sich öffnet, wenn du auf das Widget tippst.</string>
@@ -816,6 +818,11 @@
     <string name="settings_app_language_system">Systemstandard</string>
     <string name="sheet_app_language">Sprache</string>
     <string name="settings_theme_color">Themenfarbe</string>
+    <string name="settings_nutrient_colors">Nährstofffarben</string>
+    <string name="nutrient_color_same">Wie Themenfarbe</string>
+    <string name="nutrient_colors_changed_format">%1$d geändert</string>
+    <string name="nutrient_colors_reset_all">Alle zurücksetzen</string>
+    <string name="nutrient_colors_footer">Gilt auf Start, in den Nährwertangaben und in den Widgets. Kalorien behalten die Themenfarbe.</string>
     <string name="sheet_theme_color">Themenfarbe</string>
     <string name="sheet_theme_color_footer">Ändert die Hauptfarbe der App für Tabs, Tasten, Symbole, Diagramme und Fortschrittsringe.</string>
     <string name="theme_color_fud_pink">Fud-Pink</string>
@@ -1183,8 +1190,8 @@
     <string name="whats_new_v30_widgets">Widget-Redesign: der Tacho-Stil vom Home-Tab, gezeichnet in der echten Größe jedes Widgets.</string>
     <string name="whats_new_v30_restore">Neu installiert oder neues Handy? Ernährungstagebuch, Gewicht und Körperfett werden jetzt automatisch aus Health Connect wiederhergestellt.</string>
     <string name="cloud_backup_title">Google Drive-Backup</string>
-    <string name="cloud_backup_footer">Aus, bis du es einschaltest. Die Anmeldung dient nur diesem Backup. API-Schlüssel bleiben auf dem Telefon. Wird schrittweise eingeführt – Google zeigt eventuell eine zusätzliche Warnung, bis die App verifiziert ist.</string>
-    <string name="cloud_backup_enable_message">Lädt dein Tagebuch, deine Trainings, dein Fasten, Fotos und Einstellungen in dein Google Drive hoch. API-Schlüssel bleiben auf dem Telefon.\n\nDas Google Drive-Backup wird schrittweise eingeführt. Bei der Anmeldung kann eine zusätzliche Google-Warnung erscheinen, bis unsere App verifiziert ist.</string>
+    <string name="cloud_backup_footer">Aus, bis du es einschaltest. Die Anmeldung dient nur diesem Backup. API-Schlüssel bleiben auf dem Telefon.</string>
+    <string name="cloud_backup_enable_message">Lädt dein Tagebuch, deine Trainings, dein Fasten, Fotos und Einstellungen in dein Google Drive hoch. API-Schlüssel bleiben auf dem Telefon.</string>
     <string name="cloud_backup_restore_title">Backup wiederherstellen?</string>
     <string name="cloud_backup_restore_message">Stelle es wieder her oder behalte die Daten dieses Telefons.</string>
     <string name="cloud_backup_restore">Wiederherstellen</string>
@@ -1198,7 +1205,7 @@
     <string name="cloud_backup_sign_out">Abmelden</string>
     <string name="cloud_backup_switch_account">Google-Konto wechseln</string>
     <string name="cloud_backup_turn_on">Einschalten</string>
-    <string name="cloud_backup_sign_in_failed">Google-Anmeldung konnte nicht geöffnet werden.</string>
+    <string name="cloud_backup_sign_in_failed">Die Google-Anmeldung wurde nicht abgeschlossen. Versuch es noch einmal.</string>
     <string name="cloud_backup_error_not_backup">Das ist kein Fud AI-Backup.</string>
     <string name="cloud_backup_error_needs_newer_app">Für dieses Backup brauchst du eine neuere Version von Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Nicht genug freier Speicher, um dieses Backup wiederherzustellen. Gib etwas Speicher frei und versuche es erneut.</string>
@@ -1509,6 +1516,9 @@
     <string name="share_meal">Mahlzeit teilen</string>
     <string name="label_total">Gesamt</string>
     <string name="home_nutrient_cards">Nährstoffkarten auf Start</string>
+    <string name="nutrients_widget">Nährstoff-Widget</string>
+    <string name="nutrients_widget_pick">Wähle 1–8 Nährstoffe</string>
+    <string name="nutrients_widget_footer">Diese zeigt das Nährstoff-Widget auf deinem Startbildschirm.</string>
     <string name="home_nutrients">Nährstoffe auf Start</string>
     <string name="measurement_history">Messverlauf</string>
     <string name="body_measurements_title">Körpermessungen</string>

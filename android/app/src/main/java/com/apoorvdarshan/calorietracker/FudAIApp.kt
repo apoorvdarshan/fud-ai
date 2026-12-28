@@ -841,7 +841,8 @@ class AppContainer(app: FudAIApp) {
             if (caps.nutritionRead && !prefs.healthFoodRestoreDone.first()) {
                 val now = Instant.now()
                 val records = health.readNutrition(now.minus(Duration.ofDays(730)), now)
-                if (records != null) {
+                // Nothing there yet: a new phone may still be copying Health Connect's data.
+                if (!records.isNullOrEmpty()) {
                     foodRepository.restoreFromHealthConnect(records)
                     prefs.setHealthFoodRestoreDone(true)
                 }

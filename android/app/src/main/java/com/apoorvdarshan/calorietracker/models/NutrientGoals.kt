@@ -104,16 +104,33 @@ enum class HomeTopNutrient(
         val DefaultSelection = listOf(PROTEIN, CARBS, FAT, FIBER)
         val DefaultStorageValue = DefaultSelection.joinToString(",") { it.storageKey }
 
-        fun fromStorage(raw: String?): List<HomeTopNutrient> {
-            val selected = raw
-                ?.split(",")
-                ?.mapNotNull { part ->
-                    val key = part.trim()
-                    values().firstOrNull { it.storageKey == key || it.name == key }
-                }
-                .orEmpty()
-            return normalized(selected)
-        }
+        /** How many the Nutrients widget can list. */
+        const val WIDGET_LIMIT = 8
+        val DefaultWidgetSelection = listOf(PROTEIN, CARBS, FAT, FIBER, SUGAR, SATURATED_FAT, SODIUM, CHOLESTEROL)
+
+        private val byStorageKey = entries.associateBy { it.storageKey }
+        private val byName = entries.associateBy { it.name }
+
+        fun fromStorageKey(key: String): HomeTopNutrient? = byStorageKey[key]
+
+        /** The same nutrient as [food]; null for mono- and polyunsaturated fat. */
+        fun of(food: FoodNutrient): HomeTopNutrient? = byName[food.name]
+
+        private fun parse(raw: String?): List<HomeTopNutrient> = raw
+            ?.split(",")
+            ?.mapNotNull { part -> part.trim().let { byStorageKey[it] ?: byName[it] } }
+            .orEmpty()
+
+        fun fromStorage(raw: String?): List<HomeTopNutrient> = normalized(parse(raw))
+
+        /** The picks for the Nutrients widget, in the order they were chosen. */
+        fun widgetFromStorage(raw: String?): List<HomeTopNutrient> = normalizedForWidget(parse(raw))
+
+        fun widgetToStorage(selection: List<HomeTopNutrient>): String =
+            normalizedForWidget(selection).joinToString(",") { it.storageKey }
+
+        private fun normalizedForWidget(selection: List<HomeTopNutrient>): List<HomeTopNutrient> =
+            selection.distinct().take(WIDGET_LIMIT).ifEmpty { DefaultWidgetSelection }
 
         fun toStorage(selection: List<HomeTopNutrient>): String =
             normalized(selection).joinToString(",") { it.storageKey }

@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodNutrient
+import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
 import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
 import com.apoorvdarshan.calorietracker.models.NutrientAmount
@@ -38,6 +40,7 @@ import com.apoorvdarshan.calorietracker.ui.components.AppCardHeader
 import com.apoorvdarshan.calorietracker.ui.components.amountText
 import com.apoorvdarshan.calorietracker.ui.components.homeNumber
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.theme.nutrientColor
 import com.apoorvdarshan.calorietracker.ui.util.valueWithUnit
 import java.time.LocalDate
 import java.time.ZoneId
@@ -49,9 +52,9 @@ internal fun MacroAveragesSection(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         AppCardHeader(stringResource(R.string.progress_macro_averages))
-        MacroProgressRow(stringResource(R.string.macro_protein), avgProtein, proteinGoal.toDouble(), stringResource(R.string.unit_g))
-        MacroProgressRow(stringResource(R.string.macro_carbs), avgCarbs, carbsGoal.toDouble(), stringResource(R.string.unit_g))
-        MacroProgressRow(stringResource(R.string.macro_fat), avgFat, fatGoal.toDouble(), stringResource(R.string.unit_g))
+        MacroProgressRow(stringResource(R.string.macro_protein), avgProtein, proteinGoal.toDouble(), stringResource(R.string.unit_g), nutrientColor(HomeTopNutrient.PROTEIN))
+        MacroProgressRow(stringResource(R.string.macro_carbs), avgCarbs, carbsGoal.toDouble(), stringResource(R.string.unit_g), nutrientColor(HomeTopNutrient.CARBS))
+        MacroProgressRow(stringResource(R.string.macro_fat), avgFat, fatGoal.toDouble(), stringResource(R.string.unit_g), nutrientColor(HomeTopNutrient.FAT))
     }
 }
 
@@ -155,6 +158,7 @@ internal fun NutrientAveragesSection(items: List<NutrientAverageItem>) {
                     current = item.current,
                     goal = item.goal,
                     unit = stringResource(item.nutrient.unitRes),
+                    color = nutrientColor(item.nutrient),
                     food = item.nutrient
                 )
             }
@@ -163,7 +167,7 @@ internal fun NutrientAveragesSection(items: List<NutrientAverageItem>) {
 }
 
 @Composable
-private fun MacroProgressRow(label: String, current: Double, goal: Double, unit: String, food: FoodNutrient? = null) {
+private fun MacroProgressRow(label: String, current: Double, goal: Double, unit: String, color: Color, food: FoodNutrient? = null) {
     val progress = if (goal > 0) (current / goal).toFloat().coerceIn(0f, 1f) else 0f
     // Vitamins such as B1 come in tenths and hundredths.
     val small = food?.takeIf { it.isTrace }
@@ -199,7 +203,7 @@ private fun MacroProgressRow(label: String, current: Double, goal: Double, unit:
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f), CircleShape)
         ) {
             if (progress > 0f) Box(
-                Modifier.fillMaxWidth(progress).widthIn(min = 6.dp).fillMaxHeight().background(AppColors.Calorie, CircleShape)
+                Modifier.fillMaxWidth(progress).widthIn(min = 6.dp).fillMaxHeight().background(color, CircleShape)
             )
         }
     }

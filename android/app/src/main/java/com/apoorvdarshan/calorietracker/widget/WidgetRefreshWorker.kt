@@ -71,6 +71,7 @@ object WidgetRefreshScheduler {
         ProteinWidgetReceiver::class.java,
         AllMetricsWidgetReceiver::class.java,
         WaterWidgetReceiver::class.java,
+        NutrientsWidgetReceiver::class.java,
         VoiceAssistantWidgetReceiver::class.java,
         LogFoodWidgetReceiver::class.java
     )

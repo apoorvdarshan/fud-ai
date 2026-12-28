@@ -7,6 +7,8 @@
     <string name="widget_protein_description">Přehled dnešního příjmu bílkovin na první pohled.</string>
     <string name="widget_water_label">Fud AI Voda</string>
     <string name="widget_water_description">Přehled dnešního pitného režimu na první pohled.</string>
+    <string name="widget_nutrients_label">Živiny</string>
+    <string name="widget_nutrients_description">Až 8 živin podle tvého výběru v seznamu.</string>
     <string name="widget_log_food_label">Zapsat jídlo</string>
     <string name="widget_log_food_description">Klepnutím otevřeš Fud AI rovnou ve zvoleném způsobu zápisu.</string>
     <string name="widget_log_food_choose">Vyber, který způsob zápisu se otevře po klepnutí na widget.</string>
@@ -847,6 +849,11 @@
     <string name="settings_app_language_system">Podle systému</string>
     <string name="sheet_app_language">Jazyk</string>
     <string name="settings_theme_color">Barva motivu</string>
+    <string name="settings_nutrient_colors">Barvy živin</string>
+    <string name="nutrient_color_same">Stejná jako barva motivu</string>
+    <string name="nutrient_colors_changed_format">Změněno: %1$d</string>
+    <string name="nutrient_colors_reset_all">Resetovat vše</string>
+    <string name="nutrient_colors_footer">Používají se na Domů, v Nutričních detailech a ve widgetech. Kalorie mají dál barvu motivu.</string>
     <string name="sheet_theme_color">Barva motivu</string>
     <string name="sheet_theme_color_footer">Změní hlavní barvu aplikace používanou pro záložky, tlačítka, ikony, grafy a kruhy pokroku.</string>
     <string name="theme_color_fud_pink">Fud růžová</string>
@@ -1173,8 +1180,8 @@
     <string name="whats_new_v30_widgets">Nový design widgetů: tachometr jako na Domů, vykreslený ve skutečné velikosti každého widgetu.</string>
     <string name="whats_new_v30_restore">Přeinstalace nebo nový telefon? Deník jídel, váha i tělesný tuk se teď automaticky obnoví z Health Connect.</string>
     <string name="cloud_backup_title">Záloha na Disk Google</string>
-    <string name="cloud_backup_footer">Vypnuto, dokud ji nezapneš. Přihlášení slouží jen pro tuto zálohu. API klíče zůstávají v telefonu. Postupně se zavádí — dokud nebude aplikace ověřena, může Google zobrazit další upozornění.</string>
-    <string name="cloud_backup_enable_message">Nahraje tvůj deník, tréninky, půsty, fotky a nastavení na tvůj Disk Google. API klíče zůstávají v telefonu.\n\nZáloha na Disk Google se postupně zavádí. Dokud nebude naše aplikace ověřena, může přihlášení zobrazit další upozornění Googlu.</string>
+    <string name="cloud_backup_footer">Vypnuto, dokud ji nezapneš. Přihlášení slouží jen pro tuto zálohu. API klíče zůstávají v telefonu.</string>
+    <string name="cloud_backup_enable_message">Nahraje tvůj deník, tréninky, půsty, fotky a nastavení na tvůj Disk Google. API klíče zůstávají v telefonu.</string>
     <string name="cloud_backup_restore_title">Obnovit zálohu?</string>
     <string name="cloud_backup_restore_message">Obnov ji, nebo si ponech data v tomto telefonu.</string>
     <string name="cloud_backup_restore">Obnovit</string>
@@ -1188,7 +1195,7 @@
     <string name="cloud_backup_sign_out">Odhlásit se</string>
     <string name="cloud_backup_switch_account">Přepnout účet Google</string>
     <string name="cloud_backup_turn_on">Zapnout</string>
-    <string name="cloud_backup_sign_in_failed">Přihlášení přes Google se nepodařilo otevřít.</string>
+    <string name="cloud_backup_sign_in_failed">Přihlášení přes Google se nedokončilo. Zkus to znovu.</string>
     <string name="cloud_backup_error_not_backup">Toto není záloha Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Tato záloha vyžaduje novější verzi Fud AI.</string>
     <string name="cloud_backup_error_no_backup">Na Disku Google nebyla nalezena žádná záloha.</string>
@@ -1224,6 +1231,9 @@
     <string name="share_meal">Sdílet jídlo</string>
     <string name="label_total">Celkem</string>
     <string name="home_nutrient_cards">Karty živin na Domů</string>
+    <string name="nutrients_widget">Widget Živiny</string>
+    <string name="nutrients_widget_pick">Vyber 1–8 živin</string>
+    <string name="nutrients_widget_footer">Zobrazí se ve widgetu Živiny na ploše.</string>
     <string name="home_nutrients">Živiny na Domů</string>
     <string name="measurement_history">Historie měření</string>
     <string name="body_measurements_title">Tělesné míry</string>

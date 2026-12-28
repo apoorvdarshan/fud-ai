@@ -50,6 +50,7 @@ import com.apoorvdarshan.calorietracker.ui.navigation.FudAINavHost
 import com.apoorvdarshan.calorietracker.ui.settings.message
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
 import com.apoorvdarshan.calorietracker.ui.theme.FudAITheme
+import com.apoorvdarshan.calorietracker.ui.theme.LocalNutrientColors
 import com.google.android.play.core.ktx.launchReview
 import com.google.android.play.core.ktx.requestReview
 import com.google.android.play.core.review.ReviewManagerFactory
@@ -338,6 +339,7 @@ open class MainActivity : AppCompatActivity() {
             val appearance by container.prefs.appearanceMode.collectAsState(initial = startup.appearanceMode)
             val themeColorKey by container.prefs.appThemeColor.collectAsState(initial = startup.themeColorKey)
             val themeColor = AppThemeColor.fromKey(themeColorKey)
+            val nutrientColors by container.prefs.nutrientColors.collectAsState(initial = startup.nutrientColors)
             val energyUnit by container.prefs.energyUnit.collectAsState(initial = startup.energyUnit)
             val systemDark = isSystemInDarkTheme()
             val darkTheme = when (appearance) {
@@ -367,6 +369,7 @@ open class MainActivity : AppCompatActivity() {
                 }
                 CompositionLocalProvider(
                     LocalEnergyUnit provides energyUnit,
+                    LocalNutrientColors provides nutrientColors,
                     LocalHapticFeedback provides appHaptics
                 ) {
                     Surface(

@@ -14,6 +14,7 @@ object FudAIRoutes {
     const val ADD_MENU = "settings/add-menu"
     const val PRODUCT_INFO = "settings/product-info"
     const val TAB_BAR = "settings/tab-bar"
+    const val NUTRIENT_COLORS = "settings/nutrient-colors"
     const val BODY_MEASUREMENTS = "settings/body-measurements"
     const val ALLERGEN_SENSITIVITIES = "settings/allergen-sensitivities"
     const val BLUETOOTH_SCALE = "settings/bluetooth-scale"

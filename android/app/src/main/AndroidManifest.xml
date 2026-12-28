@@ -566,6 +566,18 @@
         </receiver>
 
         <receiver
+            android:name=".widget.NutrientsWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_nutrients_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/nutrients_widget_info" />
+        </receiver>
+
+        <receiver
             android:name=".widget.LogFoodWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_log_food_label">

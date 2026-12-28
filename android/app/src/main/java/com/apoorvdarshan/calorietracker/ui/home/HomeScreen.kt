@@ -129,6 +129,7 @@ import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextButton
 import com.apoorvdarshan.calorietracker.ui.components.WeekEnergyStrip
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavDockedControlPadding
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.theme.nutrientColor
 import com.apoorvdarshan.calorietracker.ui.voice.VoiceAssistantButton
 import com.apoorvdarshan.calorietracker.ui.progress.WeightForecastFormat
 import java.time.LocalDate
@@ -675,6 +676,7 @@ DisposableEffect(lifecycleOwner, vm) {
                             current = nutrient.current(ui.todayEntries),
                             goal = nutrient.goal(ui.profile, ui.optionalNutrientGoals),
                             unit = nutrient.unit,
+                            color = nutrientColor(nutrient),
                             amountText = { nutrient.food?.amountText(it) ?: homeNumber(it) },
                         )
                     } + listOfNotNull(
@@ -1267,6 +1269,7 @@ DisposableEffect(lifecycleOwner, vm) {
             entries = ui.todayEntries,
             profile = ui.profile,
             homeTopNutrients = ui.homeTopNutrients,
+            widgetNutrients = ui.widgetNutrients,
             optionalGoals = ui.optionalNutrientGoals,
             waterTrackingEnabled = ui.waterTrackingEnabled,
             waterCurrentMl = ui.waterTodayMl.takeUnless { isPlanned },
@@ -1274,6 +1277,7 @@ DisposableEffect(lifecycleOwner, vm) {
             waterUnit = ui.waterUnit,
             aminoAcidsEnabled = ui.aminoAcidEstimatesEnabled,
             onHomeTopNutrientsChange = vm::setHomeTopNutrients,
+            onWidgetNutrientsChange = vm::setWidgetNutrients,
             onDismiss = { showNutritionDetail = false }
         )
     }

@@ -12,8 +12,8 @@ pub const SMALLEST: (f64, f64) = (380.0, 560.0);
 /// Room for the title bar and the menu or task bar.
 const BARS: f64 = 80.0;
 
-/// Places are in points on a Mac and in pixels on Windows, as their systems count over several
-/// screens. Sizes are always in points.
+/// Places are in points on a Mac and on Linux and in pixels on Windows, as their systems count over
+/// several screens. Sizes are always in points.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Place {
     pub at: Option<(f64, f64)>,
@@ -130,6 +130,7 @@ impl Place {
 
     /// Takes over where the window is now, and its new size when it has one. On Windows a
     /// maximized window keeps the place it had before.
+    #[cfg(not(target_os = "linux"))]
     pub fn follow(&mut self, window: &Window, size: Option<PhysicalSize<u32>>) {
         if window.is_minimized() || window.fullscreen().is_some() {
             return;
@@ -147,6 +148,27 @@ impl Place {
             let units = if cfg!(windows) { 1.0 } else { scale };
             self.at = Some((f64::from(at.x) / units, f64::from(at.y) / units));
         }
+    }
+
+    /// The same on Linux, where a maximized window also keeps the place it had before. GTK is asked
+    /// itself, because the sizes in the events include the frame it draws on Wayland.
+    #[cfg(target_os = "linux")]
+    pub fn follow(&mut self, window: &Window, _: Option<PhysicalSize<u32>>) {
+        use gtk::prelude::*;
+        use tao::platform::unix::WindowExtUnix;
+        if window.is_minimized() || window.fullscreen().is_some() {
+            return;
+        }
+        let window = window.gtk_window();
+        self.is_maximized = window.is_maximized();
+        if self.is_maximized {
+            return;
+        }
+        let pair = |(first, second): (i32, i32)| (f64::from(first), f64::from(second));
+        self.size = pair(window.size());
+        // On Wayland no app knows where its windows are, or may say so.
+        let is_told = !window.display().backend().is_wayland();
+        self.at = is_told.then(|| pair(window.position()));
     }
 }
 

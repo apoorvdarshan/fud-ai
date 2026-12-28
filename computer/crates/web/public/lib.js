@@ -24,7 +24,7 @@ export {
 
 // MARK: The desktop app
 
-/** { system: "macos" | "windows", version, program } in the desktop app's own window, null in a browser. */
+/** { system: "macos" | "windows" | "linux", version, program } in the desktop app's own window, null in a browser. */
 export const desktop = window.fudDesktop || null;
 if (desktop) document.documentElement.dataset.desktop = desktop.system;
 /** The newer desktop app there is, { version, url }, or null. It can come at any time. */

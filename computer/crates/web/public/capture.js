@@ -30,15 +30,18 @@ const mayNotUse = {
   camera: () => ({
     macos: t("Fud AI may not use the camera. Turn on Fud AI in System Settings, Privacy & Security, Camera, then close Fud AI and open it again."),
     windows: t("Fud AI may not use the camera. In Windows, open Settings, Privacy & security, Camera, and let desktop apps use the camera. Then try again."),
+    linux: t("The camera doesn't work here. Update this computer's system, then open Fud AI again."),
   })[desktop?.system] || t("The browser may not use the camera. Allow it next to the address, then try again."),
   microphone: () => ({
     macos: t("Fud AI may not use the microphone. Turn on Fud AI in System Settings, Privacy & Security, Microphone, then close Fud AI and open it again."),
     windows: t("Fud AI may not use the microphone. In Windows, open Settings, Privacy & security, Microphone, and let desktop apps use the microphone. Then try again."),
+    linux: t("The microphone doesn't work here. Update this computer's system, then open Fud AI again."),
   })[desktop?.system] || t("The browser may not use the microphone. Allow it next to the address, then try again."),
 };
 const cameraProblem = error => ({
   NotAllowedError: mayNotUse.camera(),
   NotFoundError: t("No camera was found on this computer."),
+  OverconstrainedError: t("No camera was found on this computer."), // the same in WebKitGTK
   NotReadableError: t("Another app is using the camera. Close it, then try again."),
 }[error?.name] || t("The camera didn't start."));
 
@@ -127,6 +130,33 @@ export function BarcodeView({ onCode, busy, problem }) {
     <p class="muted small">${t("Products come from Open Food Facts. Only the number is sent.")}</p></div>`;
 }
 
+/** 16-bit sound with one channel at about 16,000 Hz, which is enough for speech. */
+export function wavOf(parts, rate) {
+  const all = new Float32Array(parts.reduce((n, part) => n + part.length, 0));
+  parts.reduce((at, part) => { all.set(part, at); return at + part.length; }, 0);
+  const step = Math.max(1, Math.round(rate / 16000)), count = Math.floor(all.length / step), view = new DataView(new ArrayBuffer(44 + count * 2));
+  const word = (at, text) => [...text].forEach((letter, i) => view.setUint8(at + i, letter.charCodeAt(0)));
+  const hertz = Math.round(rate / step);
+  word(0, "RIFF"); view.setUint32(4, 36 + count * 2, true); word(8, "WAVEfmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, hertz, true); view.setUint32(28, hertz * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); word(36, "data"); view.setUint32(40, count * 2, true);
+  for (let i = 0; i < count; i++) {
+    let sum = 0;
+    for (let k = 0; k < step; k++) sum += all[i * step + k];
+    view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sum / step)) * 32767, true);
+  }
+  return new Blob([view], { type: "audio/wav" });
+}
+/** Works like a MediaRecorder, which WebKitGTK doesn't have on every Linux. */
+function wavRecorder(stream) {
+  const sound = new AudioContext(), from = sound.createMediaStreamSource(stream), listen = sound.createScriptProcessor(4096, 1, 1), parts = [];
+  const record = {
+    state: "inactive", mimeType: "audio/wav",
+    start() { listen.onaudioprocess = event => parts.push(event.inputBuffer.getChannelData(0).slice()); from.connect(listen); listen.connect(sound.destination); record.state = "recording"; },
+    stop() { listen.onaudioprocess = null; from.disconnect(); listen.disconnect(); sound.close(); record.state = "inactive"; record.ondataavailable({ data: wavOf(parts, sound.sampleRate) }); record.onstop(); },
+  };
+  return record;
+}
+
 export function VoiceView({ onText }) {
   const [state, set] = useState("starting"), [problem, setProblem] = useState(null), [seconds, setSeconds] = useState(0);
   const recorder = useRef(), meter = useRef(), keep = useRef(true), here = useRef(true);
@@ -135,8 +165,8 @@ export function VoiceView({ onText }) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!here.current) { stream.getTracks().forEach(track => track.stop()); return; }
-      const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(one => MediaRecorder.isTypeSupported(one));
-      const record = new MediaRecorder(stream, type ? { mimeType: type } : {}), parts = [];
+      const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(one => window.MediaRecorder?.isTypeSupported(one));
+      const record = type ? new MediaRecorder(stream, { mimeType: type }) : wavRecorder(stream), parts = [];
       recorder.current = record;
       record.ondataavailable = event => parts.push(event.data);
       const sound = new AudioContext(), listen = sound.createAnalyser(); listen.fftSize = 256; sound.createMediaStreamSource(stream).connect(listen);
@@ -159,7 +189,7 @@ export function VoiceView({ onText }) {
         } catch (error) { if (here.current) { set("failed"); setProblem(error.message); } }
       };
       record.start(); set("recording");
-    } catch (error) { set("failed"); setProblem(error?.name === "NotFoundError" ? t("No microphone was found on this computer.") : mayNotUse.microphone()); }
+    } catch (error) { set("failed"); setProblem(["NotFoundError", "OverconstrainedError"].includes(error?.name) ? t("No microphone was found on this computer.") : mayNotUse.microphone()); }
   };
   useEffect(() => { start(); return () => { here.current = false; keep.current = false; if (recorder.current?.state === "recording") recorder.current.stop(); }; }, []);
   useEffect(() => { if (state === "recording") document.querySelector(".voice > .btn")?.focus(); }, [state]);

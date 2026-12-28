@@ -5,15 +5,14 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage.workspace = true
-description = "Fud AI in a window of its own, for macOS and Windows"
+description = "Fud AI in a window of its own, for macOS, Windows and Linux"
 publish = false
 
 [[bin]]
 name = "fud-ai-desktop"
 path = "src/main.rs"
 
-# Nothing for Linux, where a window would need system libraries.
-[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
 fud-types.workspace = true
 fud-assistant.workspace = true
 fud-link.workspace = true
@@ -34,6 +33,11 @@ muda = { version = "0.22", default-features = false }
 objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "NSAlert", "NSApplication", "NSButton", "NSControl", "NSResponder", "NSView", "NSWindow", "NSWorkspace"] }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSURL"] }
+
+# The system's own GTK 3 and WebKitGTK 4.1, in the versions of tao and wry.
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+webkit2gtk = { version = "3", features = ["v2_38"] }
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Security", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }

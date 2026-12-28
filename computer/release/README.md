@@ -5,7 +5,7 @@ The workflow is `.github/workflows/computer-release.yml`. It publishes nothing u
 ## Each release
 
 1. Set `version` in `computer/Cargo.toml` and in `server.json` here, add its section to `RELEASE_NOTES.md`, run `cargo check` so `Cargo.lock` follows, run the tests on a Mac, and commit.
-2. Start the workflow **Computer release** by hand. It tests, builds all six programs and the app for Mac and Windows, starts each one and makes the packages. It uploads nothing. The artifacts `pictures-*` show the app and its setup on each system.
+2. Start the workflow **Computer release** by hand. It tests, builds all six programs and the app for Mac, Windows and Linux, starts each one and makes the packages. It uploads nothing. The artifacts `pictures-*` show the app and its setup on each system.
 3. Push the tag, such as `computer-v2.0.0`.
 4. Run the **MCP Registry** workflow once the version is on npm.
 
@@ -13,7 +13,7 @@ Every step can run again after a failure. What is public already is left alone.
 
 | Where | How | Switch (repository variable) |
 | --- | --- | --- |
-| GitHub Releases | six archives, `Fud-AI.dmg`, `Fud-AI-Setup.exe`, `SHA256SUMS` and the source of this folder | `COMPUTER_RELEASE` (main switch) |
+| GitHub Releases | six archives, `Fud-AI.dmg`, `Fud-AI-Setup.exe`, the six `Fud-AI-linux-*` files, `SHA256SUMS` and the source of this folder | `COMPUTER_RELEASE` (main switch) |
 | npm | `fud-ai` and six `fud-ai-<system>-<cpu>` packages (Windows on ARM: `@apoorvdarshan/fud-ai-win32-arm64`) | `COMPUTER_PUBLISH_NPM` |
 | macOS signature | in the archives, npm, Homebrew and `Fud-AI.dmg` | `COMPUTER_SIGN_MACOS` |
 | crates.io | `fud-ai` and `fud-ai-*` | `COMPUTER_PUBLISH_CRATES` |
@@ -29,13 +29,14 @@ Every step can run again after a failure. What is public already is left alone.
 - The JavaScript program in `plugins/fud-ai/server` is no longer on npm. The Claude and Cursor plugins and the download for Claude Desktop still use it, because it needs no program per system.
 - **macOS:** `sign-macos.sh` signs both programs, the app and its image and has Apple check them, so a download from the browser opens without a warning. The certificate (`DEVELOPER_ID_APPLICATION_P12` and `_PASSWORD`) ends on 1 February 2027. Releases stop at that step then, until a new one is saved; what was signed before keeps working.
 
-## The app for Mac and Windows
+## The app for Mac, Windows and Linux
 
 The app is `crates/desktop`. It has no switch of its own: it is part of the main one. The files are in `desktop/`.
 
 - **Mac:** `make-app.sh` joins the programs for both kinds of Mac into `Fud AI.app`, and `make-dmg.sh` packs it. `window.DS_Store` holds the window's size and where the icons are.
 - **Windows:** `installer.nsi` makes one setup for x64 and ARM64. It installs for one person without an administrator, closes a running app by asking its window, gets WebView2 when it is missing, and never deletes the diary. It isn't signed, so Windows warns about an unknown publisher.
-- The job `desktop-check` installs, opens, updates and uninstalls the finished files on two Macs and two Windows computers. Nothing is published before it passes.
+- **Linux:** the program is built in an Ubuntu 22.04 container, the oldest system it runs on, because it uses the system's GTK and WebKitGTK. `make-linux.sh` packs it as an AppImage, a .deb and an .rpm for x64 and ARM64. The AppImage doesn't bring WebKitGTK: `crates/desktop/linux/AppRun` says how to install it when it is missing. The files aren't signed, only listed in `SHA256SUMS`.
+- The job `desktop-check` installs, opens, updates and uninstalls the finished files on two Macs and two Windows computers. For Linux it installs, opens and removes them on Ubuntu, Debian and Fedora (`check-linux.sh`). Nothing is published before it passes.
 - `Fud-AI.dmg` can also be signed on a Mac that has the certificate in its keychain: run `sign-macos.sh` without `CERTIFICATE_P12`.
 
 ## The browser extension

@@ -24,7 +24,10 @@ HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent
 TARGETS = json.loads((HERE / "targets.json").read_text())
 # The app in a window of its own, for those who never use a terminal.
-INSTALLERS = ["Fud-AI.dmg", "Fud-AI-Setup.exe"]
+INSTALLERS = [
+    "Fud-AI.dmg", "Fud-AI-Setup.exe",
+    *(f"Fud-AI-linux-{cpu}.{kind}" for cpu in ["x64", "arm64"] for kind in ["AppImage", "deb", "rpm"]),
+]
 DOWNLOADS = [*(about["archive"] for about in TARGETS.values()), *INSTALLERS]
 REPOSITORY = "https://github.com/apoorvdarshan/fud-ai"
 SITE = "https://www.fud-ai.app"

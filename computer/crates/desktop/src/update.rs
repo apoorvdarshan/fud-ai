@@ -8,7 +8,13 @@ use fud_link::files::{read_json, write_privately};
 use fud_types::{Value, config_folder, json};
 
 const NEWEST: &str = "https://registry.npmjs.org/fud-ai/latest";
-pub const DOWNLOAD: &str = "https://www.fud-ai.app/download";
+/// The person gets the new file there. The app never changes itself, so what a package manager
+/// installed stays its own.
+pub const DOWNLOAD: &str = if cfg!(target_os = "linux") {
+    "https://www.fud-ai.app/download#linux"
+} else {
+    "https://www.fud-ai.app/download"
+};
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 const DAY: i64 = 24 * 3600;
 

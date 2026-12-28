@@ -1,0 +1,44 @@
+#!/bin/sh
+# Starts Fud AI from its AppImage. The window needs WebKitGTK from the system, which keeps it
+# safe with its own updates. Without it Linux only says so in a terminal nobody sees, so this
+# looks first and says what to install.
+here=$(dirname "$(readlink -f "$0")")
+program=$here/usr/bin/fud-ai-desktop
+# From the AppImage's own start. In zsh, ARGV0 would rename every program started from here.
+unset ARGV0 OWD
+
+missing=$(LD_TRACE_LOADED_OBJECTS=1 "$program" 2>&1 | grep 'not found')
+if [ -z "$missing" ]; then exec "$program" "$@"; fi
+
+ID='' ID_LIKE=''
+# shellcheck source=/dev/null
+if [ -r /etc/os-release ]; then . /etc/os-release; fi
+case $missing in
+  *GLIBC*) text="Fud AI needs a newer Linux, such as Ubuntu 22.04, Linux Mint 21, Debian 12 or Fedora 39." ;;
+  *)
+    case " $ID $ID_LIKE " in
+      *" debian "* | *" ubuntu "*) how="sudo apt install libwebkit2gtk-4.1-0" ;;
+      *" fedora "*) how="sudo dnf install webkit2gtk4.1" ;;
+      *" arch "*) how="sudo pacman -S webkit2gtk-4.1" ;;
+      *suse*) how="sudo zypper install libwebkit2gtk-4_1-0" ;;
+      *) how= ;;
+    esac
+    text="Fud AI needs WebKitGTK 4.1 to show its window, and it isn't on this computer. It is free."
+    if [ -n "$how" ]; then
+      text="$text Install it with this command in a terminal, then open Fud AI again:
+
+$how"
+    else
+      text="$text Install it with your system's app for software, then open Fud AI again."
+    fi
+    ;;
+esac
+printf '%s\n\n%s\n' "$text" "$missing" >&2
+# With a word such as mcp another program started it, and reads what is written above.
+if [ $# = 0 ] && [ -n "$DISPLAY$WAYLAND_DISPLAY" ]; then
+  zenity --error --title="Fud AI" --no-markup --width=420 --text="$text" 2>/dev/null ||
+    kdialog --title "Fud AI" --error "$text" 2>/dev/null ||
+    xmessage -center "$text" 2>/dev/null ||
+    notify-send "Fud AI" "$text" 2>/dev/null
+fi
+exit 1

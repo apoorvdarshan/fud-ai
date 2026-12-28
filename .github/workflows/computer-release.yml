@@ -3,7 +3,8 @@
 #
 # Repository variables, off unless "true":
 #   COMPUTER_RELEASE         the main switch: without it a tag only builds and checks. The app for
-#                            Mac and Windows (Fud-AI.dmg, Fud-AI-Setup.exe) belongs to it
+#                            Mac, Windows and Linux (Fud-AI.dmg, Fud-AI-Setup.exe, Fud-AI-linux-*)
+#                            belongs to it
 #   COMPUTER_PUBLISH_NPM     npm (trusted publishing, no secret)
 #   COMPUTER_PUBLISH_CRATES  crates.io (trusted publishing, no secret)
 #   COMPUTER_SIGN_MACOS      signs the macOS programs and the app and has Apple check them, also when
@@ -91,6 +92,10 @@ jobs:
         with:
           workspaces: computer
 
+      - name: Get what the app's window needs on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends libwebkit2gtk-4.1-dev
+
       - name: Check the code
         working-directory: computer
         run: |
@@ -177,6 +182,77 @@ jobs:
         with:
           name: desktop-${{ matrix.target }}
           path: desktop/*
+          if-no-files-found: error
+
+  # The app's program for Linux. It uses the system's own libraries and not musl, so it is made on
+  # the oldest Ubuntu it should run on.
+  linux-program:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { cpu: x64, runner: ubuntu-latest, rustup: dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13 }
+          - { cpu: arm64, runner: ubuntu-24.04-arm, rustup: 62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125 }
+    runs-on: ${{ matrix.runner }}
+    container: ubuntu:22.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      RUSTUP: https://static.rust-lang.org/rustup/archive/1.29.4
+      RUSTUP_SHA256: ${{ matrix.rustup }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get Rust and the libraries
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends build-essential ca-certificates curl libwebkit2gtk-4.1-dev
+          curl --fail --silent --show-error --location --retry 3 --output /tmp/rustup-init "$RUSTUP/$(uname -m)-unknown-linux-gnu/rustup-init"
+          echo "$RUSTUP_SHA256  /tmp/rustup-init" | sha256sum --check
+          chmod +x /tmp/rustup-init
+          /tmp/rustup-init -y --profile minimal --default-toolchain "$RUST"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Build
+        working-directory: computer
+        run: cargo build --locked --release --package fud-desktop
+      - name: Start it once
+        run: bash computer/release/smoke.sh computer/target/release/fud-ai-desktop "$VERSION"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-program-${{ matrix.cpu }}
+          path: computer/target/release/fud-ai-desktop
+          if-no-files-found: error
+
+  linux:
+    needs: [check, linux-program]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: linux-program-*
+          path: programs
+      - name: Make the AppImages and packages
+        run: |
+          sudo apt-get update && sudo apt-get install --yes --no-install-recommends rpm squashfs-tools
+          for cpu in x64 arm64; do
+            bash computer/release/desktop/make-linux.sh "programs/linux-program-$cpu/fud-ai-desktop" "$cpu" installer
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-installer-linux
+          path: installer/*
           if-no-files-found: error
 
   # Makes the app for Mac, and signs everything for macOS when that is switched on. In a job of its
@@ -271,7 +347,7 @@ jobs:
 
   # Installs and opens the finished downloads, as a person would.
   desktop-check:
-    needs: [check, mac, windows]
+    needs: [check, mac, windows, linux]
     strategy:
       fail-fast: false
       matrix:
@@ -280,7 +356,14 @@ jobs:
           - { runner: macos-15-intel, system: mac }
           - { runner: windows-latest, system: windows }
           - { runner: windows-11-arm, system: windows }
+          - { runner: ubuntu-latest, system: linux, cpu: x64, kinds: "deb AppImage" }
+          - { runner: ubuntu-24.04-arm, system: linux, cpu: arm64, kinds: "deb AppImage" }
+          # The oldest one it is made for, without WebKitGTK at first.
+          - { runner: ubuntu-latest, system: linux, cpu: x64, kinds: "AppImage deb", container: "ubuntu:22.04", name: ubuntu-22.04 }
+          - { runner: ubuntu-latest, system: linux, cpu: x64, kinds: "AppImage deb", container: "debian:stable", name: debian }
+          - { runner: ubuntu-latest, system: linux, cpu: x64, kinds: "AppImage rpm", container: "fedora:latest", name: fedora }
     runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.container }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -303,17 +386,26 @@ jobs:
         if: matrix.system == 'windows'
         shell: pwsh
         run: computer/release/desktop/check-windows.ps1 installer/Fud-AI-Setup.exe $env:VERSION pictures
+      - name: Install, use and remove it
+        if: matrix.system == 'linux'
+        env:
+          CPU: ${{ matrix.cpu }}
+          KINDS: ${{ matrix.kinds }}
+        run: |
+          for kind in $KINDS; do
+            bash computer/release/desktop/check-linux.sh "installer/Fud-AI-linux-$CPU.$kind" "$VERSION" pictures
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: pictures-${{ matrix.runner }}
+          name: pictures-${{ matrix.name || matrix.runner }}
           path: pictures/*
           if-no-files-found: warn
           # A second try after a failure brings its own.
           overwrite: true
 
   package:
-    needs: [check, test, build, mac, windows]
+    needs: [check, test, build, mac, windows, linux]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

@@ -7,6 +7,13 @@ pub fn is_own(url: &str, home: &str) -> bool {
         .is_some_and(|rest| rest.is_empty() || rest.starts_with('/'))
 }
 
+/// A file the page made itself, to save. WebKitGTK asks about it like about a page.
+#[cfg(any(target_os = "linux", test))]
+pub fn is_own_file(url: &str, home: &str) -> bool {
+    url.strip_prefix("blob:")
+        .is_some_and(|url| is_own(url, home))
+}
+
 /// Opens a website in the person's browser, or an email address in their mail app. Anything else,
 /// such as a file or another program's link, is left alone.
 pub fn open_outside(url: &str) {
@@ -58,6 +65,18 @@ mod tests {
             "about:blank",
         ] {
             assert!(!is_own(other, HOME), "{other}");
+        }
+    }
+
+    #[test]
+    fn only_files_of_the_page_itself_are_saved() {
+        assert!(is_own_file("blob:http://127.0.0.1:4897/0b9c-11", HOME));
+        for not in [
+            "blob:http://127.0.0.1:48970/0b9c-11",
+            "blob:https://example.com/0b9c-11",
+            "http://127.0.0.1:4897/",
+        ] {
+            assert!(!is_own_file(not, HOME), "{not}");
         }
     }
 

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Fud AI
+GenericName=Calorie Tracker
+Comment=Log your food and count calories, with your own AI
+Exec=fud-ai-desktop
+Icon=app.fud-ai.computer
+Terminal=false
+Categories=Utility;
+Keywords=calories;food;diet;nutrition;macros;water;weight;
+StartupNotify=true
+StartupWMClass=app.fud-ai.computer

@@ -5,6 +5,8 @@ use anyhow::Context;
 use fud_types::{Value, config_folder, json, t};
 #[cfg(target_os = "macos")]
 use tao::platform::macos::WindowBuilderExtMacOS;
+#[cfg(target_os = "linux")]
+use tao::platform::unix::EventLoopBuilderExtUnix;
 #[cfg(windows)]
 use tao::platform::windows::{IconExtWindows, WindowBuilderExtWindows};
 use tao::{
@@ -33,7 +35,7 @@ use crate::{
 pub enum Said {
     Page(String),
     Loaded,
-    /// The web view's own process ended. wry only tells this on a Mac.
+    /// The web view's own process ended. Windows doesn't tell.
     #[cfg_attr(windows, allow(dead_code))]
     Crashed,
     Newer(String),
@@ -41,6 +43,11 @@ pub enum Said {
     NotSaved(String),
     #[cfg_attr(windows, allow(dead_code))]
     Menu(String),
+    /// The system's own look changed, and with it what it gave the title bar.
+    #[cfg(target_os = "linux")]
+    SystemLook,
+    #[cfg(target_os = "linux")]
+    Quit,
 }
 
 struct App {
@@ -75,9 +82,28 @@ pub fn run(check: Option<Check>) -> i32 {
         return 1;
     }
 
+    #[cfg(target_os = "linux")]
+    if !system::has_screen() {
+        let text = t!("Fud AI couldn't open a window, because there is no screen here.");
+        eprintln!("{text}");
+        if let Some(check) = &check {
+            check.failed(&text);
+        }
+        return 1;
+    }
+
     let check = check.map(Rc::new);
     #[allow(unused_mut)]
-    let mut events = EventLoopBuilder::<Said>::with_user_event().build();
+    let mut builder = EventLoopBuilder::<Said>::with_user_event();
+    // With its name, a second start only tells the first one, which then also gets `Init` again.
+    #[cfg(target_os = "linux")]
+    if check.is_none() && !system::own_home() {
+        builder.with_app_id(system::ID);
+    }
+    #[allow(unused_mut)]
+    let mut events = builder.build();
+    #[cfg(target_os = "linux")]
+    system::name_windows();
     #[cfg(target_os = "macos")]
     if check.is_some() {
         use tao::platform::macos::EventLoopExtMacOS;
@@ -87,7 +113,7 @@ pub fn run(check: Option<Check>) -> i32 {
     let mut app = None;
     let mut problem = None;
     let code = events.run_return(|event, target, flow| match event {
-        Event::NewEvents(StartCause::Init) => {
+        Event::NewEvents(StartCause::Init) if app.is_none() => {
             *flow = ControlFlow::Wait;
             match App::open(target, proxy.clone(), check.clone()) {
                 Ok(opened) => app = Some(opened),
@@ -144,8 +170,16 @@ impl App {
         )
         .context(t!("The page couldn't be shown"))?;
         // On Windows the zoom belongs to the web view, which has its own keys for it.
-        #[cfg(target_os = "macos")]
+        #[cfg(not(windows))]
         view.zoom(place.zoom)?;
+        #[cfg(target_os = "linux")]
+        {
+            system::prepare(target, &window, &view, &proxy);
+            view.load_url(&server.running.link)?;
+            server
+                .runtime
+                .spawn(system::until_told_to_end(proxy.clone()));
+        }
 
         let teller = proxy.clone();
         server.runtime.spawn(update::watch(move |version| {
@@ -222,6 +256,10 @@ impl App {
                 None,
             ),
             Said::Menu(item) => self.choose(&item),
+            #[cfg(target_os = "linux")]
+            Said::SystemLook => self.paint(),
+            #[cfg(target_os = "linux")]
+            Said::Quit => *flow = ControlFlow::Exit,
         }
     }
 
@@ -259,6 +297,8 @@ impl App {
             self.window.set_theme(look.theme());
             system::paint_title_bar(&self.window, look.background);
         }
+        #[cfg(target_os = "linux")]
+        system::paint_title_bar(&self.window, look);
     }
 
     fn show(&self) {
@@ -320,7 +360,10 @@ impl App {
 
     fn close(&mut self) {
         // Out of sight first, so nobody sees the page lose its server.
+        #[cfg(not(target_os = "linux"))]
         self.window.set_visible(false);
+        #[cfg(target_os = "linux")]
+        system::hide(&self.window);
         if self.check.is_none() {
             self.place.save();
         }
@@ -368,6 +411,10 @@ fn window(
             builder = builder.with_position(PhysicalPosition::new(x, y));
         }
     }
+    #[cfg(target_os = "linux")]
+    if let Some((x, y)) = place.at {
+        builder = builder.with_position(tao::dpi::LogicalPosition::new(x, y));
+    }
     builder.build(target)
 }
 
@@ -380,9 +427,12 @@ fn web_view(
     is_check: bool,
 ) -> wry::Result<WebView> {
     let home = server.running.address();
+    #[cfg(not(target_os = "linux"))]
     let program = std::env::current_exe().unwrap_or_default();
+    #[cfg(target_os = "linux")]
+    let program = system::program();
     let desktop = json!({
-        "system": if cfg!(windows) { "windows" } else { "macos" },
+        "system": std::env::consts::OS,
         "version": update::VERSION,
         "program": program.to_string_lossy(),
     });
@@ -391,8 +441,11 @@ fn web_view(
         let _ = proxy.send_event(said);
     };
 
-    let builder = WebViewBuilder::new_with_web_context(context)
-        .with_url(&server.running.link)
+    let builder = WebViewBuilder::new_with_web_context(context);
+    // On Linux the page may only load once the microphone is switched on, in `system::prepare`.
+    #[cfg(not(target_os = "linux"))]
+    let builder = builder.with_url(&server.running.link);
+    let builder = builder
         .with_initialization_script(script)
         .with_background_color(place.look.rgba())
         .with_focused(!is_check)
@@ -447,7 +500,19 @@ fn web_view(
             .with_allow_link_preview(false)
             .with_on_web_content_process_terminate_handler(move || tell(Said::Crashed))
     };
-    with_downloads(builder, tell).build(window)
+    let builder = with_downloads(builder, tell);
+    #[cfg(not(target_os = "linux"))]
+    return builder.build(window);
+    // The other way only works on X11.
+    #[cfg(target_os = "linux")]
+    {
+        use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
+        let window = window
+            .default_vbox()
+            .ok_or(wry::Error::UnsupportedWindowHandle)?;
+        builder.build_gtk(window)
+    }
 }
 
 /// Saves in Downloads, next to what is there, and shows the file when it is done.
@@ -461,6 +526,8 @@ fn with_downloads(
             let running = running.clone();
             move |url, path| {
                 let mut running = running.borrow_mut();
+                #[cfg(target_os = "linux")]
+                system::into_downloads(path);
                 *path = free_path(path, |path| {
                     path.exists() || running.values().any(|other| other == path)
                 });

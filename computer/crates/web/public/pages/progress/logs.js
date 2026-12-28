@@ -1,5 +1,5 @@
 // Adding, changing and deleting weights, body fat, measurements, water and fasts.
-import { html, useEffect, useState, api, attempt, t, format, units, today, addDays, openSheet } from "/lib.js";
+import { html, useEffect, useState, api, attempt, t, format, units, today, addDays, openSheet, ask } from "/lib.js";
 import { Button, Chip, Empty, Field, IconButton, NumberField, Row, Select, Sheet, Skeleton, Notice } from "/ui.js";
 
 export const SITES = () => ({ neck: t("Neck"), chest: t("Chest"), waist: t("Waist"), hips: t("Hips"), upperArm: t("Upper arm"), thigh: t("Thigh"), calf: t("Calf"), wrist: t("Wrist") });
@@ -56,7 +56,7 @@ export async function removeEntry(kind, entry) {
 
 /** Reads without `api.call`, which reloads every view after it. */
 async function entriesOf(kind, from) {
-  const response = await fetch("/api/call", {
+  const response = await ask("/api/call", {
     method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: "list_entries", args: { kind, from, to: today() } }),
   });

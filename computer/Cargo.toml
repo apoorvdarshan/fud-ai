@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
-members = ["crates/*"]
+members = ["crates/*", "extension"]
+# The extension is empty outside a browser; `extension/build.py` builds it.
+default-members = ["crates/*"]
 
 [workspace.package]
 version = "2.3.0"

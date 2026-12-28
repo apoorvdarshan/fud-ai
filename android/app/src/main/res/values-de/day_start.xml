@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">Tag beginnt um</string>
+    <string name="settings_day_start_midnight">Mitternacht</string>
+    <string name="settings_day_start_footer">Essen und Wasser, die du vor dieser Uhrzeit einträgst, zählen zum Vortag.</string>
+</resources>

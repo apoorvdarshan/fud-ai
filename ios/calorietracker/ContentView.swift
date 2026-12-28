@@ -125,6 +125,9 @@ struct ContentView: View {
                 maintenanceDay = Calendar.current.startOfDay(for: .now)
                 assistantNavigator.refreshDiaryDates()
             }
+            .onReceive(NotificationCenter.default.publisher(for: .diaryDayChanged)) { _ in
+                assistantNavigator.refreshDiaryDates()
+            }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
                 maintenanceDay = Calendar.current.startOfDay(for: .now)
                 assistantNavigator.refreshDiaryDates()

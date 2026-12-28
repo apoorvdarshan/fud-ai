@@ -18,7 +18,7 @@ struct ManualEntryView: View {
     @State private var fiber = ""
     @State private var mealTypeOverride: MealType?
     private var mealType: MealType {
-        MealScheduleSettings.current.mealType(for: logDate, overridingWith: mealTypeOverride)
+        MealScheduleSettings.current.mealType(for: DiaryDay.clock(for: logDate), overridingWith: mealTypeOverride)
     }
     @State private var submissionGate = FoodSubmissionGate()
     @FocusState private var focused: Field?

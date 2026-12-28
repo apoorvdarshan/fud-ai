@@ -1,15 +1,18 @@
 //! Keys live in the system's keychain, or in a file only the person can read.
+#[cfg(not(target_family = "wasm"))]
+use std::time::Duration;
 use std::{
     collections::{BTreeMap, HashMap},
     path::{Path, PathBuf},
     sync::Mutex,
-    time::Duration,
 };
 
-use crate::config::{KeyPlace, write_private};
+use crate::config::{KeyPlace, fs, write_private};
 
+#[cfg(not(target_family = "wasm"))]
 const SERVICE: &str = "Fud AI";
 /// The system may ask the person first.
+#[cfg(not(target_family = "wasm"))]
 const PATIENCE: Duration = Duration::from_secs(120);
 
 pub struct Secrets {
@@ -35,7 +38,7 @@ impl Secrets {
     }
 
     fn read_file(&self) -> BTreeMap<String, String> {
-        std::fs::read(&self.file)
+        fs::read(&self.file)
             .ok()
             .and_then(|text| serde_json::from_slice(&text).ok())
             .unwrap_or_default()
@@ -49,7 +52,7 @@ impl Secrets {
         let mut keys = self.read_file();
         change(&mut keys);
         if keys.is_empty() {
-            return match std::fs::remove_file(&self.file) {
+            return match fs::remove_file(&self.file) {
                 Err(error) if error.kind() != std::io::ErrorKind::NotFound => Err(error),
                 _ => Ok(()),
             };
@@ -83,9 +86,11 @@ impl Secrets {
         Some(key)
     }
 
+    #[cfg_attr(target_family = "wasm", allow(unused_variables))]
     pub async fn remove(&self, provider: &str, place: KeyPlace) {
         self.seen().remove(provider);
         let _ = self.change_file(|keys| drop(keys.remove(provider)));
+        #[cfg(not(target_family = "wasm"))]
         if place == KeyPlace::Keychain {
             let provider = provider.to_owned();
             let delete = tokio::task::spawn_blocking(move || {
@@ -97,7 +102,14 @@ impl Secrets {
     }
 }
 
+/// A browser has none for extensions.
+#[cfg(target_family = "wasm")]
+async fn in_keychain(_provider: &str, _save: Option<&str>) -> Option<String> {
+    None
+}
+
 /// Saves and reads back, or only reads.
+#[cfg(not(target_family = "wasm"))]
 async fn in_keychain(provider: &str, save: Option<&str>) -> Option<String> {
     let (provider, save) = (provider.to_owned(), save.map(str::to_owned));
     let work = tokio::task::spawn_blocking(move || {

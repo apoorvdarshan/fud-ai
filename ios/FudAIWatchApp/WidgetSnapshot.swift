@@ -67,6 +67,8 @@ struct WidgetSnapshot: Codable, Equatable {
     /// Energy display unit ("kcal" or "kj"). Calorie fields stay kilocalories;
     /// views convert for display. Nil in snapshots from older builds (kcal).
     var energyUnitRaw: String? = nil
+    /// Minutes after midnight the diary's day starts at (#860). Nil means midnight, as in older snapshots.
+    var dayStartMinutes: Int? = nil
 
     static var appGroupID: String {
         Bundle.main.object(forInfoDictionaryKey: "AppGroupIdentifier") as? String
@@ -89,7 +91,7 @@ struct WidgetSnapshot: Codable, Equatable {
     }
 
     func normalizedForToday(_ now: Date = Date()) -> WidgetSnapshot {
-        let today = Calendar.current.startOfDay(for: now)
+        let today = DiaryDay.today(now: now, startMinutes: dayStartMinutes ?? 0)
         guard Calendar.current.isDate(dayStart, inSameDayAs: today) else {
             return zeroedForToday(now)
         }
@@ -97,7 +99,7 @@ struct WidgetSnapshot: Codable, Equatable {
     }
 
     private func zeroedForToday(_ now: Date) -> WidgetSnapshot {
-        let today = Calendar.current.startOfDay(for: now)
+        let today = DiaryDay.today(now: now, startMinutes: dayStartMinutes ?? 0)
         // New day: reset progress to zero but keep the user's goals, nutrient
         // selection, and theme so the Watch doesn't fall back to defaults.
         return WidgetSnapshot(
@@ -114,7 +116,8 @@ struct WidgetSnapshot: Codable, Equatable {
             waterUnitRaw: waterUnitRaw,
             themeStartHex: themeStartHex,
             themeEndHex: themeEndHex,
-            energyUnitRaw: energyUnitRaw
+            energyUnitRaw: energyUnitRaw,
+            dayStartMinutes: dayStartMinutes
         )
     }
 

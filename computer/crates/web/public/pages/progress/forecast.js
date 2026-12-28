@@ -38,7 +38,8 @@ function Chart({ forecast, past, goalKg }) {
   const band = `${path(future, "high")}${[...future].reverse().map((p) => `L${x(p.day).toFixed(1)} ${y(p.low).toFixed(1)}`).join("")}z`;
   const joined = [...weighed, { day: 0, kg: forecast.todayKg }];
   const next = forecast.next?.days != null && forecast.next.days <= horizon ? forecast.next : null;
-  const labels = [0, horizon / 2, horizon];
+  // The date in the middle only when it doesn't run into the others.
+  const labels = x(horizon) - x(horizon / 2) < 110 ? [0, horizon] : [0, horizon / 2, horizon];
   const worse = forecast.habit?.worse;
   return html`<div class="chart" ref=${box}><svg width=${width} height=${height} aria-hidden="true">
     ${ticks.map((tick) => { const at = top + (1 - (tick - low) / (high - low)) * tall; return html`<g key=${tick}><line x1="0" x2=${inner} y1=${at} y2=${at} class="grid" /><text x=${width} y=${at + 4} text-anchor="end">${format.number(tick, 1)}</text></g>`; })}
@@ -51,7 +52,7 @@ function Chart({ forecast, past, goalKg }) {
       <path d=${path(future, "plan")} class="line pg-dash" />
     </g>
     ${next && html`<circle cx=${x(next.days)} cy=${y(next.kg)} r="5.5" class="mark" style=${{ fill: "var(--accent)" }} />`}
-    ${labels.map((day, i) => html`<text key=${i} x=${x(day)} y=${height - 5} text-anchor=${i === 2 ? "end" : i === 0 && first > -6 ? "start" : "middle"}>${i === 0 ? t("Today") : inDays(day)}</text>`)}
+    ${labels.map((day, i) => html`<text key=${i} x=${x(day)} y=${height - 5} text-anchor=${day === horizon ? "end" : i === 0 && first > -6 ? "start" : "middle"}>${i === 0 ? t("Today") : inDays(day)}</text>`)}
   </svg></div>`;
 }
 

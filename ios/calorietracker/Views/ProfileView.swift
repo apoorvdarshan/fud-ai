@@ -700,7 +700,9 @@ struct ProfileView: View {
                             value: String(localized: "Customize")
                         )
                     }
-
+                    DayStartRow()
+                } footer: {
+                    Text("Food and water you log before this time count for the day before.", comment: "Settings: explains Day Starts At, which moves the start of the diary's day from midnight to a later time, for people who are up at night.")
                 }
                 .listRowBackground(AppColors.appCard)
                 Section {

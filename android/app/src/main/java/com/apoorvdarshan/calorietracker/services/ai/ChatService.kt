@@ -265,6 +265,7 @@ class ChatService(
             if (canProposeWorkoutChanges) "coach.system_workout_changes" else "coach.system_workouts",
             "today" to currentDate,
             "time_zone" to currentTimeZone,
+            "food_day" to CoachContext.foodDayLine().let { if (it.isEmpty()) "" else "\n$it" },
             "summary" to summary.joinToString("\n")
         )
     }

@@ -34,6 +34,7 @@ final class VoiceAssistantNavigator {
     var homeDiaryDate: Date
     var workoutDiaryDate: Date
     private var lastObservedToday: Date
+    private var lastObservedDiaryDay: Date
     @ObservationIgnored private let clock: () -> Date
     @ObservationIgnored private let calendar: Calendar
     var settingsSection: ProfileSettingsCategory?
@@ -57,24 +58,28 @@ final class VoiceAssistantNavigator {
         let now = clock()
         self.clock = clock
         self.calendar = calendar
-        homeDiaryDate = now
+        homeDiaryDate = DiaryDay.moment(now: now, calendar: calendar)
         workoutDiaryDate = now
         lastObservedToday = now
+        lastObservedDiaryDay = DiaryDay.today(now: now, calendar: calendar)
     }
 
     /// A date that was "today" follows the local clock; browsing a past day does not.
+    /// Home's follows the food diary, whose day can start later than the Workout Log's.
     /// Call on foreground, system day changes and voice entry, even if Home is hidden.
     func refreshDiaryDates() {
         let now = clock()
+        let previousDiaryDay = lastObservedDiaryDay
+        lastObservedDiaryDay = DiaryDay.today(now: now, calendar: calendar)
+        if lastObservedDiaryDay != previousDiaryDay, calendar.isDate(homeDiaryDate, inSameDayAs: previousDiaryDay) {
+            homeDiaryDate = DiaryDay.moment(now: now, calendar: calendar)
+            if diaryDateRequest.map({ calendar.isDate($0.value, inSameDayAs: previousDiaryDay) }) == true {
+                diaryDateRequest = VoiceAssistantNavigationRequest(value: homeDiaryDate)
+            }
+        }
         let previous = lastObservedToday
         guard !calendar.isDate(previous, inSameDayAs: now) else { return }
         lastObservedToday = now
-        if calendar.isDate(homeDiaryDate, inSameDayAs: previous) {
-            homeDiaryDate = now
-            if diaryDateRequest.map({ calendar.isDate($0.value, inSameDayAs: previous) }) == true {
-                diaryDateRequest = VoiceAssistantNavigationRequest(value: now)
-            }
-        }
         let workoutDay = workoutDateRequest?.value ?? workoutDiaryDate
         if calendar.isDate(workoutDay, inSameDayAs: previous) {
             workoutDiaryDate = now

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Fud AI – Calorie Tracker",
+  "short_name": "Fud AI",
+  "description": "A calorie diary that stays on your computer. Log food by hand, barcode, photo or words, with your own AI key. Free, no account.",
+  "homepage_url": "https://www.fud-ai.app",
+  "minimum_chrome_version": "122",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Open Fud AI", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "index.html" },
+  "permissions": ["sidePanel", "unlimitedStorage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; connect-src 'self' https: http:; img-src 'self' data: blob: https://raw.githubusercontent.com; media-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

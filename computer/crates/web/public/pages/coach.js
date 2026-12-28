@@ -1,5 +1,5 @@
 // Coach: conversations with the person's own AI about their diary. Changes wait for a Confirm.
-import { html, useEffect, useLayoutEffect, useRef, useState, useView, useAppState, useWide, api, attempt, desktop, t, format, openSheet, navigate, listOf } from "/lib.js";
+import { html, useEffect, useLayoutEffect, useRef, useState, useView, useAppState, useWide, api, attempt, desktop, extension, t, format, openSheet, navigate, listOf } from "/lib.js";
 import { Button, Empty, Icon, IconButton, IconTile, Menu, Notice, Sheet, Spinner, confirm, toast } from "/ui.js";
 import { Markdown } from "/pages/coach/markdown.js";
 import { decide, open, retry, send, startNew, stop, textOf, useChat } from "/pages/coach/chat.js";
@@ -161,7 +161,7 @@ export default function CoachPage() {
       <div class="ch-main">
         <${AwayNote} />
         ${!started && !ready && html`<div class="ch-start"><${Empty} icon="ai" title=${t("Connect an AI to talk to Coach")}
-          text=${t("Coach uses your own AI. If Claude Code, Codex or another AI program is on this computer, it can use that. There are free options too.")}
+          text=${extension ? t("Coach uses your own AI, with a key from its website. There are free options too.") : t("Coach uses your own AI. If Claude Code, Codex or another AI program is on this computer, it can use that. There are free options too.")}
           action=${html`<div class="line wrap ch-center"><${Button} onClick=${() => openSheet("connect-ai")}>${t("Connect an AI")}<//><${Button} kind="soft" onClick=${() => navigate("/settings/ai")}>${t("See all options")}<//></div>`} /></div>`}
         ${!started && ready && html`<div class="ch-start"><${Empty} icon="ai" title=${t("Ask about your food, weight and training")}
           text=${t("Coach can look things up in your diary. When it wants to change something, it asks you first.")} />

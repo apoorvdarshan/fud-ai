@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">दिन शुरू होने का समय</string>
+    <string name="settings_day_start_midnight">आधी रात</string>
+    <string name="settings_day_start_footer">इस समय से पहले लॉग किया गया खाना और पानी पिछले दिन में गिना जाता है।</string>
+</resources>

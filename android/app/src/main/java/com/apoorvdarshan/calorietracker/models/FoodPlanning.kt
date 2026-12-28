@@ -7,7 +7,7 @@ import java.time.ZoneId
 /**
  * Meals planned ahead (#840): food can be added on days after today, and counts once its local
  * day has come. Planned food sits in the diary like any other; what adds up or reports what was
- * eaten reads [loggedEntries] instead of the whole diary.
+ * eaten reads [loggedEntries] instead of the whole diary. "Today" is the diary's: see [DiaryDay].
  */
 object FoodPlanning {
     /** How many days after today can be opened and planned. The only place this limit is set. */
@@ -26,7 +26,15 @@ object FoodPlanning {
     fun isPlanned(day: LocalDate, today: LocalDate): Boolean = day.isAfter(today)
 
     fun isPlanned(entry: FoodEntry, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): Boolean =
-        !entry.timestamp.isBefore(endOfDay(now.atZone(zone).toLocalDate(), zone))
+        !entry.timestamp.isBefore(plannedStart(now, zone))
+
+    /**
+     * Where planned food begins: the first moment of tomorrow. While a day that starts after
+     * midnight is still on the day before, that is the next moment, so what is dated earlier this
+     * night is not planned.
+     */
+    fun plannedStart(now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): Instant =
+        maxOf(endOfDay(DiaryDay.today(now, zone), zone), now.plusNanos(1))
 
     /** The first moment after [day]. A day can be 23 or 25 hours long, so it is not start + 24 h. */
     fun endOfDay(day: LocalDate, zone: ZoneId): Instant = day.plusDays(1).atStartOfDay(zone).toInstant()
@@ -59,11 +67,12 @@ object FoodPlanning {
         ?: entry.duplicatedForLogging(logDate = loggedAt)
 
     /** The entries whose local day is [today] or earlier. The same list when nothing is planned. */
-    fun loggedEntries(
-        entries: List<FoodEntry>,
-        today: LocalDate = LocalDate.now(),
-        zone: ZoneId = ZoneId.systemDefault()
-    ): List<FoodEntry> = loggedBefore(entries, endOfDay(today, zone))
+    fun loggedEntries(entries: List<FoodEntry>, today: LocalDate, zone: ZoneId = ZoneId.systemDefault()): List<FoodEntry> =
+        loggedBefore(entries, endOfDay(today, zone))
+
+    /** The entries that are not planned [now]. */
+    fun loggedEntries(entries: List<FoodEntry>, now: Instant, zone: ZoneId = ZoneId.systemDefault()): List<FoodEntry> =
+        loggedBefore(entries, plannedStart(now, zone))
 
     internal fun loggedBefore(entries: List<FoodEntry>, end: Instant): List<FoodEntry> =
         if (entries.all { it.timestamp.isBefore(end) }) entries else entries.filter { it.timestamp.isBefore(end) }

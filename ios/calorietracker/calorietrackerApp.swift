@@ -17,6 +17,8 @@ struct calorietrackerApp: App {
     // Keep this before every store/AppStorage initializer so reset launches do
     // not retain values loaded from the previous UI test's defaults.
     private let simulatorTestPreparation: Void = SimulatorTestEnvironment.prepare()
+    @AppStorage(DiaryDay.startKey) private var dayStartMinutes = 0
+    @State private var announcedDayStart: Int?
     @State private var showMascotCafe = PostUpdatePrompts.shouldInviteToMascotCafe(
         onboarded: UserDefaults.standard.bool(forKey: "hasCompletedOnboarding"),
         seen: UserDefaults.standard.bool(forKey: PostUpdatePrompts.mascotCafeSeenKey)
@@ -510,13 +512,21 @@ struct calorietrackerApp: App {
             .onReceive(
                 NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
                     .merge(with: NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification))
+                    .merge(with: NotificationCenter.default.publisher(for: .diaryDayChanged))
                     .receive(on: DispatchQueue.main)
-            ) { _ in
-                // Midnight, or a new time zone, with the app open: today's planned food counts now.
+            ) { notification in
+                // Midnight, the time the diary's day starts, or a new time zone, with the app open:
+                // today's planned food counts now.
                 foodStore.refreshDay()
+                // The widgets and the Watch turn to the new day by themselves, with the start time in the snapshot.
+                if notification.name == .diaryDayChanged {
+                    refreshWidgetSnapshot()
+                    rescheduleDiaryReminders()
+                }
                 guard hasCompletedOnboarding, !SimulatorTestEnvironment.isRunningTests else { return }
                 Task { [foodHealthSync] in await foodHealthSync.writeDueFood() }
             }
+            .task(id: dayStartMinutes) { await announceDiaryDays() }
             .task {
                 guard !SimulatorTestEnvironment.isRunningTests else { return }
                 await cloudBackupService.runSmokeTestIfRequested()
@@ -561,11 +571,7 @@ struct calorietrackerApp: App {
                     }
                     if notificationsEnabled {
                         notificationManager.rescheduleRepeatingReminders()
-                        if let profile = UserProfile.load() {
-                            notificationManager.rescheduleDataDependentNotifications(
-                                foodStore: foodStore, weightStore: weightStore, bodyFatStore: bodyFatStore, profile: profile
-                            )
-                        }
+                        rescheduleDiaryReminders()
                     }
                 }
                 if hasCompletedOnboarding {
@@ -914,7 +920,7 @@ struct calorietrackerApp: App {
             guard waterStore.add(
                 id: request.id,
                 milliliters: request.milliliters,
-                on: request.date
+                on: DiaryDay.moment(now: request.date)
             ) != nil else {
                 return .invalid
             }
@@ -939,7 +945,7 @@ struct calorietrackerApp: App {
         WidgetWaterQuickAdd.drain { request in
             // A refused save leaves the log in memory only, and the queue file is then its
             // one durable copy: keep it for the next try.
-            waterStore.add(id: request.id, milliliters: request.milliliters, on: request.date) != nil
+            waterStore.add(id: request.id, milliliters: request.milliliters, on: DiaryDay.moment(now: request.date)) != nil
                 && !waterStore.isPersistenceBlocked
         }
     }
@@ -955,6 +961,32 @@ struct calorietrackerApp: App {
             return
         }
         WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+    }
+
+    /// The reminders that depend on what is logged, such as the streak and the daily summary.
+    private func rescheduleDiaryReminders() {
+        guard notificationsEnabled, !SimulatorTestEnvironment.isRunningTests, let profile = UserProfile.load() else { return }
+        notificationManager.rescheduleDataDependentNotifications(
+            foodStore: foodStore, weightStore: weightStore, bodyFatStore: bodyFatStore, profile: profile
+        )
+    }
+
+    /// Tells the app when the diary's day changes while it is open. iOS only announces midnight,
+    /// so a day that starts later is looked for once a minute, which also follows a changed clock.
+    /// A new start time restarts this and is announced as well.
+    private func announceDiaryDays() async {
+        if let announcedDayStart, announcedDayStart != dayStartMinutes {
+            NotificationCenter.default.post(name: .diaryDayChanged, object: nil)
+        }
+        announcedDayStart = dayStartMinutes
+        var today = DiaryDay.today()
+        while dayStartMinutes != 0, !Task.isCancelled {
+            let wait = min(60, max(1, DiaryDay.nextStart().timeIntervalSinceNow))
+            guard (try? await Task.sleep(for: .seconds(wait))) != nil else { return }
+            guard DiaryDay.today() != today else { continue }
+            today = DiaryDay.today()
+            NotificationCenter.default.post(name: .diaryDayChanged, object: nil)
+        }
     }
 
     @MainActor

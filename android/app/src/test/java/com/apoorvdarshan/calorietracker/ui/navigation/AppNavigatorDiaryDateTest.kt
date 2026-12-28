@@ -9,7 +9,7 @@ class AppNavigatorDiaryDateTest {
     fun shortcutAndToolReadRollTodayForwardEvenWhenHomeIsNotShowing() {
         val yesterday = LocalDate.of(2026, 11, 25)
         var today = yesterday
-        val navigator = AppNavigator { today }
+        val navigator = AppNavigator({ today }, { today })
         navigator.currentRoute.value = FudAIRoutes.COACH
         navigator.workoutDiaryDate.value = yesterday
         today = yesterday.plusDays(1)
@@ -22,7 +22,7 @@ class AppNavigatorDiaryDateTest {
     @Test
     fun explicitlySelectedDatesArePreservedOnResumeAndAvailableWithoutNavigation() {
         var today = LocalDate.of(2026, 11, 25)
-        val navigator = AppNavigator { today }
+        val navigator = AppNavigator({ today }, { today })
         val past = today.minusDays(2)
         navigator.showHomeDate(past)
         today = today.plusDays(1)

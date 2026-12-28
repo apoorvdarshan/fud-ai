@@ -8,11 +8,16 @@ use std::{
 };
 
 use chrono::Utc;
-use reqwest::Client;
+use fud_types::platform;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::{catalog, config::write_private, http};
+use crate::{
+    catalog,
+    config::{fs, write_private},
+    http,
+    net::{Client, StatusCode},
+};
 
 const ADDRESS: &str = "https://www.fud-ai.app/ai-models/v1.json";
 const LARGEST: usize = 256 * 1024;
@@ -194,7 +199,7 @@ pub async fn keep_fresh(folder: PathBuf) {
         if is_time(load(&folder).next_check, Utc::now().timestamp()) {
             refresh(&folder, ADDRESS).await;
         }
-        tokio::time::sleep(Duration::from_secs(3600)).await;
+        platform::sleep(Duration::from_secs(3600)).await;
     }
 }
 
@@ -204,7 +209,7 @@ fn is_time(next: i64, now: i64) -> bool {
 }
 
 fn load(folder: &Path) -> Saved {
-    std::fs::read(file(folder))
+    fs::read(file(folder))
         .ok()
         .and_then(|text| serde_json::from_slice(&text).ok())
         .unwrap_or_default()
@@ -238,7 +243,7 @@ async fn refresh(folder: &Path, address: &str) {
 async fn download(client: &Client, address: &str) -> Option<Value> {
     let request = client.get(address).timeout(Duration::from_secs(15));
     let mut answer = request.send().await.ok()?;
-    if answer.status() != reqwest::StatusCode::OK {
+    if answer.status() != StatusCode::OK {
         return None;
     }
     let mut text = Vec::new();

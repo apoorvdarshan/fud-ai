@@ -1,14 +1,15 @@
 //! Answers the calls of the web, the terminal and AI apps, one at a time.
+use std::sync::{Mutex, MutexGuard};
+#[cfg(not(target_family = "wasm"))]
 use std::{
-    fs,
     path::Path,
-    sync::{Arc, Mutex, MutexGuard, Weak},
+    sync::{Arc, Weak},
     time::Duration,
 };
 
 use async_trait::async_trait;
 use chrono::Local;
-use fud_types::{Diary, DiaryKind, Photo, Value, fail, json, ok, t};
+use fud_types::{Diary, DiaryKind, Photo, Value, fail, json, ok, platform, t};
 use tokio::sync::broadcast;
 
 use crate::{
@@ -23,17 +24,20 @@ use crate::{
     thumbnail, views, workouts,
 };
 
+#[cfg(not(target_family = "wasm"))]
 /// Asking SQLite whether another process wrote takes microseconds.
 const POLL: Duration = Duration::from_secs(1);
+#[cfg(not(target_family = "wasm"))]
 /// Every half minute: foods that repeat, a new day, weekly goals, and letting go of what isn't used.
 const TICKS: u32 = 30;
 const MAX_PHOTO: usize = 25_000_000;
 
-struct Computer {
+pub struct Computer {
     store: Mutex<Store>,
     changes: broadcast::Sender<()>,
 }
 
+#[cfg(not(target_family = "wasm"))]
 pub fn open(folder: &Path) -> anyhow::Result<Arc<dyn Diary>> {
     let store = Store::open(folder)?;
     let diary = Arc::new(Computer {
@@ -48,6 +52,7 @@ pub fn open(folder: &Path) -> anyhow::Result<Arc<dyn Diary>> {
     Ok(diary)
 }
 
+#[cfg(not(target_family = "wasm"))]
 /// Tells the screens what another process changed, until nobody uses this diary any more.
 fn watch(diary: &Weak<Computer>) {
     let mut day = Local::now().date_naive();
@@ -79,6 +84,7 @@ fn watch(diary: &Weak<Computer>) {
     }
 }
 
+#[cfg(not(target_family = "wasm"))]
 /// The allocator keeps freed memory for itself unless it is asked to return it.
 fn give_back_memory() {
     #[cfg(target_os = "macos")]
@@ -186,14 +192,22 @@ fn own_change(name: &str) -> Option<Make> {
 }
 
 impl Computer {
-    fn lock(&self) -> MutexGuard<'_, Store> {
+    #[cfg(target_family = "wasm")]
+    pub fn new(store: Store) -> Self {
+        Computer {
+            store: Mutex::new(store),
+            changes: broadcast::channel(64).0,
+        }
+    }
+
+    pub fn lock(&self) -> MutexGuard<'_, Store> {
         // A panic never leaves a half-made change: the file has it whole or not at all.
         self.store
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
-    fn tell(&self) {
+    pub fn tell(&self) {
         let _ = self.changes.send(());
     }
 
@@ -245,7 +259,7 @@ impl Computer {
         value.unwrap_or_else(|error| answer(Err(Stop::Fault(error))))
     }
 
-    fn keep_up(&self) {
+    pub fn keep_up(&self) {
         let now = Local::now();
         let is_due = {
             let store = self.lock();
@@ -457,9 +471,9 @@ impl Diary for Computer {
             if is_small && let Some(data) = thumbnail::read(&path) {
                 return Some(data);
             }
-            fs::read(path).ok()
+            store::read_file(path).ok()
         };
-        let data = tokio::task::spawn_blocking(read).await.ok()??;
+        let data = platform::spawn_blocking(read).await.ok()??;
         let mime = mime(&data)
             .unwrap_or("application/octet-stream")
             .to_string();

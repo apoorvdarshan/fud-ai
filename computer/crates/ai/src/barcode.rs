@@ -1,12 +1,12 @@
 //! Packaged foods from Open Food Facts, a free database anyone can add to. No key.
 use fud_types::{fail, ok, t};
-use reqwest::Client;
 use serde_json::{Map, Value, json};
 
 use crate::{
     error::Kind,
     food::tenth,
     http,
+    net::Client,
     nutrients::{number, rounded},
 };
 

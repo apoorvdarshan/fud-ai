@@ -8,7 +8,7 @@ use std::{
 
 use async_trait::async_trait;
 use base64::{Engine, prelude::BASE64_STANDARD};
-use fud_types::{AiEvent, Diary, DiaryKind, Events, Photo, t};
+use fud_types::{AiEvent, Diary, DiaryKind, Events, Photo, platform, t};
 use serde_json::{Map, Value, json};
 use tokio::sync::mpsc;
 
@@ -136,7 +136,7 @@ pub fn read_photos(value: &Value) -> Result<Vec<Photo>> {
 /// Everything Coach starts from: the profile, goals and today.
 pub async fn system_prompt(diary: &dyn Diary, context: &str) -> String {
     let get = |name: &'static str| async move {
-        let answer = tokio::time::timeout(Duration::from_secs(10), diary.call(name, json!({})))
+        let answer = platform::timeout(Duration::from_secs(10), diary.call(name, json!({})))
             .await
             .ok()?;
         (answer["ok"] != false).then_some(answer)
@@ -148,10 +148,9 @@ pub async fn system_prompt(diary: &dyn Diary, context: &str) -> String {
         get("get_insights")
     );
     let forecast = async {
-        let answer =
-            tokio::time::timeout(Duration::from_secs(10), diary.view("progress", json!({})))
-                .await
-                .ok()?;
+        let answer = platform::timeout(Duration::from_secs(10), diary.view("progress", json!({})))
+            .await
+            .ok()?;
         answer
             .get("forecast")
             .filter(|forecast| !forecast.is_null())
@@ -495,7 +494,7 @@ async fn act(
                 label: label(&call.name),
             })
             .await;
-        let answer = tokio::time::timeout(
+        let answer = platform::timeout(
             Duration::from_secs(30),
             diary.call(&call.name, call.args.clone()),
         )

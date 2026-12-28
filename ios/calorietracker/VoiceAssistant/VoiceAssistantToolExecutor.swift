@@ -432,7 +432,8 @@ final class VoiceAssistantToolExecutor {
 
     private func appState() -> [String: Any] {
         let today = now()
-        let diaryDay = host?.homeDiaryDate ?? today
+        let foodToday = diaryToday
+        let diaryDay = host?.homeDiaryDate ?? foodToday
         var payload: [String: Any] = [
             "ok": true,
             "screen": (host?.currentScreen ?? .home).rawValue,
@@ -449,7 +450,7 @@ final class VoiceAssistantToolExecutor {
             "units": unitSystem,
             "weight_unit": weightUnitIsMetric ? "kg" : "lb",
             "water_unit": waterUnit == .fluidOunces ? "fl oz" : "ml",
-            "today_totals": totals(on: today),
+            "today_totals": totals(on: foodToday),
             "goals": goals(),
             "water_tracking": appDefaults.bool(forKey: WaterSettings.enabledKey),
             "fasting": fastingState(),
@@ -465,7 +466,11 @@ final class VoiceAssistantToolExecutor {
             // open_screen can't show these until the user turns them back on.
             payload["hidden_screens"] = hiddenScreens.map(\.rawValue)
         }
-        if !calendar.isDate(diaryDay, inSameDayAs: today) {
+        if !calendar.isDate(foodToday, inSameDayAs: today) {
+            // The food and water diary's day starts later than midnight and has not begun yet (#860).
+            payload["food_diary_today"] = iso(foodToday)
+        }
+        if !calendar.isDate(diaryDay, inSameDayAs: foodToday) {
             payload["diary_totals"] = totals(on: diaryDay)
         }
         if let provider = host?.sessionProvider {
@@ -509,7 +514,8 @@ final class VoiceAssistantToolExecutor {
         }
         let day: Date
         do {
-            guard let parsed = try VoiceAssistantParsing.day(arguments["date"], now: now(), calendar: calendar) else {
+            let parse = diary == "home" ? VoiceAssistantParsing.diaryDay : VoiceAssistantParsing.day
+            guard let parsed = try parse(arguments["date"], now(), calendar) else {
                 return Self.failure(.invalidArguments, "date is required (yyyy-MM-dd, today or yesterday).")
             }
             day = parsed
@@ -810,12 +816,12 @@ final class VoiceAssistantToolExecutor {
         guard servings > 0, servings <= 20 else {
             return Self.failure(.invalidArguments, "servings must be between 0 and 20.")
         }
-        let defaultDay = host?.homeDiaryDate ?? now()
+        let defaultDay = host?.homeDiaryDate ?? diaryToday
         let timestamp: Date
         do {
-            let day = try VoiceAssistantParsing.day(arguments["date"], now: now(), calendar: calendar)
+            let day = try VoiceAssistantParsing.diaryDay(arguments["date"], now: now(), calendar: calendar)
             let time = try VoiceAssistantParsing.time(arguments["time"])
-            timestamp = VoiceAssistantParsing.logDate(day: day, time: time, defaultDay: defaultDay, now: now(), calendar: calendar)
+            timestamp = VoiceAssistantParsing.diaryLogDate(day: day, time: time, defaultDay: defaultDay, now: now(), calendar: calendar)
         } catch {
             return Self.failure(.invalidArguments, "date must be yyyy-MM-dd and time HH:mm (24-hour).")
         }
@@ -823,7 +829,8 @@ final class VoiceAssistantToolExecutor {
         if arguments["meal"] != nil, VoiceAssistantParsing.mealType(arguments["meal"]) == nil {
             return Self.failure(.invalidArguments, "meal must be breakfast, lunch, dinner or snack.")
         }
-        let meal = VoiceAssistantParsing.mealType(arguments["meal"]) ?? MealScheduleSettings.mealType(for: timestamp)
+        let meal = VoiceAssistantParsing.mealType(arguments["meal"])
+            ?? MealScheduleSettings.mealType(for: DiaryDay.clock(for: timestamp, now: now(), calendar: calendar))
 
         let entry: FoodEntry
         var loggedDraftID: String?
@@ -926,7 +933,7 @@ final class VoiceAssistantToolExecutor {
         }
         var timestamp: Date?
         do {
-            let day = try VoiceAssistantParsing.day(arguments["date"], now: now(), calendar: calendar)
+            let day = try VoiceAssistantParsing.diaryDay(arguments["date"], now: now(), calendar: calendar)
             let time = try VoiceAssistantParsing.time(arguments["time"])
             if day != nil || time != nil {
                 let clock = calendar.dateComponents([.hour, .minute], from: original.timestamp)
@@ -1029,10 +1036,10 @@ final class VoiceAssistantToolExecutor {
         }
         let date: Date
         do {
-            let day = try VoiceAssistantParsing.day(arguments["date"], now: now(), calendar: calendar)
+            let day = try VoiceAssistantParsing.diaryDay(arguments["date"], now: now(), calendar: calendar)
             // Only food can be planned: with a later day open on Home, water goes on today.
-            let shownDay = host?.homeDiaryDate ?? now()
-            date = VoiceAssistantParsing.logDate(day: day, time: nil, defaultDay: isPlanned(shownDay) ? now() : shownDay, now: now(), calendar: calendar)
+            let shownDay = host?.homeDiaryDate ?? diaryToday
+            date = VoiceAssistantParsing.diaryLogDate(day: day, time: nil, defaultDay: isPlannedDay(shownDay) ? diaryToday : shownDay, now: now(), calendar: calendar)
         } catch {
             return Self.failure(.invalidArguments, "date must be yyyy-MM-dd, today or yesterday.")
         }
@@ -1738,6 +1745,13 @@ final class VoiceAssistantToolExecutor {
         MealPlanning.isPlanned(date, now: now(), calendar: calendar)
     }
 
+    private func isPlannedDay(_ date: Date) -> Bool {
+        MealPlanning.isPlannedDay(date, now: now(), calendar: calendar)
+    }
+
+    /// The day the food and water diary is on. Everything else keeps the calendar's.
+    private var diaryToday: Date { DiaryDay.today(now: now(), calendar: calendar) }
+
     private static var beyondPlanningLimit: [String: Any] {
         failure(.invalidArguments, "Food can be planned up to \(MealPlanning.daysAhead) days after today.")
     }
@@ -1751,7 +1765,7 @@ final class VoiceAssistantToolExecutor {
             "fat_g": VoiceAssistantFoodBuilder.rounded(stores.food.fat(for: day)),
             "foods_logged": stores.food.entries(for: day).count,
         ]
-        if isPlanned(day) {
+        if isPlannedDay(day) {
             // Not eaten yet, and food is all a later day can hold.
             totals["planned"] = true
             return totals

@@ -3,16 +3,19 @@ use std::{
     collections::HashMap,
     path::Path,
     sync::{Arc, Mutex, MutexGuard},
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use async_trait::async_trait;
-use fud_types::{AiEvent, Assistant, Diary, Events, FoodRequest, fail, ok, t};
+use fud_types::{
+    AiEvent, Assistant, Diary, Events, FoodRequest, fail, ok,
+    platform::{self, Instant},
+    t,
+};
 use futures::{
     FutureExt,
     future::{BoxFuture, Shared, join_all},
 };
-use reqwest::{Client, Url};
 use serde_json::{Map, Value, json};
 use tokio::sync::mpsc;
 
@@ -25,7 +28,9 @@ use crate::{
     engine::{Engine, Way},
     error::{AiError, Kind, Result},
     food::{self, Wanted},
-    http, photos,
+    http,
+    net::{Client, Url},
+    photos,
     programs::{self, Places, Program, State},
     secrets::Secrets,
     signin::{self, SignIn},
@@ -279,12 +284,12 @@ impl Ai {
                 .entry(key)
                 .or_insert_with(|| {
                     let look = look().shared();
-                    tokio::spawn(look.clone());
+                    platform::spawn(look.clone());
                     look
                 })
                 .clone()
         };
-        tokio::time::timeout(self.options.soon, look).await.is_ok()
+        platform::timeout(self.options.soon, look).await.is_ok()
     }
 
     /// `None` while it is still being checked.
@@ -441,7 +446,7 @@ impl Ai {
             "addressHint": some(provider.address_hint),
             "checking": checking, "loadingModels": loading,
             // Without a key to copy.
-            "signIn": if provider.id == "openrouter" { json!("browser") } else { Value::Null },
+            "signIn": if provider.id == "openrouter" && cfg!(not(target_family = "wasm")) { json!("browser") } else { Value::Null },
             "speech": speech::SERVICES.iter().any(|(id, _)| *id == provider.id), "chat": provider.format != Format::Speech,
         })
     }
@@ -750,6 +755,20 @@ impl Ai {
         }
         let warning = match checked {
             Ok(warning) => warning,
+            // Programs such as Ollama only answer the websites they know.
+            Err(error)
+                if cfg!(target_family = "wasm")
+                    && provider.kind == Sort::Custom
+                    && target.key.is_none()
+                    && error.kind == Kind::BadKey =>
+            {
+                return fail(
+                    "bad_key",
+                    t!(
+                        "This server refused Fud AI. If it needs a key, add it. If it is Ollama, start it with OLLAMA_ORIGINS=chrome-extension://* first."
+                    ),
+                );
+            }
             Err(error) => return failed(error),
         };
         if let Some(key) = &new_key {
@@ -1086,6 +1105,26 @@ async fn fetch_models(client: &Client, target: &Target) -> Result<Vec<Value>> {
         }
     }
     Ok(models)
+}
+
+/// The addresses of one service, or of every connected one, as origins.
+#[cfg(target_family = "wasm")]
+pub fn addresses(folder: &Path, provider: Option<&str>, given: Option<&str>) -> Vec<String> {
+    let accounts = Store::new(folder).load().accounts;
+    let ids: Vec<&str> = match provider {
+        Some(id) => vec![id],
+        None => accounts.keys().map(String::as_str).collect(),
+    };
+    let origin = |id: &str| {
+        let provider = catalog::find(id)?;
+        let own = given
+            .and_then(tidy_address)
+            .or_else(|| accounts.get(id)?.base_url.clone())
+            .filter(|_| provider.kind != Sort::Key);
+        let address = own.unwrap_or_else(|| provider.base_url.clone());
+        Some(Url::parse(&address).ok()?.origin().ascii_serialization())
+    };
+    ids.into_iter().filter_map(origin).collect()
 }
 
 /// The language names are written in, as code and English name.

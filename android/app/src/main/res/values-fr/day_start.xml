@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">La journée commence à</string>
+    <string name="settings_day_start_midnight">Minuit</string>
+    <string name="settings_day_start_footer">Les aliments et l’eau que tu enregistres avant cette heure comptent pour la veille.</string>
+</resources>

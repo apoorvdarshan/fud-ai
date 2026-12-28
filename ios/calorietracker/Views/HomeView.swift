@@ -303,10 +303,10 @@ struct HomeView: View {
     private var carbsGoal: Int { userProfile.effectiveCarbs }
     private var fatGoal: Int { userProfile.effectiveFat }
     private var selectedCalories: Int { foodStore.calories(for: selectedDate) }
-    private var isToday: Bool { Calendar.current.isDateInToday(selectedDate) }
+    private var isToday: Bool { DiaryDay.isToday(selectedDate) }
     /// A day after today, which only holds planned food (#840): no water, fasting, steps, burned
     /// energy, maintenance or forecast.
-    private var isPlannedDay: Bool { MealPlanning.isPlanned(selectedDate) }
+    private var isPlannedDay: Bool { MealPlanning.isPlannedDay(selectedDate) }
     /// A fast stops food eaten now, not a meal planned for a later day.
     private var isFoodLoggingPaused: Bool { fastingStore.activeSession != nil && !isPlannedDay }
     private var foodLogSortOrder: FoodLogSortOrder { FoodLogSortOrder.order(for: foodLogSortOrderRaw) }
@@ -409,7 +409,7 @@ struct HomeView: View {
 
     private func logDate(on day: Date, now: Date = .now) -> Date {
         let calendar = Calendar.current
-        if calendar.isDateInToday(day) { return now }
+        if DiaryDay.isToday(day, now: now) { return DiaryDay.moment(now: now) }
 
         let dayComponents = calendar.dateComponents([.year, .month, .day], from: day)
         let timeComponents = calendar.dateComponents([.hour, .minute, .second, .nanosecond], from: now)
@@ -1619,7 +1619,7 @@ struct HomeView: View {
         showError = false
         showFastingStart = false
         editingFastingSession = nil
-        selectedDate = .now
+        selectedDate = DiaryDay.moment()
 
         if request.action == .fasting {
             onQuickActionHandled(request.id)
@@ -1703,7 +1703,7 @@ struct HomeView: View {
         showError = false
         showFastingStart = false
         editingFastingSession = nil
-        selectedDate = .now
+        selectedDate = DiaryDay.moment()
 
         guard fastingStore.activeSession == nil else {
             onFoodLogMethodHandled(request.id)

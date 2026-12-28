@@ -9,7 +9,7 @@ enum WidgetSnapshotWriter {
     /// publishes them to the widget.
     static func publish(foods: [FoodEntry], profile: UserProfile) {
         let calendar = Calendar.current
-        guard let day = calendar.dateInterval(of: .day, for: Date()) else { return }
+        guard let day = calendar.dateInterval(of: .day, for: DiaryDay.today()) else { return }
         // Must be same-day — `timestamp >= day.start` alone would fold future-logged
         // entries (meals planned on tomorrow via the week strip) into today's totals.
         let today = foods.filter { $0.timestamp >= day.start && $0.timestamp < day.end }
@@ -32,6 +32,8 @@ enum WidgetSnapshotWriter {
         let waterCurrentMl = todaysWater.reduce(0) { $0 + $1.milliliters }
         let storedWaterGoal = UserDefaults.standard.integer(forKey: WaterSettings.dailyGoalKey)
         let waterGoalMl = storedWaterGoal > 0 ? storedWaterGoal : WaterSettings.defaultDailyGoalMl
+
+        let dayStartMinutes = DiaryDay.startMinutes()
 
         let snapshot = WidgetSnapshot(
             date: Date(),
@@ -56,7 +58,8 @@ enum WidgetSnapshotWriter {
             energyUnitRaw: EnergyUnit.current.rawValue,
             // The widgets add water taps still waiting in their queue to this total, and
             // use these IDs to skip a tap that has already been saved here.
-            waterEntryIDs: todaysWater.map(\.id)
+            waterEntryIDs: todaysWater.map(\.id),
+            dayStartMinutes: dayStartMinutes > 0 ? dayStartMinutes : nil
         )
 
         if WidgetSnapshot.read() != snapshot {

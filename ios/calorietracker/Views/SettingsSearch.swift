@@ -50,6 +50,7 @@ private struct SettingsIndex {
             choices: OptionalNutrient.allCases.map(\.displayName))
         add(.trackingNotifications, ["Fud AI Wrapped"], "year review", table: WrappedText.table)
         add(.trackingNotifications, ["Meal Times"], "breakfast lunch dinner snacks", .meals)
+        add(.trackingNotifications, ["Day Starts At"], "midnight night shift new day reset")
         add(.trackingNotifications, ["Water Tracking", "Daily Water Goal", "Water Unit", "Quick Add Amounts"], "hydration ml oz", .water)
         add(.trackingNotifications, ["Fasting Tracking", "Default Fasting Goal"], "intermittent fast", .fasting)
         add(.trackingNotifications, ["Notifications", "Meal Reminders", "Breakfast", "Lunch", "Dinner", "Water Reminder", "Smart Notifications", "Daily Summary", "Streak Reminder", "Log Weight", "Log Body Fat", "Goal Reached", "App Updates"], "alerts fasting repeat schedule reminder", .notifications)

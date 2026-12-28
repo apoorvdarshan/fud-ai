@@ -219,7 +219,7 @@ enum SiriLoggingService {
             protein: analysis.protein,
             carbs: analysis.carbs,
             fat: analysis.fat,
-            timestamp: .now,
+            timestamp: DiaryDay.moment(),
             emoji: analysis.emoji,
             source: .textInput,
             mealType: .currentMeal,

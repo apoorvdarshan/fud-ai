@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">Начало дня</string>
+    <string name="settings_day_start_midnight">Полночь</string>
+    <string name="settings_day_start_footer">Еда и вода, записанные до этого времени, относятся к предыдущему дню.</string>
+</resources>

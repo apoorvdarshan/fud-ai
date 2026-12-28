@@ -33,7 +33,7 @@ enum DiaryShortcutService {
     static func logWater(
         amount: Double,
         unit requestedUnit: WaterUnit?,
-        on date: Date = .now,
+        on date: Date = DiaryDay.moment(),
         defaults: UserDefaults = .standard,
         store: WaterStore? = nil,
         healthSync: WaterHealthSync? = nil,

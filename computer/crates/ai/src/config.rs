@@ -1,11 +1,14 @@
 //! `ai.json`: which AI answers. Keys are never in it.
+#[cfg(not(target_family = "wasm"))]
+pub use std::fs;
 use std::{
     collections::BTreeMap,
-    io::Write,
     path::{Path, PathBuf},
     sync::Mutex,
 };
 
+#[cfg(target_family = "wasm")]
+pub use fud_types::platform::kept as fs;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -66,7 +69,7 @@ impl Store {
 
     /// Read again each time: the web and the terminal app can be open together.
     pub fn load(&self) -> Config {
-        std::fs::read(&self.file)
+        fs::read(&self.file)
             .ok()
             .and_then(|text| serde_json::from_slice(&text).ok())
             .unwrap_or_default()
@@ -81,15 +84,24 @@ impl Store {
     }
 }
 
-/// Replaces a file in one step; only the person can read it.
+/// The worker of the extension saves it.
+#[cfg(target_family = "wasm")]
 pub fn write_private(file: &Path, content: &[u8]) -> std::io::Result<()> {
+    fs::write(file, content);
+    Ok(())
+}
+
+/// Replaces a file in one step; only the person can read it.
+#[cfg(not(target_family = "wasm"))]
+pub fn write_private(file: &Path, content: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
     let folder = file.parent().unwrap_or(Path::new("."));
     if !folder.exists() {
-        std::fs::create_dir_all(folder)?;
+        fs::create_dir_all(folder)?;
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(folder, std::fs::Permissions::from_mode(0o700))?;
+            fs::set_permissions(folder, fs::Permissions::from_mode(0o700))?;
         }
     }
     // Created with 0600 on Unix.

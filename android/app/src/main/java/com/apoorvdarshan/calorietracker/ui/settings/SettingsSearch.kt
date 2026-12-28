@@ -140,6 +140,7 @@ private class SettingsIndex(res: Resources) {
         }
         with(SettingsCategory.TRACKING_NOTIFICATIONS) {
             add(S.settings_meal_times, S.wrapped_setting_title, aliases = "breakfast lunch dinner snack")
+            add(S.settings_day_start, aliases = "midnight night shift new day reset")
             add(S.settings_water_tracking, S.settings_water_goal, S.settings_water_unit, S.settings_water_quick_add,
                 target = SettingsTarget.WATER, aliases = "hydration ml oz")
             add(S.settings_fasting_tracking, S.settings_fasting_goal, target = SettingsTarget.FASTING)

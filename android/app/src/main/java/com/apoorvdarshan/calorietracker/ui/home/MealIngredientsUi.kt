@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -409,11 +410,11 @@ internal fun MealIngredientEditorDialog(
 
     GlassAlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.padding(horizontal = 24.dp),
+        modifier = Modifier.safeDrawingPadding().padding(horizontal = 24.dp),
         properties = AboveKeyboardDialog,
         title = { Text(stringResource(if (target.index == null) R.string.ingredients_add else R.string.ingredients_edit)) },
         text = {
-            DialogKeepsAboveKeyboard()
+            ListenForKeyboard()
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)

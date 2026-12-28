@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -101,8 +102,8 @@ internal fun ManualEntryDialog(
     val calculator = remember { CalculatorState() }
     val canSave = name.isNotBlank() && calories.toIntOrNull() != null && !isSubmitting && !calculator.hasUnfinishedSum
 
-    FudGlassDialog(onDismissRequest = onDismiss) {
-                DialogKeepsAboveKeyboard()
+    FudGlassDialog(onDismissRequest = onDismiss, modifier = Modifier.safeDrawingPadding(), properties = AboveKeyboardDialog) {
+                ListenForKeyboard()
                 // With the keyboard and the keys for sums there isn't room for everything on a small
                 // screen: the fields scroll and Save stays.
                 Column(

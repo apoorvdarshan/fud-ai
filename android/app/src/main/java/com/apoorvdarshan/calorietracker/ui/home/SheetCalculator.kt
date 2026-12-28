@@ -177,12 +177,15 @@ internal fun TextStyle.forSums(): TextStyle =
         textAlign = if (textAlign == TextAlign.End) TextAlign.Left else TextAlign.Right
     )
 
-/** For dialogs with [DialogKeepsAboveKeyboard]: at the platform's width they are measured for the whole screen. */
-internal val AboveKeyboardDialog = DialogProperties(usePlatformDefaultWidth = false)
+/**
+ * For a dialog with number boxes: with safeDrawingPadding it gets smaller above the keyboard, so its
+ * buttons stay in reach. Others slide up and leave the buttons below it.
+ */
+internal val AboveKeyboardDialog = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
 
-/** A dialog gets smaller above the keyboard, so its buttons stay in reach, and doesn't slide under it. */
+/** Has the window of an [AboveKeyboardDialog] hear how tall the keyboard is, and not slide up. */
 @Composable
-internal fun DialogKeepsAboveKeyboard() {
+internal fun ListenForKeyboard() {
     val window = (LocalView.current.parent as? DialogWindowProvider)?.window
     @Suppress("DEPRECATION")
     SideEffect { window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE) }

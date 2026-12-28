@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -1141,11 +1142,11 @@ private fun AddServingUnitDialog(
         ?.takeUnless { calculator.hasUnfinishedSum }
     GlassAlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.padding(horizontal = 24.dp),
+        modifier = Modifier.safeDrawingPadding().padding(horizontal = 24.dp),
         properties = AboveKeyboardDialog,
         title = { Text(stringResource(R.string.serving_unit_add)) },
         text = {
-            DialogKeepsAboveKeyboard()
+            ListenForKeyboard()
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 IngredientField(stringResource(R.string.sheet_name), name, { name = it })
                 IngredientNumberField(

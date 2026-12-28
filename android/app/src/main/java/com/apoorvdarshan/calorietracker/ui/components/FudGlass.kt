@@ -176,12 +176,13 @@ private fun FudGlassFieldContent(
 fun FudGlassDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
+    properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
     content: @Composable ColumnScope.() -> Unit
 ) {
     val backdrop = windowGlassBackdrop()
     Dialog(
         onDismissRequest = onDismissRequest,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = properties
     ) {
         GlassDialogDim()
         Column(

@@ -19,8 +19,10 @@
   Cache-Control: public, max-age=3600
 
 # The AI model lists the apps download once a day (scripts/build-ai-models.mjs).
+# Any page may read it: the browser extension has no other way to.
 /ai-models/v1.json
   Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
   X-Robots-Tag: noindex
 

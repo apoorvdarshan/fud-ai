@@ -33,7 +33,6 @@ A diary file from Fud AI on a phone or another computer can be imported under Se
 - **AI programs on the computer**, such as Claude Code or Codex, Whisper, MCP and the terminal. An extension can't start programs.
 - **Finding Ollama or LM Studio by itself.** Their address can be typed in under "Your own server". Ollama has to be started with `OLLAMA_ORIGINS=chrome-extension://*`.
 - **Signing in to OpenRouter with a button.** It needs a server on this computer. A key works.
-- **New AI models between versions.** `www.fud-ai.app/ai-models/v1.json` doesn't let extensions read it (it would need the header `access-control-allow-origin: *`), so the list is the one of the build. Any other model can be typed in.
 - **Other languages.** The page is only in English so far, here as on the computer.
 - **Daily copies.** Chrome keeps one diary, and removing the extension deletes it. Make a backup under Settings, Data.
 

@@ -40,19 +40,23 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
+import com.apoorvdarshan.calorietracker.services.ai.AiError
 import com.apoorvdarshan.calorietracker.services.speech.AudioRecorder
 import com.apoorvdarshan.calorietracker.services.speech.NativeSpeechRecognizer
+import com.apoorvdarshan.calorietracker.services.speech.SttApiError
 import com.apoorvdarshan.calorietracker.services.speech.SttEvent
 import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -72,9 +76,11 @@ enum class VoicePhase { Idle, Holding, Locked, Transcribing }
 
 @Stable
 class CoachVoiceController(
-    context: Context,
+    private val context: Context,
     private val container: AppContainer,
     private val scope: CoroutineScope,
+    /** Told why nothing was recorded or understood. Coach leaves it out and stays quiet. */
+    private val onError: ((String) -> Unit)? = null,
     private val onTranscript: (String) -> Unit,
 ) {
     var phase by mutableStateOf(VoicePhase.Idle)
@@ -94,6 +100,7 @@ class CoachVoiceController(
     private val native = NativeSpeechRecognizer(context)
     private var listenJob: Job? = null
     private var timerJob: Job? = null
+    private var transcriptionJob: Job? = null
     private var committed = ""
 
     val recording: Boolean get() = phase == VoicePhase.Holding || phase == VoicePhase.Locked
@@ -107,7 +114,12 @@ class CoachVoiceController(
         committed = ""
         liveText = ""
         startTimer()
-        if (provider == SpeechProvider.NATIVE) startNative() else recorder.start()
+        if (provider == SpeechProvider.NATIVE) {
+            startNative()
+        } else if (recorder.start() == null && onError != null) {
+            cancel()
+            onError.invoke(context.getString(R.string.voice_mic_start_failed))
+        }
     }
 
     fun lock() {
@@ -124,6 +136,7 @@ class CoachVoiceController(
     fun cancel() {
         listenJob?.cancel(); listenJob = null
         timerJob?.cancel(); timerJob = null
+        transcriptionJob?.cancel(); transcriptionJob = null
         if (provider != SpeechProvider.NATIVE) recorder.cancel()
         reset()
     }
@@ -134,19 +147,27 @@ class CoachVoiceController(
             listenJob?.cancel(); listenJob = null
             val text = liveText.trim()
             reset()
-            if (text.isNotEmpty()) onTranscript(text)
+            if (text.isNotEmpty()) onTranscript(text) else onError?.invoke(context.getString(R.string.stt_error_no_match))
         } else {
             phase = VoicePhase.Transcribing
-            scope.launch {
+            transcriptionJob = scope.launch {
+                var failure: String? = context.getString(R.string.stt_error_no_match)
                 val text = try {
                     val file = recorder.stop()
                     if (file != null) container.speechService.transcribeRecordedAudio(file).trim() else ""
                 } catch (e: Exception) {
-                    container.hostedUi.handle(e)
+                    // Cancelled: the recorder may already be in use again.
+                    ensureActive()
+                    failure = when {
+                        container.hostedUi.handle(e) -> null
+                        e is AiError -> e.userMessage(context)
+                        e is SttApiError -> e.userMessage(context)
+                        else -> context.getString(R.string.voice_transcription_failed)
+                    }
                     ""
                 }
                 reset()
-                if (text.isNotEmpty()) onTranscript(text)
+                if (text.isNotEmpty()) onTranscript(text) else failure?.let { onError?.invoke(it) }
             }
         }
     }
@@ -212,6 +233,12 @@ class CoachVoiceController(
                         if (NativeSpeechRecognizer.isRecoverableSessionError(ev.code) && recording) {
                             delay(300)
                             if (recording) launchNativeLoop()
+                        } else if (recording && onError != null) {
+                            // Listening is over. What was heard before that still counts.
+                            val heard = liveText.trim()
+                            cancel()
+                            if (heard.isNotEmpty()) onTranscript(heard)
+                            onError.invoke(ev.message)
                         }
                     }
                     else -> Unit
@@ -304,7 +331,11 @@ fun CoachMicButton(controller: CoachVoiceController) {
 
 /** Left-region content shown while recording (replaces the media pill + text field). */
 @Composable
-fun CoachRecordingIndicator(controller: CoachVoiceController, modifier: Modifier = Modifier) {
+fun CoachRecordingIndicator(
+    controller: CoachVoiceController,
+    modifier: Modifier = Modifier,
+    liveOverflow: TextOverflow = TextOverflow.Clip
+) {
     val pulse = rememberInfiniteTransition(label = "recPulse")
     val dotAlpha by pulse.animateFloat(
         initialValue = 1f,
@@ -358,6 +389,7 @@ fun CoachRecordingIndicator(controller: CoachVoiceController, modifier: Modifier
             color = if (armed) Color(0xFFFF3B30)
                     else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             maxLines = 1,
+            overflow = liveOverflow,
             modifier = Modifier.weight(1f, fill = false)
         )
     }

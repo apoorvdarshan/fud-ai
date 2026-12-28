@@ -1,6 +1,6 @@
 # Play Store Listing
 
-Google Play Console listing copy prepared for Fud AI Android v9.4.0 / versionCode 58. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
+Google Play Console listing copy prepared for Fud AI Android v9.5.0 / versionCode 59. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
 
 **Pending Play Console updates**
 - [x] Health Connect declaration includes **Exercise (READ)** with the §7 `READ_EXERCISE` rationale (submitted with 8.0, 2026-10-24). Play lists a new health permission in the declaration only once a release containing it is uploaded, and a store-release upload that adds one fails until the declaration is updated, so upload such a release through Play Console first.
@@ -81,22 +81,18 @@ English-only on Play Console — non-English Play Store browsers (ar, az-AZ, cs-
 
 ---
 
-## 4. What's New (v9.4.0 / versionCode 58)
+## 4. What's New (v9.5.0 / versionCode 59)
 
 **500 char hard cap per language.** English is the fallback for other store locales.
 
 ```
 <en-US>
-• Fud AI now speaks Indonesian
-• Our app for Mac and Windows: see Connect to Computer
-• Log Food widget
+• Barcode and typed foods get a matching emoji. If you use your own AI key, that AI gets the food's name to choose it. Turn it off in App Settings
+• Change a food's emoji or add a photo
+• Day Starts At: your food day can begin after midnight
+• Indonesian, a Log Food widget, water from other apps, and AI model lists that update themselves
 • Samsung Health workout calories are right
-• Count water from other apps (off until you turn it on)
-• Choose how Home shows your deficit
-• Recent foods search your whole diary
-• Flash and AR right above the shutter, and a light for barcodes
-• AI model lists stay up to date by themselves
-• Custom headers for your own AI server, and clearer AI errors
+• App for Mac and Windows: see Connect to Computer
 </en-US>
 ```
 

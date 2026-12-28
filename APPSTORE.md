@@ -1,6 +1,6 @@
 # App Store Listing
 
-App Store listing source for Fud AI 9.4.0 on iPhone, iPad, and Apple Watch. App Store Connect is the source of truth for submission status.
+App Store listing source for Fud AI 9.5.0 on iPhone, iPad, and Apple Watch. App Store Connect is the source of truth for submission status.
 
 ## App Name
 ```
@@ -92,20 +92,13 @@ Source: https://github.com/apoorvdarshan/fud-ai
 
 ```
 
-## What's New (v9.4.0)
+## What's New (v9.5.0)
 ```
-• Fud AI now speaks Indonesian.
-• Fud AI has an app for Mac and Windows. Settings → Connect to Computer shows how to get it and use it with your phone's diary.
-• Plus and Pro: when our AI can't be reached, a model on your iPhone answers instead, such as Apple Intelligence. Change it in Settings → AI Access.
-• Water from other apps: count what a smart bottle or another app saves to Apple Health. Off until you turn it on.
-• Choose how Home shows your deficit.
-• Recent foods search your whole diary and show each food and amount once.
-• Food camera: Flash and AR sit right above the shutter, and Barcode mode has a light.
-• The lists of AI models stay up to date without an app update. New setups start with GPT-6 Luna or Claude Haiku 5.5, which cost much less. Your choice stays.
-• Your own AI server can use custom headers, and the app says more clearly why an AI refused a request.
-• A short explanation of how workout calories count toward your day.
+• Edit Food: change a food's emoji, or add a photo.
+• Foods from a barcode or typed by hand get a matching emoji. It comes from your diary, your own AI if you set one up (it gets the food's name), or a built-in list. It never uses a Plus or Pro scan. Turn it off in Settings → App Settings → Automatic Food Emojis.
+• Day Starts At: if you eat after midnight, your food and water day can begin later. Settings → Tracking & Notifications.
 
-Also fixed: Gemma could run out of memory when its download finished.
+Fixed: the box for typing a meal could flicker on iOS 27.0.
 ```
 
 ## Privacy URL
@@ -165,7 +158,7 @@ Free forever = full app + BYOK. Hosted AI is optional: up to 3 free hosted scans
 
 ## Reviewer Notes
 ```
-Fud AI 9.4.0 supports iPhone and iPad, with a companion Apple Watch app. The app uses bottom tabs and a shared diary date for its week strip and calendar.
+Fud AI 9.5.0 supports iPhone and iPad, with a companion Apple Watch app. The app uses bottom tabs and a shared diary date for its week strip and calendar.
 
 Onboarding: There is no Fud AI account or required purchase. The AI setup step offers Start Free (up to 3 free AI scans on Fud AI's hosted service with no key, while that day's shared free allowance lasts; after them the app offers the Plus plan or your own key) and Bring Your Own Key. To review with your own key, choose Bring Your Own Key and Google Gemini, keep the default model, and paste the review key from App Review Information into the in-app API Key field before continuing. This is a provider key, not a Fud AI account password. If the app is already set up, choose Bring Your Own Key in Settings → AI Access, then select Google Gemini and paste the key in Settings → AI Models.
 

@@ -102,14 +102,15 @@ internal fun ManualEntryDialog(
     val canSave = name.isNotBlank() && calories.toIntOrNull() != null && !isSubmitting && !calculator.hasUnfinishedSum
 
     FudGlassDialog(onDismissRequest = onDismiss) {
-                AppSectionTitle(stringResource(R.string.manual_title))
-
+                DialogKeepsAboveKeyboard()
                 // With the keyboard and the keys for sums there isn't room for everything on a small
                 // screen: the fields scroll and Save stays.
                 Column(
                     Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
+                    AppSectionTitle(stringResource(R.string.manual_title))
+
                     FudGlassTextField(
                         value = name,
                         onValueChange = { name = it },

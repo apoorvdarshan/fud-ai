@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
+import android.view.WindowManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -38,6 +39,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -48,11 +50,17 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.apoorvdarshan.calorietracker.models.ServingAmountExpression
 import com.apoorvdarshan.calorietracker.models.SumRule
 import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.stacksForLargeText
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 
 // Sums in the food number boxes. The row of keys is the one below Quantity.
 
@@ -169,13 +177,33 @@ internal fun TextStyle.forSums(): TextStyle =
         textAlign = if (textAlign == TextAlign.End) TextAlign.Left else TextAlign.Right
     )
 
+/** For dialogs with [DialogKeepsAboveKeyboard]: at the platform's width they are measured for the whole screen. */
+internal val AboveKeyboardDialog = DialogProperties(usePlatformDefaultWidth = false)
+
+/** A dialog gets smaller above the keyboard, so its buttons stay in reach, and doesn't slide under it. */
+@Composable
+internal fun DialogKeepsAboveKeyboard() {
+    val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+    @Suppress("DEPRECATION")
+    SideEffect { window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE) }
+}
+
 /** The keys for the box with the cursor. Shown right below it, so they scroll into view with it. */
 @Composable
 internal fun SheetCalculatorRow(calculator: CalculatorState, contentPadding: PaddingValues = PaddingValues()) {
     val box = calculator.box ?: return
     val intoView = remember { BringIntoViewRequester() }
     val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
-    LaunchedEffect(box, keyboard) { intoView.bringIntoView() }
+    val view = LocalView.current
+    LaunchedEffect(box, keyboard) {
+        intoView.bringIntoView()
+        // Once more when the keyboard has come up and taken its room.
+        withTimeoutOrNull(3_000) {
+            while (ViewCompat.getRootWindowInsets(view)?.isVisible(WindowInsetsCompat.Type.ime()) != true) delay(50)
+        } ?: return@LaunchedEffect
+        delay(400)
+        intoView.bringIntoView()
+    }
     SheetCalculatorKeys(
         text = box.draft.text,
         result = box.result,
@@ -188,6 +216,7 @@ internal fun SheetCalculatorRow(calculator: CalculatorState, contentPadding: Pad
             box.focus.requestFocus()
         },
         stacked = stacksForLargeText,
+        equalsWeight = 1.6f,
         modifier = Modifier.bringIntoViewRequester(intoView).padding(contentPadding)
     )
 }
@@ -201,10 +230,12 @@ internal fun SheetCalculatorKeys(
     onEquals: () -> Unit,
     modifier: Modifier = Modifier,
     /** Gives "=" a line of its own. */
-    stacked: Boolean = false
+    stacked: Boolean = false,
+    /** How much wider than the others "=" is, so "= 1350" fits in a dialog. */
+    equalsWeight: Float = 1f
 ) {
     val equals = @Composable { row: RowScope ->
-        with(row) { SheetCalculatorKey(result?.let { "= $it" } ?: "=", emphasized = true, onClick = onEquals) }
+        with(row) { SheetCalculatorKey(result?.let { "= $it" } ?: "=", emphasized = true, weight = equalsWeight, onClick = onEquals) }
     }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -224,12 +255,13 @@ internal fun SheetCalculatorKeys(
 private fun RowScope.SheetCalculatorKey(
     label: String,
     emphasized: Boolean = false,
+    weight: Float = 1f,
     onClick: () -> Unit
 ) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .weight(1f)
+            .weight(weight)
             .height(40.dp)
             .clip(SheetFieldShape)
             .background(if (emphasized) AppColors.Calorie else sheetFill)

@@ -1134,8 +1134,11 @@ private fun AddServingUnitDialog(
         ?.takeUnless { calculator.hasUnfinishedSum }
     GlassAlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = AboveKeyboardDialog,
         title = { Text(stringResource(R.string.serving_unit_add)) },
         text = {
+            DialogKeepsAboveKeyboard()
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 IngredientField(stringResource(R.string.sheet_name), name, { name = it })
                 IngredientNumberField(

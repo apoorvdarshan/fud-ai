@@ -409,8 +409,11 @@ internal fun MealIngredientEditorDialog(
 
     GlassAlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = AboveKeyboardDialog,
         title = { Text(stringResource(if (target.index == null) R.string.ingredients_add else R.string.ingredients_edit)) },
         text = {
+            DialogKeepsAboveKeyboard()
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)

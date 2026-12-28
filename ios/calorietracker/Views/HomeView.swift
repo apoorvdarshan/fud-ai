@@ -675,7 +675,8 @@ struct HomeView: View {
         }
         .menuOrder(.fixed)
         .accessibilityIdentifier("home.add")
-        .popover(isPresented: $showTextPopover) {
+        // Always above the button: beside it, right over the keyboard, iOS 27.0 keeps resizing the box.
+        .popover(isPresented: $showTextPopover, arrowEdge: .bottom) {
             TextFoodInputView(
                 draft: $textEntryDraft,
                 onCancel: {
@@ -695,7 +696,7 @@ struct HomeView: View {
             )
             .presentationCompactAdaptation(.popover)
         }
-        .popover(isPresented: $showVoicePopover) {
+        .popover(isPresented: $showVoicePopover, arrowEdge: .bottom) {
             VoiceInputView(
                 onCancel: {
                     showVoicePopover = false
@@ -713,7 +714,7 @@ struct HomeView: View {
             )
             .presentationCompactAdaptation(.popover)
         }
-        .popover(isPresented: $showManualPopover) {
+        .popover(isPresented: $showManualPopover, arrowEdge: .bottom) {
             ManualEntryView(
                 logDate: logDateForSelectedDay,
                 onCancel: { showManualPopover = false },

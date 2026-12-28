@@ -41,6 +41,8 @@ struct TextFoodInputView: View {
                     .focused($isFocused)
                     .accessibilityIdentifier("food.description")
             }
+            // The examples slide within the field, not over the button below it.
+            .clipped()
             .appField()
 
             Button("Analyze") { onSubmit(foodDescription) }

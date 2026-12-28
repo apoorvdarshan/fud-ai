@@ -16,6 +16,18 @@ struct AIRequestErrorIntegrationTests {
         #expect(count == 4)
     }
 
+    /// A request nobody waits for, such as the one for a food's emoji.
+    @Test func oneTryIsNeverRepeated() async throws {
+        var count = 0
+        let session = makeSession { request in
+            count += 1
+            return self.response(request, status: 503, body: "{}")
+        }
+        defer { session.invalidateAndCancel() }
+        await AIBackupPlan.$oneTry.withValue(true) { await expectFailure(session, kind: .overloaded) }
+        #expect(count == 1)
+    }
+
     @Test func nonRetryableResponsesAreSafeAndAttemptedOnce() async throws {
         for (status, kind) in [(402, AIErrorKind.credits), (404, .modelUnavailable), (500, .generic)] {
             var count = 0

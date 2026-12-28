@@ -5,7 +5,7 @@ members = ["crates/*", "extension"]
 default-members = ["crates/*"]
 
 [workspace.package]
-version = "2.3.0"
+version = "2.4.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/apoorvdarshan/fud-ai"

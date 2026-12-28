@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Ganti ikon makanan</string>
+    <string name="food_recalculate">Hitung ulang dengan foto</string>
+    <string name="food_recalculate_note">AI memakai foto, nama, dan catatan untuk menghitung angka baru. Tidak ada yang berubah di diarimu sampai kamu mengetuk Simpan.</string>
+    <string name="food_icon_type">Ketik emoji apa saja</string>
+    <string name="food_icon_choose">Pilih emoji</string>
+    <string name="food_icon_title">Ikon Makanan</string>
+    <string name="settings_automatic_emojis">Emoji Makanan Otomatis</string>
+    <string name="settings_automatic_emojis_note">Mencari emoji untuk makanan yang kamu pindai atau masukkan sendiri. Nama makanan dikirim ke AI pilihanmu. Dengan AI Hosted, ponselmu yang memilihnya dan tidak ada scan yang terpakai.</string>
+    <string name="food_photo_load_failed">Foto itu tidak bisa dimuat.</string>
+</resources>

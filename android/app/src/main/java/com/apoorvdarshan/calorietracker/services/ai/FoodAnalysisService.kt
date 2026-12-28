@@ -723,6 +723,26 @@ class FoodAnalysisService(
         if (reply.isBlank()) throw AiError.InvalidResponse
     }
 
+    /**
+     * Asks for the emoji of a food that was just logged: one try of the text model alone, with
+     * nothing but the food's name. Null on hosted AI, which is never asked, as every request to
+     * it uses one of the user's actions.
+     */
+    suspend fun foodEmoji(name: String): String? {
+        val settings = prefs.foodAiCallSettings()
+        if (settings.accessMode == AiAccessMode.HOSTED) return null
+        val model = settings.models.primary(settings.models.group(photos = 0))
+        return withContext(AiBackupPlan.OneTry) {
+            AiSession.run {
+                dispatch(
+                    model.provider, model.model, settings.models.server(model.provider), keyStore.apiKey(model.provider),
+                    AiPrompts.text("food.logged_emoji", "name" to name), emptyList(), settings.maxTokens,
+                    settings.requestTimeoutSeconds, jsonResponse = false, settings.openRouterReasoningEffort
+                )
+            }
+        }
+    }
+
     private suspend fun dispatch(
         provider: AIProvider,
         model: String,

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Yiyecek simgesini değiştir</string>
+    <string name="food_recalculate">Fotoğrafla yeniden hesapla</string>
+    <string name="food_recalculate_note">Yapay zekâ yeni değerleri fotoğraf, ad ve nottan hesaplar. Kaydet’e dokunana kadar günlüğünde hiçbir şey değişmez.</string>
+    <string name="food_icon_type">Herhangi bir emoji yaz</string>
+    <string name="food_icon_choose">Bir emoji seç</string>
+    <string name="food_icon_title">Yiyecek Simgesi</string>
+    <string name="settings_automatic_emojis">Otomatik Yiyecek Emojileri</string>
+    <string name="settings_automatic_emojis_note">Taradığın veya elle girdiğin yiyecekler için emoji bulur. Yiyeceğin adı seçtiğin yapay zekâya gönderilir. Barındırılan yapay zekâda emojiyi telefonun seçer ve tarama harcanmaz.</string>
+    <string name="food_photo_load_failed">Bu fotoğraf yüklenemedi.</string>
+</resources>

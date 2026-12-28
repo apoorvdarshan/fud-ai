@@ -127,6 +127,13 @@ object AiBackupPlan {
     /** Whether another model is left while [run] waits for the current one. */
     suspend fun moreLeft(): Boolean = currentCoroutineContext()[MoreLeft.Key] != null
 
+    /** Marks a request nobody waits for: one that fails or is cut off isn't sent again. */
+    object OneTry : AbstractCoroutineContextElement(Key), CoroutineContext.Element {
+        object Key : CoroutineContext.Key<OneTry>
+    }
+
+    suspend fun mayRepeat(): Boolean = currentCoroutineContext()[OneTry.Key] == null
+
     /** How long to wait before asking the same model again, in milliseconds. Null gives up on it. */
     fun retryWait(status: Int, attempt: Int, moreLeft: Boolean, waits: LongArray): Long? = when {
         status !in listOf(429, 503, 529) -> null

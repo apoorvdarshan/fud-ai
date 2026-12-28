@@ -1306,9 +1306,14 @@ viewModelScope.launch {
         }
     }
 
-    fun updateEntry(entry: FoodEntry) {
+    /** [addedPhoto] was added on the edit page and gets its file now that the entry is saved. */
+    fun updateEntry(entry: FoodEntry, addedPhoto: ByteArray? = null) {
         viewModelScope.launch {
-            container.foodRepository.updateEntry(entry)
+            val filename = addedPhoto?.let {
+                withContext(Dispatchers.IO) { container.imageStore.storeBytes(it, UUID.randomUUID()) }
+            }
+            container.foodRepository.updateEntry(if (filename == null) entry else entry.copy(imageFilename = filename))
+            if (filename != null) autoSaveMealPhotoIfEnabled(container.appContext, addedPhoto)
         }
     }
 
@@ -1524,8 +1529,8 @@ viewModelScope.launch {
             HomeViewModel(container, initialProfile) as T
     }
 
-    suspend fun reprocessFoodEntry(entry: FoodEntry, updatedNote: String): FoodAnalysis {
-        val imageBytesList = entry.allImageFilenames.mapNotNull {
+    suspend fun reprocessFoodEntry(entry: FoodEntry, updatedNote: String, addedPhoto: ByteArray? = null): FoodAnalysis {
+        val imageBytesList = listOfNotNull(addedPhoto) + entry.allImageFilenames.mapNotNull {
             runCatching { container.imageStore.file(it).readBytes() }.getOrNull()
         }
         // Compose name + serving + note so a photo-less (text / voice / emoji) entry

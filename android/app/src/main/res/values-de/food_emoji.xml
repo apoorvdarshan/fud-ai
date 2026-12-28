@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Symbol des Lebensmittels ändern</string>
+    <string name="food_recalculate">Mit Foto neu berechnen</string>
+    <string name="food_recalculate_note">Die KI berechnet aus Foto, Name und Notiz neue Werte. In deinem Tagebuch ändert sich nichts, bis du auf „Speichern“ tippst.</string>
+    <string name="food_icon_type">Beliebiges Emoji eingeben</string>
+    <string name="food_icon_choose">Emoji auswählen</string>
+    <string name="food_icon_title">Lebensmittelsymbol</string>
+    <string name="settings_automatic_emojis">Automatische Lebensmittel-Emojis</string>
+    <string name="settings_automatic_emojis_note">Findet ein Emoji für Lebensmittel, die du scannst oder von Hand einträgst. Der Name wird an die von dir gewählte KI gesendet. Mit gehosteter KI wählt es dein Telefon aus und es wird kein Scan verbraucht.</string>
+    <string name="food_photo_load_failed">Dieses Foto konnte nicht geladen werden.</string>
+</resources>

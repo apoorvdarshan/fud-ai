@@ -10,6 +10,7 @@ import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.HideImage
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.LocalFireDepartment
@@ -22,6 +23,8 @@ import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -123,6 +126,16 @@ internal fun AppPreferenceSettings(
             icon = Icons.Outlined.QrCodeScanner,
             help = R.string.settings_help_auto_barcodes,
             onChange = vm::setAutoDetectBarcodes
+        )
+        SettingsDivider()
+        val automaticEmojis by container.prefs.automaticFoodEmojis.collectAsState(initial = true)
+        ToggleRow(
+            label = stringResource(R.string.settings_automatic_emojis),
+            subtitle = stringResource(R.string.settings_automatic_emojis_note),
+            checked = automaticEmojis,
+            icon = Icons.Outlined.EmojiEmotions,
+            switchModifier = Modifier.testTag("settings.automaticFoodEmojis"),
+            onChange = { settingsScope.launch { container.prefs.setAutomaticFoodEmojis(it) } }
         )
     }
     SectionCard(target = SettingsTarget.UNITS) {

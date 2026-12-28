@@ -57,6 +57,8 @@ class FoodStore {
     var onEntryAdded: ((FoodEntry) -> Void)?
     var onEntryDeleted: ((UUID) -> Void)?
     var onEntryUpdated: ((FoodEntry) -> Void)?
+    /// Only food someone just logged or a repeating food added: not a combined meal, a restore or an import.
+    var onFoodLogged: ((FoodEntry) -> Void)?
 
     static let storageKey = "foodEntries"
     static let favoritesKey = "favoriteFoodEntries"
@@ -394,6 +396,7 @@ class FoodStore {
         exportLoggedMealPhotos(photosToExport)
         onEntriesChanged?()
         onEntryAdded?(entry)
+        onFoodLogged?(entry)
         ReviewPrompter.foodWasLogged()
         return true
     }
@@ -403,6 +406,28 @@ class FoodStore {
         for data in photoData {
             MealPhotoGalleryExport.saveToGalleryIfEnabled(data: data)
         }
+    }
+
+    /// Whether the logged food is still there as it was logged, without an emoji of its own.
+    func stillNeedsAutomaticEmoji(_ entry: FoodEntry) -> Bool { rowNeedingEmoji(entry) != nil }
+
+    /// Fills in the emoji of a food that was just logged. Nothing else about it changes, so this
+    /// is not an edit: Apple Health isn't written again, only the widgets and the Watch are.
+    @discardableResult
+    func setAutomaticEmoji(_ emoji: String, for entry: FoodEntry) -> Bool {
+        guard !isPersistenceBlocked, let index = rowNeedingEmoji(entry) else { return false }
+        let previous = entries[index].emoji
+        entries[index].emoji = emoji
+        guard saveEntries() else {
+            entries[index].emoji = previous
+            return false
+        }
+        onEntriesChanged?()
+        return true
+    }
+
+    private func rowNeedingEmoji(_ entry: FoodEntry) -> Int? {
+        entries.firstIndex { $0.id == entry.id && $0.name == entry.name && $0.needsAutomaticEmoji }
     }
 
     /// Replaces the row with the entry's id. `timestamp` picks the row when an old diary
@@ -424,7 +449,10 @@ class FoodStore {
            RepeatingFoodRules.mayBeLegacyEntry(previous) {
             entry.repeatingFoodID = RepeatingFoodStore(defaults: defaults).repeatingFood(for: previous)?.id
         }
-        offloadImageToDiskIfNeeded(&entry)
+        // A photo that takes the place of a removed one gets its own file, as thumbnails are kept by name.
+        offloadImageToDiskIfNeeded(&entry) { filename, id in
+            previousFilenames.contains(filename) || self.isImageStillReferenced(filename: filename, excludingEntryID: id)
+        }
         entries[index] = entry
         guard saveEntries() else {
             entries[index] = previous
@@ -622,7 +650,9 @@ class FoodStore {
     }
 
     func reprocessEntry(_ entry: FoodEntry, withNote note: String) async throws -> GeminiService.FoodAnalysis {
-        let images = entry.allImageFilenames.compactMap {
+        // A photo just added on the edit page has no file until the entry is saved.
+        let added = entry.imageFilename == nil ? entry.imageData.flatMap(UIImage.init(data:)) : nil
+        let images = (added.map { [$0] } ?? []) + entry.allImageFilenames.compactMap {
             FoodImageStore.shared.load(filename: $0).flatMap(UIImage.init(data:))
         }
         let description = Self.reprocessDescription(for: entry, note: note)

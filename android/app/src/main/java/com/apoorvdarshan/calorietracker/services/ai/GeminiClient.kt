@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -138,7 +139,7 @@ object GeminiClient {
         }
 
         var response = request(prompt)
-        if (response.wasTruncated) {
+        if (response.wasTruncated && AiBackupPlan.mayRepeat()) {
             response = request(
                 compactRetryPrompt(
                     prompt,

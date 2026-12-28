@@ -132,9 +132,11 @@ class Release(unittest.TestCase):
         """AppRun starts the program, or names the command for this system when WebKitGTK isn't there."""
         folder = self.folder / "image"
         program = folder / "usr/bin/fud-ai-desktop"
-        release.write(folder / "AppRun", (release.WORKSPACE / "crates/desktop/linux/AppRun").read_bytes(), 0o755)
+        # On Linux the real variable would list the libraries of /bin/sh, because the program here is a script.
+        script = (release.WORKSPACE / "crates/desktop/linux/AppRun").read_text().replace("LD_TRACE_LOADED_OBJECTS", "TRACE")
+        release.write(folder / "AppRun", script, 0o755)
         missing = "\tlibwebkit2gtk-4.1.so.0 => not found\n"
-        release.write(program, f"#!/bin/sh\nif [ -n \"$LD_TRACE_LOADED_OBJECTS\" ]; then cat {self.folder}/libraries; exit; fi\necho \"started with $*\"\n", 0o755)
+        release.write(program, f"#!/bin/sh\nif [ -n \"$TRACE\" ]; then cat {self.folder}/libraries; exit; fi\necho \"started with $*\"\n", 0o755)
         run = lambda: subprocess.run([str(folder / "AppRun"), "mcp"], capture_output=True, text=True)  # noqa: E731
         release.write(self.folder / "libraries", "\tlibc.so.6 => /lib/libc.so.6\n")
         self.assertEqual((run().returncode, run().stdout), (0, "started with mcp\n"))

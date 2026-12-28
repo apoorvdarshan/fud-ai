@@ -5,6 +5,32 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## android-v9.5.0
+
+• Edit Food: change a food's emoji, or add a photo.
+• Foods from a barcode or typed by hand get a matching emoji. It comes from your diary, your own AI if you set one up (it gets the food's name), or a built-in list. It never uses a Plus or Pro scan. Turn it off in Settings → App Settings → Automatic Food Emojis.
+• Day Starts At: if you eat after midnight, your food and water day can begin later. Settings → Tracking & Notifications.
+
+## ios-v9.5.0
+
+• Edit Food: change a food's emoji, or add a photo.
+• Foods from a barcode or typed by hand get a matching emoji. It comes from your diary, your own AI if you set one up (it gets the food's name), or a built-in list. It never uses a Plus or Pro scan. Turn it off in Settings → App Settings → Automatic Food Emojis.
+• Day Starts At: if you eat after midnight, your food and water day can begin later. Settings → Tracking & Notifications.
+
+Fixed: the box for typing a meal could flicker on iOS 27.0.
+
+## computer-v2.4.0
+
+Fud AI is an app on Linux now, in its own window like on Mac and Windows.
+
+• **Linux:** `Fud-AI-linux-x64.deb` for Ubuntu, Debian and Mint, `.rpm` for Fedora, `.AppImage` for others, each also for ARM64. It needs Ubuntu 22.04, Debian 12 or newer.
+• Voice works on Linux without a separate recorder.
+• **GMI Cloud:** OpenAI's models work there now. Thanks to @sn3hhaa.
+• Dates under the weight forecast no longer overlap, and the amounts left fit in a narrow window.
+• **Mac:** `Fud-AI.dmg`. **Windows:** `Fud-AI-Setup.exe`. Open the new one and it takes the place of the old one. Your diary stays.
+
+The other files below are for the terminal. `npm install -g fud-ai@latest` or `brew upgrade fud-ai` gets that one.
+
 ## android-v9.4.0
 
 • Fud AI now speaks Indonesian

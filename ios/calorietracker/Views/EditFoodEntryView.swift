@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 struct EditFoodEntryView: View {
@@ -28,6 +29,19 @@ struct EditFoodEntryView: View {
     @State private var ingredientEditor: IngredientEditorTarget?
 
     @State private var emoji: String?
+    /// Chosen here, so neither a recalculation nor the automatic emoji replaces it.
+    @State private var didPickEmoji = false
+    @State private var showIconPicker = false
+    /// Opened once the icon picker is gone, as one page can't cover another that is closing.
+    @State private var nextPhotoSource: FoodIconPicker.PhotoSource?
+    @State private var showCamera = false
+    @State private var showPhotoLibrary = false
+    @State private var capturedImage: UIImage?
+    @State private var pickedPhotoItem: PhotosPickerItem?
+    /// A photo added here, in the diary's own quality. It is stored when the entry is saved.
+    @State private var addedPhoto: Data?
+    @State private var offersRecalculation = false
+    @State private var photoError: String?
     @State private var customNote: String
     @State private var savedNote: String
     @State private var isReprocessing: Bool = false
@@ -76,7 +90,18 @@ struct EditFoodEntryView: View {
     }
 
     private var visiblePhotos: [FoodEntryPhoto] {
-        entryWithEditedIngredients.editablePhotos.filter { !removedPhotoIDs.contains($0.id) }
+        // A photo can only be added while there is no other.
+        if let addedPhoto { return [FoodEntryPhoto(id: .primaryData, data: addedPhoto)] }
+        return entryWithEditedIngredients.editablePhotos.filter { !removedPhotoIDs.contains($0.id) }
+    }
+
+    private func withEditedPhotos(_ entry: FoodEntry) -> FoodEntry {
+        var edited = entry.removingPhotos(withIDs: removedPhotoIDs)
+        if let addedPhoto {
+            edited.imageFilename = nil
+            edited.imageData = addedPhoto
+        }
+        return edited
     }
 
     init(entry: FoodEntry) {
@@ -223,20 +248,46 @@ struct EditFoodEntryView: View {
                                 onOpen: { openPreview(of: photos, at: $0) },
                                 onRemove: { index in
                                     guard photos.indices.contains(index) else { return }
-                                    removedPhotoIDs.insert(photos[index].id)
+                                    if addedPhoto != nil {
+                                        addedPhoto = nil
+                                        offersRecalculation = false
+                                    } else {
+                                        removedPhotoIDs.insert(photos[index].id)
+                                    }
                                 }
                             )
+                        }
+                        if offersRecalculation {
+                            Section {
+                                Button(action: reprocess) {
+                                    Label {
+                                        Text("Recalculate with photo", tableName: FoodIconPicker.table)
+                                    } icon: {
+                                        Image(systemName: "sparkles")
+                                    }
+                                }
+                                .labelStyle(FoodActionLabelStyle())
+                                .accessibilityIdentifier("food.editor.recalculate")
+                            } footer: {
+                                if let reprocessingError {
+                                    Text(reprocessingError).foregroundStyle(.red)
+                                } else {
+                                    Text("AI uses the photo, name and note to work out new numbers. Nothing changes in your diary until you tap Save.", tableName: FoodIconPicker.table)
+                                }
+                            }
+                            .listRowBackground(AppColors.appCard)
                         }
                     }
 
                     Section {
                         FoodSummaryCard(
                             name: $name,
-                            emoji: photos.isEmpty ? emoji : nil,
+                            emoji: photos.isEmpty ? shownEmoji : nil,
                             calories: scaledCalories,
                             protein: scaledProtein,
                             carbs: scaledCarbs,
-                            fat: scaledFat
+                            fat: scaledFat,
+                            onChangeIcon: { showIconPicker = true }
                         )
                     } footer: {
                         if let answeredBy { Text(HostedBackupText.foodNote(answeredBy)) }
@@ -368,7 +419,7 @@ struct EditFoodEntryView: View {
                             )
                         }
 
-                        RepeatFoodActionRow(entry: entry) { editedEntry.removingPhotos(withIDs: removedPhotoIDs) }
+                        RepeatFoodActionRow(entry: entry) { withEditedPhotos(editedEntry) }
 
                         // Share this meal as it's shown, unsaved serving and note edits included (issue #107)
                         Button {
@@ -459,9 +510,73 @@ struct EditFoodEntryView: View {
                         }
                     )
                 }
+                .sheet(isPresented: $showIconPicker, onDismiss: openPhotoSource) {
+                    FoodIconPicker(
+                        selected: emoji,
+                        onEmoji: { picked in
+                            emoji = picked
+                            didPickEmoji = true
+                        },
+                        onPhoto: { nextPhotoSource = $0 }
+                    )
+                }
+                .fullScreenCover(isPresented: $showCamera) {
+                    FudCameraView(image: $capturedImage, offersAR: false)
+                        .ignoresSafeArea()
+                }
+                .onChange(of: capturedImage) { _, image in
+                    guard let image else { return }
+                    capturedImage = nil
+                    add(image)
+                }
+                .photosPicker(isPresented: $showPhotoLibrary, selection: $pickedPhotoItem, matching: .images)
+                .onChange(of: pickedPhotoItem) { _, item in
+                    guard let item else { return }
+                    pickedPhotoItem = nil
+                    Task {
+                        if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
+                            add(image)
+                        } else {
+                            photoError = String(localized: "Couldn't load that photo.")
+                        }
+                    }
+                }
+                .alert(photoError ?? "", isPresented: Binding(get: { photoError != nil }, set: { if !$0 { photoError = nil } })) {
+                    Button("OK", role: .cancel) { }
+                }
+                // The automatic emoji can arrive while this page is open; saving must not undo it.
+                .onChange(of: foodStore.entriesRevision) {
+                    guard !didPickEmoji, emoji == entry.emoji,
+                          let saved = foodStore.entries.first(where: { $0.id == entry.id }) else { return }
+                    emoji = saved.emoji
+                }
                 .fullScreenImagePreview($imagePreview)
             }
         }
+    }
+
+    private var shownEmoji: String {
+        emoji.flatMap { $0.isEmpty ? nil : $0 } ?? FoodEmoji.placeholder
+    }
+
+    private func openPhotoSource() {
+        switch nextPhotoSource {
+        case .camera: showCamera = true
+        case .library: showPhotoLibrary = true
+        case nil: break
+        }
+        nextPhotoSource = nil
+    }
+
+    /// The same quality as the photos of food logged from the review page.
+    private func add(_ image: UIImage) {
+        guard let data = image.jpegData(compressionQuality: 0.5) else {
+            photoError = String(localized: "Couldn't load that photo.")
+            return
+        }
+        reprocessingError = nil
+        addedPhoto = data
+        offersRecalculation = true
     }
 
     private func openPreview(of photos: [FoodEntryPhoto], at index: Int) {
@@ -494,7 +609,7 @@ struct EditFoodEntryView: View {
             isReprocessing = true
             reprocessingError = nil
             do {
-                let editedEntry = entryWithEditedIngredients.removingPhotos(withIDs: removedPhotoIDs)
+                let editedEntry = withEditedPhotos(entryWithEditedIngredients)
                 let newAnalysis = try await foodStore.reprocessEntry(editedEntry, withNote: customNote)
 
                 name = newAnalysis.name
@@ -507,7 +622,8 @@ struct EditFoodEntryView: View {
                 baseNutrients = MealMicronutrientSnapshot(from: newAnalysis)
                 baseIngredients = newAnalysis.ingredients
                 aiAllergens = newAnalysis.aiAllergens
-                emoji = newAnalysis.emoji
+                if !didPickEmoji { emoji = newAnalysis.emoji }
+                offersRecalculation = false
                 answeredBy = newAnalysis.answeredBy
 
                 servingUnitOptions = newAnalysis.servingSizeIsKnown
@@ -543,7 +659,9 @@ struct EditFoodEntryView: View {
     }
 
     private func saveChanges() {
-        foodStore.updateEntry(editedEntry.removingPhotos(withIDs: removedPhotoIDs))
+        if foodStore.updateEntry(withEditedPhotos(editedEntry)), let addedPhoto {
+            MealPhotoGalleryExport.saveToGalleryIfEnabled(data: addedPhoto)
+        }
         dismiss()
     }
 

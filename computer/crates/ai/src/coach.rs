@@ -179,6 +179,8 @@ pub async fn system_prompt(diary: &dyn Diary, context: &str) -> String {
         &[
             ("today", &now.format("%Y-%m-%d").to_string()),
             ("time_zone", &zone),
+            // The computer's diary always starts its day at midnight.
+            ("food_day", ""),
             ("summary", &summary.join("\n\n")),
         ],
     );

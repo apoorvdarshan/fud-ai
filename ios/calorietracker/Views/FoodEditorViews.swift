@@ -95,6 +95,8 @@ struct FoodSummaryCard: View {
     let carbs: Double
     let fat: Double
     var editing: Editing?
+    /// Makes the emoji a button that changes it.
+    var onChangeIcon: (() -> Void)?
 
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -108,14 +110,25 @@ struct FoodSummaryCard: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
                 if let emoji {
-                    Text(emoji)
-                        .font(.system(size: 32))
-                        .frame(width: 56, height: 56)
-                        .background(
-                            Color.primary.opacity(0.06),
-                            in: RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous)
-                        )
-                        .accessibilityHidden(true)
+                    if let onChangeIcon {
+                        Button(action: onChangeIcon) {
+                            icon(emoji)
+                                .overlay(alignment: .bottomTrailing) {
+                                    Image(systemName: "pencil")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .foregroundStyle(.white)
+                                        .frame(width: 20, height: 20)
+                                        .background(AppColors.calorie, in: Circle())
+                                        .offset(x: 5, y: 5)
+                                }
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(Text("Change food icon", tableName: FoodIconPicker.table))
+                        .accessibilityValue(emoji)
+                        .accessibilityIdentifier("food.editor.icon")
+                    } else {
+                        icon(emoji).accessibilityHidden(true)
+                    }
                 }
                 TextField("Food name", text: $name, axis: .vertical)
                     .font(.system(.title3, design: .rounded, weight: .bold))
@@ -187,6 +200,16 @@ struct FoodSummaryCard: View {
         // A list first asks with too little height, which shrinks the numbers for good.
         .fixedSize(horizontal: false, vertical: true)
         .listRowInsets(EdgeInsets(top: AppLayout.cardPadding, leading: 20, bottom: AppLayout.cardPadding, trailing: 20))
+    }
+
+    private func icon(_ emoji: String) -> some View {
+        Text(emoji)
+            .font(.system(size: 32))
+            .frame(width: 56, height: 56)
+            .background(
+                Color.primary.opacity(0.06),
+                in: RoundedRectangle(cornerRadius: AppLayout.fieldCorner, style: .continuous)
+            )
     }
 
     private var unlockedFill: some View {

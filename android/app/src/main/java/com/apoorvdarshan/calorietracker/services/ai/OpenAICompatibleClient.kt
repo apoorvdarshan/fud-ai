@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import com.apoorvdarshan.calorietracker.models.OpenRouterReasoningEffort
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import kotlinx.coroutines.Dispatchers
@@ -105,7 +106,7 @@ object OpenAICompatibleClient {
         }
 
         var response = request(prompt, compactRetry = false)
-        if (response.needsCompactRetry) {
+        if (response.needsCompactRetry && AiBackupPlan.mayRepeat()) {
             response = request(compactRetryPrompt(prompt, maxTokens), compactRetry = true)
             if (response.needsCompactRetry) {
                 throw AiError.Failure(AiErrorKind.TRUNCATED)

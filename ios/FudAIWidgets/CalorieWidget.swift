@@ -23,7 +23,7 @@ struct CalorieProvider: TimelineProvider {
         let now = Date()
         let snap = WidgetSnapshot.read() ?? .empty
         let entry = CalorieEntry(date: now, snapshot: snap)
-        let nextRefresh = Calendar.current.date(byAdding: .minute, value: 30, to: now) ?? now.addingTimeInterval(1800)
+        let nextRefresh = DiaryDay.widgetRefresh(after: now, startMinutes: snap.dayStartMinutes ?? 0)
         completion(Timeline(entries: [entry], policy: .after(nextRefresh)))
     }
 }

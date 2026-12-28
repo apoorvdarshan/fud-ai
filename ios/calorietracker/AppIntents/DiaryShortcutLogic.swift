@@ -240,7 +240,7 @@ enum DiaryShortcutLogic {
     /// Old diaries can hold one id twice (an Apple Health restore). A picker needs each
     /// id once, so the first row in its order stands for the id.
     private static func pickerOrder(_ entries: [FoodEntry], now: Date, calendar: Calendar) -> [FoodEntry] {
-        let today = calendar.dateInterval(of: .day, for: now)
+        let today = calendar.dateInterval(of: .day, for: DiaryDay.today(now: now, calendar: calendar))
         func isToday(_ entry: FoodEntry) -> Bool {
             guard let today else { return false }
             return entry.timestamp >= today.start && entry.timestamp < today.end

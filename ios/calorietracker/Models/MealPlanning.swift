@@ -2,14 +2,14 @@ import Foundation
 
 /// How far ahead food can be planned, and where eaten food ends and planned food begins (#840).
 /// Home's date picker, day swipe and week strip, and every screen that sets a food's date, take
-/// their limit from here.
+/// their limit from here. "Today" is the diary's: see `DiaryDay`.
 nonisolated enum MealPlanning {
     /// Food can be added to any day up to this many days after today.
     static let daysAhead = 14
 
     /// The last day that can be opened, as its start.
     static func lastDay(now: Date = .now, calendar: Calendar = .current) -> Date {
-        let today = calendar.startOfDay(for: now)
+        let today = DiaryDay.today(now: now, calendar: calendar)
         return calendar.date(byAdding: .day, value: daysAhead, to: today) ?? today
     }
 
@@ -19,13 +19,21 @@ nonisolated enum MealPlanning {
     }
 
     /// The first moment of tomorrow. Food from here on is planned; food before it was eaten.
+    /// While a day that starts after midnight is still on the day before, that is the next moment:
+    /// what is dated earlier this night is not planned.
     static func plannedStart(now: Date = .now, calendar: Calendar = .current) -> Date {
-        calendar.dateInterval(of: .day, for: now)?.end ?? now
+        guard let tomorrow = calendar.dateInterval(of: .day, for: DiaryDay.today(now: now, calendar: calendar))?.end else { return now }
+        return max(tomorrow, Date(timeIntervalSinceReferenceDate: now.timeIntervalSinceReferenceDate.nextUp))
     }
 
-    /// Whether `date` lies on a day after today.
+    /// Whether food dated `date` is only planned: it lies on a day after today.
     static func isPlanned(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> Bool {
         date >= plannedStart(now: now, calendar: calendar)
+    }
+
+    /// Whether `date`'s day comes after today, whatever its time.
+    static func isPlannedDay(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> Bool {
+        calendar.startOfDay(for: date) > DiaryDay.today(now: now, calendar: calendar)
     }
 
     /// What a date picker offers. A food that already lies further ahead (an import) keeps its
@@ -52,7 +60,8 @@ nonisolated enum MealPlanning {
         now: Date = .now,
         calendar: Calendar = .current
     ) -> Date {
-        let keepsTime = isPlanned(targetDay, now: now, calendar: calendar)
+        let keepsTime = isPlannedDay(targetDay, now: now, calendar: calendar)
+        let now = DiaryDay.isToday(targetDay, now: now, calendar: calendar) ? DiaryDay.moment(now: now, calendar: calendar) : now
         let clock = calendar.dateComponents([.hour, .minute, .second, .nanosecond], from: keepsTime ? source : now)
         var components = calendar.dateComponents([.era, .year, .month, .day], from: targetDay)
         components.hour = clock.hour
@@ -79,7 +88,7 @@ extension FoodEntry {
     func copied(to day: Date, now: Date = .now, calendar: Calendar = .current) -> FoodEntry {
         duplicatedForLogging(
             at: MealPlanning.copyDate(of: timestamp, to: day, now: now, calendar: calendar),
-            mealType: MealPlanning.isPlanned(day, now: now, calendar: calendar)
+            mealType: MealPlanning.isPlannedDay(day, now: now, calendar: calendar)
                 ? mealType : MealScheduleSettings.mealType(for: now)
         )
     }

@@ -460,12 +460,18 @@ class NotificationManager {
         let bodyFatLogHour = UserDefaults.standard.object(forKey: "bodyFatLogReminderHour") as? Int ?? 8
         let bodyFatLogMinute = UserDefaults.standard.object(forKey: "bodyFatLogReminderMinute") as? Int ?? 0
 
-        let hasLoggedToday = !foodStore.todayEntries.isEmpty
-        let currentStreak = Self.currentStreak(
-            loggedAt: foodStore.loggedEntries.map(\.timestamp), now: .now, calendar: .current
-        )
-
         let calendar = Calendar.current
+        // The diary's day when a reminder comes, which before the day starts is not the one it is on now.
+        func diaryDay(atHour hour: Int, minute: Int) -> Date {
+            DiaryDay.today(now: calendar.date(bySettingHour: hour, minute: minute, second: 0, of: .now) ?? .now)
+        }
+        let streakDay = diaryDay(atHour: streakHour, minute: streakMinute)
+        let hasLoggedToday = !foodStore.entries(for: streakDay).isEmpty
+        let currentStreak = Self.currentStreak(
+            loggedAt: foodStore.loggedEntries.map(\.timestamp), now: streakDay, calendar: calendar
+        )
+        let summaryDay = diaryDay(atHour: summaryHour, minute: summaryMinute)
+
         let hasLoggedWeightToday = weightStore.entries.contains { calendar.isDateInToday($0.date) }
         let hasLoggedBodyFatToday = bodyFatStore.entries.contains { calendar.isDateInToday($0.date) }
 
@@ -479,9 +485,9 @@ class NotificationManager {
         scheduleDailySummary(
             enabled: summaryEnabled,
             hour: summaryHour, minute: summaryMinute,
-            todayCalories: foodStore.todayCalories,
+            todayCalories: foodStore.calories(for: summaryDay),
             calorieGoal: profile.effectiveCalories,
-            todayProtein: foodStore.todayProtein,
+            todayProtein: foodStore.protein(for: summaryDay),
             proteinGoal: profile.effectiveProtein
         )
 

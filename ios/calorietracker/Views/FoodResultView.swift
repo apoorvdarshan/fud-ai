@@ -60,7 +60,7 @@ struct FoodResultView: View {
     @State private var submissionGate = FoodSubmissionGate()
     @State private var mealTypeOverride: MealType?
     private var mealType: MealType {
-        MealScheduleSettings.current.mealType(for: loggedAt, overridingWith: mealTypeOverride)
+        MealScheduleSettings.current.mealType(for: DiaryDay.clock(for: loggedAt), overridingWith: mealTypeOverride)
     }
     // Editable log date/time; seeded from the diary day being viewed (now when
     // it is today) so an untouched save behaves exactly like before.
@@ -437,7 +437,7 @@ struct FoodResultView: View {
 
                     Section("Meal") {
                         FoodMealTypeRow(mealType: Binding(get: { mealType }, set: { mealTypeOverride = $0 }))
-                        DatePicker("Date", selection: $loggedAt, in: MealPlanning.selectableDates(), displayedComponents: .date)
+                        DatePicker("Date", selection: Binding(get: { loggedAt }, set: { loggedAt = DiaryDay.picked($0, from: loggedAt) }), in: MealPlanning.selectableDates(), displayedComponents: .date)
                             .tint(AppColors.calorie)
                         DatePicker("Time", selection: $loggedAt, displayedComponents: .hourAndMinute)
                             .tint(AppColors.calorie)

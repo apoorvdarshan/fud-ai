@@ -23,7 +23,9 @@ struct CoachAppDataSource {
 
     /// The answer to one of `CoachAppData.toolNames`, or nil for another tool.
     func answer(name: String, arguments: [String: Any]) async -> [String: Any]? {
-        let today = RepeatingDay(now(), calendar: calendar)
+        // Food and water are on the diary's day, which can start later than the calendar's.
+        let isDiary = ["get_nutrition_totals", "get_water_history"].contains(name)
+        let today = RepeatingDay(isDiary ? DiaryDay.today(now: now(), calendar: calendar) : now(), calendar: calendar)
         let from = arguments["from"] as? String, to = arguments["to"] as? String
         let days = CoachAppData.Days(from: from, to: to, today: today)
         switch name {
@@ -177,8 +179,9 @@ struct CoachAppDataSource {
         let points = diary.thisWeek.score.points ?? WeeklyChallengePoints()
         // Before the first food of the day the run up to yesterday still stands.
         let loggedAt = food.loggedEntries.map(\.timestamp)
-        let streakToday = NotificationManager.currentStreak(loggedAt: loggedAt, now: now, calendar: calendar)
-        let yesterday = calendar.date(byAdding: .day, value: -1, to: now) ?? now
+        let diaryToday = DiaryDay.today(now: now, calendar: calendar)
+        let streakToday = NotificationManager.currentStreak(loggedAt: loggedAt, now: diaryToday, calendar: calendar)
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: diaryToday) ?? diaryToday
         let streak = streakToday > 0
             ? streakToday
             : NotificationManager.currentStreak(loggedAt: loggedAt, now: yesterday, calendar: calendar)
@@ -286,6 +289,7 @@ struct CoachAppDataSource {
                 "dinner": CoachAppData.clock(meals.dinnerStartMinutes),
                 "snack": CoachAppData.clock(meals.snackStartMinutes),
             ],
+            "day_starts_at": CoachAppData.clock(DiaryDay.startMinutes(in: defaults)),
             "weight_unit": defaults.string(forKey: "weightUnit") ?? "lbs",
             "height_unit": defaults.string(forKey: "heightUnit") ?? "ftin",
             "energy_unit": defaults.string(forKey: EnergyUnit.storageKey) ?? EnergyUnit.defaultUnit.rawValue,

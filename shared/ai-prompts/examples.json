@@ -55,6 +55,9 @@
     "equipment": "[\"Barbell\",\"Machine\"]",
     "primary_muscles": "[\"Chest\"]",
     "secondary_muscles": "[\"Triceps\"]",
+    "day_start": "06:30",
+    "food_date": "2026-12-21",
+    "food_day": "",
     "time_zone": "Asia/Kolkata",
     "summary": "## User profile\n- Age: 31",
     "user_context": "I'm vegetarian.",
@@ -752,6 +755,7 @@
       "template": "coach.system",
       "values": {
         "today": "2026-12-22",
+        "food_day": "",
         "time_zone": "Asia/Kolkata",
         "summary": "## User profile\n- Age: 31"
       },
@@ -787,6 +791,7 @@
       "template": "coach.system_workouts",
       "values": {
         "today": "2026-12-22",
+        "food_day": "",
         "time_zone": "Asia/Kolkata",
         "summary": "## User profile\n- Age: 31"
       },
@@ -827,6 +832,7 @@
       "template": "coach.system_workout_changes",
       "values": {
         "today": "2026-12-22",
+        "food_day": "",
         "time_zone": "Asia/Kolkata",
         "summary": "## User profile\n- Age: 31"
       },
@@ -875,12 +881,24 @@
       "template": "coach.date",
       "values": {
         "today": "2026-12-22",
+        "food_day": "",
         "time_zone": "Asia/Kolkata"
       },
       "expected": [
         "## Current date",
         "- Today: 2026-12-22 (Asia/Kolkata)",
         "- Treat \"today\" as 2026-12-22 when choosing tool date ranges."
+      ]
+    },
+    {
+      "template": "coach.food_day",
+      "values": {
+        "today": "2026-12-22",
+        "day_start": "06:30",
+        "food_date": "2026-12-21"
+      },
+      "expected": [
+        "- The user's food and water diary starts its day at 06:30, so it is still on 2026-12-21. For food and water, today is 2026-12-21. For everything else it is 2026-12-22."
       ]
     },
     {

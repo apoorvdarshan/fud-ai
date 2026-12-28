@@ -81,7 +81,7 @@ struct GetFoodDiaryIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<[FoodEntryEntity]> & ProvidesDialog {
-        let day = try DiaryShortcutService.diaryDay(on: date ?? .now)
+        let day = try DiaryShortcutService.diaryDay(on: date ?? DiaryDay.today())
         return .result(value: day.entities, dialog: IntentDialog(day.summary))
     }
 }

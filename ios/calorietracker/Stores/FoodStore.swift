@@ -50,7 +50,7 @@ class FoodStore {
     /// `refreshDay`, so an app left open overnight counts what was planned for the new day.
     private(set) var currentDay: Date
     @ObservationIgnored private let now: () -> Date
-    @ObservationIgnored private var splitCache: (revision: Int, plannedStart: Date, logged: [FoodEntry], planned: [FoodEntry])?
+    @ObservationIgnored private var splitCache: (revision: Int, plannedStart: Date, firstPlanned: Date?, logged: [FoodEntry], planned: [FoodEntry])?
     @ObservationIgnored private var dayLookupCalendar: Calendar?
     @ObservationIgnored private var daysByStart: [Date: [FoodEntry]] = [:]
     var onEntriesChanged: (() -> Void)?
@@ -96,7 +96,7 @@ class FoodStore {
         self.observesExternalChanges = observesExternalChanges
         self.defaults = defaults
         self.now = now
-        self.currentDay = Calendar.current.startOfDay(for: now())
+        self.currentDay = DiaryDay.today(now: now())
         self.entriesBlob = PersistedBlobGuard(defaults: defaults, key: Self.storageKey, backupDirectory: corruptBackupDirectory)
         self.favoritesBlob = PersistedBlobGuard(defaults: defaults, key: Self.favoritesKey, backupDirectory: corruptBackupDirectory)
         loadEntries(isInitialLoad: true)
@@ -136,7 +136,7 @@ class FoodStore {
     /// Moves to the day it is now, so planned food whose day has come starts to count. Called
     /// when the app comes to the front and when the day, the clock or the time zone changes.
     func refreshDay() {
-        let day = Calendar.current.startOfDay(for: now())
+        let day = DiaryDay.today(now: now())
         guard day != currentDay else { return }
         currentDay = day
         onEntriesChanged?()
@@ -149,17 +149,19 @@ class FoodStore {
         let entries = self.entries
         _ = currentDay
         let plannedStart = MealPlanning.plannedStart(now: now())
-        if let splitCache, splitCache.revision == entriesRevision, splitCache.plannedStart == plannedStart {
+        // The split holds until food planned for later is due.
+        if let splitCache, splitCache.revision == entriesRevision, plannedStart >= splitCache.plannedStart,
+           splitCache.firstPlanned.map({ $0 >= plannedStart }) ?? true {
             return (splitCache.logged, splitCache.planned)
         }
         let planned = entries.filter { $0.timestamp >= plannedStart }
         let logged = planned.isEmpty ? entries : entries.filter { $0.timestamp < plannedStart }
-        splitCache = (entriesRevision, plannedStart, logged, planned)
+        splitCache = (entriesRevision, plannedStart, planned.map(\.timestamp).min(), logged, planned)
         return (logged, planned)
     }
 
     var todayEntries: [FoodEntry] {
-        entries(for: .now)
+        entries(for: DiaryDay.today(now: now()))
     }
 
     var todayEntriesByMeal: [FoodLogMealGroup] {

@@ -121,18 +121,20 @@ final class ComputerLinkActions {
         guard arguments["meal"] == nil || VoiceAssistantParsing.mealType(arguments["meal"]) != nil else {
             return failure(.invalidArguments, "meal must be breakfast, lunch, dinner or snack.")
         }
-        guard let day = try? VoiceAssistantParsing.day(arguments["date"], now: now(), calendar: calendar) ?? now(),
+        guard let day = try? VoiceAssistantParsing.diaryDay(arguments["date"], now: now(), calendar: calendar)
+                ?? DiaryDay.today(now: now(), calendar: calendar),
               let time = try? Optional(VoiceAssistantParsing.time(arguments["time"])) else {
             return failure(.invalidArguments, "date must be yyyy-MM-dd and time HH:mm (24-hour).")
         }
-        let timestamp = VoiceAssistantParsing.logDate(day: day, time: time, defaultDay: day, now: now(), calendar: calendar)
+        let timestamp = VoiceAssistantParsing.diaryLogDate(day: day, time: time, defaultDay: day, now: now(), calendar: calendar)
         guard MealPlanning.canOpen(timestamp, now: now(), calendar: calendar) else {
             return failure(.invalidArguments, "Food can be planned up to \(MealPlanning.daysAhead) days after today.")
         }
         guard MealPlanning.isPlanned(timestamp, now: now(), calendar: calendar) || stores.fasting.activeSession == nil else {
             return failure(.unsupported, "A fast is running. End the fast before logging food.")
         }
-        let meal = VoiceAssistantParsing.mealType(arguments["meal"]) ?? MealScheduleSettings.mealType(for: timestamp)
+        let meal = VoiceAssistantParsing.mealType(arguments["meal"])
+            ?? MealScheduleSettings.mealType(for: DiaryDay.clock(for: timestamp, now: now(), calendar: calendar))
 
         // Every food is checked before the first one is saved.
         var entries: [FoodEntry] = []
@@ -566,7 +568,7 @@ private final class ComputerLinkHost: VoiceAssistantToolHost {
     var sessionProvider: LiveProvider? { nil }
     var currentScreen: VoiceAssistantScreen { navigator.currentScreen }
     var currentSettingsSection: ProfileSettingsCategory? { navigator.settingsSection }
-    var homeDiaryDate: Date { now() }
+    var homeDiaryDate: Date { DiaryDay.today(now: now()) }
     var workoutDiaryDate: Date { now() }
 
     func open(_ screen: VoiceAssistantScreen, settingsSection: ProfileSettingsCategory?) {

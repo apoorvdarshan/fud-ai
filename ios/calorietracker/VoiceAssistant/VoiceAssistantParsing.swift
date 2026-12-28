@@ -86,6 +86,23 @@ nonisolated enum VoiceAssistantParsing {
         return calendar.date(bySettingHour: clock.hour ?? 12, minute: clock.minute ?? 0, second: clock.second ?? 0, of: day) ?? day
     }
 
+    /// `day` for food and water, whose today and yesterday are the diary's.
+    static func diaryDay(_ value: Any?, now: Date = .now, calendar: Calendar = .current) throws -> Date? {
+        try day(value, now: DiaryDay.today(now: now, calendar: calendar), calendar: calendar)
+    }
+
+    /// `logDate` for food and water. On the diary's today a time that passed this night, before
+    /// the day starts, is a time on that day too: it goes with the rest at the end of it.
+    static func diaryLogDate(
+        day: Date?, time: (hour: Int, minute: Int)?, defaultDay: Date, now: Date = .now, calendar: Calendar = .current
+    ) -> Date {
+        let logged = logDate(day: day, time: time, defaultDay: defaultDay, now: now, calendar: calendar)
+        guard DiaryDay.isToday(day ?? defaultDay, now: now, calendar: calendar) else { return logged }
+        let tonight = time == nil ? now : logDate(day: now, time: time, defaultDay: now, now: now, calendar: calendar)
+        guard !DiaryDay.isToday(tonight, now: now, calendar: calendar), tonight <= now else { return logged }
+        return DiaryDay.moment(now: tonight, calendar: calendar)
+    }
+
     static func isoDay(_ date: Date, calendar: Calendar = .current) -> String {
         let components = calendar.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", components.year ?? 0, components.month ?? 0, components.day ?? 0)

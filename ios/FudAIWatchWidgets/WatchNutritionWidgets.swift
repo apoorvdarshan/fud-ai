@@ -34,7 +34,7 @@ struct WatchNutritionProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<WatchNutritionEntry>) -> Void) {
         let now = Date()
         let entry = WatchNutritionEntry(date: now, snapshot: WidgetSnapshot.read() ?? .empty)
-        let nextRefresh = Calendar.current.date(byAdding: .minute, value: 30, to: now) ?? now.addingTimeInterval(1800)
+        let nextRefresh = DiaryDay.widgetRefresh(after: now, startMinutes: entry.snapshot.dayStartMinutes ?? 0)
         completion(Timeline(entries: [entry], policy: .after(nextRefresh)))
     }
 }

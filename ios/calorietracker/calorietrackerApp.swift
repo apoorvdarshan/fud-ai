@@ -519,7 +519,10 @@ struct calorietrackerApp: App {
                 // today's planned food counts now.
                 foodStore.refreshDay()
                 // The widgets and the Watch turn to the new day by themselves, with the start time in the snapshot.
-                if notification.name == .diaryDayChanged { refreshWidgetSnapshot() }
+                if notification.name == .diaryDayChanged {
+                    refreshWidgetSnapshot()
+                    rescheduleDiaryReminders()
+                }
                 guard hasCompletedOnboarding, !SimulatorTestEnvironment.isRunningTests else { return }
                 Task { [foodHealthSync] in await foodHealthSync.writeDueFood() }
             }
@@ -568,11 +571,7 @@ struct calorietrackerApp: App {
                     }
                     if notificationsEnabled {
                         notificationManager.rescheduleRepeatingReminders()
-                        if let profile = UserProfile.load() {
-                            notificationManager.rescheduleDataDependentNotifications(
-                                foodStore: foodStore, weightStore: weightStore, bodyFatStore: bodyFatStore, profile: profile
-                            )
-                        }
+                        rescheduleDiaryReminders()
                     }
                 }
                 if hasCompletedOnboarding {
@@ -962,6 +961,14 @@ struct calorietrackerApp: App {
             return
         }
         WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+    }
+
+    /// The reminders that depend on what is logged, such as the streak and the daily summary.
+    private func rescheduleDiaryReminders() {
+        guard notificationsEnabled, !SimulatorTestEnvironment.isRunningTests, let profile = UserProfile.load() else { return }
+        notificationManager.rescheduleDataDependentNotifications(
+            foodStore: foodStore, weightStore: weightStore, bodyFatStore: bodyFatStore, profile: profile
+        )
     }
 
     /// Tells the app when the diary's day changes while it is open. iOS only announces midnight,

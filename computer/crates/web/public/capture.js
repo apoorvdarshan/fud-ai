@@ -130,6 +130,33 @@ export function BarcodeView({ onCode, busy, problem }) {
     <p class="muted small">${t("Products come from Open Food Facts. Only the number is sent.")}</p></div>`;
 }
 
+/** 16-bit sound with one channel at about 16,000 Hz, which is enough for speech. */
+export function wavOf(parts, rate) {
+  const all = new Float32Array(parts.reduce((n, part) => n + part.length, 0));
+  parts.reduce((at, part) => { all.set(part, at); return at + part.length; }, 0);
+  const step = Math.max(1, Math.round(rate / 16000)), count = Math.floor(all.length / step), view = new DataView(new ArrayBuffer(44 + count * 2));
+  const word = (at, text) => [...text].forEach((letter, i) => view.setUint8(at + i, letter.charCodeAt(0)));
+  const hertz = Math.round(rate / step);
+  word(0, "RIFF"); view.setUint32(4, 36 + count * 2, true); word(8, "WAVEfmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, hertz, true); view.setUint32(28, hertz * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); word(36, "data"); view.setUint32(40, count * 2, true);
+  for (let i = 0; i < count; i++) {
+    let sum = 0;
+    for (let k = 0; k < step; k++) sum += all[i * step + k];
+    view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sum / step)) * 32767, true);
+  }
+  return new Blob([view], { type: "audio/wav" });
+}
+/** Works like a MediaRecorder, which WebKitGTK doesn't have on every Linux. */
+function wavRecorder(stream) {
+  const sound = new AudioContext(), from = sound.createMediaStreamSource(stream), listen = sound.createScriptProcessor(4096, 1, 1), parts = [];
+  const record = {
+    state: "inactive", mimeType: "audio/wav",
+    start() { listen.onaudioprocess = event => parts.push(event.inputBuffer.getChannelData(0).slice()); from.connect(listen); listen.connect(sound.destination); record.state = "recording"; },
+    stop() { listen.onaudioprocess = null; from.disconnect(); listen.disconnect(); sound.close(); record.state = "inactive"; record.ondataavailable({ data: wavOf(parts, sound.sampleRate) }); record.onstop(); },
+  };
+  return record;
+}
+
 export function VoiceView({ onText }) {
   const [state, set] = useState("starting"), [problem, setProblem] = useState(null), [seconds, setSeconds] = useState(0);
   const recorder = useRef(), meter = useRef(), keep = useRef(true), here = useRef(true);
@@ -138,8 +165,8 @@ export function VoiceView({ onText }) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!here.current) { stream.getTracks().forEach(track => track.stop()); return; }
-      const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(one => MediaRecorder.isTypeSupported(one));
-      const record = new MediaRecorder(stream, type ? { mimeType: type } : {}), parts = [];
+      const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(one => window.MediaRecorder?.isTypeSupported(one));
+      const record = type ? new MediaRecorder(stream, { mimeType: type }) : wavRecorder(stream), parts = [];
       recorder.current = record;
       record.ondataavailable = event => parts.push(event.data);
       const sound = new AudioContext(), listen = sound.createAnalyser(); listen.fftSize = 256; sound.createMediaStreamSource(stream).connect(listen);

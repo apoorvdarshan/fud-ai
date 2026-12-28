@@ -149,8 +149,8 @@ fn follow_system_look(proxy: EventLoopProxy<Said>) {
     let take = move |value: &Variant| {
         // Older desktops pack the answer twice.
         let mut value = value.clone();
-        while let Some(inner) = value.as_variant() {
-            value = inner;
+        while value.type_() == glib::VariantTy::VARIANT {
+            value = value.child_value(0);
         }
         // 1 is dark, 2 is light, and 0 is no wish.
         if let (Some(wish @ 1..=2), Some(settings)) = (value.get::<u32>(), gtk::Settings::default())

@@ -179,6 +179,7 @@ private struct FoodNutrientValueRow: View {
                 displayValue: display ?? NutritionDetailRow.unknown,
                 editValue: edit ?? "",
                 isUnlocked: isUnlocked,
+                sum: .nutrient,
                 placeholder: NutritionDetailRow.unknown,
                 onEdit: onEdit
             )

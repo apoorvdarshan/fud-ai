@@ -7,6 +7,17 @@ enum ManualEntryInput {
         }
         return value
     }
+
+    /// What was typed with a sum worked out; empty when it has no result, which `canSave` keeps out.
+    static func number(_ text: String) -> String { FoodNumberSum.macro.resolved(text) ?? "" }
+
+    static func calories(_ text: String) -> String { FoodNumberSum.calories.resolved(text) ?? "" }
+
+    static func canSave(name: String, calories: String, others: [String]) -> Bool {
+        !name.trimmingCharacters(in: .whitespaces).isEmpty
+            && Int(Self.calories(calories)) != nil
+            && others.allSatisfy { FoodNumberSum.macro.resolved($0) != nil }
+    }
 }
 
 struct ManualEntryView: View {
@@ -32,8 +43,7 @@ struct ManualEntryView: View {
     private enum Field: String { case name, calories, protein, carbs, fat, fiber }
 
     private var canSave: Bool {
-        !name.trimmingCharacters(in: .whitespaces).isEmpty &&
-        Int(calories) != nil
+        ManualEntryInput.canSave(name: name, calories: calories, others: [protein, carbs, fat, fiber])
     }
 
     var body: some View {
@@ -78,14 +88,14 @@ struct ManualEntryView: View {
                         guard submissionGate.begin() else { return }
                         let entry = FoodEntry(
                             name: name.trimmingCharacters(in: .whitespaces),
-                            calories: energyUnit.kcal(fromInput: calories) ?? 0,
-                            protein: ServingUnitEditor.parseDecimal(protein) ?? 0,
-                            carbs: ServingUnitEditor.parseDecimal(carbs) ?? 0,
-                            fat: ServingUnitEditor.parseDecimal(fat) ?? 0,
+                            calories: energyUnit.kcal(fromInput: ManualEntryInput.calories(calories)) ?? 0,
+                            protein: ServingUnitEditor.parseDecimal(ManualEntryInput.number(protein)) ?? 0,
+                            carbs: ServingUnitEditor.parseDecimal(ManualEntryInput.number(carbs)) ?? 0,
+                            fat: ServingUnitEditor.parseDecimal(ManualEntryInput.number(fat)) ?? 0,
                             timestamp: logDate,
                             source: .manual,
                             mealType: mealType,
-                            fiber: ManualEntryInput.optionalNutritionValue(fiber)
+                            fiber: ManualEntryInput.optionalNutritionValue(ManualEntryInput.number(fiber))
                         )
                         onSave(entry)
                     } label: {
@@ -143,12 +153,15 @@ struct ManualEntryView: View {
             Text(LocalizedDisplayText.text(label))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            TextField("0", text: text)
-                .accessibilityIdentifier("manual.\(focus.rawValue)")
-                .keyboardType(focus == .calories ? .numberPad : .decimalPad)
-                .textFieldStyle(.plain)
-                .focused($focused, equals: focus)
-                .appField()
+            FoodSumField(
+                label: label,
+                text: text,
+                sum: focus == .calories ? .calories : .macro,
+                look: .init(weight: .regular, alignment: .leading),
+                keyboardType: focus == .calories ? .numberPad : .decimalPad
+            )
+            .accessibilityIdentifier("manual.\(focus.rawValue)")
+            .appField()
         }
     }
 }

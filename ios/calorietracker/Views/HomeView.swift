@@ -284,7 +284,7 @@ struct HomeView: View {
                 id: nutrient.id, label: nutrient.displayName,
                 current: nutrient.value(from: foodStore, on: selectedDate),
                 goal: nutrient.goal(for: userProfile, optionalGoals: optionalNutrientGoals),
-                unit: nutrient.unit, color: AppColors.calorie, isPrecise: nutrient.isPrecise
+                unit: nutrient.unit, color: AppColors.nutrient(nutrient), isPrecise: nutrient.isPrecise
             )
         }
         if waterTrackingEnabled, !isPlannedDay {

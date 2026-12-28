@@ -33,6 +33,12 @@ extension WidgetSnapshot {
     var themeGradient: LinearGradient {
         LinearGradient(colors: themeColors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
+
+    /// The nutrient's own colors, or the theme's.
+    func colors(of nutrient: WidgetNutrientValue) -> [Color] {
+        guard let start = nutrient.colorStartHex else { return themeColors }
+        return [Color(hex: start), Color(hex: nutrient.colorEndHex ?? start)]
+    }
 }
 
 /// Dashed top-semicircle speedometer gauge, same design as the app's Home.
@@ -79,26 +85,34 @@ struct NutrientLoadingBar: View {
     let colors: [Color]
     var barHeight: CGFloat = 7
     var valueSize: CGFloat = 13
+    var labelSize: CGFloat = 11
+    var segments = 10
+    /// The Nutrients widget shows just the amount of a nutrient without a goal.
+    var hidesMissingGoal = false
+
+    private var showsGoal: Bool { nutrient.goal > 0 || !hidesMissingGoal }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(nutrient.label)
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .font(.system(size: labelSize, weight: .semibold, design: .rounded))
                     .foregroundStyle(.primary)
                 Spacer(minLength: 2)
                 Text(nutrient.displayValue)
                     .font(.system(size: valueSize, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(LinearGradient(colors: colors, startPoint: .leading, endPoint: .trailing))
-                Text("/\(nutrient.displayGoal)\(nutrient.unit)")
+                Text(showsGoal ? "/\(nutrient.displayGoal)\(nutrient.unit)" : nutrient.unit)
                     .font(.system(size: 9, weight: .medium, design: .rounded))
                     .foregroundStyle(.secondary)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.6)
 
-            SlantedProgressBar(progress: nutrient.progress, colors: colors, height: barHeight, gap: 2, glows: false)
-                .widgetAccentable()
+            if showsGoal {
+                SlantedProgressBar(progress: nutrient.progress, colors: colors, height: barHeight, count: segments, gap: 2, glows: false)
+                    .widgetAccentable()
+            }
         }
         .frame(maxWidth: .infinity)
     }
@@ -219,7 +233,7 @@ private struct MediumCalorieView: View {
 
             VStack(alignment: .leading, spacing: 7) {
                 ForEach(snapshot.displayedHomeNutrients) { nutrient in
-                    NutrientLoadingBar(nutrient: nutrient, colors: snapshot.themeColors, barHeight: 6, valueSize: 12)
+                    NutrientLoadingBar(nutrient: nutrient, colors: snapshot.colors(of: nutrient), barHeight: 6, valueSize: 12)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -313,7 +327,7 @@ private struct LargeCalorieView: View {
                 ForEach(Array(stride(from: 0, to: nutrients.count, by: 2)), id: \.self) { start in
                     GridRow {
                         ForEach(nutrients[start..<min(start + 2, nutrients.count)]) { nutrient in
-                            NutrientLoadingBar(nutrient: nutrient, colors: snapshot.themeColors, barHeight: 8, valueSize: 15)
+                            NutrientLoadingBar(nutrient: nutrient, colors: snapshot.colors(of: nutrient), barHeight: 8, valueSize: 15)
                         }
                         if start + 1 >= nutrients.count { Color.clear.gridCellUnsizedAxes(.vertical) }
                     }

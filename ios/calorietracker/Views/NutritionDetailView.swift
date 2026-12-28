@@ -14,7 +14,9 @@ struct NutritionDetailView: View {
     @AppStorage(WaterSettings.unitKey) private var waterUnitRaw = WaterUnit.defaultUnit.rawValue
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @AppStorage(AminoAcidSettings.enabledKey) private var aminoAcidsEnabled = false
+    @AppStorage(HomeTopNutrient.widgetStorageKey) private var widgetNutrientsRaw = ""
     @State private var showHomeNutrientPicker = false
+    @State private var showWidgetNutrientPicker = false
 
     private var userProfile: UserProfile { profileStore.profile }
     private var optionalNutrientGoals: OptionalNutrientGoals { OptionalNutrientGoals.decoded(from: optionalNutrientGoalsData) }
@@ -25,6 +27,9 @@ struct NutritionDetailView: View {
         return (waterTrackingEnabled ? nutrientNames + ["Water"] : nutrientNames)
             .joined(separator: ", ")
     }
+    private var widgetNutrientNames: String {
+        HomeTopNutrient.widgetSelection(from: widgetNutrientsRaw).map(\.displayName).joined(separator: ", ")
+    }
 
     var body: some View {
         let _ = profileStore.profile
@@ -32,22 +37,17 @@ struct NutritionDetailView: View {
         return NavigationStack {
             List {
                 Section {
-                    Button {
-                        showHomeNutrientPicker = true
-                    } label: {
-                        AppRow(
-                            systemImage: "square.grid.2x2.fill",
-                            title: String(localized: "Home Nutrient Cards"), subtitle: homeTopNutrientNames
-                        ) {
-                            Image(systemName: "chevron.right")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.tertiary)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
+                    pickerRow(
+                        icon: "square.grid.2x2.fill", title: String(localized: "Home Nutrient Cards"),
+                        names: homeTopNutrientNames, isShown: $showHomeNutrientPicker
+                    )
                     .accessibilityIdentifier("nutrition.homeCards")
-                    .accessibilityValue(homeTopNutrientNames)
+                    pickerRow(
+                        icon: "list.bullet.rectangle.fill",
+                        title: String(localized: "Nutrients Widget", table: NutrientColors.table),
+                        names: widgetNutrientNames, isShown: $showWidgetNutrientPicker
+                    )
+                    .accessibilityIdentifier("nutrition.widget")
                 }
                 .listRowBackground(AppColors.appCard)
 
@@ -73,9 +73,9 @@ struct NutritionDetailView: View {
 
                 Section {
                     NutritionDetailRow(label: "Calories", value: energyUnit.number(kcal: foodStore.calories(for: date)), unit: energyUnit.symbol, goal: energyUnit.number(kcal: userProfile.effectiveCalories), progress: Self.fraction(Double(foodStore.calories(for: date)), of: Double(userProfile.effectiveCalories)))
-                    NutritionDetailRow(label: "Protein", value: MacroValueFormatter.grouped(foodStore.protein(for: date)), unit: "g", goal: "\(userProfile.effectiveProtein)", progress: Self.fraction(foodStore.protein(for: date), of: Double(userProfile.effectiveProtein)))
-                    NutritionDetailRow(label: "Carbs", value: MacroValueFormatter.grouped(foodStore.carbs(for: date)), unit: "g", goal: "\(userProfile.effectiveCarbs)", progress: Self.fraction(foodStore.carbs(for: date), of: Double(userProfile.effectiveCarbs)))
-                    NutritionDetailRow(label: "Fat", value: MacroValueFormatter.grouped(foodStore.fat(for: date)), unit: "g", goal: "\(userProfile.effectiveFat)", progress: Self.fraction(foodStore.fat(for: date), of: Double(userProfile.effectiveFat)))
+                    NutritionDetailRow(color: AppColors.nutrient(.protein), label: "Protein", value: MacroValueFormatter.grouped(foodStore.protein(for: date)), unit: "g", goal: "\(userProfile.effectiveProtein)", progress: Self.fraction(foodStore.protein(for: date), of: Double(userProfile.effectiveProtein)))
+                    NutritionDetailRow(color: AppColors.nutrient(.carbs), label: "Carbs", value: MacroValueFormatter.grouped(foodStore.carbs(for: date)), unit: "g", goal: "\(userProfile.effectiveCarbs)", progress: Self.fraction(foodStore.carbs(for: date), of: Double(userProfile.effectiveCarbs)))
+                    NutritionDetailRow(color: AppColors.nutrient(.fat), label: "Fat", value: MacroValueFormatter.grouped(foodStore.fat(for: date)), unit: "g", goal: "\(userProfile.effectiveFat)", progress: Self.fraction(foodStore.fat(for: date), of: Double(userProfile.effectiveFat)))
                 } header: {
                     NutritionSectionTitle("Macros")
                 }
@@ -120,10 +120,15 @@ struct NutritionDetailView: View {
             .navigationTitle("Nutrition Details")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showHomeNutrientPicker) {
-                HomeNutrientPickerSheet(
-                    selectionRawValue: $homeTopNutrientsRaw,
-                    waterTrackingEnabled: waterTrackingEnabled
+                NutrientPickerSheet(
+                    place: .home(waterTrackingEnabled: waterTrackingEnabled), selectionRawValue: $homeTopNutrientsRaw
                 )
+            }
+            .sheet(isPresented: $showWidgetNutrientPicker) {
+                NutrientPickerSheet(place: .widget, selectionRawValue: $widgetNutrientsRaw)
+            }
+            .onChange(of: widgetNutrientsRaw) { _, _ in
+                refreshWidgetSnapshot()
             }
             .onChange(of: homeTopNutrientsRaw) { _, _ in
                 refreshWidgetSnapshot()
@@ -140,6 +145,21 @@ struct NutritionDetailView: View {
         }
     }
 
+    private func pickerRow(icon: String, title: String, names: String, isShown: Binding<Bool>) -> some View {
+        Button {
+            isShown.wrappedValue = true
+        } label: {
+            AppRow(systemImage: icon, title: title, subtitle: names) {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(names)
+    }
+
     private func refreshWidgetSnapshot() {
         WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: userProfile)
     }
@@ -152,6 +172,7 @@ struct NutritionDetailView: View {
     private func nutritionRow(_ nutrient: FoodNutrient, amount: Double?) -> some View {
         let goal = goal(for: nutrient)
         return NutritionDetailRow(
+            color: AppColors.nutrient(HomeTopNutrient(rawValue: nutrient.rawValue)),
             label: nutrient.displayName,
             value: amount.map(nutrient.text) ?? NutritionDetailRow.unknown,
             unit: nutrient.unit,

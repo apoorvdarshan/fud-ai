@@ -22,6 +22,10 @@ enum WidgetSnapshotWriter {
             from: UserDefaults.standard.string(forKey: HomeTopNutrient.storageKey)
                 ?? HomeTopNutrient.storageValue(for: HomeTopNutrient.defaultSelection)
         )
+        let widgetNutrients = HomeTopNutrient.widgetSelection(
+            from: UserDefaults.standard.string(forKey: HomeTopNutrient.widgetStorageKey) ?? ""
+        )
+        let nutrientColors = NutrientColors.stored
         let optionalGoals = OptionalNutrientGoals.current
         let theme = AppThemeColor(
             rawValue: UserDefaults.standard.string(forKey: AppThemeColor.storageKey) ?? ""
@@ -35,6 +39,12 @@ enum WidgetSnapshotWriter {
 
         let dayStartMinutes = DiaryDay.startMinutes()
 
+        func value(for nutrient: HomeTopNutrient) -> WidgetNutrientValue {
+            nutrientValue(
+                for: nutrient, foods: today, profile: profile, optionalGoals: optionalGoals, color: nutrientColors[nutrient]
+            )
+        }
+
         let snapshot = WidgetSnapshot(
             date: Date(),
             dayStart: day.start,
@@ -46,9 +56,7 @@ enum WidgetSnapshotWriter {
             carbsGoal: profile.effectiveCarbs,
             fat: f,
             fatGoal: profile.effectiveFat,
-            homeNutrients: selectedHomeNutrients.map {
-                homeNutrientValue(for: $0, foods: today, profile: profile, optionalGoals: optionalGoals)
-            },
+            homeNutrients: selectedHomeNutrients.map(value(for:)),
             waterTrackingEnabled: UserDefaults.standard.bool(forKey: WaterSettings.enabledKey),
             waterCurrentMl: waterCurrentMl,
             waterGoalMl: waterGoalMl,
@@ -59,7 +67,9 @@ enum WidgetSnapshotWriter {
             // The widgets add water taps still waiting in their queue to this total, and
             // use these IDs to skip a tap that has already been saved here.
             waterEntryIDs: todaysWater.map(\.id),
-            dayStartMinutes: dayStartMinutes > 0 ? dayStartMinutes : nil
+            dayStartMinutes: dayStartMinutes > 0 ? dayStartMinutes : nil,
+            macroColorHexes: macroColorHexes(nutrientColors),
+            widgetNutrients: widgetNutrients.map(value(for:))
         )
 
         if WidgetSnapshot.read() != snapshot {
@@ -69,11 +79,19 @@ enum WidgetSnapshotWriter {
         WatchSnapshotSync.shared.send(snapshot)
     }
 
-    private static func homeNutrientValue(
+    private static func macroColorHexes(_ colors: NutrientColors) -> [String: UInt]? {
+        let hexes = [HomeTopNutrient.protein, .carbs, .fat].reduce(into: [String: UInt]()) { hexes, nutrient in
+            hexes[nutrient.rawValue] = colors[nutrient]?.startHex
+        }
+        return hexes.isEmpty ? nil : hexes
+    }
+
+    private static func nutrientValue(
         for nutrient: HomeTopNutrient,
         foods: [FoodEntry],
         profile: UserProfile,
-        optionalGoals: OptionalNutrientGoals
+        optionalGoals: OptionalNutrientGoals,
+        color: AppThemeColor?
     ) -> WidgetNutrientValue {
         WidgetNutrientValue(
             id: nutrient.rawValue,
@@ -83,7 +101,9 @@ enum WidgetSnapshotWriter {
             iconName: nutrient.iconName,
             value: nutrient.total(in: foods),
             goal: nutrient.goal(for: profile, optionalGoals: optionalGoals),
-            showsFractions: nutrient.isPrecise ? true : nil
+            showsFractions: nutrient.isPrecise ? true : nil,
+            colorStartHex: color?.startHex,
+            colorEndHex: color?.endHex
         )
     }
 

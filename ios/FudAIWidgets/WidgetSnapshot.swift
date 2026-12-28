@@ -13,6 +13,9 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
     let goal: Double
     /// The amounts are small enough to need decimals, such as 0.46 mg. Nil in older snapshots.
     var showsFractions: Bool? = nil
+    /// The nutrient's own color as raw hex. Nil means the theme color, as in older snapshots.
+    var colorStartHex: UInt? = nil
+    var colorEndHex: UInt? = nil
 
     var progress: Double {
         guard goal > 0 else { return 0 }
@@ -41,7 +44,9 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
             iconName: iconName,
             value: 0,
             goal: goal,
-            showsFractions: showsFractions
+            showsFractions: showsFractions,
+            colorStartHex: colorStartHex,
+            colorEndHex: colorEndHex
         )
     }
 
@@ -84,6 +89,11 @@ struct WidgetSnapshot: Codable, Equatable {
     var waterEntryIDs: [UUID]? = nil
     /// Minutes after midnight the diary's day starts at (#860). Nil means midnight, as in older snapshots.
     var dayStartMinutes: Int? = nil
+    /// The own colors of protein, carbs and fat by nutrient ID, for the Watch's complications.
+    /// Nil or a missing one means the usual color, as in older snapshots.
+    var macroColorHexes: [String: UInt]? = nil
+    /// The nutrients of the Nutrients widget, in order. Nil in older snapshots.
+    var widgetNutrients: [WidgetNutrientValue]? = nil
 
     private static let productionAppGroupID = "group.com.apoorvdarshan.calorietracker"
     private static let debugAppGroupID = "group.com.apoorvdarshan.calorietracker.debug"
@@ -172,7 +182,17 @@ struct WidgetSnapshot: Codable, Equatable {
             ],
             waterTrackingEnabled: true,
             waterCurrentMl: 1_250,
-            waterGoalMl: 2_000
+            waterGoalMl: 2_000,
+            widgetNutrients: [
+                WidgetNutrientValue(id: "protein", label: Self.localized("Protein"), shortLabel: "P", unit: "g", iconName: "fork.knife", value: 84, goal: 150),
+                WidgetNutrientValue(id: "carbs", label: Self.localized("Carbs"), shortLabel: "C", unit: "g", iconName: "leaf", value: 132, goal: 220),
+                WidgetNutrientValue(id: "fat", label: Self.localized("Fat"), shortLabel: "F", unit: "g", iconName: "drop.fill", value: 42, goal: 70),
+                WidgetNutrientValue(id: "fiber", label: Self.localized("Fiber"), shortLabel: "Fi", unit: "g", iconName: "leaf.fill", value: 18, goal: 30),
+                WidgetNutrientValue(id: "sugar", label: Self.localized("Sugar"), shortLabel: "S", unit: "g", iconName: "cube.fill", value: 31, goal: 50),
+                WidgetNutrientValue(id: "saturatedFat", label: Self.localized("Sat Fat"), shortLabel: "S", unit: "g", iconName: "circle.lefthalf.filled", value: 12, goal: 20),
+                WidgetNutrientValue(id: "sodium", label: Self.localized("Sodium"), shortLabel: "S", unit: "mg", iconName: "aqi.medium", value: 1_240, goal: 2_300),
+                WidgetNutrientValue(id: "cholesterol", label: Self.localized("Cholesterol"), shortLabel: "C", unit: "mg", iconName: "heart.fill", value: 145, goal: 300),
+            ]
         )
     }
 
@@ -209,6 +229,14 @@ struct WidgetSnapshot: Codable, Equatable {
         return merged
     }
 
+    /// Up to 8 for the Nutrients widget. Until the app has written them, the ones on Home.
+    var displayedWidgetNutrients: [WidgetNutrientValue] {
+        guard let widgetNutrients, !widgetNutrients.isEmpty else {
+            return displayedHomeNutrients.filter { $0.id != "water" }
+        }
+        return Array(widgetNutrients.prefix(8))
+    }
+
     var primaryHomeNutrient: WidgetNutrientValue {
         displayedHomeNutrients.first ?? defaultHomeNutrients[0]
     }
@@ -239,7 +267,9 @@ struct WidgetSnapshot: Codable, Equatable {
             themeStartHex: themeStartHex,
             themeEndHex: themeEndHex,
             energyUnitRaw: energyUnitRaw,
-            dayStartMinutes: dayStartMinutes
+            dayStartMinutes: dayStartMinutes,
+            macroColorHexes: macroColorHexes,
+            widgetNutrients: widgetNutrients?.map { $0.zeroedForToday() }
         )
     }
 

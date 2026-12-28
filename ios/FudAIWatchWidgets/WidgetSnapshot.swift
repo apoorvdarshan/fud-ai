@@ -15,6 +15,9 @@ struct WidgetSnapshot: Codable, Equatable {
     var energyUnitRaw: String? = nil
     /// Minutes after midnight the diary's day starts at (#860). Nil means midnight, as in older snapshots.
     var dayStartMinutes: Int? = nil
+    /// The own colors of protein, carbs and fat by nutrient ID.
+    /// Nil or a missing one means the usual color, as in older snapshots.
+    var macroColorHexes: [String: UInt]? = nil
 
     static var appGroupID: String {
         Bundle.main.object(forInfoDictionaryKey: "AppGroupIdentifier") as? String
@@ -44,7 +47,8 @@ struct WidgetSnapshot: Codable, Equatable {
                 carbs: 0, carbsGoal: snapshot.carbsGoal,
                 fat: 0, fatGoal: snapshot.fatGoal,
                 energyUnitRaw: snapshot.energyUnitRaw,
-                dayStartMinutes: snapshot.dayStartMinutes
+                dayStartMinutes: snapshot.dayStartMinutes,
+                macroColorHexes: snapshot.macroColorHexes
             )
         }
         return snapshot

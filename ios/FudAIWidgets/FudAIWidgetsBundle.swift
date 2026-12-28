@@ -6,6 +6,7 @@ struct FudAIWidgetsBundle: WidgetBundle {
     var body: some Widget {
         CalorieWidget()
         ProteinWidget()
+        NutrientsWidget()
         WaterWidget()
         LogFoodWidget()
         if #available(iOS 18.0, *) {

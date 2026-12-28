@@ -8,19 +8,19 @@ enum ArticleCategory: String, CaseIterable {
 
     var color: Color {
         switch self {
-        case .nutrition: return AppColors.protein
+        case .nutrition: return AppColors.calorie
         case .science: return AppColors.calorie
-        case .lifestyle: return AppColors.fat
-        case .technology: return AppColors.carbs
+        case .lifestyle: return AppColors.calorie
+        case .technology: return AppColors.calorie
         }
     }
 
     var gradient: [Color] {
         switch self {
-        case .nutrition: return AppColors.proteinGradient
+        case .nutrition: return AppColors.calorieGradient
         case .science: return AppColors.calorieGradient
-        case .lifestyle: return AppColors.fatGradient
-        case .technology: return AppColors.carbsGradient
+        case .lifestyle: return AppColors.calorieGradient
+        case .technology: return AppColors.calorieGradient
         }
     }
 }

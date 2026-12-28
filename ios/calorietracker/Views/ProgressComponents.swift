@@ -133,9 +133,9 @@ struct MacroAveragesSection: View {
         VStack(alignment: .leading, spacing: 18) {
             AppCardHeader(title: String(localized: "Macro Averages"))
 
-            MacroProgressRow(label: "Protein", current: avgProtein, goal: Double(proteinGoal))
-            MacroProgressRow(label: "Carbs", current: avgCarbs, goal: Double(carbsGoal))
-            MacroProgressRow(label: "Fat", current: avgFat, goal: Double(fatGoal))
+            MacroProgressRow(label: "Protein", current: avgProtein, goal: Double(proteinGoal), color: AppColors.nutrient(.protein))
+            MacroProgressRow(label: "Carbs", current: avgCarbs, goal: Double(carbsGoal), color: AppColors.nutrient(.carbs))
+            MacroProgressRow(label: "Fat", current: avgFat, goal: Double(fatGoal), color: AppColors.nutrient(.fat))
         }
         .appCard()
     }
@@ -164,7 +164,8 @@ struct NutrientAveragesSection: View {
                     goal: item.goal,
                     unit: item.unit,
                     localizeLabel: false,
-                    isPrecise: item.isPrecise
+                    isPrecise: item.isPrecise,
+                    color: AppColors.nutrient(HomeTopNutrient(rawValue: item.id))
                 )
             }
         }
@@ -180,6 +181,7 @@ struct MacroProgressRow: View {
     var localizeLabel: Bool = true
     /// Amounts below 1 matter, such as 0.46 mg of vitamin B1.
     var isPrecise = false
+    var color: Color = AppColors.calorie
 
     private var progress: Double {
         goal > 0 ? min(current / goal, 1.0) : 0
@@ -221,7 +223,7 @@ struct MacroProgressRow: View {
                 .overlay(alignment: .leading) {
                     GeometryReader { proxy in
                         if progress > 0 {
-                            Capsule().fill(AppColors.calorie).frame(width: max(6, proxy.size.width * progress))
+                            Capsule().fill(color).frame(width: max(6, proxy.size.width * progress))
                         }
                     }
                 }

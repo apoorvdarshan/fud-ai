@@ -8,6 +8,20 @@ private enum WatchWidgetPalette {
     static let fat = Color.orange
 }
 
+private extension WidgetSnapshot {
+    /// The color chosen for the macro on the iPhone, or the complication's usual one.
+    var proteinColor: Color { macroColor("protein") ?? WatchWidgetPalette.protein }
+    var carbsColor: Color { macroColor("carbs") ?? WatchWidgetPalette.carbs }
+    var fatColor: Color { macroColor("fat") ?? WatchWidgetPalette.fat }
+
+    private func macroColor(_ id: String) -> Color? {
+        guard let hex = macroColorHexes?[id] else { return nil }
+        return Color(
+            red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255
+        )
+    }
+}
+
 private enum WatchWidgetFormat {
     static func macro(_ value: Double) -> String {
         if abs(value.rounded() - value) < 0.0001 {
@@ -129,7 +143,7 @@ private struct WatchProteinWidgetView: View {
                 value: WatchWidgetFormat.macro(snapshot.protein),
                 label: String(localized: "prot", comment: "Short for protein, under the number in a small round watch widget."),
                 progress: snapshot.proteinProgress,
-                color: WatchWidgetPalette.protein,
+                color: snapshot.proteinColor,
                 icon: "bolt.fill"
             )
         case .accessoryRectangular:
@@ -139,7 +153,7 @@ private struct WatchProteinWidgetView: View {
                 subtitle: String(localized: "of \(snapshot.proteinGoal)g", comment: "The daily protein goal, under the grams eaten."),
                 footer: String(localized: "\(WatchWidgetFormat.macro(snapshot.proteinRemaining))g left"),
                 progress: snapshot.proteinProgress,
-                color: WatchWidgetPalette.protein,
+                color: snapshot.proteinColor,
                 icon: "bolt.fill"
             )
         case .accessoryInline:
@@ -149,14 +163,14 @@ private struct WatchProteinWidgetView: View {
                 value: WatchWidgetFormat.macro(snapshot.protein),
                 unit: "g",
                 progress: snapshot.proteinProgress,
-                color: WatchWidgetPalette.protein
+                color: snapshot.proteinColor
             )
         default:
             NutrientCircularView(
                 value: WatchWidgetFormat.macro(snapshot.protein),
                 label: String(localized: "prot", comment: "Short for protein, under the number in a small round watch widget."),
                 progress: snapshot.proteinProgress,
-                color: WatchWidgetPalette.protein,
+                color: snapshot.proteinColor,
                 icon: "bolt.fill"
             )
         }
@@ -329,9 +343,9 @@ private struct MacrosCircularView: View {
         ZStack {
             AccessoryWidgetBackground()
             VStack(spacing: 2) {
-                MacroMiniLine(label: "P", value: snapshot.protein, progress: snapshot.proteinProgress, color: WatchWidgetPalette.protein)
-                MacroMiniLine(label: "C", value: snapshot.carbs, progress: snapshot.carbsProgress, color: WatchWidgetPalette.carbs)
-                MacroMiniLine(label: "F", value: snapshot.fat, progress: snapshot.fatProgress, color: WatchWidgetPalette.fat)
+                MacroMiniLine(label: "P", value: snapshot.protein, progress: snapshot.proteinProgress, color: snapshot.proteinColor)
+                MacroMiniLine(label: "C", value: snapshot.carbs, progress: snapshot.carbsProgress, color: snapshot.carbsColor)
+                MacroMiniLine(label: "F", value: snapshot.fat, progress: snapshot.fatProgress, color: snapshot.fatColor)
             }
             .padding(.horizontal, 7)
         }
@@ -367,9 +381,9 @@ private struct MacrosRectangularView: View {
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
-            MacroBar(label: "P", value: snapshot.protein, goal: snapshot.proteinGoal, progress: snapshot.proteinProgress, color: WatchWidgetPalette.protein, compact: compact)
-            MacroBar(label: "C", value: snapshot.carbs, goal: snapshot.carbsGoal, progress: snapshot.carbsProgress, color: WatchWidgetPalette.carbs, compact: compact)
-            MacroBar(label: "F", value: snapshot.fat, goal: snapshot.fatGoal, progress: snapshot.fatProgress, color: WatchWidgetPalette.fat, compact: compact)
+            MacroBar(label: "P", value: snapshot.protein, goal: snapshot.proteinGoal, progress: snapshot.proteinProgress, color: snapshot.proteinColor, compact: compact)
+            MacroBar(label: "C", value: snapshot.carbs, goal: snapshot.carbsGoal, progress: snapshot.carbsProgress, color: snapshot.carbsColor, compact: compact)
+            MacroBar(label: "F", value: snapshot.fat, goal: snapshot.fatGoal, progress: snapshot.fatProgress, color: snapshot.fatColor, compact: compact)
         }
     }
 }

@@ -7,13 +7,14 @@ enum SettingsTarget: Hashable {
     case text, keys, freeOptions, downloads, advanced, instructions, fallback
     case provider, voice, behavior, minutes, launch, mascot, transfer, deletion, storage, scale, allergens
     case products, quickActions, addMenu, tabBar, nutrients, measurements, meals, energyBurn, homeDeficit
+    case nutrientColors
     /// The rows that add a backup model.
     case photoBackups, textBackups
 
     /// Where on the screen it goes when a page opens at it. A single row goes in the middle,
     /// with the rows above it still in view.
     var anchor: UnitPoint {
-        [.photoBackups, .textBackups, .energyBurn, .homeDeficit].contains(self) ? .center : .top
+        [.photoBackups, .textBackups, .energyBurn, .homeDeficit, .nutrientColors].contains(self) ? .center : .top
     }
 }
 
@@ -82,6 +83,7 @@ private struct SettingsIndex {
             choices: [String(localized: "Name"), String(localized: "Customize")])
         add(.computerLink, ["Connected Computers", "Ask Before Deletes and Settings", "Also Use Tailscale", "Save for Later", "Fud AI for Mac and Windows", "Connect an AI App"], "MCP Claude Code Codex agent remote control mac PC laptop desktop Linux terminal download", table: "ComputerLink")
         add(.appPreferences, ["Appearance", "Theme Color", "Hide in-app voice shortcut", "Hide barcode product photos"], "light dark mode")
+        add(.appPreferences, ["Nutrient Colors"], "colour macros protein carbs fat", .nutrientColors, table: NutrientColors.table)
         add(.appPreferences, ["Haptics"], "vibration", table: "Haptics")
         add(.appPreferences, ["AR portion mode", "Auto-detect barcodes"], "camera", table: "FudCamera")
         add(.appPreferences, ["Default to Grams", "Save to Photos"], "gallery serving", .logging)

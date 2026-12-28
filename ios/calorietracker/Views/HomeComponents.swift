@@ -192,6 +192,14 @@ enum HomeTopNutrient: String, CaseIterable, Identifiable {
 
     static let storageKey = "homeTopNutrients"
     static let defaultSelection: [HomeTopNutrient] = [.protein, .carbs, .fat, .fiber]
+    static let homeLimit = 4
+
+    /// The ones in the Nutrients widget.
+    static let widgetStorageKey = "widgetNutrients"
+    static let defaultWidgetSelection: [HomeTopNutrient] = [
+        .protein, .carbs, .fat, .fiber, .sugar, .saturatedFat, .sodium, .cholesterol,
+    ]
+    static let widgetLimit = 8
 
     var id: String { rawValue }
 
@@ -250,6 +258,14 @@ enum HomeTopNutrient: String, CaseIterable, Identifiable {
     }
 
     static func selection(from rawValue: String) -> [HomeTopNutrient] {
+        selection(from: rawValue, limit: homeLimit, fallback: defaultSelection)
+    }
+
+    static func widgetSelection(from rawValue: String) -> [HomeTopNutrient] {
+        selection(from: rawValue, limit: widgetLimit, fallback: defaultWidgetSelection)
+    }
+
+    private static func selection(from rawValue: String, limit: Int, fallback: [HomeTopNutrient]) -> [HomeTopNutrient] {
         let parsed = rawValue
             .split(separator: ",")
             .compactMap { HomeTopNutrient(rawValue: String($0)) }
@@ -258,14 +274,14 @@ enum HomeTopNutrient: String, CaseIterable, Identifiable {
         for nutrient in parsed {
             guard !selection.contains(nutrient) else { continue }
             selection.append(nutrient)
-            if selection.count == 4 { break }
+            if selection.count == limit { break }
         }
-        return selection.isEmpty ? defaultSelection : selection
+        return selection.isEmpty ? fallback : selection
     }
 
-    static func storageValue(for nutrients: [HomeTopNutrient]) -> String {
+    static func storageValue(for nutrients: [HomeTopNutrient], limit: Int = homeLimit) -> String {
         nutrients
-            .prefix(4)
+            .prefix(limit)
             .map(\.rawValue)
             .joined(separator: ",")
     }
@@ -276,25 +292,46 @@ enum HomeTopNutrient: String, CaseIterable, Identifiable {
     }
 }
 
-struct HomeNutrientPickerSheet: View {
-    let waterTrackingEnabled: Bool
+/// Picks the nutrients of the Home cards or of the Nutrients widget.
+struct NutrientPickerSheet: View {
+    enum Place {
+        case home(waterTrackingEnabled: Bool)
+        case widget
+    }
+
+    let place: Place
     @Binding var selectionRawValue: String
     @Environment(\.dismiss) private var dismiss
     @State private var draftSelection: [HomeTopNutrient]
 
-    init(selectionRawValue: Binding<String>, waterTrackingEnabled: Bool) {
-        let storedSelection = HomeTopNutrient.selection(from: selectionRawValue.wrappedValue)
-        self.waterTrackingEnabled = waterTrackingEnabled
+    init(place: Place, selectionRawValue: Binding<String>) {
+        self.place = place
         _selectionRawValue = selectionRawValue
-        _draftSelection = State(initialValue: Array(storedSelection.prefix(4)))
+        let raw = selectionRawValue.wrappedValue
+        let stored = switch place {
+        case .home: HomeTopNutrient.selection(from: raw)
+        case .widget: HomeTopNutrient.widgetSelection(from: raw)
+        }
+        _draftSelection = State(initialValue: stored)
     }
 
-    private var selectionLimit: Int { 4 }
+    private var isWidget: Bool {
+        if case .widget = place { true } else { false }
+    }
+
+    private var waterTrackingEnabled: Bool {
+        if case .home(let isOn) = place { isOn } else { false }
+    }
+
+    private var selectionLimit: Int { isWidget ? HomeTopNutrient.widgetLimit : HomeTopNutrient.homeLimit }
+    private var defaultSelection: [HomeTopNutrient] {
+        isWidget ? HomeTopNutrient.defaultWidgetSelection : HomeTopNutrient.defaultSelection
+    }
 
     var body: some View {
         NavigationStack {
             List {
-                Section("Shown on Home") {
+                Section {
                     ForEach(Array(draftSelection.enumerated()), id: \.element.id) { index, nutrient in
                         HStack(spacing: 12) {
                             Label(nutrient.displayName, systemImage: nutrient.iconName)
@@ -324,15 +361,27 @@ struct HomeNutrientPickerSheet: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Water, shown after selected nutrients")
                     }
+                } header: {
+                    if isWidget {
+                        Text("Shown in the Widget", tableName: NutrientColors.table)
+                    } else {
+                        Text("Shown on Home")
+                    }
                 }
                 .listRowBackground(AppColors.appCard)
 
                 Section {
                     choices([.protein, .carbs, .fat])
                 } header: {
-                    Text("Choose 1–4 Nutrients")
+                    if isWidget {
+                        Text("Choose 1–8 Nutrients", tableName: NutrientColors.table)
+                    } else {
+                        Text("Choose 1–4 Nutrients")
+                    }
                 } footer: {
-                    if waterTrackingEnabled {
+                    if isWidget {
+                        Text("These show in the Nutrients widget on your Home Screen.", tableName: NutrientColors.table)
+                    } else if waterTrackingEnabled {
                         Text("Pick one to four nutrients. Water is shown after them while tracking is enabled.")
                     } else {
                         Text("Pick one to four nutrients for the Home summary row.")
@@ -351,7 +400,7 @@ struct HomeNutrientPickerSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(AppColors.appBackground)
-            .navigationTitle("Home Nutrients")
+            .navigationTitle(isWidget ? String(localized: "Nutrients Widget", table: NutrientColors.table) : String(localized: "Home Nutrients"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -360,14 +409,14 @@ struct HomeNutrientPickerSheet: View {
 
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Reset") {
-                        draftSelection = Array(HomeTopNutrient.defaultSelection.prefix(selectionLimit))
+                        draftSelection = defaultSelection
                     }
                     .tint(AppColors.calorie)
                 }
 
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        selectionRawValue = HomeTopNutrient.storageValue(for: draftSelection)
+                        selectionRawValue = HomeTopNutrient.storageValue(for: draftSelection, limit: selectionLimit)
                         dismiss()
                     }
                     .tint(AppColors.calorie)
@@ -379,6 +428,8 @@ struct HomeNutrientPickerSheet: View {
 
     private func choices(_ nutrients: [HomeTopNutrient]) -> some View {
         ForEach(nutrients) { nutrient in
+            // The Home cards swap the last one instead.
+            let isFull = isWidget && draftSelection.count >= selectionLimit && !draftSelection.contains(nutrient)
             Button {
                 toggle(nutrient)
             } label: {
@@ -395,6 +446,8 @@ struct HomeNutrientPickerSheet: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .disabled(isFull)
+            .opacity(isFull ? 0.35 : 1)
             .accessibilityIdentifier("nutrition.picker.\(nutrient.rawValue)")
             .accessibilityAddTraits(draftSelection.contains(nutrient) ? .isSelected : [])
         }

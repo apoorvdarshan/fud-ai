@@ -2,7 +2,8 @@ import SwiftUI
 
 /// Mini iPhone-Home for the wrist: the speedometer calorie gauge on top and the
 /// user's Home nutrient pillars beneath (Water is the locked 4th pillar when
-/// tracking is enabled — same as iPhone), tinted with the theme gradient.
+/// tracking is enabled — same as iPhone), tinted with the theme gradient or the
+/// nutrient's own.
 struct WatchNutritionView: View {
     @EnvironmentObject private var receiver: WatchSnapshotReceiver
     @State private var showsWaterLogger = false
@@ -12,6 +13,12 @@ struct WatchNutritionView: View {
             Color(hex: receiver.snapshot.themeStartHex ?? 0xFF375F),
             Color(hex: receiver.snapshot.themeEndHex ?? 0xFF6B8A),
         ]
+    }
+
+    /// The nutrient's own color, or the theme's.
+    private func gradient(of nutrient: WidgetNutrientValue) -> [Color] {
+        guard let start = nutrient.colorStartHex else { return themeGradient }
+        return [Color(hex: start), Color(hex: nutrient.colorEndHex ?? start)]
     }
 
     var body: some View {
@@ -37,7 +44,7 @@ struct WatchNutritionView: View {
                         .accessibilityValue(String(localized: "\(nutrient.displayValue) of \(nutrient.displayGoal)\(nutrient.unit)"))
                         .accessibilityHint("Opens quick water amounts")
                     } else {
-                        WatchNutrientBar(nutrient: nutrient, gradient: themeGradient)
+                        WatchNutrientBar(nutrient: nutrient, gradient: gradient(of: nutrient))
                     }
                 }
             }

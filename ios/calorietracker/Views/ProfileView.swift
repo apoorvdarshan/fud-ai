@@ -493,9 +493,9 @@ struct ProfileView: View {
 
                     MaintenanceEstimateRow(profile: profile)
 
-                    lockableGoalRow(icon: "p.circle", label: "Protein", valueText: "\(profile.effectiveProtein)g", macro: .protein, sheet: .editProtein)
-                    lockableGoalRow(icon: "c.circle", label: "Carbs", valueText: "\(profile.effectiveCarbs)g", macro: .carbs, sheet: .editCarbs)
-                    lockableGoalRow(icon: "f.circle", label: "Fat", valueText: "\(profile.effectiveFat)g", macro: .fat, sheet: .editFat)
+                    lockableGoalRow(icon: "p.circle", color: AppColors.nutrient(.protein), label: "Protein", valueText: "\(profile.effectiveProtein)g", macro: .protein, sheet: .editProtein)
+                    lockableGoalRow(icon: "c.circle", color: AppColors.nutrient(.carbs), label: "Carbs", valueText: "\(profile.effectiveCarbs)g", macro: .carbs, sheet: .editCarbs)
+                    lockableGoalRow(icon: "f.circle", color: AppColors.nutrient(.fat), label: "Fat", valueText: "\(profile.effectiveFat)g", macro: .fat, sheet: .editFat)
 
                     NavigationLink {
                         OptionalNutrientGoalsSettingsView(profile: profile)
@@ -577,6 +577,9 @@ struct ProfileView: View {
                         ),
                         options: AppThemeColor.allCases, label: { $0.displayName }, image: { $0.menuSwatchImage }
                     )
+
+                    NutrientColorsRow()
+                        .id(SettingsTarget.nutrientColors)
                 }
                 .listRowBackground(AppColors.appCard)
                 Section {
@@ -1215,7 +1218,7 @@ struct ProfileView: View {
     /// when a macro is edited. Lock controls are disabled while Adaptive Goals is on (it auto-
     /// recalculates and would overwrite). `macro == nil` means the calories row.
     @ViewBuilder
-    private func lockableGoalRow(icon: String, label: String, valueText: String, macro: AutoBalanceMacro?, sheet: ActiveSheet) -> some View {
+    private func lockableGoalRow(icon: String, color: Color = AppColors.calorie, label: String, valueText: String, macro: AutoBalanceMacro?, sheet: ActiveSheet) -> some View {
         let locked = macro.map { profile.isMacroLocked($0) } ?? profile.isCaloriesLocked
         // The lock glyph is a read-only indicator. Saving a value locks it; the picker's "Reset to
         // Auto-balance" releases it. Tapping the row opens the picker (or explains, when Adaptive is
@@ -1228,7 +1231,7 @@ struct ProfileView: View {
             }
         } label: {
             HStack(spacing: 8) {
-                SettingsValueRow(title: LocalizedDisplayText.text(label), systemImage: icon, value: valueText)
+                SettingsValueRow(title: LocalizedDisplayText.text(label), systemImage: icon, color: color, value: valueText)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: locked ? "lock.fill" : "lock.open")
                     .font(.footnote)

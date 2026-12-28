@@ -475,7 +475,7 @@ struct FoodResultView: View {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("What if?") { showWhatIfSheet = true }
                             .font(.system(.body, design: .rounded))
-                            .tint(AppColors.protein)
+                            .tint(AppColors.calorie)
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         FoodMainActionButton("Log", action: logFood)

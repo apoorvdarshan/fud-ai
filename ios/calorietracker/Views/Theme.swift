@@ -95,7 +95,12 @@ enum AppThemeColor: String, CaseIterable, Identifiable {
 
     // Menu (dropdown) rows render SwiftUI colors as monochrome templates, so the
     // swatch has to be a pre-rendered UIImage marked alwaysOriginal to keep its color.
-    var menuSwatchImage: UIImage {
+    var menuSwatchImage: UIImage { Self.menuSwatchImages[self] ?? drawnMenuSwatch }
+
+    /// Drawn once: a page can have the swatches in the menu of every row.
+    private static let menuSwatchImages = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.drawnMenuSwatch) })
+
+    private var drawnMenuSwatch: UIImage {
         let size = CGSize(width: 22, height: 22)
         // The closed menu sets the picture right against the name, so the gap is part of it.
         let image = UIGraphicsImageRenderer(size: CGSize(width: size.width + 6, height: size.height)).image { context in
@@ -188,18 +193,6 @@ enum AppColors {
     // Calorie: Red → Pink
     static var calorieGradient: [Color] { AppThemeColor.current.gradientColors }
     static var calorie: Color { AppThemeColor.current.color }
-
-    // Protein
-    static var proteinGradient: [Color] { calorieGradient }
-    static var protein: Color { calorie }
-
-    // Carbs
-    static var carbsGradient: [Color] { calorieGradient }
-    static var carbs: Color { calorie }
-
-    // Fat
-    static var fatGradient: [Color] { calorieGradient }
-    static var fat: Color { calorie }
 
     // Background: warm cream in light, system dark in dark
     static var appBackground: Color { AppAppearancePalette.shared.usesGray ? Color(hex: 0x202124) : Color("appBackground") }

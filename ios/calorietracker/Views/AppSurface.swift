@@ -14,8 +14,8 @@ enum AppLayout {
 }
 
 extension AppColors {
-    // What a colour stands for, the same on every screen. Calories, protein and the other
-    // nutrients keep the theme colour.
+    // What a colour stands for, the same on every screen. Calories keep the theme colour, and so
+    // does a nutrient until it gets its own (`AppColors.nutrient`).
     static var food: Color { .green }
     static var energyBurn: Color { .orange }
     static var water: Color { .blue }

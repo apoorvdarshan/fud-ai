@@ -73,7 +73,7 @@ struct OptionalNutrientGoalsSettingsView: View {
                     }
                 } icon: {
                     Image(systemName: nutrient.outlineIconName)
-                        .foregroundStyle(AppColors.calorie)
+                        .foregroundStyle(AppColors.nutrient(HomeTopNutrient(rawValue: nutrient.rawValue)))
                 }
                 Spacer(minLength: 0)
                 Text(verbatim: "\(goals.goal(for: nutrient).formatted()) \(nutrient.unit)")

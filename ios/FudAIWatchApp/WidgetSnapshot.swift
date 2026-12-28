@@ -12,6 +12,9 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
     let goal: Double
     /// The amounts are small enough to need decimals, such as 0.46 mg. Nil in older snapshots.
     var showsFractions: Bool? = nil
+    /// The nutrient's own color as raw hex. Nil means the theme color, as in older snapshots.
+    var colorStartHex: UInt? = nil
+    var colorEndHex: UInt? = nil
 
     var progress: Double {
         guard goal > 0 else { return 0 }
@@ -24,7 +27,8 @@ struct WidgetNutrientValue: Codable, Equatable, Identifiable {
     func zeroedForToday() -> WidgetNutrientValue {
         WidgetNutrientValue(
             id: id, label: label, shortLabel: shortLabel, unit: unit,
-            iconName: iconName, value: 0, goal: goal, showsFractions: showsFractions
+            iconName: iconName, value: 0, goal: goal, showsFractions: showsFractions,
+            colorStartHex: colorStartHex, colorEndHex: colorEndHex
         )
     }
 
@@ -69,6 +73,9 @@ struct WidgetSnapshot: Codable, Equatable {
     var energyUnitRaw: String? = nil
     /// Minutes after midnight the diary's day starts at (#860). Nil means midnight, as in older snapshots.
     var dayStartMinutes: Int? = nil
+    /// The own colors of protein, carbs and fat by nutrient ID, for the Watch's complications.
+    /// Nil or a missing one means the usual color, as in older snapshots.
+    var macroColorHexes: [String: UInt]? = nil
 
     static var appGroupID: String {
         Bundle.main.object(forInfoDictionaryKey: "AppGroupIdentifier") as? String
@@ -117,7 +124,8 @@ struct WidgetSnapshot: Codable, Equatable {
             themeStartHex: themeStartHex,
             themeEndHex: themeEndHex,
             energyUnitRaw: energyUnitRaw,
-            dayStartMinutes: dayStartMinutes
+            dayStartMinutes: dayStartMinutes,
+            macroColorHexes: macroColorHexes
         )
     }
 

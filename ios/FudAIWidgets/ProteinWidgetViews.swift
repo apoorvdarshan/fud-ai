@@ -22,13 +22,17 @@ struct ProteinWidgetView: View {
 private struct SmallProteinView: View {
     let snapshot: WidgetSnapshot
     private var nutrient: WidgetNutrientValue { snapshot.primaryHomeNutrient }
+    private var colors: [Color] { snapshot.colors(of: nutrient) }
+    private var gradient: LinearGradient {
+        LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 Image(systemName: nutrient.iconName)
                     .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(snapshot.themeGradient)
+                    .foregroundStyle(gradient)
                 Text(nutrient.label)
                     .font(.system(.caption, design: .rounded, weight: .semibold))
                     .foregroundStyle(.secondary)
@@ -39,14 +43,14 @@ private struct SmallProteinView: View {
 
             SpeedometerGauge(
                 progress: nutrient.progress,
-                colors: snapshot.themeColors,
+                colors: colors,
                 diameter: 118,
                 lineWidth: 9
             ) {
                 VStack(spacing: 0) {
                     Text(nutrient.displayCurrentWithUnit)
                         .font(.system(.title3, design: .rounded, weight: .bold).monospacedDigit())
-                        .foregroundStyle(snapshot.themeGradient)
+                        .foregroundStyle(gradient)
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
                         .padding(.horizontal, 16)
@@ -61,7 +65,7 @@ private struct SmallProteinView: View {
 
             Text(nutrient.displayRemaining)
                 .font(.system(.caption2, design: .rounded, weight: .semibold))
-                .foregroundStyle(snapshot.themeColor)
+                .foregroundStyle(colors[0])
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }
@@ -71,20 +75,24 @@ private struct SmallProteinView: View {
 private struct MediumProteinView: View {
     let snapshot: WidgetSnapshot
     private var nutrient: WidgetNutrientValue { snapshot.primaryHomeNutrient }
+    private var colors: [Color] { snapshot.colors(of: nutrient) }
+    private var gradient: LinearGradient {
+        LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(spacing: 2) {
                 SpeedometerGauge(
                     progress: nutrient.progress,
-                    colors: snapshot.themeColors,
+                    colors: colors,
                     diameter: 126,
                     lineWidth: 10
                 ) {
                     VStack(spacing: 0) {
                         Text(nutrient.displayValue)
                             .font(.system(size: 24, weight: .bold, design: .rounded).monospacedDigit())
-                            .foregroundStyle(snapshot.themeGradient)
+                            .foregroundStyle(gradient)
                             .lineLimit(1)
                             .minimumScaleFactor(0.55)
                             .padding(.horizontal, 18)
@@ -97,7 +105,7 @@ private struct MediumProteinView: View {
 
                 Text(nutrient.displayRemaining)
                     .font(.system(.caption, design: .rounded, weight: .semibold))
-                    .foregroundStyle(snapshot.themeColor)
+                    .foregroundStyle(colors[0])
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -105,7 +113,7 @@ private struct MediumProteinView: View {
 
             VStack(alignment: .leading, spacing: 7) {
                 ForEach(snapshot.displayedHomeNutrients) { nutrient in
-                    NutrientLoadingBar(nutrient: nutrient, colors: snapshot.themeColors, barHeight: 6, valueSize: 12)
+                    NutrientLoadingBar(nutrient: nutrient, colors: snapshot.colors(of: nutrient), barHeight: 6, valueSize: 12)
                 }
             }
             .frame(maxWidth: .infinity)

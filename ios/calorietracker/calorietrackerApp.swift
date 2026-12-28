@@ -74,6 +74,7 @@ struct calorietrackerApp: App {
     @AppStorage("appearanceMode") private var appearanceMode = "system"
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false
     @AppStorage(AppThemeColor.storageKey) private var appThemeColorRaw = AppThemeColor.defaultColor.rawValue
+    @AppStorage(NutrientColors.storageKey) private var nutrientColorsRaw = ""
     @Environment(\.scenePhase) private var scenePhase
     @State private var isAutoRefreshingAdaptiveGoals = false
 
@@ -562,6 +563,10 @@ struct calorietrackerApp: App {
                 }
                 refreshWidgetSnapshot()
             }
+        }
+        .onChange(of: nutrientColorsRaw) { _, raw in
+            NutrientPalette.shared.colors = NutrientColors(storageValue: raw)
+            refreshWidgetSnapshot()
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .background && !SimulatorTestEnvironment.isRunningTests {

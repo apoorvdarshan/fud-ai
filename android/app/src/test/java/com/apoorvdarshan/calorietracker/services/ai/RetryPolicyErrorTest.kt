@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -43,6 +44,17 @@ class RetryPolicyErrorTest {
             assertEquals(AiErrorKind.ACCESS_REFUSED, error.kind)
             assertEquals("This model is not available for ••• in your subscription tier", error.reason)
             assertFalse(error.message!!.contains("subscription tier"))
+            assertEquals(1, server.requestCount)
+        }
+    }
+
+    /** A request nobody waits for, such as the one for a food's emoji. */
+    @Test fun oneTryIsNeverRepeated() {
+        MockWebServer().use { server ->
+            server.enqueue(MockResponse().setResponseCode(503))
+            runBlocking(AiBackupPlan.OneTry) {
+                runCatching { RetryPolicy.execute { OkHttpClient().newCall(Request.Builder().url(server.url("/")).build()) } }
+            }
             assertEquals(1, server.requestCount)
         }
     }

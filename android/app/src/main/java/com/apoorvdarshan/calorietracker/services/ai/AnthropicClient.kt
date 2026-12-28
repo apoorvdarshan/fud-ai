@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.ai
 
+import com.apoorvdarshan.calorietracker.models.AiBackupPlan
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -79,7 +80,7 @@ object AnthropicClient {
         }
 
         var response = request(prompt)
-        if (response.wasTruncated) {
+        if (response.wasTruncated && AiBackupPlan.mayRepeat()) {
             response = request(compactRetryPrompt(prompt, maxTokens))
             if (response.wasTruncated) {
                 throw AiError.Failure(AiErrorKind.TRUNCATED)

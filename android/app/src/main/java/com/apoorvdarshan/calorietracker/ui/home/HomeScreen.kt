@@ -1248,11 +1248,9 @@ DisposableEffect(lifecycleOwner, vm) {
             analyzeIngredientText = vm::analyzeIngredientText,
             lookupIngredientBarcode = vm::lookupIngredientBarcode,
             analyzeIngredientImage = vm::analyzeIngredientImage,
-            onReprocess = { updatedEntry, updatedNote ->
-                vm.reprocessFoodEntry(updatedEntry, updatedNote)
-            },
-            onSave = { updated ->
-                vm.updateEntry(updated)
+            onReprocess = vm::reprocessFoodEntry,
+            onSave = { updated, addedPhoto ->
+                vm.updateEntry(updated, addedPhoto)
                 editingEntry = null
             },
             onToggleFavorite = { vm.toggleFavorite(entry) },

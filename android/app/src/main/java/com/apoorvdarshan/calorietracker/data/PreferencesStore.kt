@@ -1059,6 +1059,10 @@ class PreferencesStore(
     val autoDetectBarcodes: Flow<Boolean> = ds.data.map(::readAutoDetectBarcodes)
     suspend fun setAutoDetectBarcodes(v: Boolean) { ds.edit { it[Keys.AUTO_DETECT_BARCODES] = v } }
 
+    /** Emojis for barcode and manual foods (#859). Mirrors iOS "automaticFoodEmojis"; on by default. */
+    val automaticFoodEmojis: Flow<Boolean> = ds.data.map { it[Keys.AUTOMATIC_FOOD_EMOJIS] ?: true }
+    suspend fun setAutomaticFoodEmojis(v: Boolean) { ds.edit { it[Keys.AUTOMATIC_FOOD_EMOJIS] = v } }
+
     val foodCameraFlashMode = ds.data.map(::readFoodCameraFlashMode).distinctUntilChanged()
     suspend fun setFoodCameraFlashMode(mode: CameraFlashMode) {
         ds.edit { it[Keys.FOOD_CAMERA_FLASH_MODE] = mode.name }
@@ -2253,6 +2257,7 @@ class PreferencesStore(
         val PRODUCT_INFO_HIDDEN_FIELDS = stringPreferencesKey("productInfoHiddenFields")
         val SAVE_MEAL_PHOTOS_TO_GALLERY = booleanPreferencesKey("saveMealPhotosToGallery")
         val AUTO_DETECT_BARCODES = booleanPreferencesKey("autoDetectBarcodes")
+        val AUTOMATIC_FOOD_EMOJIS = booleanPreferencesKey("automaticFoodEmojis")
         val FOOD_CAMERA_FLASH_MODE = stringPreferencesKey("foodCameraFlashMode")
         val FUD_CAMERA_BARCODE_TIP_SEEN = booleanPreferencesKey("fudCameraBarcodeTipSeen")
         val APPEARANCE_MODE = stringPreferencesKey("appearanceMode")

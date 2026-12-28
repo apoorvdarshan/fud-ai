@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Cambiar el icono del alimento</string>
+    <string name="food_recalculate">Recalcular con la foto</string>
+    <string name="food_recalculate_note">La IA usa la foto, el nombre y la nota para calcular nuevos valores. Nada cambia en tu diario hasta que tocas Guardar.</string>
+    <string name="food_icon_type">Escribe cualquier emoji</string>
+    <string name="food_icon_choose">Elige un emoji</string>
+    <string name="food_icon_title">Icono del alimento</string>
+    <string name="settings_automatic_emojis">Emojis de alimentos automáticos</string>
+    <string name="settings_automatic_emojis_note">Busca un emoji para los alimentos que escaneas o introduces a mano. El nombre se envía a la IA que elegiste. Con la IA alojada, lo elige tu teléfono y no se gasta ningún escaneo.</string>
+    <string name="food_photo_load_failed">No se pudo cargar esa foto.</string>
+</resources>

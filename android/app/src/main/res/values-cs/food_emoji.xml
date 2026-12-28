@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Změnit ikonu jídla</string>
+    <string name="food_recalculate">Přepočítat podle fotky</string>
+    <string name="food_recalculate_note">AI spočítá nové hodnoty podle fotky, názvu a poznámky. V deníku se nic nezmění, dokud neklepneš na Uložit.</string>
+    <string name="food_icon_type">Napiš libovolné emoji</string>
+    <string name="food_icon_choose">Vyber emoji</string>
+    <string name="food_icon_title">Ikona jídla</string>
+    <string name="settings_automatic_emojis">Automatická emoji jídel</string>
+    <string name="settings_automatic_emojis_note">Najde emoji pro jídla, která naskenuješ nebo zadáš ručně. Název jídla se pošle vybrané AI. S hostovanou AI ho vybere telefon a nespotřebuje se žádný sken.</string>
+    <string name="food_photo_load_failed">Tuto fotku se nepodařilo načíst.</string>
+</resources>

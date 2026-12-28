@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -469,6 +470,8 @@ internal fun FoodSummaryCard(
     carbs: Double,
     fat: Double,
     editing: FoodSummaryEditing? = null,
+    /** Makes the emoji a button that changes it. */
+    onChangeIcon: (() -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null
 ) = AppCard(verticalArrangement = Arrangement.spacedBy(14.dp)) {
     val energyUnit = LocalEnergyUnit.current
@@ -476,8 +479,36 @@ internal fun FoodSummaryCard(
     val caloriesFocus = remember { FocusRequester() }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         if (emoji != null) {
-            Box(Modifier.size(56.dp).clip(SheetFieldShape).background(sheetFill), contentAlignment = Alignment.Center) {
-                Text(emoji, fontSize = 30.sp)
+            Box {
+                Box(
+                    Modifier
+                        .size(56.dp)
+                        .clip(SheetFieldShape)
+                        .background(sheetFill)
+                        .then(
+                            if (onChangeIcon == null) Modifier else Modifier.clickable(
+                                onClickLabel = stringResource(R.string.food_icon_change),
+                                role = Role.Button,
+                                onClick = onChangeIcon
+                            ).testTag("food.editor.icon")
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(emoji, fontSize = 30.sp)
+                }
+                if (onChangeIcon != null) {
+                    Icon(
+                        Icons.Filled.Edit,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(5.dp, 5.dp)
+                            .size(20.dp)
+                            .background(AppColors.Calorie, CircleShape)
+                            .padding(4.dp)
+                    )
+                }
             }
         }
         FoodNameField(name, onNameChange, Modifier.weight(1f))

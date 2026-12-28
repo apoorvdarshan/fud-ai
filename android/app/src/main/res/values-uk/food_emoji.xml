@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Змінити значок їжі</string>
+    <string name="food_recalculate">Перерахувати за фото</string>
+    <string name="food_recalculate_note">ШІ обчислить нові значення за фото, назвою та нотаткою. У щоденнику нічого не зміниться, доки ви не натиснете «Зберегти».</string>
+    <string name="food_icon_type">Введіть будь-яке емодзі</string>
+    <string name="food_icon_choose">Виберіть емодзі</string>
+    <string name="food_icon_title">Значок їжі</string>
+    <string name="settings_automatic_emojis">Автоматичні емодзі їжі</string>
+    <string name="settings_automatic_emojis_note">Добирає емодзі для їжі, яку ви скануєте або вводите вручну. Назва надсилається вибраному вами ШІ. З хмарним ШІ емодзі вибирає телефон, і сканування не витрачаються.</string>
+    <string name="food_photo_load_failed">Не вдалося завантажити це фото.</string>
+</resources>

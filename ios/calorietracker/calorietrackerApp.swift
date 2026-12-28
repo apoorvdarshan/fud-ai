@@ -91,6 +91,9 @@ struct calorietrackerApp: App {
         let waterStore = WaterStore()
         _healthKitManager = State(initialValue: healthKitManager)
         _foodStore = State(initialValue: foodStore)
+        // Both live as long as the app.
+        let automaticFoodEmoji = AutomaticFoodEmoji(store: foodStore)
+        foodStore.onFoodLogged = { entry in automaticFoodEmoji.entryLogged(entry) }
         _waterStore = State(initialValue: waterStore)
         let waterHealthSync = WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries })
         _waterHealthSync = State(initialValue: waterHealthSync)

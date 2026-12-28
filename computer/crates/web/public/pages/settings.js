@@ -1,5 +1,5 @@
 // Settings: the list of sections with search, and the open section beside it.
-import { html, useEffect, useRef, useState, useAppState, useWide, navigate, t } from "/lib.js";
+import { html, useEffect, useRef, useState, useAppState, useWide, navigate, extension, t } from "/lib.js";
 import { Card, Empty, Field, IconButton, List, Row } from "/ui.js";
 import { SECTIONS, search } from "/pages/settings/catalog.js";
 import { GoalsSection, ProfileSection, TrackingSection } from "/pages/settings/person.js";
@@ -9,7 +9,7 @@ import { AwayNote, phoneName } from "/pages/progress/parts.js";
 
 const VIEWS = { profile: ProfileSection, goals: GoalsSection, tracking: TrackingSection, ai: AISection, phone: PhoneSection, apps: AppsSection, appearance: AppearanceSection, data: DataSection, about: AboutSection, support: SupportSection };
 const COLORS = { profile: "accent", goals: "accent", tracking: "water", ai: "accent", phone: "food", apps: "body", appearance: "fast", data: "body", about: "muted", support: "accent" };
-const GROUPS = () => [["you", t("You")], ["computer", t("AI and phone")], ["app", t("App")]];
+const GROUPS = () => [["you", t("You")], ["computer", extension ? t("AI") : t("AI and phone")], ["app", t("App")]];
 
 function Menu({ current, onPick }) {
   const state = useAppState();
@@ -30,7 +30,7 @@ function Menu({ current, onPick }) {
 
 export default function SettingsPage({ route }) {
   const wide = useWide(1000);
-  const asked = VIEWS[route?.parts?.[1]] ? route.parts[1] : null;
+  const asked = SECTIONS.find((one) => one.id === route?.parts?.[1])?.id || null;
   const id = asked || (wide ? "profile" : null);
   const section = SECTIONS.find((one) => one.id === id);
   const head = useRef(), before = useRef(id);

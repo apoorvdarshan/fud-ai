@@ -1,5 +1,5 @@
 // The shell: signing in with the opening link, the menu, the pages, and the sheets every page can open.
-import { html, render, useState, useEffect, useRef, api, t, emit, on, listen, route, navigate, useRoute, useAppState, useView, applyLook, setAppState, prefetch, dayText, openSheet, refresh, format, desktop, useUpdate } from "/lib.js";
+import { html, render, useState, useEffect, useRef, api, t, emit, on, listen, route, navigate, useRoute, useAppState, useView, applyLook, setAppState, prefetch, dayText, openSheet, refresh, format, desktop, extension, useUpdate } from "/lib.js";
 import { Icon, IconButton, Spinner, Empty, Button, Skeleton, Mascot, toast } from "/ui.js";
 import { Sheets, Keys } from "/sheets.js";
 
@@ -33,7 +33,7 @@ function DiaryState({ state }) {
   const phone = state.diary === "phone" ? state.phone || {} : null;
   const away = phone && !phone.connected;
   const line = !phone ? t("On this computer") : away ? (phone.updatedAt ? t("Last updated {time}", { time: sameDay(phone.updatedAt) }) : t("Not connected right now")) : t("Connected");
-  return html`<a class="diary-state" href="#/settings/phone" title=${t("Choose which diary is used")}>
+  return html`<a class="diary-state" href=${extension ? "#/settings/data" : "#/settings/phone"} title=${extension ? t("Export, import and backups") : t("Choose which diary is used")}>
     <span class="diary-icon"><${Icon} name=${phone ? "phone" : "computer"} size=${20} />${phone && html`<i class=${away ? "away" : ""}></i>`}</span>
     <span class="row-text"><b>${phone ? phone.name || t("Your phone") : t("This computer's diary")}</b><small>${line}</small></span></a>`;
 }
@@ -84,7 +84,7 @@ function App() {
   const [here, setHere] = useState(true);
   useEffect(() => { const a = on("locked", () => setLocked(true)), b = on("connection", setHere); return () => { a(); b(); }; }, []);
   if (locked) return html`<${Locked} />`;
-  return html`<${Ready} />${!here && html`<div class="offline" role="status"><${Icon} name="cloudoff" size=${18} />${desktop ? t("Fud AI stopped. Close it and open it again.") : t("Fud AI stopped. Start it again with “fud-ai web”.")}</div>`}`;
+  return html`<${Ready} />${!here && html`<div class="offline" role="status"><${Icon} name="cloudoff" size=${18} />${extension ? t("Fud AI stopped. Reload this page.") : desktop ? t("Fud AI stopped. Close it and open it again.") : t("Fud AI stopped. Start it again with “fud-ai web”.")}</div>`}`;
 }
 
 function Ready() {

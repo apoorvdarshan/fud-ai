@@ -1,6 +1,8 @@
 // Fixed lists for Settings: its pages, what search finds, and the links.
+import { extension } from "/lib.js";
+
 /** `terms` are other words people search for. Never put anything from the diary in here. */
-export const SECTIONS = [
+const ALL = [
   { id: "profile", title: "Personal info", icon: "user", group: "you",
     rows: ["Name", "Sex", "Birthday", "Height", "Weight", "Body fat", "Goal body fat"], terms: "profile gender age" },
   { id: "goals", title: "Goals and nutrition", icon: "target", group: "you",
@@ -26,6 +28,9 @@ export const SECTIONS = [
     terms: "github star help feedback community legal license email social twitter app store google play" },
   { id: "support", title: "Support Fud AI", icon: "heart", group: "app", rows: ["Ko-fi", "GitHub Sponsors"], terms: "donate tip money free" },
 ];
+// The extension can't reach the phone or programs on this computer.
+const NOT_THERE = ["phone", "apps", "Programs on this computer", "Local models"];
+export const SECTIONS = extension ? ALL.filter((one) => !NOT_THERE.includes(one.id)).map((one) => ({ ...one, rows: one.rows.filter((row) => !NOT_THERE.includes(row)) })) : ALL;
 
 const fold = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " ");
 

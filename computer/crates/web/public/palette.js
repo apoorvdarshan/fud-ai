@@ -1,5 +1,5 @@
 // Cmd/Ctrl+K: every action, page and food from one field.
-import { html, useState, useEffect, useRef, useLayoutEffect, api, attempt, t, format, openSheet, navigate, useView, useAppState, listOf, today, addDays } from "/lib.js";
+import { html, useState, useEffect, useRef, useLayoutEffect, api, attempt, t, format, openSheet, navigate, useView, useAppState, listOf, today, addDays, extension } from "/lib.js";
 import { Icon, IconTile, FoodThumb } from "/ui.js";
 import { logWater } from "/day-sheets.js";
 
@@ -20,7 +20,7 @@ export function Palette({ onClose }) {
     [t("Plan food for tomorrow"), "calendar", () => openSheet("add", { date: addDays(today(), 1) })],
     [t("Go to today"), "home", () => navigate("/"), "T"], [t("Go to yesterday"), "calendar", () => navigate(`/home/${addDays(today(), -1)}`)], [t("Progress"), "progress", () => navigate("/progress")], [t("Coach"), "coach", () => navigate("/coach")],
     features.workouts !== false && [t("Workouts"), "workouts", () => navigate("/workouts")], [t("Health"), "health", () => navigate("/health")], [t("Settings"), "settings", () => navigate("/settings")],
-    [t("Connect an AI"), "ai", () => openSheet("connect-ai")], [t("Connect your phone"), "phone", () => openSheet("link")],
+    [t("Connect an AI"), "ai", () => openSheet("connect-ai")], !extension && [t("Connect your phone"), "phone", () => openSheet("link")],
     [t("Light look"), "appearance", set("appearance", "light")], [t("Dark look"), "appearance", set("appearance", "dark")], [t("Dark gray look"), "appearance", set("appearance", "darkGray")], [t("Same look as the computer"), "appearance", set("appearance", "system")],
     [t("Undo the last change"), "undo", () => attempt(() => api.act("undo"), { done: t("Undone") })], [t("Shortcuts"), "info", () => openSheet("help"), "?"],
   ].filter(Boolean).map(([label, icon, run, key]) => ({ label, icon, run, key }));

@@ -74,6 +74,8 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.Layout
@@ -269,23 +271,34 @@ fun FudAIBottomNavBar(
                         motion.press()
                         var landing: Int? = null
                         try {
+                            var hovered = selected
+                            fun moveTo(x: Float) {
+                                val at = metrics.positionAt(x)
+                                motion.follow(at)
+                                if (at.roundToInt() != hovered) {
+                                    hovered = at.roundToInt()
+                                    haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                                }
+                            }
+                            // A quick slide covers its last stretch, or all of it, between the last
+                            // movement reported and the finger going up.
+                            fun lifted(id: PointerId) = currentEvent.changes.firstOrNull { it.id == id && it.changedToUpIgnoreConsumed() }
                             val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
                             if (drag != null) {
-                                var hovered = selected
-                                fun moveTo(x: Float) {
-                                    val at = metrics.positionAt(x)
-                                    motion.follow(at)
-                                    if (at.roundToInt() != hovered) {
-                                        hovered = at.roundToInt()
-                                        haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-                                    }
-                                }
                                 moveTo(drag.position.x)
                                 horizontalDrag(drag.id) { change ->
                                     if (change.positionChange() != Offset.Zero) moveTo(change.position.x)
                                     change.consume()
                                 }
+                                lifted(drag.id)?.let { moveTo(it.position.x) }
                                 landing = hovered
+                            } else {
+                                val up = lifted(down.id)
+                                if (up != null && !up.isConsumed && abs(up.position.x - down.position.x) > viewConfiguration.touchSlop) {
+                                    up.consume()
+                                    moveTo(up.position.x)
+                                    landing = hovered
+                                }
                             }
                         } finally {
                             motion.release(landing ?: selected)

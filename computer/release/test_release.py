@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -107,6 +108,41 @@ class Release(unittest.TestCase):
             self.assertIn(sums[file].upper(), (out / f"winget/{package}/{package}.installer.yaml").read_text())
             self.assertEqual(len(list((out / "winget" / package).iterdir())), 3)
         self.assertNotIn("## ", (out / "NOTES.md").read_text())
+
+    def test_the_linux_app_has_one_name_everywhere(self):
+        """The desktop only shows the right icon and name when all of these agree."""
+        desktop = release.WORKSPACE / "crates/desktop"
+        found = re.search(r'pub const ID: &str = "(.+)";', (desktop / "src/linux.rs").read_text())[1]
+        entry = (desktop / f"linux/{found}.desktop").read_text().splitlines()
+        self.assertLessEqual({f"Icon={found}", f"StartupWMClass={found}", "Exec=fud-ai-desktop"}, set(entry))
+        for script in ["make-linux.sh", "check-linux.sh"]:
+            self.assertIn(f"\nid={found}\n", (release.HERE / "desktop" / script).read_text())
+
+    def test_the_workflow_makes_every_linux_file(self):
+        script = (release.HERE / "desktop/make-linux.sh").read_text()
+        workflow = (release.WORKSPACE.parent / ".github/workflows/computer-release.yml").read_text()
+        for name in release.INSTALLERS[2:]:
+            cpu, kind = name.removeprefix("Fud-AI-linux-").split(".")
+            self.assertIn(f"\n  {cpu}) ", script)
+            self.assertIn(f'"$name.{kind}"', script)
+            self.assertIn(f"cpu: {cpu}", workflow)
+
+    @unittest.skipIf(os.name == "nt", "needs a Linux shell")
+    def test_the_appimage_says_what_is_missing(self):
+        """AppRun starts the program, or names the command for this system when WebKitGTK isn't there."""
+        folder = self.folder / "image"
+        program = folder / "usr/bin/fud-ai-desktop"
+        release.write(folder / "AppRun", (release.WORKSPACE / "crates/desktop/linux/AppRun").read_bytes(), 0o755)
+        missing = "\tlibwebkit2gtk-4.1.so.0 => not found\n"
+        release.write(program, f"#!/bin/sh\nif [ -n \"$LD_TRACE_LOADED_OBJECTS\" ]; then cat {self.folder}/libraries; exit; fi\necho \"started with $*\"\n", 0o755)
+        run = lambda: subprocess.run([str(folder / "AppRun"), "mcp"], capture_output=True, text=True)  # noqa: E731
+        release.write(self.folder / "libraries", "\tlibc.so.6 => /lib/libc.so.6\n")
+        self.assertEqual((run().returncode, run().stdout), (0, "started with mcp\n"))
+        release.write(self.folder / "libraries", missing)
+        self.assertEqual((run().returncode, run().stdout), (1, ""))
+        self.assertIn("needs WebKitGTK 4.1", run().stderr)
+        release.write(self.folder / "libraries", "/lib/libc.so.6: version `GLIBC_2.35' not found\n" + missing)
+        self.assertIn("needs a newer Linux", run().stderr)
 
     def test_crates_get_their_public_names(self):
         copy = self.folder / "computer"

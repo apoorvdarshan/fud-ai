@@ -2,9 +2,9 @@
 
 Count calories on your computer, with the AI you already have. Use it together with the Fud AI app on your phone, or without a phone. It is free.
 
-**[Download the app for Mac or Windows](https://www.fud-ai.app/download)**. It needs macOS 12 or newer, or Windows 10 or 11.
+**[Download the app for Mac or Windows](https://www.fud-ai.app/download)**. It needs macOS 12 or newer, or Windows 10 or 11. There is an [app for Linux](#the-app-on-linux) too.
 
-Or use it from a terminal, on Linux too:
+Or use it from a terminal:
 
 ```sh
 npx fud-ai web
@@ -44,9 +44,24 @@ Friday, 25 December                         On this computer
 | | |
 | --- | --- |
 | An app with its own window, for Mac and Windows | [fud-ai.app/download](https://www.fud-ai.app/download) |
+| The same app for Linux | [Which file to take](#the-app-on-linux) |
 | With Node.js, on any system | `npm install -g fud-ai` |
 | Homebrew, on macOS and Linux | `brew install fud-ai` |
 | Without any of these | the program for the terminal, for macOS, Windows or Linux, from [Releases](https://github.com/apoorvdarshan/fud-ai/releases) |
+
+### The app on Linux
+
+The files are on [Releases](https://github.com/apoorvdarshan/fud-ai/releases?q=computer&expanded=true). Take `x64` for Intel and AMD, or `arm64` for ARM.
+
+| Your system | File | Install it |
+| --- | --- | --- |
+| Ubuntu 22.04, Linux Mint 21, Debian 12 or newer | `Fud-AI-linux-x64.deb` | `sudo apt install ./Fud-AI-linux-x64.deb` |
+| Fedora | `Fud-AI-linux-x64.rpm` | `sudo dnf install ./Fud-AI-linux-x64.rpm` |
+| Another one, or without installing | `Fud-AI-linux-x64.AppImage` | allow it to run (`chmod +x`), then open it |
+
+It needs glibc 2.35 and WebKitGTK 4.1 (2.38 or newer). The .deb and .rpm bring WebKitGTK along, and the AppImage says what to install when it is missing. For a newer version, download the same kind of file again: Fud AI tells you when there is one and never changes itself.
+
+For voice, the system needs GStreamer's “good” plugins, which most desktops have. On Wayland the window opens where the desktop puts it, because apps can't choose that there.
 
 ## Start
 
@@ -125,6 +140,8 @@ With [Rust](https://rustup.rs):
 cargo run --package fud-ai -- demo
 cargo test --workspace
 ```
+
+On Linux the app with its own window, and so `--workspace`, also needs `libwebkit2gtk-4.1-dev` (Fedora: `webkit2gtk4.1-devel`).
 
 How the parts fit: [CONTRACT.md](CONTRACT.md). How a release is made: [release/README.md](release/README.md).
 

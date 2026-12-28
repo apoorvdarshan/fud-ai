@@ -30,10 +30,12 @@ const mayNotUse = {
   camera: () => ({
     macos: t("Fud AI may not use the camera. Turn on Fud AI in System Settings, Privacy & Security, Camera, then close Fud AI and open it again."),
     windows: t("Fud AI may not use the camera. In Windows, open Settings, Privacy & security, Camera, and let desktop apps use the camera. Then try again."),
+    linux: t("The camera doesn't work here. Update this computer's system, then open Fud AI again."),
   })[desktop?.system] || t("The browser may not use the camera. Allow it next to the address, then try again."),
   microphone: () => ({
     macos: t("Fud AI may not use the microphone. Turn on Fud AI in System Settings, Privacy & Security, Microphone, then close Fud AI and open it again."),
     windows: t("Fud AI may not use the microphone. In Windows, open Settings, Privacy & security, Microphone, and let desktop apps use the microphone. Then try again."),
+    linux: t("The microphone doesn't work here. Update this computer's system, then open Fud AI again."),
   })[desktop?.system] || t("The browser may not use the microphone. Allow it next to the address, then try again."),
 };
 const cameraProblem = error => ({

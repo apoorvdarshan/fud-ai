@@ -245,7 +245,7 @@ private struct AddServingUnitSheet: View {
     }
 
     private var unit: ServingUnitOption? {
-        ServingUnitEditor.parseDecimal(weight).flatMap { ServingUnitOption.custom(named: name, grams: $0) }
+        FoodNumberSum.unitWeight.resolved(weight).flatMap { ServingUnitEditor.parseDecimal($0) }.flatMap { ServingUnitOption.custom(named: name, grams: $0) }
     }
 
     var body: some View {
@@ -257,9 +257,7 @@ private struct AddServingUnitSheet: View {
                         .focused($nameIsFocused)
                         .accessibilityIdentifier("food.unit.name")
                     FoodNutrientRow(label: "Weight of One", unit: "g") {
-                        TextField("0", text: $weight)
-                            .keyboardType(.decimalPad)
-                            .multilineTextAlignment(.trailing)
+                        FoodSumField(label: "Weight of One", text: $weight, sum: .unitWeight)
                             .frame(maxWidth: 110)
                             .accessibilityIdentifier("food.unit.weight")
                     }

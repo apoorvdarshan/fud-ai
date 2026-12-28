@@ -12,6 +12,7 @@ struct EditFoodEntryView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var nutritionUnlocked = false
+    @State private var hasUnfinishedSum = false
     // Base values (the entry's nutrition at its logged serving size)
     @State private var baseCalories: Int
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
@@ -446,6 +447,7 @@ struct EditFoodEntryView: View {
                     .listRowBackground(AppColors.appCard)
                 }
                 .settingsList()
+                .environment(\.hasUnfinishedFoodSum, $hasUnfinishedSum)
                 .estimatesMissingNutrients(of: estimatedFood, with: nutrientsEstimator)
                 .background(KeyboardDismissTapInstaller())
                 .safeAreaInset(edge: .bottom) {
@@ -485,6 +487,7 @@ struct EditFoodEntryView: View {
                             FoodMainActionButton("Reprocess", action: reprocess)
                         } else {
                             FoodMainActionButton("Save", action: saveChanges)
+                                .disabled(hasUnfinishedSum)
                         }
                     }
                 }

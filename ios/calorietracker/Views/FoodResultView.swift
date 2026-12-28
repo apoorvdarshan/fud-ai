@@ -45,6 +45,7 @@ struct FoodResultView: View {
     @State private var quantityFocusRequest = 0
     @State private var isQuantityEditing = false
     @State private var nutritionUnlocked = false
+    @State private var hasUnfinishedSum = false
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @State private var editableCalories: Int
     @State private var editableProtein: Double
@@ -453,6 +454,7 @@ struct FoodResultView: View {
                     }
                 }
                 .settingsList()
+                .environment(\.hasUnfinishedFoodSum, $hasUnfinishedSum)
                 .estimatesMissingNutrients(of: estimatedFood, with: nutrientsEstimator)
                 .background(KeyboardDismissTapInstaller())
                 .safeAreaInset(edge: .bottom) {
@@ -479,7 +481,7 @@ struct FoodResultView: View {
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         FoodMainActionButton("Log", action: logFood)
-                            .disabled(submissionGate.isSubmitting)
+                            .disabled(submissionGate.isSubmitting || hasUnfinishedSum)
                     }
                     .staysInBar()
                 }
@@ -728,13 +730,8 @@ struct IngredientEditorSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var name: String
-    @State private var grams: String
-    @State private var calories: String
-    @State private var protein: String
-    @State private var carbs: String
-    @State private var fat: String
-    /// Calories here (text and base) are in the energy unit in use; save converts to kcal.
-    @State private var nutritionBase: IngredientPortion
+    /// Calories here are in the energy unit in use; save converts to kcal.
+    @State private var numbers: IngredientNumbers
     private let energyUnit: EnergyUnit
 
     init(target: IngredientEditorTarget, onSave: @escaping (MealIngredient) -> Void, onDelete: (() -> Void)?) {
@@ -743,34 +740,23 @@ struct IngredientEditorSheet: View {
         self.onSave = onSave
         self.onDelete = onDelete
         self.energyUnit = energyUnit
-        _nutritionBase = State(initialValue: IngredientPortion(
+        _numbers = State(initialValue: IngredientNumbers(IngredientPortion(
             grams: target.ingredient.grams, calories: energyUnit.displayAmount(kcal: Double(target.ingredient.calories)),
             protein: target.ingredient.protein, carbs: target.ingredient.carbs, fat: target.ingredient.fat
-        ))
+        )))
         _name = State(initialValue: target.ingredient.name)
-        _grams = State(initialValue: MacroValueFormatter.string(target.ingredient.grams))
-        _calories = State(initialValue: String(energyUnit.displayValue(kcal: target.ingredient.calories)))
-        _protein = State(initialValue: MacroValueFormatter.string(target.ingredient.protein))
-        _carbs = State(initialValue: MacroValueFormatter.string(target.ingredient.carbs))
-        _fat = State(initialValue: MacroValueFormatter.string(target.ingredient.fat))
     }
 
     private var parsedIngredient: MealIngredient? {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmedName.isEmpty,
-              let grams = decimal(grams), grams > 0, nutritionBase.resized(to: grams) != nil,
-              let calories = decimal(calories), calories < Double(Int32.max),
-              let protein = decimal(protein),
-              let carbs = decimal(carbs),
-              let fat = decimal(fat)
-        else { return nil }
+        guard !trimmedName.isEmpty, let portion = numbers.portion else { return nil }
         var ingredient = target.ingredient
         ingredient.name = trimmedName
-        ingredient.grams = grams
-        ingredient.calories = energyUnit.kcal(fromDisplayed: calories)
-        ingredient.protein = protein
-        ingredient.carbs = carbs
-        ingredient.fat = fat
+        ingredient.grams = portion.grams
+        ingredient.calories = energyUnit.kcal(fromDisplayed: portion.calories)
+        ingredient.protein = portion.protein
+        ingredient.carbs = portion.carbs
+        ingredient.fat = portion.fat
         ingredient.referenceFood = MealIngredient.referenceFood(keptFrom: target.ingredient, edited: ingredient)
         return ingredient
     }
@@ -780,14 +766,14 @@ struct IngredientEditorSheet: View {
             Form {
                 Section("Ingredient") {
                     TextField("Name", text: $name)
-                    valueRow("Weight", text: Binding(get: { grams }, set: changeWeight), unit: "g")
-                    valueRow("Calories", text: nutritionBinding($calories), unit: energyUnit.symbol)
+                    valueRow("Weight", text: box(\.grams) { $0.setWeight($1) }, unit: "g", sum: .ingredientWeight)
+                    valueRow("Calories", text: box(\.calories) { $0.setCalories($1) }, unit: energyUnit.symbol, sum: .calories)
                 }
                 .listRowBackground(AppColors.appCard)
                 Section("Macros") {
-                    valueRow("Protein", text: nutritionBinding($protein), unit: "g")
-                    valueRow("Carbs", text: nutritionBinding($carbs), unit: "g")
-                    valueRow("Fat", text: nutritionBinding($fat), unit: "g")
+                    valueRow("Protein", text: box(\.protein) { $0.setProtein($1) }, unit: "g")
+                    valueRow("Carbs", text: box(\.carbs) { $0.setCarbs($1) }, unit: "g")
+                    valueRow("Fat", text: box(\.fat) { $0.setFat($1) }, unit: "g")
                 }
                 .listRowBackground(AppColors.appCard)
                 if let onDelete {
@@ -824,38 +810,18 @@ struct IngredientEditorSheet: View {
         target.index == nil ? String(localized: "Add Ingredient") : String(localized: "Edit Ingredient")
     }
 
-    private func changeWeight(_ text: String) {
-        grams = text
-        guard let weight = decimal(text), let scaled = nutritionBase.resized(to: weight) else { return }
-        calories = String(Int(round(scaled.calories)))
-        protein = MacroValueFormatter.string(scaled.protein)
-        carbs = MacroValueFormatter.string(scaled.carbs)
-        fat = MacroValueFormatter.string(scaled.fat)
+    private func box(
+        _ text: KeyPath<IngredientNumbers, String>, set: @escaping (inout IngredientNumbers, String) -> Void
+    ) -> Binding<String> {
+        Binding(get: { numbers[keyPath: text] }, set: { set(&numbers, $0) })
     }
 
-    private func nutritionBinding(_ field: Binding<String>) -> Binding<String> {
-        Binding(get: { field.wrappedValue }, set: { value in
-            field.wrappedValue = value
-            guard let weight = decimal(grams), weight > 0,
-                  let energy = decimal(calories), let p = decimal(protein),
-                  let c = decimal(carbs), let f = decimal(fat) else { return }
-            nutritionBase = IngredientPortion(grams: weight, calories: energy, protein: p, carbs: c, fat: f)
-        })
-    }
-
-    private func valueRow(_ label: String, text: Binding<String>, unit: String) -> some View {
+    private func valueRow(_ label: String, text: Binding<String>, unit: String, sum: FoodNumberSum = .macro) -> some View {
         FoodNutrientRow(label: label, unit: unit) {
-            TextField("0", text: text)
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
+            FoodSumField(label: label, text: text, sum: sum)
                 .frame(maxWidth: 110)
+                .accessibilityIdentifier("ingredient.\(label.lowercased())")
         }
-    }
-
-    private func decimal(_ value: String) -> Double? {
-        let normalized = value.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")
-        guard let number = Double(normalized), number.isFinite, number >= 0 else { return nil }
-        return number
     }
 }
 
@@ -1162,6 +1128,9 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
     var placeholder: String = "0"
     var accessibilityLabel: String? = nil
     var showsCalculatorToolbar = false
+    /// For the number boxes beside Quantity, which take other results than it does (`FoodSumField`).
+    var sum: FoodNumberSum? = nil
+    var look: FoodSumField.Look? = nil
 
     func makeUIView(context: Context) -> UITextField {
         let textField = UITextField()
@@ -1175,6 +1144,7 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
             for: body.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: 0) } ?? body
         )
         textField.adjustsFontForContentSizeCategory = true
+        if let look { apply(look, to: textField, isRightToLeft: context.environment.layoutDirection == .rightToLeft) }
         context.coordinator.textField = textField
         textField.inputAccessoryView = context.coordinator.makeInputAccessoryView()
         textField.addTarget(context.coordinator, action: #selector(Coordinator.textDidChange(_:)), for: .editingChanged)
@@ -1188,14 +1158,39 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
         textField.keyboardType = keyboardType
         textField.placeholder = placeholder
         textField.accessibilityLabel = accessibilityLabel
+        if let look { textField.textColor = UIColor(look.color) }
+        context.coordinator.update(text: $text, onEditingChanged: onEditingChanged)
         context.coordinator.refreshPreview(for: text)
         if context.coordinator.lastFocusRequest != focusRequest {
             context.coordinator.lastFocusRequest = focusRequest
             DispatchQueue.main.async {
+                // A tap inside a number being typed only moves the cursor.
+                if look != nil, textField.isFirstResponder { return }
                 textField.becomeFirstResponder()
                 Self.moveCaretToEnd(in: textField)
             }
         }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextField, context: Context) -> CGSize? {
+        guard let look, let font = uiView.font else { return nil }
+        let shown = text.isEmpty ? placeholder : text
+        // Room for the cursor after the last digit.
+        let ideal = ceil((shown as NSString).size(withAttributes: [.font: font]).width) + 4
+        let width = proposal.width ?? ideal
+        return CGSize(width: look.hugsText ? min(ideal, width) : width, height: ceil(font.lineHeight))
+    }
+
+    private func apply(_ look: FoodSumField.Look, to textField: UITextField, isRightToLeft: Bool) {
+        textField.font = look.font
+        textField.adjustsFontSizeToFitWidth = true
+        textField.minimumFontSize = look.font.pointSize * 0.7
+        // A sum reads from left to right in every language.
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.baseWritingDirection = .leftToRight
+        paragraph.alignment = (look.alignment == .leading) == isRightToLeft ? .right : .left
+        textField.defaultTextAttributes[.paragraphStyle] = paragraph
+        textField.textAlignment = paragraph.alignment
     }
 
     func makeCoordinator() -> Coordinator {
@@ -1203,7 +1198,8 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
             text: $text,
             focusRequest: focusRequest,
             onEditingChanged: onEditingChanged,
-            showsCalculatorToolbar: showsCalculatorToolbar
+            showsCalculatorToolbar: showsCalculatorToolbar,
+            sum: sum
         )
     }
 
@@ -1215,8 +1211,11 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
     final class Coordinator: NSObject, UITextFieldDelegate {
         @Binding private var text: String
         var lastFocusRequest: Int
-        private let onEditingChanged: (Bool) -> Void
+        private var onEditingChanged: (Bool) -> Void
         private let showsCalculatorToolbar: Bool
+        private let sum: FoodNumberSum?
+        /// What an unfinished sum goes back to when the box is left.
+        private var lastUsable = ""
         weak var textField: UITextField?
         private weak var equalsButton: UIButton?
 
@@ -1224,16 +1223,24 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
             text: Binding<String>,
             focusRequest: Int,
             onEditingChanged: @escaping (Bool) -> Void,
-            showsCalculatorToolbar: Bool
+            showsCalculatorToolbar: Bool,
+            sum: FoodNumberSum?
         ) {
             self._text = text
             self.lastFocusRequest = focusRequest
             self.onEditingChanged = onEditingChanged
             self.showsCalculatorToolbar = showsCalculatorToolbar
+            self.sum = sum
+        }
+
+        func update(text: Binding<String>, onEditingChanged: @escaping (Bool) -> Void) {
+            _text = text
+            self.onEditingChanged = onEditingChanged
         }
 
         @objc func textDidChange(_ textField: UITextField) {
             text = textField.text ?? ""
+            noteUsable(text)
             refreshPreview(for: text)
         }
 
@@ -1320,6 +1327,7 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
         }
 
         func textFieldDidBeginEditing(_ textField: UITextField) {
+            noteUsable(textField.text ?? "")
             onEditingChanged(true)
             DispatchQueue.main.async {
                 EndEditingDecimalTextField.moveCaretToEnd(in: textField)
@@ -1327,19 +1335,31 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
         }
 
         func textFieldDidEndEditing(_ textField: UITextField) {
+            let typed = textField.text ?? ""
+            if let sum, FoodNumberSum.isSum(typed) {
+                replaceText(with: sum.resolved(typed) ?? lastUsable)
+            }
             onEditingChanged(false)
         }
 
         func refreshPreview(for expression: String) {
-            guard showsCalculatorToolbar,
-                  ServingAmountExpression.containsOperation(expression),
-                  let result = ServingAmountExpression.evaluate(expression),
-                  result > 0
-            else {
+            guard showsCalculatorToolbar, let result = result(of: expression) else {
                 equalsButton?.setTitle("=", for: .normal)
                 return
             }
-            equalsButton?.setTitle("= \(ServingUnitEditor.formatQuantity(result))", for: .normal)
+            equalsButton?.setTitle("= \(result)", for: .normal)
+        }
+
+        /// The result of a finished sum, as the box writes it.
+        private func result(of expression: String) -> String? {
+            if let sum { return FoodNumberSum.isSum(expression) ? sum.resolved(expression) : nil }
+            guard ServingAmountExpression.containsOperation(expression),
+                  let result = ServingAmountExpression.evaluate(expression), result > 0 else { return nil }
+            return ServingUnitEditor.formatQuantity(result)
+        }
+
+        private func noteUsable(_ typed: String) {
+            if let usable = sum?.resolved(typed) { lastUsable = usable }
         }
 
         private func append(operation: Character) {
@@ -1347,6 +1367,10 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
         }
 
         private func collapseExpressionIfValid() {
+            if sum != nil {
+                if let result = result(of: text) { replaceText(with: result) }
+                return
+            }
             guard let result = ServingAmountExpression.evaluate(text), result > 0 else { return }
             replaceText(with: ServingUnitEditor.formatQuantity(result))
         }
@@ -1354,6 +1378,7 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
         private func replaceText(with newValue: String) {
             text = newValue
             textField?.text = newValue
+            noteUsable(newValue)
             refreshPreview(for: newValue)
             if let textField {
                 EndEditingDecimalTextField.moveCaretToEnd(in: textField)

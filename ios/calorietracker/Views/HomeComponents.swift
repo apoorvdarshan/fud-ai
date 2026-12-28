@@ -407,7 +407,8 @@ struct NutrientPickerSheet: View {
                     Button("Cancel") { dismiss() }
                 }
 
-                ToolbarItem(placement: .topBarLeading) {
+                // Beside Cancel it would cut off the widget's longer title.
+                ToolbarItem(placement: isWidget ? .bottomBar : .topBarLeading) {
                     Button("Reset") {
                         draftSelection = defaultSelection
                     }

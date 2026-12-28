@@ -429,15 +429,8 @@ struct ChatView: View {
         .padding(.top, 4)
     }
 
-    /// The round controls of the message bar: one size and shape, in a target of at least 44 pt.
     private func composerIcon(_ systemImage: String, tint: Color, fill: Color) -> some View {
-        Image(systemName: systemImage)
-            .font(.system(size: composerControlSize * 0.4, weight: .bold))
-            .foregroundStyle(tint)
-            .frame(width: composerControlSize, height: composerControlSize)
-            .background(fill, in: Circle())
-            .frame(minWidth: 44, minHeight: 44)
-            .contentShape(Circle())
+        RoundControlIcon(systemImage: systemImage, tint: tint, fill: fill)
     }
 
     private var attachMenu: some View {

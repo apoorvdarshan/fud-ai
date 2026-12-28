@@ -89,6 +89,7 @@ struct ProfileView: View {
     @AppStorage("readStoreUpdateVersion") private var readStoreUpdateVersion = ""
     @Binding private var updateState: AppUpdateState
     private let refreshUpdateState: () async -> Void
+    @State private var instructionsDictation = NoteDictation()
     private let settingsCategory: ProfileSettingsCategory?
     private let target: SettingsTarget
 
@@ -795,7 +796,7 @@ struct ProfileView: View {
                 }
 
                 if settingsCategory == .aiProviders {
-                    AIProviderSettingsSections(target: target)
+                    AIProviderSettingsSections(target: target, dictation: instructionsDictation)
                 }
 
                 if settingsCategory == .speechToText {
@@ -961,6 +962,7 @@ struct ProfileView: View {
                 }
             }
             .settingsList()
+            .onDisappear { instructionsDictation.discard() }
             .modifier(SettingsKeyboardDismissalModifier())
             .sheet(isPresented: $showExportDiary) {
                 ExportDiaryView()

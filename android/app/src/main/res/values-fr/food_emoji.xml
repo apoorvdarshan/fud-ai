@@ -8,4 +8,5 @@
     <string name="food_icon_title">Icône de l’aliment</string>
     <string name="settings_automatic_emojis">Emojis d’aliments automatiques</string>
     <string name="settings_automatic_emojis_note">Trouve un emoji pour les aliments scannés ou saisis à la main. Le nom de l’aliment est envoyé à l’IA que vous avez choisie. Avec l’IA hébergée, votre téléphone le choisit et aucun scan n’est utilisé.</string>
+    <string name="food_photo_load_failed">Impossible de charger cette photo.</string>
 </resources>

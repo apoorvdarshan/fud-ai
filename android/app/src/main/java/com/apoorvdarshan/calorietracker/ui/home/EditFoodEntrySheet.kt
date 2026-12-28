@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AminoAcid
+import com.apoorvdarshan.calorietracker.models.FoodEmoji
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
@@ -93,8 +95,8 @@ fun EditFoodEntrySheet(
     analyzeIngredientText: suspend (String) -> FoodAnalysis,
     lookupIngredientBarcode: suspend (String) -> FoodAnalysis,
     analyzeIngredientImage: suspend (ByteArray) -> FoodAnalysis,
-    onReprocess: suspend (updatedEntry: FoodEntry, updatedNote: String) -> FoodAnalysis,
-    onSave: (FoodEntry) -> Unit,
+    onReprocess: suspend (updatedEntry: FoodEntry, updatedNote: String, addedPhoto: ByteArray?) -> FoodAnalysis,
+    onSave: (updatedEntry: FoodEntry, addedPhoto: ByteArray?) -> Unit,
     onToggleFavorite: () -> Unit,
     onDelete: () -> Unit,
     onDismiss: () -> Unit
@@ -108,6 +110,20 @@ fun EditFoodEntrySheet(
     val productInfoHiddenFields by container.prefs.productInfoHiddenFields.collectAsState(initial = emptySet())
     // Stage removals separately so tapping × does not reset the other editor fields.
     var removedImageFilenames by remember(entry) { mutableStateOf(emptySet<String>()) }
+    var emoji by remember(entry) { mutableStateOf(entry.emoji) }
+    // Chosen here, so neither a recalculation nor the automatic emoji replaces it.
+    var didPickEmoji by remember(entry) { mutableStateOf(false) }
+    var showIconChooser by remember { mutableStateOf(false) }
+    // A photo added here, only possible while there is no other. It gets its file when the entry is saved.
+    var addedPhoto by remember(entry) { mutableStateOf<ByteArray?>(null) }
+    var offersRecalculation by remember(entry) { mutableStateOf(false) }
+    // The automatic emoji can arrive while this page is open; saving must not undo it.
+    LaunchedEffect(entry) {
+        container.foodRepository.entries.collect { entries ->
+            if (didPickEmoji || emoji != entry.emoji) return@collect
+            entries.firstOrNull { it.id == entry.id }?.let { emoji = it.emoji }
+        }
+    }
     var previewPhotoIndex by remember { mutableStateOf<Int?>(null) }
     var viewerBitmaps by remember { mutableStateOf<List<Bitmap>?>(null) }
     var noteText by remember(entry) { mutableStateOf(entry.customNote ?: "") }
@@ -216,6 +232,7 @@ fun EditFoodEntrySheet(
             loggedDate == initialLoggedAt.toLocalDate() &&
             loggedTime == initialLoggedAt.toLocalTime().withSecond(0).withNano(0)
         ) entry.timestamp else loggedDate.atTime(loggedTime).atZone(zone).toInstant(),
+        emoji = emoji,
         mealType = mealType,
         customNote = noteText.trim().takeIf { it.isNotEmpty() },
         servingSizeGrams = servingGrams.takeIf { servingSizeIsKnown },
@@ -242,8 +259,10 @@ fun EditFoodEntrySheet(
             isReprocessing = true
             errorText = null
             try {
-                val newAnalysis = onReprocess(buildUpdated(), noteText)
+                val newAnalysis = onReprocess(buildUpdated(), noteText, addedPhoto)
                 keptRecipeSplit = null
+                if (!didPickEmoji) emoji = newAnalysis.emoji
+                offersRecalculation = false
                 currentBaseEntry = currentBaseEntry.withMicros(MealMicronutrientSnapshot.from(newAnalysis)).copy(
                     name = newAnalysis.name,
                     calories = newAnalysis.calories,
@@ -272,7 +291,6 @@ fun EditFoodEntrySheet(
                         newAnalysis.selectedServingQuantity ?: 1.0
                     },
                     customNote = noteText.trim().takeIf { it.isNotEmpty() },
-                    emoji = newAnalysis.emoji,
                     ingredients = newAnalysis.ingredients,
                     aiAllergens = newAnalysis.aiAllergens
                 )
@@ -303,7 +321,7 @@ fun EditFoodEntrySheet(
             onCancel = onDismiss,
             onPrimary = {
                 if (!isReprocessing) {
-                    if (noteChanged) reprocess() else onSave(buildUpdated())
+                    if (noteChanged) reprocess() else onSave(buildUpdated(), addedPhoto)
                 }
             }
         )
@@ -313,10 +331,12 @@ fun EditFoodEntrySheet(
         }
         val photos by produceState<List<Pair<String, Bitmap>>?>(
             initialValue = if (visibleFilenames.isEmpty()) emptyList() else null,
-            visibleFilenames
+            visibleFilenames,
+            addedPhoto
         ) {
             value = withContext(Dispatchers.IO) {
-                visibleFilenames.mapNotNull { filename ->
+                val added = addedPhoto?.let(::decodeAddedPhoto)?.let { ADDED_PHOTO to it }
+                listOfNotNull(added) + visibleFilenames.mapNotNull { filename ->
                     container.imageStore.loadForViewer(filename, GALLERY_MAX_DIMENSION)
                         ?.let { filename to it }
                 }
@@ -336,14 +356,14 @@ fun EditFoodEntrySheet(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
             if (hasPhotos) item {
-                LaunchedEffect(previewPhotoIndex, visibleFilenames) {
+                LaunchedEffect(previewPhotoIndex, visibleFilenames, addedPhoto) {
                     val index = previewPhotoIndex
                     if (index == null) {
                         viewerBitmaps = null
                         return@LaunchedEffect
                     }
                     viewerBitmaps = withContext(Dispatchers.IO) {
-                        visibleFilenames.mapNotNull { filename ->
+                        listOfNotNull(addedPhoto?.let(::decodeAddedPhoto)) + visibleFilenames.mapNotNull { filename ->
                             container.imageStore.loadForViewer(filename)
                                 ?: container.imageStore.loadForViewer(filename, GALLERY_MAX_DIMENSION)
                         }
@@ -352,20 +372,45 @@ fun EditFoodEntrySheet(
                 FoodPhotoStrip(
                     photos = photos,
                     onOpen = { previewPhotoIndex = it },
-                    onRemove = { removedImageFilenames = removedImageFilenames + it },
+                    onRemove = {
+                        if (it == ADDED_PHOTO) {
+                            addedPhoto = null
+                            offersRecalculation = false
+                        } else {
+                            removedImageFilenames = removedImageFilenames + it
+                        }
+                    },
                     removeEnabled = !isReprocessing
                 )
+            }
+
+            if (offersRecalculation) item {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SheetPillCard {
+                        SheetActionRow(stringResource(R.string.food_recalculate), Icons.Filled.AutoAwesome) {
+                            if (!isReprocessing) reprocess()
+                        }
+                    }
+                    Text(
+                        errorText ?: stringResource(R.string.food_recalculate_note),
+                        color = if (errorText != null) MaterialTheme.colorScheme.error else sheetGrey,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                }
             }
 
             item {
                 FoodSummaryCard(
                     name = name,
                     onNameChange = { name = it },
-                    emoji = if (hasPhotos) null else currentBaseEntry.emoji ?: "🍽",
+                    emoji = if (hasPhotos) null else emoji?.takeIf { it.isNotBlank() } ?: FoodEmoji.PLACEHOLDER,
                     calories = scaledInt(currentBaseEntry.calories),
                     protein = scaledMacro(currentBaseEntry.protein),
                     carbs = scaledMacro(currentBaseEntry.carbs),
                     fat = scaledMacro(currentBaseEntry.fat),
+                    onChangeIcon = { showIconChooser = true },
                     footer = if (entry.repeatingFoodId != null) { { RepeatsCaption() } } else null
                 )
             }
@@ -579,6 +624,22 @@ fun EditFoodEntrySheet(
     }
     }
 
+    FoodIconChooser(
+        shown = showIconChooser,
+        selected = emoji,
+        container = container,
+        onEmoji = {
+            emoji = it
+            didPickEmoji = true
+        },
+        onPhoto = {
+            errorText = null
+            addedPhoto = it
+            offersRecalculation = true
+        },
+        onDismiss = { showIconChooser = false }
+    )
+
     if (showDatePicker) {
         SheetDatePickerDialog(
             initialDate = loggedDate,
@@ -671,3 +732,6 @@ fun EditFoodEntrySheet(
 }
 
 private const val GALLERY_MAX_DIMENSION = 720
+
+/** Stands for the photo without a file yet among the filenames of the others. */
+private const val ADDED_PHOTO = "added"

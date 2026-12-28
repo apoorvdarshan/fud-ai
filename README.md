@@ -176,6 +176,7 @@ AI numbers are estimates, and they depend on the photo, your description and the
 - **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)
 - **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases. Shortcuts actions also log water, read a day's diary, edit or delete an entry, and export the diary as JSON or CSV
 - **Manual Entry** — log known calories and macros without AI
+- **Food emojis** — scanned and manual foods get a fitting emoji by themselves (can be turned off); tap a food’s emoji on its edit page to pick another or add a photo
 - **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth. You can also name your own, such as “one yogurt”
 - **Review nutrition unlock** — correct calories, macros, and detailed nutrients before logging, then lock again so serving changes scale from your edits
 - **Meal What if?** — preview how a reviewed meal changes today's calories and macros, then ask AI for a practical suggestion before logging

@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.glance.appwidget.updateAll
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.AiModelGroup
+import com.apoorvdarshan.calorietracker.data.AutomaticFoodEmoji
 import com.apoorvdarshan.calorietracker.data.BodyFatRepository
 import com.apoorvdarshan.calorietracker.data.BodyMeasurementRepository
 import com.apoorvdarshan.calorietracker.data.ChatRepository
@@ -51,6 +52,7 @@ import com.apoorvdarshan.calorietracker.services.DailyHealthEnergyEvidence
 import com.apoorvdarshan.calorietracker.services.GoalEvidence
 import com.apoorvdarshan.calorietracker.services.GoalEvidenceBuilder
 import com.apoorvdarshan.calorietracker.models.AiProviderCatalog
+import com.apoorvdarshan.calorietracker.models.FoodEmojiList
 import com.apoorvdarshan.calorietracker.models.UserProfile
 import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
 import com.apoorvdarshan.calorietracker.models.WorkoutRestTimer
@@ -623,6 +625,23 @@ class AppContainer(app: FudAIApp) {
             referenceFoods = referenceFoods, appLanguage = ::shownAppLanguage, signIn = aiSignIn
         )
     }
+
+    /** The bundled food words: the emojis of Edit Food, and the automatic ones no AI finds. */
+    val foodEmojis by lazy { FoodEmojiList.parse(assetText(FoodEmojiList.ASSET_NAME)) }
+
+    init {
+        val automaticFoodEmoji = AutomaticFoodEmoji(
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+            isEnabled = { prefs.automaticFoodEmojis.first() },
+            diary = { prefs.foodEntries.first() },
+            save = foodRepository::setAutomaticEmoji,
+            askAi = { foodAnalysis.foodEmoji(it) },
+            words = { foodEmojis },
+            language = ::shownAppLanguage
+        )
+        foodRepository.onFoodLogged = { automaticFoodEmoji.entryLogged(it) }
+    }
+
     val chatService by lazy { ChatService(prefs, keyStore, localGemma = localGemma, hosted = hostedAccess, signIn = aiSignIn) }
     val speechService by lazy {
         SpeechService(prefs, keyStore, localWhisper = localWhisper, hosted = hostedAccess, localSpeech = localSpeech)

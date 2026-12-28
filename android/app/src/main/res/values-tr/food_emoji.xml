@@ -8,4 +8,5 @@
     <string name="food_icon_title">Yiyecek Simgesi</string>
     <string name="settings_automatic_emojis">Otomatik Yiyecek Emojileri</string>
     <string name="settings_automatic_emojis_note">Taradığın veya elle girdiğin yiyecekler için emoji bulur. Yiyeceğin adı seçtiğin yapay zekâya gönderilir. Barındırılan yapay zekâda emojiyi telefonun seçer ve tarama harcanmaz.</string>
+    <string name="food_photo_load_failed">Bu fotoğraf yüklenemedi.</string>
 </resources>

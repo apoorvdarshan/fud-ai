@@ -8,4 +8,5 @@
     <string name="food_icon_title">Pictograma alimentului</string>
     <string name="settings_automatic_emojis">Emoji automate pentru alimente</string>
     <string name="settings_automatic_emojis_note">Găsește un emoji pentru alimentele pe care le scanezi sau le introduci manual. Numele este trimis către AI-ul ales de tine. Cu AI găzduită, îl alege telefonul și nu se consumă nicio scanare.</string>
+    <string name="food_photo_load_failed">Fotografia nu a putut fi încărcată.</string>
 </resources>

@@ -9,4 +9,5 @@
     <string name="food_icon_title">Food Icon</string>
     <string name="settings_automatic_emojis">Automatic Food Emojis</string>
     <string name="settings_automatic_emojis_note">Finds an emoji for foods you scan or enter by hand. The food’s name is sent to the AI you chose. With hosted AI, your phone picks it and no scan is used.</string>
+    <string name="food_photo_load_failed">Couldn’t load that photo.</string>
 </resources>

@@ -13,6 +13,7 @@ struct FoodIconPicker: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var typed = ""
+    @State private var emojis: [String] = []
 
     var body: some View {
         NavigationStack {
@@ -34,7 +35,7 @@ struct FoodIconPicker: View {
                             if let emoji = FoodEmoji.last(in: text) { choose(emoji) }
                         }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 4)], spacing: 4) {
-                        ForEach(FoodEmojiList.bundled.emojis, id: \.self) { emoji in
+                        ForEach(emojis, id: \.self) { emoji in
                             Button { choose(emoji) } label: {
                                 Text(emoji)
                                     .font(.system(size: 28))
@@ -65,6 +66,7 @@ struct FoodIconPicker: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .task { emojis = await Task.detached { FoodEmojiList.bundled.emojis }.value }
     }
 
     private func photoButton(_ title: LocalizedStringKey, systemImage: String, source: PhotoSource) -> some View {

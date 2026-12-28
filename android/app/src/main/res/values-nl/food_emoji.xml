@@ -8,4 +8,5 @@
     <string name="food_icon_title">Voedingspictogram</string>
     <string name="settings_automatic_emojis">Automatische voedingsemoji’s</string>
     <string name="settings_automatic_emojis_note">Zoekt een emoji voor voeding die je scant of zelf invoert. De naam gaat naar de AI die je hebt gekozen. Met gehoste AI kiest je telefoon hem en kost het geen scan.</string>
+    <string name="food_photo_load_failed">Die foto kon niet worden geladen.</string>
 </resources>

@@ -8,4 +8,5 @@
     <string name="food_icon_title">رمز الطعام</string>
     <string name="settings_automatic_emojis">رموز تعبيرية تلقائية للطعام</string>
     <string name="settings_automatic_emojis_note">يجد رمزًا تعبيريًا للأطعمة التي تمسحها أو تدخلها يدويًا. يُرسل اسم الطعام إلى الذكاء الاصطناعي الذي اخترته. مع الذكاء الاصطناعي المستضاف، يختاره هاتفك ولا تُستهلك أي عملية مسح.</string>
+    <string name="food_photo_load_failed">تعذّر تحميل الصورة.</string>
 </resources>

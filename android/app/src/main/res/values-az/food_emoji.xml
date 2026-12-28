@@ -8,4 +8,5 @@
     <string name="food_icon_title">Yemək ikonası</string>
     <string name="settings_automatic_emojis">Yeməklər üçün avtomatik emoji</string>
     <string name="settings_automatic_emojis_note">Skan etdiyiniz və ya əl ilə daxil etdiyiniz yeməklər üçün emoji tapır. Yeməyin adı seçdiyiniz süni intellektə göndərilir. Hostinqli süni intellektlə onu telefonunuz seçir və skan istifadə olunmur.</string>
+    <string name="food_photo_load_failed">Bu fotonu yükləmək mümkün olmadı.</string>
 </resources>

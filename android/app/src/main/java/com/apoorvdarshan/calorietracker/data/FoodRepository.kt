@@ -12,6 +12,7 @@ import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.combineFoodEntries
 import com.apoorvdarshan.calorietracker.services.ReviewPrompter
 import com.apoorvdarshan.calorietracker.models.MealType
+import com.apoorvdarshan.calorietracker.models.withAutomaticEmoji
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.services.health.HealthConnectManager
 import com.apoorvdarshan.calorietracker.services.health.NutritionWriteGate
@@ -37,6 +38,9 @@ class FoodRepository(
     /** Sends something when the local day changes, so planned food starts counting then. */
     dayChanges: Flow<Any?> = flowOf(Unit)
 ) {
+    /** Only food someone just logged or a repeating food added: not a combined meal, a restore or an import. */
+    var onFoodLogged: ((FoodEntry) -> Unit)? = null
+
     /** Everything stored, with the food planned for later days (#840): the diary, photos, backup, editing. */
     val entries: Flow<List<FoodEntry>> = prefs.foodEntries
 
@@ -92,6 +96,7 @@ class FoodRepository(
         if (!prefs.appendFoodEntry(entry, duringFast = FoodPlanning.isPlanned(entry))) return false
         // Don't hold Log on Health Connect: a stalled binder call froze the Review Food sheet.
         healthRetry.syncInBackground(entry, isUpdate = false)
+        onFoodLogged?.invoke(entry)
         // One-time organic review moment: the first successful food log (iOS parity).
         if (!prefs.reviewPromptedAfterFirstLog.first()) {
             prefs.setReviewPromptedAfterFirstLog(true)
@@ -110,7 +115,16 @@ class FoodRepository(
         // The fast is checked inside the diary's transaction, so one that starts meanwhile still refuses them.
         val added = prefs.appendFoodEntriesWith(plan)
         added.forEach { healthRetry.syncInBackground(it, isUpdate = false) }
+        added.forEach { onFoodLogged?.invoke(it) }
         return added
+    }
+
+    /**
+     * Fills in the emoji of a food that was just logged. Nothing else about it changes, so this
+     * is not an edit: Health Connect isn't written again.
+     */
+    suspend fun setAutomaticEmoji(emoji: String, entry: FoodEntry) {
+        prefs.updateFoodEntries { it.withAutomaticEmoji(emoji, entry) }
     }
 
     suspend fun updateEntry(entry: FoodEntry) {

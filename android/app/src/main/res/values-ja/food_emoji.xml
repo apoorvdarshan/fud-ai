@@ -8,4 +8,5 @@
     <string name="food_icon_title">食べ物のアイコン</string>
     <string name="settings_automatic_emojis">食べ物の絵文字を自動で追加</string>
     <string name="settings_automatic_emojis_note">スキャンまたは手入力した食べ物に絵文字を付けます。食べ物の名前は選んだAIに送信されます。ホスト型AIの場合はスマートフォンが選び、スキャンは消費しません。</string>
+    <string name="food_photo_load_failed">写真を読み込めませんでした。</string>
 </resources>

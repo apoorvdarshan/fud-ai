@@ -40,7 +40,6 @@ struct EditFoodEntryView: View {
     @State private var pickedPhotoItem: PhotosPickerItem?
     /// A photo added here, in the diary's own quality. It is stored when the entry is saved.
     @State private var addedPhoto: Data?
-    @State private var addedPhotoIsFromCamera = false
     @State private var offersRecalculation = false
     @State private var photoError: String?
     @State private var customNote: String
@@ -528,7 +527,7 @@ struct EditFoodEntryView: View {
                 .onChange(of: capturedImage) { _, image in
                     guard let image else { return }
                     capturedImage = nil
-                    add(image, fromCamera: true)
+                    add(image)
                 }
                 .photosPicker(isPresented: $showPhotoLibrary, selection: $pickedPhotoItem, matching: .images)
                 .onChange(of: pickedPhotoItem) { _, item in
@@ -536,7 +535,7 @@ struct EditFoodEntryView: View {
                     pickedPhotoItem = nil
                     Task {
                         if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
-                            add(image, fromCamera: false)
+                            add(image)
                         } else {
                             photoError = String(localized: "Couldn't load that photo.")
                         }
@@ -570,14 +569,13 @@ struct EditFoodEntryView: View {
     }
 
     /// The same quality as the photos of food logged from the review page.
-    private func add(_ image: UIImage, fromCamera: Bool) {
+    private func add(_ image: UIImage) {
         guard let data = image.jpegData(compressionQuality: 0.5) else {
             photoError = String(localized: "Couldn't load that photo.")
             return
         }
         reprocessingError = nil
         addedPhoto = data
-        addedPhotoIsFromCamera = fromCamera
         offersRecalculation = true
     }
 
@@ -661,7 +659,7 @@ struct EditFoodEntryView: View {
     }
 
     private func saveChanges() {
-        if foodStore.updateEntry(withEditedPhotos(editedEntry)), addedPhotoIsFromCamera, let addedPhoto {
+        if foodStore.updateEntry(withEditedPhotos(editedEntry)), let addedPhoto {
             MealPhotoGalleryExport.saveToGalleryIfEnabled(data: addedPhoto)
         }
         dismiss()

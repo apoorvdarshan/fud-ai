@@ -5,6 +5,8 @@ import Foundation
 
 /// What counts as an emoji, and which foods still need one.
 nonisolated enum FoodEmoji {
+    /// The stand-in a barcode lookup gives, without the invisible character that may follow it.
+    private static let standIn = "🏷"
     /// What a food without an emoji shows on its edit page.
     static let placeholder = "🍽️"
 
@@ -21,7 +23,7 @@ nonisolated enum FoodEmoji {
     /// Whether `emoji` is missing or only the stand-in a barcode lookup gives.
     static func isFallback(_ emoji: String?) -> Bool {
         let plain = plain(emoji ?? "")
-        return plain.isEmpty || FoodEmojiList.bundled.fallbacks.contains { Self.plain($0) == plain }
+        return plain.isEmpty || plain == standIn
     }
 
     /// The food's name as the AI gets it: one line of at most 100 characters. It can come from a
@@ -82,35 +84,32 @@ nonisolated enum FoodEmoji {
 /// The bundled food words, `food_emojis.json`: the emojis of the picker, and what a food's name
 /// is matched with when no AI answers.
 nonisolated struct FoodEmojiList: Sendable {
-    let fallbacks: [String]
     let emojis: [String]
 
     private struct Word { let language: String; let index: Int }
     private let words: [String: [Word]]
     private let longest: Int
 
-    /// Read once, on first use, from any thread. Empty when the file can't be read.
+    /// Read once, on first use. That takes a moment, so never on the main thread. Empty when the file can't be read.
     static let bundled: FoodEmojiList = {
         let list = Bundle.main.url(forResource: "food_emojis", withExtension: "json")
             .flatMap { try? Data(contentsOf: $0) }
             .flatMap(FoodEmojiList.init(json:))
         assert(list != nil, "food_emojis.json could not be read")
-        return list ?? FoodEmojiList(fallbacks: ["🏷️"], foods: [])
+        return list ?? FoodEmojiList(foods: [])
     }()
 
     private struct File: Decodable {
         struct Food: Decodable { let emoji: String; let words: [String: [String]] }
-        let fallbacks: [String]
         let foods: [Food]
     }
 
     init?(json: Data) {
         guard let file = try? JSONDecoder().decode(File.self, from: json) else { return nil }
-        self.init(fallbacks: file.fallbacks, foods: file.foods)
+        self.init(foods: file.foods)
     }
 
-    private init(fallbacks: [String], foods: [File.Food]) {
-        self.fallbacks = fallbacks
+    private init(foods: [File.Food]) {
         emojis = foods.map(\.emoji)
         var words: [String: [Word]] = [:]
         for (index, food) in foods.enumerated() {

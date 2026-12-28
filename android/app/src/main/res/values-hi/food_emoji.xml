@@ -8,4 +8,5 @@
     <string name="food_icon_title">खाने का आइकन</string>
     <string name="settings_automatic_emojis">खाने के लिए अपने-आप इमोजी</string>
     <string name="settings_automatic_emojis_note">स्कैन किए या हाथ से डाले गए खाने के लिए इमोजी ढूंढता है। खाने का नाम आपके चुने हुए AI को भेजा जाता है। होस्टेड AI के साथ इसे आपका फ़ोन चुनता है और कोई स्कैन खर्च नहीं होता।</string>
+    <string name="food_photo_load_failed">वह फ़ोटो लोड नहीं हो सकी।</string>
 </resources>

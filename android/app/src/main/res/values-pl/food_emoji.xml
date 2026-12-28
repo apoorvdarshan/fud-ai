@@ -8,4 +8,5 @@
     <string name="food_icon_title">Ikona produktu</string>
     <string name="settings_automatic_emojis">Automatyczne emoji produktów</string>
     <string name="settings_automatic_emojis_note">Dobiera emoji do produktów, które skanujesz lub wpisujesz ręcznie. Nazwa produktu trafia do wybranej przez ciebie AI. Przy hostowanej AI wybiera je telefon i nie zużywa to skanu.</string>
+    <string name="food_photo_load_failed">Nie udało się wczytać tego zdjęcia.</string>
 </resources>

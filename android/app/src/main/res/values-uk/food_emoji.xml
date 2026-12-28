@@ -8,4 +8,5 @@
     <string name="food_icon_title">Значок їжі</string>
     <string name="settings_automatic_emojis">Автоматичні емодзі їжі</string>
     <string name="settings_automatic_emojis_note">Добирає емодзі для їжі, яку ви скануєте або вводите вручну. Назва надсилається вибраному вами ШІ. З хмарним ШІ емодзі вибирає телефон, і сканування не витрачаються.</string>
+    <string name="food_photo_load_failed">Не вдалося завантажити це фото.</string>
 </resources>

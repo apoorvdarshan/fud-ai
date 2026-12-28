@@ -197,7 +197,8 @@ private class SettingsIndex(res: Resources) {
                 S.settings_theme_color, S.health_insights_settings_age, S.health_insights_settings_diet, aliases = "vibration mode",
                 choices = AppLanguage.supportedTags.map(AppLanguage::displayName))
             add(S.settings_default_to_grams, S.settings_save_photos_to_gallery, S.settings_auto_detect_barcodes,
-                target = SettingsTarget.LOGGING, aliases = "camera")
+                S.settings_automatic_emojis,
+                target = SettingsTarget.LOGGING, aliases = "camera icon")
             add(S.settings_week_starts, S.settings_energy_unit, S.share_links_title,
                 target = SettingsTarget.UNITS, aliases = "monday sunday kcal kilojoules")
             add(S.settings_quick_actions, S.settings_app_icon_shortcuts, target = SettingsTarget.QUICK_ACTIONS,

@@ -47,7 +47,7 @@ object RetryPolicy {
             else AiError.Failure(kind)
 
             // While a backup is left the wait is shorter; see AiBackupPlan.
-            val wait = AiBackupPlan.retryWait(code, attempt, AiBackupPlan.moreLeft(), delays)
+            val wait = AiBackupPlan.retryWait(code, attempt, AiBackupPlan.moreLeft(), delays).takeIf { AiBackupPlan.mayRepeat() }
             if (wait != null) {
                 delay(wait)
                 continue

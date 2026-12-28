@@ -114,7 +114,7 @@ async fn turn(
     compact: bool,
 ) -> Result<Reply> {
     let stream = deltas.is_some();
-    let responses = target.provider.id == "openai"
+    let responses = matches!(target.provider.id, "openai" | "gmi")
         && !request.tools.is_empty()
         && target.provider.needs_responses_for_tools(&target.model);
     let base = &target.base_url;

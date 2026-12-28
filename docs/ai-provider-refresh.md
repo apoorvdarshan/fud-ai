@@ -52,7 +52,7 @@ photo or speech models is optional:
 | `reasoningEffort` | Effort sent for a model: `reasoning_effort`, `output_config.effort` for Claude, or OpenRouter's `reasoning.effort` while the user's setting is Auto. |
 | `optionalReasoningModels` | OpenRouter models confirmed to accept reasoning effort `none`. Never assume it for others. Matches every `:variant`. |
 | `toolsWithoutReasoning` | OpenAI models that take Coach's tools only with reasoning off. |
-| `responsesForToolsPrefixes` | OpenAI models that take Coach's tools only through the Responses API. |
+| `responsesForToolsPrefixes` | OpenAI models (on GMI Cloud, with their `openai/` prefix) that take Coach's tools only through the Responses API. |
 | `completionTokenPrefixes` | OpenAI models that need `max_completion_tokens` on a custom endpoint. |
 | `replacements`, `photoReplacements`, `textReplacements` | Removed presets and what a saved choice becomes, for both roles or for one. |
 

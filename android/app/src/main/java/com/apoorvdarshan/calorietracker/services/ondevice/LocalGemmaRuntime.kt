@@ -66,7 +66,15 @@ class LocalGemmaRuntime(
     private suspend fun close(id: LocalModelId) = mutex.withLock {
         withContext(Dispatchers.IO) {
             if (engineModel == id) closeEngine()
+            deletePrepared(oldCacheDir, id)
+            deletePrepared(cacheDir, id)
         }
+    }
+
+    /** The files the engine prepares beside a model, about a gigabyte. */
+    private fun deletePrepared(folder: File, id: LocalModelId) {
+        val name = models.modelFile(id).name
+        folder.listFiles { file -> file.isFile && file.name.startsWith(name) }?.forEach(File::delete)
     }
 
     private fun closeEngine() {
@@ -84,13 +92,12 @@ class LocalGemmaRuntime(
      * See LiteRT-LM issues 4001, 4749, 4825 and 3879.
      */
     private fun initializeEngine(id: LocalModelId): Engine {
-        val model = models.modelFile(id)
-        // What versions up to 9.5.0 prepared for the GPU, over a gigabyte in some cases.
-        oldCacheDir.listFiles { file -> file.isFile && file.name.startsWith(model.name) }?.forEach(File::delete)
+        // What versions up to 9.5.0 prepared for the GPU.
+        deletePrepared(oldCacheDir, id)
         cacheDir.mkdirs()
         val candidate = Engine(
             EngineConfig(
-                modelPath = model.absolutePath,
+                modelPath = models.modelFile(id).absolutePath,
                 backend = Backend.CPU(),
                 visionBackend = Backend.CPU(),
                 maxNumTokens = 4_096,

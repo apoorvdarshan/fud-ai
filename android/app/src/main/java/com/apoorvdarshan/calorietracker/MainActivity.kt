@@ -399,7 +399,8 @@ open class MainActivity : AppCompatActivity() {
                                 onAdd = { meals ->
                                     lifecycleScope.launch {
                                         for (meal in meals) {
-                                            if (!container.foodRepository.addEntry(meal)) {
+                                            val logged = meal.copy(timestamp = DiaryDay.moment(meal.timestamp))
+                                            if (!container.foodRepository.addEntry(logged)) {
                                                 Toast.makeText(
                                                     this@MainActivity,
                                                     getString(R.string.food_blocked_by_active_fast),

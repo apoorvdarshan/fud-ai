@@ -1,7 +1,7 @@
 // The diary and the AI, once for all open tabs and the side panel. It answers what `crates/web`
 // answers on a computer; `api.js` in the page sends the requests here.
 import "/net.js";
-import init, { Saved } from "/engine/fud_extension.js";
+import init, { keepModelsFresh, Saved } from "/engine/fud_extension.js";
 import { readAll, readPhoto, removeOldPhotos, save } from "/storage.js";
 
 const MINUTE = 60_000;
@@ -44,6 +44,7 @@ const ready = (async () => {
   await Promise.all([alone, init()]);
   await open();
   await keep();
+  keepModelsFresh();
   setInterval(() => { engine.tick(); keep().catch(() => {}); }, MINUTE);
   setTimeout(() => removeOldPhotos(engine.photosInUse()).catch(() => {}), MINUTE);
 })();

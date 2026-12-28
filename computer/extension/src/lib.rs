@@ -1,7 +1,12 @@
 //! The diary and the AI of Fud AI for the worker of the extension. It answers what the page asks
 //! for, like `crates/web/src/api.rs` does for a browser. `page/worker.js` is the other side.
 #![cfg(target_family = "wasm")]
-use std::{cell::RefCell, collections::HashMap, path::Path, sync::Arc};
+use std::{
+    cell::RefCell,
+    collections::HashMap,
+    path::{Path, PathBuf},
+    sync::Arc,
+};
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use fud_core::browser::{self, Browser};
@@ -56,6 +61,12 @@ impl Saved {
             running: RefCell::default(),
         })
     }
+}
+
+/// Looks once a day for a newer list of AI models. Never ends, so the worker starts it once.
+#[wasm_bindgen(js_name = keepModelsFresh)]
+pub fn keep_models_fresh() {
+    wasm_bindgen_futures::spawn_local(fud_assistant::keep_models_fresh(PathBuf::new()));
 }
 
 #[wasm_bindgen]

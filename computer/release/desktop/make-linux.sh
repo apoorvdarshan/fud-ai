@@ -57,7 +57,7 @@ Architecture: $deb
 Maintainer: Apoorv Darshan <apoorv@fud-ai.app>
 Installed-Size: $(du -sk "$files" | cut -f1)
 Depends: ca-certificates, libc6 (>= 2.35), libgcc-s1, libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0 (>= 2.38)
-Recommends: xdg-utils, gstreamer1.0-plugins-good, gstreamer1.0-pipewire | gstreamer1.0-pulseaudio
+Recommends: xdg-utils, gstreamer1.0-plugins-good, gstreamer1.0-pulseaudio
 Section: utils
 Priority: optional
 Homepage: https://www.fud-ai.app

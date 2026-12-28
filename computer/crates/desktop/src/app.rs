@@ -473,6 +473,8 @@ fn web_view(
             let home = home.clone();
             move |url| {
                 let stays = is_own(&url, &home);
+                #[cfg(target_os = "linux")]
+                let stays = stays || crate::links::is_own_file(&url, &home);
                 if !stays {
                     open_outside(&url);
                 }

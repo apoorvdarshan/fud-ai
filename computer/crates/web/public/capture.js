@@ -41,6 +41,7 @@ const mayNotUse = {
 const cameraProblem = error => ({
   NotAllowedError: mayNotUse.camera(),
   NotFoundError: t("No camera was found on this computer."),
+  OverconstrainedError: t("No camera was found on this computer."), // the same in WebKitGTK
   NotReadableError: t("Another app is using the camera. Close it, then try again."),
 }[error?.name] || t("The camera didn't start."));
 
@@ -161,7 +162,7 @@ export function VoiceView({ onText }) {
         } catch (error) { if (here.current) { set("failed"); setProblem(error.message); } }
       };
       record.start(); set("recording");
-    } catch (error) { set("failed"); setProblem(error?.name === "NotFoundError" ? t("No microphone was found on this computer.") : mayNotUse.microphone()); }
+    } catch (error) { set("failed"); setProblem(["NotFoundError", "OverconstrainedError"].includes(error?.name) ? t("No microphone was found on this computer.") : mayNotUse.microphone()); }
   };
   useEffect(() => { start(); return () => { here.current = false; keep.current = false; if (recorder.current?.state === "recording") recorder.current.stop(); }; }, []);
   useEffect(() => { if (state === "recording") document.querySelector(".voice > .btn")?.focus(); }, [state]);

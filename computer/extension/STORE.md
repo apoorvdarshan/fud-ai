@@ -74,3 +74,9 @@ Free and open source: https://github.com/apoorvdarshan/fud-ai
 - The privacy policy on the website has to mention the extension: the diary is kept in the browser, and what goes to the AI service, Open Food Facts (barcode numbers), GitHub (exercise photos) and fud-ai.app (the list of AI models). It hasn't been changed for this.
 - The optional access to all websites can make the review slower.
 - The first upload gives the extension its permanent ID.
+
+## Privacy policy, to add when the extension goes to the store
+
+After the paragraph about Fud AI for the computer in `web/privacy.html`, with a new "Last updated" date:
+
+> Fud AI for Chrome, the browser extension, has no account and sends us nothing about you. Its diary, food photos, settings and the key for your AI are kept in the browser on your computer, and removing the extension deletes them. It cannot see the pages you visit. The browser asks you before the extension may reach an AI service, and that permission is given back when you disconnect the service. What you ask an AI goes to the provider you chose, under its privacy policy. Barcodes are looked up at Open Food Facts, and exercise pictures are loaded from GitHub when you open the exercise library. About once a day it downloads the current list of AI model names from our website; the request contains nothing about you. The extension's use of data follows the Chrome Web Store User Data Policy, including the Limited Use requirements.

@@ -331,7 +331,9 @@ export function SlantBar({ value = 0, goal, color, count = 10, height = 7, whole
 export function MacroBar({ label, value, goal, unit = "g", color, wide, count, onClick, show }) {
   const amount = show || (n => format.number(n, unit === "g" && n < 100 ? 1 : n < 10 ? 1 : 0));
   const left = goal - (value || 0);
-  const status = !(goal > 0) ? t("No goal") : Math.abs(left) < 0.05 ? t("Goal reached") : left > 0 ? t("{n}{unit} left", { n: amount(left), unit }) : t("{n}{unit} over", { n: amount(-left), unit });
+  // Whole numbers from 10 up, or it doesn't fit beside the amount in a narrow window.
+  const rest = show || (n => format.number(n, n < 10 ? 1 : 0));
+  const status = !(goal > 0) ? t("No goal") : Math.abs(left) < 0.05 ? t("Goal reached") : left > 0 ? t("{n}{unit} left", { n: rest(left), unit }) : t("{n}{unit} over", { n: rest(-left), unit });
   const inner = html`<span class="macro-line"><span class="macro-name">${label}</span><b>${value === null || value === undefined ? "–" : amount(value)}</b><span class=${cx("macro-left", left < -0.05 && goal > 0 && "over")}>${status}</span></span><${SlantBar} value=${value || 0} goal=${goal} color=${color} count=${count || (wide ? 21 : 10)} />`;
   return onClick ? html`<button type="button" class=${cx("macro pressable", wide && "span")} onClick=${onClick}>${inner}</button>` : html`<div class=${cx("macro", wide && "span")}>${inner}</div>`;
 }

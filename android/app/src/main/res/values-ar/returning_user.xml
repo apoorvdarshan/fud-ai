@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">اختر خيارًا واحدًا أو كليهما.</string>
     <string name="returning_drive_title">الاستعادة من Google Drive</string>
     <string name="returning_drive_detail">نسختك الاحتياطية الكاملة: اليوميات والصور والتمارين والإعدادات، إذا كنت قد شغّلت النسخ الاحتياطي على Drive من قبل.</string>
-    <string name="returning_drive_note">يُستخدم تسجيل الدخول فقط للعثور على نسختك الاحتياطية. قد تعرض Google تحذيرًا إضافيًا حتى يتم التحقق من التطبيق.</string>
+    <string name="returning_drive_note">يُستخدم تسجيل الدخول فقط للعثور على نسختك الاحتياطية.</string>
     <string name="returning_health_title">الاستيراد من Health Connect</string>
     <string name="returning_health_detail">الوجبات والوزن ودهون الجسم وسعرات التمارين التي حفظها Fud AI في Health Connect. مع النسخة الاحتياطية، لا يُضاف إلا ما ينقصها.</string>
     <string name="returning_health_update">ثبّت Health Connect أو حدّثه من Play Store أولًا.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">هذه النسخة الاحتياطية من إصدار أحدث من Fud AI. حدّث التطبيق ثم حاول مرة أخرى.</string>
     <string name="returning_drive_setup_missing">لا تتضمن هذه النسخة الاحتياطية إعدادًا مكتملًا، فلنُكمله الآن.</string>
     <string name="returning_health_importing">جارٍ الاستيراد من Health Connect…</string>
-    <string name="returning_health_nothing">لا يوجد ما يمكن استيراده من Health Connect بعد.</string>
+    <string name="returning_health_nothing">لا يحتوي Health Connect على هذا الهاتف على أي بيانات من Fud AI. إذا كانت وجباتك لا تزال على هاتفك القديم، فشغّل النسخ الاحتياطي على Google Drive هناك، ثم استعده هنا.</string>
     <string name="returning_health_nothing_new">كانت نسختك الاحتياطية تحتوي بالفعل على كل ما في Health Connect.</string>
     <string name="returning_health_denied">لم يشارك Health Connect أي بيانات. يمكنك ربطه لاحقًا من الإعدادات.</string>
     <string name="returning_health_read_failed">تعذّرت قراءة كل البيانات من Health Connect. حاول مرة أخرى.</string>

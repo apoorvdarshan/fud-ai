@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">1つまたは両方を選んでください。</string>
     <string name="returning_drive_title">Googleドライブから復元</string>
     <string name="returning_drive_detail">日記、写真、ワークアウト、設定を含む完全なバックアップです（以前にドライブへのバックアップをオンにしていた場合）。</string>
-    <string name="returning_drive_note">サインインはバックアップを探すためだけに使われます。アプリの確認が完了するまで、Googleが追加の警告を表示する場合があります。</string>
+    <string name="returning_drive_note">サインインはバックアップを探すためだけに使われます。</string>
     <string name="returning_health_title">Health Connectからインポート</string>
     <string name="returning_health_detail">Fud AIがHealth Connectに保存した食事、体重、体脂肪、ワークアウトのカロリーです。バックアップと一緒に選ぶと、バックアップにないものだけを追加します。</string>
     <string name="returning_health_update">先にPlayストアからHealth Connectをインストールまたは更新してください。</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">このバックアップは新しいバージョンのFud AIで作成されています。アプリを更新してから、もう一度お試しください。</string>
     <string name="returning_drive_setup_missing">このバックアップには完了した設定が含まれていないため、今すぐ設定を完了しましょう。</string>
     <string name="returning_health_importing">Health Connectからインポートしています…</string>
-    <string name="returning_health_nothing">Health Connectにはまだインポートするデータがありません。</string>
+    <string name="returning_health_nothing">この電話のHealth ConnectにはFud AIのデータがありません。以前の電話に食事の記録が残っている場合は、そちらでGoogleドライブへのバックアップをオンにしてから、ここで復元してください。</string>
     <string name="returning_health_nothing_new">Health Connectのデータはすべてバックアップに含まれていました。</string>
     <string name="returning_health_denied">Health Connectからデータが共有されませんでした。あとで設定から接続できます。</string>
     <string name="returning_health_read_failed">Health Connectからすべてのデータを読み込めませんでした。もう一度お試しください。</string>

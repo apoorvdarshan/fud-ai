@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Scegline una o entrambe.</string>
     <string name="returning_drive_title">Ripristina da Google Drive</string>
     <string name="returning_drive_detail">Il tuo backup completo: diario, foto, allenamenti e impostazioni, se in passato avevi attivato il backup su Drive.</string>
-    <string name="returning_drive_note">L’accesso serve solo a trovare il tuo backup. Google potrebbe mostrare un avviso aggiuntivo finché l’app non sarà verificata.</string>
+    <string name="returning_drive_note">L’accesso serve solo a trovare il tuo backup.</string>
     <string name="returning_health_title">Importa da Health Connect</string>
     <string name="returning_health_detail">Pasti, peso, grasso corporeo e calorie degli allenamenti che Fud AI ha salvato in Health Connect. Con un backup, viene aggiunto solo ciò che manca.</string>
     <string name="returning_health_update">Prima installa o aggiorna Health Connect dal Play Store.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Questo backup proviene da una versione più recente di Fud AI. Aggiorna l’app, poi riprova.</string>
     <string name="returning_drive_setup_missing">Questo backup non include una configurazione completata, quindi completiamola ora.</string>
     <string name="returning_health_importing">Importazione da Health Connect…</string>
-    <string name="returning_health_nothing">Ancora niente da importare da Health Connect.</string>
+    <string name="returning_health_nothing">Health Connect su questo telefono non contiene nulla di Fud AI. Se i tuoi pasti sono ancora sul vecchio telefono, attiva lì il backup su Google Drive, poi ripristinalo qui.</string>
     <string name="returning_health_nothing_new">Il tuo backup conteneva già tutto ciò che c’era in Health Connect.</string>
     <string name="returning_health_denied">Health Connect non ha condiviso alcun dato. Puoi collegarlo più tardi nelle Impostazioni.</string>
     <string name="returning_health_read_failed">Non è stato possibile leggere tutto da Health Connect. Riprova.</string>

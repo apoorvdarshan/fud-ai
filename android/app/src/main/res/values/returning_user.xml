@@ -6,7 +6,7 @@
     <string name="returning_pick_hint">Choose one or both.</string>
     <string name="returning_drive_title">Restore from Google Drive</string>
     <string name="returning_drive_detail">Your full backup: diary, photos, workouts, and settings, if you turned on Drive backup before.</string>
-    <string name="returning_drive_note">Sign-in is only used to find your backup. Google may show an extra warning until the app is verified.</string>
+    <string name="returning_drive_note">Sign-in is only used to find your backup.</string>
     <string name="returning_health_title">Import from Health Connect</string>
     <string name="returning_health_detail">Meals, weight, body fat, and workout calories Fud AI saved to Health Connect. With a backup, only what it\'s missing is added.</string>
     <string name="returning_health_update">Install or update Health Connect from the Play Store first.</string>
@@ -28,7 +28,7 @@
     <string name="returning_drive_needs_update">This backup is from a newer Fud AI. Update the app, then try again.</string>
     <string name="returning_drive_setup_missing">This backup doesn\'t include a finished setup, so let\'s finish it now.</string>
     <string name="returning_health_importing">Importing from Health Connect…</string>
-    <string name="returning_health_nothing">Nothing to import from Health Connect yet.</string>
+    <string name="returning_health_nothing">Health Connect on this phone has nothing from Fud AI. If your meals are still on your old phone, turn on Google Drive Backup there, then restore it here.</string>
     <string name="returning_health_nothing_new">Your backup already had everything from Health Connect.</string>
     <string name="returning_health_denied">Health Connect didn\'t share any data. You can connect it later in Settings.</string>
     <string name="returning_health_read_failed">Couldn\'t read everything from Health Connect. Try again.</string>

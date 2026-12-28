@@ -1184,8 +1184,8 @@
     <string name="whats_new_v30_widgets">Rediseño de widgets: el estilo velocímetro de Inicio, dibujado al tamaño real de cada widget.</string>
     <string name="whats_new_v30_restore">¿Reinstalaste o cambiaste de teléfono? Tu registro de comidas, peso y grasa corporal ahora se restauran automáticamente desde Health Connect.</string>
     <string name="cloud_backup_title">Copia de seguridad en Google Drive</string>
-    <string name="cloud_backup_footer">Desactivada hasta que la actives. El inicio de sesión es solo para esta copia. Las claves API se quedan en el teléfono. En despliegue: Google puede mostrar una advertencia adicional hasta que se verifique la app.</string>
-    <string name="cloud_backup_enable_message">Sube tu diario, entrenamientos, ayunos, fotos y ajustes a tu Google Drive. Las claves API se quedan en el teléfono.\n\nLa copia de seguridad en Google Drive se está desplegando. Al iniciar sesión puede aparecer una advertencia adicional de Google hasta que se verifique nuestra app.</string>
+    <string name="cloud_backup_footer">Desactivada hasta que la actives. El inicio de sesión es solo para esta copia. Las claves API se quedan en el teléfono.</string>
+    <string name="cloud_backup_enable_message">Sube tu diario, entrenamientos, ayunos, fotos y ajustes a tu Google Drive. Las claves API se quedan en el teléfono.</string>
     <string name="cloud_backup_restore_title">¿Restaurar copia de seguridad?</string>
     <string name="cloud_backup_restore_message">Restáurala o conserva los datos de este teléfono.</string>
     <string name="cloud_backup_restore">Restaurar</string>
@@ -1199,7 +1199,7 @@
     <string name="cloud_backup_sign_out">Cerrar sesión</string>
     <string name="cloud_backup_switch_account">Cambiar de cuenta de Google</string>
     <string name="cloud_backup_turn_on">Activar</string>
-    <string name="cloud_backup_sign_in_failed">No se pudo abrir el inicio de sesión de Google.</string>
+    <string name="cloud_backup_sign_in_failed">El inicio de sesión de Google no se completó. Inténtalo de nuevo.</string>
     <string name="cloud_backup_error_not_backup">Esto no es una copia de seguridad de Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Esta copia de seguridad requiere una versión más reciente de Fud AI.</string>
     <string name="cloud_backup_restore_no_space">No hay suficiente almacenamiento libre para restaurar esta copia de seguridad. Libera espacio e inténtalo de nuevo.</string>

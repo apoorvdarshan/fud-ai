@@ -1211,8 +1211,8 @@
     <string name="whats_new_v30_widgets">Widget\'lar yenilendi: her widget\'ın gerçek boyutunda çizilen Ana Sayfa hız göstergesi stili.</string>
     <string name="whats_new_v30_restore">Yeniden mi kurdunuz veya telefon mu değiştirdiniz? Yiyecek günlüğünüz, kilonuz ve vücut yağınız artık Health Connect\'ten otomatik olarak geri yükleniyor.</string>
     <string name="cloud_backup_title">Google Drive Yedekleme</string>
-    <string name="cloud_backup_footer">Siz açana kadar kapalıdır. Oturum açma yalnızca bu yedekleme içindir. API anahtarları telefonda kalır. Kademeli olarak sunuluyor — uygulama doğrulanana kadar Google ekstra bir uyarı gösterebilir.</string>
-    <string name="cloud_backup_enable_message">Günlüğünüzü, antrenmanlarınızı, orucunuzu, fotoğraflarınızı ve ayarlarınızı Google Drive\'ınıza yükler. API anahtarları telefonda kalır.\n\nGoogle Drive yedekleme kademeli olarak sunuluyor. Uygulama doğrulanana kadar oturum açma ekstra bir Google uyarısı gösterebilir.</string>
+    <string name="cloud_backup_footer">Siz açana kadar kapalıdır. Oturum açma yalnızca bu yedekleme içindir. API anahtarları telefonda kalır.</string>
+    <string name="cloud_backup_enable_message">Günlüğünüzü, antrenmanlarınızı, orucunuzu, fotoğraflarınızı ve ayarlarınızı Google Drive\'ınıza yükler. API anahtarları telefonda kalır.</string>
     <string name="cloud_backup_restore_title">Yedek geri yüklensin mi?</string>
     <string name="cloud_backup_restore_message">Yedeği geri yükleyin veya bu telefondaki verileri koruyun.</string>
     <string name="cloud_backup_restore">Geri Yükle</string>
@@ -1226,7 +1226,7 @@
     <string name="cloud_backup_sign_out">Oturumu kapat</string>
     <string name="cloud_backup_switch_account">Google hesabını değiştir</string>
     <string name="cloud_backup_turn_on">Aç</string>
-    <string name="cloud_backup_sign_in_failed">Google oturum açma açılamadı.</string>
+    <string name="cloud_backup_sign_in_failed">Google oturum açma tamamlanmadı. Tekrar deneyin.</string>
     <string name="cloud_backup_error_not_backup">Bu bir Fud AI yedeği değil.</string>
     <string name="cloud_backup_error_needs_newer_app">Bu yedek için Fud AI\'ın daha yeni bir sürümü gerekiyor.</string>
     <string name="cloud_backup_restore_no_space">Bu yedeği geri yüklemek için yeterli boş depolama alanı yok. Biraz yer açıp tekrar deneyin.</string>

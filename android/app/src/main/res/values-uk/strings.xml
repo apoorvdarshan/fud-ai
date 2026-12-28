@@ -1248,7 +1248,7 @@
     <string name="cloud_backup_sign_out">Вийти</string>
     <string name="cloud_backup_switch_account">Змінити обліковий запис Google</string>
     <string name="cloud_backup_turn_on">Увімкнути</string>
-    <string name="cloud_backup_sign_in_failed">Не вдалося відкрити вхід через Google.</string>
+    <string name="cloud_backup_sign_in_failed">Вхід через Google не завершено. Спробуйте ще раз.</string>
     <string name="cloud_backup_error_not_backup">Це не резервна копія Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Для цієї резервної копії потрібна новіша версія Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Недостатньо вільного місця, щоб відновити цю резервну копію. Звільніть місце й спробуйте ще раз.</string>

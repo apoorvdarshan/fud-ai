@@ -94,13 +94,18 @@ Settings → Data Management → iCloud Backup controls:
    from Play Console → App integrity. The upload certificate signs what you send
    to Play, not what users install. If multiple Play signing certificates are in
    use (for example after a signing-key upgrade), register each applicable SHA-1.
+   Copies from GitHub Releases are signed with the upload certificate, so that
+   certificate needs its own client too. Each SHA-1 is one client.
 4. Register the Debug package `com.apoorvdarshan.calorietracker.debug` separately
    with the developer build's actual signing certificate. A working Debug sign-in
    does not validate the Play release registration.
-5. Google Identity authorizes Drive access on-device. No web client ID,
+5. Access tokens end after about an hour. `withDriveToken` asks Google for a new one
+   before each request, without showing anything, and Settings shows a sign-in row
+   only when Google wants the user back.
+6. Google Identity authorizes Drive access on-device. No web client ID,
    server authorization code, or OAuth credential is needed in the app build
    or release workflow. Keep the consent screen published for normal Play users.
-6. Verify on a Play-installed build: open the Drive Backup account picker,
+7. Verify on a Play-installed build: open the Drive Backup account picker,
    choose a test account, accept consent and confirm that a test backup can be
    read. Use a dedicated test account; don't overwrite an existing user backup.
    `UNREGISTERED_ON_API_CONSOLE` points to the Android package/certificate

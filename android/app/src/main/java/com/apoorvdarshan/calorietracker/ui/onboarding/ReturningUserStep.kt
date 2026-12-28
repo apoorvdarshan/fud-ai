@@ -130,8 +130,9 @@ internal fun ReturningUserStep(container: AppContainer, vm: OnboardingViewModel,
     ) { result ->
         val activity = context.findActivity()
         when {
-            result.resultCode == Activity.RESULT_CANCELED -> vm.driveSignInCancelled()
-            result.resultCode != Activity.RESULT_OK || activity == null -> vm.driveSignInFailed()
+            // A refused sign-in is "cancelled" too, but brings the reason with it.
+            result.resultCode == Activity.RESULT_CANCELED && result.data == null -> vm.driveSignInCancelled()
+            activity == null -> vm.driveSignInFailed()
             else -> vm.finishDriveAuthorization(activity, result.data)
         }
     }

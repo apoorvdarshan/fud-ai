@@ -1184,8 +1184,8 @@
     <string name="whats_new_v30_widgets">Refonte des widgets : le style tachymètre de l\'accueil, dessiné à la taille réelle de chaque widget.</string>
     <string name="whats_new_v30_restore">Réinstallation ou nouveau téléphone ? Ton journal alimentaire, ton poids et ta masse grasse se restaurent désormais automatiquement depuis Health Connect.</string>
     <string name="cloud_backup_title">Sauvegarde Google Drive</string>
-    <string name="cloud_backup_footer">Désactivée jusqu’à ce que vous l’activiez. La connexion sert uniquement à cette sauvegarde. Les clés API restent sur le téléphone. Déploiement en cours — Google peut afficher un avertissement supplémentaire tant que l’app n’est pas vérifiée.</string>
-    <string name="cloud_backup_enable_message">Envoie votre journal, vos entraînements, vos jeûnes, vos photos et vos réglages sur votre Google Drive. Les clés API restent sur le téléphone.\n\nLa sauvegarde Google Drive est en cours de déploiement. La connexion peut afficher un avertissement Google supplémentaire tant que notre app n’est pas vérifiée.</string>
+    <string name="cloud_backup_footer">Désactivée jusqu’à ce que vous l’activiez. La connexion sert uniquement à cette sauvegarde. Les clés API restent sur le téléphone.</string>
+    <string name="cloud_backup_enable_message">Envoie votre journal, vos entraînements, vos jeûnes, vos photos et vos réglages sur votre Google Drive. Les clés API restent sur le téléphone.</string>
     <string name="cloud_backup_restore_title">Restaurer la sauvegarde ?</string>
     <string name="cloud_backup_restore_message">Restaurez-la ou conservez les données de ce téléphone.</string>
     <string name="cloud_backup_restore">Restaurer</string>
@@ -1199,7 +1199,7 @@
     <string name="cloud_backup_sign_out">Se déconnecter</string>
     <string name="cloud_backup_switch_account">Changer de compte Google</string>
     <string name="cloud_backup_turn_on">Activer</string>
-    <string name="cloud_backup_sign_in_failed">Impossible d’ouvrir la connexion Google.</string>
+    <string name="cloud_backup_sign_in_failed">La connexion Google n’a pas abouti. Réessayez.</string>
     <string name="cloud_backup_error_not_backup">Ce n’est pas une sauvegarde Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Cette sauvegarde nécessite une version plus récente de Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Pas assez d’espace libre pour restaurer cette sauvegarde. Libérez de l’espace et réessayez.</string>

@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Виберіть один варіант або обидва.</string>
     <string name="returning_drive_title">Відновити з Google Drive</string>
     <string name="returning_drive_detail">Повна резервна копія: щоденник, фото, тренування й налаштування, якщо раніше ви вмикали резервне копіювання в Google Drive.</string>
-    <string name="returning_drive_note">Вхід потрібен лише для пошуку вашої копії. Поки застосунок не перевірено, Google може показувати додаткове попередження.</string>
+    <string name="returning_drive_note">Вхід потрібен лише для пошуку вашої копії.</string>
     <string name="returning_health_title">Імпорт із Health Connect</string>
     <string name="returning_health_detail">Прийоми їжі, вага, відсоток жиру й калорії тренувань, які Fud AI зберіг у Health Connect. Разом із резервною копією додасться лише те, чого в ній бракує.</string>
     <string name="returning_health_update">Спочатку встановіть або оновіть Health Connect із Play Store.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Цю копію створено новішою версією Fud AI. Оновіть застосунок і спробуйте ще раз.</string>
     <string name="returning_drive_setup_missing">Ця резервна копія не містить завершеного налаштування, тож завершімо його зараз.</string>
     <string name="returning_health_importing">Імпортуємо з Health Connect…</string>
-    <string name="returning_health_nothing">У Health Connect поки нічого імпортувати.</string>
+    <string name="returning_health_nothing">У Health Connect на цьому телефоні немає даних Fud AI. Якщо ваші страви ще на старому телефоні, увімкніть там резервне копіювання в Google Drive, а потім відновіть копію тут.</string>
     <string name="returning_health_nothing_new">У резервній копії вже було все з Health Connect.</string>
     <string name="returning_health_denied">Health Connect не надав жодних даних. Підключити його можна пізніше в налаштуваннях.</string>
     <string name="returning_health_read_failed">Не вдалося прочитати всі дані з Health Connect. Спробуйте ще раз.</string>

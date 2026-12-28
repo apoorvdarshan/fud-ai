@@ -1184,8 +1184,8 @@
     <string name="whats_new_v30_widgets">Widgets redesenhados: o estilo velocímetro da tela inicial, desenhado no tamanho real de cada widget.</string>
     <string name="whats_new_v30_restore">Reinstalou ou trocou de celular? Seu diário alimentar, peso e gordura corporal agora são restaurados automaticamente do Health Connect.</string>
     <string name="cloud_backup_title">Backup no Google Drive</string>
-    <string name="cloud_backup_footer">Desativado até você ativar. O login serve só para este backup. As chaves de API ficam no telefone. Em implantação — o Google pode mostrar um aviso extra até o app ser verificado.</string>
-    <string name="cloud_backup_enable_message">Envia seu diário, treinos, jejuns, fotos e ajustes para o seu Google Drive. As chaves de API ficam no telefone.\n\nO backup no Google Drive está em implantação. O login pode mostrar um aviso extra do Google até nosso app ser verificado.</string>
+    <string name="cloud_backup_footer">Desativado até você ativar. O login serve só para este backup. As chaves de API ficam no telefone.</string>
+    <string name="cloud_backup_enable_message">Envia seu diário, treinos, jejuns, fotos e ajustes para o seu Google Drive. As chaves de API ficam no telefone.</string>
     <string name="cloud_backup_restore_title">Restaurar backup?</string>
     <string name="cloud_backup_restore_message">Restaure-o ou mantenha os dados deste telefone.</string>
     <string name="cloud_backup_restore">Restaurar</string>
@@ -1199,7 +1199,7 @@
     <string name="cloud_backup_sign_out">Sair</string>
     <string name="cloud_backup_switch_account">Trocar conta do Google</string>
     <string name="cloud_backup_turn_on">Ativar</string>
-    <string name="cloud_backup_sign_in_failed">Não foi possível abrir o login do Google.</string>
+    <string name="cloud_backup_sign_in_failed">O login do Google não foi concluído. Tente de novo.</string>
     <string name="cloud_backup_error_not_backup">Este não é um backup do Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Este backup requer uma versão mais recente do Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Não há espaço livre suficiente para restaurar este backup. Libere espaço e tente novamente.</string>

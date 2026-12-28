@@ -1042,8 +1042,8 @@
     <string name="whats_new_v30_widgets">Новые виджеты: стиль спидометра с главного экрана, отрисованный в реальном размере каждого виджета.</string>
     <string name="whats_new_v30_restore">Переустановили приложение или сменили телефон? Дневник питания, вес и процент жира теперь автоматически восстанавливаются из Health Connect.</string>
     <string name="cloud_backup_title">Резервная копия на Google Диске</string>
-    <string name="cloud_backup_footer">Выключено, пока вы не включите. Вход нужен только для этой копии. Ключи API остаются на телефоне. Функция постепенно внедряется — пока приложение не проверено, Google может показывать дополнительное предупреждение.</string>
-    <string name="cloud_backup_enable_message">Загружает ваш дневник, тренировки, голодания, фото и настройки на Google Диск. Ключи API остаются на телефоне.\n\nРезервное копирование на Google Диск внедряется постепенно. Пока наше приложение не проверено, при входе Google может показывать дополнительное предупреждение.</string>
+    <string name="cloud_backup_footer">Выключено, пока вы не включите. Вход нужен только для этой копии. Ключи API остаются на телефоне.</string>
+    <string name="cloud_backup_enable_message">Загружает ваш дневник, тренировки, голодания, фото и настройки на Google Диск. Ключи API остаются на телефоне.</string>
     <string name="cloud_backup_restore_title">Восстановить резервную копию?</string>
     <string name="cloud_backup_restore_message">Восстановите её или оставьте данные этого телефона.</string>
     <string name="cloud_backup_restore">Восстановить</string>
@@ -1057,7 +1057,7 @@
     <string name="cloud_backup_sign_out">Выйти</string>
     <string name="cloud_backup_switch_account">Сменить аккаунт Google</string>
     <string name="cloud_backup_turn_on">Включить</string>
-    <string name="cloud_backup_sign_in_failed">Не удалось открыть вход в Google.</string>
+    <string name="cloud_backup_sign_in_failed">Вход в Google не завершён. Попробуйте ещё раз.</string>
     <string name="cloud_backup_error_not_backup">Это не резервная копия Fud AI.</string>
     <string name="cloud_backup_error_needs_newer_app">Для этой резервной копии нужна более новая версия Fud AI.</string>
     <string name="cloud_backup_restore_no_space">Недостаточно свободного места, чтобы восстановить эту резервную копию. Освободите место и повторите попытку.</string>

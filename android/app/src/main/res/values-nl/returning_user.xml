@@ -5,7 +5,7 @@
     <string name="returning_pick_hint">Kies er een of allebei.</string>
     <string name="returning_drive_title">Terugzetten vanuit Google Drive</string>
     <string name="returning_drive_detail">Je volledige back-up: dagboek, foto’s, trainingen en instellingen, als je eerder de back-up via Drive had ingeschakeld.</string>
-    <string name="returning_drive_note">Inloggen dient alleen om je back-up te vinden. Google kan een extra waarschuwing tonen totdat de app is geverifieerd.</string>
+    <string name="returning_drive_note">Inloggen dient alleen om je back-up te vinden.</string>
     <string name="returning_health_title">Importeren uit Health Connect</string>
     <string name="returning_health_detail">Maaltijden, gewicht, vetpercentage en trainingscalorieën die Fud AI in Health Connect heeft opgeslagen. Met een back-up wordt alleen toegevoegd wat daarin ontbreekt.</string>
     <string name="returning_health_update">Installeer of update Health Connect eerst via de Play Store.</string>
@@ -26,7 +26,7 @@
     <string name="returning_drive_needs_update">Deze back-up komt van een nieuwere versie van Fud AI. Werk de app bij en probeer het opnieuw.</string>
     <string name="returning_drive_setup_missing">Deze back-up bevat geen voltooide installatie, dus die ronden we nu af.</string>
     <string name="returning_health_importing">Importeren uit Health Connect…</string>
-    <string name="returning_health_nothing">Nog niets om te importeren uit Health Connect.</string>
+    <string name="returning_health_nothing">Health Connect op deze telefoon heeft niets van Fud AI. Staan je maaltijden nog op je oude telefoon? Zet daar de Google Drive-back-up aan en herstel die daarna hier.</string>
     <string name="returning_health_nothing_new">Je back-up bevatte al alles uit Health Connect.</string>
     <string name="returning_health_denied">Health Connect heeft geen gegevens gedeeld. Je kunt het later koppelen in Instellingen.</string>
     <string name="returning_health_read_failed">Niet alles kon uit Health Connect worden gelezen. Probeer het opnieuw.</string>

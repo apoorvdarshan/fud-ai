@@ -38,6 +38,7 @@ import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.HomeDeficitSource
 import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.MealSchedule
 import com.apoorvdarshan.calorietracker.models.MaintenanceRecord
 import com.apoorvdarshan.calorietracker.models.OptionalNutrientGoals
@@ -203,7 +204,8 @@ internal data class StartupPreferences(
     val hiddenTabs: Set<String>,
     val hideVoiceShortcut: Boolean,
     val voiceMascots: VoiceMascotPreferences,
-    val aiAccessMode: AiAccessMode
+    val aiAccessMode: AiAccessMode,
+    val dayStartMinutes: Int
 )
 
 /**
@@ -371,7 +373,8 @@ class PreferencesStore(
             hiddenTabs = TabBarSettings.decode(prefs[Keys.HIDDEN_TABS]),
             hideVoiceShortcut = prefs[hideVoiceShortcutKey] ?: false,
             voiceMascots = VoiceMascotPreferences.decode(prefs[Keys.VOICE_MASCOTS]),
-            aiAccessMode = AiAccessMode.fromStorage(prefs[Keys.AI_ACCESS_MODE])
+            aiAccessMode = AiAccessMode.fromStorage(prefs[Keys.AI_ACCESS_MODE]),
+            dayStartMinutes = DiaryDay.checked(prefs[Keys.DAY_START] ?: 0)
         )
     }
 
@@ -1171,6 +1174,10 @@ class PreferencesStore(
             snackStartMinutes = prefs[Keys.MEAL_SNACK_START] ?: MealSchedule.DEFAULT_SNACK_START
         ).validatedOrDefault()
     }
+
+    /** Day Starts At (#860), in minutes after midnight. Mirrors iOS "dayStartMinutes". */
+    val dayStartMinutes: Flow<Int> = ds.data.map { DiaryDay.checked(it[Keys.DAY_START] ?: 0) }.distinctUntilChanged()
+    suspend fun setDayStartMinutes(minutes: Int) { ds.edit { it[Keys.DAY_START] = DiaryDay.checked(minutes) } }
 
     suspend fun setMealSchedule(schedule: MealSchedule) {
         val validated = schedule.validatedOrDefault()
@@ -2262,6 +2269,7 @@ class PreferencesStore(
         val HOME_FOOD_SHORTCUTS = stringPreferencesKey(HomeFoodShortcuts.STORAGE_KEY)
         val HIDDEN_TABS = stringPreferencesKey(TabBarSettings.STORAGE_KEY)
         val WORKOUT_STATE = stringPreferencesKey("workoutDiaryStateV1")
+        val DAY_START = intPreferencesKey("dayStartMinutes")
         val MEAL_BREAKFAST_START = intPreferencesKey("mealBreakfastStartMinutes")
         val MEAL_LUNCH_START = intPreferencesKey("mealLunchStartMinutes")
         val MEAL_DINNER_START = intPreferencesKey("mealDinnerStartMinutes")

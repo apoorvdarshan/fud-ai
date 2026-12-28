@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">Ziua începe la</string>
+    <string name="settings_day_start_midnight">Miezul nopții</string>
+    <string name="settings_day_start_footer">Mâncarea și apa înregistrate înainte de această oră se pun la ziua precedentă.</string>
+</resources>

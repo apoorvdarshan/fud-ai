@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.services.voice
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
@@ -236,8 +237,8 @@ class VoiceToolExecutor(
             when (val draft = drafts.get(card.draftId)) {
                 is VoiceDraft.Food -> {
                     val prepared = prepareDraftFood(draft, servings = 1.0)
-                    val timestamp = timestampFor(ports.diaryDate(), null)
-                    val meal = ports.mealForTime(localTime(timestamp))
+                    val timestamp = foodTimestampFor(ports.diaryDate(), null)
+                    val meal = mealAt(timestamp)
                     run(ToolEffect.WRITE, prepared.change(meal, localDate(timestamp))) {
                         performFoodLog(prepared, timestamp, meal, draft)
                     }
@@ -364,6 +365,7 @@ class VoiceToolExecutor(
         val prefs = ports.trackingPrefs()
         val profile = ports.profile()
         val today = ports.today()
+        val foodToday = ports.foodToday()
         val diaryDate = ports.diaryDate()
         val entries = ports.foodEntries()
         val water = if (prefs.waterEnabled) ports.waterEntries() else emptyList()
@@ -375,7 +377,7 @@ class VoiceToolExecutor(
             return buildJsonObject {
                 put("date", VoiceArguments.formatDate(date))
                 // Food on a later day is a plan, not something eaten (#840).
-                if (FoodPlanning.isPlanned(date, today)) put("planned", true)
+                if (FoodPlanning.isPlanned(date, foodToday)) put("planned", true)
                 put("entries", day.size)
                 put("calories", day.sumOf { it.calories })
                 put("protein_g", round1(day.sumOf { it.protein }))
@@ -404,13 +406,15 @@ class VoiceToolExecutor(
             put("diary_date", VoiceArguments.formatDate(diaryDate))
             put("workout_diary_date", VoiceArguments.formatDate(ports.workoutDiaryDate() ?: today))
             put("today", VoiceArguments.formatDate(today))
+            // The food and water diary's day starts later than midnight and has not begun yet (#860).
+            if (foodToday != today) put("food_diary_today", VoiceArguments.formatDate(foodToday))
             put("time", VoiceArguments.formatTime(localTime(ports.now())))
             putJsonObject("camera") {
                 put("open", cameraMode != null)
                 cameraMode?.let { put("mode", it.wireValue) }
             }
-            put("today_totals", totals(today))
-            if (diaryDate != today) put("diary_date_totals", totals(diaryDate))
+            put("today_totals", totals(foodToday))
+            if (diaryDate != foodToday) put("diary_date_totals", totals(diaryDate))
             if (profile != null) {
                 putJsonObject("goals") {
                     put("calories", profile.effectiveCalories)
@@ -746,11 +750,11 @@ class VoiceToolExecutor(
         }
         val date = args.string("date")?.let(::parseFoodDateArg) ?: ports.diaryDate()
         val time = args.string("time")?.let(::parseTimeArg)
-        val timestamp = timestampFor(date, time)
+        val timestamp = foodTimestampFor(date, time)
         val meal = args.string("meal")?.let { raw ->
             VoiceArguments.parseMeal(raw)
                 ?: fail(ToolError.INVALID_ARGUMENTS, "meal must be breakfast, lunch, dinner or snack.")
-        } ?: ports.mealForTime(localTime(timestamp))
+        } ?: mealAt(timestamp)
 
         var foodDraft: VoiceDraft.Food? = null
         val prepared = when {
@@ -974,8 +978,8 @@ class VoiceToolExecutor(
             ?: fail(ToolError.INVALID_ARGUMENTS, "Give a positive amount with unit ml, l, oz, cup or glass.")
         if (milliliters > MAX_WATER_ML) fail(ToolError.INVALID_ARGUMENTS, "That is more than ${MAX_WATER_ML / 1000} liters at once.")
         // Only food can be planned: with a later day open on Home, water is for today.
-        val date = args.string("date")?.let(::parseDateArg) ?: minOf(ports.diaryDate(), ports.today())
-        val timestamp = timestampFor(date, null)
+        val date = args.string("date")?.let { parseDateArg(it, ports.foodToday()) } ?: minOf(ports.diaryDate(), ports.foodToday())
+        val timestamp = foodTimestampFor(date, null)
         return confirmable(spec, args, VoiceChange.LogWater(milliliters)) {
             val entry = WaterEntry(date = timestamp, milliliters = milliliters)
             ports.addWater(entry)
@@ -1329,23 +1333,26 @@ class VoiceToolExecutor(
             ?: fail(ToolError.NOT_FOUND, "No food entry $rawId. Use get_food_entries for entry ids.")
     }
 
-    private fun parseDateArg(raw: String): LocalDate {
-        val date = parseAnyDateArg(raw)
+    private fun parseDateArg(raw: String): LocalDate = parseDateArg(raw, ports.today())
+
+    /** [today] is the day "today" and "yesterday" are counted from. */
+    private fun parseDateArg(raw: String, today: LocalDate): LocalDate {
+        val date = parseAnyDateArg(raw, today)
         if (date.isAfter(ports.today())) fail(ToolError.INVALID_ARGUMENTS, "The date can't be in the future.")
         return date
     }
 
     /** Food can also be planned on a later day that Home can open (#840). */
     private fun parseFoodDateArg(raw: String): LocalDate {
-        val date = parseAnyDateArg(raw)
-        if (!FoodPlanning.isOpen(date, ports.today())) {
+        val date = parseAnyDateArg(raw, ports.foodToday())
+        if (!FoodPlanning.isOpen(date, ports.foodToday())) {
             fail(ToolError.INVALID_ARGUMENTS, "Food can be planned up to ${FoodPlanning.MAX_DAYS_AHEAD} days after today.")
         }
         return date
     }
 
-    private fun parseAnyDateArg(raw: String): LocalDate =
-        VoiceArguments.parseDate(raw, ports.today())
+    private fun parseAnyDateArg(raw: String, today: LocalDate): LocalDate =
+        VoiceArguments.parseDate(raw, today)
             ?: fail(ToolError.INVALID_ARGUMENTS, "Dates are yyyy-MM-dd, today or yesterday.")
 
     private fun parseTimeArg(raw: String): LocalTime =
@@ -1357,6 +1364,13 @@ class VoiceToolExecutor(
         val clockTime = time ?: localTime(ports.now())
         return date.atTime(clockTime).atZone(ports.zone()).toInstant()
     }
+
+    /** [timestampFor] for food and water: before the diary's day starts, its today ends the day before. */
+    private fun foodTimestampFor(date: LocalDate, time: LocalTime?): Instant =
+        DiaryDay.tonight(date, time, ports.now(), ports.zone()) ?: timestampFor(date, time)
+
+    private fun mealAt(timestamp: Instant): MealType =
+        ports.mealForTime(localTime(DiaryDay.clock(timestamp, ports.now(), ports.zone())))
 
     private fun localDate(instant: Instant): LocalDate = instant.atZone(ports.zone()).toLocalDate()
 

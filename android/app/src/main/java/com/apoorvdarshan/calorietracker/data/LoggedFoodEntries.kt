@@ -5,29 +5,34 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import androidx.core.content.ContextCompat
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
+import java.time.Duration
 import java.time.Instant
-import java.time.ZoneId
-import java.time.ZonedDateTime
 
-/** When the local day of [now] ends, which is where planned food begins. */
-internal fun endOfLocalDay(now: ZonedDateTime = ZonedDateTime.now(ZoneId.systemDefault())): Instant =
-    FoodPlanning.endOfDay(now.toLocalDate(), now.zone)
+/** When the diary next moves to a new day: at midnight, or at the time its days start. */
+internal fun endOfDiaryDay(now: Instant = Instant.now()): Instant = DiaryDay.nextStart(now)
 
-/** [endOfLocalDay] now, and again whenever it moves: at midnight, or when the clock or time zone is set. */
-internal fun localDayEnds(context: Context): Flow<Instant> = callbackFlow {
+/**
+ * [endOfDiaryDay] now, and again whenever it moves: when a new day starts, the clock or time zone
+ * is set, or [dayStart] is changed.
+ */
+internal fun diaryDayEnds(context: Context, dayStart: Flow<Int>): Flow<Instant> = callbackFlow {
     val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            trySend(endOfLocalDay())
+            trySend(endOfDiaryDay())
         }
     }
     val filter = IntentFilter(Intent.ACTION_DATE_CHANGED).apply {
@@ -35,35 +40,52 @@ internal fun localDayEnds(context: Context): Flow<Instant> = callbackFlow {
         addAction(Intent.ACTION_TIMEZONE_CHANGED)
     }
     ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-    trySend(endOfLocalDay())
+    launch {
+        dayStart.collectLatest { minutes ->
+            DiaryDay.startMinutes = minutes
+            trySend(endOfDiaryDay())
+            // Android announces midnight, but nothing at another time. A delay stands still while
+            // the phone sleeps, so it is never long.
+            while (minutes > 0) {
+                delay(Duration.between(Instant.now(), endOfDiaryDay()).toMillis().coerceIn(1, 60_000))
+                trySend(endOfDiaryDay())
+            }
+        }
+    }
     awaitClose { context.unregisterReceiver(receiver) }
 }.conflate().distinctUntilChanged()
 
 /**
  * [entries] without planned food, sent again when the diary changes and when [dayChanges] says the
- * local day did. The day itself is always read from the clock, so a missed signal can't leave a
+ * diary's day did. The day itself is always read from the clock, so a missed signal can't leave a
  * reader on an old day. Every collector shares the last result, so a long diary is gone through
  * once per change and day, and a day change with nothing planned sends nothing.
  */
 internal fun loggedFoodEntries(
     entries: Flow<List<FoodEntry>>,
     dayChanges: Flow<Any?>,
-    dayEnd: () -> Instant = ::endOfLocalDay
+    plannedStart: () -> Instant = { FoodPlanning.plannedStart() }
 ): Flow<List<FoodEntry>> {
     val last = LastLoggedEntries()
-    return combine(entries, dayChanges) { stored, _ -> last.of(stored, dayEnd()) }
+    return combine(entries, dayChanges) { stored, _ -> last.of(stored, plannedStart()) }
         .distinctUntilChanged { old, new -> old === new }
         .flowOn(Dispatchers.Default)
 }
 
 private class LastLoggedEntries {
-    private class Result(val stored: List<FoodEntry>, val end: Instant, val logged: List<FoodEntry>)
+    private class Result(val stored: List<FoodEntry>, val end: Instant, val logged: List<FoodEntry>) {
+        /** The result holds until food planned for later is due. */
+        val firstPlanned: Instant? =
+            if (logged === stored) null else stored.map { it.timestamp }.filter { !it.isBefore(end) }.minOrNull()
+
+        fun holds(at: Instant) = !at.isBefore(end) && firstPlanned?.isBefore(at) != true
+    }
 
     @Volatile
     private var last: Result? = null
 
     fun of(stored: List<FoodEntry>, end: Instant): List<FoodEntry> {
-        last?.takeIf { it.stored === stored && it.end == end }?.let { return it.logged }
+        last?.takeIf { it.stored === stored && it.holds(end) }?.let { return it.logged }
         return FoodPlanning.loggedBefore(stored, end).also { last = Result(stored, end, it) }
     }
 }

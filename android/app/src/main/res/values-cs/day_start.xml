@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">Den začíná v</string>
+    <string name="settings_day_start_midnight">Půlnoc</string>
+    <string name="settings_day_start_footer">Jídlo a voda zapsané před tímto časem se počítají k předchozímu dni.</string>
+</resources>

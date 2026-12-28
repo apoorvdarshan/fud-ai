@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">每日开始时间</string>
+    <string name="settings_day_start_midnight">午夜</string>
+    <string name="settings_day_start_footer">在此时间之前记录的食物和饮水会算到前一天。</string>
+</resources>

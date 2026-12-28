@@ -109,6 +109,7 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.BuildConfig
 import com.apoorvdarshan.calorietracker.debug.SampleDataSeeder
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
@@ -405,7 +406,7 @@ DisposableEffect(lifecycleOwner, vm) {
         showCameraCapture = false
         showMultiPhotoCapture = false
         vm.clearLabelScanBarcode()
-        vm.setSelectedDate(LocalDate.now())
+        vm.setSelectedDate(DiaryDay.today())
 
         // Fasting shortcuts manage the fast itself; food shortcuts stay blocked while one is active.
         if (request.action != QuickAction.FASTING && ui.activeFast != null) {
@@ -464,8 +465,8 @@ DisposableEffect(lifecycleOwner, vm) {
         }
     }
 
-    // Moves on at midnight, so a planned day left open becomes today by itself.
-    val today by container.navigator.currentDay.collectAsState()
+    // Moves on when a new day starts, so a planned day left open becomes today by itself.
+    val today by container.navigator.currentDiaryDay.collectAsState()
     val selectedDate = ui.date
     val haptics = LocalHapticFeedback.current
     val pickDay: (LocalDate) -> Unit = { day ->
@@ -652,7 +653,7 @@ DisposableEffect(lifecycleOwner, vm) {
                             profileBmr = ui.profile?.bmr?.roundToInt()
                         ),
                         steps = (ui.dailySteps ?: demo?.steps)?.takeUnless { isPlanned },
-                        forecast = ui.weightForecast?.takeIf { ui.date == LocalDate.now() }
+                        forecast = ui.weightForecast?.takeIf { ui.date == today }
                             ?.let { homeForecast(it, WeightForecastFormat(usesPounds = !ui.weightMetric)) },
                         onForecastTap = { container.navigator.showWeightForecast() }
                     )

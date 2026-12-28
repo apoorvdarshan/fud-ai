@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">Gün nə vaxt başlayır</string>
+    <string name="settings_day_start_midnight">Gecə yarısı</string>
+    <string name="settings_day_start_footer">Bu vaxtdan əvvəl qeyd etdiyiniz yemək və su əvvəlki günə aid olur.</string>
+</resources>

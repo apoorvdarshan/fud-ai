@@ -16,6 +16,8 @@ data class VoiceInstructionInput(
     /** Coach's profile, goal and forecast summary; empty before onboarding finishes. */
     val coachSummary: List<String>,
     val todayLine: String?,
+    /** The food diary's day while it is not [today] yet (#860); else empty. */
+    val foodDayLine: String = "",
     val userContext: String,
     val mascot: VoiceMascotProfile = VoiceMascotProfile()
 )
@@ -78,6 +80,7 @@ object VoiceInstructions {
         lines += ""
         lines += "## Now"
         lines += "- Today: ${VoiceArguments.formatDate(input.today)} (${input.timeZone}), time ${VoiceArguments.formatTime(input.time)}."
+        if (input.foodDayLine.isNotEmpty()) lines += input.foodDayLine
         input.todayLine?.let { lines += "- So far today: $it" }
         if (input.coachSummary.isNotEmpty()) {
             lines += ""

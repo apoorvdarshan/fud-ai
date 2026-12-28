@@ -25,7 +25,8 @@ import com.apoorvdarshan.calorietracker.data.WorkoutHealthSync
 import com.apoorvdarshan.calorietracker.data.WorkoutRepository
 import com.apoorvdarshan.calorietracker.backup.CloudBackupCoordinator
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeRepository
-import com.apoorvdarshan.calorietracker.data.endOfLocalDay
+import com.apoorvdarshan.calorietracker.data.diaryDayEnds
+import com.apoorvdarshan.calorietracker.data.endOfDiaryDay
 import com.apoorvdarshan.calorietracker.services.computerlink.AndroidComputerLinkPorts
 import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLink
 import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLinkActions
@@ -36,7 +37,6 @@ import com.apoorvdarshan.calorietracker.services.computerlink.NoVoiceUi
 import com.apoorvdarshan.calorietracker.services.voice.AndroidVoiceAppPorts
 import com.apoorvdarshan.calorietracker.services.voice.VoiceToolCatalog
 import com.apoorvdarshan.calorietracker.services.challenge.sendWeeklyChallengeScoreIfChanged
-import com.apoorvdarshan.calorietracker.data.localDayEnds
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.services.NotificationService
 import com.apoorvdarshan.calorietracker.services.WaterReminderAlarms
@@ -208,7 +208,8 @@ open class FudAIApp : Application() {
             .onEach { CurrentMealSchedule.value = it }
             .launchIn(appScope)
         // Food planned for the day that just began goes to Health Connect while the app stays open (#840).
-        container.localDayEnd
+        container.diaryDayEnd
+            .onEach { container.navigator.refreshDiaryDates() }
             .drop(1)
             .onEach { runCatching { container.foodRepository.retryPendingHealthWrites() } }
             .launchIn(appScope)
@@ -442,11 +443,11 @@ class AppContainer(app: FudAIApp) {
     }
 
     val profileRepository = ProfileRepository(prefs)
-    /** The end of the phone's local day; moves at midnight and when the clock or time zone is set. */
-    val localDayEnd: StateFlow<Instant> = localDayEnds(app).stateIn(
-        CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.WhileSubscribed(), endOfLocalDay()
+    /** When the diary next moves to a new day; moves then, and when the clock, time zone or Day Starts At is set. */
+    val diaryDayEnd: StateFlow<Instant> = diaryDayEnds(app, prefs.dayStartMinutes).stateIn(
+        CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.WhileSubscribed(), endOfDiaryDay()
     )
-    val foodRepository = FoodRepository(prefs, health, imageStore, dayChanges = localDayEnd)
+    val foodRepository = FoodRepository(prefs, health, imageStore, dayChanges = diaryDayEnd)
     /** Foods that log themselves on a schedule (#805). */
     val repeatingFoods = RepeatingFoodRepository.create(app, prefs, foodRepository)
     val weightRepository = WeightRepository(prefs, profileRepository, health)

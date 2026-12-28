@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.voice
 
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.services.ai.SharedAiPrompts
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.FastingSession
@@ -75,6 +76,44 @@ class VoiceToolExecutorTest {
 
     private fun JsonObject.ok(): Boolean = this["ok"]!!.jsonPrimitive.boolean
     private fun JsonObject.error(): String? = this["error"]?.jsonPrimitive?.content
+
+    // MARK: - Day Starts At (#860)
+
+    @Test
+    fun atNightFoodAndWaterGoOnTheDayBefore() {
+        val yesterday = LocalDate.parse("2026-10-15")
+        ports.instant = Instant.parse("2026-10-16T02:00:00Z")
+        ports.diary = yesterday
+        DiaryDay.startMinutes = 390
+        try {
+            val executor = executor(confirmSaves = false)
+            val item = buildJsonObject { put("name", "Toast"); put("calories", 90) }
+            fun log(vararg more: Pair<String, Any>): FoodEntry {
+                assertTrue(executor.call("log_food", args("item" to item, *more)).ok())
+                return ports.foods.last()
+            }
+            fun day(at: Instant) = at.atZone(ports.zoneId).toLocalDate()
+            for (more in listOf(emptyArray(), arrayOf<Pair<String, Any>>("date" to "today"), arrayOf<Pair<String, Any>>("time" to "01:30"))) {
+                val entry = log(*more)
+                assertEquals(yesterday, day(entry.timestamp))
+                assertEquals(23, entry.timestamp.atZone(ports.zoneId).hour)
+                // The meal follows the real clock.
+                assertEquals(MealType.BREAKFAST, entry.mealType)
+            }
+            // A day given in so many words is kept, and so is an evening before midnight.
+            assertEquals(ports.instant, log("date" to "2026-10-16").timestamp)
+            assertEquals(Instant.parse("2026-10-15T21:30:00Z"), log("time" to "21:30").timestamp)
+
+            assertTrue(executor.call("log_water", args("amount" to 300, "unit" to "ml")).ok())
+            assertEquals(yesterday, day(ports.water.single().date))
+            // Weight keeps the calendar's day.
+            assertTrue(executor.call("log_weight", args("value" to 80, "unit" to "kg")).ok())
+            assertEquals(ports.instant, ports.weights.single().date)
+            assertEquals("2026-10-15", executor.call("get_app_state")["food_diary_today"]!!.jsonPrimitive.content)
+        } finally {
+            DiaryDay.startMinutes = 0
+        }
+    }
 
     // MARK: - Confirmation
 

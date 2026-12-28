@@ -12,6 +12,7 @@ import com.apoorvdarshan.calorietracker.data.AnalysisDurationEstimate
 import com.apoorvdarshan.calorietracker.models.BarcodeLabelMemory
 import com.apoorvdarshan.calorietracker.models.CombinedMeal
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.FastingSession
@@ -96,7 +97,7 @@ private class MaintenanceTimeline(
 )
 
 data class HomeUiState(
-    val date: LocalDate = LocalDate.now(),
+    val date: LocalDate = DiaryDay.today(),
     val profile: UserProfile? = null,
     val todayEntries: List<FoodEntry> = emptyList(),
     val homeTopNutrients: List<HomeTopNutrient> = HomeTopNutrient.DefaultSelection,
@@ -394,7 +395,7 @@ viewModelScope.launch {
                 container.prefs.healthConnectEnabled,
                 _selectedDate,
                 _stepsRefreshEpoch,
-                container.navigator.currentDay
+                container.navigator.currentDiaryDay
             ) { enabled, date, epoch, today -> Triple(enabled && !FoodPlanning.isPlanned(date, today), date, epoch) }
                 .distinctUntilChanged()
                 .collect { (enabled, date, _) ->
@@ -433,7 +434,7 @@ viewModelScope.launch {
         // Changing the selected day only reads history; it cannot timestamp an old day.
         combine(timeline, _selectedDate, container.bodyFatRepository.entries) { live, date, bodyFat ->
             // A planned day has no maintenance of its own yet.
-            if (live == null || FoodPlanning.isPlanned(date, live.today)) return@combine null
+            if (live == null || FoodPlanning.isPlanned(date, DiaryDay.today())) return@combine null
             val record = MaintenanceRecord.effective(live.history, date)
             val value = if (date == live.today) live.calories else record?.calories ?: run {
                 EmpiricalMaintenance.reconstructedCalories(date, live.profile, live.foods, live.weights, bodyFat)
@@ -461,7 +462,7 @@ viewModelScope.launch {
             .launchIn(viewModelScope)
 
         combine(
-            container.prefs.healthConnectEnabled, _selectedDate, _burnRefreshTick, container.navigator.currentDay
+            container.prefs.healthConnectEnabled, _selectedDate, _burnRefreshTick, container.navigator.currentDiaryDay
         ) { enabled, day, _, today ->
             day.takeIf { enabled && !FoodPlanning.isPlanned(day, today) }
         }
@@ -1324,7 +1325,7 @@ viewModelScope.launch {
         if (entries.isEmpty()) return
         val copiedTimestamp = timestampForSelectedDay()
         val day = container.navigator.currentHomeDiaryDate()
-        val today = LocalDate.now()
+        val today = DiaryDay.today()
         viewModelScope.launch {
             entries.forEach { entry ->
                 if (!container.foodRepository.addEntry(
@@ -1374,8 +1375,8 @@ viewModelScope.launch {
      */
     fun timestampForSelectedDay(): Instant {
         val day = container.navigator.currentHomeDiaryDate()
-        val today = LocalDate.now()
-        if (day == today) return Instant.now()
+        val now = Instant.now()
+        if (day == DiaryDay.today(now)) return DiaryDay.moment(now)
         val zone = ZoneId.systemDefault()
         val nowTime = java.time.LocalTime.now()
         return day.atTime(nowTime).atZone(zone).toInstant()

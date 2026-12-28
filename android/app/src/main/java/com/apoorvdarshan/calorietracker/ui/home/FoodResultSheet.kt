@@ -54,6 +54,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AminoAcid
 import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealIngredient
@@ -191,7 +192,9 @@ fun FoodResultSheet(
     }
     val mealSchedule by container.prefs.mealSchedule.collectAsState(initial = CurrentMealSchedule.value)
     var manualMealType by rememberSaveable(analysis) { mutableStateOf<MealType?>(null) }
-    val mealType = mealSchedule.mealTypeAt(loggedTime, manualMealType)
+    // Food dated at the end of a day that has not changed yet goes by the real clock (#860).
+    val mealClock = DiaryDay.clock(loggedDate.atTime(loggedTime).atZone(zone).toInstant(), zone = zone).atZone(zone).toLocalTime()
+    val mealType = mealSchedule.mealTypeAt(mealClock, manualMealType)
     val whatIfDayEntries = remember(allEntries, loggedDate, zone) {
         allEntries
             .filter { it.timestamp.atZone(zone).toLocalDate() == loggedDate }
@@ -584,6 +587,7 @@ fun FoodResultSheet(
         SheetDatePickerDialog(
             initialDate = loggedDate,
             onConfirm = {
+                loggedTime = DiaryDay.pickedTime(it, loggedDate, loggedTime, zone = zone)
                 loggedDate = it
                 showDatePicker = false
             },

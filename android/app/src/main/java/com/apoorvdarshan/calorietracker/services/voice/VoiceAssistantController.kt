@@ -8,6 +8,7 @@ import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.data.VoiceAssistantPreferences
 import com.apoorvdarshan.calorietracker.models.AppLanguage
 import com.apoorvdarshan.calorietracker.models.ChatMessage
+import com.apoorvdarshan.calorietracker.services.ai.CoachContext
 import com.apoorvdarshan.calorietracker.ui.home.ContentUriBytes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -1014,6 +1015,7 @@ class VoiceAssistantController(private val container: AppContainer) : VoiceUiBri
                 metric = weightMetric,
                 coachSummary = emptyList(),
                 todayLine = null,
+                foodDayLine = CoachContext.foodDayLine(zone = zone),
                 userContext = container.prefs.userContext.first(),
                 mascot = mascot
             )

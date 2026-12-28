@@ -80,10 +80,13 @@ struct AIProviderSettingsSections: View {
     @State private var keys: Bool
     @State private var downloads: Bool
     let target: SettingsTarget
+    /// For the custom instructions. The page owns it, as its rows come and go while it scrolls.
+    let dictation: NoteDictation
     @AppStorage(AIModeSettings.modeKey) private var access = AIMode.byok.rawValue
 
-    init(target: SettingsTarget = .top) {
+    init(target: SettingsTarget = .top, dictation: NoteDictation) {
         self.target = target
+        self.dictation = dictation
         _keys = State(initialValue: target == .keys)
         _downloads = State(initialValue: target == .downloads)
     }
@@ -128,7 +131,7 @@ struct AIProviderSettingsSections: View {
                 SettingsLabel("On-Device Models", systemImage: "arrow.down.circle")
             }
             .id(SettingsTarget.downloads)
-            ModelOptions(target: target)
+            ModelOptions(target: target, dictation: dictation)
         }
         .listRowBackground(AppColors.appCard)
     }
@@ -617,8 +620,10 @@ private struct KeyEditor: View {
 private struct ModelOptions: View {
     @State private var advanced: Bool
     @State private var instructions: Bool
+    private let dictation: NoteDictation
 
-    init(target: SettingsTarget) {
+    init(target: SettingsTarget, dictation: NoteDictation) {
+        self.dictation = dictation
         _advanced = State(initialValue: target == .advanced)
         _instructions = State(initialValue: target == .instructions)
     }
@@ -662,14 +667,18 @@ private struct ModelOptions: View {
         }
         .id(SettingsTarget.advanced)
         SettingsDisclosure(isExpanded: $instructions) {
-            TextField(
-                "I live in Germany, assume European portion sizes. I'm on a bodybuilding cut.",
-                text: $customAIInstructions,
-                axis: .vertical
-            )
-            .lineLimit(3...6)
-            .autocorrectionDisabled(false)
-            .focused($customInstructionsFocused)
+            VStack(alignment: .leading, spacing: 4) {
+                TextField(
+                    "I live in Germany, assume European portion sizes. I'm on a bodybuilding cut.",
+                    text: $customAIInstructions,
+                    axis: .vertical
+                )
+                .lineLimit(3...6)
+                .autocorrectionDisabled(false)
+                .focused($customInstructionsFocused)
+                .disabled(dictation.isActive)
+                NoteDictationBar(dictation: dictation, text: $customAIInstructions)
+            }
             .appField()
             .padding(.vertical, 6)
             .listRowSeparator(.hidden, edges: .bottom)
@@ -686,7 +695,7 @@ private struct ModelOptions: View {
             }
             .buttonStyle(AppSecondaryButtonStyle())
             .padding(.vertical, 4)
-            .disabled(customAIInstructions == savedAIInstructions)
+            .disabled(customAIInstructions == savedAIInstructions || dictation.isActive)
             .listRowSeparator(.hidden)
             Text("Optional context sent with every AI request — region, diet, athletic goals, anything you'd otherwise repeat each time. Leave empty to disable.")
                 .font(.footnote).foregroundStyle(.secondary)
@@ -694,6 +703,10 @@ private struct ModelOptions: View {
             SettingsLabel("Custom AI Instructions", systemImage: "text.alignleft")
         }
         .id(SettingsTarget.instructions)
+        // Closing the box hides its Stop button.
+        .onChange(of: instructions) { _, isOpen in
+            if !isOpen { dictation.discard() }
+        }
     }
 
     /// The name and value don't fit beside each other, so the value has its own line, as in the row below.

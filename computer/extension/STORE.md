@@ -1,6 +1,6 @@
 # Chrome Web Store: draft
 
-Nothing here has been sent. Read it, change what you like, then paste it into the Developer Dashboard. The file to upload is `computer/target/extension/fud-ai-extension-<version>.zip` from `build.py`.
+The privacy policy on the website has the paragraph below since 28 December 2026. The file to upload is `computer/target/extension/fud-ai-extension-<version>.zip` from `build.py`.
 
 ## Listing
 

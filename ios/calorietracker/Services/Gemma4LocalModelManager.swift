@@ -120,8 +120,10 @@ final class Gemma4LocalModelManager {
         var directory: String { self == .e2b ? "Gemma4E2B" : "Gemma4E4B" }
         var name: String { self == .e2b ? "Gemma 4 E2B" : "Gemma 4 E4B" }
         var minimumRAM: UInt64 { self == .e2b ? 8 : 12 }
-        /// Memory the engine used on an iPhone 17 Pro in Google's model cards, on the graphics chip and on the processor.
-        var gpuMemoryBytes: Int64 { self == .e2b ? 1_450_000_000 : 3_380_000_000 }
+        /// Memory the engine used on an iPhone 17 Pro in Google's model cards (1.45 and 3.38 GB on the graphics chip),
+        /// plus what 32-bit numbers add there: 0.25 GB measured on a Mac for E2B, 0.45 GB on an iPhone 17 Pro for E4B
+        /// (LiteRT-LM #3913).
+        var gpuMemoryBytes: Int64 { self == .e2b ? 1_700_000_000 : 3_830_000_000 }
         var cpuMemoryBytes: Int64 { self == .e2b ? 607_000_000 : 961_000_000 }
         var modelID: String { self == .e2b ? Gemma4LocalModelManager.modelID : "gemma-4-E4B-it" }
         var filename: String { "\(modelID).litertlm" }
@@ -507,8 +509,25 @@ final class Gemma4LocalModelManager {
             // but compile the vision tower with XNNPACK.
             visionBackend: .cpu(threadCount: visionThreadCount),
             maxNumTokens: maxContextTokens,
-            cacheDir: cacheDir
+            cacheDir: cacheDir,
+            // The graphics chip uses 16-bit numbers by default. They can't hold positions past 2,048 tokens,
+            // so digits and JSON came out broken partway through a meal answer (LiteRT-LM #3913).
+            activationDataType: backend == .gpu ? .float32 : nil
         )
+    }
+
+    /// Creates the backend's own cache folder and removes the one 16-bit numbers used, about 1 GB.
+    nonisolated static func prepareCacheDirectory(
+        in cacheDirectory: URL,
+        for backend: Backend,
+        fileManager: FileManager
+    ) throws -> URL {
+        try? fileManager.removeItem(at: cacheDirectory.appendingPathComponent("GPUText-CPUVision", isDirectory: true))
+        let folder = cacheDirectory.appendingPathComponent(
+            backend == .gpu ? "GPUText32-CPUVision" : "CPU", isDirectory: true
+        )
+        try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
     }
 
     nonisolated static func hasVerifiedInstall(
@@ -719,10 +738,7 @@ final class Gemma4LocalModelManager {
         var failure: Error = LocalModelError.insufficientMemory
         for backend in backends {
             do {
-                let cache = cacheDirectory.appendingPathComponent(
-                    backend == .gpu ? "GPUText-CPUVision" : "CPU", isDirectory: true
-                )
-                try fileManager.createDirectory(at: cache, withIntermediateDirectories: true)
+                let cache = try Self.prepareCacheDirectory(in: cacheDirectory, for: backend, fileManager: fileManager)
                 let engine = Engine(engineConfig: try Self.engineConfig(
                     modelPath: modelURL.path,
                     backend: backend,

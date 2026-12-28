@@ -36,6 +36,29 @@ struct Gemma4LocalModelManagerTests {
         #expect(gpuConfig.visionBackend == .cpu(threadCount: 4))
         #expect(cpuConfig.backend == .cpu(threadCount: 2))
         #expect(cpuConfig.visionBackend == .cpu(threadCount: 4))
+        // 16-bit numbers, the default on the graphics chip, break digits past 2,048 tokens.
+        #expect(gpuConfig.activationDataType == .float32)
+        #expect(cpuConfig.activationDataType == nil)
+    }
+
+    @Test func gpuCacheIsNewAndTheOld16BitOneIsRemoved() throws {
+        let cache = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: cache) }
+        let old = cache.appendingPathComponent("GPUText-CPUVision", isDirectory: true)
+        try FileManager.default.createDirectory(at: old, withIntermediateDirectories: true)
+
+        func prepare(_ backend: Backend) throws -> URL {
+            try Gemma4LocalModelManager.prepareCacheDirectory(in: cache, for: backend, fileManager: .default)
+        }
+        let gpu = try prepare(.gpu)
+        let kept = gpu.appendingPathComponent("weights")
+        try Data([1]).write(to: kept)
+        let cpu = try prepare(.cpu())
+
+        #expect(!FileManager.default.fileExists(atPath: old.path))
+        #expect(gpu != old && gpu != cpu)
+        #expect(try prepare(.gpu) == gpu)
+        #expect(FileManager.default.fileExists(atPath: kept.path))
     }
 
     @Test func eligibilityUsesMarketedMemoryClass() {
@@ -117,6 +140,9 @@ struct Gemma4LocalModelManagerTests {
         #expect(backends(.e4b, 1 * gb) == [])
         #expect(backends(.e2b, 3 * gb) == [.gpu, .cpu()])
         #expect(backends(.e2b, 1 * gb) == [])
+        // Enough for 16-bit numbers on the graphics chip, but not for 32-bit ones.
+        #expect(backends(.e4b, 4_100_000_000) == [.cpu()])
+        #expect(backends(.e2b, 2_100_000_000) == [.cpu()])
         // The simulator doesn't know its limit.
         #expect(backends(.e4b, 0) == [.gpu, .cpu()])
     }

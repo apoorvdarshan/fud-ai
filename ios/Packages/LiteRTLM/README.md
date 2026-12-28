@@ -4,6 +4,10 @@ This local package contains the Swift wrapper sources from
 [Google AI Edge LiteRT-LM v0.16.0](https://github.com/google-ai-edge/LiteRT-LM/tree/v0.16.0/swift).
 The wrapper sources are licensed under Apache-2.0; see `LICENSE`.
 
+One change from v0.16.0: `ActivationDataType` and `EngineConfig.activationDataType`
+in `Config.swift` and `Engine.swift` are copied from Google's v0.18.0 wrapper. They
+call a C function the v0.16.0 binary already has.
+
 The native iOS and macOS binaries are not checked into Fud AI. Swift Package
 Manager downloads Google's release archives and verifies the checksums pinned
 in `Package.swift`.

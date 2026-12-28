@@ -11,6 +11,8 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+//
+// Modified by Fud AI: activationDataType added from LiteRT-LM v0.18.0.
 
 import Foundation
 import OSLog
@@ -89,6 +91,20 @@ public actor Engine {
     }
     if let cacheDir = engineConfig.cacheDir {
       litert_lm_engine_settings_set_cache_dir(settings, cacheDir)
+    }
+    if let activationDataType = engineConfig.activationDataType {
+      let cActivationDataType: LiteRtLmActivationDataType
+      switch activationDataType {
+      case .float32:
+        cActivationDataType = kLiteRtLmActivationDataTypeFloat32
+      case .float16:
+        cActivationDataType = kLiteRtLmActivationDataTypeFloat16
+      case .int16:
+        cActivationDataType = kLiteRtLmActivationDataTypeInt16
+      case .int8:
+        cActivationDataType = kLiteRtLmActivationDataTypeInt8
+      }
+      litert_lm_engine_settings_set_activation_data_type(settings, cActivationDataType)
     }
     if let loraRank = engineConfig.loraRank {
       litert_lm_engine_settings_set_lora_rank(settings, Int32(loraRank))

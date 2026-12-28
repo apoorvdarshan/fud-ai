@@ -1133,7 +1133,7 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
     var look: FoodSumField.Look? = nil
 
     func makeUIView(context: Context) -> UITextField {
-        let textField = UITextField()
+        let textField = look.map { FittingTextField(look: $0) } ?? UITextField()
         textField.delegate = context.coordinator
         textField.keyboardType = keyboardType
         textField.textAlignment = .right
@@ -1158,7 +1158,10 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
         textField.keyboardType = keyboardType
         textField.placeholder = placeholder
         textField.accessibilityLabel = accessibilityLabel
-        if let look { textField.textColor = UIColor(look.color) }
+        if let look {
+            textField.textColor = UIColor(look.color)
+            textField.setNeedsLayout()
+        }
         context.coordinator.update(text: $text, onEditingChanged: onEditingChanged)
         context.coordinator.refreshPreview(for: text)
         if context.coordinator.lastFocusRequest != focusRequest {
@@ -1173,7 +1176,8 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextField, context: Context) -> CGSize? {
-        guard let look, let font = uiView.font else { return nil }
+        guard let look else { return nil }
+        let font = look.font
         let shown = text.isEmpty ? placeholder : text
         // Room for the cursor after the last digit.
         let ideal = ceil((shown as NSString).size(withAttributes: [.font: font]).width) + 4
@@ -1182,9 +1186,8 @@ struct EndEditingDecimalTextField: UIViewRepresentable {
     }
 
     private func apply(_ look: FoodSumField.Look, to textField: UITextField, isRightToLeft: Bool) {
+        textField.adjustsFontForContentSizeCategory = false
         textField.font = look.font
-        textField.adjustsFontSizeToFitWidth = true
-        textField.minimumFontSize = look.font.pointSize * 0.7
         // A sum reads from left to right in every language.
         let paragraph = NSMutableParagraphStyle()
         paragraph.baseWritingDirection = .leftToRight

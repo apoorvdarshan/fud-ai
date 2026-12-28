@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The food icon page (ui/home/FoodIconSheet.kt) and Settings → Automatic Food Emojis. The iPhone app has the same texts in FoodEmoji.xcstrings. -->
+<resources>
+    <string name="food_icon_change">Change food icon</string>
+    <string name="food_recalculate">Recalculate with photo</string>
+    <string name="food_recalculate_note">AI uses the photo, name and note to work out new numbers. Nothing changes in your diary until you tap Save.</string>
+    <string name="food_icon_type">Type any emoji</string>
+    <string name="food_icon_choose">Choose an emoji</string>
+    <string name="food_icon_title">Food Icon</string>
+    <string name="settings_automatic_emojis">Automatic Food Emojis</string>
+    <string name="settings_automatic_emojis_note">Finds an emoji for foods you scan or enter by hand. The food’s name is sent to the AI you chose. With hosted AI, your phone picks it and no scan is used.</string>
+</resources>

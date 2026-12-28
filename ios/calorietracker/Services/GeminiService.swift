@@ -1036,6 +1036,29 @@ struct GeminiService {
         guard !result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AnalysisError.invalidResponse }
     }
 
+    /// Asks for the emoji of a food that was just logged: one try of the text model alone, with
+    /// nothing but the food's name. Hosted AI is never asked, as every request to it uses one of
+    /// the user's actions; Apple Intelligence answers there when this iPhone has it.
+    static func foodEmoji(for name: String) async throws -> String {
+        let prompt = AIPrompts.text("food.logged_emoji", ["name": name])
+        if AIModeSettings.isHosted {
+            #if canImport(FoundationModels)
+            if #available(iOS 26.0, *) { return try await OnDeviceAIService.respond(to: prompt) }
+            #endif
+            throw AnalysisError.requestFailed(.unsupportedDevice)
+        }
+        let config = AIProviderSettings.primaryConfig(for: AIProviderSettings.group(photos: 0))
+        if config.provider.requiresAPIKey, config.apiKey == nil { throw AnalysisError.noAPIKey }
+        return try await AIBackupPlan.$oneTry.withValue(true) {
+            try await AISession.run {
+                try await dispatch(
+                    provider: config.provider, model: config.model, baseURL: config.baseURL, apiKey: config.apiKey,
+                    prompt: prompt, imageDataList: [], jsonResponse: false, includeInstructions: false
+                )
+            }
+        }
+    }
+
     private static func dispatch(provider: AIProvider, model: String, baseURL: String, apiKey: String?, prompt: String, imageDataList: [Data], jsonResponse: Bool = true, includeInstructions: Bool = true) async throws -> String {
         let instructions = includeInstructions ? AIProviderSettings.currentUserContext : nil
         switch provider.apiFormat {
@@ -1172,7 +1195,7 @@ struct GeminiService {
         }
 
         var response = try await request(prompt)
-        if response.wasTruncated {
+        if response.wasTruncated, !AIBackupPlan.oneTry {
             response = try await request(
                 GeminiRequestConfiguration.compactRetryPrompt(
                     prompt,
@@ -1296,7 +1319,7 @@ struct GeminiService {
         }
 
         var response = try await request(prompt, compactRetry: false)
-        if response.needsCompactRetry {
+        if response.needsCompactRetry, !AIBackupPlan.oneTry {
             response = try await request(compactOpenAIRetryPrompt(prompt), compactRetry: true)
             if response.needsCompactRetry {
                 throw AnalysisError.requestFailed(.truncated)
@@ -1378,7 +1401,7 @@ struct GeminiService {
         }
 
         var response = try await request(prompt)
-        if response.wasTruncated {
+        if response.wasTruncated, !AIBackupPlan.oneTry {
             response = try await request(compactAnthropicRetryPrompt(prompt))
             if response.wasTruncated {
                 throw AnalysisError.requestFailed(.truncated)

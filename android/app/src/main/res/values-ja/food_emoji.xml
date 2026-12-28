@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">食べ物のアイコンを変更</string>
+    <string name="food_recalculate">写真で再計算</string>
+    <string name="food_recalculate_note">AIが写真、名前、メモから新しい数値を計算します。「保存」をタップするまで記録は変わりません。</string>
+    <string name="food_icon_type">好きな絵文字を入力</string>
+    <string name="food_icon_choose">絵文字を選択</string>
+    <string name="food_icon_title">食べ物のアイコン</string>
+    <string name="settings_automatic_emojis">食べ物の絵文字を自動で追加</string>
+    <string name="settings_automatic_emojis_note">スキャンまたは手入力した食べ物に絵文字を付けます。食べ物の名前は選んだAIに送信されます。ホスト型AIの場合はスマートフォンが選び、スキャンは消費しません。</string>
+</resources>

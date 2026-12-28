@@ -116,10 +116,13 @@ nonisolated enum AIBackupPlan {
     /// Whether another model is left while `run` waits for the current one.
     @TaskLocal static var moreLeft = false
 
+    /// Set around a request nobody waits for: one that fails or is cut off isn't sent again.
+    @TaskLocal static var oneTry = false
+
     /// How long to wait before asking the same model again, or nil to give up on it. `waits` are the
     /// ones of the last model, in nanoseconds.
     static func retryWait(status: Int, attempt: Int, waits: [UInt64]) -> UInt64? {
-        guard [429, 503, 529].contains(status) else { return nil }
+        guard !oneTry, [429, 503, 529].contains(status) else { return nil }
         if moreLeft { return status != 429 && attempt == 0 ? 1_000_000_000 : nil }
         return waits.indices.contains(attempt) ? waits[attempt] : nil
     }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Yemək ikonasını dəyiş</string>
+    <string name="food_recalculate">Foto ilə yenidən hesabla</string>
+    <string name="food_recalculate_note">Süni intellekt yeni rəqəmləri foto, ad və qeyd əsasında hesablayır. Yadda Saxla düyməsinə toxunana qədər gündəliyinizdə heç nə dəyişmir.</string>
+    <string name="food_icon_type">İstənilən emojini yazın</string>
+    <string name="food_icon_choose">Emoji seçin</string>
+    <string name="food_icon_title">Yemək ikonası</string>
+    <string name="settings_automatic_emojis">Yeməklər üçün avtomatik emoji</string>
+    <string name="settings_automatic_emojis_note">Skan etdiyiniz və ya əl ilə daxil etdiyiniz yeməklər üçün emoji tapır. Yeməyin adı seçdiyiniz süni intellektə göndərilir. Hostinqli süni intellektlə onu telefonunuz seçir və skan istifadə olunmur.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Pictogram van voeding wijzigen</string>
+    <string name="food_recalculate">Opnieuw berekenen met foto</string>
+    <string name="food_recalculate_note">AI gebruikt de foto, naam en notitie om nieuwe waarden te berekenen. Er verandert niets in je dagboek totdat je op Bewaar tikt.</string>
+    <string name="food_icon_type">Typ een emoji</string>
+    <string name="food_icon_choose">Kies een emoji</string>
+    <string name="food_icon_title">Voedingspictogram</string>
+    <string name="settings_automatic_emojis">Automatische voedingsemoji’s</string>
+    <string name="settings_automatic_emojis_note">Zoekt een emoji voor voeding die je scant of zelf invoert. De naam gaat naar de AI die je hebt gekozen. Met gehoste AI kiest je telefoon hem en kost het geen scan.</string>
+</resources>

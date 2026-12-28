@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">음식 아이콘 변경</string>
+    <string name="food_recalculate">사진으로 다시 계산</string>
+    <string name="food_recalculate_note">AI가 사진, 이름, 메모로 새 수치를 계산합니다. 저장을 탭하기 전에는 일지가 바뀌지 않습니다.</string>
+    <string name="food_icon_type">원하는 이모지 입력</string>
+    <string name="food_icon_choose">이모지 선택</string>
+    <string name="food_icon_title">음식 아이콘</string>
+    <string name="settings_automatic_emojis">음식 이모지 자동 추가</string>
+    <string name="settings_automatic_emojis_note">스캔하거나 직접 입력한 음식에 맞는 이모지를 찾습니다. 음식 이름은 선택한 AI로 전송됩니다. 호스팅 AI를 쓰면 휴대폰이 골라서 스캔이 차감되지 않습니다.</string>
+</resources>

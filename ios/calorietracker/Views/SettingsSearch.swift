@@ -84,6 +84,7 @@ private struct SettingsIndex {
         add(.appPreferences, ["Haptics"], "vibration", table: "Haptics")
         add(.appPreferences, ["AR portion mode", "Auto-detect barcodes"], "camera", table: "FudCamera")
         add(.appPreferences, ["Default to Grams", "Save to Photos"], "gallery serving", .logging)
+        add(.appPreferences, ["Automatic Food Emojis"], "icon", .logging, table: FoodIconPicker.table)
         add(.appPreferences, ["Week Starts On", "Energy Unit", "Share Links"], "monday sunday kcal calories kilojoules", .units)
         add(.appPreferences, ["Health age", "Diet quality"], "progress", .units, table: "HealthInsights")
         add(.appPreferences, ["Quick Actions", "App Icon Shortcuts"], "back tap", .quickActions,

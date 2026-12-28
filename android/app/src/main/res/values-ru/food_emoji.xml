@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Изменить значок еды</string>
+    <string name="food_recalculate">Пересчитать по фото</string>
+    <string name="food_recalculate_note">ИИ рассчитает новые значения по фото, названию и заметке. В дневнике ничего не изменится, пока вы не нажмёте «Сохранить».</string>
+    <string name="food_icon_type">Введите любой эмодзи</string>
+    <string name="food_icon_choose">Выберите эмодзи</string>
+    <string name="food_icon_title">Значок еды</string>
+    <string name="settings_automatic_emojis">Автоматические эмодзи еды</string>
+    <string name="settings_automatic_emojis_note">Подбирает эмодзи для еды, которую вы сканируете или вводите вручную. Название отправляется выбранному вами ИИ. С облачным ИИ эмодзи выбирает телефон, и сканирования не тратятся.</string>
+</resources>

@@ -597,6 +597,7 @@ struct ProfileView: View {
                             .settingsDetail()
                     }
 
+                    AutomaticFoodEmojiRow()
                 }
                 .listRowBackground(AppColors.appCard)
                 .id(SettingsTarget.logging)

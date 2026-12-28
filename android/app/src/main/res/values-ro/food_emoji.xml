@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Schimbă pictograma alimentului</string>
+    <string name="food_recalculate">Recalculează cu fotografia</string>
+    <string name="food_recalculate_note">AI folosește fotografia, numele și nota ca să calculeze valori noi. Nimic nu se schimbă în jurnal până nu atingi Salvează.</string>
+    <string name="food_icon_type">Scrie orice emoji</string>
+    <string name="food_icon_choose">Alege un emoji</string>
+    <string name="food_icon_title">Pictograma alimentului</string>
+    <string name="settings_automatic_emojis">Emoji automate pentru alimente</string>
+    <string name="settings_automatic_emojis_note">Găsește un emoji pentru alimentele pe care le scanezi sau le introduci manual. Numele este trimis către AI-ul ales de tine. Cu AI găzduită, îl alege telefonul și nu se consumă nicio scanare.</string>
+</resources>

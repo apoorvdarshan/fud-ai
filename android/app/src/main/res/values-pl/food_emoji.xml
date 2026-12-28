@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">Zmień ikonę produktu</string>
+    <string name="food_recalculate">Przelicz na podstawie zdjęcia</string>
+    <string name="food_recalculate_note">AI oblicza nowe wartości na podstawie zdjęcia, nazwy i notatki. W dzienniku nic się nie zmieni, dopóki nie stukniesz Zapisz.</string>
+    <string name="food_icon_type">Wpisz dowolne emoji</string>
+    <string name="food_icon_choose">Wybierz emoji</string>
+    <string name="food_icon_title">Ikona produktu</string>
+    <string name="settings_automatic_emojis">Automatyczne emoji produktów</string>
+    <string name="settings_automatic_emojis_note">Dobiera emoji do produktów, które skanujesz lub wpisujesz ręcznie. Nazwa produktu trafia do wybranej przez ciebie AI. Przy hostowanej AI wybiera je telefon i nie zużywa to skanu.</string>
+</resources>

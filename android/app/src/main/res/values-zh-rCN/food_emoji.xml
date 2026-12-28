@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">更改食物图标</string>
+    <string name="food_recalculate">用照片重新计算</string>
+    <string name="food_recalculate_note">AI 会根据照片、名称和备注计算新数值。点按“保存”之前，日记不会有任何变化。</string>
+    <string name="food_icon_type">输入任意表情符号</string>
+    <string name="food_icon_choose">选择表情符号</string>
+    <string name="food_icon_title">食物图标</string>
+    <string name="settings_automatic_emojis">自动添加食物表情</string>
+    <string name="settings_automatic_emojis_note">为你扫描或手动输入的食物添加表情符号。食物名称会发送给你选择的 AI。使用托管 AI 时，由手机选择，不消耗扫描次数。</string>
+</resources>

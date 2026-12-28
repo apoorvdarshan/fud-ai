@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="food_icon_change">تغيير رمز الطعام</string>
+    <string name="food_recalculate">إعادة الحساب بالصورة</string>
+    <string name="food_recalculate_note">يستخدم الذكاء الاصطناعي الصورة والاسم والملاحظة لحساب أرقام جديدة. لا يتغير شيء في يومياتك حتى تضغط على حفظ.</string>
+    <string name="food_icon_type">اكتب أي رمز تعبيري</string>
+    <string name="food_icon_choose">اختر رمزًا تعبيريًا</string>
+    <string name="food_icon_title">رمز الطعام</string>
+    <string name="settings_automatic_emojis">رموز تعبيرية تلقائية للطعام</string>
+    <string name="settings_automatic_emojis_note">يجد رمزًا تعبيريًا للأطعمة التي تمسحها أو تدخلها يدويًا. يُرسل اسم الطعام إلى الذكاء الاصطناعي الذي اخترته. مع الذكاء الاصطناعي المستضاف، يختاره هاتفك ولا تُستهلك أي عملية مسح.</string>
+</resources>

@@ -17,15 +17,19 @@ async function open() {
   engine = saved.open();
 }
 
+/** The saves so far, and reading everything again after one that failed. It never fails itself. */
 let saving = Promise.resolve();
+const notSaved = () => new Error("The diary was read again");
 /** Resolves when the browser has everything that changed so far. When it can't, the diary goes back to what was saved. */
-function keep() {
-  const list = engine.takeSaves(), hasNews = engine.hasNews();
+async function keep() {
+  const mine = engine, list = mine.takeSaves(), hasNews = mine.hasNews();
   if (list.length) {
-    saving = saving.catch(() => {}).then(() => save(list));
-    saving.catch(() => open().then(() => tell({ change: true }), broken));
-  }
-  return saving.then(() => { if (hasNews) tell({ change: true }); });
+    // What was changed in a diary that is gone by now isn't in the new one either.
+    const work = saving.then(() => { if (mine !== engine) throw notSaved(); return save(list); });
+    saving = work.catch(() => (mine === engine ? open().then(() => tell({ change: true }), broken) : null));
+    await work;
+  } else await saving;
+  if (hasNews) tell({ change: true });
 }
 
 /** Gone wrong inside: what is in memory can't be trusted any more. The pages start a new worker, which reads what was saved. */
@@ -75,11 +79,13 @@ async function handle(message, port, running) {
   let text;
   try {
     await ready;
+    await saving;
+    const mine = engine;
     text = await answer(message, port, running);
     // Said to be done only when it is saved.
-    await keep().catch(error => {
+    try { await keep(); if (mine !== engine) throw notSaved(); } catch (error) {
       text = problem(path, "not_saved", error?.name === "QuotaExceededError" ? "There is no space left on this computer, so that wasn't saved." : "The browser couldn't save that. Try again.");
-    });
+    }
   } catch (error) {
     text = problem(path, "failed", "Your diary didn't open. Close all Fud AI tabs, then open one again.");
     if (isBroken(error)) broken(error); else console.error(error);

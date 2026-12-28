@@ -1,5 +1,5 @@
 /**
- * /download/mac and /download/windows: redirects to the app's file on the newest
+ * /download/mac, /download/windows and /download/linux-*: redirects to the app's file on the newest
  * public computer-v* release, so GitHub counts every download. The repository's
  * "latest" release is the phone apps, so this reads the list of releases.
  */
@@ -8,6 +8,12 @@ const RELEASES_API = "https://api.github.com/repos/apoorvdarshan/fud-ai/releases
 const FILES = {
   "/download/mac": "Fud-AI.dmg",
   "/download/windows": "Fud-AI-Setup.exe",
+  "/download/linux-x64.AppImage": "Fud-AI-linux-x64.AppImage",
+  "/download/linux-x64.deb": "Fud-AI-linux-x64.deb",
+  "/download/linux-x64.rpm": "Fud-AI-linux-x64.rpm",
+  "/download/linux-arm64.AppImage": "Fud-AI-linux-arm64.AppImage",
+  "/download/linux-arm64.deb": "Fud-AI-linux-arm64.deb",
+  "/download/linux-arm64.rpm": "Fud-AI-linux-arm64.rpm",
 } as const;
 // Only a finished version such as computer-v2.2.0, so a tag is also safe in a URL.
 const TAG = /^computer-v\d+\.\d+\.\d+$/;

@@ -4,6 +4,7 @@ import worker, { canonicalRedirect } from "../worker";
 const releases = "https://github.com/apoorvdarshan/fud-ai/releases";
 const mac = "Fud-AI.dmg";
 const windows = "Fud-AI-Setup.exe";
+const linux = ["x64", "arm64"].flatMap((cpu) => ["AppImage", "deb", "rpm"].map((kind) => `Fud-AI-linux-${cpu}.${kind}`));
 
 const release = (tag_name: string, files: string[], day: number, more = {}) => ({
   tag_name, draft: false, prerelease: false, published_at: `2027-01-${String(day).padStart(2, "0")}T00:00:00Z`,
@@ -39,7 +40,7 @@ it("redirects to the files of the newest computer release, not the phone apps' l
     release("ios-v9.4.0", [], 9),
     release("android-v9.4.0", ["fudai-v9.4.0.apk", mac], 8),
     release("computer-v2.2.0", [mac, windows], 2),
-    release("computer-v2.10.0", [mac, windows], 5),
+    release("computer-v2.10.0", [mac, windows, ...linux], 5),
     release("computer-v2.0.0", ["fud-ai-macos-arm64.tar.gz"], 1),
   ]));
   const response = await open("mac");
@@ -47,6 +48,9 @@ it("redirects to the files of the newest computer release, not the phone apps' l
   expect(response.headers.get("Location")).toBe(`${releases}/download/computer-v2.10.0/${mac}`);
   expect(response.headers.get("Cache-Control")).toBe("no-store");
   expect(await location("windows")).toBe(`${releases}/download/computer-v2.10.0/${windows}`);
+  for (const file of linux) {
+    expect(await location(file.replace("Fud-AI-", ""))).toBe(`${releases}/download/computer-v2.10.0/${file}`);
+  }
 
   expect(fetchMock).toHaveBeenCalledOnce();
   const [url, options] = fetchMock.mock.calls[0]!;
@@ -100,7 +104,7 @@ it("still redirects when nothing can be saved", async () => {
   expect(await location("mac")).toBe(`${releases}/download/computer-v2.2.0/${mac}`);
 });
 
-it("answers only page loads, on the canonical host, for the two systems", async () => {
+it("answers only page loads, on the canonical host, for the files there are", async () => {
   expect((await open("mac", "POST")).status).toBe(405);
   fetchMock.mockResolvedValue(Response.json([]));
   expect((await open("mac", "HEAD")).status).toBe(302);

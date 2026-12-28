@@ -28,7 +28,10 @@ const requiredFiles = [
 ];
 
 // Answered by worker.ts, so there is no file for them.
-const workerPaths = ["/download/mac", "/download/windows"];
+const workerPaths = [
+  "/download/mac", "/download/windows",
+  ...["x64", "arm64"].flatMap((cpu) => ["AppImage", "deb", "rpm"].map((kind) => `/download/linux-${cpu}.${kind}`)),
+];
 
 await Promise.all(requiredFiles.map((file) => access(file)));
 await syncChrome();

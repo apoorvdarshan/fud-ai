@@ -157,6 +157,7 @@ final class WatchSnapshotSync: NSObject, WCSessionDelegate {
         let themeStartHex: UInt?
         let themeEndHex: UInt?
         let energyUnitRaw: String?
+        let dayStartMinutes: Int?
 
         init(_ snapshot: WidgetSnapshot) {
             dayStart = snapshot.dayStart
@@ -176,6 +177,7 @@ final class WatchSnapshotSync: NSObject, WCSessionDelegate {
             themeStartHex = snapshot.themeStartHex
             themeEndHex = snapshot.themeEndHex
             energyUnitRaw = snapshot.energyUnitRaw
+            dayStartMinutes = snapshot.dayStartMinutes
         }
     }
 }

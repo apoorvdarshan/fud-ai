@@ -100,6 +100,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.MealType
@@ -1275,7 +1276,7 @@ internal fun SheetDatePickerDialog(
     onConfirm: (LocalDate) -> Unit,
     onDismiss: () -> Unit,
     /** Food can go on any day Home can open. */
-    lastDate: LocalDate = FoodPlanning.lastDay(LocalDate.now())
+    lastDate: LocalDate = FoodPlanning.lastDay(DiaryDay.today())
 ) {
     var pickedDate by remember(initialDate) { mutableStateOf(initialDate) }
     FudGlassDialog(onDismissRequest = onDismiss) {

@@ -9,6 +9,7 @@ import com.apoorvdarshan.calorietracker.models.BodyMeasurement
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.Gender
@@ -183,8 +184,8 @@ class ComputerLinkActions internal constructor(
     private suspend fun logMeal(args: ToolArgs): JsonObject {
         val foods = (args.raw["foods"] as? JsonArray)?.map { it as? JsonObject }
         if (foods == null || foods.size !in 1..20) fail(ToolError.INVALID_ARGUMENTS, "Give 1 to 20 foods.")
-        val today = ports.today()
-        val date = args.string("date")?.let(::day) ?: today
+        val today = ports.foodToday()
+        val date = args.string("date")?.let { day(it, today) } ?: today
         if (!FoodPlanning.isOpen(date, today)) {
             fail(ToolError.INVALID_ARGUMENTS, "Food can be planned up to ${FoodPlanning.MAX_DAYS_AHEAD} days after today.")
         }
@@ -192,10 +193,10 @@ class ComputerLinkActions internal constructor(
             VoiceArguments.parseTime(it) ?: fail(ToolError.INVALID_ARGUMENTS, "time must be HH:mm (24-hour).")
         }
         if (!FoodPlanning.isPlanned(date, today) && ports.activeFast() != null) fail(ToolError.UNSUPPORTED, FAST_IS_RUNNING)
-        val timestamp = timestamp(date, time)
+        val timestamp = DiaryDay.tonight(date, time, ports.now(), ports.zone()) ?: timestamp(date, time)
         val meal = args.string("meal")?.let {
             VoiceArguments.parseMeal(it) ?: fail(ToolError.INVALID_ARGUMENTS, "meal must be breakfast, lunch, dinner or snack.")
-        } ?: ports.mealForTime(timestamp.atZone(ports.zone()).toLocalTime())
+        } ?: ports.mealForTime(DiaryDay.clock(timestamp, ports.now(), ports.zone()).atZone(ports.zone()).toLocalTime())
 
         // Every food is checked before the first one is saved.
         val entries = foods.mapIndexed { index, food ->
@@ -593,12 +594,12 @@ class ComputerLinkActions internal constructor(
 
     // MARK: - Values
 
-    private fun day(raw: String): LocalDate = VoiceArguments.parseDate(raw, ports.today())
+    private fun day(raw: String, today: LocalDate = ports.today()): LocalDate = VoiceArguments.parseDate(raw, today)
         ?: fail(ToolError.INVALID_ARGUMENTS, "Dates are yyyy-MM-dd.")
 
     /** Today or an earlier day. */
     private fun loggingDay(args: ToolArgs): LocalDate {
-        val date = args.string("date")?.let(::day) ?: return ports.today()
+        val date = args.string("date")?.let { day(it) } ?: return ports.today()
         if (date > ports.today()) fail(ToolError.INVALID_ARGUMENTS, "date must be yyyy-MM-dd, today or earlier.")
         return date
     }

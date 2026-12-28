@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Day Starts At (#860): when the food diary's new day begins, midnight unless changed. -->
+    <string name="settings_day_start">Day Starts At</string>
+    <string name="settings_day_start_midnight">Midnight</string>
+    <string name="settings_day_start_footer">Food and water you log before this time count for the day before.</string>
+</resources>

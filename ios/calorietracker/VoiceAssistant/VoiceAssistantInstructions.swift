@@ -153,10 +153,11 @@ enum VoiceAssistantInstructions {
         now: Date
     ) -> [String] {
         let food = stores.food
+        let foodDay = DiaryDay.today(now: now)
         var lines = ["## Today so far"]
-        lines.append("- Eaten: \(food.calories(for: now)) of \(profile.effectiveCalories) kcal; protein \(Int(food.protein(for: now).rounded())) of \(profile.effectiveProtein) g, carbs \(Int(food.carbs(for: now).rounded())) of \(profile.effectiveCarbs) g, fat \(Int(food.fat(for: now).rounded())) of \(profile.effectiveFat) g. \(food.entries(for: now).count) foods logged.")
+        lines.append("- Eaten: \(food.calories(for: foodDay)) of \(profile.effectiveCalories) kcal; protein \(Int(food.protein(for: foodDay).rounded())) of \(profile.effectiveProtein) g, carbs \(Int(food.carbs(for: foodDay).rounded())) of \(profile.effectiveCarbs) g, fat \(Int(food.fat(for: foodDay).rounded())) of \(profile.effectiveFat) g. \(food.entries(for: foodDay).count) foods logged.")
         if waterTracking {
-            lines.append("- Water: \(stores.water.total(on: now)) of \(waterGoalMl) ml.")
+            lines.append("- Water: \(stores.water.total(on: foodDay)) of \(waterGoalMl) ml.")
         }
         if let fast = stores.fasting.activeSession {
             lines.append("- A fast is running: started \(VoiceAssistantParsing.isoDay(fast.startedAt)) \(VoiceAssistantParsing.clockTime(fast.startedAt)), goal \(fast.goalMinutes / 60) hours.")

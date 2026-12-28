@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.services.ai
 import com.apoorvdarshan.calorietracker.models.ActivityLevel
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.BodyMeasurement
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.FoodEntry
@@ -11,6 +12,8 @@ import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.models.WeightGoal
 import com.apoorvdarshan.calorietracker.models.WorkoutDayPlan
 import com.apoorvdarshan.calorietracker.models.WorkoutSession
+import java.time.Instant
+import java.time.ZoneId
 import java.util.Locale
 
 /**
@@ -19,6 +22,17 @@ import java.util.Locale
  * always describe the user the same way. Model input, so it is not localized.
  */
 object CoachContext {
+    /** Which day food and water are on, while that is not the calendar's day (#860); else empty. */
+    internal fun foodDayLine(now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): String {
+        val today = now.atZone(zone).toLocalDate()
+        val foodDate = DiaryDay.today(now, zone)
+        if (foodDate == today) return ""
+        return AiPrompts.text(
+            "coach.food_day",
+            "day_start" to CoachAppData.clock(DiaryDay.startMinutes), "food_date" to foodDate, "today" to today
+        )
+    }
+
     fun summaryLines(
         profile: UserProfile,
         weights: List<WeightEntry>,

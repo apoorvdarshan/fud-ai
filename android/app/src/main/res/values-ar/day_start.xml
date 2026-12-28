@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">يبدأ اليوم عند</string>
+    <string name="settings_day_start_midnight">منتصف الليل</string>
+    <string name="settings_day_start_footer">الطعام والماء اللذان تسجّلهما قبل هذا الوقت يُحتسبان لليوم السابق.</string>
+</resources>

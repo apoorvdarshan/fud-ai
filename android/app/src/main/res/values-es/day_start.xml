@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">El día empieza a las</string>
+    <string name="settings_day_start_midnight">Medianoche</string>
+    <string name="settings_day_start_footer">La comida y el agua que registres antes de esta hora cuentan para el día anterior.</string>
+</resources>

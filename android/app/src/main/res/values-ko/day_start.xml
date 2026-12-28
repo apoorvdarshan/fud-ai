@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">하루 시작 시간</string>
+    <string name="settings_day_start_midnight">자정</string>
+    <string name="settings_day_start_footer">이 시간 전에 기록한 음식과 물은 전날 기록으로 들어가요.</string>
+</resources>

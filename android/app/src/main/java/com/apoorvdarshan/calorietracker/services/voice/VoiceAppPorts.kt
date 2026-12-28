@@ -4,6 +4,7 @@ import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.FoodSource
 import com.apoorvdarshan.calorietracker.models.MealType
@@ -171,6 +172,8 @@ interface VoiceAppPorts {
     fun now(): Instant
     fun zone(): ZoneId
     fun today(): LocalDate = now().atZone(zone()).toLocalDate()
+    /** The day the food and water diary is on, which can start later than [today] (#860). */
+    fun foodToday(): LocalDate = DiaryDay.today(now(), zone())
     fun mealForTime(time: LocalTime): MealType
 
     // Navigation and screen state
@@ -199,7 +202,7 @@ interface VoiceAppPorts {
     /** Everything in the diary, with food planned for later days: for ids, edits and undo. */
     suspend fun foodEntries(): List<FoodEntry>
     /** What was eaten, today or earlier. Planned food is not in it. */
-    suspend fun loggedFoodEntries(): List<FoodEntry> = FoodPlanning.loggedEntries(foodEntries(), today(), zone())
+    suspend fun loggedFoodEntries(): List<FoodEntry> = FoodPlanning.loggedEntries(foodEntries(), now(), zone())
     /** False when food logging is paused by a running fast. */
     suspend fun addFoodEntry(entry: FoodEntry): Boolean
     suspend fun updateFoodEntry(entry: FoodEntry)

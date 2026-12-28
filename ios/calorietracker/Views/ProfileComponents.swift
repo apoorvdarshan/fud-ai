@@ -620,6 +620,30 @@ struct GoalBodyFatPickerSheet: View {
     }
 }
 
+// MARK: - Day Start
+
+/// The time the food and water diary moves to the next day (#860).
+struct DayStartRow: View {
+    @AppStorage(DiaryDay.startKey) private var minutes = 0
+
+    var body: some View {
+        SettingsMenuRow(
+            title: String(localized: "Day Starts At", comment: "Settings: the time of day the food diary's new day starts. Midnight unless changed."),
+            systemImage: "moon.stars", color: AppColors.food, selection: $minutes,
+            options: DiaryDay.choices, label: Self.label, identifier: "settings.dayStart"
+        )
+    }
+
+    /// The time as the phone shows it, 12 or 24 hours, and a word for midnight.
+    static func label(_ minutes: Int) -> String {
+        guard minutes > 0, let time = Calendar.current.date(
+            // A day no clock change falls on.
+            from: DateComponents(year: 2026, month: 1, day: 15, hour: minutes / 60, minute: minutes % 60)
+        ) else { return String(localized: "Midnight", comment: "Settings: the usual start of the diary's day, 12 AM.") }
+        return time.formatted(date: .omitted, time: .shortened)
+    }
+}
+
 // MARK: - Meal Time Settings
 
 struct MealTimeSettingsView: View {

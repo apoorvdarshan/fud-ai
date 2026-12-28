@@ -2,7 +2,6 @@ package com.apoorvdarshan.calorietracker.models
 
 import kotlinx.serialization.Serializable
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneId
 
 /**
@@ -53,7 +52,9 @@ data class WidgetSnapshot(
     val waterGoalMl: Int = 2_000,
     val waterUnitRaw: String = WaterUnit.Default.storageValue,
     /** Energy display unit. Calorie fields stay kcal; widgets convert. Default keeps old snapshots kcal. */
-    val energyUnitRaw: String = EnergyUnit.Default.storageValue
+    val energyUnitRaw: String = EnergyUnit.Default.storageValue,
+    /** Minutes after midnight the diary's day starts at (#860). Midnight in older snapshots. */
+    val dayStartMinutes: Int = 0
 ) {
     val caloriesRemaining: Int get() = maxOf(0, calorieGoal - calories)
     val energyUnit: EnergyUnit get() = EnergyUnit.fromStorage(energyUnitRaw)
@@ -75,7 +76,7 @@ data class WidgetSnapshot(
 
     val isStale: Boolean get() {
         val snapshotDay = dayStart.atZone(ZoneId.systemDefault()).toLocalDate()
-        return snapshotDay != LocalDate.now()
+        return snapshotDay != DiaryDay.today(startMinutes = dayStartMinutes)
     }
 
     /**
@@ -114,7 +115,7 @@ data class WidgetSnapshot(
 
     fun emptyForToday(): WidgetSnapshot = copy(
         date = Instant.now(),
-        dayStart = todayStart(),
+        dayStart = todayStart(dayStartMinutes),
         waterCurrentMl = 0
     )
 
@@ -151,7 +152,7 @@ data class WidgetSnapshot(
             )
         }
 
-        fun todayStart(): Instant =
-            LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant()
+        fun todayStart(dayStartMinutes: Int = 0): Instant =
+            DiaryDay.today(startMinutes = dayStartMinutes).atStartOfDay(ZoneId.systemDefault()).toInstant()
     }
 }

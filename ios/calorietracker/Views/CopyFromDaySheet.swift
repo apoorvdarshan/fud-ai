@@ -24,7 +24,7 @@ struct CopyFromDaySheet: View {
     }
 
     private var targetDateText: String {
-        if Calendar.current.isDateInToday(targetDate) {
+        if DiaryDay.isToday(targetDate) {
             return String(localized: "today")
         }
         return targetDate.formatted(.dateTime.month(.abbreviated).day())

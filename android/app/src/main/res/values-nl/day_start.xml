@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">Dag begint om</string>
+    <string name="settings_day_start_midnight">Middernacht</string>
+    <string name="settings_day_start_footer">Eten en water die je vóór deze tijd registreert, tellen mee voor de dag ervoor.</string>
+</resources>

@@ -79,6 +79,8 @@ struct WidgetSnapshot: Codable, Equatable {
     /// button waits in a queue under the ID its log will get, so a queued tap listed here
     /// is already in the total and must not be shown a second time. Nil in older snapshots.
     var waterEntryIDs: [UUID]? = nil
+    /// Minutes after midnight the diary's day starts at (#860). Nil means midnight, as in older snapshots.
+    var dayStartMinutes: Int? = nil
 
     private static let productionAppGroupID = "group.com.apoorvdarshan.calorietracker"
     private static let debugAppGroupID = "group.com.apoorvdarshan.calorietracker.debug"
@@ -226,7 +228,7 @@ struct WidgetSnapshot: Codable, Equatable {
     func emptyForToday(_ now: Date = Date()) -> WidgetSnapshot {
         WidgetSnapshot(
             date: now,
-            dayStart: Calendar.current.startOfDay(for: now),
+            dayStart: DiaryDay.today(now: now, startMinutes: dayStartMinutes ?? 0),
             calories: 0,
             calorieGoal: calorieGoal,
             protein: 0,
@@ -242,7 +244,8 @@ struct WidgetSnapshot: Codable, Equatable {
             waterUnitRaw: waterUnitRaw,
             themeStartHex: themeStartHex,
             themeEndHex: themeEndHex,
-            energyUnitRaw: energyUnitRaw
+            energyUnitRaw: energyUnitRaw,
+            dayStartMinutes: dayStartMinutes
         )
     }
 

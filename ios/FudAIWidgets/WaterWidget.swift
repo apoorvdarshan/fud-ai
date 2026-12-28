@@ -18,8 +18,7 @@ struct WaterProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<WaterEntry>) -> Void) {
         let now = Date()
         let snapshot = WidgetSnapshot.read() ?? .empty
-        let nextRefresh = Calendar.current.date(byAdding: .minute, value: 30, to: now)
-            ?? now.addingTimeInterval(1_800)
+        let nextRefresh = DiaryDay.widgetRefresh(after: now, startMinutes: snapshot.dayStartMinutes ?? 0)
         completion(Timeline(entries: [WaterEntry(date: now, snapshot: snapshot)], policy: .after(nextRefresh)))
     }
 }

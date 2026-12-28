@@ -13,6 +13,8 @@ struct WidgetSnapshot: Codable, Equatable {
     let fatGoal: Int
     /// Energy display unit ("kcal" or "kj"); nil in older snapshots (kcal).
     var energyUnitRaw: String? = nil
+    /// Minutes after midnight the diary's day starts at (#860). Nil means midnight, as in older snapshots.
+    var dayStartMinutes: Int? = nil
 
     static var appGroupID: String {
         Bundle.main.object(forInfoDictionaryKey: "AppGroupIdentifier") as? String
@@ -30,7 +32,7 @@ struct WidgetSnapshot: Codable, Equatable {
               let snapshot = try? JSONDecoder().decode(WidgetSnapshot.self, from: data)
         else { return nil }
 
-        let today = Calendar.current.startOfDay(for: Date())
+        let today = DiaryDay.today(startMinutes: snapshot.dayStartMinutes ?? 0)
         guard Calendar.current.isDate(snapshot.dayStart, inSameDayAs: today) else {
             // New day: reset progress to zero but keep the user's goals so
             // complications don't fall back to the hard-coded defaults.
@@ -41,7 +43,8 @@ struct WidgetSnapshot: Codable, Equatable {
                 protein: 0, proteinGoal: snapshot.proteinGoal,
                 carbs: 0, carbsGoal: snapshot.carbsGoal,
                 fat: 0, fatGoal: snapshot.fatGoal,
-                energyUnitRaw: snapshot.energyUnitRaw
+                energyUnitRaw: snapshot.energyUnitRaw,
+                dayStartMinutes: snapshot.dayStartMinutes
             )
         }
         return snapshot

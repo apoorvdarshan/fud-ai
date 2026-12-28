@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.navigation
 
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.services.voice.VoiceSettingsSection
 import com.apoorvdarshan.calorietracker.ui.about.AboutSettingsCategory
 import com.apoorvdarshan.calorietracker.ui.settings.SettingsCategory
@@ -26,7 +27,10 @@ sealed interface NavRequest {
  * publish what they show; the assistant requests tabs, settings sections, Home's diary
  * day and food entries, and the screens perform them like the user's own taps.
  */
-class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
+class AppNavigator(
+    private val today: () -> LocalDate = { LocalDate.now() },
+    private val diaryToday: () -> LocalDate = { DiaryDay.today() }
+) {
     /** The NavHost route on screen, published by [FudAINavHost]. */
     val currentRoute = MutableStateFlow<String?>(null)
 
@@ -38,8 +42,11 @@ class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
 
     /** Home's diary day. Home reads and writes it, so the assistant sees and sets the same day. */
     private val lastObservedToday = MutableStateFlow(today())
+    private val lastObservedDiaryDay = MutableStateFlow(diaryToday())
     val currentDay: kotlinx.coroutines.flow.StateFlow<LocalDate> = lastObservedToday
-    val homeDiaryDate = MutableStateFlow(lastObservedToday.value)
+    /** The day the food diary is on, which can start later than [currentDay] (#860). */
+    val currentDiaryDay: kotlinx.coroutines.flow.StateFlow<LocalDate> = lastObservedDiaryDay
+    val homeDiaryDate = MutableStateFlow(lastObservedDiaryDay.value)
 
     /** The Workouts diary's selected day, published by the Workouts screen. */
     val workoutDiaryDate = MutableStateFlow<LocalDate?>(null)
@@ -60,11 +67,16 @@ class AppNavigator(private val today: () -> LocalDate = { LocalDate.now() }) {
 
     /** Follow the new local day only if the diary was following today's date. */
     fun refreshDiaryDates() {
+        val diaryDay = diaryToday()
+        val previousDiaryDay = lastObservedDiaryDay.value
+        if (previousDiaryDay != diaryDay) {
+            lastObservedDiaryDay.value = diaryDay
+            homeDiaryDate.compareAndSet(previousDiaryDay, diaryDay)
+        }
         val day = today()
         val previous = lastObservedToday.value
         if (previous == day) return
         lastObservedToday.value = day
-        homeDiaryDate.compareAndSet(previous, day)
         val workout = pendingWorkoutDiaryDate.value ?: workoutDiaryDate.value
         if (workout == previous) {
             workoutDiaryDate.value = day

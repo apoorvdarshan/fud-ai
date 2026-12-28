@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
@@ -167,7 +168,7 @@ internal fun CopyFromDaySheet(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        if (targetDate == LocalDate.now()) stringResource(R.string.copy_foods_note_today)
+                        if (targetDate == DiaryDay.today()) stringResource(R.string.copy_foods_note_today)
                         else stringResource(R.string.copy_foods_note_date, targetDate.format(dateFmt)),
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -191,7 +192,7 @@ internal fun CopyFromDaySheet(
             } else {
                 item {
                     FudGlassPrimaryButton(
-                        text = if (targetDate == LocalDate.now()) {
+                        text = if (targetDate == DiaryDay.today()) {
                             pluralStringResource(R.plurals.copy_foods_today, sourceEntries.size, sourceEntries.size)
                         } else {
                             pluralStringResource(
@@ -258,7 +259,7 @@ internal fun CopyFromDaySheet(
                 selected = pickedDate,
                 onSelect = { pickedDate = it },
                 minYear = LocalDate.now().year - 10,
-                maxDate = FoodPlanning.lastDay(LocalDate.now()),
+                maxDate = FoodPlanning.lastDay(DiaryDay.today()),
                 modifier = Modifier.fillMaxWidth()
             )
             FudGlassDialogActions(

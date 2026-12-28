@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.toArgb
 import com.apoorvdarshan.calorietracker.data.FoodRepository
 import com.apoorvdarshan.calorietracker.data.PreferencesStore
 import com.apoorvdarshan.calorietracker.data.ProfileRepository
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.HomeTopNutrient
@@ -22,7 +23,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneId
 
 /**
@@ -58,10 +58,11 @@ class WidgetSnapshotWriter(
         ) { enabled, goalMl, unit, entries ->
             WaterWidgetState(enabled, goalMl, unit, entries)
         },
-        prefs.energyUnit
-    ) { core, water, energyUnit -> WidgetInputs(core, water, energyUnit) }
+        prefs.energyUnit,
+        prefs.dayStartMinutes
+    ) { core, water, energyUnit, dayStart -> WidgetInputs(core, water, energyUnit, dayStart) }
         .distinctUntilChanged()
-        .onEach { inputs -> publish(inputs.core.entries, inputs.core.profile, inputs.water, inputs.energyUnit) }
+        .onEach { inputs -> publish(inputs.core.entries, inputs.core.profile, inputs.water, inputs.energyUnit, inputs.dayStartMinutes) }
         .map { Unit }
 
     /** For the periodic widget refresh: a new day's planned food has to show without opening the app (#840). */
@@ -74,7 +75,8 @@ class WidgetSnapshotWriter(
                 prefs.waterTrackingEnabled.first(), prefs.waterDailyGoalMl.first(),
                 prefs.waterUnit.first(), prefs.waterEntries.first()
             ),
-            prefs.energyUnit.first()
+            prefs.energyUnit.first(),
+            prefs.dayStartMinutes.first()
         )
     }
 
@@ -82,10 +84,13 @@ class WidgetSnapshotWriter(
         entries: List<FoodEntry>,
         profile: UserProfile?,
         water: WaterWidgetState,
-        energyUnit: EnergyUnit
+        energyUnit: EnergyUnit,
+        dayStartMinutes: Int
     ) {
+        val zone = ZoneId.systemDefault()
+        val today = DiaryDay.today(zone = zone, startMinutes = dayStartMinutes)
         val todaysEntries = entries.filter {
-            it.timestamp.atZone(ZoneId.systemDefault()).toLocalDate() == LocalDate.now()
+            it.timestamp.atZone(zone).toLocalDate() == today
         }
         if (profile == null) {
             prefs.clearWidgetSnapshot()
@@ -94,11 +99,11 @@ class WidgetSnapshotWriter(
             val optionalGoals = prefs.optionalNutrientGoals.first()
             val theme = AppThemeColor.fromKey(prefs.appThemeColor.first())
             val waterTodayMl = water.entries
-                .filter { it.date.atZone(ZoneId.systemDefault()).toLocalDate() == LocalDate.now() }
+                .filter { it.date.atZone(zone).toLocalDate() == today }
                 .sumOf { it.milliliters }
             val snapshot = WidgetSnapshot(
                 date = Instant.now(),
-                dayStart = WidgetSnapshot.todayStart(),
+                dayStart = today.atStartOfDay(zone).toInstant(),
                 calories = todaysEntries.sumOf { it.calories },
                 calorieGoal = profile.effectiveCalories,
                 protein = todaysEntries.sumOf { it.protein },
@@ -122,7 +127,8 @@ class WidgetSnapshotWriter(
                 waterCurrentMl = waterTodayMl,
                 waterGoalMl = water.goalMl.coerceAtLeast(1),
                 waterUnitRaw = water.unit.storageValue,
-                energyUnitRaw = energyUnit.storageValue
+                energyUnitRaw = energyUnit.storageValue,
+                dayStartMinutes = dayStartMinutes
             )
             prefs.setWidgetSnapshot(snapshot)
         }
@@ -147,5 +153,6 @@ private data class WaterWidgetState(
 private data class WidgetInputs(
     val core: CoreWidgetState,
     val water: WaterWidgetState,
-    val energyUnit: EnergyUnit
+    val energyUnit: EnergyUnit,
+    val dayStartMinutes: Int
 )

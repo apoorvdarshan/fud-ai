@@ -31,6 +31,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.apoorvdarshan.calorietracker.data.StartupPreferences
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.QuickActionRequest
 import com.apoorvdarshan.calorietracker.services.MealShare
@@ -301,6 +302,9 @@ open class MainActivity : AppCompatActivity() {
                 if (resetOnboarding) container.prefs.setOnboardingCompleted(false)
                 container.prefs.startupPreferences()
             }
+            // Home opens on the diary's day, so it has to know when that starts (#860).
+            DiaryDay.startMinutes = startup.dayStartMinutes
+            container.navigator.refreshDiaryDates()
             val prefsEnd = SystemClock.elapsedRealtime()
             showContent(container, startup) {
                 contentReady = true
@@ -395,7 +399,8 @@ open class MainActivity : AppCompatActivity() {
                                 onAdd = { meals ->
                                     lifecycleScope.launch {
                                         for (meal in meals) {
-                                            if (!container.foodRepository.addEntry(meal)) {
+                                            val logged = meal.copy(timestamp = DiaryDay.moment(meal.timestamp))
+                                            if (!container.foodRepository.addEntry(logged)) {
                                                 Toast.makeText(
                                                     this@MainActivity,
                                                     getString(R.string.food_blocked_by_active_fast),

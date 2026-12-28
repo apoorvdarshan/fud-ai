@@ -477,7 +477,7 @@ class FoodRepository(
 
 internal fun recentFoods(entries: List<FoodEntry>, days: Int, now: Instant, zone: ZoneId): List<FoodEntry> {
     val cutoff = now.minus(days.toLong(), ChronoUnit.DAYS)
-    return FoodPlanning.loggedEntries(entries, now.atZone(zone).toLocalDate(), zone)
+    return FoodPlanning.loggedEntries(entries, now, zone)
         .filter { !it.timestamp.isBefore(cutoff) }
         .sortedByDescending { it.timestamp }
 }

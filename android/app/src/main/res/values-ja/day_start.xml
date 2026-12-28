@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">1日の開始時刻</string>
+    <string name="settings_day_start_midnight">午前0時</string>
+    <string name="settings_day_start_footer">この時刻より前に記録した食事と水分は、前日の分になります。</string>
+</resources>

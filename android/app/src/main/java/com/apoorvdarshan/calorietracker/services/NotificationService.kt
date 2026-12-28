@@ -23,6 +23,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.apoorvdarshan.calorietracker.MainActivity
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.UserProfile
@@ -725,7 +726,7 @@ class ReminderReceiver : BroadcastReceiver() {
                 val hasLoggedToday = try {
                     val app = context.applicationContext as FudAIApp
                     app.container.foodRepository
-                        .entriesForDate(LocalDate.now())
+                        .entriesForDate(DiaryDay.today(startMinutes = app.container.prefs.dayStartMinutes.first()))
                         .first()
                         .isNotEmpty()
                 } catch (error: Exception) {
@@ -777,7 +778,7 @@ class ReminderReceiver : BroadcastReceiver() {
     private suspend fun dailySummaryText(context: Context): String? {
         val app = context.applicationContext as? FudAIApp ?: return null
         val container = app.container
-        val today = LocalDate.now()
+        val today = DiaryDay.today(startMinutes = container.prefs.dayStartMinutes.first())
         val profile = container.profileRepository.current()
         val entries = container.foodRepository.entriesForDate(today).first()
         val eaten = entries.sumOf { it.calories }

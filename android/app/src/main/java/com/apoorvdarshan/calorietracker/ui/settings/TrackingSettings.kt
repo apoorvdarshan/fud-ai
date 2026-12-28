@@ -40,13 +40,15 @@ internal fun TrackingSettings(
     openBatteryOptimizationSettings: () -> Unit,
     onSheet: (SettingsSheet) -> Unit
 ) {
-    SectionCard {
+    SectionCard(footer = stringResource(R.string.settings_day_start_footer)) {
         SettingRow(
             stringResource(R.string.settings_meal_times),
             stringResource(R.string.settings_meal_times_customize),
             icon = Icons.Outlined.Schedule,
             color = AppMeaning.Food
         ) { onSheet(SettingsSheet.MEAL_TIMES) }
+        SettingsDivider()
+        DayStartRow(container, onSelect = vm::setDayStartMinutes)
     }
     SectionCard(target = SettingsTarget.WATER) {
         ToggleRow(

@@ -59,18 +59,22 @@ enum WidgetWaterQuickAdd {
         }.sorted { $0.date < $1.date }
     }
 
-    /// The water tapped on `day` that is still waiting in the queue. The widgets add it to
+    /// The water tapped on the diary's `day` that is still waiting in the queue. The widgets add it to
     /// the app's saved total for that day. `savedIDs` are the logs already in that total:
     /// the app saves a tap just before it deletes the tap's file, and for that moment the
     /// tap is in both places.
     static func pendingMilliliters(
         on day: Date = .now,
         excluding savedIDs: Set<UUID> = [],
+        dayStartMinutes: Int = 0,
         calendar: Calendar = .current,
         directory: URL? = queueDirectory
     ) -> Int {
         pending(directory: directory)
-            .filter { !savedIDs.contains($0.id) && calendar.isDate($0.date, inSameDayAs: day) }
+            .filter {
+                !savedIDs.contains($0.id)
+                    && DiaryDay.isToday(day, now: $0.date, startMinutes: dayStartMinutes, calendar: calendar)
+            }
             .reduce(0) { $0 + $1.milliliters }
     }
 

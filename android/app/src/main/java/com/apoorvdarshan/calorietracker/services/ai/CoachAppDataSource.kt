@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.services.ai
 import android.content.res.Configuration
 import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.models.FoodEntry
+import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodPlanning
 import com.apoorvdarshan.calorietracker.models.OptionalNutrient
 import com.apoorvdarshan.calorietracker.models.UserProfile
@@ -40,7 +41,9 @@ class CoachAppDataSource(private val container: AppContainer) : CoachAppDataRead
     override suspend fun answer(name: String, from: String?, to: String?): Map<String, Any?>? {
         if (name !in CoachAppData.toolNames) return null
         val zone = ZoneId.systemDefault()
-        val today = LocalDate.now(zone)
+        // Food and water are on the diary's day, which can start later than the calendar's.
+        val isDiary = name == "get_nutrition_totals" || name == "get_water_history"
+        val today = if (isDiary) DiaryDay.today(zone = zone) else LocalDate.now(zone)
         val days = CoachAppData.Days.of(from, to, today)
         return withContext(Dispatchers.Default) {
             when (name) {
@@ -185,12 +188,13 @@ class CoachAppDataSource(private val container: AppContainer) : CoachAppDataRead
         val isDietShown = prefs.showDietQualityScore.first()
         val isHealthAgeShown = prefs.showHealthAge.first()
         val maintenance = profile?.let { maintenance(it, foods, weights, today, zone) }
+        val diaryToday = DiaryDay.today(zone = zone)
         val loggedDays = foods.mapTo(HashSet()) { it.timestamp.atZone(zone).toLocalDate() }
         val challenge = container.weeklyChallengeRepository.stateSnapshot()
         val (thisWeek, lastWeek) = container.weeklyChallengeInputs().first().weeks(today, zone)
         return CoachAppData.Insights(
-            streakDays = streak(loggedDays, today),
-            hasLoggedToday = today in loggedDays,
+            streakDays = streak(loggedDays, diaryToday),
+            hasLoggedToday = diaryToday in loggedDays,
             maintenance = maintenance?.calories ?: 0,
             maintenanceFromLogs = maintenance?.isFromLogs == true,
             calorieGoal = profile?.effectiveCalories ?: 0,
@@ -312,6 +316,7 @@ class CoachAppDataSource(private val container: AppContainer) : CoachAppDataRead
                 "dinner" to CoachAppData.clock(meals.dinnerStartMinutes),
                 "snack" to CoachAppData.clock(meals.snackStartMinutes)
             ),
+            "day_starts_at" to CoachAppData.clock(prefs.dayStartMinutes.first()),
             "weight_unit" to prefs.weightUnit.first(),
             "height_unit" to prefs.heightUnit.first(),
             "energy_unit" to prefs.energyUnit.first().storageValue,

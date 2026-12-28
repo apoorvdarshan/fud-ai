@@ -304,7 +304,13 @@ struct ChatService {
         currentDateFormatter.dateFormat = "yyyy-MM-dd"
         currentDateFormatter.locale = Locale(identifier: "en_US_POSIX")
         currentDateFormatter.timeZone = .current
-        return ["today": currentDateFormatter.string(from: now), "time_zone": TimeZone.current.identifier]
+        let today = currentDateFormatter.string(from: now)
+        let foodDate = currentDateFormatter.string(from: DiaryDay.today(now: now))
+        // The two differ only between midnight and the time the diary's day starts (#860).
+        let foodDay = foodDate == today ? "" : "\n" + AIPrompts.text("coach.food_day", [
+            "day_start": CoachAppData.clock(DiaryDay.startMinutes()), "food_date": foodDate, "today": today,
+        ])
+        return ["today": today, "time_zone": TimeZone.current.identifier, "food_day": foodDay]
     }
 
     /// The profile, formulas, forecast and data overview Coach is given. The voice

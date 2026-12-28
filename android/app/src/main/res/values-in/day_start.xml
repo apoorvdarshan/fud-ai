@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_day_start">Hari Dimulai Pukul</string>
+    <string name="settings_day_start_midnight">Tengah malam</string>
+    <string name="settings_day_start_footer">Makanan dan air yang kamu catat sebelum waktu ini masuk ke hari sebelumnya.</string>
+</resources>

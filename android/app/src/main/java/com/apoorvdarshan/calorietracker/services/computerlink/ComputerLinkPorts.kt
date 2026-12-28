@@ -93,7 +93,7 @@ internal class AndroidComputerLinkPorts(private val container: AppContainer) : C
 
 /** The voice assistant's view of the app, where a day left out means today. */
 internal class ComputerLinkAppPorts(private val app: VoiceAppPorts) : VoiceAppPorts by app {
-    override fun diaryDate(): LocalDate = app.today()
+    override fun diaryDate(): LocalDate = app.foodToday()
     override fun workoutDiaryDate(): LocalDate? = app.today()
 }
 

@@ -647,6 +647,10 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         }
     }
 
+    fun setDayStartMinutes(minutes: Int) {
+        viewModelScope.launch { container.prefs.setDayStartMinutes(minutes) }
+    }
+
     /** The meal share link; the live collector in init updates [SettingsUiState.mealShareLinkStyle]. */
     fun setMealShareLinkStyle(style: MealShareLinkStyle) {
         viewModelScope.launch { container.prefs.setMealShareLinkStyle(style) }

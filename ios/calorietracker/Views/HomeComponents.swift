@@ -25,7 +25,7 @@ struct WeekEnergyStrip: View {
 
     private func weekDates(for weekOffset: Int) -> [Date] {
         let cal = calendar
-        let today = cal.startOfDay(for: .now)
+        let today = DiaryDay.today()
         // Find start of current week
         let weekday = cal.component(.weekday, from: today)
         let firstWeekday = cal.firstWeekday
@@ -51,7 +51,7 @@ struct WeekEnergyStrip: View {
         // Count days between the two WEEK-STARTS (an exact multiple of 7, possibly negative) and
         // divide by 7. Diffing against a mid-week date with `.weekOfYear` truncates and would keep
         // returning the current week for any day in an adjacent week less than 7 days away.
-        let days = cal.dateComponents([.day], from: weekStart(for: .now), to: weekStart(for: date)).day ?? 0
+        let days = cal.dateComponents([.day], from: weekStart(for: DiaryDay.today()), to: weekStart(for: date)).day ?? 0
         return Self.currentWeekIndex + Int((Double(days) / 7.0).rounded())
     }
 
@@ -103,7 +103,7 @@ struct WeekEnergyStrip: View {
     private func dayTile(for date: Date) -> some View {
         let cal = Calendar.current
         let isSelected = cal.isDate(date, inSameDayAs: selectedDate)
-        let isToday = cal.isDateInToday(date)
+        let isToday = DiaryDay.isToday(date)
         // Food can only be planned so far ahead; the days after that stay closed.
         let isOpen = MealPlanning.canOpen(date)
 

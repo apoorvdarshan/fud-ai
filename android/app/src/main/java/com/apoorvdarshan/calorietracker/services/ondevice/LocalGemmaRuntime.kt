@@ -1,7 +1,6 @@
 package com.apoorvdarshan.calorietracker.services.ondevice
 
 import android.content.Context
-import android.util.Log
 import com.google.ai.edge.litertlm.Backend
 import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.Contents
@@ -9,6 +8,8 @@ import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.ThinkingConfig
+import com.apoorvdarshan.calorietracker.services.ai.AiError
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -19,7 +20,8 @@ class LocalGemmaRuntime(
     context: Context,
     private val models: LocalModelManager
 ) {
-    private val cacheDir = context.applicationContext.cacheDir.absolutePath
+    private val oldCacheDir = context.applicationContext.cacheDir
+    private val cacheDir = File(oldCacheDir, "gemma-cpu")
     private val mutex = Mutex()
     private var engine: Engine? = null
     private var engineModel: LocalModelId? = null
@@ -56,7 +58,7 @@ class LocalGemmaRuntime(
                 response.contents.contents.filterIsInstance<Content.Text>()
                     .joinToString(separator = "") { it.text }
                     .trim()
-                    .ifEmpty { error("Gemma returned an empty response.") }
+                    .ifEmpty { throw AiError.InvalidResponse }
             }
         }
     }
@@ -74,30 +76,26 @@ class LocalGemmaRuntime(
         previous?.close()
     }
 
-    private fun initializeEngine(id: LocalModelId): Engine = try {
-        // Google's Android model allowlist recommends GPU for both the Gemma 4 decoder and
-        // vision encoder. Some vendor drivers still fail during initialization, so retain a
-        // complete CPU multimodal fallback rather than making the downloaded model unusable.
-        initializedEngine(id, Backend.GPU(), Backend.GPU())
-    } catch (gpuError: Throwable) {
-        Log.w(TAG, "GPU initialization failed; retrying Gemma on CPU.", gpuError)
-        try {
-            initializedEngine(id, Backend.CPU(), Backend.CPU())
-        } catch (cpuError: Throwable) {
-            cpuError.addSuppressed(gpuError)
-            throw cpuError
-        }
-    }
-
-    private fun initializedEngine(id: LocalModelId, backend: Backend, visionBackend: Backend): Engine {
+    /**
+     * Always the CPU. On the GPU, Gemma 4 drops and scrambles digits once a request passes about
+     * 2,048 tokens, which a meal does, and some phones (Pixel 10 and 11) garble every answer. The
+     * GPU still starts without an error there, so nothing but a wrong meal would show it. 32-bit
+     * GPU maths isn't a way out: it fails on Snapdragon 8 Elite and on those Pixels.
+     * See LiteRT-LM issues 4001, 4749, 4825 and 3879.
+     */
+    private fun initializeEngine(id: LocalModelId): Engine {
+        val model = models.modelFile(id)
+        // What versions up to 9.5.0 prepared for the GPU, over a gigabyte in some cases.
+        oldCacheDir.listFiles { file -> file.isFile && file.name.startsWith(model.name) }?.forEach(File::delete)
+        cacheDir.mkdirs()
         val candidate = Engine(
             EngineConfig(
-                modelPath = models.modelFile(id).absolutePath,
-                backend = backend,
-                visionBackend = visionBackend,
+                modelPath = model.absolutePath,
+                backend = Backend.CPU(),
+                visionBackend = Backend.CPU(),
                 maxNumTokens = 4_096,
                 maxNumImages = 8,
-                cacheDir = cacheDir
+                cacheDir = cacheDir.absolutePath
             )
         )
         return try {
@@ -107,9 +105,5 @@ class LocalGemmaRuntime(
             runCatching { candidate.close() }
             throw error
         }
-    }
-
-    private companion object {
-        const val TAG = "LocalGemmaRuntime"
     }
 }

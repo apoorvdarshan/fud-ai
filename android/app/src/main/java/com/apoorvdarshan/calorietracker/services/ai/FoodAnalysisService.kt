@@ -563,18 +563,19 @@ class FoodAnalysisService(
         }
         return AiSession.run {
             askModels(settings.models, imageBytesList.size, progress, kind) { config ->
-                read(dispatch(
+                suspend fun ask(prompt: String) = read(dispatch(
                     config.provider,
                     config.model,
                     config.baseUrl,
                     config.apiKey,
-                    finalPrompt,
+                    prompt,
                     uploadImages,
                     settings.maxTokens,
                     if (config.provider == AIProvider.GEMINI) settings.geminiTimeoutSeconds else settings.requestTimeoutSeconds,
                     jsonResponse,
                     settings.openRouterReasoningEffort
                 ))
+                if (config.provider.localModelId != null && jsonResponse) askLocalModel(finalPrompt, ::ask) else ask(finalPrompt)
             }
         }
     }
@@ -788,6 +789,19 @@ class FoodAnalysisService(
     }
 
     companion object {
+        /**
+         * The small models on the phone sometimes break off or malform their JSON, so an answer
+         * that can't be read is asked for once more, shorter. Mirrors iOS `localGemmaResponse`.
+         */
+        internal suspend fun <Answer> askLocalModel(prompt: String, ask: suspend (String) -> Answer): Answer = try {
+            ask(prompt)
+        } catch (_: AiError.InvalidResponse) {
+            ask(
+                "$prompt\n\nReturn one compact JSON object only, without Markdown or explanation. " +
+                    "Do not invent values. Omit unavailable optional fields."
+            )
+        }
+
         internal fun clientForProvider(
             client: OkHttpClient,
             provider: AIProvider,

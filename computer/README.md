@@ -2,7 +2,7 @@
 
 Count calories on your computer, with the AI you already have. Use it together with the Fud AI app on your phone, or without a phone. It is free.
 
-**[Download the app for Mac or Windows](https://www.fud-ai.app/download)**. It needs macOS 12 or newer, or Windows 10 or 11. There is an [app for Linux](#the-app-on-linux) too.
+**[Download the app for Mac, Windows or Linux](https://www.fud-ai.app/download)**. It needs macOS 12 or newer, Windows 10 or 11, or [one of these Linux systems](#the-app-on-linux).
 
 Or use it from a terminal:
 
@@ -43,8 +43,7 @@ Friday, 25 December                         On this computer
 
 | | |
 | --- | --- |
-| An app with its own window, for Mac and Windows | [fud-ai.app/download](https://www.fud-ai.app/download) |
-| The same app for Linux | [Which file to take](#the-app-on-linux) |
+| An app with its own window, for Mac, Windows and Linux | [fud-ai.app/download](https://www.fud-ai.app/download) |
 | With Node.js, on any system | `npm install -g fud-ai` |
 | Homebrew, on macOS and Linux | `brew install fud-ai` |
 | Without any of these | the program for the terminal, for macOS, Windows or Linux, from [Releases](https://github.com/apoorvdarshan/fud-ai/releases) |

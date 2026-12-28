@@ -29,7 +29,7 @@ export function computerAnnouncementText(version: string, body: string): string 
     .join("\n\n").trim();
   const text = [
     `Fud AI ${version} for the computer is out.`,
-    "Mac and Windows: https://www.fud-ai.app/download\nTerminal: `npm install -g fud-ai@latest` or `brew upgrade fud-ai`",
+    "Mac, Windows and Linux: https://www.fud-ai.app/download\nTerminal: `npm install -g fud-ai@latest` or `brew upgrade fud-ai`",
     ...(notes ? [`What's new:\n${notes}`] : []),
   ].join("\n\n");
   return text.length <= MAX_LENGTH ? text : `${text.slice(0, MAX_LENGTH - 1).trimEnd()}…`;

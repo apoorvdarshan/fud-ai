@@ -5,7 +5,7 @@
 <h1 align="center">Fud AI</h1>
 
 <p align="center">
-  <strong>A free, open-source calorie tracker for iPhone, Android, Mac and Windows.</strong><br>
+  <strong>A free, open-source calorie tracker for iPhone, Android, Mac, Windows and Linux.</strong><br>
   Say it, snap it, scan it or type it. You check the numbers, then they go in your diary.<br>
   No account. No ads. 19 languages.
 </p>
@@ -15,7 +15,7 @@
   <a href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker"><img src="docs/readme/get-android.webp" width="19%" alt="Get Fud AI for Android on Google Play"></a>
   <a href="https://www.fud-ai.app/download"><img src="docs/readme/get-mac.webp" width="19%" alt="Download Fud AI for Mac, macOS 12 or newer"></a>
   <a href="https://www.fud-ai.app/download"><img src="docs/readme/get-windows.webp" width="19%" alt="Download Fud AI for Windows 10 and 11"></a>
-  <a href="#in-the-terminal"><img src="docs/readme/get-terminal.webp" width="19%" alt="Use Fud AI in the terminal, on Linux too"></a>
+  <a href="#in-the-terminal"><img src="docs/readme/get-terminal.webp" width="19%" alt="Use Fud AI in the terminal"></a>
 </p>
 
 <p align="center">
@@ -104,6 +104,7 @@ There is a light mode, too. The screens are real, with made-up data, captured wi
 | **Android** | [Google Play](https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker), or an APK from [Releases](https://github.com/apoorvdarshan/fud-ai/releases) | Android 8.0 or newer |
 | **Mac** | [Download](https://www.fud-ai.app/download) | macOS 12 or newer, Apple silicon or Intel |
 | **Windows** | [Download](https://www.fud-ai.app/download) | Windows 10 or 11, also on ARM |
+| **Linux** | [Download](https://www.fud-ai.app/download#linux) as a .deb, .rpm or AppImage | Ubuntu 22.04, Debian 12, Fedora 39 or newer, also on ARM |
 | **Browser** | `npx fud-ai web` | macOS, Windows or Linux |
 | **Terminal** | `npx fud-ai tui`, or `brew install fud-ai` | macOS, Windows or Linux |
 
@@ -240,7 +241,7 @@ AI numbers are estimates, and they depend on the photo, your description and the
 
 - **Apple Health** — bidirectional sync for body measurements, meal nutrition, and calculated workout calories; Siri food/weight logs use the same HealthKit paths, and Energy Burn Goals can estimate calorie targets from active/total energy while macros stay editable
 - **Use it from your computer** — turn on Connect to Computer and the AI on your computer (Claude, Codex, OpenCode or any app that supports MCP) can log meals, answer questions about your diary and change goals in the app on your phone. It runs over your own Wi-Fi or Tailscale, asks on the phone before deletes and settings, and is off by default. [Set it up](https://www.fud-ai.app/guides/connect-computer) · [Source](plugins/fud-ai)
-- **Fud AI on the computer** — the tracker itself for macOS, Windows and Linux. [Download the app](https://www.fud-ai.app/download) for Mac or Windows, or run `npx fud-ai web` for the browser and `npx fud-ai tui` for the terminal. Free, with your own AI (a key, a local model, or Claude Code, Codex and others you are signed in to), and with its own diary or the one on your phone. [Commands and pictures](computer)
+- **Fud AI on the computer** — the tracker itself for macOS, Windows and Linux. [Download the app](https://www.fud-ai.app/download), or run `npx fud-ai web` for the browser and `npx fud-ai tui` for the terminal. Free, with your own AI (a key, a local model, or Claude Code, Codex and others you are signed in to), and with its own diary or the one on your phone. [Commands and pictures](computer)
 - **Bluetooth scales** — step on your smart scale with Fud AI open and the weight is logged for you, with Undo, on iOS and Android. Reads Fitdays / iComon, Xiaomi Mi, Renpho / QN, OKOK / Chipsea, Etekcity, Eufy, Yunmai, PICOOC, Sinocare / IFIT and Scale Up scales, plus scales that follow the Bluetooth weight-scale standard. Listen-only: no command is ever sent to the scale, and a connected scale is let go within seconds so its own app can reach it. Turned on in Settings › Health & Data, after which the Progress weight and body-fat cards have a From Scale button that shows the weight as it is read, and a scale that is awake can be chosen without standing on it. Body fat is logged with the weight on scales that broadcast their body measurement (verified on a Fitdays scale): it is estimated in the app from the scale's resistance reading, your height, weight and sex with published equations, so it differs from the scale's own app. No muscle, bone or visceral-fat figures. Only while the app is in front; connect-type scales are decoded from published protocol descriptions and are less proven than broadcast ones. On Android 12 and later it uses the Nearby devices permission, declared as never used for location; Android 11 and older only hand Bluetooth search results to an app with the Location permission, so it is asked for there when a scale is searched for, and the location itself is never read
 - **Health Connect** — Android sync for nutrition, weight, body fat, and calculated workout calories, with permission reconciliation and backfill support; Energy Burn Goals can use recent energy data for calorie targets; optional read-only import of workouts other apps (Garmin Connect, Coros, Strava, Samsung Health, Fitbit, …) share with Health Connect into Workouts and Progress
 - **Local-only fasting records** — fasting sessions are intentionally not written to Apple Health or Health Connect; eligible OS backup/device transfer may still include them according to device settings
@@ -363,7 +364,7 @@ See [SECURITY.md](SECURITY.md). Use [private vulnerability reporting](https://gi
 
 Coach takes questions at 1 am. These are the ones we get in daylight:
 
-<details><summary><b>Is it really free?</b></summary><br>Yes. The app is free on iPhone, Android, Mac and Windows, with no ads and no Fud AI account. With your own AI key you pay your provider, if it charges at all. Hosted Plus and Pro are optional.</details>
+<details><summary><b>Is it really free?</b></summary><br>Yes. The app is free on iPhone, Android, Mac, Windows and Linux, with no ads and no Fud AI account. With your own AI key you pay your provider, if it charges at all. Hosted Plus and Pro are optional.</details>
 
 <details><summary><b>How accurate are the numbers?</b></summary><br>They’re estimates. Clear photos and a few words about the portion help a lot. You can also turn on USDA values for generic foods, scan a label, or type exact numbers.</details>
 

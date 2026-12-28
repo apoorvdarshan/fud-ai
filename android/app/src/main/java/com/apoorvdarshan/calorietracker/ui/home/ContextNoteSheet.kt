@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
@@ -50,6 +51,7 @@ import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
+import com.apoorvdarshan.calorietracker.ui.components.rememberNoteDictation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -79,6 +81,7 @@ internal fun namesHostedFreeScanLimit(hostedLimit: Boolean, limit: Int): Boolean
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MultiPhotoCaptureSheet(
+    container: AppContainer,
     imageBytesList: List<ByteArray>,
     addsFromLibrary: Boolean,
     photoLimit: Int = 10,
@@ -102,12 +105,14 @@ fun MultiPhotoCaptureSheet(
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         containerColor = MaterialTheme.colorScheme.background
     ) {
+        val dictation = rememberNoteDictation(container, note, onNoteChange)
         SheetReviewToolbar(
             title = stringResource(R.string.context_note_photos_title),
             primaryLabel = stringResource(R.string.action_analyze),
             // A hosted set over the limit stays here until photos are removed; the count
             // and the hosted note below say why (#801).
-            primaryEnabled = !isBusy && canAnalyzeMealPhotos(imageBytesList.size, photoLimit, hostedPhotoLimit),
+            primaryEnabled = !isBusy && !dictation.busy &&
+                canAnalyzeMealPhotos(imageBytesList.size, photoLimit, hostedPhotoLimit),
             onCancel = onDismiss,
             onPrimary = {
                 onAnalyze(
@@ -204,7 +209,7 @@ fun MultiPhotoCaptureSheet(
                     stringResource(if (addsFromLibrary) R.string.context_note_add_photos else R.string.context_note_add_photo),
                     onAddPhoto,
                     Modifier.padding(horizontal = AppLayout.SideMargin),
-                    enabled = !isBusy,
+                    enabled = !isBusy && !dictation.busy,
                     icon = if (addsFromLibrary) Icons.Filled.PhotoLibrary else Icons.Filled.CameraAlt
                 )
             }
@@ -255,7 +260,7 @@ fun MultiPhotoCaptureSheet(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 SheetSectionHeader(stringResource(R.string.context_note_analysis_section))
-                SheetNoteField(note, onNoteChange, stringResource(R.string.context_note_analysis_placeholder))
+                SheetNoteField(note, onNoteChange, stringResource(R.string.context_note_analysis_placeholder), dictation)
             }
         }
     }

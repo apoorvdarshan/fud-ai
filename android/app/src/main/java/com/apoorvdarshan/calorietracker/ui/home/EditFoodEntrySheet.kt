@@ -68,6 +68,7 @@ import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
 import com.apoorvdarshan.calorietracker.ui.components.FullScreenImageViewer
 import com.apoorvdarshan.calorietracker.ui.components.rememberMealSharer
+import com.apoorvdarshan.calorietracker.ui.components.rememberNoteDictation
 import java.time.ZoneId
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -311,6 +312,7 @@ fun EditFoodEntrySheet(
     ) {
         // While the note differs from what's saved, the primary button becomes
         // "Reprocess"; once reprocessed (or unchanged) it reverts to "Save".
+        val dictation = rememberNoteDictation(container, noteText) { noteText = it }
         val noteChanged = noteText.trim() != (currentBaseEntry.customNote ?: "")
         SheetReviewToolbar(
             title = stringResource(R.string.sheet_edit_food),
@@ -319,7 +321,7 @@ fun EditFoodEntrySheet(
                 noteChanged -> stringResource(R.string.edit_reprocess)
                 else -> stringResource(R.string.action_save)
             },
-            primaryEnabled = !calculator.hasUnfinishedSum,
+            primaryEnabled = !dictation.busy && !calculator.hasUnfinishedSum,
             onCancel = onDismiss,
             onPrimary = {
                 if (!isReprocessing) {
@@ -390,7 +392,7 @@ fun EditFoodEntrySheet(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SheetPillCard {
                         SheetActionRow(stringResource(R.string.food_recalculate), Icons.Filled.AutoAwesome) {
-                            if (!isReprocessing) reprocess()
+                            if (!isReprocessing && !dictation.busy) reprocess()
                         }
                     }
                     Text(
@@ -544,6 +546,7 @@ fun EditFoodEntrySheet(
                         value = noteText,
                         onValueChange = { noteText = it },
                         placeholder = stringResource(R.string.edit_reprocess_hint),
+                        dictation = dictation,
                         enabled = !isReprocessing
                     )
                     errorText?.let {

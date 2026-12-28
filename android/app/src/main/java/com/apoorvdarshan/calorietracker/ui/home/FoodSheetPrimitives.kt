@@ -112,6 +112,8 @@ import com.apoorvdarshan.calorietracker.models.ServingUnitOption
 import com.apoorvdarshan.calorietracker.models.SumRule
 import com.apoorvdarshan.calorietracker.ui.components.AppCard
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
+import com.apoorvdarshan.calorietracker.ui.components.NoteDictation
+import com.apoorvdarshan.calorietracker.ui.components.NoteDictationBar
 import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
 import com.apoorvdarshan.calorietracker.ui.components.DateWheelPicker
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
@@ -348,28 +350,33 @@ internal fun SheetGroupTitle(title: String) = Text(
     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 2.dp).semantics { heading() }
 )
 
-/** A note for the AI on a card of its own. */
+/** A note for the AI on a card of its own, typed or spoken. */
 @Composable
 internal fun SheetNoteField(
     value: String,
     onValueChange: (String) -> Unit,
     placeholder: String,
+    dictation: NoteDictation,
     enabled: Boolean = true
 ) {
     val style = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, lineHeight = 22.sp)
     BasicTextField(
         value = value,
-        onValueChange = onValueChange,
-        enabled = enabled,
+        onValueChange = {
+            dictation.error = null
+            onValueChange(it)
+        },
+        enabled = enabled && !dictation.busy,
         textStyle = style,
         cursorBrush = SolidColor(AppColors.Calorie),
         modifier = Modifier.fillMaxWidth(),
         decorationBox = { field ->
-            AppCard {
-                Box(Modifier.fillMaxWidth().heightIn(min = 66.dp)) {
+            AppCard(padding = PaddingValues(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 6.dp)) {
+                Box(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(end = 8.dp)) {
                     if (value.isEmpty()) Text(placeholder, style = style, color = sheetGrey)
                     field()
                 }
+                NoteDictationBar(dictation, enabled = enabled)
             }
         }
     )

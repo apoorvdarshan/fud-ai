@@ -101,8 +101,8 @@ struct FoodSummaryCard: View {
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @Environment(\.dynamicTypeSize) private var typeSize
     @FocusState private var isNameFocused: Bool
-    /// The label of the open number being typed in.
-    @FocusState private var focusedNumber: String?
+    /// How often each open number's box was tapped, by its label.
+    @State private var numberTaps: [String: Int] = [:]
 
     private var isUnlocked: Bool { editing?.isUnlocked == true }
 
@@ -157,13 +157,15 @@ struct FoodSummaryCard: View {
                         displayValue: energyUnit.number(kcal: calories),
                         editValue: String(energyUnit.displayValue(kcal: calories)),
                         isUnlocked: isUnlocked,
-                        alignment: .leading,
+                        sum: .calories,
+                        look: .init(
+                            textStyle: .largeTitle, weight: .bold, color: AppColors.calorie, alignment: .leading, hugsText: true
+                        ),
+                        focusRequest: numberTaps["Calories", default: 0],
                         onEdit: { editing?.onCalories($0) }
                     )
-                    .focused($focusedNumber, equals: "Calories")
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .foregroundStyle(AppColors.calorie)
-                    .fixedSize(horizontal: isUnlocked, vertical: false)
                     Text(energyUnit.symbol)
                         .font(.system(.body, design: .rounded, weight: .medium))
                         .foregroundStyle(.secondary)
@@ -225,12 +227,12 @@ struct FoodSummaryCard: View {
                     displayValue: MacroValueFormatter.display(grams),
                     editValue: MacroValueFormatter.string(grams),
                     isUnlocked: isUnlocked,
-                    alignment: .leading,
+                    sum: .macro,
+                    look: .init(textStyle: .title3, weight: .bold, alignment: .leading, hugsText: true),
+                    focusRequest: numberTaps[label, default: 0],
                     onEdit: onEdit
                 )
-                .focused($focusedNumber, equals: label)
                 .font(.system(.title3, design: .rounded, weight: .bold))
-                .fixedSize(horizontal: isUnlocked, vertical: false)
                 Text(verbatim: "g")
                     .font(.system(.footnote, design: .rounded, weight: .medium))
                     .foregroundStyle(.secondary)
@@ -255,7 +257,7 @@ struct FoodSummaryCard: View {
 
     /// An open number is only as wide as its digits, so its whole box takes the tap.
     private func typeOnTap(_ label: String) -> some Gesture {
-        TapGesture().onEnded { focusedNumber = label }
+        TapGesture().onEnded { numberTaps[label, default: 0] += 1 }
     }
 }
 
@@ -265,34 +267,39 @@ struct FoodNumberText: View {
     let displayValue: String
     let editValue: String
     let isUnlocked: Bool
-    var alignment: TextAlignment = .trailing
+    let sum: FoodNumberSum
+    var look = FoodSumField.Look()
     var placeholder = "0"
+    var focusRequest = 0
+    /// Gets a sum's result, never the sum, and nothing while it has none.
     let onEdit: (String) -> Void
 
     @State private var draft = ""
-    @FocusState private var isFocused: Bool
+    /// The last text the food has.
+    @State private var used = ""
+    @State private var isFocused = false
+    @Environment(\.hasUnfinishedFoodSum) private var hasUnfinishedSum
 
     var body: some View {
         if isUnlocked {
-            TextField(placeholder, text: Binding(
-                get: { isFocused ? draft : editValue },
-                set: { newValue in
-                    // A field also reports its old text when typing starts or ends.
-                    guard newValue != (isFocused ? draft : editValue) else { return }
-                    draft = newValue
-                    onEdit(newValue)
+            FoodSumField(
+                label: label,
+                text: Binding(get: { isFocused ? draft : editValue }, set: type),
+                sum: sum,
+                look: look,
+                placeholder: placeholder,
+                focusRequest: focusRequest,
+                onEditingChanged: { editing in
+                    if editing {
+                        draft = editValue
+                        used = editValue
+                    }
+                    isFocused = editing
+                    hasUnfinishedSum.wrappedValue = false
                 }
-            ))
-            .focused($isFocused)
-            .keyboardType(.decimalPad)
-            .multilineTextAlignment(alignment)
-            .monospacedDigit()
-            .accessibilityLabel(LocalizedDisplayText.text(label))
-            .onAppear { draft = editValue }
-            .onChange(of: editValue) { _, newValue in
-                if !isFocused {
-                    draft = newValue
-                }
+            )
+            .onDisappear {
+                if isFocused { hasUnfinishedSum.wrappedValue = false }
             }
         } else {
             Text(displayValue)
@@ -300,6 +307,17 @@ struct FoodNumberText: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
+    }
+
+    private func type(_ newValue: String) {
+        // A field also reports its old text when typing starts or ends.
+        guard newValue != (isFocused ? draft : editValue) else { return }
+        draft = newValue
+        let usable = sum.resolved(newValue)
+        hasUnfinishedSum.wrappedValue = usable == nil
+        guard let usable, usable != used else { return }
+        used = usable
+        onEdit(usable)
     }
 }
 

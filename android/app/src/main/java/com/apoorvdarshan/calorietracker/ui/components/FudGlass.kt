@@ -91,11 +91,15 @@ fun FudGlassTextField(
         color = MaterialTheme.colorScheme.onSurface,
         fontSize = 16.sp,
         fontWeight = FontWeight.Medium
-    )
+    ),
+    enabled: Boolean = true,
+    /** A row inside the box, below the text. */
+    footer: (@Composable () -> Unit)? = null
 ) {
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
+        enabled = enabled,
         singleLine = singleLine,
         minLines = minLines,
         maxLines = maxLines,
@@ -105,7 +109,10 @@ fun FudGlassTextField(
         textStyle = textStyle,
         cursorBrush = SolidColor(AppColors.Calorie),
         modifier = modifier.fudGlassField(singleLine),
-        decorationBox = { FudGlassFieldContent(value.isEmpty(), placeholder, singleLine, textStyle, it) }
+        decorationBox = { inner ->
+            val content = @Composable { FudGlassFieldContent(value.isEmpty(), placeholder, singleLine, textStyle, inner) }
+            if (footer == null) content() else Column { content(); footer() }
+        }
     )
 }
 

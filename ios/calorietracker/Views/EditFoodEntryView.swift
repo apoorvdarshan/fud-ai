@@ -12,6 +12,7 @@ struct EditFoodEntryView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var nutritionUnlocked = false
+    @State private var hasUnfinishedSum = false
     // Base values (the entry's nutrition at its logged serving size)
     @State private var baseCalories: Int
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
@@ -44,6 +45,7 @@ struct EditFoodEntryView: View {
     @State private var photoError: String?
     @State private var customNote: String
     @State private var savedNote: String
+    @State private var dictation = NoteDictation()
     @State private var isReprocessing: Bool = false
     @State private var reprocessingError: String? = nil
     /// The model on this iPhone that reprocessed the food because hosted AI couldn't be reached.
@@ -267,6 +269,7 @@ struct EditFoodEntryView: View {
                                     }
                                 }
                                 .labelStyle(FoodActionLabelStyle())
+                                .disabled(dictation.isActive)
                                 .accessibilityIdentifier("food.editor.recalculate")
                             } footer: {
                                 if let reprocessingError {
@@ -367,19 +370,23 @@ struct EditFoodEntryView: View {
                     )
 
                     Section("Reprocess with AI") {
-                        ZStack(alignment: .topLeading) {
-                            if customNote.isEmpty {
-                                Text("Add a note to refine this entry — e.g. “large bowl, extra olive oil” — then tap Reprocess.")
-                                    .foregroundStyle(.secondary)
-                                    .padding(.top, 8)
-                                    .allowsHitTesting(false)
+                        VStack(alignment: .leading, spacing: 4) {
+                            ZStack(alignment: .topLeading) {
+                                if customNote.isEmpty {
+                                    Text("Add a note to refine this entry — e.g. “large bowl, extra olive oil” — then tap Reprocess.")
+                                        .foregroundStyle(.secondary)
+                                        .padding(.top, 8)
+                                        .allowsHitTesting(false)
+                                }
+                                TextEditor(text: $customNote)
+                                    .scrollContentBackground(.hidden)
+                                    .padding(.horizontal, -5)
+                                    .frame(minHeight: 80)
+                                    .disabled(dictation.isActive)
                             }
-                            TextEditor(text: $customNote)
-                                .scrollContentBackground(.hidden)
-                                .padding(.horizontal, -5)
-                                .frame(minHeight: 80)
+                            .font(.subheadline)
+                            NoteDictationBar(dictation: dictation, text: $customNote)
                         }
-                        .font(.subheadline)
 
                         if let errorMsg = reprocessingError {
                             Text(errorMsg)
@@ -446,6 +453,7 @@ struct EditFoodEntryView: View {
                     .listRowBackground(AppColors.appCard)
                 }
                 .settingsList()
+                .environment(\.hasUnfinishedFoodSum, $hasUnfinishedSum)
                 .estimatesMissingNutrients(of: estimatedFood, with: nutrientsEstimator)
                 .background(KeyboardDismissTapInstaller())
                 .safeAreaInset(edge: .bottom) {
@@ -483,8 +491,10 @@ struct EditFoodEntryView: View {
                             ProgressView()
                         } else if noteChanged {
                             FoodMainActionButton("Reprocess", action: reprocess)
+                                .disabled(dictation.isActive)
                         } else {
                             FoodMainActionButton("Save", action: saveChanges)
+                                .disabled(dictation.isActive || hasUnfinishedSum)
                         }
                     }
                 }
@@ -553,6 +563,7 @@ struct EditFoodEntryView: View {
                 .fullScreenImagePreview($imagePreview)
             }
         }
+        .onDisappear { dictation.discard() }
     }
 
     private var shownEmoji: String {

@@ -18,6 +18,7 @@ struct MultiPhotoCaptureSheet: View {
     @State private var showAdditionalPhotoPicker = false
     @State private var progressiveMeal = false
     @State private var showProgressiveInfo = false
+    @State private var dictation = NoteDictation()
 
     var body: some View {
         NavigationStack {
@@ -127,13 +128,17 @@ struct MultiPhotoCaptureSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         AppSectionTitle(String(localized: "Note for food analysis (optional)"))
                             .padding(.horizontal, AppLayout.cardPadding)
-                        TextField(
-                            "e.g. chicken is 180g, rice is 220g, use half the sauce",
-                            text: $description,
-                            axis: .vertical
-                        )
-                        .lineLimit(3...6)
-                        .font(.system(.body, design: .rounded))
+                        VStack(alignment: .leading, spacing: 4) {
+                            TextField(
+                                "e.g. chicken is 180g, rice is 220g, use half the sauce",
+                                text: $description,
+                                axis: .vertical
+                            )
+                            .lineLimit(3...6)
+                            .font(.system(.body, design: .rounded))
+                            .disabled(dictation.isActive)
+                            NoteDictationBar(dictation: dictation, text: $description)
+                        }
                         .appCard()
                     }
                 }
@@ -161,7 +166,7 @@ struct MultiPhotoCaptureSheet: View {
                             count: images.count,
                             limit: photoLimit,
                             limitIsHosted: photoLimitIsHosted
-                        ))
+                        ) || dictation.isActive)
                 }
             }
             .onChange(of: images.count) { _, count in
@@ -173,6 +178,7 @@ struct MultiPhotoCaptureSheet: View {
                 Text("Use this when every photo shows the same plate after another ingredient is added. Keep the photos in order and make the scale display visible. Fud AI uses the difference between consecutive scale totals to estimate each new ingredient. Leave this off when the photos are only different angles of the same meal.")
             }
         }
+        .onDisappear { dictation.discard() }
     }
 }
 
@@ -186,6 +192,7 @@ struct ContextDescriptionSheet: View {
     @FocusState private var isFocused: Bool
     @State private var showError = false
     @State private var errorMessage = ""
+    @State private var dictation = NoteDictation()
 
     var body: some View {
         NavigationStack {
@@ -203,18 +210,22 @@ struct ContextDescriptionSheet: View {
                         AppSectionTitle(String(localized: "Note for food analysis (optional)"))
                             .padding(.horizontal, AppLayout.cardPadding)
 
-                        ZStack(alignment: .topLeading) {
-                            if description.isEmpty {
-                                Text("e.g. \"This is a half portion\" or \"Cooked in olive oil\"")
-                                    .foregroundStyle(.secondary)
-                                    .allowsHitTesting(false)
+                        VStack(alignment: .leading, spacing: 4) {
+                            ZStack(alignment: .topLeading) {
+                                if description.isEmpty {
+                                    Text("e.g. \"This is a half portion\" or \"Cooked in olive oil\"")
+                                        .foregroundStyle(.secondary)
+                                        .allowsHitTesting(false)
+                                }
+                                TextField("", text: $description, axis: .vertical)
+                                    .lineLimit(3...6)
+                                    .textFieldStyle(.plain)
+                                    .focused($isFocused)
+                                    .disabled(dictation.isActive)
                             }
-                            TextField("", text: $description, axis: .vertical)
-                                .lineLimit(3...6)
-                                .textFieldStyle(.plain)
-                                .focused($isFocused)
+                            .font(.system(.body, design: .rounded))
+                            NoteDictationBar(dictation: dictation, text: $description)
                         }
-                        .font(.system(.body, design: .rounded))
                         .appCard()
                     }
 
@@ -230,6 +241,7 @@ struct ContextDescriptionSheet: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     FoodMainActionButton("Analyze", action: onAnalyze)
+                        .disabled(dictation.isActive)
                 }
             }
             .onAppear { isFocused = true }
@@ -239,5 +251,6 @@ struct ContextDescriptionSheet: View {
                 Text(errorMessage)
             }
         }
+        .onDisappear { dictation.discard() }
     }
 }

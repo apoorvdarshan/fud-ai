@@ -1189,6 +1189,7 @@ DisposableEffect(lifecycleOwner, vm) {
     }
     if (showMultiPhotoCapture && pendingCaptureImageBytes.isNotEmpty()) {
         MultiPhotoCaptureSheet(
+            container = container,
             imageBytesList = pendingCaptureImageBytes,
             addsFromLibrary = isImportingPhotos,
             photoLimit = mealPhotoLimit,

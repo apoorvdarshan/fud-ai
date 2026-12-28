@@ -90,12 +90,16 @@ fun FudGlassTextField(
         color = MaterialTheme.colorScheme.onSurface,
         fontSize = 16.sp,
         fontWeight = FontWeight.Medium
-    )
+    ),
+    enabled: Boolean = true,
+    /** A row inside the box, below the text. */
+    footer: (@Composable () -> Unit)? = null
 ) {
     val shape = RoundedCornerShape(AppLayout.FieldCorner)
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
+        enabled = enabled,
         singleLine = singleLine,
         minLines = minLines,
         maxLines = maxLines,
@@ -111,20 +115,23 @@ fun FudGlassTextField(
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .padding(horizontal = 16.dp, vertical = 14.dp),
         decorationBox = { inner ->
-            Box(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart
-            ) {
-                if (value.isEmpty() && placeholder.isNotBlank()) {
-                    Text(
-                        placeholder,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        fontSize = textStyle.fontSize,
-                        fontWeight = FontWeight.Medium
-                    )
+            val content = @Composable {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart
+                ) {
+                    if (value.isEmpty() && placeholder.isNotBlank()) {
+                        Text(
+                            placeholder,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            fontSize = textStyle.fontSize,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    inner()
                 }
-                inner()
             }
+            if (footer == null) content() else Column { content(); footer() }
         }
     )
 }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
@@ -50,6 +51,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.apoorvdarshan.calorietracker.AppContainer
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.AiModelGroup
 import com.apoorvdarshan.calorietracker.data.AiModelSettings
@@ -68,6 +70,8 @@ import com.apoorvdarshan.calorietracker.ui.components.AppSecondaryButton
 import com.apoorvdarshan.calorietracker.ui.components.AppStatusTag
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassTextField
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import com.apoorvdarshan.calorietracker.ui.components.NoteDictationBar
+import com.apoorvdarshan.calorietracker.ui.components.rememberNoteDictation
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -160,7 +164,7 @@ internal fun AiProviderSettings(
         SettingsDivider()
         SettingRow(stringResource(R.string.settings_section_custom_instructions), "", Icons.Outlined.Edit, expanded = instructions) { instructions = !instructions }
         if (instructions) {
-            CustomInstructionsBlock(ui.userContext, stringResource(R.string.settings_custom_instructions_placeholder), vm::setUserContext)
+            CustomInstructionsBlock(vm.container, ui.userContext, stringResource(R.string.settings_custom_instructions_placeholder), vm::setUserContext)
             Note(R.string.settings_custom_instructions_footer)
         }
     }
@@ -500,6 +504,7 @@ private fun ProviderKeys(vm: SettingsViewModel, revision: Int, primary: AIProvid
  */
 @Composable
 private fun CustomInstructionsBlock(
+    container: AppContainer,
     initial: String,
     placeholder: String,
     onSave: (String) -> Unit
@@ -507,18 +512,25 @@ private fun CustomInstructionsBlock(
     var text by remember(initial) { mutableStateOf(initial) }
     var saved by remember(initial) { mutableStateOf(initial) }
     val hasChanges = text != saved
+    val dictation = rememberNoteDictation(container, text) { text = it }
     Column(
         Modifier.padding(horizontal = AppLayout.CardPadding, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         FudGlassTextField(
             value = text,
-            onValueChange = { text = it },
+            onValueChange = {
+                dictation.error = null
+                text = it
+            },
             placeholder = placeholder,
             modifier = Modifier.fillMaxWidth().heightIn(min = 110.dp),
             singleLine = false,
             minLines = 4,
-            maxLines = 6
+            maxLines = 6,
+            enabled = !dictation.busy,
+            // Closer to the corner than the text's own margin.
+            footer = { NoteDictationBar(dictation, Modifier.offset(x = 8.dp, y = 8.dp)) }
         )
         AppSecondaryButton(
             stringResource(R.string.settings_save),
@@ -527,7 +539,7 @@ private fun CustomInstructionsBlock(
                 saved = text.trim()
                 text = saved
             },
-            enabled = hasChanges,
+            enabled = hasChanges && !dictation.busy,
             icon = Icons.Filled.Check
         )
     }

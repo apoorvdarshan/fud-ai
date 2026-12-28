@@ -122,6 +122,8 @@ class AddFoodStateRestorationTest {
     @Test
     fun photoReviewRestoresHelpAndUsesRetainedNoteAndProgressiveMeal() {
         val restoration = StateRestorationTester(compose)
+        val app = InstrumentationRegistry.getInstrumentation()
+            .targetContext.applicationContext as FudAIApp
         val photos = listOf(testPhoto(), testPhoto())
         val note = "Rice is 220g; use half the sauce"
         val submissions = mutableListOf<Pair<String?, Boolean>>()
@@ -132,6 +134,7 @@ class AddFoodStateRestorationTest {
             var retainedProgressiveMeal by rememberSaveable { mutableStateOf(false) }
             FudAITheme {
                 MultiPhotoCaptureSheet(
+                    container = app.container,
                     imageBytesList = photos,
                     addsFromLibrary = true,
                     onAddPhoto = {},

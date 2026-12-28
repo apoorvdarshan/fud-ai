@@ -1,5 +1,5 @@
 // The first start: a few questions, the plan, an AI and the phone. The answers stay in this window until the plan is saved.
-import { html, useState, useEffect, useRef, api, attempt, t, format, units, openSheet, useAppState, setAppState, appState, parseNumber, dayText } from "/lib.js";
+import { html, useState, useEffect, useRef, api, attempt, extension, t, format, units, openSheet, useAppState, setAppState, appState, parseNumber, dayText } from "/lib.js";
 import { Button, IconButton, Icon, IconTile, Field, NumberField, Segmented, Card, Notice, Mascot, Gauge, MacroBar, Tag } from "/ui.js";
 import { ACTIVITIES, planFor, ageOn, YOUNGEST, LOWEST_ADVISED, LOWEST_BMI } from "/plan.js";
 import { ConnectAi } from "/connect-ai.js";
@@ -20,7 +20,7 @@ export default function Onboarding() {
   useEffect(() => { head.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, [step]);
 
   const age = a.birthday ? ageOn(a.birthday) : null, moving = a.goal !== "maintain";
-  const steps = ["welcome", "goal", "about", "size", "activity", ...(moving ? ["pace"] : []), "plan", "ai", "phone"], at = steps.indexOf(step);
+  const steps = ["welcome", "goal", "about", "size", "activity", ...(moving ? ["pace"] : []), "plan", "ai", ...(extension ? [] : ["phone"])], at = steps.indexOf(step), isLast = at === steps.length - 1;
   const weight = a.metric ? { unit: "kg", from: kg => kg, to: kg => kg } : { unit: "lb", from: kg => kg / LB, to: lb => lb * LB };
   const shown = kg => `${format.number(weight.from(kg), 1)} ${weight.unit}`;
   const wrongTarget = moving && a.goalWeightKg && a.weightKg && (a.goal === "lose" ? a.goalWeightKg >= a.weightKg : a.goalWeightKg <= a.weightKg);
@@ -42,7 +42,7 @@ export default function Onboarding() {
     setBusy(false);
     if (done) try { sessionStorage.removeItem(KEY); } catch { /* nothing kept */ }
   };
-  const go = event => { event?.preventDefault(); if (!ok || busy) return; if (step === "phone") finish(); else next(); };
+  const go = event => { event?.preventDefault(); if (!ok || busy) return; if (isLast) finish(); else next(); };
 
   const inches = a.heightCm ? a.heightCm / 2.54 : null, feet = inches ? Math.floor(Math.round(inches) / 12) : null, rest = inches ? Math.round(inches) % 12 : null;
   const days = moving && ok && step === "pace" ? Math.trunc((Math.abs(a.goalWeightKg - a.weightKg) / a.weeklyChangeKg) * 7) : null;
@@ -64,7 +64,7 @@ export default function Onboarding() {
 
   if (step === "welcome") return html`<main class="welcome-page"><div class="welcome-text"><img src="/img/icon-192.png" width="72" height="72" alt="" /><h1 ref=${head} tabindex="-1">${t("Your calorie diary, on this computer")}</h1>
       <p>${t("Log food by words, photo, voice or barcode. It is free, needs no account, and your diary stays on this computer.")}</p>
-      <div class="welcome-buttons"><${Button} onClick=${next}>${t("Start")}<//><${Button} kind="soft" icon="phone" onClick=${() => openSheet("link")}>${t("I use Fud AI on my phone")}<//></div>
+      <div class="welcome-buttons"><${Button} onClick=${next}>${t("Start")}<//>${!extension && html`<${Button} kind="soft" icon="phone" onClick=${() => openSheet("link")}>${t("I use Fud AI on my phone")}<//>`}</div>
       <p class="muted small">${t("Takes about two minutes. Nutrition numbers are estimates, not medical advice.")}</p></div>
     <div class="welcome-card" aria-hidden="true"><${Card}><div class="summary"><${Gauge} value=${1149} goal=${1924} /></div><div class="macros"><${MacroBar} label=${t("Protein")} value=${86} goal=${141} /><${MacroBar} label=${t("Carbs")} value=${97} goal=${234} /><${MacroBar} label=${t("Fat")} value=${46} goal=${47} /><${MacroBar} label=${t("Fiber")} value=${11} goal=${30} /></div><//><${Mascot} name="star" size=${92} /></div></main>`;
 
@@ -85,8 +85,8 @@ export default function Onboarding() {
           <div class="cols four">${[["calories", t("Calories"), "kcal", 800, 6000], ["protein", t("Protein"), "g", 0, 500], ["carbs", t("Carbs"), "g", 0, 1000], ["fat", t("Fat"), "g", 0, 400]].map(([key, label, unit, min, max]) => html`<${NumberField} key=${key} label=${label} unit=${unit} digits=${0} min=${min} max=${max} value=${plan[key]} onChange=${value => value !== plan[key] && editPlan(key, value)} />`)}</div>
           ${Object.keys(a.custom).length > 0 && html`<${Button} kind="plain" small icon="undo" onClick=${() => set({ custom: {} })}>${t("Back to the calculated plan")}<//>`}<//>
         ${plan.calories < LOWEST_ADVISED && html`<${Notice} kind="warn">${t("This is under {n} kcal a day. Talk to a doctor first, or choose a slower pace.", { n: format.number(LOWEST_ADVISED) })}<//>`}</div>`}
-      ${step === "ai" && (state.ai?.ready ? html`<${Notice} icon="check-circle">${t("{name} is connected.", { name: state.ai.name || state.ai.provider || t("Your AI") })}<//>` : html`<${ConnectAi} onDone=${next} />`)}
+      ${step === "ai" && (state.ai?.ready ? html`<${Notice} icon="check-circle">${t("{name} is connected.", { name: state.ai.name || state.ai.provider || t("Your AI") })}<//>` : html`<${ConnectAi} onDone=${isLast ? undefined : next} />`)}
       ${step === "phone" && html`<div class="stack-l"><p class="muted">${t("Connect it and this computer can show the phone's diary, so there is only one. Without a phone, everything stays here.")}</p>
         <${Button} kind="soft" icon="phone" wide onClick=${() => openSheet("link")}>${t("Connect my phone")}<//></div>`}
-      <div class="ob-next">${step === "phone" ? html`<${Button} type="submit" busy=${busy}>${t("Open my diary")}<//>` : html`<${Button} type="submit" kind=${step === "ai" && !state.ai?.ready ? "soft" : "primary"} disabled=${!ok}>${step === "ai" && !state.ai?.ready ? t("Not now") : t("Continue")}<//>`}</div></form></main>`;
+      <div class="ob-next">${isLast ? html`<${Button} type="submit" busy=${busy}>${t("Open my diary")}<//>` : html`<${Button} type="submit" kind=${step === "ai" && !state.ai?.ready ? "soft" : "primary"} disabled=${!ok}>${step === "ai" && !state.ai?.ready ? t("Not now") : t("Continue")}<//>`}</div></form></main>`;
 }

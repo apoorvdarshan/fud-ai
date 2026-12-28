@@ -1,0 +1,28 @@
+[package]
+name = "fud-extension"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Fud AI as a browser extension"
+publish = false
+
+# Only `build.py` builds this, for wasm32-unknown-unknown. Everywhere else it is empty.
+[lib]
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+fud-types.workspace = true
+fud-core.workspace = true
+fud-assistant.workspace = true
+base64.workspace = true
+futures.workspace = true
+js-sys = "0.3"
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", default-features = false, features = ["macros", "sync"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"

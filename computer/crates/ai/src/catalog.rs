@@ -710,7 +710,10 @@ static ALL: LazyLock<Vec<Provider>> = LazyLock::new(|| {
             shared,
         )
     });
-    phone.chain(extra).collect()
+    let all = phone.chain(extra);
+    // An extension can't look for programs on this computer. Their address goes in "Another address".
+    all.filter(|provider| cfg!(not(target_family = "wasm")) || provider.kind != Kind::Local)
+        .collect()
 });
 
 fn provider(

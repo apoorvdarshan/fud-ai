@@ -109,6 +109,9 @@ Look: the iPhone app. Black background, rounded dark cards, heavy rounded numera
 - The window takes the page's colours. The app's own script (`crates/desktop/src/page.js`) reads `data-look` on `<html>`, the background of `<body>` and `look` in `localStorage`, and sends them with `window.ipc`. The page itself never uses `window.ipc`.
 - The smallest window is 380x560. The Mac's web view uses the system's rounded font, which is wider than ours, so look at narrow pages there too.
 
+## Browser extension
+`extension/` is the same page, diary and AI inside Chrome, without the program: see its README. `core` and `ai` therefore also have to build for `wasm32-unknown-unknown` (`cargo clippy -p fud-extension --target wasm32-unknown-unknown`): take time, tasks and files from `fud_types::platform`, `store` and `config::fs`, and requests from `ai`'s `net`. In the page, use `extension` from `lib.js` to hide what it can't do.
+
 ## Terminal
 `fud_tui::run(diary, ai) -> anyhow::Result<()>` with ratatui and crossterm. Truecolor with a 256/16-colour fallback and `NO_COLOR`, half-block and braille drawing, mouse, resize, wide emoji. Restores the terminal on every exit, also crashes.
 

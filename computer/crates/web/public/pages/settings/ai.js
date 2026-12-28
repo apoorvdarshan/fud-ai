@@ -1,5 +1,5 @@
 // AI: the programs already on this computer, free services, keys, local models, backups and speech.
-import { html, useEffect, useRef, useState, api, attempt, listOf, on, useAppState, t } from "/lib.js";
+import { html, useEffect, useRef, useState, api, attempt, extension, listOf, on, useAppState, t } from "/lib.js";
 import { Button, Card, Empty, Field, Icon, IconButton, List, Menu, Notice, Row, Select, Sheet, Skeleton, Spinner, Tag, Toggle, confirm, toast } from "/ui.js";
 import { AiLogo, FindAi, isNamed } from "/connect-ai.js";
 import { Code, Title } from "/pages/settings/bits.js";
@@ -171,20 +171,21 @@ export function AISection() {
   const programs = first(chat.filter((one) => one.kind === "program")), here = programs.filter((one) => one.installed ?? one.ready), away = programs.filter((one) => !here.includes(one));
   const free = first(chat.filter((one) => one.kind === "key" && one.free)), paid = first(chat.filter((one) => one.kind === "key" && !one.free));
   const shown = all ? paid.filter((one) => isNamed(one, search)) : paid.slice(0, 6);
+  const freeOnes = part(t("Free with a key"), t("Free to start, with a daily limit."), free);
   const speakers = providers.filter((one) => one.speech);
   const speech = typeof status.speech === "string" ? status.speech : status.speech?.provider || "";
   return html`
     ${warning && html`<${Notice} icon="warning" kind="warn">${warning.provider.name}: ${warning.warning}<//>`}
     <${InUse} status=${status} provider=${current} reload=${load} />
     <div class="st-ai">
-      <div class="stack-l">
+      ${extension ? html`<div class="stack-l">${freeOnes}</div>` : html`<div class="stack-l">
         ${part(t("Already on this computer"), t("Uses the plan you already pay for. No key needed."), here)}
         ${away.length > 0 && !others && html`<div><${Button} kind="plain" small onClick=${() => setOthers(true)}>${here.length ? t("Other programs ({n})", { n: away.length }) : t("Programs that work with your own plan ({n})", { n: away.length })}<//></div>`}
         ${others && part(t("Other programs"), t("Install one and sign in, and it shows up above."), away)}
         ${part(t("Runs on this computer"), t("Private and free. Needs a fast computer."), first(chat.filter((one) => one.kind === "local")))}
-      </div>
+      </div>`}
       <div class="stack-l">
-        ${part(t("Free with a key"), t("Free to start, with a daily limit."), free)}
+        ${!extension && freeOnes}
         ${part(t("With your own key"), t("You pay the service for what you use. A photo usually costs less than a cent."), shown, paid.length > 6 && html`<div><${Button} kind="plain" small onClick=${() => { setAll(!all); setSearch(""); }}>${all ? t("Show fewer") : t("Show all {n}", { n: paid.length })}<//></div>`, all && html`<${FindAi} value=${search} onChange=${setSearch} />`)}
         ${part(t("Your own server"), null, chat.filter((one) => one.kind === "custom"))}
       </div>
@@ -192,7 +193,7 @@ export function AISection() {
     ${status.ready && html`<${Backups} status=${status} ready=${chat.filter((one) => one.ready)} reload=${load} />`}
     <${About} status=${status} reload=${load} />
     <${Title} text=${t("For the microphone in Add food and Coach.")}>${t("Speech")}<//>
-    <${List} label=${t("Speech")}><${Row} icon="mic" title=${t("Turn speech into text with")} trailing=${html`<${Select} label=${t("Speech")} value=${speech} options=${[{ value: "", label: t("The best one connected") }, ...speakers.filter((one) => one.ready).map((one) => ({ value: one.id, label: one.name })), { value: WHISPER, label: t("Whisper on this computer") }]} onChange=${async (id) => { if (await attempt(() => api.ai("use", { speech: id ? { provider: id } : null }), { done: t("Saved") })) load(); }} />`} />
+    <${List} label=${t("Speech")}><${Row} icon="mic" title=${t("Turn speech into text with")} trailing=${html`<${Select} label=${t("Speech")} value=${speech} options=${[{ value: "", label: t("The best one connected") }, ...speakers.filter((one) => one.ready).map((one) => ({ value: one.id, label: one.name })), ...(extension ? [] : [{ value: WHISPER, label: t("Whisper on this computer") }])]} onChange=${async (id) => { if (await attempt(() => api.ai("use", { speech: id ? { provider: id } : null }), { done: t("Saved") })) load(); }} />`} />
       ${providers.filter(onlySpeech).map(line)}<//>
     ${!status.speech && html`<p class="muted small st-says">${t("Connect Groq or Google Gemini for free, and the microphone works.")}</p>`}
     ${sheet?.kind === "connect" && html`<${ConnectSheet} provider=${providers.find((one) => one.id === sheet.one.id) || sheet.one} onClose=${() => setSheet(null)} onDone=${done} />`}

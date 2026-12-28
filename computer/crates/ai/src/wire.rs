@@ -3,7 +3,6 @@ use std::{sync::Arc, time::Duration};
 
 use base64::{Engine, prelude::BASE64_STANDARD};
 use fud_types::Photo;
-use reqwest::{Client, RequestBuilder};
 use serde_json::{Map, Value, json};
 use tokio::sync::mpsc;
 
@@ -11,6 +10,7 @@ use crate::{
     catalog::{ANSWER_TOKENS, Format, Kind as Sort, Provider, THINKING_TOKENS, gemini_thinking},
     error::{AiError, Kind, Result, classify},
     http::{self, GEMINI_WAITS, Sse, WAITS},
+    net::{Client, RequestBuilder, Url, header::HeaderValue},
 };
 
 /// Which model answers, and how to reach it.
@@ -144,7 +144,7 @@ async fn turn(
         ),
         Format::Speech => return Err(Kind::Generic.into()),
     };
-    let url = reqwest::Url::parse(&url).map_err(|_| Kind::Address)?;
+    let url = Url::parse(&url).map_err(|_| Kind::Address)?;
     let body = serde_json::to_vec(&body).map_err(|_| Kind::Generic)?;
     if target
         .provider
@@ -218,11 +218,17 @@ pub fn signed(request: RequestBuilder, target: &Target) -> RequestBuilder {
         _ => ("authorization", format!("Bearer {key}")),
     };
     let request = if target.provider.format == Format::Anthropic {
-        request.header("anthropic-version", "2023-06-01")
+        let request = request.header("anthropic-version", "2023-06-01");
+        // Claude refuses browsers without it. The key is the person's own and stays with them.
+        if cfg!(target_family = "wasm") {
+            request.header("anthropic-dangerous-direct-browser-access", "true")
+        } else {
+            request
+        }
     } else {
         request
     };
-    match reqwest::header::HeaderValue::from_str(&value) {
+    match HeaderValue::from_str(&value) {
         Ok(mut value) => {
             value.set_sensitive(true);
             request.header(name, value)

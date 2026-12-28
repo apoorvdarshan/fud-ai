@@ -34,18 +34,26 @@ export function useUpdate() {
   return update;
 }
 
+// MARK: The browser extension
+
+/** Set by `computer/extension/page/api.js`, null everywhere else. It answers instead of the server, and can't reach the phone or programs on this computer. */
+export const extension = window.fudExtension || null;
+
 // MARK: Server
 
 export class ApiError extends Error {
   constructor(code, message, answer) { super(message); this.code = code; this.answer = answer; }
 }
 
-const offline = () => new ApiError("offline", desktop ? t("Fud AI stopped working. Close it and open it again.") : t("Fud AI on this computer isn't running. Start it with “fud-ai web” in a terminal."));
+const offline = () => new ApiError("offline", extension ? t("Fud AI stopped working. Reload this page.") : desktop ? t("Fud AI stopped working. Close it and open it again.") : t("Fud AI on this computer isn't running. Start it with “fud-ai web” in a terminal."));
+
+/** `fetch` for everything under /api. */
+export const ask = (path, options) => (extension || window).fetch(path, options);
 
 async function post(path, body, options = {}) {
   let response;
   try {
-    response = await fetch(path, {
+    response = await ask(path, {
       method: "POST",
       headers: options.raw ? { "Content-Type": options.type || "application/octet-stream" } : { "Content-Type": "application/json" },
       body: options.raw ? body : JSON.stringify(body),
@@ -201,7 +209,7 @@ const changed = answer => { refresh(); return answer; };
 export function listen() {
   let source, before = false;
   const open = () => {
-    source = new EventSource("/api/events");
+    source = new (extension || window).EventSource("/api/events");
     source.addEventListener("change", refresh);
     source.onopen = () => { emit("connection", true); if (before) refresh(); before = true; };
     source.onerror = () => { emit("connection", false); if (source.readyState === EventSource.CLOSED) setTimeout(open, 4000); };

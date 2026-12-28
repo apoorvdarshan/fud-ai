@@ -38,6 +38,10 @@ The app is `crates/desktop`. It has no switch of its own: it is part of the main
 - The job `desktop-check` installs, opens, updates and uninstalls the finished files on two Macs and two Windows computers. Nothing is published before it passes.
 - `Fud-AI.dmg` can also be signed on a Mac that has the certificate in its keychain: run `sign-macos.sh` without `CERTIFICATE_P12`.
 
+## The browser extension
+
+It isn't part of the workflow. `extension/build.py` makes its zip with the same version, and `extension/STORE.md` has the draft for the Chrome Web Store.
+
 ## Checking the files here
 
 ```sh

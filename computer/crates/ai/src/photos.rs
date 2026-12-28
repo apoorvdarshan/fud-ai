@@ -1,7 +1,7 @@
 //! Photos as the AI services want them: upright JPEGs of a sensible size.
 use std::{io::Cursor, sync::Arc};
 
-use fud_types::Photo;
+use fud_types::{Photo, platform};
 use image::{DynamicImage, ImageDecoder, ImageReader, codecs::jpeg::JpegEncoder};
 
 use crate::error::{Kind, Result};
@@ -14,7 +14,7 @@ pub async fn prepare(photos: Vec<Photo>) -> Result<Arc<[Photo]>> {
         return Ok(Arc::default());
     }
     let work =
-        tokio::task::spawn_blocking(move || photos.iter().map(one).collect::<Result<Vec<Photo>>>());
+        platform::spawn_blocking(move || photos.iter().map(one).collect::<Result<Vec<Photo>>>());
     Ok(work.await.map_err(|_| Kind::Photo)??.into())
 }
 

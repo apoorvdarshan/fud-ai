@@ -3,8 +3,10 @@ use std::{
     cmp::Reverse,
     io::Read,
     sync::{Mutex, PoisonError},
-    time::{Duration, Instant},
+    time::Duration,
 };
+
+use fud_types::platform::Instant;
 
 use crate::{
     model::{Food, ServingUnit},

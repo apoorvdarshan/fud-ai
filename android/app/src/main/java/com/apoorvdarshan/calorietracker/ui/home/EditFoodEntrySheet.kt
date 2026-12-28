@@ -183,6 +183,7 @@ fun EditFoodEntrySheet(
     var mealType by remember(entry) { mutableStateOf(currentBaseEntry.mealType) }
     var moreNutritionExpanded by remember { mutableStateOf(false) }
     var nutritionUnlocked by remember { mutableStateOf(false) }
+    val calculator = remember { CalculatorState() }
     var servingMenuExpanded by remember { mutableStateOf(false) }
     val zone = remember { ZoneId.systemDefault() }
     val initialLoggedAt = remember(entry.id, entry.timestamp) { entry.timestamp.atZone(zone) }
@@ -320,7 +321,7 @@ fun EditFoodEntrySheet(
                 noteChanged -> stringResource(R.string.edit_reprocess)
                 else -> stringResource(R.string.action_save)
             },
-            primaryEnabled = !dictation.busy,
+            primaryEnabled = !dictation.busy && !calculator.hasUnfinishedSum,
             onCancel = onDismiss,
             onPrimary = {
                 if (!isReprocessing) {
@@ -529,6 +530,7 @@ fun EditFoodEntrySheet(
                     onToggleSupplements = { supplementsExpanded = !supplementsExpanded },
                     aminoAcids = if (aminoAcidsEnabled) AminoAcid.entries else emptyList(),
                     unlocked = nutritionUnlocked,
+                    calculator = calculator,
                     onToggleLock = {
                         nutritionUnlocked = !nutritionUnlocked
                         if (!nutritionUnlocked) dismissKeyboard()

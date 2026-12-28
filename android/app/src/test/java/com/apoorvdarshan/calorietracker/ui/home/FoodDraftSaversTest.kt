@@ -55,8 +55,9 @@ class FoodDraftSaversTest {
     fun ingredientKeepsEditedNutritionBaselineForWeightChangesAfterRestore() {
         // This baseline has already been rebased by a manual calorie/macro edit.
         val baseline = IngredientPortion(75.0, 123.0, 4.5, 11.2, 6.3)
-        val restored = restore(IngredientPortionSaver, baseline)!!
-        assertEquals(baseline.resized(200.0), restored.resized(200.0))
-        assertEquals(328.0, restored.resized(200.0)!!.calories, 0.00001)
+        val numbers = IngredientNumbers("150", "246", "9", "22.4", "12.6", baseline)
+        val restored = restore(IngredientNumbersSaver, numbers)!!
+        assertEquals(numbers, restored)
+        assertEquals("328", restored.withWeight("200").calories)
     }
 }

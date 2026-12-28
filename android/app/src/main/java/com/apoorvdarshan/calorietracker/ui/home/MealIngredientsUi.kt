@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -59,10 +60,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.apoorvdarshan.calorietracker.FudAIApp
 import com.apoorvdarshan.calorietracker.R
+import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.IngredientPortion
 import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.MealIngredient
 import com.apoorvdarshan.calorietracker.models.RecipeServings
+import com.apoorvdarshan.calorietracker.models.SumRule
 import com.apoorvdarshan.calorietracker.models.referenceFoodKeptFrom
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
@@ -303,9 +306,77 @@ internal fun MealIngredientsAddRow(onClick: () -> Unit) {
     }
 }
 
-internal val IngredientPortionSaver = listSaver<IngredientPortion, Double>(
-    save = { listOf(it.grams, it.calories, it.protein, it.carbs, it.fat) },
-    restore = { IngredientPortion(it[0], it[1], it[2], it[3], it[4]) }
+/** The numbers in the ingredient editor. Calories are in the energy unit in use. */
+internal data class IngredientNumbers(
+    val grams: String,
+    val calories: String,
+    val protein: String,
+    val carbs: String,
+    val fat: String,
+    /** What another weight is worked out from, so typing one digit by digit doesn't add up errors. */
+    val base: IngredientPortion
+) {
+    /** Another weight changes the other numbers with it, unless it isn't a weight yet. */
+    fun withWeight(text: String): IngredientNumbers {
+        val scaled = number(text)?.let(base::resized) ?: return copy(grams = text)
+        return copy(
+            grams = text,
+            calories = scaled.calories.roundToInt().toString(),
+            protein = MacroValueFormatter.string(scaled.protein),
+            carbs = MacroValueFormatter.string(scaled.carbs),
+            fat = MacroValueFormatter.string(scaled.fat)
+        )
+    }
+
+    /** After typing calories or a macro: what is on screen now belongs to the weight on screen. */
+    fun rebased(): IngredientNumbers = typed()?.let { copy(base = it) } ?: this
+
+    /** Null while one of the numbers can't be saved. */
+    fun portion(): IngredientPortion? = typed()?.takeIf {
+        it.calories < Int.MAX_VALUE.toDouble() && base.resized(it.grams) != null
+    }
+
+    private fun typed(): IngredientPortion? = IngredientPortion(
+        number(grams)?.takeIf { it > 0 } ?: return null,
+        number(calories) ?: return null,
+        number(protein) ?: return null,
+        number(carbs) ?: return null,
+        number(fat) ?: return null
+    )
+
+    private fun number(text: String) =
+        text.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0 }
+
+    companion object {
+        fun of(ingredient: MealIngredient, energyUnit: EnergyUnit) = IngredientNumbers(
+            grams = MacroValueFormatter.string(ingredient.grams),
+            calories = energyUnit.displayValue(ingredient.calories).toString(),
+            protein = MacroValueFormatter.string(ingredient.protein),
+            carbs = MacroValueFormatter.string(ingredient.carbs),
+            fat = MacroValueFormatter.string(ingredient.fat),
+            base = IngredientPortion(
+                ingredient.grams, energyUnit.displayAmount(ingredient.calories.toDouble()),
+                ingredient.protein, ingredient.carbs, ingredient.fat
+            )
+        )
+    }
+}
+
+internal val IngredientNumbersSaver = listSaver<IngredientNumbers, Any>(
+    save = {
+        listOf(
+            it.grams, it.calories, it.protein, it.carbs, it.fat,
+            it.base.grams, it.base.calories, it.base.protein, it.base.carbs, it.base.fat
+        )
+    },
+    restore = {
+        fun text(index: Int) = it[index] as String
+        fun amount(index: Int) = it[index] as Double
+        IngredientNumbers(
+            text(0), text(1), text(2), text(3), text(4),
+            IngredientPortion(amount(5), amount(6), amount(7), amount(8), amount(9))
+        )
+    }
 )
 
 @Composable
@@ -317,44 +388,20 @@ internal fun MealIngredientEditorDialog(
 ) {
     // Calories here (text and base) are in the energy unit in use; save converts to kcal.
     val energyUnit = LocalEnergyUnit.current
+    val calculator = remember(target) { CalculatorState() }
     var name by rememberSaveable(target) { mutableStateOf(target.ingredient.name) }
-    var grams by rememberSaveable(target) { mutableStateOf(MacroValueFormatter.string(target.ingredient.grams)) }
-    var calories by rememberSaveable(target) { mutableStateOf(energyUnit.displayValue(target.ingredient.calories).toString()) }
-    var protein by rememberSaveable(target) { mutableStateOf(MacroValueFormatter.string(target.ingredient.protein)) }
-    var carbs by rememberSaveable(target) { mutableStateOf(MacroValueFormatter.string(target.ingredient.carbs)) }
-    var fat by rememberSaveable(target) { mutableStateOf(MacroValueFormatter.string(target.ingredient.fat)) }
-    var nutritionBase by rememberSaveable(target, stateSaver = IngredientPortionSaver) { mutableStateOf(IngredientPortion(
-        target.ingredient.grams, energyUnit.displayAmount(target.ingredient.calories.toDouble()),
-        target.ingredient.protein, target.ingredient.carbs, target.ingredient.fat
-    )) }
-    fun number(text: String) = text.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0 }
-    fun rebaseNutrition() {
-        val weight = number(grams)?.takeIf { it > 0 } ?: return
-        nutritionBase = IngredientPortion(weight, number(calories) ?: return,
-            number(protein) ?: return, number(carbs) ?: return, number(fat) ?: return)
+    var numbers by rememberSaveable(target, stateSaver = IngredientNumbersSaver) {
+        mutableStateOf(IngredientNumbers.of(target.ingredient, energyUnit))
     }
-    fun changeWeight(text: String) {
-        grams = text
-        val weight = number(text) ?: return
-        val scaled = nutritionBase.resized(weight) ?: return
-        calories = scaled.calories.roundToInt().toString()
-        protein = MacroValueFormatter.string(scaled.protein)
-        carbs = MacroValueFormatter.string(scaled.carbs)
-        fat = MacroValueFormatter.string(scaled.fat)
-    }
-    val parsed = name.trim().takeIf { it.isNotEmpty() }?.let { validName ->
-        val parsedGrams = number(grams)?.takeIf { it > 0 && nutritionBase.resized(it) != null } ?: return@let null
-        val parsedCalories = number(calories)?.takeIf { it < Int.MAX_VALUE.toDouble() } ?: return@let null
-        val parsedProtein = number(protein) ?: return@let null
-        val parsedCarbs = number(carbs) ?: return@let null
-        val parsedFat = number(fat) ?: return@let null
+    val parsed = name.trim().takeIf { it.isNotEmpty() && !calculator.hasUnfinishedSum }?.let { validName ->
+        val portion = numbers.portion() ?: return@let null
         target.ingredient.copy(
             name = validName,
-            grams = parsedGrams,
-            calories = energyUnit.toKcal(parsedCalories),
-            protein = parsedProtein,
-            carbs = parsedCarbs,
-            fat = parsedFat
+            grams = portion.grams,
+            calories = energyUnit.toKcal(portion.calories),
+            protein = portion.protein,
+            carbs = portion.carbs,
+            fat = portion.fat
         ).let { edited ->
             // Only a weight change keeps the USDA mark; a new name or hand-typed values drop it.
             edited.copy(referenceFood = edited.referenceFoodKeptFrom(target.ingredient))
@@ -363,18 +410,22 @@ internal fun MealIngredientEditorDialog(
 
     GlassAlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.safeDrawingPadding().padding(horizontal = 24.dp),
+        properties = AboveKeyboardDialog,
         title = { Text(stringResource(if (target.index == null) R.string.ingredients_add else R.string.ingredients_edit)) },
         text = {
+            ListenForKeyboard()
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 IngredientField(stringResource(R.string.sheet_name), name, { name = it })
-                IngredientField(stringResource(R.string.ingredients_weight), grams, ::changeWeight, stringResource(R.string.unit_g))
-                IngredientField(stringResource(R.string.nutrition_label_calories), calories, { calories = it; rebaseNutrition() }, energyUnitLabel())
-                IngredientField(stringResource(R.string.nutrition_label_protein), protein, { protein = it; rebaseNutrition() }, stringResource(R.string.unit_g))
-                IngredientField(stringResource(R.string.nutrition_label_carbs), carbs, { carbs = it; rebaseNutrition() }, stringResource(R.string.unit_g))
-                IngredientField(stringResource(R.string.nutrition_label_fat), fat, { fat = it; rebaseNutrition() }, stringResource(R.string.unit_g))
+                val gramUnit = stringResource(R.string.unit_g)
+                IngredientNumberField(stringResource(R.string.ingredients_weight), numbers.grams, { numbers = numbers.withWeight(it) }, gramUnit, SumRule.ingredientWeight, calculator)
+                IngredientNumberField(stringResource(R.string.nutrition_label_calories), numbers.calories, { numbers = numbers.copy(calories = it).rebased() }, energyUnitLabel(), SumRule.energy, calculator)
+                IngredientNumberField(stringResource(R.string.nutrition_label_protein), numbers.protein, { numbers = numbers.copy(protein = it).rebased() }, gramUnit, SumRule.macro, calculator)
+                IngredientNumberField(stringResource(R.string.nutrition_label_carbs), numbers.carbs, { numbers = numbers.copy(carbs = it).rebased() }, gramUnit, SumRule.macro, calculator)
+                IngredientNumberField(stringResource(R.string.nutrition_label_fat), numbers.fat, { numbers = numbers.copy(fat = it).rebased() }, gramUnit, SumRule.macro, calculator)
                 if (onDelete != null) {
                     TextButton(onClick = { onDelete(); onDismiss() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(R.string.ingredients_remove), fontSize = 16.sp, color = MaterialTheme.colorScheme.error)
@@ -396,35 +447,57 @@ internal fun MealIngredientEditorDialog(
 
 /** One line of the editor. The label is part of the field, so a tap anywhere on it starts typing. */
 @Composable
-internal fun IngredientField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit,
-    /** The unit of a number; the name has none. */
-    unit: String? = null
-) = BasicTextField(
+internal fun IngredientField(label: String, value: String, onValueChange: (String) -> Unit) = BasicTextField(
     value = value,
     onValueChange = onValueChange,
     singleLine = true,
-    textStyle = TextStyle(
+    textStyle = ingredientFieldStyle,
+    cursorBrush = SolidColor(AppColors.Calorie),
+    modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
+    decorationBox = { field -> IngredientFieldBox(label, unit = null, field) }
+)
+
+/** A line for a number, with the keys for a sum below it while it is typed in. */
+@Composable
+internal fun IngredientNumberField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    unit: String,
+    rule: SumRule,
+    calculator: CalculatorState
+) {
+    val box = rememberSumBox(label, value, rule, calculator, onEdit = onValueChange)
+    BasicTextField(
+        value = box.draft,
+        onValueChange = box::type,
+        singleLine = true,
+        textStyle = ingredientFieldStyle.forSums(),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        keyboardActions = box.keyboardActions,
+        cursorBrush = SolidColor(AppColors.Calorie),
+        modifier = Modifier.fillMaxWidth().sumBox(box, calculator).semantics { contentDescription = label },
+        decorationBox = { field -> IngredientFieldBox(label, unit, field) }
+    )
+    if (calculator.box === box) SheetCalculatorRow(calculator)
+}
+
+private val ingredientFieldStyle: TextStyle
+    @Composable get() = TextStyle(
         color = MaterialTheme.colorScheme.onSurface,
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
         textAlign = TextAlign.End
-    ),
-    keyboardOptions = if (unit == null) KeyboardOptions.Default else KeyboardOptions(keyboardType = KeyboardType.Decimal),
-    cursorBrush = SolidColor(AppColors.Calorie),
-    modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
-    decorationBox = { field ->
-        Row(
-            Modifier.clip(SheetFieldShape).background(sheetFill).heightIn(min = 50.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(label, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(end = 12.dp))
-            Box(Modifier.weight(1f), propagateMinConstraints = true) { field() }
-            if (unit != null) {
-                Text(unit, fontSize = 14.sp, color = sheetGrey, modifier = Modifier.padding(start = 6.dp).widthIn(min = 30.dp))
-            }
-        }
+    )
+
+@Composable
+private fun IngredientFieldBox(label: String, unit: String?, field: @Composable () -> Unit) = Row(
+    Modifier.clip(SheetFieldShape).background(sheetFill).heightIn(min = 50.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+    verticalAlignment = Alignment.CenterVertically
+) {
+    Text(label, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(end = 12.dp))
+    Box(Modifier.weight(1f), propagateMinConstraints = true) { field() }
+    if (unit != null) {
+        Text(unit, fontSize = 14.sp, color = sheetGrey, modifier = Modifier.padding(start = 6.dp).widthIn(min = 30.dp))
     }
-)
+}

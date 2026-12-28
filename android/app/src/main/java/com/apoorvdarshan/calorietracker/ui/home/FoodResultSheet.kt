@@ -206,6 +206,7 @@ fun FoodResultSheet(
     var showTimePicker by remember { mutableStateOf(false) }
     var moreNutritionExpanded by rememberSaveable { mutableStateOf(false) }
     var nutritionUnlocked by rememberSaveable { mutableStateOf(false) }
+    val calculator = remember { CalculatorState() }
     val productInfoShown by container.prefs.productInfoShown.collectAsState(initial = false)
     val productInfoHiddenFields by container.prefs.productInfoHiddenFields.collectAsState(initial = emptySet())
     val reviewMacros = remember(analysis) { analysis.withIngredientMacroTotals() }
@@ -361,7 +362,7 @@ fun FoodResultSheet(
             title = stringResource(R.string.sheet_review_food),
             primaryLabel = stringResource(R.string.action_log),
             secondaryLabel = stringResource(R.string.action_what_if),
-            primaryEnabled = !isSubmitting,
+            primaryEnabled = !isSubmitting && !calculator.hasUnfinishedSum,
             onCancel = { if (!isSubmitting) onDismiss() },
             onPrimary = {
                 onSave(
@@ -412,6 +413,7 @@ fun FoodResultSheet(
                     fat = scaledMacro(editableFat),
                     editing = FoodSummaryEditing(
                         unlocked = nutritionUnlocked,
+                        calculator = calculator,
                         onToggleLock = {
                             nutritionUnlocked = !nutritionUnlocked
                             if (!nutritionUnlocked) dismissKeyboard()
@@ -547,6 +549,7 @@ fun FoodResultSheet(
                     onToggleSupplements = { supplementsExpanded = !supplementsExpanded },
                     aminoAcids = if (aminoAcidsEnabled) AminoAcid.entries else emptyList(),
                     unlocked = nutritionUnlocked,
+                    calculator = calculator,
                     onEdit = { change -> editableNutrients = editableNutrients.change() }
                 )
             }

@@ -28,16 +28,20 @@ if [[ -z "${CHECK_HAS_BUS:-}" ]]; then
   else
     install xorg-x11-server-Xvfb openbox wmctrl ImageMagick dbus-daemon dbus-tools desktop-file-utils procps-ng python3
   fi
-  exec env CHECK_HAS_BUS=1 dbus-run-session -- bash "$0" "$package" "$version" "$pictures"
+  # The screen comes first, because the desktop's own services are started by the bus and need it.
+  export DISPLAY=:97 CHECK_HAS_BUS=1
+  Xvfb $DISPLAY -screen 0 1440x900x24 -nolisten tcp 2> /dev/null &
+  trap 'kill $! 2> /dev/null || true' EXIT
+  until [[ -e /tmp/.X11-unix/X97 ]]; do sleep 0.2; done
+  dbus-run-session -- bash "$0" "$package" "$version" "$pictures"
+  exit
 fi
 
 mkdir -p "$pictures"
 work=$(mktemp -d)
 trap 'kill $(jobs -p) 2>/dev/null || true; rm -rf "$work"' EXIT
-export DISPLAY=:97 XDG_CONFIG_HOME="$work/config" XDG_DATA_HOME="$work/data" XDG_CACHE_HOME="$work/cache"
+export XDG_CONFIG_HOME="$work/config" XDG_DATA_HOME="$work/data" XDG_CACHE_HOME="$work/cache"
 export FUD_AI_NO_UPDATE_CHECK=1 FUD_AI_NO_DISCOVERY=1
-Xvfb $DISPLAY -screen 0 1440x900x24 -nolisten tcp 2> /dev/null &
-until xdpyinfo > /dev/null 2>&1 || [[ -e /tmp/.X11-unix/X97 ]]; do sleep 0.2; done
 openbox 2> /dev/null &
 sleep 1
 
@@ -64,7 +68,9 @@ case $kind in
 esac
 
 say "Version and MCP server"
-bash "$here/../smoke.sh" "$program" "$version" || fail "It doesn't start"
+# By this name it is known as the app and not as the program for the terminal.
+ln -s "$program" "$work/fud-ai-desktop"
+bash "$here/../smoke.sh" "$work/fud-ai-desktop" "$version" || fail "It doesn't start"
 
 say "The page draws"
 FUD_AI_HOME="$work/fresh" "$program" --check "$work/check.txt" || fail "--check failed"

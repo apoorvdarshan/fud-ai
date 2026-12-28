@@ -24,9 +24,9 @@ uninstall() {
 if [[ -z "${CHECK_HAS_BUS:-}" ]]; then
   if command -v apt-get > /dev/null; then
     root apt-get update --quiet > /dev/null
-    install xvfb openbox wmctrl imagemagick dbus dbus-x11 desktop-file-utils procps python3
+    install ca-certificates xvfb openbox wmctrl imagemagick dbus dbus-x11 desktop-file-utils procps python3
   else
-    install xorg-x11-server-Xvfb openbox wmctrl ImageMagick dbus-daemon dbus-tools desktop-file-utils procps-ng python3
+    install ca-certificates xorg-x11-server-Xvfb openbox wmctrl ImageMagick dbus-daemon dbus-tools desktop-file-utils procps-ng python3
   fi
   # The screen comes first, because the desktop's own services are started by the bus and need it.
   export DISPLAY=:97 CHECK_HAS_BUS=1

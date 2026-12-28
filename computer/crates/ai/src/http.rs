@@ -1,15 +1,25 @@
 //! Requests to the AI services. Keys only travel in headers.
 use std::time::Duration;
 
-use reqwest::{Client, RequestBuilder, Response};
+use fud_types::platform::sleep;
 use serde_json::Value;
 
-use crate::error::{AiError, Kind, Result, classify};
+use crate::{
+    error::{AiError, Kind, Result, classify},
+    net::{self, Client, RequestBuilder, Response},
+};
 
 pub const WAITS: [u64; 3] = [1000, 2000, 4000];
 /// Gemini tries once more, so an overloaded model shows its error quickly.
 pub const GEMINI_WAITS: [u64; 1] = [1500];
 
+/// The browser has its own limits, and `browser/net.rs` refuses redirects.
+#[cfg(target_family = "wasm")]
+pub fn client() -> Client {
+    Client
+}
+
+#[cfg(not(target_family = "wasm"))]
 pub fn client() -> Client {
     // Another part of the program may have chosen one already.
     #[allow(deprecated)] // the other one needs CMake to build
@@ -22,7 +32,7 @@ pub fn client() -> Client {
         ))
         .connect_timeout(Duration::from_secs(15))
         // A redirect could carry the key to another server.
-        .redirect(reqwest::redirect::Policy::none())
+        .redirect(net::redirect::Policy::none())
         .build()
         .expect("the HTTP client starts")
 }
@@ -36,7 +46,7 @@ pub fn retry_wait(status: u16, attempt: usize, more_left: bool, waits: &[u64]) -
     }
 }
 
-pub fn network(error: &reqwest::Error) -> AiError {
+pub fn network(error: &net::Error) -> AiError {
     if error.is_timeout() {
         return Kind::Timeout.into();
     }
@@ -76,7 +86,7 @@ pub async fn send(request: RequestBuilder, more_left: bool, waits: &[u64]) -> Re
         // Waiting doesn't bring back a used-up day.
         let hopeless = matches!(error.kind, Kind::DailyQuota | Kind::Quota | Kind::NoCredit);
         match retry_wait(status, attempt, more_left, waits).filter(|_| !hopeless) {
-            Some(wait) => tokio::time::sleep(Duration::from_millis(wait)).await,
+            Some(wait) => sleep(Duration::from_millis(wait)).await,
             None => return Err(error),
         }
     }

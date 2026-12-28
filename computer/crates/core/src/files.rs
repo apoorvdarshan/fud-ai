@@ -953,7 +953,7 @@ pub fn backup(store: &Store, photos: &HashSet<String>, now: &Now) -> Answer {
     for id in ids {
         if let Some(bytes) = store
             .photo_path(id)
-            .and_then(|path| std::fs::read(path).ok())
+            .and_then(|path| crate::store::read_file(path).ok())
         {
             pictures.insert(id.clone(), BASE64.encode(bytes).into());
         }

@@ -1,4 +1,6 @@
 //! What the parts of Fud AI on the computer agree on. See CONTRACT.md for the JSON inside `Value`.
+pub mod platform;
+
 use std::{path::PathBuf, sync::Arc};
 
 use async_trait::async_trait;

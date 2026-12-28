@@ -1,16 +1,15 @@
 //! One AI that can be asked something, whatever it is.
 use std::sync::Arc;
 
-use async_trait::async_trait;
-use fud_types::Photo;
-use reqwest::Client;
-
 use crate::{
     coach::Model,
     error::{Kind, Result},
+    net::Client,
     programs::{self, Places, Program, Question},
     wire::{self, Deltas, Message, Reply, Request, Target, without_thoughts},
 };
+use async_trait::async_trait;
+use fud_types::Photo;
 
 #[derive(Clone)]
 pub enum Way {

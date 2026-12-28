@@ -1,6 +1,5 @@
 //! Small copies of photos for lists, kept in `thumbnails` beside `photos`.
 use std::{
-    fs,
     io::Cursor,
     path::Path,
     sync::{Mutex, PoisonError},
@@ -22,14 +21,14 @@ static TURN: Mutex<()> = Mutex::new(());
 pub fn read(photo: &Path) -> Option<Vec<u8>> {
     let folder = photo.parent()?.parent()?.join("thumbnails");
     let path = folder.join(photo.file_name()?);
-    if let Ok(data) = fs::read(&path) {
+    if let Ok(data) = store::read_file(&path) {
         return Some(data);
     }
     let _turn = TURN.lock().unwrap_or_else(PoisonError::into_inner);
-    if let Ok(data) = fs::read(&path) {
+    if let Ok(data) = store::read_file(&path) {
         return Some(data);
     }
-    let data = make(&fs::read(photo).ok()?)?;
+    let data = make(&store::read_file(photo).ok()?)?;
     if store::make_private_folder(&folder).is_ok() {
         let _ = store::write_private(&path, &data);
     }

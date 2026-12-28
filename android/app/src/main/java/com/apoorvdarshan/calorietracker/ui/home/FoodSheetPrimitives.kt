@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -34,6 +35,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
@@ -107,6 +109,7 @@ import com.apoorvdarshan.calorietracker.models.MacroValueFormatter
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.ServingAmountExpression
 import com.apoorvdarshan.calorietracker.models.ServingUnitOption
+import com.apoorvdarshan.calorietracker.models.SumRule
 import com.apoorvdarshan.calorietracker.ui.components.AppCard
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.AppSectionTitle
@@ -451,6 +454,7 @@ internal fun SheetPhotoTag(text: String, modifier: Modifier = Modifier) = Text(
 /** The review page's lock, and what typing into the open numbers does. */
 internal class FoodSummaryEditing(
     val unlocked: Boolean,
+    val calculator: CalculatorState,
     val onToggleLock: () -> Unit,
     val onCalories: (String) -> Unit,
     val onProtein: (String) -> Unit,
@@ -476,6 +480,8 @@ internal fun FoodSummaryCard(
 ) = AppCard(verticalArrangement = Arrangement.spacedBy(14.dp)) {
     val energyUnit = LocalEnergyUnit.current
     val unlocked = editing?.unlocked == true
+    val calculator = editing?.calculator ?: remember { CalculatorState() }
+    val caloriesLabel = stringResource(R.string.nutrition_label_calories)
     val caloriesFocus = remember { FocusRequester() }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         if (emoji != null) {
@@ -523,7 +529,7 @@ internal fun FoodSummaryCard(
                     .padding(horizontal = if (unlocked) 12.dp else 0.dp)
             ) {
                 SheetNumber(
-                    label = stringResource(R.string.nutrition_label_calories),
+                    label = caloriesLabel,
                     value = if (unlocked) "${energyUnit.displayValue(calories)}" else energyUnit.number(calories),
                     unlocked = unlocked,
                     style = TextStyle(
@@ -533,8 +539,11 @@ internal fun FoodSummaryCard(
                         fontWeight = FontWeight.Bold,
                         fontFeatureSettings = "tnum"
                     ),
+                    rule = SumRule.energy,
+                    calculator = calculator,
                     onEdit = { editing?.onCalories?.invoke(it) },
-                    modifier = Modifier.alignByBaseline(),
+                    // A long sum leaves room for the unit.
+                    modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
                     focus = caloriesFocus
                 )
                 Spacer(Modifier.width(5.dp))
@@ -563,18 +572,24 @@ internal fun FoodSummaryCard(
             }
         }
     }
+    if (calculator.box?.label == caloriesLabel) SheetCalculatorRow(calculator)
+    val macroLabels = listOf(R.string.nutrition_label_protein, R.string.nutrition_label_carbs, R.string.nutrition_label_fat)
+        .map { stringResource(it) }
+    val stacked = stacksForLargeText
     val macro = @Composable { label: String, grams: Double, onEdit: ((String) -> Unit)?, modifier: Modifier ->
-        FoodMacroBlock(label, grams, unlocked, { onEdit?.invoke(it) }, modifier)
+        FoodMacroBlock(label, grams, unlocked, calculator, { onEdit?.invoke(it) }, modifier)
+        if (stacked && calculator.box?.label == label) SheetCalculatorRow(calculator)
     }
     val macros = @Composable { modifier: Modifier ->
-        macro(stringResource(R.string.nutrition_label_protein), protein, editing?.onProtein, modifier)
-        macro(stringResource(R.string.nutrition_label_carbs), carbs, editing?.onCarbs, modifier)
-        macro(stringResource(R.string.nutrition_label_fat), fat, editing?.onFat, modifier)
+        macro(macroLabels[0], protein, editing?.onProtein, modifier)
+        macro(macroLabels[1], carbs, editing?.onCarbs, modifier)
+        macro(macroLabels[2], fat, editing?.onFat, modifier)
     }
-    if (stacksForLargeText) {
+    if (stacked) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { macros(Modifier.fillMaxWidth()) }
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { macros(Modifier.weight(1f)) }
+        if (calculator.box?.label in macroLabels) SheetCalculatorRow(calculator)
     }
     footer?.invoke()
 }
@@ -627,6 +642,7 @@ private fun FoodMacroBlock(
     label: String,
     grams: Double,
     unlocked: Boolean,
+    calculator: CalculatorState,
     onEdit: (String) -> Unit,
     modifier: Modifier
 ) {
@@ -650,6 +666,8 @@ private fun FoodMacroBlock(
                     fontWeight = FontWeight.Bold,
                     fontFeatureSettings = "tnum"
                 ),
+                rule = SumRule.macro,
+                calculator = calculator,
                 onEdit = onEdit,
                 modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
                 focus = focus
@@ -691,6 +709,8 @@ private fun SheetNumber(
     value: String,
     unlocked: Boolean,
     style: TextStyle,
+    rule: SumRule,
+    calculator: CalculatorState,
     onEdit: (String) -> Unit,
     modifier: Modifier = Modifier,
     /** Shown in grey while the field is empty. */
@@ -701,32 +721,23 @@ private fun SheetNumber(
         Text(value, style = style, maxLines = 1, modifier = modifier)
         return
     }
-    // The cursor waits behind the number.
-    fun draftOf(text: String) = TextFieldValue(text, TextRange(text.length))
-    var draft by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(draftOf(value)) }
-    var focused by remember { mutableStateOf(false) }
-    // A new serving changes the numbers that aren't being typed in.
-    LaunchedEffect(value, focused) { if (!focused) draft = draftOf(value) }
+    val box = rememberSumBox(label, value, rule, calculator, focus = focus, onEdit = onEdit)
     BasicTextField(
-        value = draft,
-        onValueChange = {
-            val typed = it.text != draft.text
-            draft = it
-            if (typed) onEdit(it.text)
-        },
+        value = box.draft,
+        onValueChange = box::type,
         singleLine = true,
-        textStyle = style,
+        textStyle = style.forSums(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        keyboardActions = box.keyboardActions,
         cursorBrush = SolidColor(AppColors.Calorie),
         modifier = modifier
             .width(IntrinsicSize.Min)
             .widthIn(min = if (style.textAlign == TextAlign.End) 92.dp else 40.dp)
-            .focusRequester(focus)
-            .onFocusChanged { focused = it.isFocused }
+            .sumBox(box, calculator)
             .semantics { contentDescription = label },
         decorationBox = { field ->
             Box(propagateMinConstraints = true) {
-                if (draft.text.isEmpty()) {
+                if (box.draft.text.isEmpty()) {
                     Text(placeholder, style = style.copy(color = sheetGrey), modifier = Modifier.clearAndSetSemantics {})
                 }
                 field()
@@ -735,7 +746,10 @@ private fun SheetNumber(
     )
 }
 
-/** One nutrient: its name, the number, and the unit in a column of its own so numbers line up. */
+/**
+ * One nutrient: its name, the number, and the unit in a column of its own so numbers line up. The
+ * keys for a sum come below it while it is typed in.
+ */
 @Composable
 internal fun SheetNutritionRow(
     label: String,
@@ -744,29 +758,38 @@ internal fun SheetNutritionRow(
     unlocked: Boolean = false,
     /** The AI filled it in later. */
     estimated: Boolean = false,
+    rule: SumRule = SumRule.macro,
+    calculator: CalculatorState = remember { CalculatorState() },
     onEdit: (String) -> Unit = {}
-) = SheetRow(if (unlocked) Modifier else Modifier.semantics(mergeDescendants = true) {}) {
-    Column(Modifier.weight(1f).padding(end = 12.dp)) {
-        Text(label, fontSize = 16.sp)
-        if (estimated) {
-            Text(stringResource(R.string.nutrition_estimated), fontSize = 12.sp, lineHeight = 16.sp, color = sheetGrey)
+) {
+    SheetRow(if (unlocked) Modifier else Modifier.semantics(mergeDescendants = true) {}) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(label, fontSize = 16.sp)
+            if (estimated) {
+                Text(stringResource(R.string.nutrition_estimated), fontSize = 12.sp, lineHeight = 16.sp, color = sheetGrey)
+            }
         }
+        SheetNumber(
+            label = label,
+            value = value,
+            unlocked = unlocked,
+            style = TextStyle(
+                color = MaterialTheme.colorScheme.onSurface,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.End,
+                fontFeatureSettings = "tnum"
+            ),
+            rule = rule,
+            calculator = calculator,
+            placeholder = UNKNOWN_AMOUNT,
+            onEdit = onEdit
+        )
+        Text(unit, fontSize = 14.sp, color = sheetGrey, modifier = Modifier.padding(start = 6.dp).widthIn(min = 32.dp))
     }
-    SheetNumber(
-        label = label,
-        value = value,
-        unlocked = unlocked,
-        style = TextStyle(
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.End,
-            fontFeatureSettings = "tnum"
-        ),
-        placeholder = UNKNOWN_AMOUNT,
-        onEdit = onEdit
-    )
-    Text(unit, fontSize = 14.sp, color = sheetGrey, modifier = Modifier.padding(start = 6.dp).widthIn(min = 32.dp))
+    if (calculator.box?.label == label) {
+        SheetCalculatorRow(calculator, PaddingValues(start = 16.dp, end = 16.dp, bottom = 10.dp))
+    }
 }
 
 /** Which meal, which day and what time. */
@@ -1055,32 +1078,21 @@ internal fun ServingQuantityCard(
             val liveResult = ServingAmountExpression.evaluate(quantityFieldValue.text)
                 ?.takeIf { it > 0 && ServingAmountExpression.containsOperation(quantityFieldValue.text) }
             SheetHairline()
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                SheetCalculatorKey("C") {
-                    updateQuantity("")
+            SheetCalculatorKeys(
+                text = quantityFieldValue.text,
+                result = liveResult?.let(ServingUnitOption::formatQuantity),
+                onText = {
+                    updateQuantity(it)
                     focusRequester.requestFocus()
-                }
-                for (operation in listOf('+', '−', '×', '÷')) {
-                    SheetCalculatorKey(operation.toString()) {
-                        updateQuantity(
-                            ServingAmountExpression.appendOperator(quantityFieldValue.text, operation)
-                        )
-                        focusRequester.requestFocus()
-                    }
-                }
-                val equalsLabel = liveResult
-                    ?.let { "= ${ServingUnitOption.formatQuantity(it)}" }
-                    ?: "="
-                SheetCalculatorKey(equalsLabel, emphasized = true) {
+                },
+                onEquals = {
                     ServingAmountExpression.evaluate(quantityFieldValue.text)
                         ?.takeIf { it > 0 }
                         ?.let { updateQuantity(ServingUnitOption.formatQuantity(it)) }
                     focusRequester.requestFocus()
-                }
-            }
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
         }
 
         if (showGramTotal && !selectedOption.isGramUnit) {
@@ -1117,14 +1129,19 @@ private fun AddServingUnitDialog(
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var weightText by rememberSaveable { mutableStateOf(ServingUnitOption.formatQuantity(weight)) }
+    val calculator = remember { CalculatorState() }
     val unit = ServingUnitOption.parseQuantity(weightText)?.let { ServingUnitOption.customUnit(name, it) }
+        ?.takeUnless { calculator.hasUnfinishedSum }
     GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.serving_unit_add)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 IngredientField(stringResource(R.string.sheet_name), name, { name = it })
-                IngredientField(stringResource(R.string.serving_unit_weight), weightText, { weightText = it }, gramUnit)
+                IngredientNumberField(
+                    stringResource(R.string.serving_unit_weight), weightText, { weightText = it }, gramUnit,
+                    SumRule.unitWeight, calculator
+                )
                 Text(
                     stringResource(R.string.serving_unit_help),
                     fontSize = 13.sp,
@@ -1144,36 +1161,6 @@ private fun AddServingUnitDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
-}
-
-@Composable
-private fun RowScope.SheetCalculatorKey(
-    label: String,
-    emphasized: Boolean = false,
-    onClick: () -> Unit
-) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .weight(1f)
-            .height(40.dp)
-            .clip(SheetFieldShape)
-            .background(if (emphasized) AppColors.Calorie else sheetFill)
-            .clickable(onClick = onClick)
-    ) {
-        Text(
-            label,
-            color = if (emphasized) AppColors.OnCalorie else MaterialTheme.colorScheme.onSurface,
-            fontSize = when {
-                label.length > 7 -> 12.sp
-                label.length > 4 -> 14.sp
-                else -> 17.sp
-            },
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            softWrap = false
-        )
-    }
 }
 
 /** Caption that introduces the opt-in amino acid estimates in a More Nutrition card (#491). */

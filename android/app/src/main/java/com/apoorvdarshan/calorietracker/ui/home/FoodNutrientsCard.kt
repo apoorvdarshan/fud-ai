@@ -44,6 +44,7 @@ import com.apoorvdarshan.calorietracker.models.LabelNutrient
 import com.apoorvdarshan.calorietracker.models.MealMicronutrientSnapshot
 import com.apoorvdarshan.calorietracker.models.NutrientAmount
 import com.apoorvdarshan.calorietracker.models.NutrientGroup
+import com.apoorvdarshan.calorietracker.models.SumRule
 import com.apoorvdarshan.calorietracker.models.SupplementalNutrients
 import com.apoorvdarshan.calorietracker.models.nutrientUnitRes
 import com.apoorvdarshan.calorietracker.services.ai.AiError
@@ -82,6 +83,7 @@ internal fun FoodNutrientsCard(
     onToggleSupplements: () -> Unit,
     aminoAcids: List<AminoAcid>,
     unlocked: Boolean,
+    calculator: CalculatorState,
     /** Set where the screen has no other lock for the numbers. */
     onToggleLock: (() -> Unit)? = null,
     onEdit: (MealMicronutrientSnapshot.() -> MealMicronutrientSnapshot) -> Unit
@@ -113,6 +115,8 @@ internal fun FoodNutrientsCard(
                     unit = stringResource(nutrient.unitRes),
                     unlocked = unlocked,
                     estimated = nutrients.isEstimated(nutrient),
+                    rule = SumRule.nutrient(nutrient::rounded),
+                    calculator = calculator,
                     onEdit = { text ->
                         val amount = NutrientAmount.parse(text)?.let { kept(nutrient.rounded(it)) }
                         onEdit { edited(nutrient, amount) }
@@ -142,6 +146,8 @@ internal fun FoodNutrientsCard(
                 value = rowText(nutrients.supplementalNutrients[aminoAcid.storageKey], unlocked),
                 unit = stringResource(R.string.unit_g),
                 unlocked = unlocked,
+                rule = SumRule.nutrient { SupplementalNutrients.rounded(aminoAcid.storageKey, it) },
+                calculator = calculator,
                 onEdit = { text ->
                     val grams = NutrientAmount.parse(text)
                         ?.let { kept(SupplementalNutrients.rounded(aminoAcid.storageKey, it)) }

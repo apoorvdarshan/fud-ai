@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -92,7 +93,6 @@ fun FudGlassTextField(
         fontWeight = FontWeight.Medium
     )
 ) {
-    val shape = RoundedCornerShape(AppLayout.FieldCorner)
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
@@ -104,29 +104,65 @@ fun FudGlassTextField(
         visualTransformation = visualTransformation,
         textStyle = textStyle,
         cursorBrush = SolidColor(AppColors.Calorie),
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = if (singleLine) 52.dp else 118.dp)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        decorationBox = { inner ->
-            Box(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart
-            ) {
-                if (value.isEmpty() && placeholder.isNotBlank()) {
-                    Text(
-                        placeholder,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        fontSize = textStyle.fontSize,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-                inner()
-            }
-        }
+        modifier = modifier.fudGlassField(singleLine),
+        decorationBox = { FudGlassFieldContent(value.isEmpty(), placeholder, singleLine, textStyle, it) }
     )
+}
+
+/** One line of text with its cursor, for a field whose text buttons change too. */
+@Composable
+fun FudGlassTextField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String = "",
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    textStyle: TextStyle = TextStyle(
+        color = MaterialTheme.colorScheme.onSurface,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Medium
+    )
+) = BasicTextField(
+    value = value,
+    onValueChange = onValueChange,
+    singleLine = true,
+    keyboardOptions = keyboardOptions,
+    keyboardActions = keyboardActions,
+    textStyle = textStyle,
+    cursorBrush = SolidColor(AppColors.Calorie),
+    modifier = modifier.fudGlassField(singleLine = true),
+    decorationBox = { FudGlassFieldContent(value.text.isEmpty(), placeholder, singleLine = true, textStyle, it) }
+)
+
+@Composable
+private fun Modifier.fudGlassField(singleLine: Boolean): Modifier = this
+    .fillMaxWidth()
+    .heightIn(min = if (singleLine) 52.dp else 118.dp)
+    .clip(RoundedCornerShape(AppLayout.FieldCorner))
+    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+    .padding(horizontal = 16.dp, vertical = 14.dp)
+
+@Composable
+private fun FudGlassFieldContent(
+    isEmpty: Boolean,
+    placeholder: String,
+    singleLine: Boolean,
+    textStyle: TextStyle,
+    field: @Composable () -> Unit
+) = Box(
+    modifier = Modifier.fillMaxWidth(),
+    contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart
+) {
+    if (isEmpty && placeholder.isNotBlank()) {
+        Text(
+            placeholder,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+            fontSize = textStyle.fontSize,
+            fontWeight = FontWeight.Medium
+        )
+    }
+    field()
 }
 
 @Composable

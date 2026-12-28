@@ -19,7 +19,7 @@ object ServingAmountExpression {
     fun containsOperation(expression: String): Boolean =
         expression.withIndex().any { (index, character) -> index > 0 && isOperator(character) }
 
-    private fun isOperator(character: Char): Boolean = character in "+-−*×/÷"
+    fun isOperator(character: Char): Boolean = character in "+-−*×/÷"
 
     private class Parser(expression: String, locale: Locale) {
         private val input = expression

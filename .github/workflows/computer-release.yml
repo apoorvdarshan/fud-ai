@@ -259,7 +259,8 @@ jobs:
   # own, so no code of others runs next to the certificate.
   mac:
     needs: [check, build]
-    runs-on: macos-latest
+    # GitHub often has no free Mac with an Apple chip. An Intel one makes and signs the same files.
+    runs-on: macos-15-intel
     # Apple is asked twice, and each answer may take a while.
     timeout-minutes: 100
     permissions:
@@ -294,14 +295,16 @@ jobs:
           NOTARY_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
           NOTARY_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: bash computer/release/sign-macos.sh archives "app/Fud AI.app" installer/Fud-AI.dmg
-      - name: Start the signed one
+      - name: Start the signed one for this kind of Mac
         if: vars.COMPUTER_SIGN_MACOS == 'true'
         env:
           VERSION: ${{ needs.check.outputs.version }}
         run: |
           mkdir signed
-          tar xzf archives/fud-ai-macos-arm64.tar.gz -C signed
-          codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.OU] = "23RV7FYH36"' signed/fud-ai
+          for cpu in arm64 x64; do
+            tar xzf "archives/fud-ai-macos-$cpu.tar.gz" -C signed
+            codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.OU] = "23RV7FYH36"' signed/fud-ai
+          done
           bash computer/release/smoke.sh signed/fud-ai "$VERSION"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: vars.COMPUTER_SIGN_MACOS == 'true'

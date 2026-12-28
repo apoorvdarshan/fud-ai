@@ -1,6 +1,6 @@
 # Chrome Web Store: draft
 
-The privacy policy on the website has the paragraph below since 28 December 2026. The file to upload is `computer/target/extension/fud-ai-extension-<version>.zip` from `build.py`.
+The item in the store is `apoohfnngiccnjocgejnadcfabfnakna`; category Well-being. The privacy policy on the website has the paragraph below since 28 December 2026. The file to upload is `computer/target/extension/fud-ai-extension-<version>.zip` from `build.py`.
 
 ## Listing
 

@@ -914,11 +914,14 @@ struct calorietrackerApp: App {
             waterHealthSync.diaryChanged(from: before, to: after)
             waterHealthImport.diaryChanged(from: before, to: after)
         }
-        fastingStore.onSessionsChanged = { [notificationManager, fastingStore] in
+        fastingStore.onSessionsChanged = { [notificationManager, fastingStore, foodStore] in
             let enabled = UserDefaults.standard.bool(forKey: "notificationsEnabled")
                 && UserDefaults.standard.bool(forKey: FastingSettings.enabledKey)
                 && UserDefaults.standard.bool(forKey: FastingSettings.notificationEnabledKey)
             notificationManager.scheduleFastingGoal(enabled: enabled, session: fastingStore.activeSession)
+            if let profile = UserProfile.load() {
+                WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+            }
         }
         WatchSnapshotSync.shared.configureWaterLogging { [waterStore] request in
             guard UserDefaults.standard.bool(forKey: WaterSettings.enabledKey) else {

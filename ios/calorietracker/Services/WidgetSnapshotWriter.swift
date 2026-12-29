@@ -69,7 +69,8 @@ enum WidgetSnapshotWriter {
             waterEntryIDs: todaysWater.map(\.id),
             dayStartMinutes: dayStartMinutes > 0 ? dayStartMinutes : nil,
             macroColorHexes: macroColorHexes(nutrientColors),
-            widgetNutrients: widgetNutrients.map(value(for:))
+            widgetNutrients: widgetNutrients.map(value(for:)),
+            fastingWindow: activeFastingWindow()
         )
 
         if WidgetSnapshot.read() != snapshot {
@@ -77,6 +78,13 @@ enum WidgetSnapshotWriter {
             WidgetCenter.shared.reloadAllTimelines()
         }
         WatchSnapshotSync.shared.send(snapshot)
+    }
+
+    static func activeFastingWindow(defaults: UserDefaults = .standard) -> DateInterval? {
+        guard defaults.bool(forKey: FastingSettings.enabledKey),
+              let session = FastingStore.persistedActiveSession(defaults: defaults),
+              session.goalMinutes > 0 else { return nil }
+        return DateInterval(start: session.startedAt, end: session.goalDate)
     }
 
     private static func macroColorHexes(_ colors: NutrientColors) -> [String: UInt]? {

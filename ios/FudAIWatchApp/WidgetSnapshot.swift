@@ -76,6 +76,7 @@ struct WidgetSnapshot: Codable, Equatable {
     /// The own colors of protein, carbs and fat by nutrient ID, for the Watch's complications.
     /// Nil or a missing one means the usual color, as in older snapshots.
     var macroColorHexes: [String: UInt]? = nil
+    var fastingWindow: DateInterval? = nil
 
     static var appGroupID: String {
         Bundle.main.object(forInfoDictionaryKey: "AppGroupIdentifier") as? String
@@ -125,7 +126,8 @@ struct WidgetSnapshot: Codable, Equatable {
             themeEndHex: themeEndHex,
             energyUnitRaw: energyUnitRaw,
             dayStartMinutes: dayStartMinutes,
-            macroColorHexes: macroColorHexes
+            macroColorHexes: macroColorHexes,
+            fastingWindow: fastingWindow
         )
     }
 
@@ -156,7 +158,8 @@ struct WidgetSnapshot: Codable, Equatable {
             waterTrackingEnabled: true,
             waterCurrentMl: 1_250,
             waterGoalMl: 2_000,
-            waterUnitRaw: "ml"
+            waterUnitRaw: "ml",
+            fastingWindow: DateInterval(start: now.addingTimeInterval(-4 * 3600), duration: 16 * 3600)
         )
     }
 

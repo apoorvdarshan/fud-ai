@@ -94,6 +94,7 @@ struct WidgetSnapshot: Codable, Equatable {
     var macroColorHexes: [String: UInt]? = nil
     /// The nutrients of the Nutrients widget, in order. Nil in older snapshots.
     var widgetNutrients: [WidgetNutrientValue]? = nil
+    var fastingWindow: DateInterval? = nil
 
     private static let productionAppGroupID = "group.com.apoorvdarshan.calorietracker"
     private static let debugAppGroupID = "group.com.apoorvdarshan.calorietracker.debug"
@@ -269,7 +270,8 @@ struct WidgetSnapshot: Codable, Equatable {
             energyUnitRaw: energyUnitRaw,
             dayStartMinutes: dayStartMinutes,
             macroColorHexes: macroColorHexes,
-            widgetNutrients: widgetNutrients?.map { $0.zeroedForToday() }
+            widgetNutrients: widgetNutrients?.map { $0.zeroedForToday() },
+            fastingWindow: fastingWindow
         )
     }
 

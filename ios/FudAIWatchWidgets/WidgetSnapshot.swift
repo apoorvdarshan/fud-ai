@@ -18,6 +18,10 @@ struct WidgetSnapshot: Codable, Equatable {
     /// The own colors of protein, carbs and fat by nutrient ID.
     /// Nil or a missing one means the usual color, as in older snapshots.
     var macroColorHexes: [String: UInt]? = nil
+    var waterTrackingEnabled: Bool? = nil
+    var waterCurrentMl: Int? = nil
+    var waterGoalMl: Int? = nil
+    var fastingWindow: DateInterval? = nil
 
     static var appGroupID: String {
         Bundle.main.object(forInfoDictionaryKey: "AppGroupIdentifier") as? String
@@ -48,7 +52,11 @@ struct WidgetSnapshot: Codable, Equatable {
                 fat: 0, fatGoal: snapshot.fatGoal,
                 energyUnitRaw: snapshot.energyUnitRaw,
                 dayStartMinutes: snapshot.dayStartMinutes,
-                macroColorHexes: snapshot.macroColorHexes
+                macroColorHexes: snapshot.macroColorHexes,
+                waterTrackingEnabled: snapshot.waterTrackingEnabled,
+                waterCurrentMl: 0,
+                waterGoalMl: snapshot.waterGoalMl,
+                fastingWindow: snapshot.fastingWindow
             )
         }
         return snapshot
@@ -62,7 +70,9 @@ struct WidgetSnapshot: Codable, Equatable {
             calories: 1247, calorieGoal: 2000,
             protein: 84, proteinGoal: 150,
             carbs: 132, carbsGoal: 220,
-            fat: 42, fatGoal: 70
+            fat: 42, fatGoal: 70,
+            waterTrackingEnabled: true, waterCurrentMl: 900, waterGoalMl: 2_000,
+            fastingWindow: DateInterval(start: now.addingTimeInterval(-4 * 3600), duration: 16 * 3600)
         )
     }
 

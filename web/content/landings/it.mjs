@@ -80,7 +80,7 @@ export default {
     ["Mi serve una chiave API?", "Non per tutto. Codici a barre, inserimento manuale e pasti salvati funzionano senza. Per le stime dell’IA usa la tua chiave o prova le 3 scansioni gratuite."],
     ["Quanto sono precise le calorie calcolate da una foto?", "Sono stime, non misurazioni. Olio, salse e quantità si valutano male da una foto. Aggiungi una nota, pesa gli alimenti quando serve e correggi i numeri in Rivedi alimento prima di salvare."],
     ["Plus ha una prova gratuita?", "No. Senza abbonamento hai 3 scansioni IA gratuite, una volta sola, finché dura la quota condivisa del giorno. Plus è facoltativo, e con la tua chiave Fud AI resta gratis."],
-    ["L’app è in italiano?", "Sì. Le app per iPhone, iPad e Android sono disponibili in 19 lingue, italiano compreso. La versione per computer per ora è solo in inglese."],
+    ["L’app è in italiano?", "Sì. Le app per iPhone, iPad e Android sono disponibili in 20 lingue, italiano compreso. La versione per computer per ora è solo in inglese."],
     ["Su quali telefoni funziona?", "Su iPhone e iPad con iOS o iPadOS 17.6 o versioni successive, e sui telefoni con Android 8.0 o versioni successive."],
   ],
   more: {

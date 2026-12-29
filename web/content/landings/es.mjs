@@ -67,7 +67,7 @@ export default {
     ["¿Necesito una clave API para contar calorías con IA?", "No siempre. Los códigos de barras, la entrada manual y las comidas guardadas funcionan sin ella. Para las estimaciones con IA, usa tu propia clave o prueba los 3 escaneos gratis."],
     ["¿Son exactas las calorías de una foto?", "Son estimaciones, no mediciones. En una foto cuesta ver el aceite, las salsas y el tamaño de la porción. Añade una nota, pesa los alimentos cuando sea importante y corrige los datos en Revisar alimento antes de guardar."],
     ["¿Plus tiene prueba gratis?", "No. Sin un plan tienes 3 escaneos de IA gratis, una sola vez, mientras dure el cupo compartido del día. Plus es opcional, y Fud AI no cobra por usar tu propia clave."],
-    ["¿La app está en español?", "Sí. Las apps para iPhone, iPad y Android están en 19 idiomas, incluido el español. La versión para Mac y Windows solo está en inglés por ahora."],
+    ["¿La app está en español?", "Sí. Las apps para iPhone, iPad y Android están en 20 idiomas, incluido el español. La versión para Mac y Windows solo está en inglés por ahora."],
     ["¿En qué teléfonos funciona?", "En iPhone y iPad con iOS o iPadOS 17.6 o posterior, y en teléfonos con Android 8.0 o posterior."],
   ],
   more: {

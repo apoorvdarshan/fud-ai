@@ -66,7 +66,7 @@ export default {
     ["API anahtarı şart mı?", "Her şey için değil. Barkod, elle giriş ve kayıtlı öğünler anahtarsız çalışır. Yapay zekâ tahminleri için kendi anahtarınızı kullanın veya 3 ücretsiz taramayı deneyin."],
     ["Fotoğraftan kalori hesaplama ne kadar doğru?", "Sonuçlar ölçüm değil, tahmindir. Yemeğin içindeki yağı, sosu ve porsiyonun büyüklüğünü fotoğraftan anlamak zordur. Not ekleyin, önemli olduğunda yiyeceği tartın ve kaydetmeden önce değerleri Yiyeceği Gözden Geçir ekranında düzeltin."],
     ["Plus’ın ücretsiz denemesi var mı?", "Hayır. Aboneliğiniz yoksa, ortak günlük kota dolmadığı sürece bir kereye mahsus 3 ücretsiz AI taraması yapabilirsiniz. Plus isteğe bağlıdır; kendi anahtarınızla kullanım ücretsiz kalır."],
-    ["Uygulama Türkçe mi?", "Evet. iPhone, iPad ve Android uygulamaları Türkçe dahil 19 dilde kullanılabilir. Bilgisayar sürümü şimdilik yalnızca İngilizce."],
+    ["Uygulama Türkçe mi?", "Evet. iPhone, iPad ve Android uygulamaları Türkçe dahil 20 dilde kullanılabilir. Bilgisayar sürümü şimdilik yalnızca İngilizce."],
     ["Hangi cihazlarda çalışır?", "iOS veya iPadOS 17.6 ve sonrasını kullanan iPhone ve iPad’lerde, Android 8.0 ve sonrasını kullanan telefonlarda çalışır."],
   ],
   more: {

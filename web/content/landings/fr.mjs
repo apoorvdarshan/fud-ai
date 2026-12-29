@@ -68,7 +68,7 @@ export default {
     ["Faut-il une clé API ?", "Pas pour tout. Les codes-barres, la saisie manuelle et les repas enregistrés fonctionnent sans clé. Pour les estimations de l’IA, utilisez votre propre clé ou essayez les 3 scans gratuits."],
     ["Le calcul de calories à partir d’une photo est-il fiable ?", "C’est une estimation, pas une mesure. L’huile cachée, les sauces et la taille des portions se voient mal sur une photo. Ajoutez une note, pesez les aliments quand c’est important et corrigez les chiffres dans Vérifier l’aliment avant d’enregistrer."],
     ["Le forfait Plus a-t-il un essai gratuit ?", "Non. Sans forfait, vous avez 3 scans IA gratuits au total, dans la limite du quota commun du jour. Plus est facultatif, et utiliser votre propre clé reste gratuit dans Fud AI."],
-    ["L’app est-elle en français ?", "Oui. Sur iPhone, iPad et Android, l’app existe en 19 langues, dont le français. La version pour ordinateur est pour l’instant uniquement en anglais."],
+    ["L’app est-elle en français ?", "Oui. Sur iPhone, iPad et Android, l’app existe en 20 langues, dont le français. La version pour ordinateur est pour l’instant uniquement en anglais."],
     ["Sur quels téléphones Fud AI fonctionne-t-il ?", "Sur iPhone et iPad à partir d’iOS ou iPadOS 17.6, et sur les téléphones sous Android 8.0 ou version ultérieure."],
   ],
   more: {

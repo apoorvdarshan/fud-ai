@@ -80,7 +80,7 @@ export default {
     ["Brauche ich einen API-Schlüssel?", "Nicht für alles. Barcodes, manuelle Eingabe und gespeicherte Mahlzeiten funktionieren ohne. Für Schätzungen der KI nimmst du deinen eigenen Schlüssel oder probierst die 3 kostenlosen Scans aus."],
     ["Wie genau ist Kalorienzählen per Foto?", "Es sind Schätzungen, keine Messwerte. Verstecktes Öl, Soßen und die Portionsgröße sind auf einem Foto schwer zu erkennen. Schreib eine Notiz dazu, wieg dein Essen ab, wenn es darauf ankommt, und korrigiere die Zahlen unter **Essen prüfen**, bevor du speicherst."],
     ["Kann ich Plus kostenlos testen?", "Nein, Plus hat keinen kostenlosen Probezeitraum. Ohne Abo bekommst du auf iPhone, iPad und Android einmalig 3 kostenlose KI-Scans, solange das gemeinsame Tageskontingent reicht. Plus ist optional, und für deinen eigenen Schlüssel berechnet Fud AI weiterhin nichts."],
-    ["Gibt es die App auf Deutsch?", "Ja. Die Apps für iPhone, iPad und Android gibt es in 19 Sprachen, auch auf Deutsch. Die Version für den Computer ist bisher nur auf Englisch verfügbar."],
+    ["Gibt es die App auf Deutsch?", "Ja. Die Apps für iPhone, iPad und Android gibt es in 20 Sprachen, auch auf Deutsch. Die Version für den Computer ist bisher nur auf Englisch verfügbar."],
     ["Auf welchen Geräten läuft Fud AI?", "Auf dem iPhone ab iOS 17.6, auf dem iPad ab iPadOS 17.6 und auf Handys ab Android 8.0. Dazu kommt die App für Mac und Windows."],
   ],
   more: {

@@ -80,7 +80,7 @@ export default {
     ["Czy potrzebuję klucza API?", "Nie do wszystkiego. Kody kreskowe, wpisy ręczne i zapisane posiłki działają bez niego. Do szacunków AI użyj własnego klucza albo wypróbuj 3 darmowe skany."],
     ["Czy kalorie ze zdjęcia są dokładne?", "To szacunki, a nie pomiary. Na zdjęciu trudno ocenić ukryty tłuszcz, sosy i wielkość porcji. Dodaj notatkę, zważ jedzenie, gdy zależy Ci na dokładności, i popraw liczby na ekranie Sprawdź jedzenie, zanim zapiszesz wpis."],
     ["Czy Plus ma darmowy okres próbny?", "Nie. Bez planu dostajesz jednorazowo 3 darmowe skany AI, dopóki nie skończy się wspólna dla wszystkich pula na dany dzień. Plus jest opcjonalny, a korzystanie z własnego klucza pozostaje w Fud AI darmowe."],
-    ["Czy aplikacja jest po polsku?", "Tak. Aplikacje na iPhone’a, iPada i Androida działają w 19 językach, także po polsku. Wersja na komputer jest na razie tylko po angielsku."],
+    ["Czy aplikacja jest po polsku?", "Tak. Aplikacje na iPhone’a, iPada i Androida działają w 20 językach, także po polsku. Wersja na komputer jest na razie tylko po angielsku."],
     ["Na jakich telefonach działa Fud AI?", "Na iPhonie i iPadzie z systemem iOS lub iPadOS 17.6 albo nowszym oraz na telefonach z Androidem 8.0 lub nowszym."],
   ],
   more: {

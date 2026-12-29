@@ -67,9 +67,10 @@ private struct NutritionRingsView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let diameter = min(geometry.size.width, geometry.size.height)
-            let width: CGFloat = 5
-            let spacing = width + diameter * 0.03
+            // At 51 points across, use a 5.5-point stroke and a 2-point gap.
+            let scale = min(geometry.size.width, geometry.size.height) / 51
+            let width = 5.5 * scale
+            let spacing = width + 2 * scale
             ZStack {
                 ring("Calories", color: .red, progress: progress.calories, width: width)
                 ring("Water", color: .cyan, progress: progress.water, width: width)

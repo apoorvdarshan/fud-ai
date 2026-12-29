@@ -9,13 +9,17 @@ struct NutritionRingTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = FastingStore(defaults: defaults)
+        let emptyStore = FastingStore(defaults: defaults)
         let session = try #require(store.start(goalMinutes: 960))
         #expect(WidgetSnapshotWriter.activeFastingWindow(defaults: defaults) == nil)
 
         defaults.set(true, forKey: FastingSettings.enabledKey)
-        #expect(WidgetSnapshotWriter.activeFastingWindow(defaults: defaults) ==
-                DateInterval(start: session.startedAt, end: session.goalDate))
+        let window = DateInterval(start: session.startedAt, end: session.goalDate)
+        #expect(WidgetSnapshotWriter.activeFastingWindow(defaults: defaults) == window)
+        #expect(WidgetSnapshotWriter.activeFastingWindow(store: store, defaults: defaults) == window)
+        #expect(WidgetSnapshotWriter.activeFastingWindow(store: emptyStore, defaults: defaults) == nil)
         store.endActive()
+        #expect(WidgetSnapshotWriter.activeFastingWindow(store: store, defaults: defaults) == nil)
         #expect(WidgetSnapshotWriter.activeFastingWindow(defaults: defaults) == nil)
     }
 
@@ -82,18 +86,19 @@ struct NutritionRingTests {
         let initial = NutritionRingProgress(snapshot: snapshot, at: now, preset: .nutrition)
         #expect(initial.inner == .protein(84.0 / 150))
 
+        snapshot.macroColorHexes = ["protein": 0xFF6600]
         snapshot.fastingWindow = DateInterval(start: now.addingTimeInterval(-3600), duration: 4 * 3600)
         let nutrition = NutritionRingProgress(snapshot: snapshot, at: now, preset: .nutrition)
         let daily = NutritionRingProgress(snapshot: snapshot, at: now, preset: .daily)
         let fasting = NutritionRingProgress(snapshot: snapshot, at: now, preset: .fasting)
-        #expect(nutrition.inner == initial.inner)
+        #expect(nutrition.inner == .protein(84.0 / 150, colorHex: 0xFF6600))
         #expect(daily.inner == nil)
         #expect(fasting.inner == .fasting(0.25))
         #expect(nutrition.calories == daily.calories && nutrition.water == daily.water)
         #expect(nutrition.calories == fasting.calories && nutrition.water == fasting.water)
 
         let reset = NutritionRingProgress(snapshot: snapshot.emptyForToday(now), at: now, preset: .nutrition)
-        #expect(reset.inner == .protein(0))
+        #expect(reset.inner == .protein(0, colorHex: 0xFF6600))
     }
 
     @Test func proteinProgressHandlesMissingGoalsAndOutOfRangeAmounts() {

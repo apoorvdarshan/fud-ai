@@ -21,20 +21,7 @@ struct WatchRingsIntent: WidgetConfigurationIntent {
     var preset: NutritionRingPreset
 }
 
-private struct RingsEntry: TimelineEntry {
-    var date: Date { progress.date }
-    let progress: NutritionRingProgress
-    let proteinColor: Color
-
-    init(progress: NutritionRingProgress, snapshot: WidgetSnapshot) {
-        self.progress = progress
-        proteinColor = snapshot.macroColor("protein") ?? .green
-    }
-
-    init(snapshot: WidgetSnapshot, preset: NutritionRingPreset) {
-        self.init(progress: NutritionRingProgress(snapshot: snapshot, at: .now, preset: preset), snapshot: snapshot)
-    }
-}
+extension NutritionRingProgress: TimelineEntry {}
 
 private struct RingsProvider: AppIntentTimelineProvider {
     // The watch face picker offers presets for configurable complications.
@@ -47,27 +34,26 @@ private struct RingsProvider: AppIntentTimelineProvider {
         }
     }
 
-    func placeholder(in context: Context) -> RingsEntry {
-        RingsEntry(snapshot: .placeholder, preset: .daily)
+    func placeholder(in context: Context) -> NutritionRingProgress {
+        NutritionRingProgress(snapshot: .placeholder, at: .now, preset: .daily)
     }
 
-    func snapshot(for configuration: WatchRingsIntent, in context: Context) async -> RingsEntry {
+    func snapshot(for configuration: WatchRingsIntent, in context: Context) async -> NutritionRingProgress {
         let snapshot = context.isPreview ? WidgetSnapshot.placeholder : WidgetSnapshot.read() ?? .empty
-        return RingsEntry(snapshot: snapshot, preset: configuration.preset)
+        return NutritionRingProgress(snapshot: snapshot, at: .now, preset: configuration.preset)
     }
 
-    func timeline(for configuration: WatchRingsIntent, in context: Context) async -> Timeline<RingsEntry> {
+    func timeline(for configuration: WatchRingsIntent, in context: Context) async -> Timeline<NutritionRingProgress> {
         let snapshot = WidgetSnapshot.read() ?? .empty
         let timeline = NutritionRingTimeline(snapshot: snapshot, from: .now, preset: configuration.preset)
-        let entries = timeline.entries.map { RingsEntry(progress: $0, snapshot: snapshot) }
-        return Timeline(entries: entries, policy: .after(timeline.refresh))
+        return Timeline(entries: timeline.entries, policy: .after(timeline.refresh))
     }
 }
 
 struct WatchRingsWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "WatchRingsWidget", intent: WatchRingsIntent.self, provider: RingsProvider()) { entry in
-            NutritionRingsView(progress: entry.progress, proteinColor: entry.proteinColor)
+            NutritionRingsView(progress: entry)
                 .containerBackground(.clear, for: .widget)
         }
         .configurationDisplayName("Fud AI Rings")
@@ -78,7 +64,6 @@ struct WatchRingsWidget: Widget {
 
 private struct NutritionRingsView: View {
     let progress: NutritionRingProgress
-    let proteinColor: Color
 
     var body: some View {
         GeometryReader { geometry in
@@ -90,8 +75,8 @@ private struct NutritionRingsView: View {
                 ring("Water", color: .cyan, progress: progress.water, width: width)
                     .padding(spacing)
                 switch progress.inner {
-                case .protein(let protein):
-                    ring("Protein", color: proteinColor, progress: protein, width: width)
+                case .protein(let protein, let hex):
+                    ring("Protein", color: hex.map(Color.init(macroHex:)) ?? .green, progress: protein, width: width)
                         .padding(2 * spacing)
                 case .fasting(let fasting):
                     ring("Fasting", color: .indigo, progress: fasting, width: width)

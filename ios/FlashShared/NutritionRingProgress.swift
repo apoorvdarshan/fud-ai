@@ -34,7 +34,7 @@ struct NutritionRingTimeline {
 /// of the diary day, so an overnight fast continues when calories and water reset.
 struct NutritionRingProgress {
     enum InnerRing: Equatable {
-        case protein(Double)
+        case protein(Double, colorHex: UInt? = nil)
         case fasting(Double)
     }
 
@@ -58,7 +58,7 @@ struct NutritionRingProgress {
         case .daily:
             inner = nil
         case .nutrition:
-            inner = .protein(sameDay ? max(0, snapshot.proteinProgress) : 0)
+            inner = .protein(sameDay ? max(0, snapshot.proteinProgress) : 0, colorHex: snapshot.macroColorHexes?["protein"])
         case .fasting:
             if let window = snapshot.fastingWindow, window.duration > 0 {
                 inner = .fasting(min(1, max(0, date.timeIntervalSince(window.start) / window.duration)))

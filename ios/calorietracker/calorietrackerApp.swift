@@ -894,9 +894,9 @@ struct calorietrackerApp: App {
     }
 
     private func wireUpFoodStoreCallback() {
-        let publishSnapshot = { [foodStore] in
+        let publishSnapshot = { [foodStore, fastingStore] in
             guard let profile = UserProfile.load() else { return }
-            WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+            WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile, fastingStore: fastingStore)
         }
         foodStore.onEntriesChanged = { [notificationManager, foodStore, weightStore, bodyFatStore, foodHealthSync] in
             foodHealthSync.diaryChanged()
@@ -968,7 +968,7 @@ struct calorietrackerApp: App {
             WidgetCenter.shared.reloadAllTimelines()
             return
         }
-        WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+        WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile, fastingStore: fastingStore)
     }
 
     /// The reminders that depend on what is logged, such as the streak and the daily summary.

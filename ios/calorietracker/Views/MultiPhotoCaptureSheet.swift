@@ -1,6 +1,16 @@
 import SwiftUI
 import PhotosUI
 
+struct MealPhotoCaptureState: Equatable {
+    var progressiveMeal = false
+
+    mutating func updatePhotoCount(_ count: Int) {
+        if count < 2 {
+            progressiveMeal = false
+        }
+    }
+}
+
 // MARK: - Multi-photo Capture Review
 struct MultiPhotoCaptureSheet: View {
     @Binding var images: [UIImage]
@@ -16,7 +26,7 @@ struct MultiPhotoCaptureSheet: View {
     let onAnalyze: (Bool) -> Void
     let onCancel: () -> Void
     @State private var showAdditionalPhotoPicker = false
-    @State private var progressiveMeal = false
+    @Binding var captureState: MealPhotoCaptureState
     @State private var showProgressiveInfo = false
     @State private var dictation = NoteDictation()
 
@@ -118,7 +128,7 @@ struct MultiPhotoCaptureSheet: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 8)
-                        Toggle("", isOn: $progressiveMeal)
+                        Toggle("", isOn: $captureState.progressiveMeal)
                             .labelsHidden()
                             .tint(AppColors.calorie)
                             .disabled(images.count < 2)
@@ -159,7 +169,7 @@ struct MultiPhotoCaptureSheet: View {
                     Button("Cancel", action: onCancel)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    FoodMainActionButton("Analyze") { onAnalyze(progressiveMeal && images.count > 1) }
+                    FoodMainActionButton("Analyze") { onAnalyze(captureState.progressiveMeal && images.count > 1) }
                         // A hosted set over the limit stays here until photos are removed; the
                         // count and the hosted note above say why (#801).
                         .disabled(!AIProviderSettings.canAnalyzeMealPhotos(
@@ -170,7 +180,7 @@ struct MultiPhotoCaptureSheet: View {
                 }
             }
             .onChange(of: images.count) { _, count in
-                if count < 2 { progressiveMeal = false }
+                captureState.updatePhotoCount(count)
             }
             .alert("How Progressive Meal works", isPresented: $showProgressiveInfo) {
                 Button("Done", role: .cancel) {}

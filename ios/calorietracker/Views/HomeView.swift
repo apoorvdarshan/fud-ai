@@ -80,6 +80,7 @@ struct HomeView: View {
     @State private var sharedImageNote = ""
     @State private var pendingContextImage: UIImage?
     @State private var captureImages: [UIImage] = []
+    @State private var mealPhotoCaptureState = MealPhotoCaptureState()
     @AppStorage("food.entry.textDraft") private var textEntryDraft = ""
     @State private var isImportingPhotos = false
     @State private var showMultiPhotoCaptureSheet = false
@@ -1211,6 +1212,7 @@ struct HomeView: View {
                     photoLimitIsHosted: mealPhotoLimitIsHosted,
                     selectedPhotoItems: $selectedPhotoItems,
                     description: $contextDescription,
+                    captureState: $mealPhotoCaptureState,
                     onAddPhoto: {
                         guard captureImages.count < mealPhotoLimit else { return }
                         labelScanBarcode.keepForAnotherPhoto()
@@ -1225,6 +1227,7 @@ struct HomeView: View {
                         if captureImages.isEmpty {
                             contextDescription = ""
                             draftLabelBarcode = ""
+                            mealPhotoCaptureState = MealPhotoCaptureState()
                             showMultiPhotoCaptureSheet = false
                         }
                     },
@@ -1236,6 +1239,7 @@ struct HomeView: View {
                         draftLabelBarcode = ""
                         showMultiPhotoCaptureSheet = false
                         captureImages = []
+                        mealPhotoCaptureState = MealPhotoCaptureState()
                         contextDescription = ""
                         currentImages = images
                         currentImage = images.first
@@ -2137,6 +2141,7 @@ struct HomeView: View {
         cameraMode = .snapFoodWithContext
         isImportingPhotos = false
         captureImages = []
+        mealPhotoCaptureState = MealPhotoCaptureState()
         contextDescription = ""
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
             showCamera = true
@@ -2214,7 +2219,10 @@ extension HomeView {
             cameraMode = .snapFoodWithContext
             isImportingPhotos = method == .photos
             refreshMealPhotoLimit()
-            if captureImages.isEmpty { captureImages = FoodCaptureArchive.load() }
+            if captureImages.isEmpty {
+                mealPhotoCaptureState = MealPhotoCaptureState()
+                captureImages = FoodCaptureArchive.load()
+            }
             if !captureImages.isEmpty {
                 showMultiPhotoCaptureSheet = true
             } else if isImportingPhotos {

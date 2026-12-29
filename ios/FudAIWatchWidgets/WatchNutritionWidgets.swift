@@ -217,28 +217,32 @@ private struct NutrientCircularView: View {
     let progress: Double
     let color: Color
     let icon: String
-    private let lineWidth: CGFloat = 5
 
     var body: some View {
-        let ring = Circle().inset(by: lineWidth / 2)
-        ZStack {
-            AccessoryWidgetBackground()
-            ring.stroke(.secondary.opacity(0.28), lineWidth: lineWidth)
-            ring
-                .trim(from: 0, to: progress)
-                .stroke(color, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            VStack(spacing: 0) {
-                Image(systemName: icon)
-                    .font(.system(size: 9, weight: .bold))
-                Text(value)
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .minimumScaleFactor(0.55)
-                    .lineLimit(1)
-                Text(label)
-                    .font(.system(size: 7, weight: .semibold, design: .rounded))
+        GeometryReader { geometry in
+            let scale = min(geometry.size.width, geometry.size.height) / 51
+            let lineWidth = 5.5 * scale
+            let ring = Circle().inset(by: lineWidth / 2)
+            ZStack {
+                AccessoryWidgetBackground()
+                ring.stroke(.secondary.opacity(0.28), lineWidth: lineWidth)
+                ring
+                    .trim(from: 0, to: progress)
+                    .stroke(color, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                VStack(spacing: 0) {
+                    Image(systemName: icon)
+                        .font(.system(size: 9, weight: .bold))
+                    Text(value)
+                        .font(.system(size: 13, weight: .bold, design: .rounded))
+                        .minimumScaleFactor(0.55)
+                        .lineLimit(1)
+                    Text(label)
+                        .font(.system(size: 7, weight: .semibold, design: .rounded))
+                }
+                .scaleEffect(min(1, scale))
+                .widgetAccentable()
             }
-            .widgetAccentable()
         }
     }
 }

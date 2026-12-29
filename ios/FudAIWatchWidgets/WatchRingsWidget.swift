@@ -68,7 +68,7 @@ private struct NutritionRingsView: View {
     var body: some View {
         GeometryReader { geometry in
             let diameter = min(geometry.size.width, geometry.size.height)
-            let width = diameter * (progress.inner == nil ? 0.15 : 0.12)
+            let width: CGFloat = 5
             let spacing = width + diameter * 0.03
             ZStack {
                 ring("Calories", color: .red, progress: progress.calories, width: width)

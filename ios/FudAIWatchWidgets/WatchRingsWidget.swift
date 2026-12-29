@@ -2,41 +2,53 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
+extension NutritionRingPreset: AppEnum {
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Preset")
+
+    static var caseDisplayRepresentations: [Self: DisplayRepresentation] {
+        [
+            .daily: DisplayRepresentation(title: "Daily", subtitle: "Calories & Water"),
+            .nutrition: DisplayRepresentation(title: "Nutrition", subtitle: "Calories, Water & Protein"),
+            .fasting: DisplayRepresentation(title: "Fasting", subtitle: "Calories, Water & Fasting"),
+        ]
+    }
+}
+
 struct WatchRingsIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Fud AI Rings"
 
-    @Parameter(title: "Show Fasting", default: true)
-    var showFasting: Bool
+    @Parameter(title: "Preset", default: .daily)
+    var preset: NutritionRingPreset
 }
 
 private struct RingsEntry: TimelineEntry {
     let date: Date
     let progress: NutritionRingProgress
 
-    init(date: Date, snapshot: WidgetSnapshot, showFasting: Bool) {
+    init(date: Date, snapshot: WidgetSnapshot, preset: NutritionRingPreset) {
         self.date = date
-        progress = NutritionRingProgress(snapshot: snapshot, at: date, showFasting: showFasting)
+        progress = NutritionRingProgress(snapshot: snapshot, at: date, preset: preset)
     }
 }
 
 private struct RingsProvider: AppIntentTimelineProvider {
     // The watch face picker offers presets for configurable complications.
     func recommendations() -> [AppIntentRecommendation<WatchRingsIntent>] {
-        let twoRings = WatchRingsIntent()
-        twoRings.showFasting = false
-        return [
-            .init(intent: WatchRingsIntent(), description: "Calories, Water & Fasting"),
-            .init(intent: twoRings, description: "Calories & Water"),
-        ]
+        NutritionRingPreset.allCases.compactMap { preset in
+            guard let display = NutritionRingPreset.caseDisplayRepresentations[preset] else { return nil }
+            let intent = WatchRingsIntent()
+            intent.preset = preset
+            return AppIntentRecommendation(intent: intent, description: display.title)
+        }
     }
 
     func placeholder(in context: Context) -> RingsEntry {
-        RingsEntry(date: .now, snapshot: .placeholder, showFasting: true)
+        RingsEntry(date: .now, snapshot: .placeholder, preset: .daily)
     }
 
     func snapshot(for configuration: WatchRingsIntent, in context: Context) async -> RingsEntry {
         let snapshot = context.isPreview ? WidgetSnapshot.placeholder : WidgetSnapshot.read() ?? .empty
-        return RingsEntry(date: .now, snapshot: snapshot, showFasting: configuration.showFasting)
+        return RingsEntry(date: .now, snapshot: snapshot, preset: configuration.preset)
     }
 
     func timeline(for configuration: WatchRingsIntent, in context: Context) async -> Timeline<RingsEntry> {
@@ -46,7 +58,7 @@ private struct RingsProvider: AppIntentTimelineProvider {
         let refresh = min(DiaryDay.widgetRefresh(after: now, startMinutes: dayStart),
                           DiaryDay.nextStart(after: now, startMinutes: dayStart))
         var dates = [now]
-        if configuration.showFasting, let window = snapshot.fastingWindow, window.end > now {
+        if configuration.preset == .fasting, let window = snapshot.fastingWindow, window.end > now {
             // Advance locally between phone updates, including the exact goal time.
             var next = now.addingTimeInterval(5 * 60)
             while next < min(refresh, window.end) {
@@ -55,7 +67,7 @@ private struct RingsProvider: AppIntentTimelineProvider {
             }
             if window.end <= refresh { dates.append(window.end) }
         }
-        let entries = dates.map { RingsEntry(date: $0, snapshot: snapshot, showFasting: configuration.showFasting) }
+        let entries = dates.map { RingsEntry(date: $0, snapshot: snapshot, preset: configuration.preset) }
         return Timeline(entries: entries, policy: .after(refresh))
     }
 }
@@ -67,7 +79,7 @@ struct WatchRingsWidget: Widget {
                 .containerBackground(.clear, for: .widget)
         }
         .configurationDisplayName("Fud AI Rings")
-        .description("See calories and water, plus an optional inner ring during a fast.")
+        .description("Track calories and water, with an optional ring for protein or fasting.")
         .supportedFamilies([.accessoryCircular])
     }
 }
@@ -78,15 +90,21 @@ private struct NutritionRingsView: View {
     var body: some View {
         GeometryReader { geometry in
             let diameter = min(geometry.size.width, geometry.size.height)
-            let width = diameter * (progress.fasting == nil ? 0.15 : 0.12)
+            let width = diameter * (progress.inner == nil ? 0.15 : 0.12)
             let spacing = width + diameter * 0.03
             ZStack {
                 ring("Calories", color: .red, progress: progress.calories, width: width)
                 ring("Water", color: .cyan, progress: progress.water, width: width)
                     .padding(spacing)
-                if let fasting = progress.fasting {
+                switch progress.inner {
+                case .protein(let protein):
+                    ring("Protein", color: .green, progress: protein, width: width)
+                        .padding(2 * spacing)
+                case .fasting(let fasting):
                     ring("Fasting", color: .indigo, progress: fasting, width: width)
                         .padding(2 * spacing)
+                case nil:
+                    EmptyView()
                 }
             }
             .widgetAccentable()

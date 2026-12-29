@@ -217,18 +217,17 @@ private struct NutrientCircularView: View {
     let progress: Double
     let color: Color
     let icon: String
+    private let lineWidth: CGFloat = 5
 
     var body: some View {
+        let ring = Circle().inset(by: lineWidth / 2)
         ZStack {
             AccessoryWidgetBackground()
-            Circle()
-                .stroke(.secondary.opacity(0.28), lineWidth: 3.5)
-                .padding(3)
-            Circle()
+            ring.stroke(.secondary.opacity(0.28), lineWidth: lineWidth)
+            ring
                 .trim(from: 0, to: progress)
-                .stroke(color, style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
+                .stroke(color, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-                .padding(3)
             VStack(spacing: 0) {
                 Image(systemName: icon)
                     .font(.system(size: 9, weight: .bold))

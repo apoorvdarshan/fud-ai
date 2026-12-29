@@ -44,6 +44,7 @@ Friday, 25 December                         On this computer
 | | |
 | --- | --- |
 | An app with its own window, for Mac, Windows and Linux | [fud-ai.app/download](https://www.fud-ai.app/download) |
+| In Chrome, Edge or Brave, also on a Chromebook | [Chrome Web Store](https://chromewebstore.google.com/detail/apoohfnngiccnjocgejnadcfabfnakna), with [its own diary](extension/README.md) |
 | With Node.js, on any system | `npm install -g fud-ai` |
 | Homebrew, on macOS and Linux | `brew install fud-ai` |
 | Without any of these | the program for the terminal, for macOS, Windows or Linux, from [Releases](https://github.com/apoorvdarshan/fud-ai/releases) |

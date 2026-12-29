@@ -41,7 +41,7 @@ The app is `crates/desktop`. It has no switch of its own: it is part of the main
 
 ## The browser extension
 
-It isn't part of the workflow. `extension/build.py` makes its zip with the same version, and `extension/STORE.md` has the draft for the Chrome Web Store.
+It isn't part of the workflow. `extension/build.py` makes its zip with the same version, and `extension/STORE.md` has the listing in the Chrome Web Store.
 
 ## Checking the files here
 

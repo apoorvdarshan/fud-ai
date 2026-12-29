@@ -4,9 +4,9 @@ The whole diary in Chrome, Edge or Brave, without the program from `computer/`. 
 
 The toolbar button opens Fud AI in a tab. Right-click it and choose **Open side panel** to log beside another page.
 
-It isn't in the Chrome Web Store yet. The draft for that is in [STORE.md](STORE.md).
+**[Get it from the Chrome Web Store](https://chromewebstore.google.com/detail/apoohfnngiccnjocgejnadcfabfnakna)**. What the listing says is in [STORE.md](STORE.md).
 
-## Try it
+## Build it yourself
 
 You need [Rust](https://rustup.rs) and Python 3.11 or newer.
 

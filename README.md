@@ -5,7 +5,7 @@
 <h1 align="center">Fud AI</h1>
 
 <p align="center">
-  <strong>A free, open-source calorie tracker for iPhone, Android, Mac, Windows and Linux.</strong><br>
+  <strong>A free, open-source calorie tracker for iPhone, Android, Mac, Windows, Linux and Chrome.</strong><br>
   Say it, snap it, scan it or type it. You check the numbers, then they go in your diary.<br>
   No account. No ads. 19 languages.
 </p>
@@ -105,10 +105,11 @@ There is a light mode, too. The screens are real, with made-up data, captured wi
 | **Mac** | [Download](https://www.fud-ai.app/download) | macOS 12 or newer, Apple silicon or Intel |
 | **Windows** | [Download](https://www.fud-ai.app/download) | Windows 10 or 11, also on ARM |
 | **Linux** | [Download](https://www.fud-ai.app/download#linux) as a .deb, .rpm or AppImage | Ubuntu 22.04, Debian 12, Fedora 39 or newer, also on ARM |
+| **Chrome** | [Chrome Web Store](https://chromewebstore.google.com/detail/apoohfnngiccnjocgejnadcfabfnakna) | Chrome 122 or newer, also on Chromebooks, and in Edge or Brave. Keeps its own diary |
 | **Browser** | `npx fud-ai web` | macOS, Windows or Linux |
 | **Terminal** | `npx fud-ai tui`, or `brew install fud-ai` | macOS, Windows or Linux |
 
-The computer can keep its own diary, or show and change the one on your phone.
+The computer can keep its own diary, or show and change the one on your phone. The Chrome extension only keeps its own.
 
 ### On your computer
 
@@ -366,7 +367,7 @@ See [SECURITY.md](SECURITY.md). Use [private vulnerability reporting](https://gi
 
 Coach takes questions at 1 am. These are the ones we get in daylight:
 
-<details><summary><b>Is it really free?</b></summary><br>Yes. The app is free on iPhone, Android, Mac, Windows and Linux, with no ads and no Fud AI account. With your own AI key you pay your provider, if it charges at all. Hosted Plus and Pro are optional.</details>
+<details><summary><b>Is it really free?</b></summary><br>Yes. The app is free on iPhone, Android, Mac, Windows, Linux and Chrome, with no ads and no Fud AI account. With your own AI key you pay your provider, if it charges at all. Hosted Plus and Pro are optional.</details>
 
 <details><summary><b>How accurate are the numbers?</b></summary><br>They’re estimates. Clear photos and a few words about the portion help a lot. You can also turn on USDA values for generic foods, scan a label, or type exact numbers.</details>
 

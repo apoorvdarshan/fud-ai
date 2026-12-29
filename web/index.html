@@ -58,7 +58,7 @@
     "name": "Fud AI",
     "url": "https://www.fud-ai.app/",
     "description": "A free, open-source AI calorie, nutrition, and fitness tracker with voice, photo, text, barcode, and manual meal logging. Using your own AI key is free in Fud AI. Without a plan, the phone apps offer 3 free hosted AI scans once, with no key needed; the optional paid Plus plan runs the AI for you after that. The computer version uses your own AI.",
-    "operatingSystem": "iOS, iPadOS, Android, macOS, Windows, Linux",
+    "operatingSystem": "iOS, iPadOS, Android, macOS, Windows, Linux, ChromeOS",
     "applicationCategory": "HealthApplication",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "isAccessibleForFree": true,
@@ -108,7 +108,7 @@
             <a class="button store" data-store="ios" href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span></a>
             <a class="button store" data-store="android" href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.998.998 0 0 1-.61-.92V2.734c0-.39.222-.732.61-.92zM14.91 13.117l2.605 2.605-12.232 6.86 9.627-9.465zm3.978-3.205l2.74 1.535c.733.41.733 1.475 0 1.886l-2.741 1.536-2.969-2.969 2.97-2.988zM5.282 1.349l12.232 6.86-2.605 2.605L5.282 1.35z"/></svg><span><small>Get it on</small>Google Play</span></a>
           </div>
-          <p class="hero-facts">No account, no ads, no subscription needed. Open source.<br>Also for <a href="/download">Mac, Windows and Linux</a>.</p>
+          <p class="hero-facts">No account, no ads, no subscription needed. Open source.<br>Also for <a href="/download">Mac, Windows, Linux and Chrome</a>.</p>
         </div>
 
         <div class="day" id="day">
@@ -343,7 +343,7 @@
         <h2 id="computer-title">Or tell the AI on your computer</h2>
         <p class="lede">Turn on Connect to Computer and Claude, Codex, OpenCode or any other app that speaks MCP can use Fud AI on your phone.</p>
         <p>It can log a meal, look something up in your diary, plan a day or change a goal. It works over your own Wi-Fi, or your Tailscale network when you’re out, and never through our servers. Deleting and changing settings always ask on the phone first.</p>
-        <p>There’s also Fud AI for the computer itself: an app for Mac, Windows and Linux, or in your browser or terminal. It’s free, and works with or without your phone.</p>
+        <p>There’s also Fud AI for the computer itself: an app for Mac, Windows and Linux, a Chrome extension, or in your terminal. It’s free, and works with or without your phone.</p>
         <p class="computer-links"><a href="/guides/connect-computer">Set up your AI</a> <a href="/download">Get Fud AI for the computer</a></p>
       </div>
       <div class="desk">
@@ -407,12 +407,12 @@
         <p>Stuck? Ask with <code>/ask</code> in the <a href="https://discord.gg/Py4VrFctP3">Fud AI Discord</a>.</p>
       </div>
       <div class="faq">
-        <details><summary>Is Fud AI free?</summary><p>Yes. The app is free on iPhone, Android, Mac, Windows and Linux, with no ads and no Fud AI account. Manual logging, tracking, and using your own AI key don’t require a subscription, and Fud AI doesn’t cap how often you use your own key. Without a plan, the phone apps also offer 3 free hosted AI scans with no key. The Plus plan is optional and paid. See <a href="/free-ai-calorie-tracker">what’s free in Fud AI</a>.</p></details>
+        <details><summary>Is Fud AI free?</summary><p>Yes. The app is free on iPhone, Android, Mac, Windows, Linux and Chrome, with no ads and no Fud AI account. Manual logging, tracking, and using your own AI key don’t require a subscription, and Fud AI doesn’t cap how often you use your own key. Without a plan, the phone apps also offer 3 free hosted AI scans with no key. The Plus plan is optional and paid. See <a href="/free-ai-calorie-tracker">what’s free in Fud AI</a>.</p></details>
         <details><summary>How accurate are the AI numbers?</summary><p>They’re estimates, and they depend on the photo, your description and the model. That’s why you see every number before it’s saved and can change any of them. Barcodes use label data instead, and plain foods can use USDA reference values.</p></details>
         <details><summary>What can I use without an AI key?</summary><p>Manual logging, barcode lookup, food and workout history, water, and fasting don’t need an AI key. For supported devices and tasks, you can also use an on-device model. When you want AI estimates, a <a href="/guides/gemini-api-key">free Gemini API key</a> is a common place to start.</p></details>
         <details><summary>Does my whole diary go to an AI provider?</summary><p>No automatic diary upload happens. What is sent depends on the action you choose. Food analysis can send your selected photos or description, and Coach can request relevant history for an answer. See the <a href="/privacy">Privacy Policy</a>.</p></details>
         <details><summary>Can Claude or Codex log food for me?</summary><p>Yes. Turn on Connect to Computer in the app’s Settings and approve your computer once. The <a href="/guides/connect-computer">setup guide</a> has the steps for Claude, Codex and other apps.</p></details>
-        <details><summary>Is there a version for the computer?</summary><p>Yes, and it’s free. <a href="/download">Download the app</a> for Mac, Windows or Linux, or use Fud AI in the browser or terminal. It uses your own AI, and keeps its own diary or shows the one on your phone. <a href="/guides/fud-ai-on-your-computer">Here’s how to start</a>.</p></details>
+        <details><summary>Is there a version for the computer?</summary><p>Yes, and it’s free. <a href="/download">Download the app</a> for Mac, Windows or Linux, or use Fud AI in the terminal. It uses your own AI, and keeps its own diary or shows the one on your phone. There’s also a <a href="/download#chrome">Chrome extension</a>, which works on Chromebooks and keeps its own diary. <a href="/guides/fud-ai-on-your-computer">Here’s how to start</a>.</p></details>
         <details><summary>Can I use it without an internet connection?</summary><p>You can use local features such as manual logging and viewing your diary offline. Remote AI and barcode lookups need a connection. Supported on-device models can handle certain tasks once downloaded.</p></details>
         <details><summary>Can I see my totals without opening the app?</summary><p>Yes. Add a home-screen widget on iOS or Android. The Apple Watch app shows nutrition totals and can log water when enabled; supported watch faces can show nutrition complications.</p></details>
         <details><summary>How does the fasting timer work?</summary><p>You choose when to start, stop, or edit a fast. Fud AI doesn’t infer fasting from a skipped meal or recommend how long to fast.</p></details>
@@ -426,7 +426,7 @@
 
     <section class="download" id="get" aria-labelledby="get-title">
       <div class="shell download-inner">
-        <div><h2 id="get-title">Start with your next meal.</h2><p>For iPhone and iPad on iOS 17.6 or later, and Android 8.0 or later. Also for <a href="/download">Mac, Windows and Linux</a>.</p></div>
+        <div><h2 id="get-title">Start with your next meal.</h2><p>For iPhone and iPad on iOS 17.6 or later, and Android 8.0 or later. Also for <a href="/download">Mac, Windows, Linux and Chrome</a>.</p></div>
         <div class="actions">
           <a class="button" href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726">App Store</a>
           <a class="button" href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker">Google Play</a>

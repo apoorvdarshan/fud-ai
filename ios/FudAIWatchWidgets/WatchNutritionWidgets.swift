@@ -13,8 +13,10 @@ private extension WidgetSnapshot {
     var proteinColor: Color { macroColor("protein") ?? WatchWidgetPalette.protein }
     var carbsColor: Color { macroColor("carbs") ?? WatchWidgetPalette.carbs }
     var fatColor: Color { macroColor("fat") ?? WatchWidgetPalette.fat }
+}
 
-    private func macroColor(_ id: String) -> Color? {
+extension WidgetSnapshot {
+    func macroColor(_ id: String) -> Color? {
         guard let hex = macroColorHexes?[id] else { return nil }
         return Color(
             red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255

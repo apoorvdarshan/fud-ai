@@ -22,12 +22,17 @@ struct WatchRingsIntent: WidgetConfigurationIntent {
 }
 
 private struct RingsEntry: TimelineEntry {
-    let date: Date
+    var date: Date { progress.date }
     let progress: NutritionRingProgress
+    let proteinColor: Color
 
-    init(date: Date, snapshot: WidgetSnapshot, preset: NutritionRingPreset) {
-        self.date = date
-        progress = NutritionRingProgress(snapshot: snapshot, at: date, preset: preset)
+    init(progress: NutritionRingProgress, snapshot: WidgetSnapshot) {
+        self.progress = progress
+        proteinColor = snapshot.macroColor("protein") ?? .green
+    }
+
+    init(snapshot: WidgetSnapshot, preset: NutritionRingPreset) {
+        self.init(progress: NutritionRingProgress(snapshot: snapshot, at: .now, preset: preset), snapshot: snapshot)
     }
 }
 
@@ -43,39 +48,26 @@ private struct RingsProvider: AppIntentTimelineProvider {
     }
 
     func placeholder(in context: Context) -> RingsEntry {
-        RingsEntry(date: .now, snapshot: .placeholder, preset: .daily)
+        RingsEntry(snapshot: .placeholder, preset: .daily)
     }
 
     func snapshot(for configuration: WatchRingsIntent, in context: Context) async -> RingsEntry {
         let snapshot = context.isPreview ? WidgetSnapshot.placeholder : WidgetSnapshot.read() ?? .empty
-        return RingsEntry(date: .now, snapshot: snapshot, preset: configuration.preset)
+        return RingsEntry(snapshot: snapshot, preset: configuration.preset)
     }
 
     func timeline(for configuration: WatchRingsIntent, in context: Context) async -> Timeline<RingsEntry> {
-        let now = Date()
         let snapshot = WidgetSnapshot.read() ?? .empty
-        let dayStart = snapshot.dayStartMinutes ?? 0
-        let refresh = min(DiaryDay.widgetRefresh(after: now, startMinutes: dayStart),
-                          DiaryDay.nextStart(after: now, startMinutes: dayStart))
-        var dates = [now]
-        if configuration.preset == .fasting, let window = snapshot.fastingWindow, window.end > now {
-            // Advance locally between phone updates, including the exact goal time.
-            var next = now.addingTimeInterval(5 * 60)
-            while next < min(refresh, window.end) {
-                dates.append(next)
-                next = next.addingTimeInterval(5 * 60)
-            }
-            if window.end <= refresh { dates.append(window.end) }
-        }
-        let entries = dates.map { RingsEntry(date: $0, snapshot: snapshot, preset: configuration.preset) }
-        return Timeline(entries: entries, policy: .after(refresh))
+        let timeline = NutritionRingTimeline(snapshot: snapshot, from: .now, preset: configuration.preset)
+        let entries = timeline.entries.map { RingsEntry(progress: $0, snapshot: snapshot) }
+        return Timeline(entries: entries, policy: .after(timeline.refresh))
     }
 }
 
 struct WatchRingsWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "WatchRingsWidget", intent: WatchRingsIntent.self, provider: RingsProvider()) { entry in
-            NutritionRingsView(progress: entry.progress)
+            NutritionRingsView(progress: entry.progress, proteinColor: entry.proteinColor)
                 .containerBackground(.clear, for: .widget)
         }
         .configurationDisplayName("Fud AI Rings")
@@ -86,6 +78,7 @@ struct WatchRingsWidget: Widget {
 
 private struct NutritionRingsView: View {
     let progress: NutritionRingProgress
+    let proteinColor: Color
 
     var body: some View {
         GeometryReader { geometry in
@@ -98,7 +91,7 @@ private struct NutritionRingsView: View {
                     .padding(spacing)
                 switch progress.inner {
                 case .protein(let protein):
-                    ring("Protein", color: .green, progress: protein, width: width)
+                    ring("Protein", color: proteinColor, progress: protein, width: width)
                         .padding(2 * spacing)
                 case .fasting(let fasting):
                     ring("Fasting", color: .indigo, progress: fasting, width: width)

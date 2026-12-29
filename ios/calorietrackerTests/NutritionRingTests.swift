@@ -19,23 +19,61 @@ struct NutritionRingTests {
         #expect(WidgetSnapshotWriter.activeFastingWindow(defaults: defaults) == nil)
     }
 
-    @Test func dailyRingsResetWhileAnOvernightFastContinues() throws {
-        let midnight = Calendar.current.startOfDay(for: .now)
+    @Test(arguments: [0, 240])
+    func dailyRingsResetWhileAnOvernightFastContinues(startMinutes: Int) throws {
         var snapshot = WidgetSnapshot.placeholder
-        snapshot.fastingWindow = DateInterval(start: midnight.addingTimeInterval(-8 * 3600), duration: 16 * 3600)
+        snapshot.dayStartMinutes = startMinutes
+        let reset = DiaryDay.nextStart(after: snapshot.dayStart.addingTimeInterval(12 * 3600), startMinutes: startMinutes)
+        let now = reset.addingTimeInterval(-10 * 60)
+        snapshot.fastingWindow = DateInterval(start: reset.addingTimeInterval(-8 * 3600), duration: 16 * 3600)
         let payload = try #require(snapshot.payloadData)
         let decoded = try #require(WidgetSnapshot.decodePayload(payload))
-        let before = NutritionRingProgress(snapshot: decoded, at: midnight.addingTimeInterval(-3600), preset: .fasting)
-        #expect(before.calories == 1247.0 / 2000)
-        #expect(before.water == 1250.0 / 2000)
-        #expect(before.inner == .fasting(7.0 / 16))
+        for preset in NutritionRingPreset.allCases {
+            let timeline = NutritionRingTimeline(snapshot: decoded, from: now, preset: preset)
+            #expect(timeline.refresh == reset)
+            let dates = preset == .fasting ? [now, now.addingTimeInterval(300), reset] : [now, reset]
+            #expect(timeline.entries.map(\.date) == dates)
+            let before = try #require(timeline.entries.first)
+            #expect(before.calories == 1247.0 / 2000)
+            #expect(before.water == 1250.0 / 2000)
+            let after = try #require(timeline.entries.last)
+            #expect(after.calories == 0)
+            #expect(after.water == 0)
+            switch preset {
+            case .daily: #expect(after.inner == nil)
+            case .nutrition: #expect(after.inner == .protein(0))
+            case .fasting: #expect(after.inner == .fasting(0.5))
+            }
+        }
+    }
 
-        let nextDay = decoded.emptyForToday(midnight)
-        let after = NutritionRingProgress(snapshot: nextDay, at: midnight, preset: .fasting)
-        #expect(after.calories == 0)
-        #expect(after.water == 0)
-        #expect(after.inner == .fasting(0.5))
-        #expect(NutritionRingProgress(snapshot: nextDay, at: midnight, preset: .daily).inner == nil)
+    @Test(arguments: [0, 240])
+    func fastingGoalAtDiaryResetHasOneEntryWithFreshTotals(startMinutes: Int) throws {
+        var snapshot = WidgetSnapshot.placeholder
+        snapshot.dayStartMinutes = startMinutes
+        let reset = DiaryDay.nextStart(after: snapshot.dayStart.addingTimeInterval(12 * 3600), startMinutes: startMinutes)
+        let now = reset.addingTimeInterval(-10 * 60)
+        snapshot.fastingWindow = DateInterval(start: reset.addingTimeInterval(-16 * 3600), end: reset)
+        let timeline = NutritionRingTimeline(snapshot: snapshot, from: now, preset: .fasting)
+        #expect(timeline.entries.map(\.date) == [now, now.addingTimeInterval(300), reset])
+        let goal = try #require(timeline.entries.last)
+        #expect(goal.inner == .fasting(1))
+        #expect(goal.calories == 0)
+        #expect(goal.water == 0)
+    }
+
+    @Test func daytimeTimelineStopsAtTheExactGoalAndKeepsTodaysTotals() throws {
+        var snapshot = WidgetSnapshot.placeholder
+        let now = snapshot.dayStart.addingTimeInterval(12 * 3600)
+        let goal = now.addingTimeInterval(7 * 60)
+        snapshot.fastingWindow = DateInterval(start: now.addingTimeInterval(-3600), end: goal)
+        let timeline = NutritionRingTimeline(snapshot: snapshot, from: now, preset: .fasting)
+        #expect(timeline.entries.map(\.date) == [now, now.addingTimeInterval(300), goal])
+        let last = try #require(timeline.entries.last)
+        #expect(last.inner == .fasting(1))
+        #expect(last.calories == snapshot.calorieProgress)
+        #expect(last.water == snapshot.waterProgress)
+        #expect(NutritionRingTimeline(snapshot: snapshot, from: now, preset: .nutrition).entries.count == 1)
     }
 
     @Test func nutritionKeepsProteinDuringAFastAndResetsWithTheDiary() {
@@ -81,8 +119,9 @@ struct NutritionRingTests {
 
         snapshot.waterTrackingEnabled = true
         snapshot.waterCurrentMl = 3_000
-        snapshot.fastingWindow = DateInterval(start: .now, duration: 3600)
-        let complete = NutritionRingProgress(snapshot: snapshot, at: .now.addingTimeInterval(7200), preset: .fasting)
+        let start = snapshot.dayStart.addingTimeInterval(12 * 3600)
+        snapshot.fastingWindow = DateInterval(start: start, duration: 3600)
+        let complete = NutritionRingProgress(snapshot: snapshot, at: start.addingTimeInterval(7200), preset: .fasting)
         #expect(complete.water == 1)
         #expect(complete.inner == .fasting(1))
     }

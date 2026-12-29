@@ -894,6 +894,10 @@ struct calorietrackerApp: App {
     }
 
     private func wireUpFoodStoreCallback() {
+        let publishSnapshot = { [foodStore] in
+            guard let profile = UserProfile.load() else { return }
+            WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+        }
         foodStore.onEntriesChanged = { [notificationManager, foodStore, weightStore, bodyFatStore, foodHealthSync] in
             foodHealthSync.diaryChanged()
             if UserDefaults.standard.bool(forKey: "notificationsEnabled"),
@@ -902,26 +906,19 @@ struct calorietrackerApp: App {
                     foodStore: foodStore, weightStore: weightStore, bodyFatStore: bodyFatStore, profile: profile
                 )
             }
-            if let profile = UserProfile.load() {
-                WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
-            }
+            publishSnapshot()
         }
-        waterStore.onEntriesChanged = { [foodStore] in
-            guard let profile = UserProfile.load() else { return }
-            WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
-        }
+        waterStore.onEntriesChanged = publishSnapshot
         waterStore.onDiaryEdited = { [waterHealthSync, waterHealthImport] before, after in
             waterHealthSync.diaryChanged(from: before, to: after)
             waterHealthImport.diaryChanged(from: before, to: after)
         }
-        fastingStore.onSessionsChanged = { [notificationManager, fastingStore, foodStore] in
+        fastingStore.onSessionsChanged = { [notificationManager, fastingStore] in
             let enabled = UserDefaults.standard.bool(forKey: "notificationsEnabled")
                 && UserDefaults.standard.bool(forKey: FastingSettings.enabledKey)
                 && UserDefaults.standard.bool(forKey: FastingSettings.notificationEnabledKey)
             notificationManager.scheduleFastingGoal(enabled: enabled, session: fastingStore.activeSession)
-            if let profile = UserProfile.load() {
-                WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
-            }
+            publishSnapshot()
         }
         WatchSnapshotSync.shared.configureWaterLogging { [waterStore] request in
             guard UserDefaults.standard.bool(forKey: WaterSettings.enabledKey) else {

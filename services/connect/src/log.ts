@@ -5,6 +5,9 @@
  */
 export type LogLine = { event: string; route?: string; method?: string; status?: number; ms?: number; tool?: string; outcome?: string; reason?: string };
 
+// The OAuth library warns by itself, with the addresses of clients and the ids of sign-ins.
+console.warn = console.info = console.debug = () => {};
+
 export function log(line: LogLine): void { console.log(JSON.stringify(line)); }
 
 /** An unexpected error, by its kind only. */

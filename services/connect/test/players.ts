@@ -9,6 +9,7 @@ const bytes = (text: string) => new TextEncoder().encode(text);
 const base64 = (data: Uint8Array) => btoa(String.fromCharCode(...data));
 const unbase64 = (text: string) => Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0));
 const url64 = (data: Uint8Array) => base64(data).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+const anAddress = () => `10.${random(3).join(".")}`;
 const random = (size: number) => crypto.getRandomValues(new Uint8Array(size));
 
 export async function seal(key: string, link: string, kind: string, value: unknown, nonce = random(12)): Promise<string> {
@@ -32,7 +33,13 @@ export class Phone {
   link = "";
   token = "";
   key = base64(random(32));
-  constructor(readonly origin: string, readonly send: Send, readonly address = `192.0.2.${random(1)[0]}`) {}
+  readonly origin: string;
+  readonly send: Send;
+  readonly address = anAddress();
+  constructor(origin: string, send: Send) {
+    this.origin = origin;
+    this.send = send;
+  }
 
   call(method: string, path: string, body?: unknown, token = this.token): Promise<Response> {
     return this.send(new Request(`${this.origin}/v1/links${path}`, {
@@ -74,7 +81,13 @@ export class ChatGPT {
   private readonly state = url64(random(16));
   private cookies = new Map<string, string>();
 
-  constructor(readonly origin: string, readonly send: Send, readonly address = `198.51.100.${random(1)[0]}`) {}
+  readonly origin: string;
+  readonly send: Send;
+  readonly address = anAddress();
+  constructor(origin: string, send: Send) {
+    this.origin = origin;
+    this.send = send;
+  }
 
   async register(): Promise<this> {
     const answer = await this.send(new Request(`${this.origin}/oauth/register`, {

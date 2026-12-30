@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --port 8787 --var ORIGIN:http://localhost:8787",
+    "dev": "wrangler dev --port 8787 --infer-origin-from-routes=false --var ORIGIN:http://localhost:8787",
     "check": "npm run typecheck && npm test",
     "test": "vitest run",
     "e2e": "node scripts/e2e.ts",

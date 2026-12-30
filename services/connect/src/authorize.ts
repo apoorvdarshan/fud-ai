@@ -5,7 +5,7 @@ import { DEMO_LINK } from "./demo";
 import { addressOf, tooFast } from "./limits";
 import { linkOf } from "./links";
 import { log } from "./log";
-import type { SignIn } from "./oauth";
+import { revokeSignIns, type SignIn } from "./oauth";
 import { brokenPage, consentPage, type Trouble } from "./page";
 import { languageFor } from "./texts";
 import { READ, SCOPES } from "./tools";
@@ -68,10 +68,11 @@ export async function authorizePage(request: Request, bindings: Env): Promise<Re
       throw error;
     }
     if (!isReviewer && !await redeem(env, code!, signIn.link)) return await again("wrong", typed);
+    // One phone, one ChatGPT. The library would only replace a sign-in of the very same client.
+    if (!isReviewer) await revokeSignIns(env, signIn.link);
     const { redirectTo } = await env.OAUTH_PROVIDER.completeAuthorization({
       request: approved.request, userId: signIn.link, metadata: {}, scope: approved.request.scope, props: signIn,
-      // One phone, one ChatGPT. Several people can review the sample diary at once.
-      revokeExistingGrants: !isReviewer,
+      revokeExistingGrants: false,
     });
     if (!isReviewer) await linkOf(env, signIn.link).connected();
     log({ event: "sign_in", outcome: isReviewer ? "reviewer" : "connected" });

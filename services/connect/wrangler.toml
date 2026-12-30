@@ -70,6 +70,7 @@ namespace_id = "61010"
 # Invocation logs hold the URL and the headers of every request: the sign-in's state, link ids and
 # IP addresses. They stay off, and so do traces. src/log.ts writes the only lines there are.
 [observability]
+redact_query_string = true
 enabled = true
 
 [observability.logs]

@@ -2,6 +2,7 @@
 import { env } from "cloudflare:workers";
 import { OAuthError, OAuthProvider, getOAuthApi, type OAuthHelpers, type OAuthProviderOptions } from "@cloudflare/workers-oauth-provider";
 import { authorizePage } from "./authorize";
+import { withCopy } from "./chatgpt";
 import { linkOf } from "./links";
 import { log } from "./log";
 import { serveMcp } from "./mcp";
@@ -9,6 +10,8 @@ import { SCOPES } from "./tools";
 
 /** Kept only inside the grant and its tokens, encrypted so that only ChatGPT's token opens it. */
 export interface SignIn { link: string; key: string }
+
+globalThis.fetch = withCopy(globalThis.fetch.bind(globalThis));
 
 const ORIGIN = new URL(env.ORIGIN).origin;
 export const RESOURCE = `${ORIGIN}/mcp`;
@@ -38,6 +41,19 @@ const options: OAuthProviderOptions<Env> = {
 };
 
 export const provider = new OAuthProvider<Env>(options);
+
+/**
+ * What a client can read about signing in. The library also offers client secrets and signatures. ChatGPT would sign,
+ * and checking that needs another file from chatgpt.com at every renewal. PKCE and fixed addresses do without.
+ */
+export async function aboutSigningIn(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const answer = await provider.fetch(request, env, ctx);
+  if (!answer.ok || request.method !== "GET") return answer;
+  const { token_endpoint_auth_signing_alg_values_supported: _, ...about } = await answer.json<Record<string, unknown>>();
+  const headers = new Headers(answer.headers);
+  headers.delete("Content-Length");
+  return Response.json({ ...about, token_endpoint_auth_methods_supported: ["none"] }, { headers });
+}
 
 /** The library's helpers outside a request it handles. */
 export function signIns(env: Env): OAuthHelpers { return getOAuthApi(options, env); }

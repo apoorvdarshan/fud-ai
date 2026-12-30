@@ -1,6 +1,6 @@
 import { addressOf, tooFast } from "./limits";
 import { log, logFailure } from "./log";
-import { provider } from "./oauth";
+import { aboutSigningIn, provider } from "./oauth";
 import { phoneRoute, servePhone } from "./phone";
 
 export { Guesses, OneTimeCode } from "./codes";
@@ -42,6 +42,7 @@ async function serve(request: Request, env: Env, ctx: ExecutionContext, path: st
   if (path === "/oauth/register" && await tooFast(env.CREATE_LIMITER, `register|${await addressOf(request, env)}`)) {
     return Response.json({ error: "too_many_requests" }, { status: 429, headers: { "Retry-After": "60" } });
   }
+  if (path === "/.well-known/oauth-authorization-server") return aboutSigningIn(request, env, ctx);
   return provider.fetch(request, env, ctx);
 }
 

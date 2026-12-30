@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">Conectar ao ChatGPT</string>
+    <string name="chatgpt_link_intro">Pergunte ao ChatGPT sobre seu diário e deixe que ele adicione ou mude alimentos. Funciona no ChatGPT do seu celular e do computador.</string>
+    <string name="chatgpt_link_copied">Para isso funcionar, o Fud AI guarda no servidor dele uma cópia criptografada dos alimentos, da água e das metas dos seus últimos 90 dias. Fotos, notas, peso e treinos nunca são copiados.</string>
+    <string name="chatgpt_link_shared">O que o ChatGPT lê vai para a OpenAI. Desative quando quiser e a cópia será apagada.</string>
+    <string name="chatgpt_link_turn_on">Ativar</string>
+    <string name="chatgpt_link_step_open">No ChatGPT, abra Plugins e escolha Fud AI.</string>
+    <string name="chatgpt_link_step_code">Toque em Connect e digite este código.</string>
+    <string name="chatgpt_link_warning">Digite este código apenas na página do Fud AI que o ChatGPT abrir.</string>
+    <string name="chatgpt_link_valid_until">O código funciona até: %1$s</string>
+    <string name="chatgpt_link_copy_code">Copiar código</string>
+    <string name="chatgpt_link_new_code">Novo código</string>
+    <string name="chatgpt_link_open">Abrir o ChatGPT</string>
+    <string name="chatgpt_link_connected">Conectado</string>
+    <string name="chatgpt_link_last_used">Último uso pelo ChatGPT: %1$s</string>
+    <string name="chatgpt_link_writes">Deixar o ChatGPT fazer mudanças</string>
+    <string name="chatgpt_link_changes">Mudanças do ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">As mudanças do ChatGPT aparecem aqui quando o Fud AI está aberto.</string>
+    <string name="chatgpt_link_added">Adicionado</string>
+    <string name="chatgpt_link_changed">Alterado</string>
+    <string name="chatgpt_link_deleted">Apagado</string>
+    <string name="chatgpt_link_turn_off">Desativar e apagar a cópia</string>
+</resources>

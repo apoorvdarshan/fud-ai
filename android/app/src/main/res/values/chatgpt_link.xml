@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings → Connect to ChatGPT. Plugins and Connect are what ChatGPT calls them. -->
+<resources>
+    <string name="chatgpt_link_title">Connect to ChatGPT</string>
+    <string name="chatgpt_link_intro">Ask ChatGPT about your diary, and let it add or change food. Works in ChatGPT on your phone and computer.</string>
+    <string name="chatgpt_link_copied">To make this work, Fud AI keeps an encrypted copy of your last 90 days of food, water and goals on its server. Photos, notes, weight and workouts are never copied.</string>
+    <string name="chatgpt_link_shared">What ChatGPT reads goes to OpenAI. Turn this off any time and the copy is deleted.</string>
+    <string name="chatgpt_link_turn_on">Turn On</string>
+    <string name="chatgpt_link_step_open">In ChatGPT, open Plugins and choose Fud AI.</string>
+    <string name="chatgpt_link_step_code">Tap Connect and type this code.</string>
+    <string name="chatgpt_link_warning">Only type this code on the Fud AI page that ChatGPT opens.</string>
+    <string name="chatgpt_link_valid_until">Code works until %1$s</string>
+    <string name="chatgpt_link_copy_code">Copy Code</string>
+    <string name="chatgpt_link_new_code">New Code</string>
+    <string name="chatgpt_link_open">Open ChatGPT</string>
+    <string name="chatgpt_link_connected">Connected</string>
+    <string name="chatgpt_link_last_used">Last used by ChatGPT: %1$s</string>
+    <string name="chatgpt_link_writes">Let ChatGPT Make Changes</string>
+    <string name="chatgpt_link_changes">Changes by ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">Changes from ChatGPT appear here when Fud AI is open.</string>
+    <string name="chatgpt_link_added">Added</string>
+    <string name="chatgpt_link_changed">Changed</string>
+    <string name="chatgpt_link_deleted">Deleted</string>
+    <string name="chatgpt_link_turn_off">Turn Off and Delete the Copy</string>
+</resources>

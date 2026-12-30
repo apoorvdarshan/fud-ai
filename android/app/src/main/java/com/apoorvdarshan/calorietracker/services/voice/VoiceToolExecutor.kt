@@ -1391,7 +1391,7 @@ class VoiceToolExecutor(
         private const val MAX_SERVINGS = 20.0
         private const val MAX_CALORIES = 10_000.0
         private const val MAX_MACRO_G = 1_000.0
-        private const val MAX_WATER_ML = 5_000
+        internal const val MAX_WATER_ML = 5_000
         private const val MIN_FAST_MINUTES = 60
         private const val MAX_FAST_MINUTES = 7 * 24 * 60
         private const val MIN_WEIGHT_KG = 20.0

@@ -28,6 +28,10 @@ import com.apoorvdarshan.calorietracker.backup.CloudBackupCoordinator
 import com.apoorvdarshan.calorietracker.data.WeeklyChallengeRepository
 import com.apoorvdarshan.calorietracker.data.diaryDayEnds
 import com.apoorvdarshan.calorietracker.data.endOfDiaryDay
+import com.apoorvdarshan.calorietracker.services.chatgptlink.AndroidChatGptLinkSchedule
+import com.apoorvdarshan.calorietracker.services.chatgptlink.ChatGptLink
+import com.apoorvdarshan.calorietracker.services.chatgptlink.ChatGptLinkAppPorts
+import com.apoorvdarshan.calorietracker.services.chatgptlink.ChatGptLinkSnapshot
 import com.apoorvdarshan.calorietracker.services.computerlink.AndroidComputerLinkPorts
 import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLink
 import com.apoorvdarshan.calorietracker.services.computerlink.ComputerLinkActions
@@ -113,6 +117,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
@@ -259,6 +264,7 @@ open class FudAIApp : Application() {
         ExerciseRepository.warm(this)
         appScope.launch { WidgetRefreshScheduler.onAppStarted(this@FudAIApp) }.join()
         container.widgetSnapshotWriter.observe().launchIn(appScope)
+        appScope.launch { container.chatGptLink.start() }.join()
         // Older Android builds removed food rows without removing their JPEGs.
         // Prune only unreferenced files; logged foods, saved meals, and pending
         // analysis drafts remain untouched.
@@ -665,6 +671,47 @@ class AppContainer(app: FudAIApp) {
                 assistantCatalog = VoiceToolCatalog.bundled(appContext)
             )
         })
+    }
+
+    /** Settings → Connect to ChatGPT. Nothing is sent or scheduled while it is off. */
+    val chatGptLink: ChatGptLink by lazy {
+        val ports = ChatGptLinkAppPorts(AndroidVoiceAppPorts(this, NoVoiceUi)) { foodRepository.addEntry(it, duringFast = true) }
+        ChatGptLink(
+            scope = CoroutineScope(
+                SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, throwable ->
+                    Log.e("AppContainer", "Connect to ChatGPT failed", throwable)
+                }
+            ),
+            load = { keyStore.load(CHATGPT_LINK_KEY) },
+            save = { if (it == null) keyStore.delete(CHATGPT_LINK_KEY) else keyStore.save(CHATGPT_LINK_KEY, it) },
+            diary = {
+                ChatGptLinkSnapshot(
+                    foods = foodRepository.loggedEntries.first(),
+                    water = if (prefs.waterTrackingEnabled.first()) prefs.waterEntries.first() else null,
+                    profile = prefs.userProfile.first(),
+                    nutrientGoals = prefs.optionalNutrientGoals.first(),
+                    waterGoalMl = prefs.waterDailyGoalMl.first(),
+                    dayStartMinutes = prefs.dayStartMinutes.first(),
+                    appVersion = BuildConfig.VERSION_NAME
+                )
+            },
+            // The settings are read again for every change to any of them, the diary is not.
+            diaryChanges = combine(
+                foodRepository.loggedEntries, prefs.waterEntries, prefs.userProfile, prefs.dayStartMinutes,
+                combine(prefs.optionalNutrientGoals, prefs.waterTrackingEnabled, prefs.waterDailyGoalMl, ::Triple).distinctUntilChanged()
+            ) { _, _, _, _, _ -> },
+            foods = ports::foodEntries,
+            makeActions = {
+                ComputerLinkActions(
+                    app = ports,
+                    extra = AndroidComputerLinkPorts(this),
+                    catalog = ComputerLinkCatalog.bundled(appContext),
+                    assistantCatalog = VoiceToolCatalog.bundled(appContext)
+                )
+            },
+            schedule = AndroidChatGptLinkSchedule(appContext),
+            firstFrame = { FirstFrame.drawn.first { it } }
+        )
     }
 
     /** The opt-in weight study. Nothing is sent for anyone who didn't join. */
@@ -1142,3 +1189,4 @@ object FirstFrame {
 }
 
 private const val WEIGHT_STUDY_KEY = "weight_study_participation"
+private const val CHATGPT_LINK_KEY = "chatgpt_link"

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">Se connecter à ChatGPT</string>
+    <string name="chatgpt_link_intro">Posez à ChatGPT des questions sur votre journal et laissez-le ajouter ou modifier des aliments. Fonctionne dans ChatGPT sur votre téléphone et votre ordinateur.</string>
+    <string name="chatgpt_link_copied">Pour que cela fonctionne, Fud AI conserve sur son serveur une copie chiffrée de vos aliments, de votre eau et de vos objectifs des 90 derniers jours. Les photos, les notes, le poids et les entraînements ne sont jamais copiés.</string>
+    <string name="chatgpt_link_shared">Ce que ChatGPT lit est transmis à OpenAI. Désactivez cette option quand vous voulez et la copie sera supprimée.</string>
+    <string name="chatgpt_link_turn_on">Activer</string>
+    <string name="chatgpt_link_step_open">Dans ChatGPT, ouvrez Plugins et choisissez Fud AI.</string>
+    <string name="chatgpt_link_step_code">Touchez Connect et saisissez ce code.</string>
+    <string name="chatgpt_link_warning">Saisissez ce code uniquement sur la page Fud AI ouverte par ChatGPT.</string>
+    <string name="chatgpt_link_valid_until">Code valable jusqu’à : %1$s</string>
+    <string name="chatgpt_link_copy_code">Copier le code</string>
+    <string name="chatgpt_link_new_code">Nouveau code</string>
+    <string name="chatgpt_link_open">Ouvrir ChatGPT</string>
+    <string name="chatgpt_link_connected">Connecté</string>
+    <string name="chatgpt_link_last_used">Dernière utilisation par ChatGPT : %1$s</string>
+    <string name="chatgpt_link_writes">Laisser ChatGPT faire des modifications</string>
+    <string name="chatgpt_link_changes">Modifications de ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">Les modifications de ChatGPT apparaissent ici quand Fud AI est ouverte.</string>
+    <string name="chatgpt_link_added">Ajouté</string>
+    <string name="chatgpt_link_changed">Modifié</string>
+    <string name="chatgpt_link_deleted">Supprimé</string>
+    <string name="chatgpt_link_turn_off">Désactiver et supprimer la copie</string>
+</resources>

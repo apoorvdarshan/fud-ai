@@ -65,6 +65,7 @@ import com.apoorvdarshan.calorietracker.ui.settings.AllergenSensitivitiesScreen
 import com.apoorvdarshan.calorietracker.ui.settings.CalculationMethodsScreen
 import com.apoorvdarshan.calorietracker.ui.settings.NutrientColorsScreen
 import com.apoorvdarshan.calorietracker.ui.settings.OptionalNutrientGoalsScreen
+import com.apoorvdarshan.calorietracker.ui.settings.SettingsCategory
 import com.apoorvdarshan.calorietracker.ui.settings.SettingsScreen
 import com.apoorvdarshan.calorietracker.ui.settings.SettingsViewModel
 import com.apoorvdarshan.calorietracker.ui.workouts.WorkoutsScreen
@@ -98,7 +99,9 @@ internal fun FudAINavHost(
     quickActionRequest: QuickActionRequest? = null,
     onQuickActionHandled: (Long) -> Unit = {},
     voiceLaunchRequest: Long? = null,
-    onVoiceLaunchHandled: (Long) -> Unit = {}
+    onVoiceLaunchHandled: (Long) -> Unit = {},
+    settingsPageRequest: SettingsCategory? = null,
+    onSettingsPageHandled: () -> Unit = {}
 ) {
     val startOnboarding = startup.startOnboarding
     LaunchedEffect(Unit) { onFirstContentReady() }
@@ -320,7 +323,7 @@ internal fun FudAINavHost(
                         }
                     }
                     // A section opens from the Settings screen itself; none means the hub.
-                    if (request.section == null) settingsPopToRootTick++
+                    if (request.section == null && !request.hasPage) settingsPopToRootTick++
                 }
             }
         }
@@ -332,6 +335,14 @@ internal fun FudAINavHost(
         if (currentRoute == null || currentRoute == FudAIRoutes.ONBOARDING) return@LaunchedEffect
         container.voiceAssistant.requestStart()
         onVoiceLaunchHandled(request)
+    }
+
+    // A link from outside the app, also one that started it. Before onboarding is done it does nothing.
+    LaunchedEffect(settingsPageRequest, currentRoute) {
+        val page = settingsPageRequest ?: return@LaunchedEffect
+        if (currentRoute == null) return@LaunchedEffect
+        if (currentRoute != FudAIRoutes.ONBOARDING) container.navigator.showSettings(page)
+        onSettingsPageHandled()
     }
 
     val glassBackdrop = rememberGlassBackdrop()

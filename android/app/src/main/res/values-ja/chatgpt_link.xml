@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">ChatGPTに接続</string>
+    <string name="chatgpt_link_intro">日記についてChatGPTに質問したり、食事の追加や変更を任せたりできます。スマートフォンとコンピュータのChatGPTで使えます。</string>
+    <string name="chatgpt_link_copied">この機能のため、Fud AIは過去90日分の食事、水分、目標の暗号化されたコピーをサーバーに保管します。写真、メモ、体重、ワークアウトがコピーされることはありません。</string>
+    <string name="chatgpt_link_shared">ChatGPTが読み取った内容はOpenAIに送られます。いつでもオフにでき、コピーは削除されます。</string>
+    <string name="chatgpt_link_turn_on">オンにする</string>
+    <string name="chatgpt_link_step_open">ChatGPTで「Plugins」を開き、Fud AIを選びます。</string>
+    <string name="chatgpt_link_step_code">「Connect」をタップして、このコードを入力します。</string>
+    <string name="chatgpt_link_warning">このコードは、ChatGPTが開くFud AIのページでのみ入力してください。</string>
+    <string name="chatgpt_link_valid_until">コードの有効期限：%1$s</string>
+    <string name="chatgpt_link_copy_code">コードをコピー</string>
+    <string name="chatgpt_link_new_code">新しいコード</string>
+    <string name="chatgpt_link_open">ChatGPTを開く</string>
+    <string name="chatgpt_link_connected">接続済み</string>
+    <string name="chatgpt_link_last_used">ChatGPTの最終使用：%1$s</string>
+    <string name="chatgpt_link_writes">ChatGPTによる変更を許可</string>
+    <string name="chatgpt_link_changes">ChatGPTによる変更</string>
+    <string name="chatgpt_link_changes_footer">ChatGPTによる変更は、Fud AIを開いているときにここに表示されます。</string>
+    <string name="chatgpt_link_added">追加</string>
+    <string name="chatgpt_link_changed">変更</string>
+    <string name="chatgpt_link_deleted">削除</string>
+    <string name="chatgpt_link_turn_off">オフにしてコピーを削除</string>
+</resources>

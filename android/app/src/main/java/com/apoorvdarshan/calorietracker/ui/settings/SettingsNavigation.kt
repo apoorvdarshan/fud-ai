@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
@@ -68,6 +69,7 @@ internal enum class SettingsCategory(
     SPEECH_TO_TEXT(R.string.settings_section_speech, Icons.Outlined.Mic),
     VOICE_ASSISTANT(R.string.settings_category_voice_assistant, Icons.Outlined.RecordVoiceOver),
     COMPUTER_LINK(R.string.computer_link_title, Icons.Outlined.Computer),
+    CHATGPT_LINK(R.string.chatgpt_link_title, Icons.Outlined.Forum),
     APP_PREFERENCES(R.string.settings_section_app, Icons.Outlined.Tune),
     WORKOUT(R.string.settings_section_workout, Icons.Outlined.FitnessCenter),
     HEALTH_DATA(R.string.settings_section_health, Icons.Outlined.Favorite),
@@ -104,13 +106,13 @@ internal enum class SettingsCategory(
             PERSONAL_INFO, HEALTH_DATA -> AppMeaning.Body
             TRACKING_NOTIFICATIONS -> AppMeaning.Food
             WORKOUT -> AppMeaning.EnergyBurn
-            GOALS_NUTRITION, AI_ACCESS, AI_PROVIDERS, SPEECH_TO_TEXT, VOICE_ASSISTANT, COMPUTER_LINK, SUPPORT -> AppColors.Calorie
+            GOALS_NUTRITION, AI_ACCESS, AI_PROVIDERS, SPEECH_TO_TEXT, VOICE_ASSISTANT, COMPUTER_LINK, CHATGPT_LINK, SUPPORT -> AppColors.Calorie
             APP_PREFERENCES, DATA_MANAGEMENT, APP_UPDATES, HELP_FEEDBACK, COMMUNITY, LEGAL -> settingsGrey
         }
 
     /** Whether the page shows values from [SettingsViewModel]'s stored-settings snapshot. */
     val readsSettingsSnapshot: Boolean
-        get() = aboutCategory == null && this != VOICE_ASSISTANT && this != COMPUTER_LINK && this != AI_ACCESS
+        get() = aboutCategory == null && this !in setOf(VOICE_ASSISTANT, COMPUTER_LINK, CHATGPT_LINK, AI_ACCESS)
 
     /** The voice assistant's name for this category (`open_screen` / `get_app_state`). */
     val voiceSection: VoiceSettingsSection?
@@ -121,7 +123,7 @@ internal enum class SettingsCategory(
             AI_ACCESS, AI_PROVIDERS -> VoiceSettingsSection.AI_PROVIDERS
             SPEECH_TO_TEXT -> VoiceSettingsSection.SPEECH
             VOICE_ASSISTANT -> VoiceSettingsSection.VOICE_ASSISTANT
-            COMPUTER_LINK -> null
+            COMPUTER_LINK, CHATGPT_LINK -> null
             APP_PREFERENCES -> VoiceSettingsSection.APPEARANCE
             WORKOUT -> VoiceSettingsSection.WORKOUTS
             HEALTH_DATA -> VoiceSettingsSection.HEALTH

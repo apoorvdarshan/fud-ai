@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">ChatGPT से कनेक्ट करें</string>
+    <string name="chatgpt_link_intro">ChatGPT से अपनी डायरी के बारे में पूछें, और उसे खाना जोड़ने या बदलने दें। यह आपके फ़ोन और कंप्यूटर पर ChatGPT में काम करता है।</string>
+    <string name="chatgpt_link_copied">इसके काम करने के लिए Fud AI आपके पिछले 90 दिनों के खाने, पानी और लक्ष्यों की एन्क्रिप्टेड कॉपी अपने सर्वर पर रखता है। फ़ोटो, नोट्स, वज़न और वर्कआउट कभी कॉपी नहीं होते।</string>
+    <string name="chatgpt_link_shared">ChatGPT जो पढ़ता है वह OpenAI को जाता है। इसे कभी भी बंद करें और कॉपी हटा दी जाएगी।</string>
+    <string name="chatgpt_link_turn_on">चालू करें</string>
+    <string name="chatgpt_link_step_open">ChatGPT में Plugins खोलें और Fud AI चुनें।</string>
+    <string name="chatgpt_link_step_code">Connect पर टैप करें और यह कोड लिखें।</string>
+    <string name="chatgpt_link_warning">यह कोड सिर्फ़ Fud AI के उस पेज पर लिखें जिसे ChatGPT खोलता है।</string>
+    <string name="chatgpt_link_valid_until">कोड %1$s तक काम करेगा</string>
+    <string name="chatgpt_link_copy_code">कोड कॉपी करें</string>
+    <string name="chatgpt_link_new_code">नया कोड</string>
+    <string name="chatgpt_link_open">ChatGPT खोलें</string>
+    <string name="chatgpt_link_connected">कनेक्ट है</string>
+    <string name="chatgpt_link_last_used">ChatGPT ने पिछली बार इस्तेमाल किया: %1$s</string>
+    <string name="chatgpt_link_writes">ChatGPT को बदलाव करने दें</string>
+    <string name="chatgpt_link_changes">ChatGPT के बदलाव</string>
+    <string name="chatgpt_link_changes_footer">ChatGPT के बदलाव Fud AI खुला होने पर यहाँ दिखते हैं।</string>
+    <string name="chatgpt_link_added">जोड़ा गया</string>
+    <string name="chatgpt_link_changed">बदला गया</string>
+    <string name="chatgpt_link_deleted">हटाया गया</string>
+    <string name="chatgpt_link_turn_off">बंद करें और कॉपी हटाएँ</string>
+</resources>

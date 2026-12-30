@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">Připojit k ChatGPT</string>
+    <string name="chatgpt_link_intro">Ptejte se ChatGPT na svůj deník a nechte ho přidávat nebo měnit jídlo. Funguje v ChatGPT v telefonu i na počítači.</string>
+    <string name="chatgpt_link_copied">Aby to fungovalo, Fud AI uchovává na svém serveru zašifrovanou kopii jídla, vody a cílů za posledních 90 dní. Fotky, poznámky, váha a tréninky se nikdy nekopírují.</string>
+    <string name="chatgpt_link_shared">Co ChatGPT přečte, odešle se společnosti OpenAI. Můžete to kdykoli vypnout a kopie se smaže.</string>
+    <string name="chatgpt_link_turn_on">Zapnout</string>
+    <string name="chatgpt_link_step_open">V ChatGPT otevřete Plugins a vyberte Fud AI.</string>
+    <string name="chatgpt_link_step_code">Klepněte na Connect a zadejte tento kód.</string>
+    <string name="chatgpt_link_warning">Tento kód zadávejte jen na stránce Fud AI, kterou otevře ChatGPT.</string>
+    <string name="chatgpt_link_valid_until">Kód platí do %1$s</string>
+    <string name="chatgpt_link_copy_code">Kopírovat kód</string>
+    <string name="chatgpt_link_new_code">Nový kód</string>
+    <string name="chatgpt_link_open">Otevřít ChatGPT</string>
+    <string name="chatgpt_link_connected">Připojeno</string>
+    <string name="chatgpt_link_last_used">ChatGPT naposledy použil: %1$s</string>
+    <string name="chatgpt_link_writes">Povolit ChatGPT provádět změny</string>
+    <string name="chatgpt_link_changes">Změny od ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">Změny od ChatGPT se tu objeví, když je Fud AI otevřená.</string>
+    <string name="chatgpt_link_added">Přidáno</string>
+    <string name="chatgpt_link_changed">Změněno</string>
+    <string name="chatgpt_link_deleted">Smazáno</string>
+    <string name="chatgpt_link_turn_off">Vypnout a smazat kopii</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">ChatGPT-yə qoşul</string>
+    <string name="chatgpt_link_intro">ChatGPT-dən gündəliyiniz haqqında soruşun, qoy o, yemək əlavə etsin və ya dəyişsin. Telefonunuzda və kompüterinizdə ChatGPT-də işləyir.</string>
+    <string name="chatgpt_link_copied">Bunun işləməsi üçün Fud AI son 90 günün yemək, su və hədəflərinin şifrələnmiş nüsxəsini öz serverində saxlayır. Fotolar, qeydlər, çəki və məşqlər heç vaxt kopyalanmır.</string>
+    <string name="chatgpt_link_shared">ChatGPT-nin oxuduqları OpenAI-a göndərilir. Bunu istənilən vaxt söndürün, nüsxə silinəcək.</string>
+    <string name="chatgpt_link_turn_on">Yandır</string>
+    <string name="chatgpt_link_step_open">ChatGPT-də Plugins bölməsini açın və Fud AI-ı seçin.</string>
+    <string name="chatgpt_link_step_code">Connect düyməsinə toxunun və bu kodu yazın.</string>
+    <string name="chatgpt_link_warning">Bu kodu yalnız ChatGPT-nin açdığı Fud AI səhifəsində yazın.</string>
+    <string name="chatgpt_link_valid_until">Kod bu vaxta qədər işləyir: %1$s</string>
+    <string name="chatgpt_link_copy_code">Kodu kopyala</string>
+    <string name="chatgpt_link_new_code">Yeni kod</string>
+    <string name="chatgpt_link_open">ChatGPT-ni aç</string>
+    <string name="chatgpt_link_connected">Qoşulub</string>
+    <string name="chatgpt_link_last_used">ChatGPT son dəfə istifadə edib: %1$s</string>
+    <string name="chatgpt_link_writes">ChatGPT dəyişiklik edə bilsin</string>
+    <string name="chatgpt_link_changes">ChatGPT-nin dəyişiklikləri</string>
+    <string name="chatgpt_link_changes_footer">ChatGPT-nin dəyişiklikləri Fud AI açıq olanda burada görünür.</string>
+    <string name="chatgpt_link_added">Əlavə edildi</string>
+    <string name="chatgpt_link_changed">Dəyişdirildi</string>
+    <string name="chatgpt_link_deleted">Silindi</string>
+    <string name="chatgpt_link_turn_off">Söndür və nüsxəni sil</string>
+</resources>

@@ -18,7 +18,7 @@ sealed interface NavRequest {
     data class Tab(val route: String) : NavRequest
 
     /** Show Settings, at its hub or straight in one section. */
-    data class Settings(val section: VoiceSettingsSection?) : NavRequest
+    data class Settings(val section: VoiceSettingsSection?, /** A page the voice assistant has no name for. */ val hasPage: Boolean = false) : NavRequest
     data class About(val section: AboutSettingsCategory) : NavRequest
 }
 
@@ -125,7 +125,7 @@ class AppNavigator(
 
     internal fun showSettings(category: SettingsCategory, target: SettingsTarget = SettingsTarget.TOP) {
         pendingSettingsPage.value = category to target
-        _requests.tryEmit(NavRequest.Settings(category.voiceSection))
+        _requests.tryEmit(NavRequest.Settings(category.voiceSection, hasPage = true))
     }
 
     fun showHomeDate(date: LocalDate) {

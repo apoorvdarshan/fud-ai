@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">الاتصال بـ ChatGPT</string>
+    <string name="chatgpt_link_intro">اسأل ChatGPT عن يومياتك، ودعه يضيف الطعام أو يغيّره. يعمل في ChatGPT على هاتفك وعلى الكمبيوتر.</string>
+    <string name="chatgpt_link_copied">لكي يعمل هذا، يحتفظ Fud AI على خادمه بنسخة مشفّرة من الطعام والماء والأهداف لآخر 90 يومًا. لا تُنسخ الصور والملاحظات والوزن والتمارين أبدًا.</string>
+    <string name="chatgpt_link_shared">ما يقرؤه ChatGPT يصل إلى OpenAI. يمكنك إيقاف هذا في أي وقت، وعندها تُحذف النسخة.</string>
+    <string name="chatgpt_link_turn_on">تشغيل</string>
+    <string name="chatgpt_link_step_open">في ChatGPT، افتح Plugins واختر Fud AI.</string>
+    <string name="chatgpt_link_step_code">اضغط على Connect واكتب هذا الرمز.</string>
+    <string name="chatgpt_link_warning">لا تكتب هذا الرمز إلا في صفحة Fud AI التي يفتحها ChatGPT.</string>
+    <string name="chatgpt_link_valid_until">الرمز صالح حتى %1$s</string>
+    <string name="chatgpt_link_copy_code">نسخ الرمز</string>
+    <string name="chatgpt_link_new_code">رمز جديد</string>
+    <string name="chatgpt_link_open">فتح ChatGPT</string>
+    <string name="chatgpt_link_connected">متصل</string>
+    <string name="chatgpt_link_last_used">آخر استخدام من ChatGPT: %1$s</string>
+    <string name="chatgpt_link_writes">السماح لـ ChatGPT بإجراء تغييرات</string>
+    <string name="chatgpt_link_changes">تغييرات ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">تظهر تغييرات ChatGPT هنا عندما يكون Fud AI مفتوحًا.</string>
+    <string name="chatgpt_link_added">تمت الإضافة</string>
+    <string name="chatgpt_link_changed">تم التغيير</string>
+    <string name="chatgpt_link_deleted">تم الحذف</string>
+    <string name="chatgpt_link_turn_off">إيقاف وحذف النسخة</string>
+</resources>

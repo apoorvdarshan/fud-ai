@@ -148,8 +148,8 @@ nonisolated enum CardioDistance {
 
     static func rateUnit(_ rate: CardioRate, metric: Bool) -> String {
         switch (rate, metric) {
-        case (.pace, true): String(localized: "/km", table: table)
-        case (.pace, false): String(localized: "/mi", table: table)
+        case (.pace, true): String(localized: "pace.km", defaultValue: "/km", table: table)
+        case (.pace, false): String(localized: "pace.mi", defaultValue: "/mi", table: table)
         case (.speed, true): String(localized: "km/h", table: table)
         case (.speed, false): String(localized: "mph", table: table)
         case (.pace100, true): String(localized: "/100 m", table: table)

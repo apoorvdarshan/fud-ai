@@ -222,7 +222,7 @@ class ChatGptLink internal constructor(
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
-            Log.w(TAG, "The server didn't answer", error)
+            warn("The server didn't answer", error)
             // The page shows that this is off when the server no longer has the link.
             if ((error as? ChatGptLinkHttpException)?.isUnknownLink != true) _state.update { it.copy(couldNotConnect = true) }
         } finally {
@@ -280,7 +280,7 @@ class ChatGptLink internal constructor(
             throw cancelled
         } catch (error: Exception) {
             (error as? ChatGptLinkHttpException)?.retryAfterSeconds?.let { notBefore = now().plusSeconds(it) }
-            Log.w(TAG, "Sync will be tried again", error)
+            warn("Sync will be tried again", error)
             // Nothing is left to send when the server no longer has the link.
             saved.record == null
         }
@@ -433,6 +433,12 @@ class ChatGptLink internal constructor(
         const val DAYS_PER_CALL = 31
         /** A call can have 2 MB. This leaves room for the state. */
         const val BYTES_PER_CALL = 1_500_000
+
+        /** Without the error's own text, which could quote the server's answer. Plain unit tests have no log. */
+        fun warn(message: String, error: Exception) {
+            val reason = (error as? ChatGptLinkHttpException)?.status?.toString() ?: error.javaClass.simpleName
+            runCatching { Log.w(TAG, "$message ($reason)") }
+        }
 
         fun instant(text: String): Instant? = runCatching { Instant.parse(text) }.getOrNull()
         fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull

@@ -81,10 +81,9 @@ enum ChallengeGroupCode {
         "https://\(MealShare.webHost)/\(page)#\(code)"
     }
 
-    /// The code of an invite link, nil for every other link and for a malformed code. Empty for the
-    /// website's button on a page without a code, which opens the join screen to type one.
+    /// The code of an invite link, nil for every other link and for a malformed code. Empty for a
+    /// link without one, which opens the join screen to type it.
     static func code(from url: URL) -> String? {
-        let isAppLink = url.scheme?.lowercased() == MealShare.scheme
         let isInvite = switch url.scheme?.lowercased() {
         case "https": [MealShare.webHost, "fud-ai.app"].contains(url.host()?.lowercased() ?? "") && ["/\(page)", "/\(page)/"].contains(url.path())
         case MealShare.scheme: url.host() == page
@@ -92,7 +91,7 @@ enum ChallengeGroupCode {
         }
         guard isInvite else { return nil }
         let fragment = url.fragment(percentEncoded: false) ?? ""
-        return fragment.isEmpty && isAppLink ? "" : normalized(fragment)
+        return fragment.isEmpty ? "" : normalized(fragment)
     }
 
     static func inviteText(_ group: ChallengeGroup) -> String {

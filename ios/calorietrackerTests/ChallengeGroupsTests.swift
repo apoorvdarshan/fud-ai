@@ -24,11 +24,13 @@ struct ChallengeGroupsTests {
         #expect(try code("https://www.fud-ai.app/join-challenge#ABCDEFGHJK") == "ABCDEFGHJK")
         #expect(try code("https://fud-ai.app/join-challenge/#abcde-fghjk") == "ABCDEFGHJK")
         #expect(try code("fudai://join-challenge#ABCDEFGHJK") == "ABCDEFGHJK")
-        #expect(try code("fudai://join-challenge") == "", "The website's button without a code: type one.")
+        for link in ["fudai://join-challenge", "https://www.fud-ai.app/join-challenge", "https://www.fud-ai.app/join-challenge#"] {
+            #expect(try code(link) == "", "No code opens the empty join screen: \(link)")
+        }
         for link in [
             "fudai://join-challenge#ABC", "fudai://add-meal#ABCDEFGHJK",
-            "https://www.fud-ai.app/join-challenge", "https://www.fud-ai.app/join-challenge#", "https://www.fud-ai.app/join-challenge#ABC",
-            "https://www.fud-ai.app/join-challenge#ABCDEFGHJ0", "https://www.fud-ai.app/join-challenge?code=ABCDEFGHJK",
+            "https://www.fud-ai.app/join-challenge#ABC",
+            "https://www.fud-ai.app/join-challenge#ABCDEFGHJ0",
             "https://www.fud-ai.app/add-meal#ABCDEFGHJK", "https://example.com/join-challenge#ABCDEFGHJK",
             "http://www.fud-ai.app/join-challenge#ABCDEFGHJK",
         ] {

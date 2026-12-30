@@ -47,6 +47,14 @@
   X-Robots-Tag: noindex
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
+# Challenge group invites: the code is after the # and stays in the browser. Nothing
+# third-party runs here that could read it.
+/join-challenge
+  Referrer-Policy: no-referrer
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Robots-Tag: noindex
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
 /downloads/*
   Content-Type: application/octet-stream
   Cache-Control: public, max-age=3600

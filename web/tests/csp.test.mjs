@@ -67,6 +67,18 @@ it("locks down the page people return to after signing in with OpenRouter or Hug
   }
 });
 
+it("keeps everything third-party away from invite codes", () => {
+  const headers = headersFor("/join-challenge");
+  expect(headers["cache-control"]).toEqual(["public, max-age=0, must-revalidate, no-transform"]);
+  expect(headers["referrer-policy"].at(-1)).toBe("no-referrer");
+  expect(headers["x-robots-tag"]).toEqual(["noindex"]);
+  for (const directive of ["script-src", "style-src", "img-src", "font-src"]) expect(allows("/join-challenge", directive, "'self'")).toBe(true);
+  for (const source of ["'unsafe-inline'", "https://static.cloudflareinsights.com"]) expect(allows("/join-challenge", "script-src", source)).toBe(false);
+  for (const source of ["'self'", "https://cloudflareinsights.com", "https://visits.apoorvdarshan.com"]) {
+    expect(allows("/join-challenge", "connect-src", source)).toBe(false);
+  }
+});
+
 it("sends the Hugging Face client file as JSON", () => {
   expect(headersFor("/.well-known/oauth-cimd")["content-type"]).toEqual(["application/json; charset=utf-8"]);
 });

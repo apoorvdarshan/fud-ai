@@ -277,6 +277,7 @@ main, .download { overflow-x: clip; }
 .utility-card .total { text-align: end; border-top: 3px solid var(--ink); padding-top: .6rem; }
 .utility-card .cta { width: 100%; margin-block: 1.1rem .6rem; }
 .utility-card li { margin-bottom: .65rem; }
+.invite-code { margin-top: 1.1rem; padding: 1rem .6rem; border-radius: 1rem; background: var(--well); text-align: center; font: 700 clamp(1.5rem, 8vw, 2.3rem)/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; white-space: nowrap; user-select: all; }
 
 @media (max-width: 58rem) {
   .site-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }

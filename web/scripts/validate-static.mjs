@@ -16,6 +16,7 @@ const requiredFiles = [
   "flash.css",
   "flash-demo.js",
   "index.html",
+  "join-challenge.html",
   "open-source-calorie-tracker.html",
   "privacy.html",
   "robots.txt",

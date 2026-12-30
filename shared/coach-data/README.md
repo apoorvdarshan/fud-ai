@@ -25,6 +25,19 @@ measurements, saved foods, insights and where things are in the app.
 - Never part of an answer: API keys, server addresses, names or points of other
   Challenge participants.
 
+## Distance
+
+Cardio has a distance ([`shared/cardio`](../cardio/README.md)). To the AI it is always
+`distance_km`, rounded to 2 decimals, and left out when there is none.
+
+- Read: each exercise of `get_workout_history` and `get_workout_plans`, each exercise of
+  `get_training_summary` (the total) and each workout of `get_health_workouts`.
+- Written: `workout.draft` (the text workout logger), `log_cardio`, a computer's
+  `log_workout`, and `propose_add_exercise_to_day`, which takes it for today or earlier only,
+  like `duration_minutes`.
+- One that is not a number above 0 and at most 1,000, or that is given for an exercise that
+  isn't in `activities.json`, is ignored; the rest is still saved.
+
 ## The guide
 
 Each topic in `guide` says how to do one thing. `ios` and `android` replace `how`

@@ -767,6 +767,7 @@ struct IngredientEditorSheet: View {
                 Section("Ingredient") {
                     TextField("Name", text: $name)
                     valueRow("Weight", text: box(\.grams) { $0.setWeight($1) }, unit: "g", sum: .ingredientWeight)
+                    KitchenScaleButton { numbers.setWeight(MacroValueFormatter.string($0)) }
                     valueRow("Calories", text: box(\.calories) { $0.setCalories($1) }, unit: energyUnit.symbol, sum: .calories)
                 }
                 .listRowBackground(AppColors.appCard)

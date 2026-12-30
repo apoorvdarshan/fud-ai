@@ -29,6 +29,7 @@ enum CloudBackupPolicy {
         // The Bluetooth scale chosen on this phone. Its identifier is only valid on
         // the device that found it, so another phone has to find the scale itself.
         BluetoothScaleManager.pairedScaleKey,
+        KitchenScaleManager.rememberedKey,
         // Joining the weight study is an answer given on this phone.
         WeightStudyStore.sharingKey,
         WeightStudyStore.introSeenKey,

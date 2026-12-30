@@ -1263,6 +1263,7 @@ final class VoiceAssistantToolExecutor {
         let exercises: [[String: Any]] = draft.exercises.map { exercise in
             var item: [String: Any] = ["name": exercise.name]
             if !exercise.minutes.isEmpty { item["minutes"] = Double(exercise.minutes) ?? exercise.minutes }
+            if let distance = CardioDistance.kilometers(exercise.distance) { item["distance_km"] = distance }
             if !exercise.sets.isEmpty {
                 item["sets"] = exercise.sets.map { set -> [String: Any] in
                     var value: [String: Any] = [:]
@@ -1298,6 +1299,9 @@ final class VoiceAssistantToolExecutor {
         var parts = [exercise.name]
         if let minutes = Double(exercise.minutes), minutes > 0 {
             parts.append(String(localized: "\(MacroValueFormatter.string(minutes)) min"))
+        }
+        if let meters = exercise.distance {
+            parts.append(CardioDistance.distance(meters, sport: exercise.cardioSport, metric: CardioDistance.usesMetric))
         }
         if !exercise.sets.isEmpty {
             let reps = exercise.sets.map(\.reps).filter { !$0.isEmpty }
@@ -1400,7 +1404,8 @@ final class VoiceAssistantToolExecutor {
             minutes: MacroValueFormatter.string(minutes.rounded()),
             unit: currentWeightUnit.rawValue,
             intensity: "moderate",
-            sets: []
+            sets: [],
+            distanceMeters: CardioDistance.meters(fromKilometers: arguments["distance_km"])
         )
         let draft = WorkoutTextDraft(date: StrengthWorkoutStore.dateKey(for: day), exercises: [exercise])
         do {
@@ -1409,10 +1414,14 @@ final class VoiceAssistantToolExecutor {
             return analysisFailure(error)
         }
         let minutesInt = Int(minutes.rounded())
+        let kilometers = CardioDistance.kilometers(exercise.distance)
+        let distanceText = exercise.distance.map {
+            " · " + CardioDistance.distance($0, sport: exercise.cardioSport, metric: CardioDistance.usesMetric)
+        } ?? ""
         let change = Change(
-            summary: "Log \(minutesInt) minutes of \(exercise.name) on \(draft.date)",
-            pendingText: String(localized: "Log \(exercise.name) · \(minutesInt) min"),
-            doneText: String(localized: "Logged \(exercise.name) · \(minutesInt) min"),
+            summary: "Log \(minutesInt) minutes\(kilometers.map { " and \($0) km" } ?? "") of \(exercise.name) on \(draft.date)",
+            pendingText: String(localized: "Log \(exercise.name) · \(minutesInt) min") + distanceText,
+            doneText: String(localized: "Logged \(exercise.name) · \(minutesInt) min") + distanceText,
             apply: { [stores] in
                 let previousBurn = stores.workouts.caloriesBurned(on: day)
                 do {
@@ -1422,6 +1431,7 @@ final class VoiceAssistantToolExecutor {
                 }
                 let burned = self.recalculateBurn(on: day, extraCalories: explicitCalories.map { Int($0.rounded()) }, excluding: exercise.id)
                 var payload: [String: Any] = ["activity": exercise.name, "minutes": minutesInt, "date": draft.date]
+                if let kilometers { payload["distance_km"] = kilometers }
                 if let burned { payload["day_calories_burned"] = burned }
                 return .done(payload, revert: { [weak executor = self, stores] in
                     guard stores.workouts.exercises(for: day).contains(where: { $0.id == exercise.id }) else { return false }

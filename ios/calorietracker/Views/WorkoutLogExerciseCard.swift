@@ -4,7 +4,7 @@ import UIKit
 // MARK: - Planned workout cards
 
 struct WorkoutLogSetFocus: Hashable {
-    enum Field: Hashable { case weight, reps, rpe }
+    enum Field: Hashable { case weight, reps, rpe, distance }
 
     let exerciseID: UUID
     let setID: UUID
@@ -31,6 +31,8 @@ struct WorkoutLogExerciseCard: View {
     let updateWeight: (UUID, String) -> Void
     let updateReps: (UUID, String) -> Void
     let updateRPE: (UUID, String) -> Void
+    let updateDistance: (Double?) -> Void
+    let updateSeconds: (Double?) -> Void
     /// The set whose rest is counting down, when it belongs to this exercise.
     var restingSetID: UUID? = nil
     /// Nil when rest is unavailable (rest timer off, or not today's log).
@@ -63,6 +65,13 @@ struct WorkoutLogExerciseCard: View {
                     Spacer(minLength: 4)
                     actions
                 }
+            }
+
+            if let sport = exercise.cardioSport {
+                CardioLogFields(
+                    exercise: exercise, sport: sport, focusedField: focusedField,
+                    updateDistance: updateDistance, updateSeconds: updateSeconds
+                )
             }
 
             if !isCardio { setRows }

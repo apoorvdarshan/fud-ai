@@ -168,6 +168,11 @@ struct ProgressTabView: View {
             bodyFatAvailable: showsBodyFatSection,
             workoutBurnAvailable: !workoutCalorieSessions.isEmpty,
             importedWorkoutsAvailable: !importedHealthWorkouts.isEmpty,
+            distanceAvailable: CardioDistanceProgress.isAvailable(
+                plans: strengthWorkoutStore.dayPlans,
+                sessions: strengthWorkoutStore.completedSessions,
+                imported: importedHealthWorkoutStore.workouts
+            ),
             stepsAvailable: healthKitEnabled
         )
     }
@@ -334,6 +339,8 @@ struct ProgressTabView: View {
                                     dateRange: dateRange
                                 )
                             }
+                        case .distance:
+                            CardioDistanceSection(dateRange: dateRange)
                         case .steps:
                             StepsChartSection(days: stepDays, dateRange: dateRange)
                         }
@@ -377,7 +384,7 @@ struct ProgressTabView: View {
                                 ) { showImportedHealthWorkoutHistory = true }
                                 .accessibilityHint("Opens imported Apple Health workout history")
                             }
-                        case .steps:
+                        case .distance, .steps:
                             EmptyView()
                         }
                     }

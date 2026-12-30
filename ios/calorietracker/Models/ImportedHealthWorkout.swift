@@ -16,6 +16,8 @@ struct ImportedHealthWorkout: Identifiable, Codable, Equatable, Hashable {
     var sourceName: String?
     var deviceName: String?
     var diaryDateKey: String
+    /// Read it through `distance`. Optional so workouts imported earlier still decode.
+    var distanceMeters: Double? = nil
 
     var durationMinutes: Int { max(1, Int(ceil(Double(durationSeconds) / 60))) }
 
@@ -61,7 +63,8 @@ struct ImportedHealthWorkout: Identifiable, Codable, Equatable, Hashable {
             totalEnergyBurned: energy,
             sourceName: sanitizedSource(workout.sourceRevision.source.name),
             deviceName: sanitizedSource(workout.device?.name),
-            diaryDateKey: StrengthWorkoutDate.key(for: day, calendar: calendar)
+            diaryDateKey: StrengthWorkoutDate.key(for: day, calendar: calendar),
+            distanceMeters: distanceMeters(of: workout)
         )
     }
 

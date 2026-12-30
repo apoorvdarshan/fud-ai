@@ -116,7 +116,7 @@ struct CoachAppDataSource {
                 activity: workout.activityTitle,
                 minutes: workout.durationMinutes,
                 calories: workout.totalEnergyBurned,
-                distanceMeters: nil,
+                distanceMeters: workout.distance,
                 source: workout.sourceName ?? workout.deviceName
             )
         })

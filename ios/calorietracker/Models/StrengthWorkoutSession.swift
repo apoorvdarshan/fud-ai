@@ -377,6 +377,8 @@ struct StrengthPlannedExercise: Identifiable, Codable, Equatable, Hashable {
     var sets: [StrengthPlannedSet]
     /// Optional so diaries created before exercise timers still decode.
     var timer: StrengthExerciseTimer?
+    /// Read it through `distance`, which leaves out what can't be one. Optional for older diaries.
+    var distanceMeters: Double?
 
     init(item: ExerciseLibraryItem) {
         itemID = item.id
@@ -429,6 +431,7 @@ struct StrengthPlannedExercise: Identifiable, Codable, Equatable, Hashable {
         } else {
             copy.sets = [StrengthPlannedSet()]
             copy.timer = nil
+            copy.distanceMeters = nil
         }
         return copy
     }
@@ -468,6 +471,8 @@ struct StrengthCompletedExercise: Identifiable, Codable, Equatable, Hashable {
     /// only drafts until the user chooses Stop & save.
     var durationSeconds: Double? = nil
     var intensity: StrengthWorkoutIntensity? = nil
+    /// Read it through `distance`. Optional so earlier records still decode.
+    var distanceMeters: Double? = nil
 }
 
 struct StrengthWorkoutSession: Identifiable, Codable, Equatable, Hashable {
@@ -479,7 +484,7 @@ struct StrengthWorkoutSession: Identifiable, Codable, Equatable, Hashable {
     let startedAt: Date
     let completedAt: Date
     let durationSeconds: Int
-    let exercises: [StrengthCompletedExercise]
+    var exercises: [StrengthCompletedExercise]
     /// A user-requested estimate for this diary day. Optional so timer-era
     /// sessions written before calorie calculation was added still decode.
     var caloriesBurned: Int? = nil

@@ -34,6 +34,7 @@ struct CoachExerciseProposal: Identifiable, Codable, Equatable {
     var sets: Int?
     var reps: Int?
     var durationMinutes: Int?
+    var distanceMeters: Double?
     /// The diary entry's id, chosen up front so Add can never append the exercise twice.
     var entryID: UUID?
 
@@ -47,6 +48,7 @@ struct CoachExerciseProposal: Identifiable, Codable, Equatable {
         case .addToDay:
             return itemID == other.itemID && dateKey == other.dateKey && sets == other.sets
                 && reps == other.reps && durationMinutes == other.durationMinutes
+                && distanceMeters == other.distanceMeters
         }
     }
 
@@ -197,6 +199,7 @@ enum CoachExerciseProposalApplier {
             let seconds = Double(minutes * 60)
             exercise.timer = StrengthExerciseTimer(accumulatedSeconds: seconds, savedDurationSeconds: seconds)
         }
+        exercise.distanceMeters = proposal.distanceMeters
         return exercise
     }
 }

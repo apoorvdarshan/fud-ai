@@ -322,6 +322,12 @@ struct WorkoutLogView: View {
                                             rpe: value
                                         )
                                     },
+                                    updateDistance: { meters in
+                                        workoutStore.setDistance(meters, exerciseID: exercise.id, on: selectedDate)
+                                    },
+                                    updateSeconds: { seconds in
+                                        workoutStore.setTimerSeconds(seconds, exerciseID: exercise.id, on: selectedDate)
+                                    },
                                     restingSetID: restTimer.timer?.exerciseID == exercise.id ? restTimer.timer?.setID : nil,
                                     startRest: isRestAvailable ? { setID in
                                         startRest(after: setID, in: exercise)

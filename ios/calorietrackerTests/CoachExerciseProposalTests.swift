@@ -115,7 +115,7 @@ struct CoachExerciseProposalTests {
         #expect(try error(["catalog_id": "Leg_Press", "sets": 13]) == "sets must be a whole number from 1 to 12.")
         #expect(try error(["catalog_id": "Leg_Press", "reps": 2.5]) == "reps must be a whole number from 1 to 999.")
         #expect(try error(["catalog_id": "Leg_Press", "reps": true]) == "reps must be a whole number from 1 to 999.")
-        #expect(try error(["catalog_id": "Leg_Press", "date": ProposalFixture.isoDate(days: 1), "reps": 10])?.hasPrefix("reps and duration_minutes record performed work") == true)
+        #expect(try error(["catalog_id": "Leg_Press", "date": ProposalFixture.isoDate(days: 1), "reps": 10])?.hasPrefix("reps, duration_minutes and distance_km record performed work") == true)
         #expect(try error(["catalog_id": "Running_Treadmill", "sets": 3]) == "Running, Treadmill is cardio: use duration_minutes instead of sets or reps.")
         #expect(collector.proposals.isEmpty)
 

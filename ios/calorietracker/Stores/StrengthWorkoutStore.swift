@@ -394,6 +394,38 @@ final class StrengthWorkoutStore {
         }
     }
 
+    /// Saves a typed time as the exercise's timer, keeping its effort; nil clears the time.
+    func setTimerSeconds(_ seconds: Double?, exerciseID: UUID, on date: Date) {
+        let duration = seconds.flatMap { $0.isFinite && $0 > 0 ? min($0, Double(CardioDistance.maxSeconds)) : nil }
+        updateExercise(exerciseID, on: date) { exercise in
+            guard duration != nil || exercise.timer != nil else { return }
+            exercise.timer = StrengthExerciseTimer(
+                accumulatedSeconds: duration ?? 0, savedDurationSeconds: duration, intensity: exercise.timer?.intensity ?? .moderate
+            )
+        }
+    }
+
+    /// Saves an exercise's distance; nil or a number that can't be one clears it. The day's
+    /// completed workout follows: its calories don't depend on distance, so it stays valid.
+    func setDistance(_ meters: Double?, exerciseID: UUID, on date: Date) {
+        let distance = CardioDistance.valid(meters)
+        let key = Self.dateKey(for: date)
+        let planned = exercises(for: date)
+        guard let exercise = planned.first(where: { $0.id == exerciseID }), exercise.distanceMeters != distance else { return }
+        // Completed exercises don't keep the plan's ids: the second run of a day is its second run there.
+        let occurrence = planned.filter { $0.itemID == exercise.itemID }.firstIndex { $0.id == exerciseID } ?? 0
+        commit {
+            guard let index = dayPlans[key]?.exercises.firstIndex(where: { $0.id == exerciseID }) else { return }
+            dayPlans[key]?.exercises[index].distanceMeters = distance
+            for session in completedSessions.indices where completedSessions[session].stableDiaryDateKey == key {
+                let same = completedSessions[session].exercises.indices.filter {
+                    completedSessions[session].exercises[$0].itemID == exercise.itemID
+                }
+                if occurrence < same.count { completedSessions[session].exercises[same[occurrence]].distanceMeters = distance }
+            }
+        }
+    }
+
     /// Stores the timer's effort. Cardio cards show no set fields, so RPE left
     /// on a cardio exercise's sets (e.g. from a text log) is cleared here;
     /// otherwise it would keep overriding the effort the user just chose.
@@ -864,7 +896,8 @@ final class StrengthWorkoutStore {
                     )
                 },
                 durationSeconds: exercise.timer?.isSaved == true ? exercise.timer?.savedDurationSeconds : nil,
-                intensity: exercise.timer?.isSaved == true ? StrengthWorkoutBurnEstimator.timerIntensity(for: exercise, defaultRPEScale: preferences.rpeScale) : nil
+                intensity: exercise.timer?.isSaved == true ? StrengthWorkoutBurnEstimator.timerIntensity(for: exercise, defaultRPEScale: preferences.rpeScale) : nil,
+                distanceMeters: exercise.distance
             )
         }
     }

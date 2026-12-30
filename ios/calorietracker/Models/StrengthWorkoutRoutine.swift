@@ -23,8 +23,8 @@ enum StrengthWorkoutRoutinePlanner {
     }
 
     /// The day's exercises as a plan: fresh identities, the planned load, unit
-    /// and reps of every set. RPE (how a set felt) and exercise timers belong to
-    /// the day they were logged, so they are not part of a routine.
+    /// and reps of every set, and a cardio exercise's distance. RPE (how a set
+    /// felt) and exercise timers belong to the day they were logged.
     static func template(from exercises: [StrengthPlannedExercise]) -> [StrengthPlannedExercise] {
         exercises.map { exercise in
             var copy = exercise.copiedForNewDay(includeSetDetails: true)
@@ -46,8 +46,8 @@ enum StrengthWorkoutRoutinePlanner {
     ///
     /// Each routine exercise is matched, in order, to an unmatched entry of the
     /// same exercise already on the day. A matched entry that holds no logged
-    /// value yet (no weight, reps or RPE and no started timer) takes the
-    /// routine's planned sets; one with logged work is left exactly as it is.
+    /// value yet (no weight, reps, RPE or distance and no started timer) takes the
+    /// routine's planned sets and distance; one with logged work is left exactly as it is.
     /// Routine exercises with no match are appended as new entries.
     static func merged(
         day: [StrengthPlannedExercise],
@@ -62,6 +62,7 @@ enum StrengthWorkoutRoutinePlanner {
                 matchedDayIndices.insert(index)
                 guard canReceivePlan(result[index]) else { continue }
                 result[index].sets = template.copiedForNewDay(includeSetDetails: true).sets
+                result[index].distanceMeters = template.distance
             } else {
                 var added = template.copiedForNewDay(includeSetDetails: true)
                 added.timer = nil
@@ -74,5 +75,6 @@ enum StrengthWorkoutRoutinePlanner {
     /// True while a day entry holds nothing the user logged.
     static func canReceivePlan(_ exercise: StrengthPlannedExercise) -> Bool {
         !exercise.sets.contains(where: \.hasLoggedValue) && exercise.timer?.hasStarted != true
+            && exercise.distance == nil
     }
 }

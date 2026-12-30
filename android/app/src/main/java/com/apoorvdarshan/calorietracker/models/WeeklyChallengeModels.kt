@@ -66,20 +66,28 @@ enum class WeeklyChallengeSocialPlatform(val apiValue: String) {
     INSTAGRAM("instagram")
 }
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class WeeklyChallengeProfileRequest(
     val displayName: String,
     val socialPlatform: WeeklyChallengeSocialPlatform? = null,
-    val socialHandle: String? = null
+    val socialHandle: String? = null,
+    /** Left out when null, which keeps what the server has. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val publicLeaderboard: Boolean? = null
 )
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class WeeklyChallengeCreateProfileRequest(
     val displayName: String,
     val socialPlatform: WeeklyChallengeSocialPlatform? = null,
     val socialHandle: String? = null,
     val acceptedRules: Boolean,
-    val eligibilityAccepted: Boolean
+    val eligibilityAccepted: Boolean,
+    /** Left out when null, which means true. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val publicLeaderboard: Boolean? = null
 )
 
 @Serializable
@@ -89,7 +97,9 @@ data class WeeklyChallengePublicProfile(
     val socialPlatform: WeeklyChallengeSocialPlatform? = null,
     val socialHandle: String? = null,
     val createdAt: String = "",
-    val updatedAt: String = ""
+    val updatedAt: String = "",
+    /** Whether the person is on the public leaderboard; profiles from before groups are. */
+    val publicLeaderboard: Boolean = true
 )
 
 /** Points per habit, for a day (up to 100) or a week (up to 700). See shared/challenge/README.md. */
@@ -287,19 +297,21 @@ object WeeklyChallengeProfileValidator {
     fun request(
         displayName: String,
         platform: WeeklyChallengeSocialPlatform?,
-        handle: String
+        handle: String,
+        publicLeaderboard: Boolean? = null
     ): WeeklyChallengeProfileRequest? {
         val normalizedName = normalizedDisplayName(displayName)
         if (!validDisplayName(normalizedName)) return null
         if (platform == null) {
-            return WeeklyChallengeProfileRequest(displayName = normalizedName)
+            return WeeklyChallengeProfileRequest(displayName = normalizedName, publicLeaderboard = publicLeaderboard)
         }
         val normalizedSocial = normalizedHandle(handle)
         if (!validHandle(platform, normalizedSocial)) return null
         return WeeklyChallengeProfileRequest(
             displayName = normalizedName,
             socialPlatform = platform,
-            socialHandle = normalizedSocial
+            socialHandle = normalizedSocial,
+            publicLeaderboard = publicLeaderboard
         )
     }
 
@@ -308,7 +320,8 @@ object WeeklyChallengeProfileValidator {
         platform: WeeklyChallengeSocialPlatform?,
         handle: String,
         acceptedRules: Boolean,
-        eligibilityAccepted: Boolean
+        eligibilityAccepted: Boolean,
+        publicLeaderboard: Boolean? = null
     ): WeeklyChallengeCreateProfileRequest? {
         if (!acceptedRules || !eligibilityAccepted) return null
         val update = request(displayName, platform, handle) ?: return null
@@ -317,7 +330,8 @@ object WeeklyChallengeProfileValidator {
             socialPlatform = update.socialPlatform,
             socialHandle = update.socialHandle,
             acceptedRules = true,
-            eligibilityAccepted = true
+            eligibilityAccepted = true,
+            publicLeaderboard = publicLeaderboard
         )
     }
 

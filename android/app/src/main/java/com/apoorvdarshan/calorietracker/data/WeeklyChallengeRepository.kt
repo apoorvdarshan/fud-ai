@@ -1,6 +1,9 @@
 package com.apoorvdarshan.calorietracker.data
 
 import android.content.Context
+import com.apoorvdarshan.calorietracker.models.ChallengeGroup
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupLeaderboard
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupPreview
 import com.apoorvdarshan.calorietracker.models.ChallengePeriod
 import com.apoorvdarshan.calorietracker.models.ChallengePeriodScore
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeAggregate
@@ -15,6 +18,7 @@ import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeApiExc
 import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeNetworkException
 import java.io.IOException
 import java.time.ZoneId
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -97,7 +101,15 @@ class WeeklyChallengeRepository internal constructor(
             ?: return@withLock WeeklyChallengeResult.Failure(WeeklyChallengeFailureKind.AUTH)
         try {
             val profile = api.updateProfile(token, request)
-            store.update { it.copy(profile = profile) }
+            store.update {
+                // Saved rankings still show the place the person had, or are missing it.
+                val moved = it.profile?.publicLeaderboard != profile.publicLeaderboard
+                it.copy(
+                    profile = profile,
+                    cachedLeaderboards = if (moved) emptyMap() else it.cachedLeaderboards,
+                    lastRefreshEpochMillis = if (moved) emptyMap() else it.lastRefreshEpochMillis
+                )
+            }
             WeeklyChallengeResult.Success(profile)
         } catch (error: Exception) {
             if (error.isExpiredSessionResponse()) clearLocalEnrollment()
@@ -359,6 +371,90 @@ class WeeklyChallengeRepository internal constructor(
             }
         }
 
+    // Private groups. Every answer is saved, so the pages show it at once the next time.
+
+    /** Sends the week's totals first when [aggregate] has them: places in every group come from them. */
+    suspend fun refreshGroups(aggregate: WeeklyChallengeAggregate?, week: String): WeeklyChallengeResult<Unit> =
+        withGroupAccess { token ->
+            if (aggregate != null) {
+                store.update { it.copy(pendingAggregate = aggregate) }
+                try {
+                    retryPendingLocked(token)
+                } catch (error: WeeklyChallengeApiException) {
+                    if (error.isExpiredSessionResponse()) throw error
+                    // The totals stay queued; the list can still be read.
+                }
+            }
+            val groups = api.groups(token)
+            store.update { it.withGroups(groups, week) }
+        }
+
+    suspend fun refreshGroupBoard(groupId: String, weekStart: String): WeeklyChallengeResult<ChallengeGroupLeaderboard> =
+        withGroupAccess(groupId) { token ->
+            api.groupLeaderboard(token, groupId, weekStart).also { board ->
+                store.update { it.withGroupBoard(board) }
+            }
+        }
+
+    suspend fun createGroup(name: String): WeeklyChallengeResult<ChallengeGroup> = withGroupAccess { token ->
+        api.createGroup(token, name).also { group -> store.update { it.withGroup(group) } }
+    }
+
+    suspend fun previewGroup(code: String): WeeklyChallengeResult<ChallengeGroupPreview> =
+        withGroupAccess { token -> api.previewGroup(token, code) }
+
+    suspend fun joinGroup(code: String): WeeklyChallengeResult<ChallengeGroup> = withGroupAccess { token ->
+        api.joinGroup(token, code).also { group -> store.update { it.withGroup(group) } }
+    }
+
+    suspend fun renameGroup(groupId: String, name: String): WeeklyChallengeResult<ChallengeGroup> =
+        withGroupAccess(groupId) { token ->
+            api.renameGroup(token, groupId, name).also { group -> store.update { it.withGroup(group) } }
+        }
+
+    suspend fun newGroupCode(groupId: String): WeeklyChallengeResult<ChallengeGroup> =
+        withGroupAccess(groupId) { token ->
+            api.newGroupCode(token, groupId).also { group -> store.update { it.withGroup(group) } }
+        }
+
+    suspend fun deleteGroup(groupId: String): WeeklyChallengeResult<Unit> = withGroupAccess(groupId) { token ->
+        api.deleteGroup(token, groupId)
+        store.update { it.withoutGroup(groupId) }
+    }
+
+    suspend fun leaveGroup(groupId: String): WeeklyChallengeResult<Unit> = withGroupAccess(groupId) { token ->
+        api.removeGroupMember(token, groupId, checkNotNull(store.snapshot().profile).participantId)
+        store.update { it.withoutGroup(groupId) }
+    }
+
+    suspend fun removeGroupMember(groupId: String, participantId: String): WeeklyChallengeResult<Unit> =
+        withGroupAccess(groupId) { token ->
+            api.removeGroupMember(token, groupId, participantId)
+            store.update { it.withoutGroupMember(groupId, participantId) }
+        }
+
+    /** [groupId] is forgotten here once the server says the person isn't in it. */
+    private suspend fun <T> withGroupAccess(
+        groupId: String? = null,
+        request: suspend (token: String) -> T
+    ): WeeklyChallengeResult<T> = mutationMutex.withLock {
+        val token = keyStore.weeklyChallengeBearerToken()
+        if (token == null || store.snapshot().pendingRemoteDeletion) {
+            return@withLock WeeklyChallengeResult.Failure(WeeklyChallengeFailureKind.AUTH)
+        }
+        try {
+            WeeklyChallengeResult.Success(request(token))
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            if (error.isExpiredSessionResponse()) clearLocalEnrollment()
+            if (groupId != null && error is WeeklyChallengeApiException && error.errorCode == "group_not_found") {
+                store.update { it.withoutGroup(groupId) }
+            }
+            error.asChallengeFailure()
+        }
+    }
+
     suspend fun block(participantId: String, displayName: String) {
         store.update { current ->
             current.copy(
@@ -385,7 +481,10 @@ class WeeklyChallengeRepository internal constructor(
                 lastRefreshEpochMillis = emptyMap(),
                 enabledPeriods = emptySet(),
                 sentScores = emptyMap(),
-                finalWeek = null
+                finalWeek = null,
+                groups = emptyList(),
+                groupsWeek = null,
+                groupBoards = emptyMap()
             )
         }
     }

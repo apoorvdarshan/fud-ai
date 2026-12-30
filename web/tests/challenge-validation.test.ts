@@ -27,6 +27,7 @@ describe("profile validation", () => {
     ).toEqual({
       displayName: "Élodie Singh",
       social: { socialPlatform: "instagram", socialHandle: "elodie.fit" },
+      publicLeaderboard: true,
     });
   });
 

@@ -12,6 +12,7 @@ function testEnvironment(participant: unknown = null): Env {
         run: async () => ({ success: true }),
       }),
     }),
+    batch: async () => [],
   };
   const rateLimiter = {
     limit: async () => ({ success: true }),
@@ -239,13 +240,14 @@ describe("server-side challenge pages", () => {
     try {
       db.exec(readFileSync("migrations/0001_weekly_challenge.sql", "utf8"));
       db.exec(readFileSync("migrations/0007_challenge_periods.sql", "utf8"));
+      db.exec(readFileSync("migrations/0011_challenge_groups.sql", "utf8"));
       const now = new Date();
       const today = now.toISOString().slice(0, 10);
       const monday = new Date(now);
       monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
       const week = monday.toISOString().slice(0, 10);
       const insert = db.prepare(`
-        INSERT INTO challenge_participants VALUES (?, ?, ?, NULL, NULL, ?, 'test', ?, 'test', ?, ?, ?)
+        INSERT INTO challenge_participants VALUES (?, ?, ?, NULL, NULL, ?, 'test', ?, 'test', ?, ?, ?, 1)
       `);
       for (let index = 1; index <= 137; index++) {
         const id = `runner-${String(index).padStart(3, "0")}`;
@@ -256,7 +258,7 @@ describe("server-side challenge pages", () => {
       const session = {
         prepare: (sql: string) => ({
           bind: (...bindings: SQLValue[]) => ({
-            first: async () => ({ participant_id: "runner-137" }),
+            first: async () => ({ participant_id: "runner-137", public_leaderboard: 1 }),
             run: async () => db.prepare(sql).run(...bindings),
             all: () => {
               const statement = db.prepare(sql);

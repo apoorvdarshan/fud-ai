@@ -7,7 +7,7 @@ A group is a private weekly leaderboard for people who have its invite code (#86
 - Group name: 1 to 40 characters after trimming, no control characters, checked with the same rules as a display name where they fit.
 - Up to 50 members in a group, up to 20 groups a person.
 - Invite code: 10 characters from `ABCDEFGHJKMNPQRSTVWXYZ23456789`, shown as `ABCDE-FGHJK`. Input is upper-cased, and spaces and dashes are dropped.
-- Invite link: `https://www.fud-ai.app/join-challenge#ABCDEFGHJK`. The code is in the fragment so it never reaches a server log. The app opens on the join screen with the code filled in; without the app the page shows the code and the store links.
+- Invite link: `https://www.fud-ai.app/join-challenge#ABCDEFGHJK`. The code is in the fragment so it never reaches a server log. The app opens on the join screen with the code filled in; without the app the page shows the code and the store links. Its **Open Fud AI** button can't use the same address (a link to the site you're already on doesn't leave the browser), so it opens `fudai://join-challenge#ABCDEFGHJK`; the apps accept that like the invite link. Without a code after the `#` they open the empty join screen.
 - One owner. The owner can rename or delete the group, remove members and replace the code (the old one stops working). If the owner leaves, or their profile is deleted, the member who joined first becomes the owner. A group without members is deleted.
 
 ## Being on the public leaderboard is a choice

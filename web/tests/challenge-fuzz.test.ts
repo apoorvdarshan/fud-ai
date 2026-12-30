@@ -3,13 +3,15 @@ import { describe, expect, it } from "vitest";
 import {
   ChallengeValidationError,
   parseCreateProfileInput,
+  parseGroupCode,
+  parseGroupName,
   parsePatchProfileInput,
   parseReportInput,
   parseWeeklyScoreInput,
 } from "../challenge-validation";
 
 const now = new Date("2026-08-31T12:00:00Z");
-const parsers = [parseCreateProfileInput, parsePatchProfileInput, parseReportInput,
+const parsers = [parseCreateProfileInput, parsePatchProfileInput, parseReportInput, parseGroupName, parseGroupCode,
   (value: unknown) => parseWeeklyScoreInput(value, now)];
 // fast-check reports a seed and shrink path on failure, allowing exact replay.
 const options = { numRuns: 1000 };
@@ -42,7 +44,7 @@ describe("generated challenge API inputs", () => {
 
   it("rejects arbitrary unrecognized profile fields", () => {
     fc.assert(fc.property(fc.string(), fc.jsonValue(), (key, value) => {
-      fc.pre(!["displayName", "socialPlatform", "socialHandle", "acceptedRules", "eligibilityAccepted"].includes(key));
+      fc.pre(!["displayName", "socialPlatform", "socialHandle", "acceptedRules", "eligibilityAccepted", "publicLeaderboard"].includes(key));
       const input = { displayName: "Taylor", acceptedRules: true, eligibilityAccepted: true, [key]: value };
       expect(() => parseCreateProfileInput(input)).toThrow(ChallengeValidationError);
     }), options);

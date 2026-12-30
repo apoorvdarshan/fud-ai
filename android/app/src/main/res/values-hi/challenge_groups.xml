@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">सार्वजनिक</string>
+    <string name="challenge_group_side_groups">समूह</string>
+    <string name="challenge_group_intro_title">निजी समूह</string>
+    <string name="challenge_group_intro_body">आपके दोस्तों या परिवार के लिए साप्ताहिक लीडरबोर्ड। केवल वही शामिल हो सकते हैं जिनके पास आमंत्रण कोड है।</string>
+    <string name="challenge_group_create">समूह बनाएँ</string>
+    <string name="challenge_group_join">कोड से शामिल हों</string>
+    <string name="challenge_group_join_action">समूह में शामिल हों</string>
+    <string name="challenge_group_open">समूह खोलें</string>
+    <string name="challenge_group_already_member">आप पहले से इस समूह में हैं।</string>
+    <string name="challenge_group_name">समूह का नाम</string>
+    <string name="challenge_group_code">आमंत्रण कोड</string>
+    <string name="challenge_group_invite">आमंत्रित करें</string>
+    <string name="challenge_group_invite_text">Fud AI में मेरे समूह “%1$s” में शामिल हों:\n%2$s\n\nया यह कोड डालें: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="one">%1$d सदस्य</item>
+        <item quantity="other">%1$d सदस्य</item>
+    </plurals>
+    <string name="challenge_group_owner">मालिक</string>
+    <string name="challenge_group_no_points">अभी कोई अंक नहीं</string>
+    <string name="challenge_group_rename">समूह का नाम बदलें</string>
+    <string name="challenge_group_new_code">नया आमंत्रण कोड</string>
+    <string name="challenge_group_new_code_title">नया आमंत्रण कोड लें?</string>
+    <string name="challenge_group_new_code_message">पुराना कोड और लिंक काम करना बंद कर देंगे। जो लोग पहले से समूह में हैं, वे बने रहेंगे।</string>
+    <string name="challenge_group_leave">समूह छोड़ें</string>
+    <string name="challenge_group_leave_title">यह समूह छोड़ें?</string>
+    <string name="challenge_group_leave_message">आप कोड से फिर शामिल हो सकते हैं।</string>
+    <string name="challenge_group_leave_owner_message">समूह उस सदस्य का हो जाएगा जो सबसे पहले शामिल हुआ था। आप कोड से फिर शामिल हो सकते हैं।</string>
+    <string name="challenge_group_leave_last_message">इस समूह में केवल आप हैं, इसलिए यह हटा दिया जाएगा।</string>
+    <string name="challenge_group_delete">समूह हटाएं</string>
+    <string name="challenge_group_delete_title">यह समूह हटाएं?</string>
+    <string name="challenge_group_delete_message">यह इसमें मौजूद सभी लोगों के लिए हट जाएगा। इसे वापस नहीं किया जा सकता।</string>
+    <string name="challenge_group_remove">समूह से हटाएं</string>
+    <string name="challenge_group_remove_title">%1$s को समूह से हटाएं?</string>
+    <string name="challenge_group_remove_message">वे कोड से फिर शामिल हो सकते हैं। इसे रोकने के लिए नया आमंत्रण कोड लें।</string>
+    <string name="challenge_group_show_public">मुझे सार्वजनिक लीडरबोर्ड पर दिखाएँ</string>
+    <string name="challenge_group_show_public_note">यह बंद होने पर आपके अंक केवल आपके समूहों के लोग देखते हैं।</string>
+    <string name="challenge_group_not_public_title">आप सार्वजनिक लीडरबोर्ड पर नहीं हैं</string>
+    <string name="challenge_group_not_public_note">आपके अंक केवल आपके समूहों के लोग देखते हैं।</string>
+    <string name="challenge_group_leave_challenge_note">आप अपने समूहों से भी बाहर हो जाएंगे।</string>
+    <string name="challenge_group_error_session">आपकी चुनौती प्रोफ़ाइल अब सक्रिय नहीं है। समूहों का उपयोग करने के लिए इसे फिर से सेट करें।</string>
+    <string name="challenge_group_error_busy">बहुत बार कोशिश हो गई। एक मिनट रुकें और फिर से कोशिश करें।</string>
+    <string name="challenge_group_error_server">कुछ गड़बड़ हो गई। फिर से कोशिश करें।</string>
+    <string name="challenge_group_error_name">समूह का दूसरा नाम चुनें, अधिकतम 40 अक्षर।</string>
+    <string name="challenge_group_error_code_shape">अपने आमंत्रण के 10 अक्षर और अंक डालें, जैसे ABCDE-FGHJK।</string>
+    <string name="challenge_group_error_code">यह कोड काम नहीं करता। इसे जाँचें या नया कोड माँगें।</string>
+    <string name="challenge_group_error_full">यह समूह भर चुका है। एक समूह में अधिकतम 50 लोग हो सकते हैं।</string>
+    <string name="challenge_group_error_too_many">आप 20 समूहों में हैं, जो अधिकतम है। पहले कोई एक छोड़ें।</string>
+    <string name="challenge_group_error_gone">यह समूह अब नहीं है या आप अब इसमें नहीं हैं।</string>
+    <string name="challenge_group_error_not_owner">यह केवल समूह का मालिक कर सकता है।</string>
+    <string name="challenge_group_error_member_gone">यह व्यक्ति अब समूह में नहीं है।</string>
+</resources>

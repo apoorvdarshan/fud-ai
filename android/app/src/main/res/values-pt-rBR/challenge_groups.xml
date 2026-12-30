@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">Público</string>
+    <string name="challenge_group_side_groups">Grupos</string>
+    <string name="challenge_group_intro_title">Grupos privados</string>
+    <string name="challenge_group_intro_body">Um ranking semanal para seus amigos ou sua família. Só entra quem tem o código de convite.</string>
+    <string name="challenge_group_create">Criar um grupo</string>
+    <string name="challenge_group_join">Entrar com um código</string>
+    <string name="challenge_group_join_action">Entrar no grupo</string>
+    <string name="challenge_group_open">Abrir grupo</string>
+    <string name="challenge_group_already_member">Você já está neste grupo.</string>
+    <string name="challenge_group_name">Nome do grupo</string>
+    <string name="challenge_group_code">Código de convite</string>
+    <string name="challenge_group_invite">Convidar</string>
+    <string name="challenge_group_invite_text">Entre no meu grupo “%1$s” no Fud AI:\n%2$s\n\nOu digite este código: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="one">%1$d membro</item>
+        <item quantity="many">%1$d membros</item>
+        <item quantity="other">%1$d membros</item>
+    </plurals>
+    <string name="challenge_group_owner">Dono</string>
+    <string name="challenge_group_no_points">Ainda sem pontos</string>
+    <string name="challenge_group_rename">Renomear grupo</string>
+    <string name="challenge_group_new_code">Novo código de convite</string>
+    <string name="challenge_group_new_code_title">Gerar um novo código de convite?</string>
+    <string name="challenge_group_new_code_message">O código e o link antigos deixam de funcionar. Quem já está no grupo continua nele.</string>
+    <string name="challenge_group_leave">Sair do grupo</string>
+    <string name="challenge_group_leave_title">Sair deste grupo?</string>
+    <string name="challenge_group_leave_message">Você pode entrar de novo com o código.</string>
+    <string name="challenge_group_leave_owner_message">O grupo passa para o membro que entrou primeiro. Você pode entrar de novo com o código.</string>
+    <string name="challenge_group_leave_last_message">Só você está neste grupo, então ele será apagado.</string>
+    <string name="challenge_group_delete">Apagar grupo</string>
+    <string name="challenge_group_delete_title">Apagar este grupo?</string>
+    <string name="challenge_group_delete_message">Ele some para todos que estão nele. Não dá para desfazer.</string>
+    <string name="challenge_group_remove">Remover do grupo</string>
+    <string name="challenge_group_remove_title">Remover %1$s do grupo?</string>
+    <string name="challenge_group_remove_message">Essa pessoa pode entrar de novo com o código. Para evitar isso, gere um novo código de convite.</string>
+    <string name="challenge_group_show_public">Mostrar-me no ranking público</string>
+    <string name="challenge_group_show_public_note">Com isso desativado, só quem está nos seus grupos vê seus pontos.</string>
+    <string name="challenge_group_not_public_title">Você não está no ranking público</string>
+    <string name="challenge_group_not_public_note">Só quem está nos seus grupos vê seus pontos.</string>
+    <string name="challenge_group_leave_challenge_note">Você também sairá dos seus grupos.</string>
+    <string name="challenge_group_error_session">Seu perfil do desafio não está mais ativo. Configure-o de novo para usar os grupos.</string>
+    <string name="challenge_group_error_busy">Muitas tentativas. Espere um minuto e tente novamente.</string>
+    <string name="challenge_group_error_server">Algo deu errado. Tente novamente.</string>
+    <string name="challenge_group_error_name">Escolha outro nome para o grupo, com até 40 caracteres.</string>
+    <string name="challenge_group_error_code_shape">Digite as 10 letras e números do seu convite, como ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">Esse código não funciona. Confira ou peça um novo.</string>
+    <string name="challenge_group_error_full">Este grupo está cheio. Um grupo pode ter até 50 pessoas.</string>
+    <string name="challenge_group_error_too_many">Você está em 20 grupos, que é o máximo. Saia de um primeiro.</string>
+    <string name="challenge_group_error_gone">Este grupo não existe mais ou você não está mais nele.</string>
+    <string name="challenge_group_error_not_owner">Só o dono do grupo pode fazer isso.</string>
+    <string name="challenge_group_error_member_gone">Essa pessoa não está mais no grupo.</string>
+</resources>

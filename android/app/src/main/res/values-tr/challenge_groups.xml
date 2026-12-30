@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">Herkese açık</string>
+    <string name="challenge_group_side_groups">Gruplar</string>
+    <string name="challenge_group_intro_title">Özel gruplar</string>
+    <string name="challenge_group_intro_body">Arkadaşların veya ailen için haftalık sıralama. Yalnızca davet kodu olanlar katılabilir.</string>
+    <string name="challenge_group_create">Grup oluştur</string>
+    <string name="challenge_group_join">Kodla katıl</string>
+    <string name="challenge_group_join_action">Gruba katıl</string>
+    <string name="challenge_group_open">Grubu aç</string>
+    <string name="challenge_group_already_member">Zaten bu gruptasın.</string>
+    <string name="challenge_group_name">Grup Adı</string>
+    <string name="challenge_group_code">Davet kodu</string>
+    <string name="challenge_group_invite">Davet et</string>
+    <string name="challenge_group_invite_text">Fud AI\'daki “%1$s” grubuma katıl:\n%2$s\n\nVeya bu kodu gir: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="one">%1$d üye</item>
+        <item quantity="other">%1$d üye</item>
+    </plurals>
+    <string name="challenge_group_owner">Sahip</string>
+    <string name="challenge_group_no_points">Henüz puan yok</string>
+    <string name="challenge_group_rename">Grubu yeniden adlandır</string>
+    <string name="challenge_group_new_code">Yeni davet kodu</string>
+    <string name="challenge_group_new_code_title">Yeni davet kodu alınsın mı?</string>
+    <string name="challenge_group_new_code_message">Eski kod ve bağlantı artık çalışmaz. Gruptakiler grupta kalır.</string>
+    <string name="challenge_group_leave">Gruptan ayrıl</string>
+    <string name="challenge_group_leave_title">Bu gruptan ayrılınsın mı?</string>
+    <string name="challenge_group_leave_message">Kodla yeniden katılabilirsin.</string>
+    <string name="challenge_group_leave_owner_message">Grubun sahibi ilk katılan üye olur. Kodla yeniden katılabilirsin.</string>
+    <string name="challenge_group_leave_last_message">Bu grupta yalnızca sen varsın, bu yüzden grup silinecek.</string>
+    <string name="challenge_group_delete">Grubu sil</string>
+    <string name="challenge_group_delete_title">Bu grup silinsin mi?</string>
+    <string name="challenge_group_delete_message">Gruptaki herkes için silinir. Bu geri alınamaz.</string>
+    <string name="challenge_group_remove">Gruptan çıkar</string>
+    <string name="challenge_group_remove_title">%1$s gruptan çıkarılsın mı?</string>
+    <string name="challenge_group_remove_message">Kodla yeniden katılabilir. Bunu önlemek için yeni bir davet kodu al.</string>
+    <string name="challenge_group_show_public">Beni herkese açık sıralamada göster</string>
+    <string name="challenge_group_show_public_note">Bu kapalıyken puanlarını yalnızca gruplarındaki kişiler görür.</string>
+    <string name="challenge_group_not_public_title">Herkese açık sıralamada değilsin</string>
+    <string name="challenge_group_not_public_note">Puanlarını yalnızca gruplarındaki kişiler görür.</string>
+    <string name="challenge_group_leave_challenge_note">Gruplarından da ayrılırsın.</string>
+    <string name="challenge_group_error_session">Yarışma profilin artık etkin değil. Grupları kullanmak için yeniden oluştur.</string>
+    <string name="challenge_group_error_busy">Çok fazla deneme yapıldı. Bir dakika bekleyip yeniden dene.</string>
+    <string name="challenge_group_error_server">Bir sorun oluştu. Yeniden dene.</string>
+    <string name="challenge_group_error_name">En fazla 40 karakterlik başka bir grup adı seç.</string>
+    <string name="challenge_group_error_code_shape">Davetindeki 10 harf ve rakamı gir, örneğin ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">Bu kod çalışmıyor. Kontrol et veya yenisini iste.</string>
+    <string name="challenge_group_error_full">Bu grup dolu. Bir grupta en fazla 50 kişi olabilir.</string>
+    <string name="challenge_group_error_too_many">20 gruptasın, en fazla bu kadar olabilir. Önce birinden ayrıl.</string>
+    <string name="challenge_group_error_gone">Bu grup artık yok ya da artık grupta değilsin.</string>
+    <string name="challenge_group_error_not_owner">Bunu yalnızca grubun sahibi yapabilir.</string>
+    <string name="challenge_group_error_member_gone">Bu kişi artık grupta değil.</string>
+</resources>

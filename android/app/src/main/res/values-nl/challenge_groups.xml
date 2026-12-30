@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">Openbaar</string>
+    <string name="challenge_group_side_groups">Groepen</string>
+    <string name="challenge_group_intro_title">Privégroepen</string>
+    <string name="challenge_group_intro_body">Een weekklassement voor je vrienden of familie. Alleen mensen met de uitnodigingscode kunnen meedoen.</string>
+    <string name="challenge_group_create">Groep maken</string>
+    <string name="challenge_group_join">Meedoen met een code</string>
+    <string name="challenge_group_join_action">Meedoen met groep</string>
+    <string name="challenge_group_open">Groep openen</string>
+    <string name="challenge_group_already_member">Je zit al in deze groep.</string>
+    <string name="challenge_group_name">Groepsnaam</string>
+    <string name="challenge_group_code">Uitnodigingscode</string>
+    <string name="challenge_group_invite">Uitnodigen</string>
+    <string name="challenge_group_invite_text">Doe mee met mijn groep ‘%1$s’ in Fud AI:\n%2$s\n\nOf voer deze code in: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="one">%1$d lid</item>
+        <item quantity="other">%1$d leden</item>
+    </plurals>
+    <string name="challenge_group_owner">Eigenaar</string>
+    <string name="challenge_group_no_points">Nog geen punten</string>
+    <string name="challenge_group_rename">Groep hernoemen</string>
+    <string name="challenge_group_new_code">Nieuwe uitnodigingscode</string>
+    <string name="challenge_group_new_code_title">Nieuwe uitnodigingscode maken?</string>
+    <string name="challenge_group_new_code_message">De oude code en link werken dan niet meer. Wie al in de groep zit, blijft erin.</string>
+    <string name="challenge_group_leave">Groep verlaten</string>
+    <string name="challenge_group_leave_title">Deze groep verlaten?</string>
+    <string name="challenge_group_leave_message">Met de code kun je weer meedoen.</string>
+    <string name="challenge_group_leave_owner_message">Het lid dat als eerste meedeed, wordt de eigenaar. Met de code kun je weer meedoen.</string>
+    <string name="challenge_group_leave_last_message">Je bent de enige in deze groep, dus de groep wordt verwijderd.</string>
+    <string name="challenge_group_delete">Groep verwijderen</string>
+    <string name="challenge_group_delete_title">Deze groep verwijderen?</string>
+    <string name="challenge_group_delete_message">De groep verdwijnt voor iedereen die erin zit. Dit kun je niet ongedaan maken.</string>
+    <string name="challenge_group_remove">Uit groep verwijderen</string>
+    <string name="challenge_group_remove_title">%1$s uit de groep verwijderen?</string>
+    <string name="challenge_group_remove_message">Met de code kan deze persoon weer meedoen. Wil je dat niet, maak dan een nieuwe uitnodigingscode.</string>
+    <string name="challenge_group_show_public">Toon mij in het openbare klassement</string>
+    <string name="challenge_group_show_public_note">Als dit uit staat, zien alleen mensen in je groepen je punten.</string>
+    <string name="challenge_group_not_public_title">Je staat niet in het openbare klassement</string>
+    <string name="challenge_group_not_public_note">Alleen mensen in je groepen zien je punten.</string>
+    <string name="challenge_group_leave_challenge_note">Je verlaat dan ook je groepen.</string>
+    <string name="challenge_group_error_session">Je uitdagingsprofiel is niet meer actief. Stel het opnieuw in om groepen te gebruiken.</string>
+    <string name="challenge_group_error_busy">Te veel pogingen. Wacht een minuut en probeer het opnieuw.</string>
+    <string name="challenge_group_error_server">Er ging iets mis. Probeer het opnieuw.</string>
+    <string name="challenge_group_error_name">Kies een andere groepsnaam van maximaal 40 tekens.</string>
+    <string name="challenge_group_error_code_shape">Voer de 10 letters en cijfers uit je uitnodiging in, bijvoorbeeld ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">Deze code werkt niet. Controleer hem of vraag om een nieuwe.</string>
+    <string name="challenge_group_error_full">Deze groep is vol. In een groep passen maximaal 50 mensen.</string>
+    <string name="challenge_group_error_too_many">Je zit in 20 groepen en meer kan niet. Verlaat er eerst een.</string>
+    <string name="challenge_group_error_gone">Deze groep bestaat niet meer, of je zit er niet meer in.</string>
+    <string name="challenge_group_error_not_owner">Alleen de eigenaar van de groep kan dat doen.</string>
+    <string name="challenge_group_error_member_gone">Deze persoon zit niet meer in de groep.</string>
+</resources>

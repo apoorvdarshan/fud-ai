@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">公開</string>
+    <string name="challenge_group_side_groups">グループ</string>
+    <string name="challenge_group_intro_title">非公開グループ</string>
+    <string name="challenge_group_intro_body">友だちや家族だけの週間ランキングです。招待コードを持っている人だけが参加できます。</string>
+    <string name="challenge_group_create">グループを作成</string>
+    <string name="challenge_group_join">コードで参加</string>
+    <string name="challenge_group_join_action">グループに参加</string>
+    <string name="challenge_group_open">グループを開く</string>
+    <string name="challenge_group_already_member">すでにこのグループに参加しています。</string>
+    <string name="challenge_group_name">グループ名</string>
+    <string name="challenge_group_code">招待コード</string>
+    <string name="challenge_group_invite">招待</string>
+    <string name="challenge_group_invite_text">Fud AIのグループ「%1$s」に参加しませんか：\n%2$s\n\nまたは、このコードを入力してください：%3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="other">メンバー%1$d人</item>
+    </plurals>
+    <string name="challenge_group_owner">オーナー</string>
+    <string name="challenge_group_no_points">まだポイントなし</string>
+    <string name="challenge_group_rename">グループ名を変更</string>
+    <string name="challenge_group_new_code">新しい招待コード</string>
+    <string name="challenge_group_new_code_title">新しい招待コードにしますか？</string>
+    <string name="challenge_group_new_code_message">古いコードとリンクは使えなくなります。すでに参加している人はそのまま残ります。</string>
+    <string name="challenge_group_leave">グループを退出</string>
+    <string name="challenge_group_leave_title">このグループを退出しますか？</string>
+    <string name="challenge_group_leave_message">コードを使えば、また参加できます。</string>
+    <string name="challenge_group_leave_owner_message">最初に参加したメンバーがオーナーになります。コードを使えば、また参加できます。</string>
+    <string name="challenge_group_leave_last_message">このグループにはあなたしかいないため、グループは削除されます。</string>
+    <string name="challenge_group_delete">グループを削除</string>
+    <string name="challenge_group_delete_title">このグループを削除しますか？</string>
+    <string name="challenge_group_delete_message">参加者全員のグループが削除されます。この操作は取り消せません。</string>
+    <string name="challenge_group_remove">グループから外す</string>
+    <string name="challenge_group_remove_title">%1$sさんをグループから外しますか？</string>
+    <string name="challenge_group_remove_message">コードを使えば、また参加できます。防ぐには、新しい招待コードにしてください。</string>
+    <string name="challenge_group_show_public">公開ランキングに自分を表示</string>
+    <string name="challenge_group_show_public_note">オフにすると、あなたのポイントはグループの人だけに表示されます。</string>
+    <string name="challenge_group_not_public_title">公開ランキングには表示されていません</string>
+    <string name="challenge_group_not_public_note">あなたのポイントはグループの人だけに表示されます。</string>
+    <string name="challenge_group_leave_challenge_note">参加中のグループからも退出します。</string>
+    <string name="challenge_group_error_session">チャレンジのプロフィールは無効になっています。グループを使うには、もう一度設定してください。</string>
+    <string name="challenge_group_error_busy">試した回数が多すぎます。1分ほど待ってからもう一度お試しください。</string>
+    <string name="challenge_group_error_server">問題が発生しました。もう一度お試しください。</string>
+    <string name="challenge_group_error_name">別のグループ名を40文字以内で入力してください。</string>
+    <string name="challenge_group_error_code_shape">招待に書かれた10文字の英数字を入力してください（例：ABCDE-FGHJK）。</string>
+    <string name="challenge_group_error_code">このコードは使えません。確認するか、新しいコードをもらってください。</string>
+    <string name="challenge_group_error_full">このグループは満員です。1つのグループに参加できるのは50人までです。</string>
+    <string name="challenge_group_error_too_many">参加できるのは20グループまでです。先にどれかを退出してください。</string>
+    <string name="challenge_group_error_gone">このグループはなくなったか、あなたはもう参加していません。</string>
+    <string name="challenge_group_error_not_owner">この操作ができるのはグループのオーナーだけです。</string>
+    <string name="challenge_group_error_member_gone">この人はもうグループにいません。</string>
+</resources>

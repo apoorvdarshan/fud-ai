@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">Public</string>
+    <string name="challenge_group_side_groups">Grupuri</string>
+    <string name="challenge_group_intro_title">Grupuri private</string>
+    <string name="challenge_group_intro_body">Un clasament săptămânal pentru prietenii sau familia ta. Pot intra doar cei care au codul de invitație.</string>
+    <string name="challenge_group_create">Creează un grup</string>
+    <string name="challenge_group_join">Intră cu un cod</string>
+    <string name="challenge_group_join_action">Intră în grup</string>
+    <string name="challenge_group_open">Deschide grupul</string>
+    <string name="challenge_group_already_member">Ești deja în acest grup.</string>
+    <string name="challenge_group_name">Numele grupului</string>
+    <string name="challenge_group_code">Cod de invitație</string>
+    <string name="challenge_group_invite">Invită</string>
+    <string name="challenge_group_invite_text">Intră în grupul meu „%1$s” din Fud AI:\n%2$s\n\nSau introdu acest cod: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="one">%1$d membru</item>
+        <item quantity="few">%1$d membri</item>
+        <item quantity="other">%1$d de membri</item>
+    </plurals>
+    <string name="challenge_group_owner">Proprietar</string>
+    <string name="challenge_group_no_points">Încă fără puncte</string>
+    <string name="challenge_group_rename">Redenumește grupul</string>
+    <string name="challenge_group_new_code">Cod de invitație nou</string>
+    <string name="challenge_group_new_code_title">Generezi un nou cod de invitație?</string>
+    <string name="challenge_group_new_code_message">Codul și linkul vechi nu vor mai funcționa. Cei care sunt deja în grup rămân.</string>
+    <string name="challenge_group_leave">Ieși din grup</string>
+    <string name="challenge_group_leave_title">Ieși din acest grup?</string>
+    <string name="challenge_group_leave_message">Poți intra din nou cu codul.</string>
+    <string name="challenge_group_leave_owner_message">Grupul va trece la membrul care a intrat primul. Poți intra din nou cu codul.</string>
+    <string name="challenge_group_leave_last_message">Ești singura persoană din acest grup, așa că va fi șters.</string>
+    <string name="challenge_group_delete">Șterge grupul</string>
+    <string name="challenge_group_delete_title">Ștergi acest grup?</string>
+    <string name="challenge_group_delete_message">Va dispărea pentru toți cei din el. Acțiunea nu poate fi anulată.</string>
+    <string name="challenge_group_remove">Elimină din grup</string>
+    <string name="challenge_group_remove_title">Elimini pe %1$s din grup?</string>
+    <string name="challenge_group_remove_message">Persoana poate intra din nou cu codul. Ca să eviți asta, generează un nou cod de invitație.</string>
+    <string name="challenge_group_show_public">Arată-mă în clasamentul public</string>
+    <string name="challenge_group_show_public_note">Când e dezactivată, doar cei din grupurile tale îți văd punctele.</string>
+    <string name="challenge_group_not_public_title">Nu apari în clasamentul public</string>
+    <string name="challenge_group_not_public_note">Doar cei din grupurile tale îți văd punctele.</string>
+    <string name="challenge_group_leave_challenge_note">Vei ieși și din grupurile tale.</string>
+    <string name="challenge_group_error_session">Profilul tău din provocare nu mai este activ. Configurează-l din nou ca să folosești grupurile.</string>
+    <string name="challenge_group_error_busy">Prea multe încercări. Așteaptă un minut și încearcă din nou.</string>
+    <string name="challenge_group_error_server">Ceva nu a mers bine. Încearcă din nou.</string>
+    <string name="challenge_group_error_name">Alege alt nume pentru grup, de cel mult 40 de caractere.</string>
+    <string name="challenge_group_error_code_shape">Introdu cele 10 litere și cifre din invitație, de exemplu ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">Codul nu funcționează. Verifică-l sau cere unul nou.</string>
+    <string name="challenge_group_error_full">Grupul este plin. Într-un grup pot fi cel mult 50 de persoane.</string>
+    <string name="challenge_group_error_too_many">Ești în 20 de grupuri, numărul maxim. Ieși mai întâi din unul.</string>
+    <string name="challenge_group_error_gone">Grupul nu mai există sau nu mai faci parte din el.</string>
+    <string name="challenge_group_error_not_owner">Doar proprietarul grupului poate face asta.</string>
+    <string name="challenge_group_error_member_gone">Această persoană nu mai este în grup.</string>
+</resources>

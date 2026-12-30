@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Private challenge groups. The same words as ios/calorietracker/ChallengeGroups.xcstrings. -->
+<resources>
+    <string name="challenge_group_side_public">Public</string>
+    <string name="challenge_group_side_groups">Groups</string>
+    <string name="challenge_group_intro_title">Private groups</string>
+    <string name="challenge_group_intro_body">A weekly leaderboard for your friends or family. Only people with the invite code can join.</string>
+    <string name="challenge_group_create">Create a group</string>
+    <string name="challenge_group_join">Join with a code</string>
+    <string name="challenge_group_join_action">Join group</string>
+    <string name="challenge_group_open">Open group</string>
+    <string name="challenge_group_already_member">You\'re already in this group.</string>
+    <string name="challenge_group_name">Group Name</string>
+    <string name="challenge_group_code">Invite code</string>
+    <string name="challenge_group_invite">Invite</string>
+    <string name="challenge_group_invite_text">Join my group “%1$s” in Fud AI:\n%2$s\n\nOr enter this code: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="one">%1$d member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <string name="challenge_group_owner">Owner</string>
+    <string name="challenge_group_no_points">No points yet</string>
+    <string name="challenge_group_rename">Rename group</string>
+    <string name="challenge_group_new_code">New invite code</string>
+    <string name="challenge_group_new_code_title">Get a new invite code?</string>
+    <string name="challenge_group_new_code_message">The old code and link stop working. People already in the group stay.</string>
+    <string name="challenge_group_leave">Leave group</string>
+    <string name="challenge_group_leave_title">Leave this group?</string>
+    <string name="challenge_group_leave_message">You can join again with the code.</string>
+    <string name="challenge_group_leave_owner_message">The member who joined first will own the group. You can join again with the code.</string>
+    <string name="challenge_group_leave_last_message">You\'re the only one in this group, so it will be deleted.</string>
+    <string name="challenge_group_delete">Delete group</string>
+    <string name="challenge_group_delete_title">Delete this group?</string>
+    <string name="challenge_group_delete_message">It will be gone for everyone in it. This can\'t be undone.</string>
+    <string name="challenge_group_remove">Remove from group</string>
+    <string name="challenge_group_remove_title">Remove %1$s from the group?</string>
+    <string name="challenge_group_remove_message">They can join again with the code. To stop that, get a new invite code.</string>
+    <string name="challenge_group_show_public">Show me on the public leaderboard</string>
+    <string name="challenge_group_show_public_note">When this is off, only people in your groups see your points.</string>
+    <string name="challenge_group_not_public_title">You\'re not on the public leaderboard</string>
+    <string name="challenge_group_not_public_note">Only people in your groups see your points.</string>
+    <string name="challenge_group_leave_challenge_note">You will also leave your groups.</string>
+    <string name="challenge_group_error_session">Your challenge profile is no longer active. Set it up again to use groups.</string>
+    <string name="challenge_group_error_busy">Too many tries. Wait a minute and try again.</string>
+    <string name="challenge_group_error_server">Something went wrong. Try again.</string>
+    <string name="challenge_group_error_name">Choose a different group name, up to 40 characters.</string>
+    <string name="challenge_group_error_code_shape">Enter the 10 letters and numbers from your invite, like ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">That code doesn\'t work. Check it, or ask for a new one.</string>
+    <string name="challenge_group_error_full">This group is full. Up to 50 people can be in a group.</string>
+    <string name="challenge_group_error_too_many">You\'re in 20 groups, which is the most you can be in. Leave one first.</string>
+    <string name="challenge_group_error_gone">This group is gone, or you\'re no longer in it.</string>
+    <string name="challenge_group_error_not_owner">Only the group\'s owner can do that.</string>
+    <string name="challenge_group_error_member_gone">This person is no longer in the group.</string>
+</resources>

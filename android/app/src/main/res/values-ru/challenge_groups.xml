@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">Общий</string>
+    <string name="challenge_group_side_groups">Группы</string>
+    <string name="challenge_group_intro_title">Закрытые группы</string>
+    <string name="challenge_group_intro_body">Еженедельный рейтинг для ваших друзей или семьи. Войти могут только те, у кого есть код приглашения.</string>
+    <string name="challenge_group_create">Создать группу</string>
+    <string name="challenge_group_join">Войти по коду</string>
+    <string name="challenge_group_join_action">Войти в группу</string>
+    <string name="challenge_group_open">Открыть группу</string>
+    <string name="challenge_group_already_member">Вы уже в этой группе.</string>
+    <string name="challenge_group_name">Название группы</string>
+    <string name="challenge_group_code">Код приглашения</string>
+    <string name="challenge_group_invite">Пригласить</string>
+    <string name="challenge_group_invite_text">Присоединяйтесь к моей группе «%1$s» в Fud AI:\n%2$s\n\nИли введите этот код: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="one">%1$d участник</item>
+        <item quantity="few">%1$d участника</item>
+        <item quantity="many">%1$d участников</item>
+        <item quantity="other">%1$d участника</item>
+    </plurals>
+    <string name="challenge_group_owner">Владелец</string>
+    <string name="challenge_group_no_points">Пока нет баллов</string>
+    <string name="challenge_group_rename">Переименовать группу</string>
+    <string name="challenge_group_new_code">Новый код приглашения</string>
+    <string name="challenge_group_new_code_title">Получить новый код приглашения?</string>
+    <string name="challenge_group_new_code_message">Старые код и ссылка перестанут работать. Те, кто уже в группе, останутся в ней.</string>
+    <string name="challenge_group_leave">Выйти из группы</string>
+    <string name="challenge_group_leave_title">Выйти из этой группы?</string>
+    <string name="challenge_group_leave_message">Вы сможете снова войти по коду.</string>
+    <string name="challenge_group_leave_owner_message">Владельцем станет участник, который вошёл первым. Вы сможете снова войти по коду.</string>
+    <string name="challenge_group_leave_last_message">В этой группе только вы, поэтому она будет удалена.</string>
+    <string name="challenge_group_delete">Удалить группу</string>
+    <string name="challenge_group_delete_title">Удалить эту группу?</string>
+    <string name="challenge_group_delete_message">Она исчезнет у всех участников. Это нельзя отменить.</string>
+    <string name="challenge_group_remove">Убрать из группы</string>
+    <string name="challenge_group_remove_title">Убрать участника %1$s из группы?</string>
+    <string name="challenge_group_remove_message">Этот участник сможет снова войти по коду. Чтобы этого не случилось, получите новый код приглашения.</string>
+    <string name="challenge_group_show_public">Показывать меня в общем рейтинге</string>
+    <string name="challenge_group_show_public_note">Если выключено, ваши баллы видят только участники ваших групп.</string>
+    <string name="challenge_group_not_public_title">Вас нет в общем рейтинге</string>
+    <string name="challenge_group_not_public_note">Ваши баллы видят только участники ваших групп.</string>
+    <string name="challenge_group_leave_challenge_note">Вы также выйдете из своих групп.</string>
+    <string name="challenge_group_error_session">Ваш профиль соревнования больше не активен. Создайте его заново, чтобы пользоваться группами.</string>
+    <string name="challenge_group_error_busy">Слишком много попыток. Подождите минуту и попробуйте снова.</string>
+    <string name="challenge_group_error_server">Что-то пошло не так. Попробуйте снова.</string>
+    <string name="challenge_group_error_name">Выберите другое название группы, не длиннее 40 символов.</string>
+    <string name="challenge_group_error_code_shape">Введите 10 букв и цифр из приглашения, например ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">Этот код не работает. Проверьте его или попросите новый.</string>
+    <string name="challenge_group_error_full">В этой группе нет мест. В группе может быть до 50 человек.</string>
+    <string name="challenge_group_error_too_many">Вы состоите в 20 группах, это максимум. Сначала выйдите из одной.</string>
+    <string name="challenge_group_error_gone">Этой группы больше нет, или вы в ней больше не состоите.</string>
+    <string name="challenge_group_error_not_owner">Это может сделать только владелец группы.</string>
+    <string name="challenge_group_error_member_gone">Этого человека больше нет в группе.</string>
+</resources>

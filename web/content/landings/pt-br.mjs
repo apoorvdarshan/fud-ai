@@ -1,10 +1,10 @@
 export default {
-  updated: "2026-12-27",
+  updated: "2026-12-30",
   title: "Contador de calorias com IA grátis: iPhone, Android, Mac e PC",
   description: "O Fud AI é um contador de calorias com IA, grátis e de código aberto, para iPhone, Android, Mac e Windows. Registre por foto, código de barras, voz ou texto.",
   heading: "Contador de calorias com IA grátis",
   lead: "O **Fud AI** é um contador de calorias com IA grátis para iPhone, iPad, Android, Mac e Windows. Registre suas refeições por foto, código de barras, voz, texto ou entrada manual e revise cada estimativa antes de salvar. O app é de código aberto (licença MIT), não tem anúncios e não exige conta no Fud AI.",
-  facts: "Grátis com sua própria chave · Código aberto · Atualizado em 27 de dezembro de 2026",
+  facts: "Grátis com sua própria chave · Código aberto · Atualizado em 30 de dezembro de 2026",
   skip: "Pular para o conteúdo",
   appStoreLabel: "Baixar na",
   playLabel: "Disponível no",
@@ -65,7 +65,7 @@ export default {
       ] },
     ] },
     { title: "Seu diário fica no seu aparelho", blocks: [
-      "O Fud AI não tem login, e nós não guardamos uma cópia do seu diário na nuvem. O app não rastreia você para fins de publicidade nem acompanha o seu comportamento.",
+      "O Fud AI não tem login, e nós não guardamos uma cópia do seu diário na nuvem, a menos que você conecte o ChatGPT nas configurações. Nesse caso, nosso servidor guarda uma cópia criptografada das suas refeições, da água e das metas dos últimos 90 dias. O app não rastreia você para fins de publicidade nem acompanha o seu comportamento.",
       "Com a sua própria chave, o que você envia para a IA vai do celular direto para o provedor que você escolheu. As chaves ficam no Keychain do iOS ou em um armazenamento protegido pelo Android Keystore. Saiba mais na [Política de Privacidade](/privacy) (em inglês).",
     ] },
     { title: "Fud AI no computador", blocks: [

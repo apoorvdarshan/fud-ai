@@ -1,10 +1,10 @@
 export default {
-  updated: "2026-12-27",
+  updated: "2026-12-30",
   title: "Compteur de calories IA gratuit : photo, voix, code-barres",
   description: "Compteur de calories IA gratuit et open source pour iPhone, Android, Mac et Windows. Notez vos repas par photo, voix, texte ou code-barres. Sans pub ni compte.",
   heading: "Compteur de calories IA gratuit",
   lead: "**Fud AI** est un compteur de calories IA gratuit pour iPhone, iPad, Android, Mac et Windows. Prenez votre assiette en photo, scannez un code-barres, dites ou écrivez ce que vous avez mangé, puis vérifiez les chiffres avant d’enregistrer. L’app est open source, sans publicité, et ne demande pas de compte Fud AI.",
-  facts: "Gratuit avec votre propre clé · Open source · Mis à jour le 27 décembre 2026",
+  facts: "Gratuit avec votre propre clé · Open source · Mis à jour le 30 décembre 2026",
   skip: "Aller au contenu",
   appStoreLabel: "Télécharger dans l’",
   playLabel: "Disponible sur",
@@ -54,7 +54,7 @@ export default {
       ] },
     ] },
     { title: "Votre journal reste sur votre appareil", blocks: [
-      "Il n’y a pas de compte Fud AI, et Fud AI ne garde aucune copie de votre journal dans le cloud. L’app ne fait ni suivi publicitaire ni suivi comportemental. Avec votre propre clé, les requêtes vont directement de votre téléphone au fournisseur que vous avez choisi. Vos clés sont conservées dans le trousseau iOS ou dans un stockage protégé par l’Android Keystore.",
+      "Il n’y a pas de compte Fud AI, et Fud AI ne garde aucune copie de votre journal dans le cloud, sauf si vous connectez ChatGPT dans les réglages. Dans ce cas, notre serveur garde une copie chiffrée de vos repas, de votre eau et de vos objectifs des 90 derniers jours. L’app ne fait ni suivi publicitaire ni suivi comportemental. Avec votre propre clé, les requêtes vont directement de votre téléphone au fournisseur que vous avez choisi. Vos clés sont conservées dans le trousseau iOS ou dans un stockage protégé par l’Android Keystore.",
       "Le code est public sur [GitHub](https://github.com/apoorvdarshan/fud-ai), sous licence MIT : tout le monde peut le vérifier. Plus de détails dans la [politique de confidentialité](/privacy) (en anglais).",
     ] },
     { title: "Aussi sur votre ordinateur", blocks: [

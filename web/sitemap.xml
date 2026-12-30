@@ -2,18 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.fud-ai.app/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://www.fud-ai.app/assets/opengraph.jpg?v=20261224</image:loc></image:image>
     <image:image><image:loc>https://www.fud-ai.app/assets/screenshots/home.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fud-ai.app/assets/screenshots/progress.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.fud-ai.app/ai-food-scanner</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/de/ki-kalorienzaehler-kostenlos</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/download</loc>
@@ -21,19 +21,19 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/es/contador-de-calorias-con-ia-gratis</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/fr/compteur-de-calories-ia-gratuit</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/free-ai-calorie-tracker</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/adaptive-goals</loc>
@@ -76,8 +76,12 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://www.fud-ai.app/guides/connect-chatgpt</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://www.fud-ai.app/guides/connect-computer</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/guides/correct-ai-nutrition</loc>
@@ -301,35 +305,35 @@
   </url>
   <url>
     <loc>https://www.fud-ai.app/id/penghitung-kalori-ai-gratis</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/it/contacalorie-ia-gratis</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/open-source-calorie-tracker</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/pl/licznik-kalorii-ai-za-darmo</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/privacy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/pt-br/contador-de-calorias-com-ia-gratis</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/terms</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/tr/ucretsiz-yapay-zeka-kalori-sayaci</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.fud-ai.app/vs-cal-ai</loc>

@@ -1,10 +1,10 @@
 export default {
-  updated: "2026-12-27",
+  updated: "2026-12-30",
   title: "Darmowy licznik kalorii AI: zdjęcie, głos i kod kreskowy",
   description: "Darmowy licznik kalorii AI na iPhone’a, Androida, Maca i Windowsa. Zrób zdjęcie posiłku, opisz go albo zeskanuj kod kreskowy. Bez reklam i bez konta.",
   heading: "Darmowy licznik kalorii AI",
   lead: "**Fud AI** to darmowy licznik kalorii AI na iPhone’a, iPada, Androida, Maca i Windowsa. Zrób zdjęcie posiłku, zeskanuj kod kreskowy albo po prostu powiedz lub napisz, co jesz. Zanim zapiszesz wpis, sprawdzisz wszystkie liczby. Aplikacja ma otwarty kod źródłowy, nie pokazuje reklam i nie wymaga konta Fud AI.",
-  facts: "Za darmo z własnym kluczem · Open source · Aktualizacja: 27 grudnia 2026",
+  facts: "Za darmo z własnym kluczem · Open source · Aktualizacja: 30 grudnia 2026",
   skip: "Przejdź do treści",
   appStoreLabel: "Pobierz w",
   playLabel: "Pobierz z",
@@ -66,7 +66,7 @@ export default {
       ] },
     ] },
     { title: "Dziennik zostaje na Twoim urządzeniu", blocks: [
-      "W Fud AI nie ma logowania, a kopia dziennika nie trafia do żadnej chmury Fud AI. W aplikacji nie ma śledzenia reklamowego ani śledzenia zachowań. Gdy używasz własnego klucza, zapytania trafiają z telefonu prosto do wybranego dostawcy. Same klucze są zapisane w pęku kluczy iOS albo w pamięci chronionej przez Android Keystore.",
+      "W Fud AI nie ma logowania, a kopia dziennika nie trafia do żadnej chmury Fud AI, chyba że w ustawieniach połączysz aplikację z ChatGPT. Wtedy na naszym serwerze jest zaszyfrowana kopia posiłków, wody i celów z ostatnich 90 dni. W aplikacji nie ma śledzenia reklamowego ani śledzenia zachowań. Gdy używasz własnego klucza, zapytania trafiają z telefonu prosto do wybranego dostawcy. Same klucze są zapisane w pęku kluczy iOS albo w pamięci chronionej przez Android Keystore.",
       "Kod jest dostępny na [GitHubie](https://github.com/apoorvdarshan/fud-ai) na licencji MIT, więc każdy może go sprawdzić. Więcej przeczytasz w [polityce prywatności](/privacy) (po angielsku).",
     ] },
     { title: "Także na komputerze", blocks: [

@@ -47,7 +47,7 @@ Only the latest released version on each store (App Store for iOS, Play Store fo
 - Barcode lookup behavior against Open Food Facts, including the "missing product / missing nutrition" fallback path
 - Health Connect read/write (`services/health/HealthConnectManager.kt`) and the `fudai_<uuid>` `clientRecordId` convention used for dedup + safe deletion, including calculated workout calories
 - Glance widget snapshot (`models/WidgetSnapshot.kt`) shared via the app's DataStore for Calorie, Protein, Today, and Water widgets, plus `ImageProvider(bitmap)` rendering and local thumbnail caching
-- Local persistence (DataStore Preferences for food, body, water, fasting, workout, Coach, and settings data; EncryptedSharedPreferences for keys; no Room/cloud)
+- Local persistence (DataStore Preferences for food, body, water, fasting, workout, Coach, and settings data; EncryptedSharedPreferences for keys; no Room, and no Fud AI cloud copy unless Connect to ChatGPT is on)
 - User-initiated diary exports and shared-meal URL payload handling
 - Release signing material handling — `keystore.properties` and `*.jks` are gitignored; ProGuard/R8 keep rules in `app/proguard-rules.pro` (relevant if a missing keep introduces a release-only crash that has security implications)
 
@@ -55,6 +55,10 @@ Only the latest released version on each store (App Store for iOS, Play Store fo
 
 - The marketing site source in `web/` (static HTML/CSS, no JS framework, no backend)
 - Privacy policy + terms pages (`web/privacy.html`, `web/terms.html`) — accuracy of disclosures
+
+**In scope (Connect to ChatGPT):**
+
+- The optional copy of the last 90 days of food, water and goals that a phone sends to `connect.fud-ai.app`: its encryption, one-time codes, access tokens, ChatGPT sign-in and deletion. The rules are in `shared/chatgpt-link/README.md`
 
 **Out of scope:**
 

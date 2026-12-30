@@ -1,10 +1,10 @@
 export default {
-  updated: "2026-12-27",
+  updated: "2026-12-30",
   title: "Kostenloser KI-Kalorienzähler: Foto, Sprache, Barcode",
   description: "Kalorien zählen per Foto, Sprache, Text oder Barcode: Fud AI ist ein kostenloser KI-Kalorienzähler für iPhone, Android, Mac und Windows. Ohne Werbung, ohne Konto.",
   heading: "Kostenloser KI-Kalorienzähler",
   lead: "**Fud AI** ist ein kostenloser KI-Kalorienzähler für iPhone, iPad, Android, Mac und Windows. Fotografiere deine Mahlzeit, scanne einen Barcode oder sag einfach, was du gegessen hast. Tippen geht auch. Bevor du speicherst, prüfst du die Werte. Die App ist Open Source und werbefrei, und du brauchst kein Konto bei Fud AI.",
-  facts: "Kostenlos mit eigenem Schlüssel · Open Source · Stand: 27. Dezember 2026",
+  facts: "Kostenlos mit eigenem Schlüssel · Open Source · Stand: 30. Dezember 2026",
   skip: "Zum Inhalt springen",
   appStoreLabel: "Laden im",
   playLabel: "Jetzt bei",
@@ -66,7 +66,7 @@ export default {
       ] },
     ] },
     { title: "Dein Tagebuch bleibt auf deinem Gerät", blocks: [
-      "Fud AI hat keinen Login und speichert keine Kopie deines Tagebuchs in einer eigenen Cloud. Auch Werbe- oder Verhaltens-Tracking gibt es in der App nicht. Mit deinem eigenen Schlüssel gehen Anfragen von deinem Handy direkt an den Anbieter, den du ausgesucht hast. Deine Schlüssel liegen im iOS-Schlüsselbund oder in einem Speicher, den der Android Keystore schützt.",
+      "Fud AI hat keinen Login und speichert keine Kopie deines Tagebuchs in einer eigenen Cloud, außer du verbindest in den Einstellungen ChatGPT. Dann liegt eine verschlüsselte Kopie von Essen, Wasser und Zielen der letzten 90 Tage auf unserem Server. Auch Werbe- oder Verhaltens-Tracking gibt es in der App nicht. Mit deinem eigenen Schlüssel gehen Anfragen von deinem Handy direkt an den Anbieter, den du ausgesucht hast. Deine Schlüssel liegen im iOS-Schlüsselbund oder in einem Speicher, den der Android Keystore schützt.",
       "Der Code steht unter der MIT-Lizenz öffentlich auf [GitHub](https://github.com/apoorvdarshan/fud-ai), du kannst ihn also selbst prüfen. Mehr dazu in der [Datenschutzrichtlinie](/privacy) (auf Englisch).",
     ] },
     { title: "Auch auf dem Computer", blocks: [

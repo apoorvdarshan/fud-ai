@@ -107,8 +107,9 @@ nonisolated struct RepeatingDay: Hashable, Comparable, Sendable {
     }
 }
 
-/// A food that logs itself on a schedule (#805): a copy of a logged food, without its
-/// photos, and the days and time it repeats.
+/// A food that logs itself on a schedule (#805): a copy of a logged food, and the days and
+/// time it repeats. The entries it logs share its photo files (#873), and `FoodStore` keeps
+/// a file while a repeating food uses it.
 struct RepeatingFood: Identifiable, Codable {
     let id: UUID
     /// The food as it was logged. Its meal is the meal each new entry is logged under.
@@ -124,6 +125,8 @@ struct RepeatingFood: Identifiable, Codable {
     var lastLoggedDay: RepeatingDay
     /// The diary entry it was made from, so that entry can show that it repeats.
     let sourceEntryID: UUID?
+    /// False for a food saved before photos were kept, until it looked for them in its source entry.
+    private(set) var photosTaken = true
 
     /// Nil when `weekdays` names no real weekday.
     init?(
@@ -160,8 +163,21 @@ struct RepeatingFood: Identifiable, Codable {
         return true
     }
 
+    /// Uses the photos of `source`, the entry it was made from, when it has none itself.
+    mutating func takePhotos(from source: FoodEntry?) {
+        photosTaken = true
+        guard let source, food.allImageFilenames.isEmpty else { return }
+        food.imageFilename = source.imageFilename
+        food.additionalImageFilenames = source.additionalImageFilenames
+        guard food.ingredients.map(\.name) == source.ingredients.map(\.name) else { return }
+        for (index, ingredient) in source.ingredients.enumerated() {
+            food.ingredients[index].imageFilename = ingredient.imageFilename
+            food.ingredients[index].additionalImageFilenames = ingredient.additionalImageFilenames
+        }
+    }
+
     private enum CodingKeys: String, CodingKey {
-        case id, food, weekdays, minuteOfDay, isPaused, skippedDays, lastLoggedDay, sourceEntryID
+        case id, food, weekdays, minuteOfDay, isPaused, skippedDays, lastLoggedDay, sourceEntryID, photosTaken
     }
 
     init(from decoder: Decoder) throws {
@@ -190,6 +206,7 @@ struct RepeatingFood: Identifiable, Codable {
         }
         lastLoggedDay = day
         sourceEntryID = try container.decodeIfPresent(UUID.self, forKey: .sourceEntryID)
+        photosTaken = try container.decodeIfPresent(Bool.self, forKey: .photosTaken) ?? false
     }
 
     func encode(to encoder: Encoder) throws {
@@ -204,6 +221,7 @@ struct RepeatingFood: Identifiable, Codable {
         }
         try container.encode(lastLoggedDay.isoString, forKey: .lastLoggedDay)
         try container.encodeIfPresent(sourceEntryID, forKey: .sourceEntryID)
+        try container.encode(photosTaken, forKey: .photosTaken)
     }
 }
 
@@ -255,7 +273,7 @@ enum RepeatingFoodRules {
         ))
     }
 
-    /// The copy of a logged food a repeating food keeps: everything but its photos.
+    /// The copy of a logged food a repeating food keeps, photos included.
     static func template(from entry: FoodEntry, id: UUID, mealType: MealType) -> FoodEntry {
         copy(entry, id: id, timestamp: entry.timestamp, mealType: mealType)
     }
@@ -379,7 +397,7 @@ enum RepeatingFoodRules {
             .min()
     }
 
-    /// Every stored field of `source` except its photos, under a new id and time.
+    /// Every stored field of `source` under a new id and time, using the same photo files.
     private static func copy(_ source: FoodEntry, id: UUID, timestamp: Date, mealType: MealType) -> FoodEntry {
         FoodEntry(
             id: id,
@@ -389,6 +407,10 @@ enum RepeatingFoodRules {
             carbs: source.carbs,
             fat: source.fat,
             timestamp: timestamp,
+            imageData: source.imageData,
+            imageFilename: source.imageFilename,
+            additionalImageData: source.additionalImageData,
+            additionalImageFilenames: source.additionalImageFilenames,
             emoji: source.emoji,
             source: source.source,
             mealType: mealType,
@@ -422,12 +444,7 @@ enum RepeatingFoodRules {
             selectedServingQuantity: source.selectedServingQuantity,
             customNote: source.customNote,
             progressiveMeal: source.progressiveMeal,
-            ingredients: source.ingredients.map { ingredient in
-                var copy = ingredient
-                copy.imageFilename = nil
-                copy.additionalImageFilenames = nil
-                return copy
-            },
+            ingredients: source.ingredients,
             productMetadata: source.productMetadata,
             aiAllergens: source.aiAllergens
         )

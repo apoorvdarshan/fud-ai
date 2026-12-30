@@ -243,7 +243,7 @@ struct RepeatingFoodsTests {
         #expect(loggedDays(atThree) == [day(2026, 3, 8)])
     }
 
-    @Test func theTemplateKeepsNutritionAndDropsPhotos() {
+    @Test func theTemplateKeepsNutritionAndPhotos() {
         let entry = vitamin(timestamp: date(2026, 12, 15, 8, 0))
         let id = UUID()
         let template = RepeatingFoodRules.template(from: entry, id: id, mealType: .snack)
@@ -253,11 +253,10 @@ struct RepeatingFoodsTests {
         #expect(template.vitaminC == 90 && template.vitaminD == 20)
         #expect(template.selectedServingUnit == "tablet" && template.servingSizeGrams == 2)
         #expect(template.mealType == .snack)
-        #expect(template.imageFilename == nil)
-        #expect(template.additionalImageFilenames.isEmpty)
+        #expect(template.imageFilename == "photo.jpg")
+        #expect(template.additionalImageFilenames == ["second.jpg"])
         #expect(template.ingredients.count == 1)
-        #expect(template.ingredients[0].imageFilename == nil)
-        #expect(template.allImageFilenames.isEmpty)
+        #expect(template.ingredients[0].imageFilename == "ingredient.jpg")
     }
 
     @Test func scheduleText() {
@@ -327,7 +326,7 @@ struct RepeatingFoodsTests {
             #expect(food.lastLoggedDay == day(2026, 12, 15))
             #expect(food.food.mealType == .snack)
             #expect(food.food.vitaminC == 90)
-            #expect(food.food.imageFilename == nil)
+            #expect(food.food.imageFilename == "photo.jpg")
         }
     }
 
@@ -533,7 +532,7 @@ struct RepeatingFoodsTests {
                 loggingInto: foods, now: date(2026, 12, 14, 7, 0), calendar: calendar
             ))
             #expect(store.logDueFoods(into: foods, now: date(2026, 12, 15, 9, 0), calendar: calendar) == 2)
-            #expect(store.remove(id: created.id))
+            #expect(store.remove(id: created.id, sharingPhotosWith: foods))
             #expect(store.foods.isEmpty)
             #expect(foods.entries.count == 2)
             #expect(store.logDueFoods(into: foods, now: date(2026, 12, 20, 9, 0), calendar: calendar) == 0)

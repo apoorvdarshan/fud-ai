@@ -144,7 +144,7 @@ struct GeminiRequestConfigurationTests {
         let prosePrompt = GeminiRequestConfiguration.compactRetryPrompt(
             "Suggest", maxOutputTokens: 128, jsonResponse: false
         )
-        #expect(prosePrompt.contains("plain-English"))
+        #expect(prosePrompt.contains("plain-language"))
         #expect(!prosePrompt.contains("JSON object"))
     }
 

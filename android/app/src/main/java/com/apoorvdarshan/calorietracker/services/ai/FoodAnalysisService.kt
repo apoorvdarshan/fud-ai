@@ -486,7 +486,7 @@ class FoodAnalysisService(
     /**
      * @param jsonResponse true for the (default) prompts that demand a JSON object; providers that
      * support structured output are asked for `application/json` so they cannot wander off into
-     * prose. Pass false for the few plain-English prompts.
+     * prose. Pass false for the few plain-language prompts.
      * @param aminoAcidInstruction food analyses pass the amino acid keys to request; they are
      * added only while the opt-in setting is on (#491), read in the same settings snapshot.
      * @param referenceFoodRequest food analyses that can use USDA values pass one; the "usda"

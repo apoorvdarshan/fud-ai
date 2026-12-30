@@ -116,7 +116,7 @@ class RepeatingFoodsTest {
     }
 
     @Test
-    fun theEntryCopiesTheFoodWithoutPhotosAndIsMarked() {
+    fun theEntryCopiesTheFoodWithItsPhotosAndIsMarked() {
         val food = create(at("2026-12-15", "07:00"))
         val entry = RepeatingFoodRules.logDue(listOf(food), emptySet(), at("2026-12-15", "09:00"), utc).entries.single()
         assertEquals("Multivitamin", entry.name)
@@ -128,8 +128,9 @@ class RepeatingFoodsTest {
         assertEquals("serving", entry.selectedServingUnit)
         assertEquals(MealType.BREAKFAST, entry.mealType)
         assertEquals("Tablet", entry.ingredients.single().name)
-        assertTrue(entry.allImageFilenames.isEmpty())
-        assertTrue(food.food.allImageFilenames.isEmpty())
+        assertTrue(vitamin.allImageFilenames.isNotEmpty())
+        assertEquals(vitamin.allImageFilenames, food.food.allImageFilenames)
+        assertEquals(vitamin.allImageFilenames, entry.allImageFilenames)
         assertEquals("vitamin", entry.repeatingFoodId)
         assertEquals(RepeatingFoodRules.entryId("vitamin", LocalDate.parse("2026-12-15")), entry.id)
         assertEquals(null, vitamin.repeatingFoodId)

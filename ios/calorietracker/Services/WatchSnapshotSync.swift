@@ -154,6 +154,7 @@ final class WatchSnapshotSync: NSObject, WCSessionDelegate {
         let waterCurrentMl: Int?
         let waterGoalMl: Int?
         let waterUnitRaw: String?
+        let fastingWindow: DateInterval?
         let themeStartHex: UInt?
         let themeEndHex: UInt?
         let energyUnitRaw: String?
@@ -175,6 +176,7 @@ final class WatchSnapshotSync: NSObject, WCSessionDelegate {
             waterCurrentMl = snapshot.waterCurrentMl
             waterGoalMl = snapshot.waterGoalMl
             waterUnitRaw = snapshot.waterUnitRaw
+            fastingWindow = snapshot.fastingWindow
             themeStartHex = snapshot.themeStartHex
             themeEndHex = snapshot.themeEndHex
             energyUnitRaw = snapshot.energyUnitRaw

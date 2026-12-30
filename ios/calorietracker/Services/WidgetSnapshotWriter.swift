@@ -7,7 +7,7 @@ import WidgetKit
 enum WidgetSnapshotWriter {
     /// Recomputes today's totals from the current FoodStore + ProfileStore and
     /// publishes them to the widget.
-    static func publish(foods: [FoodEntry], profile: UserProfile) {
+    static func publish(foods: [FoodEntry], profile: UserProfile, fastingStore: FastingStore? = nil) {
         let calendar = Calendar.current
         guard let day = calendar.dateInterval(of: .day, for: DiaryDay.today()) else { return }
         // Must be same-day — `timestamp >= day.start` alone would fold future-logged
@@ -69,7 +69,8 @@ enum WidgetSnapshotWriter {
             waterEntryIDs: todaysWater.map(\.id),
             dayStartMinutes: dayStartMinutes > 0 ? dayStartMinutes : nil,
             macroColorHexes: macroColorHexes(nutrientColors),
-            widgetNutrients: widgetNutrients.map(value(for:))
+            widgetNutrients: widgetNutrients.map(value(for:)),
+            fastingWindow: activeFastingWindow(store: fastingStore)
         )
 
         if WidgetSnapshot.read() != snapshot {
@@ -77,6 +78,14 @@ enum WidgetSnapshotWriter {
             WidgetCenter.shared.reloadAllTimelines()
         }
         WatchSnapshotSync.shared.send(snapshot)
+    }
+
+    static func activeFastingWindow(store: FastingStore? = nil, defaults: UserDefaults = .standard) -> DateInterval? {
+        guard defaults.bool(forKey: FastingSettings.enabledKey) else { return nil }
+        // Only callers without a live store (such as Siri) need to decode the saved history.
+        let active = if let store { store.activeSession } else { FastingStore.persistedActiveSession(defaults: defaults) }
+        guard let session = active, session.goalMinutes > 0 else { return nil }
+        return DateInterval(start: session.startedAt, end: session.goalDate)
     }
 
     private static func macroColorHexes(_ colors: NutrientColors) -> [String: UInt]? {

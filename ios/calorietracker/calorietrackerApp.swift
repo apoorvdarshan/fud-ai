@@ -904,6 +904,10 @@ struct calorietrackerApp: App {
     }
 
     private func wireUpFoodStoreCallback() {
+        let publishSnapshot = { [foodStore, fastingStore] in
+            guard let profile = UserProfile.load() else { return }
+            WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile, fastingStore: fastingStore)
+        }
         foodStore.onEntriesChanged = { [notificationManager, foodStore, weightStore, bodyFatStore, foodHealthSync] in
             foodHealthSync.diaryChanged()
             ChatGPTLink.shared.diaryChanged()
@@ -913,14 +917,11 @@ struct calorietrackerApp: App {
                     foodStore: foodStore, weightStore: weightStore, bodyFatStore: bodyFatStore, profile: profile
                 )
             }
-            if let profile = UserProfile.load() {
-                WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
-            }
+            publishSnapshot()
         }
-        waterStore.onEntriesChanged = { [foodStore] in
+        waterStore.onEntriesChanged = {
             ChatGPTLink.shared.diaryChanged()
-            guard let profile = UserProfile.load() else { return }
-            WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+            publishSnapshot()
         }
         waterStore.onDiaryEdited = { [waterHealthSync, waterHealthImport] before, after in
             waterHealthSync.diaryChanged(from: before, to: after)
@@ -931,6 +932,7 @@ struct calorietrackerApp: App {
                 && UserDefaults.standard.bool(forKey: FastingSettings.enabledKey)
                 && UserDefaults.standard.bool(forKey: FastingSettings.notificationEnabledKey)
             notificationManager.scheduleFastingGoal(enabled: enabled, session: fastingStore.activeSession)
+            publishSnapshot()
         }
         WatchSnapshotSync.shared.configureWaterLogging { [waterStore] request in
             guard UserDefaults.standard.bool(forKey: WaterSettings.enabledKey) else {
@@ -980,7 +982,7 @@ struct calorietrackerApp: App {
             WidgetCenter.shared.reloadAllTimelines()
             return
         }
-        WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
+        WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile, fastingStore: fastingStore)
     }
 
     /// The reminders that depend on what is logged, such as the streak and the daily summary.

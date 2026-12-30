@@ -15,8 +15,13 @@ private extension WidgetSnapshot {
     var fatColor: Color { macroColor("fat") ?? WatchWidgetPalette.fat }
 
     private func macroColor(_ id: String) -> Color? {
-        guard let hex = macroColorHexes?[id] else { return nil }
-        return Color(
+        macroColorHexes?[id].map(Color.init(macroHex:))
+    }
+}
+
+extension Color {
+    nonisolated init(macroHex hex: UInt) {
+        self.init(
             red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255
         )
     }

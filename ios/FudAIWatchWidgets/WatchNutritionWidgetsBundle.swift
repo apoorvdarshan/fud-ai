@@ -5,6 +5,7 @@ import WidgetKit
 struct WatchNutritionWidgetsBundle: WidgetBundle {
     var body: some Widget {
         WatchCaloriesWidget()
+        WatchRingsWidget()
         WatchProteinWidget()
         WatchMacrosWidget()
     }

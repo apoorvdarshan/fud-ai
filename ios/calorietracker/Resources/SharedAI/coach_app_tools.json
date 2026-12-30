@@ -107,7 +107,7 @@
     },
     {
       "topic": "Charts, weekly recap and weight forecast",
-      "how": "Progress tab → Progress. Choose 1W to All or a custom range. Weight, body fat, workouts and steps have their own charts. The weight chart also has a smooth trend line, and a note when today's sudden change is probably water."
+      "how": "Progress tab → Progress. Choose 1W to All or a custom range. Weight, body fat, workouts, steps and distance have their own charts. Distance is there once a workout has one. The weight chart also has a smooth trend line, and a note when today's sudden change is probably water."
     },
     {
       "topic": "Health age and diet quality",
@@ -123,7 +123,7 @@
     },
     {
       "topic": "Workouts",
-      "how": "Workouts tab: plan exercises by day, log sets, reps, weight and RPE, calculate the calories burned, and switch to the exercise library. Training split, RPE scale, rest timer and the Walk & Run buttons are in Settings → Workout. Someone who trains elsewhere can turn on Settings → Goals & Nutrition → I work out outside Fud AI."
+      "how": "Workouts tab: plan exercises by day, log sets, reps, weight and RPE, calculate the calories burned, and switch to the exercise library. Runs, walks, rides, swims and rows also take a distance and a typed time, and show pace or speed. Training split, RPE scale, rest timer and the Walk & Run buttons are in Settings → Workout. Someone who trains elsewhere can turn on Settings → Goals & Nutrition → I work out outside Fud AI."
     },
     {
       "topic": "Watch workouts, steps and health data",

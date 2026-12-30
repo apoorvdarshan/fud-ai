@@ -124,6 +124,8 @@ The optional Weekly Challenge introduces first-party server collection. Update t
 - Health & Fitness → Fitness: weekly activity points, qualifying-day count and capped aggregate activity calories only. If the person turns on counting Apple Health workouts, only the number of workout days changes.
 - User Content → Other User Content: an optional moderation-report explanation typed by the reporter.
 
+**Published on 30 December 2026:** those five are linked, not tracking, App Functionality. Photos or Videos, Audio Data, Purchase History and Other Data Types stay declared as not linked.
+
 Do not declare raw meals, food names, water entries, workout details, Apple Health records, body weight, weight loss, date of birth, contacts, precise location, analytics, advertising data, or tracking for this feature; the challenge does not transmit them.
 
 ## Support URL

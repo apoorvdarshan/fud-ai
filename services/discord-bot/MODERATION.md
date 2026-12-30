@@ -34,10 +34,18 @@ The deliberately narrow automatic triggers are:
 4. A message beginning with a free-Nitro claim/get solicitation and linking to
    a host outside `discord.com`, `www.discord.com`, `discord.gift`, or
    `www.discord.gift`.
+5. Three copies of the same standalone external HTTP(S) link from one member
+   within 60 seconds, including across channels. On the second copy, remove
+   the duplicate and warn without a strike. The third starts normal escalation.
+   Earlier copies stay up. This rule excludes GitHub, Discord message/gift
+   domains, both project sites and Apple/Google store links. A link with
+   explanatory text stays subject to the ordinary message rules.
 
-Matching repetitions ignore case and whitespace. Quoted/code-block content
-does not trigger the text rules. Potential single-message promotions only
-produce a private flag, at most once per member per day; no strike or warning.
+Standalone URLs ignore Discord's `<...>` wrapper and preserve path and query
+case. Other repetitions ignore case and whitespace. Quoted/code-block content
+does not trigger the text rules. A standalone link to a recognized social
+network in `#welcome` and potential single-message promotions share a limit
+of one private flag per member per day. A flag alone causes no strike or warning.
 There is no AI judgment, arbitrary banned-word list, or following submitted
 links. This is not comprehensive scam detection.
 

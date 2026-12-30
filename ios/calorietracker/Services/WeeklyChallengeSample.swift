@@ -102,7 +102,10 @@ enum WeeklyChallengeSample: String {
             case "profile" where request.httpMethod == "DELETE":
                 json = Data(#"{"deleted":true}"#.utf8)
             case "profile":
-                let input = try JSONDecoder().decode(WeeklyChallengeProfileInput.self, from: body)
+                // The button on the public side sends only its own choice.
+                let input = (try? JSONDecoder().decode(WeeklyChallengeProfileInput.self, from: body)) ?? WeeklyChallengeProfileInput(
+                    displayName: "Alex", socialPlatform: nil, socialHandle: nil, publicLeaderboard: true
+                )
                 let profile = try JSONSerialization.jsonObject(with: JSONEncoder().encode(WeeklyChallengePublicProfile(
                     participantId: WeeklyChallengeSample.viewerID, displayName: input.displayName,
                     socialPlatform: input.socialPlatform, socialHandle: input.socialHandle, createdAt: updatedAt, updatedAt: updatedAt,

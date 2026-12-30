@@ -15,6 +15,7 @@ import com.google.gson.reflect.TypeToken
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import java.time.Clock
 import java.time.Instant
@@ -22,6 +23,9 @@ import java.time.ZoneOffset
 
 class CoachProposalToolsTest {
     private val clock = Clock.fixed(Instant.parse("2026-10-17T12:00:00Z"), ZoneOffset.UTC)
+
+    @Before
+    fun setUp() = SharedAiPrompts.install()
 
     @Test
     fun proposalToolsAreOfferedOnlyToCoachChat() {

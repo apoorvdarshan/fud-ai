@@ -14,7 +14,7 @@ custom_domain = true
 # Where this Worker is reached. Tokens are only good for ORIGIN/mcp.
 ORIGIN = "https://connect.fud-ai.app"
 # The text OpenAI asks for to check that the domain is ours. Empty: 404.
-OPENAI_CHALLENGE = ""
+OPENAI_CHALLENGE = "210f9h4KbfgFljSRIAT9ketf6m2tI_Rdiq8uciPzYQY"
 
 # Set with `npx wrangler secret put <name>`. README.md says what each one is.
 [secrets]

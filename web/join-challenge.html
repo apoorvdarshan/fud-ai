@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Join a challenge group · Fud AI</title>
+  <meta name="theme-color" content="#f4ebe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+
+  <meta property="og:title" content="Join my group in Fud AI" />
+  <meta property="og:description" content="A private weekly challenge. Open the link to get the invite code." />
+  <meta property="og:site_name" content="Fud AI" />
+  <meta property="og:image" content="https://www.fud-ai.app/assets/opengraph.jpg?v=20261224" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/assets/fud-app-icon-180.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/fud-app-icon-180.png" />
+  <link rel="stylesheet" href="/flash.css?v=17">
+</head>
+<body class="utility">
+  <main class="utility-card">
+    <div class="brand">
+      <img src="/assets/fud-app-icon.webp" width="36" height="36" alt="" />
+      Fud AI
+    </div>
+    <h1>Join a challenge group</h1>
+    <p class="sub">A group is a private weekly leaderboard for the people who have its invite code.</p>
+
+    <p id="no-code">There is no invite code in this link. Ask for the link again, or for the 10-character code.</p>
+    <!-- join-challenge.js fills this in from the part of the link after #, which never reaches our server. -->
+    <div id="invite" hidden>
+      <p class="invite-code"><span class="visually-hidden">Invite code: </span><span id="code" translate="no"></span></p>
+      <button class="button cta" id="copy" type="button">Copy code</button>
+      <p class="note" id="copied" role="status"></p>
+    </div>
+    <a class="button primary cta" id="open" href="fudai://join-challenge">Open Fud AI</a>
+
+    <p>Or type the code in the app: open <strong>Progress</strong>, choose <strong>Weekly Challenge</strong>, then <strong>Groups</strong> and <strong>Join with a code</strong>.</p>
+    <p class="note">You need Fud AI on your phone, in a version with challenge groups. If you don't see Groups, update the app.</p>
+    <div class="actions">
+      <a class="button" rel="noreferrer" href="https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726">App Store</a>
+      <a class="button" rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker">Google Play</a>
+    </div>
+    <p class="note">The challenge is optional and for adults. Members see each other's display name and weekly points, never your diary. <a href="/privacy">Privacy</a></p>
+  </main>
+  <script src="/join-challenge.js?v=1"></script>
+</body>
+</html>

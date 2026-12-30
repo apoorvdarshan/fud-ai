@@ -122,7 +122,7 @@ The optional Weekly Challenge introduces first-party server collection. Update t
 - Identifiers → User ID: the generated participant ID and optional X or Instagram handle.
 - Health & Fitness → Health: weekly aggregate nutrition, consistency, and hydration points and qualifying-day counts only.
 - Health & Fitness → Fitness: weekly activity points, qualifying-day count and capped aggregate activity calories only. If the person turns on counting Apple Health workouts, only the number of workout days changes.
-- User Content → Other User Content: an optional moderation-report explanation typed by the reporter.
+- User Content → Other User Content: an optional moderation-report explanation typed by the reporter, and the names people give their private challenge groups.
 
 **Published on 30 December 2026:** those five are linked, not tracking, App Functionality. Photos or Videos, Audio Data, Purchase History and Other Data Types stay declared as not linked.
 

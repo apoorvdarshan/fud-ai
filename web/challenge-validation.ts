@@ -27,10 +27,12 @@ export interface SocialProfile {
 export interface CreateProfileInput {
   displayName: string;
   social: SocialProfile | null;
+  publicLeaderboard: boolean;
 }
 
 export interface PatchProfileInput {
   displayName?: string;
+  publicLeaderboard?: boolean;
   social?: SocialProfile | null;
 }
 
@@ -105,6 +107,14 @@ const PARTICIPANT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-
 const X_HANDLE = /^[A-Za-z0-9_]{1,15}$/;
 const INSTAGRAM_HANDLE = /^(?!.*\.\.)(?!.*\.$)[A-Za-z0-9._]{1,30}$/;
 const CONTROL_CHARACTER = /\p{C}/u;
+// Like CONTROL_CHARACTER, but emoji and some scripts need the two joiners.
+const HIDDEN_IN_GROUP_NAME = /[\p{Cc}\p{Cs}\p{Co}]|(?![\u200C\u200D])\p{Cf}/u;
+const VISIBLE_CHARACTER = /[^\p{Z}\p{C}\p{M}\p{Default_Ignorable_Code_Point}]/u;
+
+/** No I, L, O, U, 0 or 1, which are easy to mix up. */
+export const GROUP_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
+export const GROUP_CODE_LENGTH = 10;
+const GROUP_CODE = new RegExp(`^[${GROUP_CODE_ALPHABET}]{${GROUP_CODE_LENGTH}}$`);
 
 // This deliberately stays focused and testable. It is a first-pass safeguard,
 // not a substitute for participant reporting and human moderation.
@@ -139,6 +149,7 @@ export function parseCreateProfileInput(value: unknown): CreateProfileInput {
     "socialHandle",
     "acceptedRules",
     "eligibilityAccepted",
+    "publicLeaderboard",
   ]);
 
   const fields: string[] = [];
@@ -154,28 +165,38 @@ export function parseCreateProfileInput(value: unknown): CreateProfileInput {
   return {
     displayName: normalizeDisplayName(body.displayName),
     social: parseSocial(body),
+    publicLeaderboard: parsePublicLeaderboard(body) ?? true,
   };
 }
 
 export function parsePatchProfileInput(value: unknown): PatchProfileInput {
   const body = requireObject(value);
-  assertKnownKeys(body, ["displayName", "socialPlatform", "socialHandle"]);
+  assertKnownKeys(body, ["displayName", "socialPlatform", "socialHandle", "publicLeaderboard"]);
 
   const hasDisplayName = Object.hasOwn(body, "displayName");
   const hasSocialPlatform = Object.hasOwn(body, "socialPlatform");
   const hasSocialHandle = Object.hasOwn(body, "socialHandle");
-  if (!hasDisplayName && !hasSocialPlatform && !hasSocialHandle) {
+  const publicLeaderboard = parsePublicLeaderboard(body);
+  if (!hasDisplayName && !hasSocialPlatform && !hasSocialHandle && publicLeaderboard === undefined) {
     throw new ChallengeValidationError("At least one profile field is required.", [
       "displayName",
       "socialPlatform",
       "socialHandle",
+      "publicLeaderboard",
     ]);
   }
 
   const result: PatchProfileInput = {};
   if (hasDisplayName) result.displayName = normalizeDisplayName(body.displayName);
   if (hasSocialPlatform || hasSocialHandle) result.social = parseSocial(body);
+  if (publicLeaderboard !== undefined) result.publicLeaderboard = publicLeaderboard;
   return result;
+}
+
+function parsePublicLeaderboard(body: Record<string, unknown>): boolean | undefined {
+  const value = body.publicLeaderboard;
+  if (value === undefined || typeof value === "boolean") return value;
+  throw new ChallengeValidationError("publicLeaderboard must be true or false.", ["publicLeaderboard"]);
 }
 
 export function parseWeeklyScoreInput(value: unknown, now = new Date()): WeeklyScoreInput {
@@ -287,6 +308,52 @@ export function parseReportInput(value: unknown): ReportInput {
     reason: body.reason as ReportReason,
     details,
   };
+}
+
+/** Looser than a display name: a group is private, so "Mum & Dad 💪" or "Support group" is fine. */
+export function parseGroupName(value: unknown): string {
+  const body = requireObject(value);
+  assertKnownKeys(body, ["name"]);
+  if (typeof body.name !== "string") {
+    throw new ChallengeValidationError("Group name must be text.", ["name"]);
+  }
+  const name = body.name.normalize("NFKC").replace(/\p{White_Space}+/gu, " ").trim();
+  const length = codePointLength(name);
+  if (length < 1 || length > 40) {
+    throw new ChallengeValidationError("Group name must be 1 to 40 characters.", ["name"]);
+  }
+  if (HIDDEN_IN_GROUP_NAME.test(name) || !VISIBLE_CHARACTER.test(name) || EMAIL_LIKE.test(name) || URL_LIKE.test(name)) {
+    throw new ChallengeValidationError(
+      "Group name can't have hidden characters, links or email addresses.",
+      ["name"],
+    );
+  }
+  const { tokens, compact } = nameTokens(name);
+  if (impersonatesFudAi(tokens, compact) || hasDisallowedWords(tokens, compact)) {
+    throw new ChallengeValidationError("Group name does not meet the community rules.", ["name"]);
+  }
+  return name;
+}
+
+/** The code as stored, or null when it can't be one. */
+export function parseGroupCode(value: unknown): string | null {
+  const body = requireObject(value);
+  assertKnownKeys(body, ["code"]);
+  if (typeof body.code !== "string") {
+    throw new ChallengeValidationError("Code must be text.", ["code"]);
+  }
+  const code = body.code.replace(/[\p{White_Space}\p{Pd}]/gu, "").toUpperCase();
+  return GROUP_CODE.test(code) ? code : null;
+}
+
+export function parseGroupLeaderboardWeek(url: URL, now = new Date()): string {
+  const keys = [...url.searchParams.keys()];
+  if (keys.length !== 1 || keys[0] !== "weekStart") {
+    throw new ChallengeValidationError("weekStart is the only query parameter, once.", ["weekStart"]);
+  }
+  const weekStart = parseWeekStart(url.searchParams.get("weekStart"));
+  assertCurrentWeekWindow(weekStart, now);
+  return weekStart;
 }
 
 export function parseLeaderboardQuery(url: URL, now = new Date()): LeaderboardQuery {
@@ -430,17 +497,11 @@ export function normalizeDisplayName(value: unknown): string {
     );
   }
 
-  const lower = name.toLocaleLowerCase("en-US");
-  const tokens = lower.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const compact = tokens.join("");
-  const impersonatesFudAi =
-    tokens.some((token, index) => token === "fud" && tokens[index + 1] === "ai") ||
-    compact === "fudai";
+  const { tokens, compact } = nameTokens(name);
   if (
-    impersonatesFudAi ||
+    impersonatesFudAi(tokens, compact) ||
     tokens.some((token) => RESERVED_NAME_TOKENS.has(token)) ||
-    tokens.some((token) => DISALLOWED_NAME_TOKENS.has(token)) ||
-    [...DISALLOWED_COMPACT_PHRASES].some((phrase) => compact.includes(phrase))
+    hasDisallowedWords(tokens, compact)
   ) {
     throw new ChallengeValidationError(
       "Display name does not meet the Weekly Challenge community rules.",
@@ -449,6 +510,20 @@ export function normalizeDisplayName(value: unknown): string {
   }
 
   return name;
+}
+
+function nameTokens(name: string): { tokens: string[]; compact: string } {
+  const tokens = name.toLocaleLowerCase("en-US").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return { tokens, compact: tokens.join("") };
+}
+
+function impersonatesFudAi(tokens: string[], compact: string): boolean {
+  return tokens.some((token, index) => token === "fud" && tokens[index + 1] === "ai") || compact === "fudai";
+}
+
+function hasDisallowedWords(tokens: string[], compact: string): boolean {
+  return tokens.some((token) => DISALLOWED_NAME_TOKENS.has(token)) ||
+    [...DISALLOWED_COMPACT_PHRASES].some((phrase) => compact.includes(phrase));
 }
 
 export function parseWeekStart(value: unknown): string {

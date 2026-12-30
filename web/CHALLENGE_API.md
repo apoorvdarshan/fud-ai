@@ -22,14 +22,16 @@ Join with:
   "socialPlatform": "x",
   "socialHandle": "apoorvdarshan",
   "acceptedRules": true,
-  "eligibilityAccepted": true
+  "eligibilityAccepted": true,
+  "publicLeaderboard": true
 }
 ```
 
 The social fields are optional but must be supplied together. `socialPlatform` is
 `x` or `instagram`. The two acceptance flags must both be exactly `true`; the
 service stores acceptance timestamps and the rules/eligibility version, never a
-birth date. Success is `201`:
+birth date. `publicLeaderboard` is optional and `true` when missing; `false` leaves the
+person out of every public ranking and count. Success is `201`:
 
 ```json
 {
@@ -40,6 +42,7 @@ birth date. Success is `201`:
     "displayName": "Apoorv D",
     "socialPlatform": "x",
     "socialHandle": "apoorvdarshan",
+    "publicLeaderboard": true,
     "createdAt": "ISO-8601",
     "updatedAt": "ISO-8601"
   }
@@ -48,15 +51,16 @@ birth date. Success is `201`:
 
 ### `PATCH /profile`
 
-Authenticated. Accepts `displayName`, or both social fields. Send both social
-fields as `null` to remove the link. Acceptance flags are create-only. Returns
+Authenticated. Accepts `displayName`, both social fields, or `publicLeaderboard`. Send
+both social fields as `null` to remove the link. Acceptance flags are create-only. Returns
 `{"profile":{...}}` using the profile shape above.
 
 ### `DELETE /profile`
 
 Requires a well-formed bearer and returns `{"deleted":true}`. The participant,
-token hash, scores, and reports involving that participant are deleted through
-foreign-key cascades. The operation is idempotent: retrying the same deletion
+token hash, scores, group memberships, and reports involving that participant are deleted
+through foreign-key cascades. A group they owned goes to the member who joined first, and
+a group with nobody else in it is deleted. The operation is idempotent: retrying the same deletion
 after its row is already gone returns the same success response.
 
 ### `PUT /weekly-score`
@@ -132,7 +136,8 @@ still matches, the person who first reached the same day counts places higher.
 ```
 
 `viewer` is the authenticated participant's full ranked row, including
-when outside the requested range, or `null` if not ranked on Daily or Monthly.
+when outside the requested range, or `null` if not ranked on Daily or Monthly, or not
+on the public leaderboard.
 `totalCount` is not limited to the requested page. The clients don't inject the
 viewer into a page they're not on.
 
@@ -170,6 +175,18 @@ Only people opted into the requested board appear on it. `DELETE
 /period-score?period=daily` (or `monthly`) removes every score for that period
 type without removing the participant's other boards.
 
+### `/groups`
+
+Private groups: [`shared/challenge/GROUPS.md`](../shared/challenge/GROUPS.md) has the routes, answers, limits and
+error codes. The code is in `challenge-groups.ts`. Some things that aren't in the contract:
+
+- The owner is not stored. It is always the member with the lowest `membership_id`, so any way a membership goes away
+  (leaving, being removed, a deleted or inactive profile) hands the group over.
+- `viewerRank` uses the current week in UTC. The leaderboard uses the `weekStart` it is asked for.
+- Group names allow more than display names (emoji, `&`, "Support"), but no hidden characters, links, email addresses,
+  "Fud AI" or words from the unsafe-term list.
+- A code with the wrong length or letters gets `invalid_code`, like an unknown one.
+
 ### `POST /reports`
 
 Authenticated. Body:
@@ -198,18 +215,20 @@ Success is `201` with
   are capped at 4 KiB, browser CORS is limited to Fud AI's two website origins,
   and authenticated responses are `no-store`.
 - Cloudflare rate-limit bindings cap API traffic per transient hashed network
-  address (and bearer-token hash where available) and more tightly cap joins. No
+  address (and bearer-token hash where available) and more tightly cap challenge joins, and
+  each person's `POST` requests under `/groups` (10 a minute), so codes can't be guessed. No
   raw IP address or bearer token is written to D1 or application logs. Edge WAF
   rules remain advisable for distributed invalid-token attacks.
 - The hourly scheduled handler deletes inactive profiles after 90 days, keeps the
   current plus previous 12 challenge weeks (13 total), 35 date keys for Daily
   and 13 calendar months for Monthly, and deletes reports after
-  180 days. Profile deletion cascades to scores and reports sooner.
+  180 days. Profile deletion cascades to scores, reports and group memberships sooner.
+  Groups nobody is in are deleted too.
 
 ## Deployment
 
-The D1 binding points to `fud-ai-challenge` in `wrangler.toml`. Before the first
-Worker deployment, apply the checked-in schema without printing or logging secrets:
+The D1 binding points to `fud-ai-challenge` in `wrangler.toml`. Before deploying a Worker
+that needs a new migration, apply the checked-in schema without printing or logging secrets:
 
 ```sh
 npx wrangler d1 migrations apply fud-ai-challenge --remote

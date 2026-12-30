@@ -11,10 +11,18 @@ import {
   type LeaderboardQuery,
   type SocialPlatform,
   type WeeklyScoreInput,
-  ACTIVITY_POINTS_PER_DAY,
-  CONSISTENCY_POINTS_PER_DAY,
-  HYDRATION_POINTS_PER_DAY,
 } from "./challenge-validation";
+import {
+  ChallengeApiError,
+  POINTS_ORDER,
+  TOTAL_POINTS,
+  WEEKLY_POINTS_COLUMNS,
+  methodNotAllowed,
+  startOfUtcWeek,
+  type ChallengeDatabase,
+  type ParticipantRecord,
+} from "./challenge-common";
+import { deleteEmptyGroups, deleteGroupsOnlyIn, handleGroupRequest } from "./challenge-groups";
 
 export const CHALLENGE_API_PREFIX = "/api/challenge/v1";
 
@@ -23,20 +31,10 @@ const ALLOWED_WEB_ORIGINS = new Set([
   "https://www.fud-ai.app",
 ]);
 const MAX_JSON_BODY_BYTES = 4_096;
+const GROUPS_PATH = `${CHALLENGE_API_PREFIX}/groups`;
 const BEARER_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const ACCEPTANCE_VERSION = "2026-08-31";
 const PERIOD_RULES_VERSION = "2026-11-25";
-
-type ChallengeDatabase = D1DatabaseSession;
-
-interface ParticipantRecord {
-  participant_id: string;
-  display_name: string;
-  social_platform: SocialPlatform | null;
-  social_handle: string | null;
-  created_at: string;
-  updated_at: string;
-}
 
 interface RankingDatabaseRow {
   participant_count: number;
@@ -66,28 +64,6 @@ interface ApiErrorBody {
   };
 }
 
-class ChallengeApiError extends Error {
-  readonly status: number;
-  readonly code: string;
-  readonly fields: string[] | undefined;
-  readonly responseHeaders: HeadersInit | undefined;
-
-  constructor(
-    status: number,
-    code: string,
-    message: string,
-    fields?: string[],
-    responseHeaders?: HeadersInit,
-  ) {
-    super(message);
-    this.name = "ChallengeApiError";
-    this.status = status;
-    this.code = code;
-    this.fields = fields;
-    this.responseHeaders = responseHeaders;
-  }
-}
-
 export async function handleChallengeRequest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const origin = request.headers.get("Origin");
@@ -103,11 +79,11 @@ export async function handleChallengeRequest(request: Request, env: Env): Promis
       });
     }
 
-    await enforceApiRateLimits(
-      request,
-      env,
-      url.pathname === `${CHALLENGE_API_PREFIX}/profile` && request.method === "POST",
-    );
+    const isPost = request.method === "POST";
+    await enforceApiRateLimits(request, env, {
+      createsProfile: isPost && url.pathname === `${CHALLENGE_API_PREFIX}/profile`,
+      usesGroupCode: isPost && url.pathname.startsWith(GROUPS_PATH),
+    });
 
     const database = env.CHALLENGE_DB.withSession("first-primary");
     if (url.pathname === `${CHALLENGE_API_PREFIX}/profile`) {
@@ -143,6 +119,20 @@ export async function handleChallengeRequest(request: Request, env: Env): Promis
       return await createReport(request, database, responseOrigin);
     }
 
+    if (url.pathname === GROUPS_PATH || url.pathname.startsWith(`${GROUPS_PATH}/`)) {
+      const result = await handleGroupRequest({
+        method: request.method,
+        path: url.pathname.slice(GROUPS_PATH.length + 1),
+        url,
+        database,
+        authenticate: () => authenticate(request, database),
+        readBody: () => readJsonBody(request),
+      });
+      return result.body
+        ? jsonResponse(result.body, result.status, responseOrigin)
+        : new Response(null, { status: result.status, headers: challengeHeaders(responseOrigin, false) });
+    }
+
     throw new ChallengeApiError(404, "not_found", "Challenge API route not found.");
   } catch (error) {
     if (error instanceof ChallengeValidationError) {
@@ -166,12 +156,13 @@ export async function handleChallengeRequest(request: Request, env: Env): Promis
       return jsonResponse(body, error.status, responseOrigin, error.responseHeaders);
     }
 
-    // Do not log request bodies, Authorization headers, raw tokens, or database values.
+    // Do not log request bodies, Authorization headers, raw tokens, database values, or the ids
+    // and anything else someone put in a group path.
     console.error(
       JSON.stringify({
         event: "challenge_api_error",
         method: request.method,
-        path: url.pathname,
+        path: url.pathname.startsWith(GROUPS_PATH) ? GROUPS_PATH : url.pathname,
         errorType: error instanceof Error ? error.name : typeof error,
       }),
     );
@@ -197,6 +188,7 @@ export async function cleanupChallengeData(database: D1Database, now = new Date(
     database
       .prepare("DELETE FROM challenge_participants WHERE last_active_at < ?")
       .bind(inactiveCutoff),
+    deleteEmptyGroups(database),
     database
       .prepare("DELETE FROM challenge_weekly_scores WHERE week_start < ?")
       .bind(oldestRetainedWeek),
@@ -224,8 +216,8 @@ async function createProfile(
       `INSERT INTO challenge_participants (
         participant_id, token_hash, display_name, social_platform, social_handle,
         rules_accepted_at, rules_version, eligibility_accepted_at, eligibility_version,
-        created_at, updated_at, last_active_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        created_at, updated_at, last_active_at, public_leaderboard
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       participantId,
@@ -240,6 +232,7 @@ async function createProfile(
       now,
       now,
       now,
+      Number(input.publicLeaderboard),
     )
     .run();
 
@@ -252,6 +245,7 @@ async function createProfile(
         displayName: input.displayName,
         socialPlatform: input.social?.socialPlatform ?? null,
         socialHandle: input.social?.socialHandle ?? null,
+        publicLeaderboard: input.publicLeaderboard,
         createdAt: now,
         updatedAt: now,
       },
@@ -275,15 +269,23 @@ async function updateProfile(
   const socialHandle =
     input.social === undefined ? participant.social_handle : input.social?.socialHandle ?? null;
 
-  await database
-    .prepare(
-      `UPDATE challenge_participants
-       SET display_name = ?, social_platform = ?, social_handle = ?,
-           updated_at = ?, last_active_at = ?
-       WHERE participant_id = ?`,
-    )
-    .bind(displayName, socialPlatform, socialHandle, now, now, participant.participant_id)
-    .run();
+  const publicLeaderboard = input.publicLeaderboard === undefined ? null : Number(input.publicLeaderboard);
+
+  await database.batch([
+    database
+      .prepare(
+        `UPDATE challenge_participants
+         SET display_name = ?, social_platform = ?, social_handle = ?,
+             public_leaderboard = COALESCE(?, public_leaderboard), updated_at = ?, last_active_at = ?
+         WHERE participant_id = ?`,
+      )
+      .bind(displayName, socialPlatform, socialHandle, publicLeaderboard, now, now, participant.participant_id),
+    // Off the public board there is no "yesterday's place" to come back to.
+    ...(input.publicLeaderboard === false ? [
+      database.prepare("UPDATE challenge_weekly_scores SET previous_rank = NULL WHERE participant_id = ?")
+        .bind(participant.participant_id),
+    ] : []),
+  ]);
 
   return jsonResponse(
     {
@@ -292,6 +294,7 @@ async function updateProfile(
         displayName,
         socialPlatform,
         socialHandle,
+        publicLeaderboard: input.publicLeaderboard ?? Boolean(participant.public_leaderboard),
         createdAt: participant.created_at,
         updatedAt: now,
       },
@@ -310,10 +313,10 @@ async function deleteProfile(
   // pending-deletion state. A well-formed bearer therefore receives the same
   // success response when its row is already gone.
   const tokenHash = await sha256Hex(readBearerToken(request));
-  await database
-    .prepare("DELETE FROM challenge_participants WHERE token_hash = ?")
-    .bind(tokenHash)
-    .run();
+  await database.batch([
+    deleteGroupsOnlyIn(database, tokenHash),
+    database.prepare("DELETE FROM challenge_participants WHERE token_hash = ?").bind(tokenHash),
+  ]);
   return jsonResponse({ deleted: true }, 200, origin);
 }
 
@@ -454,6 +457,7 @@ async function getLeaderboard(
     ${weekly
       ? "LEFT JOIN challenge_weekly_scores s ON s.participant_id = p.participant_id AND s.week_start = ?"
       : "INNER JOIN challenge_period_scores s ON s.participant_id = p.participant_id AND s.period = ? AND s.period_start = ?"}
+    WHERE p.public_leaderboard = 1
   )`;
   const rankingsStatement = database
     .prepare(
@@ -465,25 +469,29 @@ async function getLeaderboard(
     )
     .bind(...range, participant.participant_id, query.offset + 1,
       query.offset + query.limit, participant.participant_id);
+  const isPublic = Boolean(participant.public_leaderboard);
   const now = new Date().toISOString();
   const [rankingsResult, , countResult] = await database.batch([
     rankingsStatement,
     database
       .prepare("UPDATE challenge_participants SET last_active_at = ? WHERE participant_id = ?")
       .bind(now, participant.participant_id),
+    // Weekly always has the viewer's row to read the count from, unless they aren't on the board.
     ...(!weekly ? [
-      database.prepare("SELECT COUNT(*) AS total FROM challenge_period_scores WHERE period = ? AND period_start = ?")
-        .bind(...range),
-    ] : []),
+      database.prepare(
+        `SELECT COUNT(*) AS total FROM challenge_period_scores s
+         INNER JOIN challenge_participants p ON p.participant_id = s.participant_id
+         WHERE s.period = ? AND s.period_start = ? AND p.public_leaderboard = 1`,
+      ).bind(...range),
+    ] : isPublic ? [] : [
+      database.prepare("SELECT COUNT(*) AS total FROM challenge_participants WHERE public_leaderboard = ?").bind(1),
+    ]),
   ]);
 
   const rows = rankingsResult.results as unknown as RankingDatabaseRow[];
   const rankings = rows.filter((row) => row.rank > query.offset && row.rank <= query.offset + query.limit)
     .map(rankingResponse);
   const viewer = rows.find((row) => row.participant_id === participant.participant_id);
-  if (weekly && !viewer) {
-    throw new ChallengeApiError(500, "internal_error", "The challenge service is unavailable.");
-  }
 
   return jsonResponse(
     {
@@ -661,7 +669,7 @@ async function authenticate(
   const tokenHash = await sha256Hex(token);
   const participant = await database
     .prepare(
-      `SELECT participant_id, display_name, social_platform, social_handle, created_at, updated_at
+      `SELECT participant_id, display_name, social_platform, social_handle, created_at, updated_at, public_leaderboard
        FROM challenge_participants
        WHERE token_hash = ?`,
     )
@@ -794,9 +802,6 @@ const POINTS_REACHED_AT_ASSIGNMENT = `CASE
   ELSE excluded.points_updated_at
 END`;
 
-/** A day on the calorie goal without a known protein amount: about 19 of 25, plus 9 of 15. */
-const NUTRITION_POINTS_FOR_A_DAY_COUNT = 28;
-
 /** CTEs ending in `ranked`; binds the week start. Day counts from older apps are turned into points. */
 function pointsRanking(category: ChallengeCategory): string {
   const score = category === "overall" ? "total_points" : `${category}_points`;
@@ -804,20 +809,16 @@ function pointsRanking(category: ChallengeCategory): string {
     SELECT p.participant_id, p.display_name, p.social_platform, p.social_handle,
       s.overall_points, s.activity_days, s.nutrition_days, s.consistency_days, s.hydration_days, s.activity_kcal,
       NULL AS balanced_days, NULL AS longest_streak, s.previous_rank,
-      COALESCE(s.points_updated_at, s.updated_at) AS updated_at,
-      COALESCE(s.activity_points, s.activity_days * ${ACTIVITY_POINTS_PER_DAY}) AS activity_points,
-      COALESCE(s.nutrition_points, s.nutrition_days * ${NUTRITION_POINTS_FOR_A_DAY_COUNT}) AS nutrition_points,
-      COALESCE(s.consistency_points, s.consistency_days * ${CONSISTENCY_POINTS_PER_DAY}) AS consistency_points,
-      COALESCE(s.hydration_points, s.hydration_days * ${HYDRATION_POINTS_PER_DAY}) AS hydration_points
+      COALESCE(s.points_updated_at, s.updated_at) AS updated_at, ${WEEKLY_POINTS_COLUMNS}
     FROM challenge_weekly_scores s
     INNER JOIN challenge_participants p ON p.participant_id = s.participant_id
-    WHERE s.week_start = ?
+    WHERE s.week_start = ? AND p.public_leaderboard = 1
   ), totals AS (
-    SELECT *, activity_points + nutrition_points + consistency_points + hydration_points AS total_points FROM scored
+    SELECT *, ${TOTAL_POINTS} FROM scored
   ), ranked AS (
     SELECT *, ${score} AS score, COUNT(*) OVER () AS participant_count,
       ROW_NUMBER() OVER (
-        ORDER BY ${score} DESC, total_points DESC, consistency_days DESC, updated_at ASC, participant_id ASC
+        ORDER BY ${score} DESC, ${POINTS_ORDER}
       ) AS rank
     FROM totals WHERE ${score} > 0
   )`;
@@ -888,7 +889,7 @@ async function sha256Hex(value: string): Promise<string> {
 async function enforceApiRateLimits(
   request: Request,
   env: Env,
-  isProfileCreation: boolean,
+  stricter: { createsProfile: boolean; usesGroupCode: boolean },
 ): Promise<void> {
   const requestAddress = request.headers.get("CF-Connecting-IP") ?? "unknown";
   const addressKey = `address:${await sha256Hex(requestAddress)}`;
@@ -901,9 +902,13 @@ async function enforceApiRateLimits(
       checks.push(
         env.CHALLENGE_API_RATE_LIMITER.limit({ key: `token:${await sha256Hex(token)}` }),
       );
+      // Per person, not per address: a family or gym joining over one Wi-Fi must all get in.
+      if (stricter.usesGroupCode) {
+        checks.push(env.CHALLENGE_CREATE_RATE_LIMITER.limit({ key: `group:${await sha256Hex(token)}` }));
+      }
     }
   }
-  if (isProfileCreation) {
+  if (stricter.createsProfile) {
     checks.push(env.CHALLENGE_CREATE_RATE_LIMITER.limit({ key: addressKey }));
   }
 
@@ -919,28 +924,10 @@ async function enforceApiRateLimits(
   }
 }
 
-function startOfUtcWeek(date: Date): Date {
-  const result = new Date(date);
-  result.setUTCHours(0, 0, 0, 0);
-  const daysSinceMonday = (result.getUTCDay() + 6) % 7;
-  result.setUTCDate(result.getUTCDate() - daysSinceMonday);
-  return result;
-}
-
 function assertAllowedOrigin(origin: string | null): void {
   if (origin !== null && !ALLOWED_WEB_ORIGINS.has(origin)) {
     throw new ChallengeApiError(403, "origin_not_allowed", "This web origin is not allowed.");
   }
-}
-
-function methodNotAllowed(allow: string): ChallengeApiError {
-  return new ChallengeApiError(
-    405,
-    "method_not_allowed",
-    "Method not allowed.",
-    undefined,
-    { Allow: allow },
-  );
 }
 
 function jsonResponse<T>(

@@ -72,16 +72,16 @@ describe("points leaderboard", () => {
 
   beforeEach(() => {
     db = new DatabaseSync(":memory:");
-    for (const file of ["0001_weekly_challenge", "0007_challenge_periods", "0009_challenge_points"]) {
+    for (const file of ["0001_weekly_challenge", "0007_challenge_periods", "0009_challenge_points", "0011_challenge_groups"]) {
       db.exec(readFileSync(`migrations/${file}.sql`, "utf8"));
     }
-    const insert = db.prepare("INSERT INTO challenge_participants VALUES (?, ?, ?, NULL, NULL, 'x', 't', 'x', 't', 'x', 'x', 'x')");
+    const insert = db.prepare("INSERT INTO challenge_participants VALUES (?, ?, ?, NULL, NULL, 'x', 't', 'x', 't', 'x', 'x', 'x', 1)");
     for (const [index, name] of ["ada", "ben", "cleo", "dev", "eve", "idle"].entries()) {
       insert.run(name, String(index).padStart(64, "0"), `Name ${name}`);
     }
     const prepare = (sql: string) => ({
       bind: (...bindings: SQLValue[]) => ({
-        first: async () => ({ participant_id: viewerId }),
+        first: async () => ({ participant_id: viewerId, public_leaderboard: 1 }),
         run: async () => db.prepare(sql).run(...bindings),
         all: () => {
           if (/^\s*(WITH|SELECT)/i.test(sql)) return { results: db.prepare(sql).all(...bindings) };

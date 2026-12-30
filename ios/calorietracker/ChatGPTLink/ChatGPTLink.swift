@@ -191,7 +191,10 @@ final class ChatGPTLink {
     func watch() async {
         load()
         guard isOn else { return }
-        if isConnected { return await refreshStatus() }
+        if isConnected {
+            await sync(gettingChanges: true)
+            return await refreshStatus()
+        }
         if code == nil { await newCode() }
         while isOn, !isConnected, !Task.isCancelled {
             if let expires = code?.expires, expires <= now() { code = nil }

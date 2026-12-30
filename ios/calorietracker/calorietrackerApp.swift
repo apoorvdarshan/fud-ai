@@ -482,20 +482,7 @@ struct calorietrackerApp: App {
                 guard !SimulatorTestEnvironment.isRunningTests else { return }
                 AppThemeColor.applyAppIconIfNeeded(for: AppThemeColor.color(for: newValue))
             }
-            .onOpenURL { url in
-                if url.scheme == "fudai", url.host == "connect-chatgpt" {
-                    guard hasCompletedOnboarding else { return }
-                    NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
-                    VoiceAssistantNavigator.shared.show(.settings, settingsSection: .chatGPTLink)
-                    return
-                }
-                guard url.scheme == "fudai", url.host == "log-food",
-                      let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
-                        .queryItems?.first(where: { $0.name == "method" })?.value,
-                      let method = FoodLogMethod(rawValue: raw)
-                else { return }
-                FoodLogMethodCoordinator.request(method)
-            }
+            .onOpenURL { open($0) }
             .onReceive(NotificationCenter.default.publisher(for: .userProfileDidChange)) { _ in
                 refreshWidgetSnapshot()
             }
@@ -898,6 +885,22 @@ struct calorietrackerApp: App {
         healthKitManager.synchronizeImportedWorkoutsWithHealthKit { [importedHealthWorkoutStore] workouts, queryStart in
             importedHealthWorkoutStore.synchronize(with: workouts, queryStart: queryStart)
         }
+    }
+
+    /// `fudai://connect-chatgpt` opens a settings page, and `fudai://log-food` starts logging.
+    private func open(_ url: URL) {
+        if url.scheme == "fudai", url.host == "connect-chatgpt" {
+            guard hasCompletedOnboarding else { return }
+            NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
+            VoiceAssistantNavigator.shared.show(.settings, settingsSection: .chatGPTLink)
+            return
+        }
+        guard url.scheme == "fudai", url.host == "log-food",
+              let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "method" })?.value,
+              let method = FoodLogMethod(rawValue: raw)
+        else { return }
+        FoodLogMethodCoordinator.request(method)
     }
 
     private func wireUpFoodStoreCallback() {

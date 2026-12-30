@@ -4,9 +4,12 @@ import Security
 struct KeychainHelper {
     private static let service = "com.apoorvdarshan.calorietracker"
 
-    /// `thisDeviceOnly` keeps the value out of device backups and off a new phone.
     @discardableResult
-    static func save(key: String, value: String, thisDeviceOnly: Bool = false) -> Bool {
+    static func save(key: String, value: String) -> Bool { save(key: key, value: value, thisDeviceOnly: false) }
+
+    /// `thisDeviceOnly` keeps the value off a new phone.
+    @discardableResult
+    static func save(key: String, value: String, thisDeviceOnly: Bool) -> Bool {
         var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,

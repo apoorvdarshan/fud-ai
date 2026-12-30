@@ -49,12 +49,11 @@ struct ChatGPTLinkTests {
         let example = try SharedExample.load("chatgpt-link")
         func object(_ data: Data) throws -> NSDictionary { try #require(JSONSerialization.jsonObject(with: data) as? NSDictionary) }
         func text(_ index: Int) throws -> NSDictionary { try object(Data(try #require(example.blobs[index].text.string).utf8)) }
-        var porridge = FoodEntry(
+        let porridge = FoodEntry(
             id: try #require(UUID(uuidString: "0B1F6C1E-3C55-4A53-9D0F-0C7A5F1B2D3E")), name: "Porridge with crème fraîche 🥣",
             calories: 410, protein: 14.5, carbs: 62, fat: 11.254, timestamp: Self.date(30, 8, 15), source: .manual, mealType: .breakfast,
-            fiber: 8.1, sodium: 120, servingSizeGrams: 320
+            fiber: 8.1, supplementalNutrients: ["creatine": 5], sodium: 120, servingSizeGrams: 320, customNote: "never copied"
         )
-        porridge.notes = "secret"
         let diary = diary(foods: [porridge], water: [WaterEntry(id: UUID(), date: Self.date(30, 9), milliliters: 750)])
         let day = try #require(ChatGPTLinkContents.recentDays(diary)["2026-12-30"])
         #expect(try object(ChatGPTLinkContents.json(day)) == text(0))
@@ -169,7 +168,7 @@ struct ChatGPTLinkTests {
             let harness = harness
             let link = ChatGPTLink(client: server.client, store: kept.store, defaults: harness.defaults, now: { harness.now })
             link.attach(.init(food: harness.food, water: harness.water, profile: { harness.profile }, makeActions: {
-                ComputerLinkActions(stores: harness.executor.stores, measurements: BodyMeasurementStore(), defaults: harness.defaults, now: { harness.now }, calendar: $0)
+                ComputerLinkActions(stores: harness.executor.stores, measurements: BodyMeasurementStore(), defaults: harness.defaults, workoutDiaryEnabled: { true }, now: { harness.now }, calendar: $0)
             }))
             return link
         }
@@ -222,7 +221,7 @@ struct ChatGPTLinkTests {
         let phone = Phone()
         await phone.link.turnOn()
         // ChatGPT already said the food was saved, so a fast doesn't stop it.
-        #expect(phone.harness.fasting.start(goalHours: 16))
+        #expect(phone.harness.fasting.start(goalMinutes: 960) != nil)
         let eggs = UUID(), toast = UUID(), water = UUID()
         let food: (String, Int) -> [String: Any] = { ["name": $0, "calories": $1, "protein_g": 5, "carbs_g": 5, "fat_g": 5] }
         let day = phone.today

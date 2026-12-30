@@ -217,7 +217,7 @@ struct WeeklyChallengeView: View {
                         isLastWeek: showsLastWeek,
                         isLoading: store.isRefreshing || store.isProfileMutationInProgress,
                         blocked: store.blockedParticipantIDs,
-                        onShowMe: store.publicProfile?.isPublic == false ? showMe : nil
+                        onShowMe: showMe
                     ) {
                         profileActions
                     }
@@ -251,9 +251,13 @@ struct WeeklyChallengeView: View {
         }
     }
 
-    private func showMe() {
-        Task {
-            if await store.showOnPublicLeaderboard() { await refresh() }
+    /// Only for someone who chose to stay off the public leaderboard.
+    private var showMe: (() -> Void)? {
+        guard store.publicProfile?.isPublic == false else { return nil }
+        return {
+            Task {
+                if await store.showOnPublicLeaderboard() { await refresh() }
+            }
         }
     }
 

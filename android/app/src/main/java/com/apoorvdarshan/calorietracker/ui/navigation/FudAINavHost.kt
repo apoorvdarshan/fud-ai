@@ -345,6 +345,17 @@ internal fun FudAINavHost(
         onSettingsPageHandled()
     }
 
+    // An invite to a challenge group. It waits for onboarding, and brings Progress back if it was
+    // hidden: the group is only there.
+    val challengeInvite by container.navigator.pendingChallengeInvite.collectAsState()
+    LaunchedEffect(challengeInvite, currentRoute, hiddenTabs) {
+        if (challengeInvite == null || currentRoute == null || currentRoute == FudAIRoutes.ONBOARDING) return@LaunchedEffect
+        when (FudAIRoutes.PROGRESS) {
+            in (hiddenTabs ?: return@LaunchedEffect) -> container.prefs.setTabHidden(FudAIRoutes.PROGRESS, false)
+            else -> container.navigator.showTab(FudAIRoutes.WEEKLY_CHALLENGE)
+        }
+    }
+
     val glassBackdrop = rememberGlassBackdrop()
     // Menus and alerts blur the whole window, tab bar included.
     val windowBackdrop = rememberGlassBackdrop()

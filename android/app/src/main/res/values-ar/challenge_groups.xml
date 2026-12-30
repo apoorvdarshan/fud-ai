@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">عام</string>
+    <string name="challenge_group_side_groups">المجموعات</string>
+    <string name="challenge_group_intro_title">مجموعات خاصة</string>
+    <string name="challenge_group_intro_body">لوحة صدارة أسبوعية لأصدقائك أو عائلتك. لا ينضم إليها إلا من لديه رمز الدعوة.</string>
+    <string name="challenge_group_create">إنشاء مجموعة</string>
+    <string name="challenge_group_join">الانضمام برمز</string>
+    <string name="challenge_group_join_action">الانضمام إلى المجموعة</string>
+    <string name="challenge_group_open">فتح المجموعة</string>
+    <string name="challenge_group_already_member">أنت بالفعل في هذه المجموعة.</string>
+    <string name="challenge_group_name">اسم المجموعة</string>
+    <string name="challenge_group_code">رمز الدعوة</string>
+    <string name="challenge_group_invite">دعوة</string>
+    <string name="challenge_group_invite_text">انضم إلى مجموعتي «%1$s» في Fud AI:\n%2$s\n\nأو أدخل هذا الرمز: ‎%3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="zero">لا أعضاء</item>
+        <item quantity="one">عضو واحد</item>
+        <item quantity="two">عضوان</item>
+        <item quantity="few">%1$d أعضاء</item>
+        <item quantity="many">%1$d عضوًا</item>
+        <item quantity="other">%1$d عضو</item>
+    </plurals>
+    <string name="challenge_group_owner">المالك</string>
+    <string name="challenge_group_no_points">لا نقاط بعد</string>
+    <string name="challenge_group_rename">إعادة تسمية المجموعة</string>
+    <string name="challenge_group_new_code">رمز دعوة جديد</string>
+    <string name="challenge_group_new_code_title">هل تريد رمز دعوة جديدًا؟</string>
+    <string name="challenge_group_new_code_message">سيتوقف الرمز والرابط القديمان عن العمل. يبقى الموجودون في المجموعة فيها.</string>
+    <string name="challenge_group_leave">مغادرة المجموعة</string>
+    <string name="challenge_group_leave_title">هل تريد مغادرة هذه المجموعة؟</string>
+    <string name="challenge_group_leave_message">يمكنك الانضمام مجددًا بالرمز.</string>
+    <string name="challenge_group_leave_owner_message">سيصبح أول عضو انضم مالكًا للمجموعة. يمكنك الانضمام مجددًا بالرمز.</string>
+    <string name="challenge_group_leave_last_message">أنت الوحيد في هذه المجموعة، لذا سيتم حذفها.</string>
+    <string name="challenge_group_delete">حذف المجموعة</string>
+    <string name="challenge_group_delete_title">هل تريد حذف هذه المجموعة؟</string>
+    <string name="challenge_group_delete_message">ستختفي لدى كل من فيها. لا يمكن التراجع عن ذلك.</string>
+    <string name="challenge_group_remove">إزالة من المجموعة</string>
+    <string name="challenge_group_remove_title">هل تريد إزالة %1$s من المجموعة؟</string>
+    <string name="challenge_group_remove_message">يمكنه الانضمام مجددًا بالرمز. لمنع ذلك، احصل على رمز دعوة جديد.</string>
+    <string name="challenge_group_show_public">إظهاري في لوحة الصدارة العامة</string>
+    <string name="challenge_group_show_public_note">عند إيقاف هذا الخيار، لا يرى نقاطك إلا من هم في مجموعاتك.</string>
+    <string name="challenge_group_not_public_title">أنت لا تظهر في لوحة الصدارة العامة</string>
+    <string name="challenge_group_not_public_note">لا يرى نقاطك إلا من هم في مجموعاتك.</string>
+    <string name="challenge_group_leave_challenge_note">ستغادر مجموعاتك أيضًا.</string>
+    <string name="challenge_group_error_session">لم يعد ملفك في التحدي نشطًا. أعد إعداده لاستخدام المجموعات.</string>
+    <string name="challenge_group_error_busy">محاولات كثيرة جدًا. انتظر دقيقة وحاول مرة أخرى.</string>
+    <string name="challenge_group_error_server">حدث خطأ ما. حاول مرة أخرى.</string>
+    <string name="challenge_group_error_name">اختر اسمًا آخر للمجموعة، بحد أقصى 40 حرفًا.</string>
+    <string name="challenge_group_error_code_shape">أدخل الأحرف والأرقام العشرة من دعوتك، مثل ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">هذا الرمز لا يعمل. تحقّق منه أو اطلب رمزًا جديدًا.</string>
+    <string name="challenge_group_error_full">هذه المجموعة ممتلئة. يمكن أن تضم المجموعة 50 شخصًا كحد أقصى.</string>
+    <string name="challenge_group_error_too_many">أنت في 20 مجموعة، وهو الحد الأقصى. غادر إحداها أولًا.</string>
+    <string name="challenge_group_error_gone">لم تعد هذه المجموعة موجودة، أو لم تعد عضوًا فيها.</string>
+    <string name="challenge_group_error_not_owner">لا يمكن إلا لمالك المجموعة فعل ذلك.</string>
+    <string name="challenge_group_error_member_gone">لم يعد هذا الشخص في المجموعة.</string>
+</resources>

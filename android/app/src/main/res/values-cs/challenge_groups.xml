@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">Veřejný</string>
+    <string name="challenge_group_side_groups">Skupiny</string>
+    <string name="challenge_group_intro_title">Soukromé skupiny</string>
+    <string name="challenge_group_intro_body">Týdenní žebříček pro tvé přátele nebo rodinu. Připojit se může jen ten, kdo má kód pozvánky.</string>
+    <string name="challenge_group_create">Vytvořit skupinu</string>
+    <string name="challenge_group_join">Připojit se kódem</string>
+    <string name="challenge_group_join_action">Připojit se ke skupině</string>
+    <string name="challenge_group_open">Otevřít skupinu</string>
+    <string name="challenge_group_already_member">V této skupině už jsi.</string>
+    <string name="challenge_group_name">Název skupiny</string>
+    <string name="challenge_group_code">Kód pozvánky</string>
+    <string name="challenge_group_invite">Pozvat</string>
+    <string name="challenge_group_invite_text">Připoj se k mé skupině „%1$s“ ve Fud AI:\n%2$s\n\nNebo zadej tento kód: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="one">%1$d člen</item>
+        <item quantity="few">%1$d členové</item>
+        <item quantity="many">%1$d člena</item>
+        <item quantity="other">%1$d členů</item>
+    </plurals>
+    <string name="challenge_group_owner">Vlastník</string>
+    <string name="challenge_group_no_points">Zatím žádné body</string>
+    <string name="challenge_group_rename">Přejmenovat skupinu</string>
+    <string name="challenge_group_new_code">Nový kód pozvánky</string>
+    <string name="challenge_group_new_code_title">Získat nový kód pozvánky?</string>
+    <string name="challenge_group_new_code_message">Starý kód a odkaz přestanou fungovat. Kdo už ve skupině je, zůstane v ní.</string>
+    <string name="challenge_group_leave">Opustit skupinu</string>
+    <string name="challenge_group_leave_title">Opustit tuto skupinu?</string>
+    <string name="challenge_group_leave_message">Kódem se můžeš znovu připojit.</string>
+    <string name="challenge_group_leave_owner_message">Skupinu převezme člen, který se připojil jako první. Kódem se můžeš znovu připojit.</string>
+    <string name="challenge_group_leave_last_message">V této skupině jsi jen ty, takže se smaže.</string>
+    <string name="challenge_group_delete">Smazat skupinu</string>
+    <string name="challenge_group_delete_title">Smazat tuto skupinu?</string>
+    <string name="challenge_group_delete_message">Zmizí všem, kdo v ní jsou. Nejde to vrátit zpět.</string>
+    <string name="challenge_group_remove">Odebrat ze skupiny</string>
+    <string name="challenge_group_remove_title">Odebrat uživatele %1$s ze skupiny?</string>
+    <string name="challenge_group_remove_message">S kódem se může znovu připojit. Pokud to nechceš, vytvoř nový kód pozvánky.</string>
+    <string name="challenge_group_show_public">Zobrazit mě ve veřejném žebříčku</string>
+    <string name="challenge_group_show_public_note">Když je to vypnuté, tvoje body vidí jen lidé ve tvých skupinách.</string>
+    <string name="challenge_group_not_public_title">Ve veřejném žebříčku nejsi</string>
+    <string name="challenge_group_not_public_note">Tvoje body vidí jen lidé ve tvých skupinách.</string>
+    <string name="challenge_group_leave_challenge_note">Opustíš tím i své skupiny.</string>
+    <string name="challenge_group_error_session">Tvůj profil ve výzvě už není aktivní. Pro skupiny si ho nastav znovu.</string>
+    <string name="challenge_group_error_busy">Příliš mnoho pokusů. Počkej minutu a zkus to znovu.</string>
+    <string name="challenge_group_error_server">Něco se nepovedlo. Zkus to znovu.</string>
+    <string name="challenge_group_error_name">Zvol jiný název skupiny, nejvýš 40 znaků.</string>
+    <string name="challenge_group_error_code_shape">Zadej 10 písmen a číslic z pozvánky, třeba ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">Tento kód nefunguje. Zkontroluj ho, nebo si řekni o nový.</string>
+    <string name="challenge_group_error_full">Tato skupina je plná. Ve skupině může být nejvýš 50 lidí.</string>
+    <string name="challenge_group_error_too_many">Jsi ve 20 skupinách a víc jich mít nejde. Nejdřív jednu opusť.</string>
+    <string name="challenge_group_error_gone">Tato skupina už neexistuje, nebo v ní už nejsi.</string>
+    <string name="challenge_group_error_not_owner">To může jen vlastník skupiny.</string>
+    <string name="challenge_group_error_member_gone">Tento člověk už ve skupině není.</string>
+</resources>

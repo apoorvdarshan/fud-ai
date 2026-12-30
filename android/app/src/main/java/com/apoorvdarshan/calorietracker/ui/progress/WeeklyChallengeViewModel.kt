@@ -228,6 +228,7 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
         handle: String,
         acceptedRules: Boolean,
         eligibilityAccepted: Boolean,
+        publicLeaderboard: Boolean,
         onSuccess: () -> Unit = {}
     ) {
         val request = WeeklyChallengeProfileValidator.createRequest(
@@ -235,7 +236,8 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
             platform = platform,
             handle = handle,
             acceptedRules = acceptedRules,
-            eligibilityAccepted = eligibilityAccepted
+            eligibilityAccepted = eligibilityAccepted,
+            publicLeaderboard = publicLeaderboard
         ) ?: run {
             _ui.update { it.copy(error = WeeklyChallengeUiError.VALIDATION) }
             return
@@ -246,7 +248,7 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
                 is WeeklyChallengeResult.Success -> {
                     _ui.update { it.copy(isMutating = false, profile = result.value) }
                     onSuccess()
-                    refreshInternal(showSpinner = true)
+                    if (screenVisible) refreshInternal(showSpinner = true)
                 }
                 is WeeklyChallengeResult.Failure -> {
                     _ui.update { it.copy(isMutating = false, error = result.toUiError()) }
@@ -259,12 +261,14 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
         displayName: String,
         platform: WeeklyChallengeSocialPlatform?,
         handle: String,
+        publicLeaderboard: Boolean,
         onSuccess: () -> Unit = {}
     ) {
         val request: WeeklyChallengeProfileRequest = WeeklyChallengeProfileValidator.request(
             displayName,
             platform,
-            handle
+            handle,
+            publicLeaderboard
         ) ?: run {
             _ui.update { it.copy(error = WeeklyChallengeUiError.VALIDATION) }
             return
@@ -281,6 +285,14 @@ class WeeklyChallengeViewModel(private val container: AppContainer) : ViewModel(
                     _ui.update { it.copy(isMutating = false, error = result.toUiError()) }
             }
         }
+    }
+
+    /** From the note someone sees who isn't on the public leaderboard. */
+    fun showOnPublicLeaderboard() {
+        val profile = _ui.value.profile ?: return
+        updateProfile(
+            profile.displayName, profile.socialPlatform, profile.socialHandle.orEmpty(), publicLeaderboard = true
+        )
     }
 
     fun leaveAndDelete() {

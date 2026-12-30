@@ -1,6 +1,9 @@
 package com.apoorvdarshan.calorietracker.services.challenge
 
 import com.apoorvdarshan.calorietracker.services.SecureHttpClient
+import com.apoorvdarshan.calorietracker.models.ChallengeGroup
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupLeaderboard
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupPreview
 import com.apoorvdarshan.calorietracker.models.ChallengePeriod
 import com.apoorvdarshan.calorietracker.models.ChallengePeriodScore
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeAggregate
@@ -221,6 +224,71 @@ internal class WeeklyChallengeApi(
         )
     }
 
+    // Private groups (shared/challenge/GROUPS.md)
+
+    @Serializable
+    private data class GroupsResponse(val groups: List<ChallengeGroup>)
+
+    @Serializable
+    private data class GroupResponse(val group: ChallengeGroup)
+
+    @Serializable
+    private data class GroupNameRequest(val name: String)
+
+    @Serializable
+    private data class GroupCodeRequest(val code: String)
+
+    suspend fun groups(token: String): List<ChallengeGroup> =
+        execute(groupRequest(token, "GET"), GroupsResponse.serializer()).groups
+
+    suspend fun createGroup(token: String, name: String): ChallengeGroup =
+        execute(groupRequest(token, "POST", body = nameBody(name)), GroupResponse.serializer()).group
+
+    suspend fun previewGroup(token: String, code: String): ChallengeGroupPreview =
+        execute(groupRequest(token, "POST", "preview", body = codeBody(code)), ChallengeGroupPreview.serializer())
+
+    suspend fun joinGroup(token: String, code: String): ChallengeGroup =
+        execute(groupRequest(token, "POST", "join", body = codeBody(code)), GroupResponse.serializer()).group
+
+    suspend fun renameGroup(token: String, groupId: String, name: String): ChallengeGroup =
+        execute(groupRequest(token, "PATCH", groupId, body = nameBody(name)), GroupResponse.serializer()).group
+
+    suspend fun newGroupCode(token: String, groupId: String): ChallengeGroup =
+        execute(groupRequest(token, "POST", groupId, "code", body = "{}"), GroupResponse.serializer()).group
+
+    suspend fun deleteGroup(token: String, groupId: String) {
+        send(groupRequest(token, "DELETE", groupId))
+    }
+
+    suspend fun removeGroupMember(token: String, groupId: String, participantId: String) {
+        send(groupRequest(token, "DELETE", groupId, "members", participantId))
+    }
+
+    suspend fun groupLeaderboard(token: String, groupId: String, weekStart: String): ChallengeGroupLeaderboard = execute(
+        groupRequest(token, "GET", groupId, "leaderboard", query = "weekStart" to weekStart),
+        ChallengeGroupLeaderboard.serializer()
+    )
+
+    private fun nameBody(name: String) = WeeklyChallengeJson.encode(GroupNameRequest.serializer(), GroupNameRequest(name))
+    private fun codeBody(code: String) = WeeklyChallengeJson.encode(GroupCodeRequest.serializer(), GroupCodeRequest(code))
+
+    private fun groupRequest(
+        token: String,
+        method: String,
+        vararg path: String,
+        query: Pair<String, String>? = null,
+        body: String? = null
+    ): Request {
+        val url = "$baseUrl/groups".toHttpUrl().newBuilder().apply {
+            path.forEach { addPathSegment(it) }
+            query?.let { (name, value) -> addQueryParameter(name, value) }
+        }.build()
+        return Request.Builder().url(url).method(method, body?.toRequestBody(JSON_MEDIA_TYPE))
+            .header("Accept", JSON_MEDIA_TYPE.toString())
+            .header("Authorization", "Bearer $token")
+            .build()
+    }
+
     private fun jsonRequest(
         method: String,
         path: String,
@@ -237,17 +305,25 @@ internal class WeeklyChallengeApi(
         return builder.build()
     }
 
-    private suspend fun <T> execute(
-        request: Request,
-        serializer: DeserializationStrategy<T>
-    ): T = withContext(Dispatchers.IO) {
+    private suspend fun <T> execute(request: Request, serializer: DeserializationStrategy<T>): T {
+        val (status, body) = send(request)
+        return withContext(Dispatchers.Default) { runCatching { WeeklyChallengeJson.decode(serializer, body) } }
+            .getOrElse { throw WeeklyChallengeApiException(errorCode = "invalid_response", statusCode = status) }
+    }
+
+    /** The status and body of a successful answer. */
+    private suspend fun send(request: Request): Pair<Int, String> = withContext(Dispatchers.IO) {
         val response = try {
             client.newCall(request).execute()
         } catch (error: IOException) {
             throw WeeklyChallengeNetworkException(error)
         }
         response.use {
-            val body = it.body?.string().orEmpty()
+            val body = try {
+                it.body?.string().orEmpty()
+            } catch (error: IOException) {
+                throw WeeklyChallengeNetworkException(error)
+            }
             if (!it.isSuccessful) {
                 val error = runCatching {
                     WeeklyChallengeJson.decode(WeeklyChallengeErrorEnvelope.serializer(), body).error
@@ -258,10 +334,7 @@ internal class WeeklyChallengeApi(
                     serverMessage = error?.message.safeServerMessage()
                 )
             }
-            runCatching { WeeklyChallengeJson.decode(serializer, body) }
-                .getOrElse { decodeError ->
-                    throw WeeklyChallengeApiException(errorCode = "invalid_response", statusCode = it.code)
-                }
+            it.code to body
         }
     }
 

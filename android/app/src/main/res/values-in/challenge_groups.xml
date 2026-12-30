@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">Publik</string>
+    <string name="challenge_group_side_groups">Grup</string>
+    <string name="challenge_group_intro_title">Grup privat</string>
+    <string name="challenge_group_intro_body">Papan peringkat mingguan untuk teman atau keluargamu. Hanya orang yang punya kode undangan yang bisa bergabung.</string>
+    <string name="challenge_group_create">Buat grup</string>
+    <string name="challenge_group_join">Gabung dengan kode</string>
+    <string name="challenge_group_join_action">Gabung ke grup</string>
+    <string name="challenge_group_open">Buka grup</string>
+    <string name="challenge_group_already_member">Kamu sudah ada di grup ini.</string>
+    <string name="challenge_group_name">Nama Grup</string>
+    <string name="challenge_group_code">Kode undangan</string>
+    <string name="challenge_group_invite">Undang</string>
+    <string name="challenge_group_invite_text">Gabung ke grupku “%1$s” di Fud AI:\n%2$s\n\nAtau masukkan kode ini: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="other">%1$d anggota</item>
+    </plurals>
+    <string name="challenge_group_owner">Pemilik</string>
+    <string name="challenge_group_no_points">Belum ada poin</string>
+    <string name="challenge_group_rename">Ganti nama grup</string>
+    <string name="challenge_group_new_code">Kode undangan baru</string>
+    <string name="challenge_group_new_code_title">Dapatkan kode undangan baru?</string>
+    <string name="challenge_group_new_code_message">Kode dan tautan lama tidak berlaku lagi. Orang yang sudah ada di grup tetap di dalamnya.</string>
+    <string name="challenge_group_leave">Keluar dari grup</string>
+    <string name="challenge_group_leave_title">Keluar dari grup ini?</string>
+    <string name="challenge_group_leave_message">Kamu bisa bergabung lagi dengan kodenya.</string>
+    <string name="challenge_group_leave_owner_message">Grup akan dimiliki anggota yang bergabung paling awal. Kamu bisa bergabung lagi dengan kodenya.</string>
+    <string name="challenge_group_leave_last_message">Hanya kamu yang ada di grup ini, jadi grup akan dihapus.</string>
+    <string name="challenge_group_delete">Hapus grup</string>
+    <string name="challenge_group_delete_title">Hapus grup ini?</string>
+    <string name="challenge_group_delete_message">Grup akan hilang untuk semua orang di dalamnya. Ini tidak bisa dibatalkan.</string>
+    <string name="challenge_group_remove">Keluarkan dari grup</string>
+    <string name="challenge_group_remove_title">Keluarkan %1$s dari grup?</string>
+    <string name="challenge_group_remove_message">Orang ini bisa bergabung lagi dengan kodenya. Untuk mencegahnya, dapatkan kode undangan baru.</string>
+    <string name="challenge_group_show_public">Tampilkan aku di papan peringkat publik</string>
+    <string name="challenge_group_show_public_note">Jika dimatikan, hanya orang di grupmu yang melihat poinmu.</string>
+    <string name="challenge_group_not_public_title">Kamu tidak ada di papan peringkat publik</string>
+    <string name="challenge_group_not_public_note">Hanya orang di grupmu yang melihat poinmu.</string>
+    <string name="challenge_group_leave_challenge_note">Kamu juga akan keluar dari grup-grupmu.</string>
+    <string name="challenge_group_error_session">Profil tantanganmu sudah tidak aktif. Buat lagi untuk memakai grup.</string>
+    <string name="challenge_group_error_busy">Terlalu banyak percobaan. Tunggu semenit dan coba lagi.</string>
+    <string name="challenge_group_error_server">Ada yang salah. Coba lagi.</string>
+    <string name="challenge_group_error_name">Pilih nama grup lain, maksimal 40 karakter.</string>
+    <string name="challenge_group_error_code_shape">Masukkan 10 huruf dan angka dari undanganmu, misalnya ABCDE-FGHJK.</string>
+    <string name="challenge_group_error_code">Kode itu tidak berlaku. Periksa lagi atau minta kode baru.</string>
+    <string name="challenge_group_error_full">Grup ini penuh. Satu grup bisa berisi hingga 50 orang.</string>
+    <string name="challenge_group_error_too_many">Kamu sudah ada di 20 grup, jumlah paling banyak. Keluar dari salah satunya dulu.</string>
+    <string name="challenge_group_error_gone">Grup ini sudah tidak ada, atau kamu sudah tidak ada di dalamnya.</string>
+    <string name="challenge_group_error_not_owner">Hanya pemilik grup yang bisa melakukannya.</string>
+    <string name="challenge_group_error_member_gone">Orang ini sudah tidak ada di grup.</string>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">공개</string>
+    <string name="challenge_group_side_groups">그룹</string>
+    <string name="challenge_group_intro_title">비공개 그룹</string>
+    <string name="challenge_group_intro_body">친구나 가족을 위한 주간 순위표예요. 초대 코드가 있는 사람만 참여할 수 있어요.</string>
+    <string name="challenge_group_create">그룹 만들기</string>
+    <string name="challenge_group_join">코드로 참여</string>
+    <string name="challenge_group_join_action">그룹 참여</string>
+    <string name="challenge_group_open">그룹 열기</string>
+    <string name="challenge_group_already_member">이미 이 그룹에 있어요.</string>
+    <string name="challenge_group_name">그룹 이름</string>
+    <string name="challenge_group_code">초대 코드</string>
+    <string name="challenge_group_invite">초대</string>
+    <string name="challenge_group_invite_text">Fud AI에서 내 그룹 ‘%1$s’에 참여하세요:\n%2$s\n\n또는 이 코드를 입력하세요: %3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="other">멤버 %1$d명</item>
+    </plurals>
+    <string name="challenge_group_owner">소유자</string>
+    <string name="challenge_group_no_points">아직 점수 없음</string>
+    <string name="challenge_group_rename">그룹 이름 변경</string>
+    <string name="challenge_group_new_code">새 초대 코드</string>
+    <string name="challenge_group_new_code_title">새 초대 코드를 받을까요?</string>
+    <string name="challenge_group_new_code_message">이전 코드와 링크는 더 이상 작동하지 않아요. 이미 그룹에 있는 사람은 그대로 남아요.</string>
+    <string name="challenge_group_leave">그룹 나가기</string>
+    <string name="challenge_group_leave_title">이 그룹에서 나갈까요?</string>
+    <string name="challenge_group_leave_message">코드로 다시 참여할 수 있어요.</string>
+    <string name="challenge_group_leave_owner_message">가장 먼저 참여한 멤버가 그룹 소유자가 돼요. 코드로 다시 참여할 수 있어요.</string>
+    <string name="challenge_group_leave_last_message">이 그룹에는 나만 있어서 그룹이 삭제돼요.</string>
+    <string name="challenge_group_delete">그룹 삭제</string>
+    <string name="challenge_group_delete_title">이 그룹을 삭제할까요?</string>
+    <string name="challenge_group_delete_message">그룹에 있는 모두에게서 사라져요. 되돌릴 수 없어요.</string>
+    <string name="challenge_group_remove">그룹에서 내보내기</string>
+    <string name="challenge_group_remove_title">%1$s 님을 그룹에서 내보낼까요?</string>
+    <string name="challenge_group_remove_message">코드로 다시 참여할 수 있어요. 이를 막으려면 새 초대 코드를 받으세요.</string>
+    <string name="challenge_group_show_public">공개 순위표에 나를 표시</string>
+    <string name="challenge_group_show_public_note">이 설정을 끄면 내 그룹에 있는 사람만 내 점수를 볼 수 있어요.</string>
+    <string name="challenge_group_not_public_title">공개 순위표에 표시되지 않아요</string>
+    <string name="challenge_group_not_public_note">내 그룹에 있는 사람만 내 점수를 볼 수 있어요.</string>
+    <string name="challenge_group_leave_challenge_note">참여 중인 그룹에서도 나가게 돼요.</string>
+    <string name="challenge_group_error_session">챌린지 프로필이 더 이상 활성 상태가 아니에요. 그룹을 사용하려면 다시 설정하세요.</string>
+    <string name="challenge_group_error_busy">시도 횟수가 너무 많아요. 1분 후 다시 시도하세요.</string>
+    <string name="challenge_group_error_server">문제가 발생했어요. 다시 시도하세요.</string>
+    <string name="challenge_group_error_name">다른 그룹 이름을 40자 이내로 입력하세요.</string>
+    <string name="challenge_group_error_code_shape">초대에 있는 영문자와 숫자 10자리를 입력하세요. 예: ABCDE-FGHJK</string>
+    <string name="challenge_group_error_code">이 코드는 사용할 수 없어요. 다시 확인하거나 새 코드를 요청하세요.</string>
+    <string name="challenge_group_error_full">그룹이 가득 찼어요. 한 그룹에는 최대 50명까지 참여할 수 있어요.</string>
+    <string name="challenge_group_error_too_many">최대 20개 그룹까지 참여할 수 있어요. 먼저 한 그룹에서 나가세요.</string>
+    <string name="challenge_group_error_gone">그룹이 없어졌거나 더 이상 그룹에 속해 있지 않아요.</string>
+    <string name="challenge_group_error_not_owner">그룹 소유자만 할 수 있어요.</string>
+    <string name="challenge_group_error_member_gone">이 사람은 더 이상 그룹에 없어요.</string>
+</resources>

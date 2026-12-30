@@ -7,6 +7,8 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.apoorvdarshan.calorietracker.models.ChallengeGroup
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupLeaderboard
 import com.apoorvdarshan.calorietracker.models.ChallengePeriod
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeAggregate
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeCategory
@@ -16,9 +18,11 @@ import java.io.IOException
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -46,7 +50,13 @@ data class WeeklyChallengeStoredState(
     /** What was last sent for this week and last week, by week start. */
     val sentScores: Map<String, WeeklyChallengeAggregate> = emptyMap(),
     /** The latest week whose final totals are settled, so they go out only once. */
-    val finalWeek: String? = null
+    val finalWeek: String? = null,
+    /** The person's private groups as last read, oldest membership first. */
+    val groups: List<ChallengeGroup> = emptyList(),
+    /** The week the places in [groups] are from; null until the list was read once. */
+    val groupsWeek: String? = null,
+    /** Group leaderboards by group and week. */
+    val groupBoards: Map<String, ChallengeGroupLeaderboard> = emptyMap()
 ) {
     /**
      * What to send without the Challenge page open: last week's final totals once, and this
@@ -112,6 +122,46 @@ data class WeeklyChallengeStoredState(
         })
     }
 
+    fun groupBoard(groupId: String, weekStart: String): ChallengeGroupLeaderboard? = groupBoards["$groupId|$weekStart"]
+
+    fun withGroups(list: List<ChallengeGroup>, week: String): WeeklyChallengeStoredState = copy(
+        groups = list,
+        groupsWeek = week,
+        groupBoards = groupBoards.filterValues { board -> list.any { it.groupId == board.group.groupId } }
+    )
+
+    /** Puts a new or changed group in the list, at the end when it is new. */
+    fun withGroup(group: ChallengeGroup): WeeklyChallengeStoredState = copy(
+        groups = if (groups.any { it.groupId == group.groupId }) {
+            groups.map { if (it.groupId == group.groupId) group else it }
+        } else groups + group
+    )
+
+    /** Two weeks are kept of a group: this one and last week. */
+    fun withGroupBoard(board: ChallengeGroupLeaderboard): WeeklyChallengeStoredState {
+        val own = groupBoards.filterValues { it.group.groupId == board.group.groupId } +
+            ("${board.group.groupId}|${board.weekStart}" to board)
+        val kept = own.entries.sortedByDescending { it.value.weekStart }.take(2).associate { it.key to it.value }
+        return withGroup(board.group).copy(
+            groupBoards = groupBoards.filterValues { it.group.groupId != board.group.groupId } + kept
+        )
+    }
+
+    fun withoutGroup(groupId: String): WeeklyChallengeStoredState = copy(
+        groups = groups.filterNot { it.groupId == groupId },
+        groupBoards = groupBoards.filterValues { it.group.groupId != groupId }
+    )
+
+    fun withoutGroupMember(groupId: String, participantId: String): WeeklyChallengeStoredState = copy(
+        groups = groups.map {
+            if (it.groupId == groupId) it.copy(memberCount = (it.memberCount - 1).coerceAtLeast(1)) else it
+        },
+        groupBoards = groupBoards.mapValues { (_, board) ->
+            if (board.group.groupId != groupId) board
+            else board.copy(members = board.members.filterNot { it.participantId == participantId })
+        }
+    )
+
     companion object {
         fun cacheKey(category: WeeklyChallengeCategory, weekStart: String, offset: Int = 0,
             period: ChallengePeriod = ChallengePeriod.WEEKLY): String {
@@ -133,6 +183,7 @@ class WeeklyChallengeStore internal constructor(private val dataStore: DataStore
             if (error is IOException) emit(emptyPreferences()) else throw error
         }
         .map(::decode)
+        .flowOn(Dispatchers.Default)
 
     suspend fun snapshot(): WeeklyChallengeStoredState = state.first()
 

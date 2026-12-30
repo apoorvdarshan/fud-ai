@@ -31,6 +31,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.apoorvdarshan.calorietracker.data.StartupPreferences
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupInvite
 import com.apoorvdarshan.calorietracker.models.DiaryDay
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.QuickActionRequest
@@ -96,6 +97,16 @@ open class MainActivity : AppCompatActivity() {
         launchState.taskLaunch = true
     }
 
+    /** https://www.fud-ai.app/join-challenge#CODE opens the challenge page on "Join with a code". */
+    private fun handleChallengeInvite(intent: Intent?) {
+        val uri = intent?.data ?: return
+        val code = ChallengeGroupInvite.codeFrom(uri.scheme, uri.host, uri.path, uri.fragment) ?: return
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        intent.data = null
+        (application as FudAIApp).container.navigator.pendingChallengeInvite.value = code
+        launchState.taskLaunch = true
+    }
+
     private fun handleQuickActionIntent(intent: Intent?) {
         val action = QuickActionShortcutManager.actionFrom(intent) ?: return
         pendingQuickAction = QuickActionRequest(action)
@@ -127,6 +138,7 @@ open class MainActivity : AppCompatActivity() {
         setIntent(intent)
         handleShareIntent(intent)
         handleChatGptIntent(intent)
+        handleChallengeInvite(intent)
         handleQuickActionIntent(intent)
         handleSignInReturn(intent)
         handlePlayStoreIntent(intent)
@@ -178,6 +190,8 @@ open class MainActivity : AppCompatActivity() {
     }
     override fun onSaveInstanceState(outState: Bundle) {
         pendingVoiceLaunch?.let { outState.putLong("pendingVoiceLaunch", it) }
+        (application as FudAIApp).container.navigator.pendingChallengeInvite.value
+            ?.let { outState.putString("pendingChallengeInvite", it) }
         super.onSaveInstanceState(outState)
     }
 
@@ -292,6 +306,12 @@ open class MainActivity : AppCompatActivity() {
         handleShareIntent(intent)
         // Android gives a recreated activity its first intent again.
         if (savedInstanceState == null) handleChatGptIntent(intent)
+        // Kept while onboarding or a restart of the app delays it.
+        if (savedInstanceState == null) handleChallengeInvite(intent)
+        else savedInstanceState.getString("pendingChallengeInvite")?.let {
+            container.navigator.pendingChallengeInvite.value = it
+            launchState.taskLaunch = true
+        }
         handleQuickActionIntent(intent)
         handleSignInReturn(intent)
         handlePlayStoreIntent(intent)

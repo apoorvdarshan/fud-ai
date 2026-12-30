@@ -337,16 +337,21 @@ private fun medalColors(place: Int?): Pair<Color, Color> = when (place) {
 
 // Rows
 
-/** [leaderScore] is what a full bar stands for. */
+/**
+ * [leaderScore] is what a full bar stands for. In a private group nobody is blocked, the owner is
+ * marked, and [onRemove] is there for the owner.
+ */
 @Composable
 internal fun RankingRow(
     row: WeeklyChallengeLeaderboardRow,
     category: WeeklyChallengeCategory,
     onReport: () -> Unit,
-    onBlock: () -> Unit,
-    leaderScore: Int = row.score
+    onBlock: (() -> Unit)?,
+    leaderScore: Int = row.score,
+    isOwner: Boolean = false,
+    onRemove: (() -> Unit)? = null
 ) {
-    val sentence = rowSentence(row, movement = category == WeeklyChallengeCategory.OVERALL)
+    val sentence = rowSentence(row, movement = category == WeeklyChallengeCategory.OVERALL, isOwner)
     val gained = row.placesGained.takeIf { category == WeeklyChallengeCategory.OVERALL }
     val look = Modifier
         .fillMaxWidth()
@@ -373,10 +378,11 @@ internal fun RankingRow(
                 Avatar(row.displayName, 36.dp)
                 if (gained != null) Movement(gained)
                 Spacer(Modifier.weight(1f))
-                if (!row.isViewer) ParticipantMenu(row, onReport, onBlock)
+                if (!row.isViewer) ParticipantMenu(row, onReport, onBlock, onRemove = onRemove)
             }
             name(Modifier, Int.MAX_VALUE)
             if (row.isViewer) YouChip()
+            if (isOwner) OwnerLabel()
             SocialHandle(row, MaterialTheme.typography.bodyMedium)
             score()
             PointsBar(row, category, leaderScore)
@@ -394,6 +400,7 @@ internal fun RankingRow(
                     name(Modifier.weight(1f, fill = false), 2)
                     if (row.isViewer) YouChip()
                 }
+                if (isOwner) OwnerLabel()
                 SocialHandle(row, MaterialTheme.typography.bodySmall, maxLines = 1)
                 PointsBar(row, category, leaderScore, Modifier.padding(top = 3.dp))
             }
@@ -401,17 +408,18 @@ internal fun RankingRow(
                 score()
                 if (gained != null) Movement(gained)
             }
-            if (row.isViewer) Spacer(Modifier.size(38.dp)) else ParticipantMenu(row, onReport, onBlock, size = 38.dp)
+            if (row.isViewer) Spacer(Modifier.size(38.dp)) else ParticipantMenu(row, onReport, onBlock, size = 38.dp, onRemove = onRemove)
         }
     }
 }
 
 /** One sentence for a screen reader: "#4, Anna, 312 points, Up 2 since yesterday". */
 @Composable
-private fun rowSentence(row: WeeklyChallengeLeaderboardRow, movement: Boolean): String = listOfNotNull(
+private fun rowSentence(row: WeeklyChallengeLeaderboardRow, movement: Boolean, isOwner: Boolean = false): String = listOfNotNull(
     row.rank?.let { stringResource(R.string.challenge_rank_format, it) },
     row.displayName,
     if (row.isViewer) stringResource(R.string.challenge_you) else null,
+    if (isOwner) stringResource(R.string.challenge_group_owner) else null,
     challengePoints(row.score),
     row.placesGained.takeIf { movement }?.let {
         when {
@@ -524,6 +532,13 @@ private fun YouChip(modifier: Modifier = Modifier) {
 }
 
 @Composable
+private fun OwnerLabel() = Text(
+    text = stringResource(R.string.challenge_group_owner),
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.onSurfaceVariant
+)
+
+@Composable
 private fun SocialHandle(
     row: WeeklyChallengeLeaderboardRow,
     style: androidx.compose.ui.text.TextStyle,
@@ -568,9 +583,10 @@ private fun SocialHandle(
 private fun ParticipantMenu(
     row: WeeklyChallengeLeaderboardRow,
     onReport: () -> Unit,
-    onBlock: () -> Unit,
+    onBlock: (() -> Unit)?,
     modifier: Modifier = Modifier,
-    size: Dp = 48.dp
+    size: Dp = 48.dp,
+    onRemove: (() -> Unit)? = null
 ) {
     var open by remember(row.participantId) { mutableStateOf(false) }
     val description = stringResource(R.string.challenge_more_actions, row.displayName)
@@ -592,9 +608,19 @@ private fun ParticipantMenu(
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.challenge_report_action)) }, onClick = { choose(onReport) }
             )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.challenge_block_action)) }, onClick = { choose(onBlock) }
-            )
+            if (onBlock != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.challenge_block_action)) }, onClick = { choose(onBlock) }
+                )
+            }
+            if (onRemove != null) {
+                DropdownMenuItem(
+                    text = {
+                        Text(stringResource(R.string.challenge_group_remove), color = MaterialTheme.colorScheme.error)
+                    },
+                    onClick = { choose(onRemove) }
+                )
+            }
         }
     }
 }

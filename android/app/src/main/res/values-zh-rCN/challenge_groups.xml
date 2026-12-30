@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="challenge_group_side_public">公开</string>
+    <string name="challenge_group_side_groups">群组</string>
+    <string name="challenge_group_intro_title">私密群组</string>
+    <string name="challenge_group_intro_body">为你的朋友或家人准备的每周排行榜。只有拿到邀请码的人才能加入。</string>
+    <string name="challenge_group_create">创建群组</string>
+    <string name="challenge_group_join">用邀请码加入</string>
+    <string name="challenge_group_join_action">加入群组</string>
+    <string name="challenge_group_open">打开群组</string>
+    <string name="challenge_group_already_member">你已经在这个群组里了。</string>
+    <string name="challenge_group_name">群组名称</string>
+    <string name="challenge_group_code">邀请码</string>
+    <string name="challenge_group_invite">邀请</string>
+    <string name="challenge_group_invite_text">加入我在 Fud AI 的群组“%1$s”：\n%2$s\n\n或输入此邀请码：%3$s</string>
+    <plurals name="challenge_group_members">
+        <item quantity="other">%1$d 位成员</item>
+    </plurals>
+    <string name="challenge_group_owner">群主</string>
+    <string name="challenge_group_no_points">还没有积分</string>
+    <string name="challenge_group_rename">重命名群组</string>
+    <string name="challenge_group_new_code">新邀请码</string>
+    <string name="challenge_group_new_code_title">要更换邀请码吗？</string>
+    <string name="challenge_group_new_code_message">旧邀请码和链接将失效。已在群组里的人不受影响。</string>
+    <string name="challenge_group_leave">退出群组</string>
+    <string name="challenge_group_leave_title">要退出这个群组吗？</string>
+    <string name="challenge_group_leave_message">之后可以用邀请码重新加入。</string>
+    <string name="challenge_group_leave_owner_message">最早加入的成员将成为群主。之后可以用邀请码重新加入。</string>
+    <string name="challenge_group_leave_last_message">这个群组里只有你一个人，所以它会被删除。</string>
+    <string name="challenge_group_delete">删除群组</string>
+    <string name="challenge_group_delete_title">要删除这个群组吗？</string>
+    <string name="challenge_group_delete_message">群组里的所有人都将看不到它。此操作无法撤销。</string>
+    <string name="challenge_group_remove">移出群组</string>
+    <string name="challenge_group_remove_title">要将 %1$s 移出群组吗？</string>
+    <string name="challenge_group_remove_message">对方仍可用邀请码重新加入。如果不希望这样，请更换邀请码。</string>
+    <string name="challenge_group_show_public">在公开排行榜上显示我</string>
+    <string name="challenge_group_show_public_note">关闭后，只有你群组里的人能看到你的积分。</string>
+    <string name="challenge_group_not_public_title">你没有出现在公开排行榜上</string>
+    <string name="challenge_group_not_public_note">只有你群组里的人能看到你的积分。</string>
+    <string name="challenge_group_leave_challenge_note">你也会退出你的群组。</string>
+    <string name="challenge_group_error_session">你的挑战个人资料已失效。请重新设置后使用群组。</string>
+    <string name="challenge_group_error_busy">尝试次数过多。请等一分钟后重试。</string>
+    <string name="challenge_group_error_server">出了点问题。请重试。</string>
+    <string name="challenge_group_error_name">请换一个群组名称，最多 40 个字符。</string>
+    <string name="challenge_group_error_code_shape">输入邀请中的 10 位字母和数字，例如 ABCDE-FGHJK。</string>
+    <string name="challenge_group_error_code">这个邀请码无效。请检查，或索要新的邀请码。</string>
+    <string name="challenge_group_error_full">这个群组已满。一个群组最多 50 人。</string>
+    <string name="challenge_group_error_too_many">你已加入 20 个群组，达到上限。请先退出一个。</string>
+    <string name="challenge_group_error_gone">这个群组已不存在，或你已不在其中。</string>
+    <string name="challenge_group_error_not_owner">只有群主可以这样做。</string>
+    <string name="challenge_group_error_member_gone">此人已不在群组里。</string>
+</resources>

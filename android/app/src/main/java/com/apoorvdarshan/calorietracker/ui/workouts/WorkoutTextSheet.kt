@@ -82,6 +82,8 @@ internal fun WorkoutTextSheet(
     var busy by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val heightUnit by container.prefs.heightUnit.collectAsState(initial = "cm")
+    val metricDistance = heightUnit != "ftin"
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -199,6 +201,12 @@ internal fun WorkoutTextSheet(
                                 TextField(shape = WorkoutFieldShape, colors = workoutFieldColors(), value = exercise.minutes, onValueChange = { edit(exercise.copy(minutes = it)) },
                                     label = { Text(stringResource(R.string.workout_text_minutes)) }, enabled = !saving, singleLine = true, modifier = Modifier.fillMaxWidth(),
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                            }
+                            CardioDistance.sport(exercise.exerciseId.orEmpty())?.let { sport ->
+                                CardioDraftDistance(
+                                    sport, exercise.distanceMeters, exercise.minutes, metricDistance,
+                                    enabled = !saving, onDistance = { edit(exercise.copy(distanceMeters = it)) }
+                                )
                             }
                             if (exercise.minutes.isNotBlank()) {
                                 Text(stringResource(R.string.workout_text_effort), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)

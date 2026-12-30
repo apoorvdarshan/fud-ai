@@ -99,6 +99,23 @@ internal fun CardioRateLine(sport: CardioSport, meters: Double?, seconds: Double
     }
 }
 
+/** The distance of a cardio exercise in the text logger's review, under its minutes. */
+@Composable
+internal fun CardioDraftDistance(
+    sport: CardioSport,
+    meters: Double?,
+    minutes: String,
+    metric: Boolean,
+    enabled: Boolean,
+    onDistance: (Double?) -> Unit
+) {
+    val unitName = stringResource(CardioText.unit(CardioDistance.unit(sport, metric)))
+    LabeledFields("${stringResource(R.string.cardio_distance)} ($unitName)", Modifier.fillMaxWidth()) {
+        CardioDistanceField(meters, sport, metric, onDistance, Modifier.weight(1f), enabled)
+    }
+    CardioRateLine(sport, meters, minutes.replace(',', '.').toDoubleOrNull()?.let { it * 60 }, metric)
+}
+
 @Composable
 private fun LabeledFields(label: String, modifier: Modifier, fields: @Composable RowScope.() -> Unit) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.services.voice
 
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.models.ChatMessage
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.DiaryDay
@@ -1122,6 +1123,7 @@ class VoiceToolExecutor(
                     add(buildJsonObject {
                         put("name", exercise.name)
                         exercise.minutes.toDoubleOrNull()?.let { put("minutes", it) }
+                        CardioDistance.kilometers(exercise.distanceMeters)?.let { put("distance_km", it) }
                         if (exercise.sets.isNotEmpty()) {
                             putJsonArray("sets") {
                                 exercise.sets.forEach { set ->
@@ -1152,6 +1154,7 @@ class VoiceToolExecutor(
             if (weights.size == 1 && weights.first().isNotBlank()) parts += "${weights.first()} ${exercise.unit}"
         }
         exercise.minutes.takeIf { it.isNotBlank() }?.let { parts += "$it min" }
+        CardioDistance.kilometers(exercise.distanceMeters)?.let { parts += "$it km" }
         return parts.joinToString(" · ")
     }
 
@@ -1203,10 +1206,13 @@ class VoiceToolExecutor(
         val calories = args.number("calories")?.roundToInt()?.also {
             if (it !in 1..MAX_CARDIO_CALORIES) fail(ToolError.INVALID_ARGUMENTS, "calories must be 1 to $MAX_CARDIO_CALORIES.")
         }
+        // One that can't be right is left out; the rest is still saved.
+        val distanceKm = args.string("distance_km")?.replace(',', '.')?.toDoubleOrNull()
+            ?.takeIf { CardioDistance.valid(it * 1_000) != null }
         val date = args.string("date")?.let(::parseDateArg) ?: ports.today()
-        return confirmable(spec, args, VoiceChange.LogCardio(activity, minutes)) {
+        return confirmable(spec, args, VoiceChange.LogCardio(activity, minutes, distanceKm)) {
             val write = try {
-                ports.logCardio(activity, minutes, calories, date)
+                ports.logCardio(activity, minutes, distanceKm, calories, date)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: ToolFailure) {
@@ -1218,6 +1224,7 @@ class VoiceToolExecutor(
                 ToolResults.ok {
                     put("activity", write.name)
                     put("minutes", minutes)
+                    write.distanceKm?.let { put("distance_km", it) }
                     write.caloriesBurned?.let { put("day_calories_burned", it) }
                     put("date", VoiceArguments.formatDate(write.date))
                 },

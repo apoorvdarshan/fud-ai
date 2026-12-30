@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -62,6 +63,7 @@ import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
+import com.apoorvdarshan.calorietracker.ui.workouts.CardioText
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -85,7 +87,7 @@ internal class CardActions(
 )
 
 /** Unit context for describing changes. */
-internal data class CardUnits(val water: WaterUnit, val metric: Boolean)
+internal data class CardUnits(val water: WaterUnit, val metric: Boolean, val metricDistance: Boolean = metric)
 
 @Composable
 internal fun VoiceCardView(card: VoiceCard, actions: CardActions, units: CardUnits, compact: Boolean = false) {
@@ -323,7 +325,10 @@ internal fun changeText(change: VoiceChange, units: CardUnits): String = when (c
     )
     is VoiceChange.LogBodyFat -> stringResource(R.string.voice_change_body_fat, String.format(LocalConfiguration.current.locales[0], "%.1f%%", change.percent))
     is VoiceChange.LogWorkout -> pluralStringResource(R.plurals.voice_change_workout, change.exerciseCount, change.exerciseCount)
-    is VoiceChange.LogCardio -> stringResource(R.string.voice_change_cardio, change.activity, change.minutes)
+    is VoiceChange.LogCardio -> listOfNotNull(
+        stringResource(R.string.voice_change_cardio, change.activity, change.minutes),
+        change.distanceKm?.let { CardioText.distance(LocalResources.current, it * 1_000, null, units.metricDistance) }
+    ).joinToString(" · ")
     is VoiceChange.UpdateSetting -> stringResource(R.string.voice_change_setting, settingLabel(change.key), settingValue(change.key, change.value))
 }
 

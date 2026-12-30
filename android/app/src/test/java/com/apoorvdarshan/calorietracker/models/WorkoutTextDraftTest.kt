@@ -47,6 +47,23 @@ class WorkoutTextDraftTest {
         assertEquals(listOf("original"), WorkoutTextDraft.searchQueries("bad JSON", "original"))
     }
 
+    @Test fun aStatedDistanceIsKeptAndABadOneIsLeftOut() {
+        val run = bench.copy(id = "Running_Outdoor", name = "Running, Outdoor", category = "cardio")
+        val both = listOf(bench, run)
+        fun parsed(id: String, distance: String, sets: String = "[]") = WorkoutTextDraft.parse(
+            """{"date":"2026-09-09","exercises":[{"exercise_id":"$id","name":"x","minutes":25,"distance_km":$distance,"unit":"kg","sets":$sets}]}""",
+            both, today
+        )
+        val draft = parsed("Running_Outdoor", "8.05")
+        assertEquals(8_050.0, draft.exercises.single().distanceMeters!!, 1e-9)
+        assertEquals(8_050.0, draft.planned(both, today).single().distance!!, 1e-9)
+        assertEquals(draft, Json.decodeFromString<WorkoutTextDraft>(Json.encodeToString(draft)))
+        for (bad in listOf("null", "0", "-1", "1001", "\"far\"", "[5]", "true")) {
+            assertNull(bad, parsed("Running_Outdoor", bad).planned(both, today).single().distanceMeters)
+        }
+        assertNull(parsed("Bench", "5", """[{"weight":40,"reps":10}]""").planned(both, today).single().distanceMeters)
+    }
+
     @Test fun preservesRpeAndRejectsInvalidRpe() {
         val response = json.replace("\"reps\":10", "\"reps\":10,\"rpe\":6")
         val set = WorkoutTextDraft.parse(response, library, today).planned(library, today).first().sets.first()

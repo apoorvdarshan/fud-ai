@@ -115,6 +115,7 @@ fun VoiceAssistantHost(container: AppContainer) {
     val cards by controller.cards.collectAsState()
     val waterUnit by container.prefs.waterUnit.collectAsState(initial = WaterUnit.Default)
     val weightUnit by container.prefs.weightUnit.collectAsState(initial = "kg")
+    val heightUnit by container.prefs.heightUnit.collectAsState(initial = "cm")
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
 
@@ -181,7 +182,7 @@ fun VoiceAssistantHost(container: AppContainer) {
             dismiss = controller::dismissCard
         )
     }
-    val units = CardUnits(waterUnit, metric = weightUnit == "kg")
+    val units = CardUnits(waterUnit, metric = weightUnit == "kg", metricDistance = heightUnit != "ftin")
     val noticeActions = NoticeActions(
         retry = { controller.requestStart() },
         close = { controller.close() },

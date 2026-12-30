@@ -115,7 +115,7 @@ class CoachAppDataSource(private val container: AppContainer) : CoachAppDataRead
                     activity = english.getString(importedWorkoutTypeLabel(workout.exerciseType)),
                     minutes = workout.durationMinutes,
                     calories = workout.activeCalories,
-                    distanceMeters = workout.distanceMeters,
+                    distanceMeters = workout.distance,
                     source = workout.sourceName ?: workout.deviceName
                 )
             }

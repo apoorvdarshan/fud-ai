@@ -58,6 +58,7 @@ data class WorkoutTextDraft(val date: String, val exercises: List<WorkoutTextExe
             )
             if (base.isCardio && minutes == null) throw missingDetails(entry, item)
             base.copy(id = UUID.fromString(entry.id), sets = sets,
+                distanceMeters = CardioDistance.valid(entry.distanceMeters)?.takeIf { CardioDistance.sport(base.itemId) != null },
                 timer = minutes?.let { ExerciseTimer(accumulatedSeconds = it * 60, savedDurationSeconds = it * 60, intensity = intensity) })
         }
     }
@@ -87,7 +88,9 @@ data class WorkoutTextDraft(val date: String, val exercises: List<WorkoutTextExe
                 val exerciseId = field("exercise_id").ifBlank { null }
                 val item = library.find { it.id == exerciseId }
                 WorkoutTextExercise(exerciseId = exerciseId, name = item?.name ?: field("name"),
-                    minutes = field("minutes"), unit = field("unit"), intensity = field("intensity").ifBlank { "moderate" },
+                    minutes = field("minutes"),
+                    distanceMeters = CardioDistance.fromKilometers((obj["distance_km"] as? JsonPrimitive)?.contentOrNull?.toDoubleOrNull(), exerciseId),
+                    unit = field("unit"), intensity = field("intensity").ifBlank { "moderate" },
                     sets = obj.getValue("sets").jsonArray.map { set ->
                         WorkoutTextSet(weight = set.jsonObject["weight"]?.jsonPrimitive?.contentOrNull.orEmpty(),
                             reps = set.jsonObject["reps"]?.jsonPrimitive?.contentOrNull.orEmpty(),
@@ -149,7 +152,8 @@ data class WorkoutTextDraft(val date: String, val exercises: List<WorkoutTextExe
 @Serializable
 data class WorkoutTextExercise(
     val id: String = UUID.randomUUID().toString(), val exerciseId: String?, val name: String,
-    val minutes: String = "", val unit: String = "kg", val intensity: String = "moderate", val sets: List<WorkoutTextSet> = emptyList()
+    val minutes: String = "", val unit: String = "kg", val intensity: String = "moderate", val sets: List<WorkoutTextSet> = emptyList(),
+    val distanceMeters: Double? = null
 )
 @Serializable
 data class WorkoutTextSet(val id: String = UUID.randomUUID().toString(), val weight: String = "", val reps: String = "", val rpe: String = "")

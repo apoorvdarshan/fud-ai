@@ -356,8 +356,9 @@ sealed interface VoiceChange {
             get() = "save a workout with $exerciseCount exercise(s) on ${VoiceArguments.formatDate(date)}"
     }
 
-    data class LogCardio(val activity: String, val minutes: Int) : VoiceChange {
-        override val modelSummary: String get() = "log $minutes min of $activity"
+    data class LogCardio(val activity: String, val minutes: Int, val distanceKm: Double? = null) : VoiceChange {
+        override val modelSummary: String
+            get() = "log $minutes min of $activity" + distanceKm?.let { ", $it km" }.orEmpty()
     }
 
     data class UpdateSetting(val key: VoiceSettingKey, val value: String) : VoiceChange {

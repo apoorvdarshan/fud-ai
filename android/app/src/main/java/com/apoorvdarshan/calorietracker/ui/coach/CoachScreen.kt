@@ -2,7 +2,9 @@ package com.apoorvdarshan.calorietracker.ui.coach
 
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.Role
+import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.ui.components.AppCard
 import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
@@ -147,6 +149,7 @@ import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavDockedControlPadd
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.apoorvdarshan.calorietracker.ui.workouts.CardioText
 import java.io.ByteArrayOutputStream
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -245,6 +248,7 @@ fun CoachScreen(container: AppContainer) {
     // Inline (WhatsApp-style) voice recorder — records with whatever STT provider
     // the user has configured and drops the transcript straight into the send path.
     val voiceScope = rememberCoroutineScope()
+    val heightUnit by container.prefs.heightUnit.collectAsState(initial = "cm")
     val voiceProvider by container.prefs.selectedSpeechProvider
         .collectAsState(initial = SpeechProvider.NATIVE)
     val voiceLanguage by container.prefs.selectedSpeechLanguage(voiceProvider)
@@ -349,6 +353,7 @@ fun CoachScreen(container: AppContainer) {
                         onOpenHosted = container::openHostedAi,
                         listState = listState,
                         resolvingProposalIds = ui.resolvingProposalIds,
+                        metricDistance = heightUnit != "ftin",
                         onAddProposal = { message, proposal -> vm.addProposal(message.id, proposal.id) },
                         onDismissProposal = { message, proposal -> vm.dismissProposal(message.id, proposal.id) },
                         topInset = padding.calculateTopPadding(),
@@ -497,6 +502,7 @@ private fun MessageList(
     onOpenHosted: (AiLimitHelp.Hosted) -> Unit,
     listState: LazyListState,
     resolvingProposalIds: Set<String>,
+    metricDistance: Boolean,
     onAddProposal: (ChatMessage, CoachExerciseProposal) -> Unit,
     onDismissProposal: (ChatMessage, CoachExerciseProposal) -> Unit,
     /** The height of the title floating over the list. */
@@ -571,6 +577,7 @@ private fun MessageList(
         items(messages.asReversed(), key = { it.id }) { message ->
             MessageBubble(
                 msg = message,
+                metricDistance = metricDistance,
                 resolvingProposalIds = resolvingProposalIds,
                 onAddProposal = { onAddProposal(message, it) },
                 onDismissProposal = { onDismissProposal(message, it) }
@@ -633,6 +640,7 @@ private fun TypingIndicator() {
 @Composable
 private fun MessageBubble(
     msg: ChatMessage,
+    metricDistance: Boolean = true,
     resolvingProposalIds: Set<String> = emptySet(),
     onAddProposal: (CoachExerciseProposal) -> Unit = {},
     onDismissProposal: (CoachExerciseProposal) -> Unit = {}
@@ -654,6 +662,7 @@ private fun MessageBubble(
                 msg.proposals.forEach { proposal ->
                     ProposalCard(
                         proposal = proposal,
+                        metricDistance = metricDistance,
                         busy = proposal.id in resolvingProposalIds,
                         onAdd = { onAddProposal(proposal) },
                         onDismiss = { onDismissProposal(proposal) }
@@ -683,6 +692,7 @@ private fun AssistantBadge() = AppIconTile(Icons.Filled.AutoAwesome, Modifier.pa
 @Composable
 private fun ProposalCard(
     proposal: CoachExerciseProposal,
+    metricDistance: Boolean,
     busy: Boolean,
     onAdd: () -> Unit,
     onDismiss: () -> Unit
@@ -708,7 +718,7 @@ private fun ProposalCard(
                 Text(proposal.name, color = onSurface, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold)
             }
         }
-        val details = proposalDetails(proposal)
+        val details = proposalDetails(proposal, metricDistance)
         if (details.isNotEmpty()) {
             Text(details.joinToString(" · "), color = onSurface.copy(alpha = 0.65f), fontSize = 13.sp, lineHeight = 18.sp)
         }
@@ -770,7 +780,7 @@ private fun ProposalOutcome(icon: ImageVector, text: String, tint: Color, color:
 
 /** The card's detail lines, in the same order as iOS. Catalog values stay as the library shows them. */
 @Composable
-private fun proposalDetails(proposal: CoachExerciseProposal): List<String> {
+private fun proposalDetails(proposal: CoachExerciseProposal, metricDistance: Boolean): List<String> {
     val lines = mutableListOf<String>()
     when (proposal.kind) {
         CoachExerciseProposal.Kind.CUSTOM_EXERCISE -> {
@@ -792,6 +802,10 @@ private fun proposalDetails(proposal: CoachExerciseProposal): List<String> {
             proposal.sets?.let { lines += stringResource(R.string.coach_proposal_sets, it) }
             proposal.reps?.let { lines += stringResource(R.string.coach_proposal_reps, it) }
             proposal.durationMinutes?.let { lines += stringResource(R.string.coach_proposal_duration, it) }
+            proposal.distanceMeters?.let {
+                val distance = CardioText.distance(LocalResources.current, it, CardioDistance.sport(proposal.itemId), metricDistance)
+                lines += stringResource(R.string.cardio_proposal_distance, distance)
+            }
         }
     }
     return lines

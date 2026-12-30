@@ -553,6 +553,56 @@ class WorkoutRepositoryTest {
         assertEquals(600.0, hard.exercises.single().durationSeconds!!, 0.001)
     }
 
+    @Test
+    fun distanceAndTypedTimeSaveKeepTheBurnAndReachTheCompletedWorkout() = runBlocking {
+        val repository = WorkoutRepository(FakeWorkoutStateStore())
+        val date = LocalDate.of(2026, 9, 8)
+        val run = exerciseItem().copy(id = "Running_Outdoor", name = "Running", category = "cardio")
+        repository.logQuickCardio(run, minutes = 45, date = date, intensity = WorkoutIntensity.VIGOROUS)
+        repository.logQuickCardio(run, minutes = 20, date = date)
+        val second = repository.planNow(date).exercises.last()
+
+        repository.setTimerSeconds(second.id, date, 1_530.0)
+        val timer = repository.planNow(date).exercises.last().timer!!
+        assertTrue(timer.isSaved)
+        assertEquals(1_530.0, timer.savedSeconds, 0.0)
+
+        val burn = repository.calculateBurn(date, 70.0, WorkoutWeightUnit.KG)!!
+        repository.setDistance(second.id, date, 5_250.0)
+        val session = repository.snapshot().completedSessions.single()
+        assertEquals(burn.id, session.id)
+        assertEquals(burn.caloriesBurned, session.caloriesBurned)
+        assertEquals(listOf(null, 5_250.0), session.exercises.map { it.distance })
+        assertEquals(listOf(null, 5_250.0), repository.planNow(date).exercises.map { it.distance })
+
+        for (bad in listOf(0.0, -5.0, Double.NaN, Double.POSITIVE_INFINITY, 1_000_001.0, null)) {
+            repository.setDistance(second.id, date, 5_250.0)
+            repository.setDistance(second.id, date, bad)
+            assertNull("$bad", repository.planNow(date).exercises.last().distanceMeters)
+        }
+
+        // Clearing the time keeps the effort for the next one.
+        val first = repository.planNow(date).exercises.first()
+        repository.setTimerSeconds(first.id, date, null)
+        val cleared = repository.planNow(date).exercises.first().timer!!
+        assertFalse(cleared.isSaved)
+        assertEquals(WorkoutIntensity.VIGOROUS, cleared.intensity)
+    }
+
+    @Test
+    fun copyingADayCarriesTheDistanceOnlyWithItsDetails() = runBlocking {
+        val repository = WorkoutRepository(FakeWorkoutStateStore())
+        val date = LocalDate.of(2026, 9, 8)
+        repository.logQuickCardio(exerciseItem().copy(id = "Bicycling", category = "cardio"), minutes = 60, date = date)
+        repository.setDistance(repository.planNow(date).exercises.single().id, date, 24_000.0)
+
+        repository.copyPlan(date, date.plusDays(1), includeSetDetails = true)
+        repository.copyPlan(date, date.plusDays(2), includeSetDetails = false)
+
+        assertEquals(24_000.0, repository.planNow(date.plusDays(1)).exercises.single().distance!!, 0.0)
+        assertNull(repository.planNow(date.plusDays(2)).exercises.single().distance)
+    }
+
     private fun exerciseItem() = ExerciseItem(
         id = "bench",
         name = "Bench Press",

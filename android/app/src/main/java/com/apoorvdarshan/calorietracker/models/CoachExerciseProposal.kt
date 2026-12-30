@@ -30,6 +30,7 @@ data class CoachExerciseProposal(
     val sets: Int? = null,
     val reps: Int? = null,
     val durationMinutes: Int? = null,
+    val distanceMeters: Double? = null,
     /** The diary entry's id, chosen up front so Add can never append the exercise twice. */
     @Serializable(with = UuidSerializer::class)
     val entryId: UUID? = null
@@ -53,7 +54,7 @@ data class CoachExerciseProposal(
         return when (kind) {
             Kind.CUSTOM_EXERCISE -> name.equals(other.name, ignoreCase = true)
             Kind.ADD_TO_DAY -> itemId == other.itemId && dateKey == other.dateKey && sets == other.sets &&
-                reps == other.reps && durationMinutes == other.durationMinutes
+                reps == other.reps && durationMinutes == other.durationMinutes && distanceMeters == other.distanceMeters
         }
     }
 

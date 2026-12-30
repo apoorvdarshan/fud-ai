@@ -7,6 +7,7 @@ import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.models.CardioDistanceUnit
 import com.apoorvdarshan.calorietracker.models.CardioRate
 import com.apoorvdarshan.calorietracker.models.CardioSport
+import com.apoorvdarshan.calorietracker.models.CompletedExercise
 import java.util.Locale
 
 /** Distances, paces and speeds in the language and units on screen: "5.25 km", "5:00 /km". */
@@ -51,6 +52,21 @@ internal object CardioText {
     /** The pace or speed of a workout, or null until it has both a distance and a time. */
     fun rate(resources: Resources, sport: CardioSport, meters: Double?, seconds: Double?, metric: Boolean): String? =
         CardioDistance.rateValue(sport.rate, meters, seconds, metric)?.let { rate(resources, sport.rate, it, metric) }
+
+    /** The sport in the app's language, or the exercise's own name where the sport is only "Other". */
+    fun name(resources: Resources, exercise: CompletedExercise): String =
+        CardioDistance.sport(exercise.itemId)?.takeIf { it != CardioSport.OTHER }
+            ?.let { resources.getString(sportName(it)) } ?: exercise.name
+
+    /** "5 km · 5:00 /km" for a completed exercise, only the distance without a time, null without a distance. */
+    fun summary(resources: Resources, exercise: CompletedExercise, metric: Boolean): String? {
+        val meters = exercise.distance ?: return null
+        val sport = CardioDistance.sport(exercise.itemId) ?: return null
+        return listOfNotNull(
+            distance(resources, meters, sport, metric),
+            rate(resources, sport, meters, exercise.durationSeconds, metric)
+        ).joinToString(" · ")
+    }
 
     private val Resources.locale: Locale get() = configuration.locales[0]
 }

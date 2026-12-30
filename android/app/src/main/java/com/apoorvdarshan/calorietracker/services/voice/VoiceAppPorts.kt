@@ -125,6 +125,7 @@ class WorkoutWrite(
     val exerciseCount: Int,
     val date: LocalDate,
     val caloriesBurned: Int?,
+    val distanceKm: Double? = null,
     val restore: suspend () -> Unit
 )
 
@@ -240,7 +241,7 @@ interface VoiceAppPorts {
     fun workoutDiaryEnabled(): Boolean
     suspend fun describeWorkout(description: String, date: LocalDate): WorkoutTextDraft
     suspend fun saveWorkout(draft: WorkoutTextDraft): WorkoutWrite
-    suspend fun logCardio(activity: String, minutes: Int, calories: Int?, date: LocalDate): WorkoutWrite
+    suspend fun logCardio(activity: String, minutes: Int, distanceKm: Double?, calories: Int?, date: LocalDate): WorkoutWrite
 
     // Settings
     suspend fun settings(provider: LiveProvider): VoiceSettingsSnapshot

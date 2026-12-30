@@ -3,6 +3,7 @@ package com.apoorvdarshan.calorietracker.services.ai
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.models.AminoAcid
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.models.CoachExerciseProposal
 import com.apoorvdarshan.calorietracker.models.CoachProposalCollector
 import com.apoorvdarshan.calorietracker.models.FoodEntry
@@ -362,6 +363,7 @@ class CoachTools(
                                     put("intensity", com.apoorvdarshan.calorietracker.models.WorkoutBurnEstimator.timerIntensity(exercise, workoutPreferences.rpeScale).title)
                                     if (timer.savedSeconds > 0.0) put("duration_seconds", timer.savedSeconds)
                                 }
+                                CardioDistance.kilometers(exercise.distanceMeters)?.let { put("distance_km", it) }
                             }
                         }
                     )
@@ -470,6 +472,7 @@ class CoachTools(
                 exercise.durationSeconds?.takeIf { it.isFinite() && it > 0.0 }?.let {
                     aggregate.durationSeconds += it
                 }
+                exercise.distance?.let { aggregate.distanceMeters += it }
                 for (set in exercise.sets.filter { it.isPerformed }) {
                     aggregate.sets += 1
                     val reps = set.reps.toIntOrNull() ?: 0
@@ -497,6 +500,7 @@ class CoachTools(
                 "reps" to aggregate.reps,
                 "external_load_volume_kg" to round1(aggregate.volumeKg)
             ).apply {
+                CardioDistance.kilometers(aggregate.distanceMeters)?.let { put("distance_km", it) }
                 aggregate.bestLoadKg?.let { put("best_load_kg", round1(it)) }
                 if (aggregate.rpeByScale.isNotEmpty()) {
                     val averages = aggregate.rpeByScale.toSortedMap().mapValues { (_, value) ->
@@ -560,6 +564,7 @@ class CoachTools(
                         put("duration_seconds", it)
                         exercise.intensity?.let { intensity -> put("intensity", intensity.title) }
                     }
+                    CardioDistance.kilometers(exercise.distanceMeters)?.let { put("distance_km", it) }
                 }
             }
         ).apply {
@@ -776,9 +781,10 @@ class CoachTools(
         val sets = wholeNumber(args["sets"], "sets", 1..12)
         val reps = wholeNumber(args["reps"], "reps", 1..999)
         val minutes = wholeNumber(args["duration_minutes"], "duration_minutes", 1..1_440)
-        if (day.isAfter(today) && (reps != null || minutes != null)) {
+        val distance = CardioDistance.fromKilometers(proposalNumber(args["distance_km"]), item.id)
+        if (day.isAfter(today) && (reps != null || minutes != null || distance != null)) {
             throw ProposalArgumentError(
-                "reps and duration_minutes record performed work, so they can only be used for today or an earlier date. For a future date, propose sets only."
+                "reps, duration_minutes and distance_km record performed work, so they can only be used for today or an earlier date. For a future date, propose sets only."
             )
         }
         if (item.category.equals("cardio", ignoreCase = true) && (sets != null || reps != null)) {
@@ -796,6 +802,7 @@ class CoachTools(
             sets = sets,
             reps = reps,
             durationMinutes = minutes,
+            distanceMeters = distance,
             entryId = UUID.randomUUID()
         )
     }
@@ -819,6 +826,7 @@ class CoachTools(
                 proposal.sets?.let { details["sets"] = it }
                 proposal.reps?.let { details["reps"] = it }
                 proposal.durationMinutes?.let { details["duration_minutes"] = it }
+                CardioDistance.kilometers(proposal.distanceMeters)?.let { details["distance_km"] = it }
                 val alreadyThere = workoutPlans.any { plan ->
                     plan.dateKey == proposal.dateKey && plan.exercises.any { it.itemId == proposal.itemId }
                 }
@@ -834,6 +842,12 @@ class CoachTools(
                 "note" to "Nothing was saved. The user sees this proposal as a card under your reply with Add and Dismiss buttons, and it is saved only if they tap Add. Ask them to review the card; never say it was added or created."
             )
         )
+    }
+
+    private fun proposalNumber(value: Any?): Double? = when (value) {
+        is Number -> value.toDouble()
+        is String -> value.trim().replace(',', '.').toDoubleOrNull()
+        else -> null
     }
 
     private fun proposalText(value: Any?): String = (value as? String)?.trim().orEmpty()
@@ -922,6 +936,7 @@ class CoachTools(
     private data class ExerciseAggregate(
         val sessionIds: MutableSet<UUID> = mutableSetOf(),
         var durationSeconds: Double = 0.0,
+        var distanceMeters: Double = 0.0,
         var sets: Int = 0,
         var reps: Int = 0,
         var volumeKg: Double = 0.0,
@@ -978,7 +993,7 @@ class CoachTools(
 
         private val PROPOSAL_ARGUMENT_KEYS = listOf(
             "name", "category", "equipment", "primary_muscles", "secondary_muscles", "instructions",
-            "catalog_id", "date", "sets", "reps", "duration_minutes"
+            "catalog_id", "date", "sets", "reps", "duration_minutes", "distance_km"
         )
 
         fun toolDescription(name: String): String = CoachAppData.description(name) ?: TOOL_DESCRIPTIONS[name].orEmpty()
@@ -990,14 +1005,14 @@ class CoachTools(
             "get_calorie_totals" to "Daily calorie totals (sum of all logged foods per day) between two dates. Returns date + kcal. Use when the user asks about intake patterns older than the last 14 days.",
             "get_food_entries" to "Individual logged food items (name, calories, macros and whether a photo is attached) between two dates. Use for specific meals, dates, photos, or macro breakdowns.",
             "get_fasting_history" to "Fetch explicitly tracked fasting sessions between two dates, including start/end timestamps, duration, goal, and whether the goal was reached. Never infer fasting from missing food logs.",
-            "get_workout_history" to "Fetch completed workouts between two dates, including calculated calorie burn, saved exercise durations and intensity, and logged sets with weight, reps, and RPE. A timed exercise can be performed without any reps or sets. For one specific lift across many dates, prefer get_exercise_lift_history.",
-            "get_workout_plans" to "Fetch dated workout diary plans, set targets, saved exercise durations, and current timer state. Running or paused timer time is unsaved. Optional ISO from/to dates narrow the result; without them it returns recent and upcoming plans around today.",
+            "get_workout_history" to "Fetch completed workouts between two dates, including calculated calorie burn, saved exercise durations, distances and intensity, and logged sets with weight, reps, and RPE. A timed exercise can be performed without any reps or sets. For one specific lift across many dates, prefer get_exercise_lift_history.",
+            "get_workout_plans" to "Fetch dated workout diary plans, set targets, saved exercise durations and distances, and current timer state. Running or paused timer time is unsaved. Optional ISO from/to dates narrow the result; without them it returns recent and upcoming plans around today.",
             "get_workout_preferences" to "Fetch workout-only preferences such as target muscles, injuries or issues, equipment, schedule, split, RPE scale, and strength numbers.",
-            "get_training_summary" to "Summarize workouts between two dates: calculated calorie burn plus sessions, saved exercise duration, sets, reps, volume, best load, and average RPE by exercise. Timed cardio does not require reps or sets.",
+            "get_training_summary" to "Summarize workouts between two dates: calculated calorie burn plus sessions, saved exercise duration and distance, sets, reps, volume, best load, and average RPE by exercise. Timed cardio does not require reps or sets.",
             "get_exercise_lift_history" to "Fetch per-exercise lift history from the local workout diary: dated sessions with logged weight × reps sets, the most recent session, and best load in kg. Use for questions like \"what did I bench last?\" or trends for one lift. Optional catalog_id narrows matching; otherwise exercise name is used.",
             "search_exercise_library" to "Search the exercise library (built-in catalog plus the user's own custom exercises) by name or keywords. Returns matching exercises with catalog_id, name, category, equipment, primary and secondary muscles, and is_custom. Optional muscle and equipment filters narrow the results. When the user shares a photo of a gym machine or exercise, identify it first, then search with its likely names. Read-only: it cannot add, edit, or create exercises.",
             "propose_custom_exercise" to "Propose creating a custom exercise in the user's exercise library, for example from a photo of a gym machine that search_exercise_library did not find. This does NOT save anything: the user sees a card with the details and must tap Add to create it, or Dismiss. Search the library first and propose only exercises that are not already there, using the library's category, equipment and muscle names. Returns a proposal_id. Afterwards tell the user to review the card; never say the exercise was created.",
-            "propose_add_exercise_to_day" to "Propose adding one library exercise to the user's workout diary on a date (default today). Use a catalog_id from search_exercise_library, built-in or custom. Optional sets, reps and duration_minutes prefill the entry; reps and duration record performed work, so a future date takes sets only. This does NOT save anything: the user sees a card and must tap Add, or Dismiss. A custom exercise proposed with propose_custom_exercise can be added only after the user has added it and it shows up in search_exercise_library. Returns a proposal_id. Afterwards tell the user to review the card; never say it was added."
+            "propose_add_exercise_to_day" to "Propose adding one library exercise to the user's workout diary on a date (default today). Use a catalog_id from search_exercise_library, built-in or custom. Optional sets, reps, duration_minutes and distance_km prefill the entry; reps, duration and distance record performed work, so a future date takes sets only. This does NOT save anything: the user sees a card and must tap Add, or Dismiss. A custom exercise proposed with propose_custom_exercise can be added only after the user has added it and it shows up in search_exercise_library. Returns a proposal_id. Afterwards tell the user to review the card; never say it was added."
         )
 
         /**
@@ -1090,7 +1105,8 @@ class CoachTools(
                         "date" to linkedMapOf("type" to "string", "description" to "Optional ISO date yyyy-MM-dd within a year of today (defaults to today)"),
                         "sets" to linkedMapOf("type" to "integer", "description" to "Optional number of sets, 1–12"),
                         "reps" to linkedMapOf("type" to "integer", "description" to "Optional reps for every set, 1–999; today or earlier only"),
-                        "duration_minutes" to linkedMapOf("type" to "integer", "description" to "Optional minutes of timed work such as cardio, 1–1440; today or earlier only")
+                        "duration_minutes" to linkedMapOf("type" to "integer", "description" to "Optional minutes of timed work such as cardio, 1–1440; today or earlier only"),
+                        "distance_km" to linkedMapOf("type" to "number", "description" to "Optional distance in kilometers of a run, walk, ride, swim or row; today or earlier only")
                     ),
                     "required" to listOf("catalog_id")
                 )

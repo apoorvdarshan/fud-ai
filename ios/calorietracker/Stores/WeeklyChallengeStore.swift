@@ -113,8 +113,8 @@ final class WeeklyChallengeStore {
     }
 
     static let tokenKey = "weeklyChallenge.bearerToken.v1"
-    static let participantIDKey = "weeklyChallenge.participantID.v1"
-    private static let publicProfileKey = "weeklyChallenge.publicProfile.v1"
+    nonisolated static let participantIDKey = "weeklyChallenge.participantID.v1"
+    nonisolated static let publicProfileKey = "weeklyChallenge.publicProfile.v1"
     static let cachedLeaderboardKey = "weeklyChallenge.cachedLeaderboard.points.v1"
     nonisolated static let sentScoresKey = "weeklyChallenge.sentScores.v1"
     nonisolated static let countsHealthWorkoutsKey = "weeklyChallenge.countsHealthWorkouts.v1"
@@ -143,6 +143,16 @@ final class WeeklyChallengeStore {
     var countsHealthWorkouts: Bool {
         didSet { defaults.set(countsHealthWorkouts, forKey: Self.countsHealthWorkoutsKey) }
     }
+
+    /// The person's private groups, which use the same profile and points.
+    @ObservationIgnored private(set) lazy var groups = ChallengeGroupsStore(
+        defaults: defaults, api: api,
+        session: .init(
+            token: { [weak self] in self?.isJoined == true ? self?.bearerToken : nil },
+            participantID: { [weak self] in self?.participantID },
+            forget: { [weak self] in self?.clearLocalIdentity() }
+        )
+    )
 
     /// The clock, which tests and sample pictures set.
     @ObservationIgnored let now: () -> Date
@@ -426,7 +436,13 @@ final class WeeklyChallengeStore {
         let time = now()
         if let lastQuietSync, abs(time.timeIntervalSince(lastQuietSync)) < Self.quietSyncInterval { return }
         lastQuietSync = time
+        await upload(thisWeek: thisWeek, lastWeek: lastWeek)
+    }
 
+    /// Sends what changed since the last time, without reading a public board: groups need no more.
+    /// A failure says nothing, and the next call tries again.
+    func upload(thisWeek: WeeklyChallengeScore, lastWeek: WeeklyChallengeScore) async {
+        guard isJoined else { return }
         await settle(lastWeek)
         guard needsSending(thisWeek) else { return }
         do {
@@ -554,6 +570,26 @@ final class WeeklyChallengeStore {
                 error,
                 fallback: WeeklyChallengeL10n.text("Your public challenge profile could not be updated.")
             )
+            return false
+        }
+    }
+
+    /// Puts someone who only uses groups on the public leaderboard.
+    @discardableResult
+    func showOnPublicLeaderboard() async -> Bool {
+        guard !isProfileMutationInProgress, let token = bearerToken else { return false }
+        isProfileMutationInProgress = true
+        errorMessage = nil
+        defer { isProfileMutationInProgress = false }
+        do {
+            let response = try await api.setPublicLeaderboard(true, token: token)
+            guard isJoined, bearerToken == token else { return false }
+            publicProfile = response.profile
+            persistPublicProfile(response.profile)
+            isOffline = false
+            return true
+        } catch {
+            handle(error, fallback: WeeklyChallengeL10n.text("Your public challenge profile could not be updated."))
             return false
         }
     }
@@ -716,6 +752,7 @@ final class WeeklyChallengeStore {
         leaderboardCache = WeeklyChallengeLeaderboardCache()
         enabledPeriods.removeAll()
         publishedPeriodScores.removeAll()
+        groups.clear()
         defaults.removeObject(forKey: Self.participantIDKey)
         defaults.removeObject(forKey: Self.publicProfileKey)
         defaults.removeObject(forKey: Self.sentScoresKey)

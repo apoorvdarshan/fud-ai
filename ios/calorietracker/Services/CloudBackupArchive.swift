@@ -21,6 +21,11 @@ enum CloudBackupPolicy {
         // Chosen on this phone, and what this phone has already sent.
         WeeklyChallengeStore.countsHealthWorkoutsKey,
         WeeklyChallengeStore.sentScoresKey,
+        // The challenge sign-in is in this phone's Keychain, so who it belongs to and their groups stay
+        // with it. A restore must not swap or remove them: the next launch would drop the sign-in.
+        WeeklyChallengeStore.participantIDKey,
+        WeeklyChallengeStore.publicProfileKey,
+        ChallengeGroupsStore.cacheKey,
         // Local analysis timing history (#635). It is measured on this device only and
         // must not leave it, so it is never part of a cloud backup.
         "aiAnalysisDurations",

@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// The person's own two weeks, worked out from the diary on this phone: what the Challenge page
 /// shows, and what is sent for people who joined.
@@ -34,6 +34,30 @@ struct WeeklyChallengeDiary {
         }
         thisWeek = summary(current)
         lastWeek = summary(previous)
+    }
+}
+
+/// The diary's two weeks for a view of the challenge.
+struct WeeklyChallengeDiarySource: DynamicProperty {
+    @Environment(FoodStore.self) private var foodStore
+    @Environment(WaterStore.self) private var waterStore
+    @Environment(ProfileStore.self) private var profileStore
+    @Environment(StrengthWorkoutStore.self) private var strengthWorkoutStore
+    @Environment(ImportedHealthWorkoutStore.self) private var importedHealthWorkoutStore
+    @Environment(WeeklyChallengeStore.self) private var store
+    @AppStorage(WaterSettings.enabledKey) private var waterTrackingEnabled = false
+    @AppStorage(WaterSettings.dailyGoalKey) private var waterDailyGoal = WaterSettings.defaultDailyGoalMl
+
+    /// Goes through the whole diary, so ask once per redraw.
+    var diary: WeeklyChallengeDiary {
+        WeeklyChallengeDiary(
+            food: foodStore, water: waterStore, workouts: strengthWorkoutStore,
+            healthWorkouts: importedHealthWorkoutStore, countsHealthWorkouts: store.countsHealthWorkouts,
+            goals: WeeklyChallengeGoals(
+                profile: profileStore.profile, waterTracked: waterTrackingEnabled, waterGoalMilliliters: waterDailyGoal
+            ),
+            now: store.now()
+        )
     }
 }
 

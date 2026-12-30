@@ -34,7 +34,7 @@ struct WeeklyChallengeAPIClient {
     /// How requests go out. Tests and sample pictures answer them on the device.
     typealias Transport = (URLRequest) async throws -> (Data, URLResponse)
 
-    private let baseURL: URL
+    let baseURL: URL
     private let transport: Transport
     private let encoder: JSONEncoder
     private let decoder: JSONDecoder
@@ -71,6 +71,15 @@ struct WeeklyChallengeAPIClient {
             method: "PATCH",
             token: token,
             body: input,
+            response: WeeklyChallengeProfileResponse.self
+        )
+    }
+
+    private struct PublicLeaderboardChoice: Encodable { let publicLeaderboard: Bool }
+
+    func setPublicLeaderboard(_ isPublic: Bool, token: String) async throws -> WeeklyChallengeProfileResponse {
+        try await send(
+            path: "profile", method: "PATCH", token: token, body: PublicLeaderboardChoice(publicLeaderboard: isPublic),
             response: WeeklyChallengeProfileResponse.self
         )
     }
@@ -160,7 +169,7 @@ struct WeeklyChallengeAPIClient {
         )
     }
 
-    private func send<Body: Encodable, Response: Decodable>(
+    func send<Body: Encodable, Response: Decodable>(
         path: String,
         method: String,
         token: String?,
@@ -177,7 +186,7 @@ struct WeeklyChallengeAPIClient {
         return try await perform(request, response: response)
     }
 
-    private func sendWithoutBody<Response: Decodable>(
+    func sendWithoutBody<Response: Decodable>(
         path: String,
         method: String,
         token: String?,
@@ -191,7 +200,7 @@ struct WeeklyChallengeAPIClient {
         return try await perform(request, response: response)
     }
 
-    private func request(url: URL, method: String, token: String?) -> URLRequest {
+    func request(url: URL, method: String, token: String?) -> URLRequest {
         var request = URLRequest(url: url)
         request.httpMethod = method
         request.timeoutInterval = 20
@@ -202,10 +211,21 @@ struct WeeklyChallengeAPIClient {
         return request
     }
 
-    private func perform<Response: Decodable>(
+    func perform<Response: Decodable>(
         _ request: URLRequest,
         response: Response.Type
     ) async throws -> Response {
+        let data = try await answer(to: request)
+        do {
+            return try decoder.decode(response, from: data)
+        } catch {
+            throw WeeklyChallengeAPIError.invalidResponse
+        }
+    }
+
+    /// The body of a successful answer, empty for a 204.
+    @discardableResult
+    func answer(to request: URLRequest) async throws -> Data {
         let data: Data
         let urlResponse: URLResponse
         do {
@@ -228,11 +248,6 @@ struct WeeklyChallengeAPIClient {
                 message: envelope?.error.message
             )
         }
-
-        do {
-            return try decoder.decode(response, from: data)
-        } catch {
-            throw WeeklyChallengeAPIError.invalidResponse
-        }
+        return data
     }
 }

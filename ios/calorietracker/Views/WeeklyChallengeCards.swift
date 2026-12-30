@@ -6,11 +6,13 @@ struct WeeklyChallengePlaceCard<Actions: View>: View {
     let isLastWeek: Bool
     let isLoading: Bool
     let blocked: Set<String>
+    /// Set for someone who isn't on the public leaderboard: puts them on it.
+    let onShowMe: (() -> Void)?
     @ViewBuilder let actions: Actions
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    private var viewer: WeeklyChallengeParticipant? { board?.viewer }
+    private var viewer: WeeklyChallengeParticipant? { onShowMe == nil ? board?.viewer : nil }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -37,7 +39,18 @@ struct WeeklyChallengePlaceCard<Actions: View>: View {
                 .accessibilityIdentifier("challenge.menu")
             }
 
-            if let viewer {
+            if let onShowMe {
+                Text(ChallengeGroupsL10n.text("Only people in your groups see your points."))
+                    .font(.system(.subheadline, design: .rounded))
+                    .foregroundStyle(.secondary)
+                Button(ChallengeGroupsL10n.text("Show me on the public leaderboard"), action: onShowMe)
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+                    .tint(AppColors.calorie)
+                    .disabled(isLoading)
+                    .accessibilityIdentifier("challenge.showMe")
+            } else if let viewer {
                 facts(points: viewer.points(in: .overall))
                 if !isLastWeek, let race { raceView(race, viewer: viewer) }
             } else if let total = board?.totalCount, total > 0 {
@@ -59,6 +72,7 @@ struct WeeklyChallengePlaceCard<Actions: View>: View {
     }
 
     private var emptyText: String {
+        if onShowMe != nil { return ChallengeGroupsL10n.text("You're not on the public leaderboard") }
         if board == nil {
             return isLoading
                 ? WeeklyChallengeL10n.text("Loading leaderboard")

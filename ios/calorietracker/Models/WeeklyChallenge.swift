@@ -95,14 +95,17 @@ struct WeeklyChallengeProfileInput: Codable, Equatable {
     let displayName: String
     let socialPlatform: WeeklyChallengeSocialPlatform?
     let socialHandle: String?
+    /// "Show me on the public leaderboard". Nothing is sent without a choice.
+    var publicLeaderboard: Bool?
 
     private enum CodingKeys: String, CodingKey {
-        case displayName, socialPlatform, socialHandle
+        case displayName, socialPlatform, socialHandle, publicLeaderboard
     }
 
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(displayName, forKey: .displayName)
+        try container.encodeIfPresent(publicLeaderboard, forKey: .publicLeaderboard)
         if let socialPlatform, let socialHandle {
             try container.encode(socialPlatform, forKey: .socialPlatform)
             try container.encode(socialHandle, forKey: .socialHandle)
@@ -119,6 +122,7 @@ struct WeeklyChallengeCreateProfileRequest: Encodable, Equatable {
     let socialHandle: String?
     let acceptedRules: Bool
     let eligibilityAccepted: Bool
+    let publicLeaderboard: Bool?
 
     init(
         profile: WeeklyChallengeProfileInput,
@@ -130,10 +134,11 @@ struct WeeklyChallengeCreateProfileRequest: Encodable, Equatable {
         socialHandle = profile.socialHandle
         self.acceptedRules = acceptedRules
         self.eligibilityAccepted = eligibilityAccepted
+        publicLeaderboard = profile.publicLeaderboard
     }
 
     private enum CodingKeys: String, CodingKey {
-        case displayName, socialPlatform, socialHandle, acceptedRules, eligibilityAccepted
+        case displayName, socialPlatform, socialHandle, acceptedRules, eligibilityAccepted, publicLeaderboard
     }
 
     func encode(to encoder: Encoder) throws {
@@ -141,6 +146,7 @@ struct WeeklyChallengeCreateProfileRequest: Encodable, Equatable {
         try container.encode(displayName, forKey: .displayName)
         try container.encode(acceptedRules, forKey: .acceptedRules)
         try container.encode(eligibilityAccepted, forKey: .eligibilityAccepted)
+        try container.encodeIfPresent(publicLeaderboard, forKey: .publicLeaderboard)
         if let socialPlatform, let socialHandle {
             try container.encode(socialPlatform, forKey: .socialPlatform)
             try container.encode(socialHandle, forKey: .socialHandle)
@@ -400,6 +406,10 @@ struct WeeklyChallengePublicProfile: Codable, Equatable {
     let socialHandle: String?
     let createdAt: String?
     let updatedAt: String?
+    /// Missing from profiles saved before groups, which are all public.
+    var publicLeaderboard: Bool?
+
+    var isPublic: Bool { publicLeaderboard ?? true }
 }
 
 struct WeeklyChallengeParticipant: Codable, Identifiable, Equatable {

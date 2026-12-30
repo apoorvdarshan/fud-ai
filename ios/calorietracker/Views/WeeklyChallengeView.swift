@@ -3,17 +3,15 @@ import SwiftUI
 /// The Weekly Challenge inside Progress: up to 100 points a day for four habits, ranked over a week.
 struct WeeklyChallengeView: View {
     @Environment(FoodStore.self) private var foodStore
-    @Environment(WaterStore.self) private var waterStore
     @Environment(ProfileStore.self) private var profileStore
-    @Environment(StrengthWorkoutStore.self) private var strengthWorkoutStore
     @Environment(ImportedHealthWorkoutStore.self) private var importedHealthWorkoutStore
     @Environment(WeeklyChallengeStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(WaterSettings.enabledKey) private var waterTrackingEnabled = false
-    @AppStorage(WaterSettings.dailyGoalKey) private var waterDailyGoal = WaterSettings.defaultDailyGoalMl
     @AppStorage(WaterSettings.unitKey) private var waterUnitRaw = WaterUnit.defaultUnit.rawValue
     @AppStorage("healthKitEnabled") private var healthKitEnabled = false
 
+    private var source = WeeklyChallengeDiarySource()
     @State private var showsLastWeek = false
     @State private var category: WeeklyChallengeCategory = .overall
     @State private var rankingPage = 0
@@ -33,16 +31,7 @@ struct WeeklyChallengeView: View {
         let hasPendingDeletion: Bool
     }
 
-    private var diary: WeeklyChallengeDiary {
-        WeeklyChallengeDiary(
-            food: foodStore, water: waterStore, workouts: strengthWorkoutStore,
-            healthWorkouts: importedHealthWorkoutStore, countsHealthWorkouts: store.countsHealthWorkouts,
-            goals: WeeklyChallengeGoals(
-                profile: profileStore.profile, waterTracked: waterTrackingEnabled, waterGoalMilliliters: waterDailyGoal
-            ),
-            now: store.now()
-        )
-    }
+    private var diary: WeeklyChallengeDiary { source.diary }
 
     var body: some View {
         // Worked out once per redraw: it goes through the whole diary.
@@ -139,11 +128,7 @@ struct WeeklyChallengeView: View {
                 Task { await store.leaveAndDeleteRemoteData() }
             }
         } message: {
-            Text(
-                WeeklyChallengeL10n.text(
-                    "Your public profile, weekly scores, and challenge reports will be deleted from Fud AI. Your private food, water, and workout history stays on this device."
-                )
-            )
+            Text(leaveMessage)
         }
         .alert(
             WeeklyChallengeL10n.text("Report Sent"),
@@ -186,6 +171,14 @@ struct WeeklyChallengeView: View {
         }
     }
 
+    private var leaveMessage: String {
+        let message = WeeklyChallengeL10n.text(
+            "Your public profile, weekly scores, and challenge reports will be deleted from Fud AI. Your private food, water, and workout history stays on this device."
+        )
+        guard store.groups.groups?.isEmpty == false else { return message }
+        return message + "\n\n" + ChallengeGroupsL10n.text("You will also leave your groups.")
+    }
+
     private var pendingDeletionView: some View {
         ContentUnavailableView {
             Label(
@@ -215,12 +208,16 @@ struct WeeklyChallengeView: View {
         return ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 14) {
-                    weekPicker(shown.week, now: now)
+                    WeeklyChallengeWeekPicker(
+                        showsLastWeek: $showsLastWeek, week: shown.week, now: now, isLoading: store.isRefreshing,
+                        offlineText: store.isOffline ? offlineText(weekStart: shown.week.key) : nil
+                    )
                     WeeklyChallengePlaceCard(
                         board: overall,
                         isLastWeek: showsLastWeek,
-                        isLoading: store.isRefreshing,
-                        blocked: store.blockedParticipantIDs
+                        isLoading: store.isRefreshing || store.isProfileMutationInProgress,
+                        blocked: store.blockedParticipantIDs,
+                        onShowMe: showMe
                     ) {
                         profileActions
                     }
@@ -254,51 +251,14 @@ struct WeeklyChallengeView: View {
         }
     }
 
-    private func weekPicker(_ week: WeeklyChallengeWeek, now: Date) -> some View {
-        VStack(spacing: 8) {
-            Picker(WeeklyChallengeL10n.text("Weekly Challenge"), selection: $showsLastWeek) {
-                Text(WeeklyChallengeL10n.text("This week")).tag(false)
-                Text(WeeklyChallengeL10n.text("Last week")).tag(true)
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .accessibilityIdentifier("challenge.week")
-
-            let dates = Text((week.start..<week.end).formatted(.interval.month(.abbreviated).day()))
-                .fontWeight(.semibold)
-            let ends = Text(endText(week, now: now)).foregroundStyle(.secondary)
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) {
-                    dates
-                    Spacer(minLength: 8)
-                    if store.isRefreshing {
-                        ProgressView()
-                            .controlSize(.small)
-                            .accessibilityLabel(WeeklyChallengeL10n.text("Updating leaderboard"))
-                    }
-                    ends
-                }
-                .lineLimit(1)
-                VStack(alignment: .leading, spacing: 2) {
-                    dates
-                    ends
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            if store.isOffline {
-                Label(offlineText(weekStart: week.key), systemImage: "wifi.slash")
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+    /// Only for someone who chose to stay off the public leaderboard.
+    private var showMe: (() -> Void)? {
+        guard store.publicProfile?.isPublic == false else { return nil }
+        return {
+            Task {
+                if await store.showOnPublicLeaderboard() { await refresh() }
             }
         }
-        .font(.system(.subheadline, design: .rounded))
-        .padding(.horizontal, 2)
-    }
-
-    private func endText(_ week: WeeklyChallengeWeek, now: Date) -> String {
-        if showsLastWeek { return WeeklyChallengeL10n.text("Final results") }
-        let days = week.daysLeft(after: now)
-        return days > 0 ? WeeklyChallengeL10n.text("Ends in \(days) days") : WeeklyChallengeL10n.text("Ends today")
     }
 
     private func offlineText(weekStart: String) -> String {

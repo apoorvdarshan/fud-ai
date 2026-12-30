@@ -104,6 +104,7 @@ struct ChatGPTLinkSettingsView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
+                .listRowSeparator(.hidden)
             } else if link.isBusy {
                 ProgressView().frame(maxWidth: .infinity)
             }
@@ -118,6 +119,7 @@ struct ChatGPTLinkSettingsView: View {
                     .accessibilityIdentifier("settings.chatGPTLink.newCode")
             }
             .buttonStyle(SettingsPillButtonStyle())
+            .listRowSeparator(.hidden)
             SettingsNotice(text: text("Only type this code on the Fud AI page that ChatGPT opens."))
         }
         .listRowBackground(AppColors.appCard)

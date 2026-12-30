@@ -1,10 +1,10 @@
 export default {
-  updated: "2026-12-27",
+  updated: "2026-12-30",
   title: "Ücretsiz yapay zeka kalori sayacı: fotoğraf, ses ve barkod",
   description: "iPhone, Android, Mac ve Windows için açık kaynaklı, ücretsiz yapay zeka kalori sayacı. Öğünlerinizi fotoğraf, ses, metin veya barkodla kaydedin. Reklamsız, hesapsız.",
   heading: "Ücretsiz yapay zekâ kalori sayacı",
   lead: "**Fud AI**; iPhone, iPad, Android, Mac ve Windows için ücretsiz bir yapay zekâ kalori sayacı. Yemeğinizin fotoğrafını çekin, barkod okutun, ne yediğinizi söyleyin ya da yazın; kaydetmeden önce değerlere bir göz atın. Uygulama açık kaynaklı, reklam içermiyor ve Fud AI hesabı gerektirmiyor.",
-  facts: "Kendi anahtarınızla ücretsiz · Açık kaynaklı · Son güncelleme: 27 Aralık 2026",
+  facts: "Kendi anahtarınızla ücretsiz · Açık kaynaklı · Son güncelleme: 30 Aralık 2026",
   skip: "İçeriğe geç",
   appStoreLabel: "Ücretsiz indirin",
   playLabel: "Ücretsiz indirin",
@@ -53,7 +53,7 @@ export default {
       ] },
     ] },
     { title: "Günlüğünüz cihazınızda kalır", blocks: [
-      "Fud AI’a üye olmanız veya giriş yapmanız gerekmez. Fud AI, günlüğünüzün bulutta bir kopyasını tutmaz. Kendi anahtarınızı kullandığınızda istekler telefonunuzdan doğrudan seçtiğiniz sağlayıcıya gider. Anahtarlarınız iOS Anahtar Zinciri’nde veya Android Keystore ile korunan depolama alanında saklanır. Kod, MIT lisansıyla [GitHub’da](https://github.com/apoorvdarshan/fud-ai) herkese açık; isteyen inceleyebilir. Ayrıntılar [gizlilik politikasında](/privacy) (İngilizce).",
+      "Fud AI’a üye olmanız veya giriş yapmanız gerekmez. Ayarlardan ChatGPT’yi bağlamadığınız sürece Fud AI, günlüğünüzün bulutta bir kopyasını tutmaz. Bağlarsanız son 90 gündeki yemeklerinizin, suyunuzun ve hedeflerinizin şifreli bir kopyası sunucumuzda saklanır. Kendi anahtarınızı kullandığınızda istekler telefonunuzdan doğrudan seçtiğiniz sağlayıcıya gider. Anahtarlarınız iOS Anahtar Zinciri’nde veya Android Keystore ile korunan depolama alanında saklanır. Kod, MIT lisansıyla [GitHub’da](https://github.com/apoorvdarshan/fud-ai) herkese açık; isteyen inceleyebilir. Ayrıntılar [gizlilik politikasında](/privacy) (İngilizce).",
     ] },
     { title: "Bilgisayarda da kullanın", blocks: [
       "[Mac ve Windows için de ücretsiz bir uygulama](/download) var (sayfa İngilizce). Kendi yapay zekânızı kullanır; tek başına da çalışır, telefonunuzdaki günlükle birlikte de. Şimdilik yalnızca İngilizce.",

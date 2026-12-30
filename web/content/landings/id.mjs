@@ -1,10 +1,10 @@
 export default {
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   title: "Penghitung kalori AI gratis: foto, suara, dan barcode",
   description: "Fud AI adalah penghitung kalori AI gratis untuk iPhone, Android, dan komputer. Catat makanan lewat foto, suara, teks, atau barcode. Tanpa iklan, tanpa akun.",
   heading: "Penghitung kalori AI gratis",
   lead: "**Fud AI** adalah penghitung kalori AI gratis untuk iPhone, iPad, Android, Mac, Windows, dan Linux. Foto makananmu, scan barcode, atau ceritakan apa yang kamu makan lewat suara atau teks, lalu periksa angkanya sebelum disimpan. Aplikasinya open source, tanpa iklan, dan tidak perlu akun Fud AI. Aplikasi di ponsel tersedia dalam bahasa Indonesia.",
-  facts: "Gratis dengan kunci API sendiri · Open source · Diperbarui 29 Desember 2026",
+  facts: "Gratis dengan kunci API sendiri · Open source · Diperbarui 30 Desember 2026",
   skip: "Langsung ke isi",
   appStoreLabel: "Download di",
   playLabel: "Dapatkan di",
@@ -53,7 +53,7 @@ export default {
       ] },
     ] },
     { title: "Catatan makananmu tetap di perangkatmu", blocks: [
-      "Fud AI tidak meminta login dan tidak menyimpan salinan catatanmu di cloud miliknya. Kalau kamu memakai kunci sendiri, permintaan ke AI dikirim dari ponselmu langsung ke penyedia yang kamu pilih. Kuncimu disimpan di iOS Keychain atau di penyimpanan yang dilindungi Android Keystore.",
+      "Fud AI tidak meminta login dan tidak menyimpan salinan catatanmu di cloud miliknya, kecuali kalau kamu menghubungkan ChatGPT di pengaturan. Kalau begitu, salinan terenkripsi dari makanan, air, dan targetmu selama 90 hari terakhir disimpan di server kami. Kalau kamu memakai kunci sendiri, permintaan ke AI dikirim dari ponselmu langsung ke penyedia yang kamu pilih. Kuncimu disimpan di iOS Keychain atau di penyimpanan yang dilindungi Android Keystore.",
       "Kodenya terbuka di [GitHub](https://github.com/apoorvdarshan/fud-ai) dengan lisensi MIT, jadi siapa pun bisa memeriksanya. Selengkapnya ada di [kebijakan privasi](/privacy) (dalam bahasa Inggris).",
     ] },
     { title: "Bisa juga di komputer", blocks: [

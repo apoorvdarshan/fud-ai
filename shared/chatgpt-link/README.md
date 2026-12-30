@@ -14,14 +14,15 @@ part of the diary on Fud AI's server (`services/connect`, https://connect.fud-ai
 
 The last 90 days up to the diary's today: logged food (name, meal, time, grams, calories, nutrients), water
 logged in Fud AI, and the calorie, nutrient and water goals. Never: photos, notes, food planned for
-later days, weight, body data, workouts, fasting, profile, anything read from Apple Health or Health
-Connect, AI keys.
+later days, weight, body data, workouts, fasting, profile, AI keys, water that came from Apple
+Health or Health Connect. The person's own Fud AI food that a reinstall brought back from there is copied.
 
 ## Encryption
 
 The phone makes a random 32-byte key for the link and encrypts everything it sends. The server
 stores only the encrypted copy. It gets the key with the one-time code, keeps it inside ChatGPT's sign-in
 (encrypted so that only ChatGPT's token opens it), and uses it only while it answers a request.
+While a code is open, the key is stored encrypted with a server secret and the code together.
 So the stored copy can't be read on its own, but the server does see the parts it answers with.
 
 A blob is `base64(nonce ‖ ciphertext ‖ tag)`: AES-256-GCM, a new random 12-byte nonce each time, a

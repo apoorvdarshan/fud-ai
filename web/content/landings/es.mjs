@@ -1,10 +1,10 @@
 export default {
-  updated: "2026-12-27",
+  updated: "2026-12-30",
   title: "Contador de calorías con IA gratis, sin anuncios ni cuenta",
   description: "Cuenta calorías con una foto, tu voz, un texto o el código de barras. Fud AI es gratis y de código abierto, sin anuncios, para iPhone, Android, Mac y Windows.",
   heading: "Contador de calorías con IA gratis",
   lead: "**Fud AI** es un contador de calorías con IA gratis para iPhone, iPad, Android, Mac y Windows. Toma una foto de tu comida, escanea un código de barras, di lo que comiste o escríbelo, y revisa los datos antes de guardar. La app es de código abierto, no tiene anuncios y no te pide crear una cuenta de Fud AI.",
-  facts: "Gratis con tu propia clave · Código abierto · Actualizado el 27 de diciembre de 2026",
+  facts: "Gratis con tu propia clave · Código abierto · Actualizado el 30 de diciembre de 2026",
   skip: "Ir al contenido",
   appStoreLabel: "Descárgalo en el",
   playLabel: "Disponible en",
@@ -53,7 +53,7 @@ export default {
       ] },
     ] },
     { title: "Tu diario se queda en tu dispositivo", blocks: [
-      "No hay que iniciar sesión en Fud AI, y Fud AI no guarda ninguna copia de tu diario en la nube. Con tu propia clave, las solicitudes van directamente de tu teléfono al proveedor que elegiste. Las claves se guardan en el llavero de iOS o en un almacenamiento protegido por Android Keystore.",
+      "No hay que iniciar sesión en Fud AI, y Fud AI no guarda ninguna copia de tu diario en la nube, salvo que conectes ChatGPT en los ajustes. En ese caso, nuestro servidor guarda una copia cifrada de tus comidas, agua y objetivos de los últimos 90 días. Con tu propia clave, las solicitudes van directamente de tu teléfono al proveedor que elegiste. Las claves se guardan en el llavero de iOS o en un almacenamiento protegido por Android Keystore.",
       "El código es público en [GitHub](https://github.com/apoorvdarshan/fud-ai), con licencia MIT, así que cualquiera puede revisarlo. Hay más detalles en la [política de privacidad](/privacy) (en inglés).",
     ] },
     { title: "También en Mac y Windows", blocks: [

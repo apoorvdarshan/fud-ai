@@ -1,10 +1,10 @@
 export default {
-  updated: "2026-12-27",
+  updated: "2026-12-30",
   title: "Contacalorie con IA gratis: foto, voce e codice a barre",
   description: "Contacalorie con IA gratis e open source per iPhone, Android, Mac e Windows. Registra i pasti con foto, voce, testo o codice a barre. Senza pubblicità né account.",
   heading: "Contacalorie con IA gratis",
   lead: "**Fud AI** è un contacalorie con IA gratis per iPhone, iPad, Android, Mac e Windows. Fotografa il piatto, inquadra un codice a barre, detta o scrivi cosa hai mangiato, poi controlla i numeri prima di salvare. L’app è open source, non ha pubblicità e non richiede un account Fud AI.",
-  facts: "Gratis con la tua chiave · Open source · Aggiornato il 27 dicembre 2026",
+  facts: "Gratis con la tua chiave · Open source · Aggiornato il 30 dicembre 2026",
   skip: "Vai al contenuto",
   appStoreLabel: "Scarica su",
   playLabel: "Disponibile su",
@@ -66,7 +66,7 @@ export default {
       ] },
     ] },
     { title: "Il diario resta sul tuo dispositivo", blocks: [
-      "Non devi accedere con un account e Fud AI non conserva copie del tuo diario sui propri server. L’app non ti traccia, né per la pubblicità né per studiare il tuo comportamento. Con la tua chiave, le richieste vanno dal telefono direttamente al fornitore che hai scelto. Le chiavi sono custodite nel Portachiavi di iOS o in uno spazio protetto dall’Android Keystore.",
+      "Non devi accedere con un account e Fud AI non conserva copie del tuo diario sui propri server, a meno che tu non colleghi ChatGPT nelle impostazioni. In quel caso il nostro server conserva una copia cifrata di pasti, acqua e obiettivi degli ultimi 90 giorni. L’app non ti traccia, né per la pubblicità né per studiare il tuo comportamento. Con la tua chiave, le richieste vanno dal telefono direttamente al fornitore che hai scelto. Le chiavi sono custodite nel Portachiavi di iOS o in uno spazio protetto dall’Android Keystore.",
       "Il codice è pubblico su [GitHub](https://github.com/apoorvdarshan/fud-ai) con licenza MIT, quindi chiunque può controllarlo. Trovi i dettagli nell’[informativa sulla privacy](/privacy) (in inglese).",
     ] },
     { title: "Anche sul computer", blocks: [

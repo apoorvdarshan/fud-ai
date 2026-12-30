@@ -184,6 +184,10 @@ describe("signing in", () => {
       return status;
     };
     for (const status of [403, 404, 500]) expect(await chatgpt(() => new Response("no", { status }))).toBe(200);
+    // A connection's own file, as OpenAI's dashboard uses.
+    const own = await withCopy(async () => new Response("no", { status: 403 }))("https://chatgpt.com/oauth/qTrkut6KeeyV/client.json");
+    expect(await own.json()).toMatchObject({ client_id: "https://chatgpt.com/oauth/qTrkut6KeeyV/client.json", redirect_uris: ["https://chatgpt.com/connector/oauth/qTrkut6KeeyV"] });
+    expect((await withCopy(async () => new Response("no", { status: 403 }))("https://chatgpt.com/oauth/a/b/client.json")).status).toBe(403);
     // As it was on December 30, 2026.
     const published = {
       client_id: CHATGPT, client_uri: "https://chatgpt.com/", client_name: "ChatGPT", redirect_uris: ["https://chatgpt.com/connector_platform_oauth_redirect"],

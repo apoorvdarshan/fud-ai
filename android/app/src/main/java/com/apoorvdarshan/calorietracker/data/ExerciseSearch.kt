@@ -36,6 +36,14 @@ object ExerciseSearch {
         "triceps cable pushdown" to "Triceps_Pushdown",
         "tricep cable pushdown" to "Triceps_Pushdown",
         "tricep pushdown" to "Triceps_Pushdown",
+        "belly breathing" to "Diaphragmatic_Breathing",
+        "abdominal breathing" to "Diaphragmatic_Breathing",
+        "deep breathing" to "Diaphragmatic_Breathing",
+        "hike" to "Hiking",
+        "trekking" to "Hiking",
+        "front crawl" to "Swimming",
+        "freestyle swimming" to "Swimming",
+        "lap swimming" to "Swimming",
     )
 
     /**

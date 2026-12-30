@@ -35,6 +35,14 @@ enum ExerciseSearchMatcher {
         "triceps cable pushdown": "Triceps_Pushdown",
         "tricep cable pushdown": "Triceps_Pushdown",
         "tricep pushdown": "Triceps_Pushdown",
+        "belly breathing": "Diaphragmatic_Breathing",
+        "abdominal breathing": "Diaphragmatic_Breathing",
+        "deep breathing": "Diaphragmatic_Breathing",
+        "hike": "Hiking",
+        "trekking": "Hiking",
+        "front crawl": "Swimming",
+        "freestyle swimming": "Swimming",
+        "lap swimming": "Swimming",
     ]
 
     /// Gym shorthand that is not a prefix of the catalog value it means, mapped to

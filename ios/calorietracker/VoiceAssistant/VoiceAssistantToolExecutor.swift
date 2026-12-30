@@ -1363,7 +1363,8 @@ final class VoiceAssistantToolExecutor {
     /// Library exercises for common spoken activities.
     static let cardioAliases: [String: String] = [
         "run": "Running_Outdoor", "running": "Running_Outdoor", "jog": "Running_Outdoor", "jogging": "Running_Outdoor",
-        "walk": "Walking_Outdoor", "walking": "Walking_Outdoor", "hike": "Trail_Running_Walking", "hiking": "Trail_Running_Walking",
+        "walk": "Walking_Outdoor", "walking": "Walking_Outdoor", "hike": "Hiking", "hiking": "Hiking",
+        "swim": "Swimming", "swimming": "Swimming",
         "cycling": "Bicycling", "cycle": "Bicycling", "biking": "Bicycling", "bike": "Bicycling", "bicycling": "Bicycling",
         "spinning": "Bicycling_Stationary", "stationary bike": "Bicycling_Stationary", "elliptical": "Elliptical_Trainer",
         "rowing": "Rowing_Stationary", "row": "Rowing_Stationary", "jump rope": "Rope_Jumping", "skipping": "Rope_Jumping",

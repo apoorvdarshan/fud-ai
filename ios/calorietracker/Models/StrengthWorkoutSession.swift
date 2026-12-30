@@ -619,8 +619,8 @@ enum StrengthWorkoutBurnEstimator {
     }
 
     /// Representative gross activity values from the 2024 Adult Compendium:
-    /// https://pacompendium.com/bicycling/ , /walking/ , /running/ , /sports/
-    /// and /conditioning-exercise/. Intensity is an RPE-derived (or chosen)
+    /// https://pacompendium.com/bicycling/ , /walking/ , /running/ , /sports/ ,
+    /// /water-activities/ and /conditioning-exercise/. Intensity is an RPE-derived (or chosen)
     /// approximation of pace/effort, not a measured speed, power output, or
     /// energy expenditure. Callers subtract resting energy via `netActiveCalories`.
     private static func timedMET(for exercise: StrengthPlannedExercise, intensity: StrengthWorkoutIntensity) -> Double {
@@ -637,8 +637,15 @@ enum StrengthWorkoutBurnEstimator {
             case "Skating": values = (7.5, 9.8, 12.3)
             case "Stairmaster", "Step_Mill": values = (4.5, 6.8, 9.3)
             case "Trail_Running_Walking": values = (3.8, 6, 9.3)
+            // Compendium 17081, 17082 and 17012 (with a daypack).
+            case "Hiking": values = (3.8, 5.3, 7.8)
+            // Compendium 18255, 18292 and 18230.
+            case "Swimming": values = (4.8, 5.8, 9.8)
             default: values = (3.5, 5, 7.5)
             }
+        } else if exercise.itemID == "Diaphragmatic_Breathing" {
+            // Compendium 02170, yoga breathing: its only value for a breathing exercise.
+            values = (2, 2, 2)
         } else if exercise.category.caseInsensitiveCompare("stretching") == .orderedSame {
             // Compendium 02101 describes mild stretching; it does not provide
             // distinct light/moderate/vigorous stretching values.

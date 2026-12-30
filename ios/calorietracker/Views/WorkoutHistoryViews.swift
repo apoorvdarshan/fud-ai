@@ -9,6 +9,17 @@ struct WorkoutHistoryView: View {
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
     @State private var pendingDeletion: StrengthWorkoutSession?
     @State private var visibleSessions: [StrengthWorkoutSession] = []
+    @AppStorage(HeightUnit.storageKey) private var heightUnit = HeightUnit.ftin
+
+    /// The day, and a line for each exercise with a distance.
+    private func detail(_ session: StrengthWorkoutSession) -> String {
+        let distances = session.exercises.compactMap { exercise in
+            CardioDistance.summary(
+                sport: exercise.cardioSport, meters: exercise.distance, seconds: exercise.durationSeconds, metric: heightUnit == .cm
+            ).map { "\(exercise.name) · \($0)" }
+        }
+        return ([workoutHistoryFormatter.string(from: session.calendarDiaryDate)] + distances).joined(separator: "\n")
+    }
 
     var body: some View {
         NavigationStack {
@@ -16,7 +27,7 @@ struct WorkoutHistoryView: View {
                 ForEach(visibleSessions) { session in
                     ProgressHistoryRow(
                         title: energyUnit.format(kcal: session.caloriesBurned ?? 0),
-                        detail: workoutHistoryFormatter.string(from: session.calendarDiaryDate)
+                        detail: detail(session)
                     ) { pendingDeletion = session }
                 }
             }
@@ -90,6 +101,7 @@ struct ImportedHealthWorkoutDaySection: View {
 
 struct ImportedHealthWorkoutRow: View {
     let workout: ImportedHealthWorkout
+    @AppStorage(HeightUnit.storageKey) private var heightUnit = HeightUnit.ftin
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
     private var timeRangeText: String {
@@ -114,6 +126,13 @@ struct ImportedHealthWorkoutRow: View {
             Text("\(ImportedHealthWorkoutFormatting.durationText(seconds: workout.durationSeconds)) · \(timeRangeText)")
                 .font(.system(.caption, design: .rounded))
                 .foregroundStyle(.secondary)
+            if let distance = CardioDistance.summary(
+                sport: workout.cardioSport, meters: workout.distance, seconds: Double(workout.durationSeconds), metric: heightUnit == .cm
+            ) {
+                Text(verbatim: distance)
+                    .font(.system(.caption, design: .rounded, weight: .medium))
+                    .foregroundStyle(Color.workoutAccent)
+            }
             if let sourceSummary = workout.sourceSummary {
                 Text(sourceSummary)
                     .font(.system(.caption, design: .rounded))

@@ -259,7 +259,7 @@ async fn every_action_of_the_phone() {
         call!("log_workout", { "date": yesterday, "exercises": [{ "catalog_id": exercise["catalog_id"], "sets": sets }] }),
     );
     good(
-        call!("log_cardio", { "activity": "running", "minutes": 30, "calories": 290, "date": yesterday }),
+        call!("log_cardio", { "activity": "running", "minutes": 30, "distance_km": 5.004, "calories": 290, "date": yesterday }),
     );
     refused(
         &diary
@@ -279,6 +279,9 @@ async fn every_action_of_the_phone() {
         2,
         "{history:#}"
     );
+    let run = &history["workouts"][0]["exercises"][1];
+    assert_eq!(run["distance_km"], json!(5), "{run:#}");
+    assert!(history["workouts"][0]["exercises"][0]["distance_km"].is_null());
     let training = good(call!("get_training_summary", { "from": yesterday, "to": yesterday }));
     assert_eq!(
         (&training["sets"], &training["reps"], &training["minutes"]),

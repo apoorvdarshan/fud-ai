@@ -651,10 +651,14 @@ fn set_row(data: &Data, index: usize, set: &Set) -> Value {
 }
 
 fn exercise_row(exercise: &Exercise, sets: Vec<Value>) -> Value {
-    json!({
+    let mut row = json!({
         "catalog_id": exercise.catalog, "name": exercise.name, "target_muscles": exercise.muscles, "equipment": exercise.equipment,
         "performed": exercise.has_work(), "sets": sets,
-    })
+    });
+    if let Some(km) = exercise.distance_km() {
+        row["distance_km"] = num(km);
+    }
+    row
 }
 
 fn session(data: &Data, plan: &DayPlan) -> Value {
@@ -769,6 +773,7 @@ fn training(data: &Data, logs: &Logs) -> Value {
     struct Sum {
         sessions: usize,
         seconds: f64,
+        distance: f64,
         sets: i64,
         reps: i64,
         volume: f64,
@@ -785,6 +790,7 @@ fn training(data: &Data, logs: &Logs) -> Value {
             let sum = all.entry(&exercise.name).or_default();
             sum.sessions += usize::from(seen.insert(&exercise.name));
             sum.seconds += exercise.saved_seconds();
+            sum.distance += exercise.distance.unwrap_or(0.0);
             for set in exercise.sets.iter().filter(|set| set.performed()) {
                 let reps = set.reps.unwrap_or(0);
                 sum.sets += 1;
@@ -805,6 +811,9 @@ fn training(data: &Data, logs: &Logs) -> Value {
             "name": name, "sessions": sum.sessions, "duration_seconds": num(sum.seconds), "sets": sum.sets, "reps": sum.reps,
             "external_load_volume_kg": num(tenth(sum.volume)),
         });
+        if sum.distance > 0.0 {
+            row["distance_km"] = num((sum.distance / 10.0).round() / 100.0);
+        }
         if let Some(best) = sum.best {
             row["best_load_kg"] = num(tenth(best));
         }

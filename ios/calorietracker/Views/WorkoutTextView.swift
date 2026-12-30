@@ -215,6 +215,7 @@ struct WorkoutTextView: View {
 
 private struct WorkoutTextReview: View {
     @Binding var draft: WorkoutTextDraft
+    @AppStorage(HeightUnit.storageKey) private var heightUnit = HeightUnit.ftin
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -238,6 +239,17 @@ private struct WorkoutTextReview: View {
                                 .accessibilityLabel("Minutes")
                                 .workoutReviewField()
                                 .frame(width: 96)
+                        }
+                    }
+                    if let sport = exercise.cardioSport {
+                        HStack {
+                            Text(verbatim: "\(String(localized: "Distance", table: CardioDistance.table)) (\(CardioDistance.unit(sport, metric: heightUnit == .cm).symbol))")
+                                .accessibilityHidden(true)
+                            Spacer()
+                            CardioDistanceField(meters: exercise.distance, sport: sport, isMetric: heightUnit == .cm) {
+                                exercise.distanceMeters = $0
+                            }
+                            .frame(width: 96)
                         }
                     }
                     if !exercise.minutes.isEmpty {

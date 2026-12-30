@@ -1075,6 +1075,12 @@ private struct CoachProposalCard: View {
             if let minutes = proposal.durationMinutes {
                 lines.append(String(localized: "Duration: \(minutes) min", comment: "Coach chat card detail; the argument is a number of minutes."))
             }
+            if let meters = proposal.distanceMeters {
+                let distance = CardioDistance.distance(
+                    meters, sport: CardioDistance.sport(itemID: proposal.itemID), metric: CardioDistance.usesMetric
+                )
+                lines.append(String(localized: "Distance: \(distance)", table: CardioDistance.table))
+            }
         }
         return lines
     }

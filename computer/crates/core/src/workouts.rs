@@ -388,8 +388,36 @@ fn done_exercise(data: &Data, row: &Value) -> Result<Exercise, Stop> {
         sets,
         seconds: minutes.map(|minutes| minutes * 60.0),
         intensity: minutes.map(|_| intensity),
+        distance: distance(row, &base.catalog),
         ..base
     })
+}
+
+/// The exercises of shared/cardio/activities.json.
+const WITH_DISTANCE: [&str; 14] = [
+    "Running_Outdoor",
+    "Running_Treadmill",
+    "Jogging_Treadmill",
+    "Trail_Running_Walking",
+    "Walking_Outdoor",
+    "Walking_Treadmill",
+    "Hiking",
+    "Bicycling",
+    "Bicycling_Stationary",
+    "Recumbent_Bike",
+    "Swimming",
+    "Rowing_Stationary",
+    "Elliptical_Trainer",
+    "Skating",
+];
+
+/// `distance_km` in metres. One that can't be a distance is left out and the rest is still saved.
+fn distance(row: &Value, catalog: &str) -> Option<f64> {
+    parse::number(&row["distance_km"])
+        .map(|km| km * 1000.0)
+        .filter(|metres| {
+            *metres > 0.0 && *metres <= 1_000_000.0 && WITH_DISTANCE.contains(&catalog)
+        })
 }
 
 fn check_on(data: &Data) -> Result<(), Stop> {
@@ -510,10 +538,12 @@ pub fn log_cardio(tx: &mut Tx, args: &Value, now: &Now) -> Answer {
     let exercise = Exercise {
         seconds: Some(minutes * 60.0),
         intensity: Some("moderate".into()),
+        distance: distance(args, &base.catalog),
         calories: calories.map(|calories| calories.round() as i64),
         ..base
     };
     let (name, id) = (exercise.name.clone(), exercise.id.clone());
+    let distance_km = exercise.distance_km();
     let mut plan = plan_of(tx.data, day);
     plan.exercises.push(exercise);
     save_plan(tx, plan, now)?;
@@ -522,6 +552,9 @@ pub fn log_cardio(tx: &mut Tx, args: &Value, now: &Now) -> Answer {
         "entry_id": id, "activity": name, "minutes": minutes as i64, "date": days::iso(day),
         "summary": t!("Log {minutes} minutes of {name} on {}", days::iso(day)),
     });
+    if let Some(km) = distance_km {
+        answer["distance_km"] = num(km);
+    }
     if let Some(burned) = tx.data.burned_on(day) {
         answer["day_calories_burned"] = burned.into();
     }
@@ -816,7 +849,7 @@ pub fn exercise_row(exercise: &Exercise, now: &Now) -> Value {
         "id": exercise.id, "name": exercise.name, "catalogId": exercise.catalog, "category": exercise.category,
         "equipment": exercise.equipment, "muscles": exercise.muscles, "cardio": exercise.is_cardio(), "sets": sets.collect::<Vec<_>>(),
         "minutes": if seconds > 0.0 { num(tenth(seconds / 60.0)) } else { Value::Null }, "intensity": exercise.intensity,
-        "calories": exercise.calories, "note": exercise.note, "done": exercise.has_work(),
+        "distanceKm": parse::opt(exercise.distance_km()), "calories": exercise.calories, "note": exercise.note, "done": exercise.has_work(),
         "timer": { "running": exercise.running.is_some(), "seconds": exercise.elapsed_seconds(now.timestamp_millis()).floor() as i64 },
     })
 }
@@ -1093,6 +1126,7 @@ fn as_plan(exercises: &[Exercise], fresh_day: bool) -> Vec<Exercise> {
             })
             .collect(),
         seconds: None,
+        distance: None,
         elapsed: 0.0,
         running: None,
         calories: None,

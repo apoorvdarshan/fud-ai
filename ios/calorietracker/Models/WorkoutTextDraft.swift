@@ -58,6 +58,7 @@ struct WorkoutTextDraft: Codable {
             exercise.id = entry.id
             exercise.sets = sets
             exercise.timer = minutes.map { StrengthExerciseTimer(accumulatedSeconds: $0 * 60, savedDurationSeconds: $0 * 60, intensity: intensity) }
+            exercise.distanceMeters = entry.distance
             return exercise
         }
     }
@@ -105,7 +106,8 @@ struct WorkoutTextDraft: Codable {
             return WorkoutTextExercise(exerciseID: exerciseID, name: try item?.name ?? field(obj["name"]),
                 minutes: try field(obj["minutes"]), unit: try field(obj["unit"]),
                 intensity: (try field(obj["intensity"])).isEmpty ? "moderate" : try field(obj["intensity"]),
-                sets: try sets.map { WorkoutTextSet(weight: try field($0["weight"]), reps: try field($0["reps"]), rpe: try field($0["rpe"])) })
+                sets: try sets.map { WorkoutTextSet(weight: try field($0["weight"]), reps: try field($0["reps"]), rpe: try field($0["rpe"])) },
+                distanceMeters: CardioDistance.meters(fromKilometers: obj["distance_km"]))
         }
         let draft = Self(date: date, exercises: exercises)
         _ = try draft.planned(library: library, today: today)
@@ -175,6 +177,11 @@ struct WorkoutTextExercise: Identifiable, Codable {
     var unit = "kg"
     var intensity = "moderate"
     var sets: [WorkoutTextSet] = []
+    var distanceMeters: Double?
+
+    var cardioSport: CardioSport? { exerciseID.flatMap(CardioDistance.sport(itemID:)) }
+    /// Nil for an exercise that has none, whatever the AI said.
+    var distance: Double? { cardioSport == nil ? nil : CardioDistance.valid(distanceMeters) }
 }
 struct WorkoutTextSet: Identifiable, Codable {
     var id = UUID()

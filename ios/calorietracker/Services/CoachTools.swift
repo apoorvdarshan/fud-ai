@@ -106,7 +106,7 @@ struct CoachTools {
         "get_exercise_lift_history": "Fetch per-exercise lift history from the local workout diary: dated sessions with logged weight × reps sets, the most recent session, and best load in kg. Use for questions like \"what did I bench last?\" or trends for one lift. Optional catalog_id narrows matching; otherwise exercise name is used.",
         "search_exercise_library": "Search the exercise library (built-in catalog plus the user's own custom exercises) by name or keywords. Returns matching exercises with catalog_id, name, category, equipment, primary and secondary muscles, and is_custom. Optional muscle and equipment filters narrow the results. When the user shares a photo of a gym machine or exercise, identify it first, then search with its likely names. Read-only: it cannot add, edit, or create exercises.",
         "propose_custom_exercise": "Propose creating a custom exercise in the user's exercise library, for example from a photo of a gym machine that search_exercise_library did not find. This does NOT save anything: the user sees a card with the details and must tap Add to create it, or Dismiss. Search the library first and propose only exercises that are not already there, using the library's category, equipment and muscle names. Returns a proposal_id. Afterwards tell the user to review the card; never say the exercise was created.",
-        "propose_add_exercise_to_day": "Propose adding one library exercise to the user's workout diary on a date (default today). Use a catalog_id from search_exercise_library, built-in or custom. Optional sets, reps and duration_minutes prefill the entry; reps and duration record performed work, so a future date takes sets only. This does NOT save anything: the user sees a card and must tap Add, or Dismiss. A custom exercise proposed with propose_custom_exercise can be added only after the user has added it and it shows up in search_exercise_library. Returns a proposal_id. Afterwards tell the user to review the card; never say it was added.",
+        "propose_add_exercise_to_day": "Propose adding one library exercise to the user's workout diary on a date (default today). Use a catalog_id from search_exercise_library, built-in or custom. Optional sets, reps, duration_minutes and distance_km prefill the entry; reps, duration and distance record performed work, so a future date takes sets only. This does NOT save anything: the user sees a card and must tap Add, or Dismiss. A custom exercise proposed with propose_custom_exercise can be added only after the user has added it and it shows up in search_exercise_library. Returns a proposal_id. Afterwards tell the user to review the card; never say it was added.",
     ]
 
     /// The bundled catalog's muscle, equipment and category names, which custom exercises pick
@@ -200,6 +200,7 @@ struct CoachTools {
                     "sets": ["type": "integer", "description": "Optional number of sets, 1–12"],
                     "reps": ["type": "integer", "description": "Optional reps for every set, 1–999; today or earlier only"],
                     "duration_minutes": ["type": "integer", "description": "Optional minutes of timed work such as cardio, 1–1440; today or earlier only"],
+                    "distance_km": ["type": "number", "description": "Optional distance in kilometers of a run, walk, ride, swim or row; today or earlier only"],
                 ],
                 "required": ["catalog_id"],
             ]
@@ -532,6 +533,7 @@ struct CoachTools {
                                 payload["duration_seconds"] = duration
                             }
                         }
+                        if let distance = CardioDistance.kilometers(exercise.distance) { payload["distance_km"] = distance }
                         return payload
                     },
                 ]
@@ -750,9 +752,10 @@ struct CoachTools {
         let sets = try Self.wholeNumber(arguments["sets"], field: "sets", range: 1...12)
         let reps = try Self.wholeNumber(arguments["reps"], field: "reps", range: 1...999)
         let minutes = try Self.wholeNumber(arguments["duration_minutes"], field: "duration_minutes", range: 1...1_440)
-        if day > today, reps != nil || minutes != nil {
+        let distance = CardioDistance.sport(itemID: item.id).flatMap { _ in CardioDistance.meters(fromKilometers: arguments["distance_km"]) }
+        if day > today, reps != nil || minutes != nil || distance != nil {
             throw ProposalArgumentError(
-                message: "reps and duration_minutes record performed work, so they can only be used for today or an earlier date. For a future date, propose sets only."
+                message: "reps, duration_minutes and distance_km record performed work, so they can only be used for today or an earlier date. For a future date, propose sets only."
             )
         }
         if item.category.caseInsensitiveCompare("cardio") == .orderedSame, sets != nil || reps != nil {
@@ -770,6 +773,7 @@ struct CoachTools {
             sets: sets,
             reps: reps,
             durationMinutes: minutes,
+            distanceMeters: distance,
             entryID: UUID()
         )
     }
@@ -792,6 +796,7 @@ struct CoachTools {
             if let sets = proposal.sets { details["sets"] = sets }
             if let reps = proposal.reps { details["reps"] = reps }
             if let minutes = proposal.durationMinutes { details["duration_minutes"] = minutes }
+            if let distance = CardioDistance.kilometers(proposal.distanceMeters) { details["distance_km"] = distance }
             let diaryKey = proposal.diaryDateKey()
             let alreadyThere = workoutPlans.contains { plan in
                 plan.dateKey == diaryKey && plan.exercises.contains { $0.itemID == proposal.itemID }
@@ -1072,6 +1077,7 @@ struct CoachTools {
         struct ExerciseAggregate {
             var sessionIDs: Set<UUID> = []
             var durationSeconds = 0.0
+            var distanceMeters = 0.0
             var sets = 0
             var reps = 0
             var volumeKg = 0.0
@@ -1090,6 +1096,7 @@ struct CoachTools {
                 if let duration = exercise.durationSeconds, duration.isFinite, duration > 0 {
                     aggregate.durationSeconds += duration
                 }
+                aggregate.distanceMeters += exercise.distance ?? 0
                 for set in exercise.sets where set.isPerformed {
                     aggregate.sets += 1
                     let reps = Int(set.reps) ?? 0
@@ -1118,6 +1125,7 @@ struct CoachTools {
                 "reps": value.reps,
                 "external_load_volume_kg": (value.volumeKg * 10).rounded() / 10,
             ]
+            if let distance = CardioDistance.kilometers(value.distanceMeters) { payload["distance_km"] = distance }
             if let best = value.bestLoadKg { payload["best_load_kg"] = (best * 10).rounded() / 10 }
             if !value.rpeByScale.isEmpty {
                 let averages = value.rpeByScale.mapValues { aggregate in
@@ -1180,6 +1188,7 @@ struct CoachTools {
                     exercisePayload["duration_seconds"] = duration
                     if let intensity = exercise.intensity { exercisePayload["intensity"] = intensity.title }
                 }
+                if let distance = CardioDistance.kilometers(exercise.distance) { exercisePayload["distance_km"] = distance }
                 return exercisePayload
             },
         ]

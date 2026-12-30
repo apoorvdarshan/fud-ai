@@ -518,5 +518,8 @@ async fn exercise(computer: &dyn Diary, entry: &Entry) -> Option<Value> {
     if let Some(minutes) = minutes {
         sent["minutes"] = minutes.into();
     }
+    if exercise["distanceKm"].is_number() {
+        sent["distance_km"] = exercise["distanceKm"].clone();
+    }
     Some(sent)
 }

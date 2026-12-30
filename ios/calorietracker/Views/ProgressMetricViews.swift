@@ -11,6 +11,7 @@ enum ProgressMetric: String, CaseIterable, Identifiable, Equatable {
     case weight
     case bodyFat
     case workouts
+    case distance
     case steps
 
     var id: String { rawValue }
@@ -20,6 +21,7 @@ enum ProgressMetric: String, CaseIterable, Identifiable, Equatable {
         case .weight: String(localized: "Weight")
         case .bodyFat: String(localized: "Body Fat")
         case .workouts: String(localized: "Workouts")
+        case .distance: String(localized: "Distance", table: CardioDistance.table)
         case .steps: String(localized: "Steps")
         }
     }
@@ -29,6 +31,7 @@ enum ProgressMetric: String, CaseIterable, Identifiable, Equatable {
         case .weight: "scalemass.fill"
         case .bodyFat: "percent"
         case .workouts: "dumbbell.fill"
+        case .distance: "ruler"
         case .steps: "figure.walk"
         }
     }
@@ -36,7 +39,7 @@ enum ProgressMetric: String, CaseIterable, Identifiable, Equatable {
     var color: Color {
         switch self {
         case .weight, .bodyFat: AppColors.body
-        case .workouts, .steps: AppColors.energyBurn
+        case .workouts, .distance, .steps: AppColors.energyBurn
         }
     }
 
@@ -44,11 +47,13 @@ enum ProgressMetric: String, CaseIterable, Identifiable, Equatable {
         bodyFatAvailable: Bool,
         workoutBurnAvailable: Bool,
         importedWorkoutsAvailable: Bool = false,
+        distanceAvailable: Bool = false,
         stepsAvailable: Bool = false
     ) -> [ProgressMetric] {
         var metrics: [ProgressMetric] = [.weight]
         if bodyFatAvailable { metrics.append(.bodyFat) }
         if workoutBurnAvailable || importedWorkoutsAvailable { metrics.append(.workouts) }
+        if distanceAvailable { metrics.append(.distance) }
         if stepsAvailable { metrics.append(.steps) }
         return metrics
     }

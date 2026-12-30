@@ -262,6 +262,7 @@ AI numbers are estimates, and they depend on the photo, your description and the
 - **Connect to ChatGPT** — ask ChatGPT about your diary, and let it log or fix food, on your phone or computer. Needs Fud AI 9.7.0 or newer and is off by default; while it is on, an encrypted copy of your last 90 days of food, water and goals is kept on our server. [Set it up](https://www.fud-ai.app/guides/connect-chatgpt)
 - **Fud AI on the computer** — the tracker itself for macOS, Windows and Linux. [Download the app](https://www.fud-ai.app/download), or run `npx fud-ai web` for the browser and `npx fud-ai tui` for the terminal. Free, with your own AI (a key, a local model, or Claude Code, Codex and others you are signed in to), and with its own diary or the one on your phone. [Commands and pictures](computer)
 - **Bluetooth scales** — step on your smart scale with Fud AI open and the weight is logged for you, with Undo, on iOS and Android. Reads Fitdays / iComon, Xiaomi Mi, Renpho / QN, OKOK / Chipsea, Etekcity, Eufy, Yunmai, PICOOC, Sinocare / IFIT and Scale Up scales, plus scales that follow the Bluetooth weight-scale standard. Listen-only: no command is ever sent to the scale, and a connected scale is let go within seconds so its own app can reach it. Turned on in Settings › Health & Data, after which the Progress weight and body-fat cards have a From Scale button that shows the weight as it is read, and a scale that is awake can be chosen without standing on it. Body fat is logged with the weight on scales that broadcast their body measurement (verified on a Fitdays scale): it is estimated in the app from the scale's resistance reading, your height, weight and sex with published equations, so it differs from the scale's own app. No muscle, bone or visceral-fat figures. Only while the app is in front; connect-type scales are decoded from published protocol descriptions and are less proven than broadcast ones. On Android 12 and later it uses the Nearby devices permission, declared as never used for location; Android 11 and older only hand Bluetooth search results to an app with the Location permission, so it is asked for there when a scale is searched for, and the location itself is never read
+- **Bluetooth kitchen scales** — tap Use Kitchen Scale under a food or ingredient amount to weigh it, with Tare for the bowl, on iOS and Android. Reads Renpho ES-SNG01, Etekcity ESN00, ENS-C551S and Luminary, Arboleaf QN-KS, Futula Kitchen Scale 3 and 5, LEFU CK811, AccuWeight CK780BLE, Bookoo Themis and Felicita Arc. Built from [recorded readings and published protocols](shared/kitchen-scale-readings); we have not tried these scales ourselves yet
 - **Health Connect** — Android sync for nutrition, weight, body fat, and calculated workout calories, with permission reconciliation and backfill support; Energy Burn Goals can use recent energy data for calorie targets; optional read-only import of workouts other apps (Garmin Connect, Coros, Strava, Samsung Health, Fitbit, …) share with Health Connect into Workouts and Progress
 - **Local-only fasting records** — fasting sessions are intentionally not written to Apple Health or Health Connect; eligible OS backup/device transfer may still include them according to device settings
 - **Restore after a reinstall** — on a fresh install or new phone, food, weight, body-fat, and calculated workout-burn records previously written by Fud AI can restore from Apple Health / Health Connect; local workout plans and set details require an OS backup/device transfer
@@ -491,7 +492,8 @@ ios/
     │   ├── ProgressComponents.swift  # Shared progress cards, nutrition averages, stats
     │   ├── WeightAndBodyFatCharts.swift # Weight and body fat trend charts
     │   ├── WeightAndBodyFatLogs.swift # Weight and body fat log sheets, history
-    │   └── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
+    │   ├── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
+    │   └── KitchenScaleSheet.swift   # Use Kitchen Scale button and its sheet
     ├── Services/
     │   ├── GeminiService.swift       # Food/label analysis, routes 18 providers
     │   ├── ChatService.swift         # Multi-turn Coach chat, routes 18 providers
@@ -502,7 +504,9 @@ ios/
     │   └── Scale/
     │       ├── ScaleDecoder.swift            # Byte formats of the Bluetooth scale families
     │       ├── ScaleWeighIn.swift            # When a reading is finished; log, ask, or already logged
-    │       └── BluetoothScaleManager.swift   # Listen-only CoreBluetooth reader for the chosen scale
+    │       ├── BluetoothScaleManager.swift   # Listen-only CoreBluetooth reader for the chosen scale
+    │       ├── KitchenScaleDecoder.swift     # Byte formats of the kitchen scales, tare, when a weight is steady
+    │       └── KitchenScaleManager.swift     # Listen-only CoreBluetooth reader for the kitchen scale sheet
     └── Stores/
         ├── FoodStore.swift            # Food CRUD + favorites
         ├── WeightStore.swift          # Weight CRUD (auto-syncs profile weight)

@@ -94,6 +94,7 @@ data class SettingsUiState(
     val healthHistoryAccessMissing: Boolean = false,
     /** Connected without the optional Exercise read, so other apps' workouts are not imported. */
     val healthExerciseAccessMissing: Boolean = false,
+    val healthDistanceAccessMissing: Boolean = false,
     val healthEnergyGoalsEnabled: Boolean = false,
     val adaptiveGoalsEnabled: Boolean = true,
     val applyingHealthEnergyGoals: Boolean = false,
@@ -399,6 +400,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                     workoutHealthWriteGranted = reconciledWorkoutWrite,
                     healthHistoryAccessMissing = reconciledHistoryMissing,
                     healthExerciseAccessMissing = reconciledExerciseMissing,
+                    healthDistanceAccessMissing = reconciledHealthConnect && container.health.isWorkoutDistanceMissing(),
                     healthEnergyGoalsEnabled = container.prefs.healthEnergyGoalsEnabled.first() &&
                         reconciledHealthConnect,
                     goalsNeedRecalc = needsRecalc(reconciledProfile ?: _ui.value.profile)
@@ -1068,6 +1070,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                     workoutHealthWriteGranted = false,
                     healthHistoryAccessMissing = false,
                     healthExerciseAccessMissing = false,
+                    healthDistanceAccessMissing = false,
                     healthEnergyGoalsEnabled = false
                 )
                 return@launch
@@ -1088,6 +1091,7 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
                 workoutHealthWriteGranted = enabled && container.health.hasActiveEnergyWrite(),
                 healthHistoryAccessMissing = enabled && container.health.isHistoryAccessMissing(),
                 healthExerciseAccessMissing = enabled && !container.health.hasExerciseRead(),
+                healthDistanceAccessMissing = enabled && container.health.isWorkoutDistanceMissing(),
                 healthEnergyGoalsEnabled = if (enabled) _ui.value.healthEnergyGoalsEnabled else false
             )
         }

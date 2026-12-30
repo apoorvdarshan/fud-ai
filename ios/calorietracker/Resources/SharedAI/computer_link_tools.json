@@ -327,7 +327,7 @@
   {
    "name": "get_workout_history",
    "kind": "read",
-   "description": "Fetch completed workouts between two dates, including calculated calorie burn, saved exercise durations and intensity, and logged sets with weight, reps, and RPE. A timed exercise can be performed without any reps or sets. For one specific lift across many dates, prefer get_exercise_lift_history.",
+   "description": "Fetch completed workouts between two dates, including calculated calorie burn, saved exercise durations, distances and intensity, and logged sets with weight, reps, and RPE. A timed exercise can be performed without any reps or sets. For one specific lift across many dates, prefer get_exercise_lift_history.",
    "workout": true,
    "parameters": {
     "type": "object",
@@ -354,7 +354,7 @@
   {
    "name": "get_workout_plans",
    "kind": "read",
-   "description": "Fetch dated workout diary plans, set targets, saved exercise durations, and current timer state. Running or paused timer time is unsaved. Optional ISO from/to dates narrow the result; without them it returns recent and upcoming plans around today.",
+   "description": "Fetch dated workout diary plans, set targets, saved exercise durations and distances, and current timer state. Running or paused timer time is unsaved. Optional ISO from/to dates narrow the result; without them it returns recent and upcoming plans around today.",
    "workout": true,
    "parameters": {
     "type": "object",
@@ -387,7 +387,7 @@
   {
    "name": "get_training_summary",
    "kind": "read",
-   "description": "Summarize workouts between two dates: calculated calorie burn plus sessions, saved exercise duration, sets, reps, volume, best load, and average RPE by exercise. Timed cardio does not require reps or sets.",
+   "description": "Summarize workouts between two dates: calculated calorie burn plus sessions, saved exercise duration and distance, sets, reps, volume, best load, and average RPE by exercise. Timed cardio does not require reps or sets.",
    "workout": true,
    "parameters": {
     "type": "object",
@@ -1169,6 +1169,10 @@
          "type": "number",
          "description": "Needed for cardio"
         },
+        "distance_km": {
+         "type": "number",
+         "description": "Distance of a run, walk, ride, swim or row, when known"
+        },
         "intensity": {
          "type": "string",
          "enum": [
@@ -1230,6 +1234,10 @@
      "minutes": {
       "type": "number",
       "description": "1 to 600"
+     },
+     "distance_km": {
+      "type": "number",
+      "description": "Distance, when known"
      },
      "calories": {
       "type": "number",

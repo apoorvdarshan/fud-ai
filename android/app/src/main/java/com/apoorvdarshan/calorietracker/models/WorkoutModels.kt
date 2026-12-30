@@ -341,8 +341,13 @@ data class PlannedExercise(
     val secondaryMuscles: List<String>,
     val instructions: List<String>,
     val sets: List<PlannedSet> = listOf(PlannedSet()),
-    val timer: ExerciseTimer? = null
+    val timer: ExerciseTimer? = null,
+    /** Read it through [distance], which leaves out what can't be one. */
+    val distanceMeters: Double? = null
 ) {
+    /** The logged distance in meters (shared/cardio/README.md). */
+    val distance: Double? get() = CardioDistance.valid(distanceMeters)
+
     val isCardio: Boolean
         get() = category.equals("cardio", ignoreCase = true)
 
@@ -353,7 +358,8 @@ data class PlannedExercise(
     fun copiedForNewDay(includeSetDetails: Boolean = false): PlannedExercise = copy(
         id = UUID.randomUUID(),
         sets = if (includeSetDetails) sets.map { it.copy(id = UUID.randomUUID()) } else listOf(PlannedSet()),
-        timer = if (includeSetDetails) timer else null
+        timer = if (includeSetDetails) timer else null,
+        distanceMeters = if (includeSetDetails) distance else null
     )
 
     fun asExerciseItem(): ExerciseItem = ExerciseItem(
@@ -418,8 +424,13 @@ data class CompletedExercise(
     val equipment: String,
     val sets: List<CompletedSet>,
     val durationSeconds: Double? = null,
-    val intensity: WorkoutIntensity? = null
-)
+    val intensity: WorkoutIntensity? = null,
+    /** Read it through [distance], which leaves out what can't be one. */
+    val distanceMeters: Double? = null
+) {
+    /** The logged distance in meters. */
+    val distance: Double? get() = CardioDistance.valid(distanceMeters)
+}
 
 @Serializable
 data class WorkoutSession(

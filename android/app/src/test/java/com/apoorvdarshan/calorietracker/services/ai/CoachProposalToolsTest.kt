@@ -15,6 +15,7 @@ import com.google.gson.reflect.TypeToken
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import java.time.Clock
 import java.time.Instant
@@ -22,6 +23,9 @@ import java.time.ZoneOffset
 
 class CoachProposalToolsTest {
     private val clock = Clock.fixed(Instant.parse("2026-10-17T12:00:00Z"), ZoneOffset.UTC)
+
+    @Before
+    fun setUp() = SharedAiPrompts.install()
 
     @Test
     fun proposalToolsAreOfferedOnlyToCoachChat() {
@@ -123,7 +127,7 @@ class CoachProposalToolsTest {
         assertEquals("sets must be a whole number from 1 to 12.", error(mapOf("catalog_id" to "Leg_Press", "sets" to 13)))
         assertEquals("reps must be a whole number from 1 to 999.", error(mapOf("catalog_id" to "Leg_Press", "reps" to 2.5)))
         assertEquals("reps must be a whole number from 1 to 999.", error(mapOf("catalog_id" to "Leg_Press", "reps" to true)))
-        assertTrue(error(mapOf("catalog_id" to "Leg_Press", "date" to "2026-10-18", "reps" to 10))!!.startsWith("reps and duration_minutes record performed work"))
+        assertTrue(error(mapOf("catalog_id" to "Leg_Press", "date" to "2026-10-18", "reps" to 10))!!.startsWith("reps, duration_minutes and distance_km record performed work"))
         assertEquals(
             "Running, Treadmill is cardio: use duration_minutes instead of sets or reps.",
             error(mapOf("catalog_id" to "Running_Treadmill", "sets" to 3))

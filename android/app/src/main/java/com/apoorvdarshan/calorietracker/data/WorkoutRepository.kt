@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.data
 
+import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.models.CompletedExercise
 import com.apoorvdarshan.calorietracker.models.CompletedSet
 import com.apoorvdarshan.calorietracker.models.ExerciseLiftDay
@@ -111,7 +112,7 @@ class WorkoutRepository(
     suspend fun addTextWorkout(draft: com.apoorvdarshan.calorietracker.models.WorkoutTextDraft, library: List<ExerciseItem>) {
         val additions = draft.planned(library)
         val custom = additions.filter { it.itemId.startsWith("custom_activity_") }
-            .map { it.copy(sets = emptyList(), timer = null) }
+            .map { it.copy(sets = emptyList(), timer = null, distanceMeters = null) }
         updatePlan(draft.date, custom) { plan ->
             val existing = plan.exercises.map { it.id }.toSet()
             plan.copy(exercises = plan.exercises + additions.filterNot { it.id in existing })
@@ -371,6 +372,53 @@ class WorkoutRepository(
             exercise.copy(
                 sets = if (exercise.isCardio) exercise.sets.map { it.copy(rpe = "", rpeScale = null) } else exercise.sets,
                 timer = (exercise.timer ?: ExerciseTimer()).copy(intensity = intensity)
+            )
+        }
+    }
+
+    /** Saves a typed time as the exercise's timer, keeping its effort; null clears the time. */
+    suspend fun setTimerSeconds(exerciseId: UUID, date: LocalDate, seconds: Double?) {
+        val duration = seconds?.takeIf { it.isFinite() && it > 0.0 }?.coerceAtMost(CardioDistance.MAX_SECONDS.toDouble())
+        updateExercise(WorkoutDate.key(date), exerciseId) { exercise ->
+            val intensity = exercise.timer?.intensity ?: WorkoutIntensity.MODERATE
+            exercise.copy(
+                timer = when {
+                    duration != null -> ExerciseTimer(
+                        accumulatedSeconds = duration,
+                        savedDurationSeconds = duration,
+                        intensity = intensity
+                    )
+                    exercise.timer == null -> null
+                    else -> ExerciseTimer(intensity = intensity)
+                }
+            )
+        }
+    }
+
+    /**
+     * Saves an exercise's distance in meters; null or a number that can't be one clears it. The
+     * day's completed workout, if there is one, follows: its calories don't depend on distance.
+     */
+    suspend fun setDistance(exerciseId: UUID, date: LocalDate, meters: Double?) {
+        val key = WorkoutDate.key(date)
+        val distance = CardioDistance.valid(meters)
+        updateState { current ->
+            val plan = current.dayPlans[key] ?: return@updateState current
+            val exercise = plan.exercises.firstOrNull { it.id == exerciseId } ?: return@updateState current
+            // Completed exercises don't keep the plan's ids: the second run of a day is its second run there.
+            val occurrence = plan.exercises.filter { it.itemId == exercise.itemId }.indexOfFirst { it.id == exerciseId }
+            current.copy(
+                dayPlans = current.dayPlans + (key to plan.copy(exercises = plan.exercises.map {
+                    if (it.id == exerciseId) it.copy(distanceMeters = distance) else it
+                })),
+                completedSessions = current.completedSessions.map { session ->
+                    if (session.diaryDateKey != key) return@map session
+                    val completed = session.exercises.filter { it.itemId == exercise.itemId }.getOrNull(occurrence)
+                        ?: return@map session
+                    session.copy(exercises = session.exercises.map {
+                        if (it.id == completed.id) it.copy(distanceMeters = distance) else it
+                    })
+                }
             )
         }
     }
@@ -990,6 +1038,7 @@ class WorkoutRepository(
             targetMuscles = exercise.primaryMuscles,
             equipment = exercise.equipment,
             durationSeconds = exercise.timer?.savedSeconds?.takeIf { it > 0.0 },
+            distanceMeters = exercise.distance,
             intensity = exercise.timer?.takeIf { it.savedSeconds > 0.0 }?.let { WorkoutBurnEstimator.timerIntensity(exercise, preferences.rpeScale) },
             sets = exercise.sets.mapIndexed { index, set ->
                 CompletedSet(

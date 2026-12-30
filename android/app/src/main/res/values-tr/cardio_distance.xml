@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">Mesafe</string>
+    <string name="cardio_duration">Süre</string>
+    <string name="cardio_hours">Saat</string>
+    <string name="cardio_seconds">Saniye</string>
+    <string name="cardio_pace">Tempo</string>
+    <string name="cardio_speed">Hız</string>
+    <string name="cardio_unit_km">km</string>
+    <string name="cardio_unit_mi">mi</string>
+    <string name="cardio_unit_m">m</string>
+    <string name="cardio_unit_yd">yd</string>
+    <string name="cardio_per_km">/km</string>
+    <string name="cardio_per_mi">/mi</string>
+    <string name="cardio_per_100_m">/100 m</string>
+    <string name="cardio_per_100_yd">/100 yd</string>
+    <string name="cardio_per_500_m">/500 m</string>
+    <string name="cardio_unit_kmh">km/sa</string>
+    <string name="cardio_unit_mph">mil/sa</string>
+    <string name="cardio_proposal_distance">Mesafe: %1$s</string>
+    <string name="cardio_average_pace">Ortalama tempo</string>
+    <string name="cardio_average_speed">Ortalama hız</string>
+    <string name="cardio_four_week_average">4 haftalık ortalama</string>
+    <string name="cardio_week_more">Önceki 4 haftanın ortalamasından %1$s fazla</string>
+    <string name="cardio_week_less">Önceki 4 haftanın ortalamasından %1$s az</string>
+    <string name="cardio_week_same">Önceki 4 haftanın ortalamasıyla aynı</string>
+    <string name="cardio_no_distance">Bu aralıkta mesafe yok</string>
+    <string name="cardio_chart_note">Her çubuk bir haftadır. Kaydettiğiniz ve içe aktarılan antrenmanların ikisi de sayılır. İkisinde de olan antrenman bir kez sayılır.</string>
+    <string name="cardio_pace_note">Çizgi ne kadar yüksekse o kadar hızlı.</string>
+    <string name="cardio_health_access">Antrenman Mesafesi</string>
+    <string name="cardio_health_access_help">Diğer uygulamalardaki antrenmanların mesafesini, temposunu veya hızını gösterir. Fud AI bunu yalnızca okur.</string>
+</resources>

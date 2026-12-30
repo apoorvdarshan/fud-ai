@@ -5,6 +5,7 @@ import com.apoorvdarshan.calorietracker.models.ImportedHealthWorkout
 import com.apoorvdarshan.calorietracker.models.importedWorkoutsOn
 import com.apoorvdarshan.calorietracker.services.health.HealthExerciseSession
 import com.apoorvdarshan.calorietracker.services.health.SessionCalorieLookup
+import com.apoorvdarshan.calorietracker.services.health.SessionDistanceLookup
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -429,6 +430,68 @@ class ImportedHealthWorkoutRepositoryTest {
         assertEquals(listOf("b", "a"), repository(store, FakeSource()).workouts.first().map { it.id })
     }
 
+    @Test
+    fun withoutDistanceAccessWorkoutsStillImportAndNothingIsRead() = runBlocking {
+        val store = FakeImportedStore()
+        val source = FakeSource(sessions = listOf(session("run"), session("laps", start = "2026-10-13T06:30:00Z", laps = 4_000.0)))
+
+        assertEquals(HealthWorkoutImportResult.SYNCED, repository(store, source).synchronize())
+
+        assertTrue(source.distanceLookups.isEmpty())
+        assertNull(store.items.value.first { it.id == "run" }.distance)
+        assertEquals(4_000.0, store.items.value.first { it.id == "laps" }.distance!!, 0.0)
+    }
+
+    @Test
+    fun aDistanceIsReadOnceAndAgainOnlyWhenTheSessionChanges() = runBlocking {
+        val run = session("run")
+        val store = FakeImportedStore()
+        val source = FakeSource(sessions = listOf(run))
+        val repository = repository(store, source)
+        repository.synchronize()
+
+        // Access given later fills in what was already imported.
+        source.distanceReadable = true
+        source.distances = mapOf("run" to SessionDistanceLookup.Resolved(10_000.0))
+        repository.synchronize()
+        repository.synchronize()
+        assertEquals(listOf("run"), source.distanceLookups)
+        assertEquals(10_000.0, store.items.value.single().distance!!, 0.0)
+
+        // A failed read of the edited session keeps the distance and tries again.
+        source.sessions = listOf(run.copy(lastModified = run.lastModified.plusSeconds(60)))
+        source.distances = mapOf("run" to SessionDistanceLookup.Failed)
+        repository.synchronize()
+        assertEquals(10_000.0, store.items.value.single().distance!!, 0.0)
+        source.distances = mapOf("run" to SessionDistanceLookup.Resolved(10_200.0))
+        repository.synchronize()
+        assertEquals(3, source.distanceLookups.size)
+        assertEquals(10_200.0, store.items.value.single().distance!!, 0.0)
+    }
+
+    @Test
+    fun aRecentWorkoutWithoutADistanceIsLookedUpAgainAnOlderOneIsNot() = runBlocking {
+        val store = FakeImportedStore()
+        val source = FakeSource(sessions = listOf(session("older"), session("recent", start = "2026-10-17T18:00:00Z")))
+            .apply { distanceReadable = true }
+        val repository = repository(store, source)
+        repository.synchronize()
+        repository.synchronize()
+
+        assertEquals(1, source.distanceLookups.count { it == "older" })
+        assertEquals(2, source.distanceLookups.count { it == "recent" })
+        assertNull(store.items.value.first { it.id == "older" }.distance)
+    }
+
+    @Test
+    fun strengthWorkoutsAreNeverAskedForADistance() = runBlocking {
+        val store = FakeImportedStore()
+        val strength = session("gym").copy(exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING)
+        val source = FakeSource(sessions = listOf(strength)).apply { distanceReadable = true }
+        repository(store, source).synchronize()
+        assertTrue(source.distanceLookups.isEmpty())
+    }
+
     private fun repository(store: FakeImportedStore, source: FakeSource) =
         ImportedHealthWorkoutRepository(store, source, now = { now }, zone = { zone })
 
@@ -524,6 +587,17 @@ class ImportedHealthWorkoutRepositoryTest {
             calorieLookups++
             lookupWindows[session.recordId] = from
             return calories[session.recordId] ?: SessionCalorieLookup.Resolved(null)
+        }
+
+        var distanceReadable: Boolean? = false
+        var distances: Map<String, SessionDistanceLookup> = emptyMap()
+        val distanceLookups = mutableListOf<String>()
+
+        override suspend fun distanceReadable(): Boolean? = distanceReadable
+
+        override suspend fun distance(session: HealthExerciseSession): SessionDistanceLookup {
+            distanceLookups += session.recordId
+            return distances[session.recordId] ?: SessionDistanceLookup.Resolved(null)
         }
 
         override fun appLabel(packageName: String): String? = if (packageName == "com.strava") "Strava" else null

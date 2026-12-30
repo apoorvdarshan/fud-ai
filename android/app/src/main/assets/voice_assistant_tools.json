@@ -313,6 +313,7 @@
         "properties": {
           "activity": { "type": "string", "description": "e.g. running, cycling, walking, swimming." },
           "minutes": { "type": "number" },
+          "distance_km": { "type": "number", "description": "Only when the user says a distance. Convert miles and meters to kilometers." },
           "calories": { "type": "number", "description": "Optional; estimated by the app if omitted." },
           "date": { "type": "string", "description": "yyyy-MM-dd; default today." },
           "user_confirmed": { "type": "boolean" }

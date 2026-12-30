@@ -323,6 +323,16 @@ class WorkoutsViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { workoutRepository?.setTimerIntensity(exerciseId, date, intensity) }
     }
 
+    fun setTimerSeconds(exerciseId: UUID, seconds: Double?) {
+        val date = diaryUiState.selectedDate
+        viewModelScope.launch { workoutRepository?.setTimerSeconds(exerciseId, date, seconds) }
+    }
+
+    fun setDistance(exerciseId: UUID, meters: Double?) {
+        val date = diaryUiState.selectedDate
+        viewModelScope.launch { workoutRepository?.setDistance(exerciseId, date, meters) }
+    }
+
     fun updateWeight(exerciseId: UUID, setId: UUID, value: String) {
         updateSet(exerciseId, setId, weight = value)
     }

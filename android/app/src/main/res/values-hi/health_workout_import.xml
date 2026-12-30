@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">सत्र</string>
     <string name="health_workouts_chart_description">%1$s से %2$s तक प्रति दिन Health Connect वर्कआउट। कुल सेशन: %3$d।</string>
     <string name="health_workouts_footnote">Health Connect के साथ वर्कआउट शेयर करने वाले ऐप्स की केवल-पढ़ने योग्य कॉपी। इन्हें उसी ऐप में बदलें या हटाएँ जिसने इन्हें रिकॉर्ड किया। ये एनर्जी बर्न लक्ष्य या गणना किए गए वर्कआउट बर्न को नहीं बदलते।</string>
-    <string name="health_workouts_distance_km">%1$s किमी</string>
-    <string name="health_workouts_distance_mi">%1$s मील</string>
     <plurals name="health_workouts_history_count">
         <item quantity="one">%1$d इंपोर्ट किया गया सेशन · देखने के लिए टैप करें</item>
         <item quantity="other">%1$d इंपोर्ट किए गए सेशन · देखने के लिए टैप करें</item>

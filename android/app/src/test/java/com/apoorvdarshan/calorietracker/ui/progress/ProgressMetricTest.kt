@@ -48,6 +48,16 @@ class ProgressMetricTest {
     }
 
     @Test
+    fun distanceComesBeforeStepsAndOnlyWithADistance() {
+        assertEquals(
+            listOf(ProgressMetric.WEIGHT, ProgressMetric.DISTANCE, ProgressMetric.STEPS),
+            availableProgressMetrics(
+                bodyFatAvailable = false, workoutHistoryAvailable = false, stepsAvailable = true, distanceAvailable = true
+            )
+        )
+    }
+
+    @Test
     fun progressStatsSwitchToTwoRowsAtAccessibilityFontScale() {
         assertFalse(shouldUseTwoRowProgressStats(1.0f))
         assertFalse(shouldUseTwoRowProgressStats(1.19f))

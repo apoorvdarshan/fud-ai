@@ -30,7 +30,8 @@ object WorkoutRoutinePlanner {
 
     /**
      * The day's exercises as a plan: fresh identities, the planned load, unit and reps of every
-     * set. RPE (how a set felt) and exercise timers belong to the day they were logged.
+     * set, and a cardio exercise's distance. RPE (how a set felt) and exercise timers belong to
+     * the day they were logged.
      */
     fun template(exercises: List<PlannedExercise>): List<PlannedExercise> = exercises.map { exercise ->
         val copy = exercise.copiedForNewDay(includeSetDetails = true).copy(timer = null)
@@ -47,8 +48,8 @@ object WorkoutRoutinePlanner {
      * Adds a routine to a day without touching anything already logged there.
      *
      * Each routine exercise is matched, in order, to an unmatched entry of the same exercise
-     * already on the day. A matched entry that holds no logged value yet (no weight, reps or RPE
-     * and no started timer) takes the routine's planned sets; one with logged work is left
+     * already on the day. A matched entry that holds no logged value yet (no weight, reps, RPE or
+     * distance and no started timer) takes the routine's planned sets and distance; one with logged work is left
      * exactly as it is. Routine exercises with no match are appended as new entries.
      */
     fun merged(day: List<PlannedExercise>, routine: List<PlannedExercise>): List<PlannedExercise> {
@@ -59,7 +60,8 @@ object WorkoutRoutinePlanner {
             if (index != null) {
                 matchedDayIndices += index
                 if (canReceivePlan(result[index])) {
-                    result[index] = result[index].copy(sets = template.copiedForNewDay(includeSetDetails = true).sets)
+                    val planned = template.copiedForNewDay(includeSetDetails = true)
+                    result[index] = result[index].copy(sets = planned.sets, distanceMeters = planned.distanceMeters)
                 }
             } else {
                 result += template.copiedForNewDay(includeSetDetails = true).copy(timer = null)
@@ -70,5 +72,5 @@ object WorkoutRoutinePlanner {
 
     /** True while a day entry holds nothing the user logged. */
     fun canReceivePlan(exercise: PlannedExercise): Boolean =
-        exercise.sets.none { it.hasLoggedValue } && exercise.timer?.hasStarted != true
+        exercise.sets.none { it.hasLoggedValue } && exercise.timer?.hasStarted != true && exercise.distance == null
 }

@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">Sesi</string>
     <string name="health_workouts_chart_description">Latihan Health Connect per hari dari %1$s sampai %2$s. Total sesi: %3$d.</string>
     <string name="health_workouts_footnote">Salinan hanya-baca dari aplikasi yang membagikan latihan ke Health Connect. Edit atau hapus di aplikasi yang merekamnya. Salinan ini tidak mengubah Target Energi Terbakar atau kalori latihan yang dihitung.</string>
-    <string name="health_workouts_distance_km">%1$s km</string>
-    <string name="health_workouts_distance_mi">%1$s mi</string>
     <plurals name="health_workouts_history_count">
         <item quantity="other">%1$d sesi diimpor · ketuk untuk melihat</item>
     </plurals>

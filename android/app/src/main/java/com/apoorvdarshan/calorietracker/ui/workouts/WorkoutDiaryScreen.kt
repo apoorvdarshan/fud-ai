@@ -457,6 +457,15 @@ internal fun WorkoutDiaryScreen(
                                 { setId -> viewModel.startRest(exercise.id, setId) }
                             } else null,
                             onTimerAction = { viewModel.updateTimer(exercise.id, it) },
+                            cardioFields = {
+                                CardioDistanceFields(
+                                    exercise = exercise,
+                                    editingDate = state.selectedDate,
+                                    metric = heightUnit != "ftin",
+                                    onDistance = { viewModel.setDistance(exercise.id, it) },
+                                    onSeconds = { viewModel.setTimerSeconds(exercise.id, it) }
+                                )
+                            },
                             onEffort = { viewModel.setTimerIntensity(exercise.id, it) }
                         )
                     }
@@ -1268,6 +1277,7 @@ private fun WorkoutExerciseCard(
     onRpe: (UUID, String) -> Unit,
     onTimerAction: (ExerciseTimerAction) -> Unit,
     onEffort: (WorkoutIntensity) -> Unit,
+    cardioFields: @Composable () -> Unit,
     /** The set whose rest is counting down, when it belongs to this exercise. */
     restingSetId: UUID? = null,
     /** Null when rest is unavailable (rest timer off, or not today's log). */
@@ -1350,7 +1360,7 @@ private fun WorkoutExerciseCard(
             }
         }
 
-        if (!exercise.isCardio) Column {
+        if (exercise.isCardio) cardioFields() else Column {
             WorkoutSetHeadings(weightUnit, showsRest = onStartRest != null)
             exercise.sets.forEachIndexed { index, set ->
                 key(editingDate, set.id) {

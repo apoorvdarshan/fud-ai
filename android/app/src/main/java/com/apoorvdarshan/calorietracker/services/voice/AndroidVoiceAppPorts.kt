@@ -6,6 +6,7 @@ import com.apoorvdarshan.calorietracker.data.ExerciseItem
 import com.apoorvdarshan.calorietracker.data.ExerciseRepository
 import com.apoorvdarshan.calorietracker.models.AutoBalanceMacro
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.models.CurrentMealSchedule
 import com.apoorvdarshan.calorietracker.models.FastingSession
 import com.apoorvdarshan.calorietracker.models.FoodEntry
@@ -341,7 +342,7 @@ class AndroidVoiceAppPorts(
         )
     }
 
-    override suspend fun logCardio(activity: String, minutes: Int, calories: Int?, date: LocalDate): WorkoutWrite {
+    override suspend fun logCardio(activity: String, minutes: Int, distanceKm: Double?, calories: Int?, date: LocalDate): WorkoutWrite {
         val library = library()
         val unit = workoutUnit()
         val match = cardioMatch(activity, library)
@@ -352,6 +353,7 @@ class AndroidVoiceAppPorts(
                     exerciseId = match?.id,
                     name = match?.name ?: activity.replaceFirstChar { it.titlecase(Locale.getDefault()) },
                     minutes = minutes.toString(),
+                    distanceMeters = CardioDistance.fromKilometers(distanceKm, match?.id),
                     unit = unit.storageValue,
                     intensity = "moderate"
                 )
@@ -377,6 +379,7 @@ class AndroidVoiceAppPorts(
             exerciseCount = 1,
             date = date,
             caloriesBurned = session?.caloriesBurned,
+            distanceKm = CardioDistance.kilometers(planned.first().distanceMeters),
             restore = { removeWorkoutExercises(date, planned.map { it.id }, before) }
         )
     }

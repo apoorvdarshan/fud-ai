@@ -668,6 +668,18 @@ class VoiceToolExecutorTest {
         assertTrue(executor.call("log_cardio", args("activity" to "running", "minutes" to 25)).let { it.error() == "confirmation_required" })
     }
 
+    @Test
+    fun cardioTakesADistanceAndIgnoresOneThatCannotBeRight() = runBlocking {
+        val executor = executor(confirmSaves = false)
+        fun cardio(distance: Any) = args("activity" to "running", "minutes" to 25, "distance_km" to distance)
+        assertNull(executor.call("log_cardio", cardio(5.25)).error())
+        assertEquals(5.25, ports.cardioDistanceKm!!, 0.0)
+        for (bad in listOf<Any>(0, -2, 1_001, "far")) {
+            assertNull(executor.call("log_cardio", cardio(bad)).error())
+            assertNull("$bad", ports.cardioDistanceKm)
+        }
+    }
+
     // MARK: - Settings
 
     @Test

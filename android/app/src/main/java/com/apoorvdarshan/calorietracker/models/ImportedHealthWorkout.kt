@@ -34,7 +34,7 @@ data class ImportedHealthWorkout(
     val durationSeconds: Int,
     /** Active kcal attributed to the session; null when no app recorded any. */
     val activeCalories: Int? = null,
-    /** Sum of the session's lap lengths, when the recording app wrote laps. */
+    /** What the recording app wrote as the session's distance, or the sum of its lap lengths. */
     val distanceMeters: Double? = null,
     /** Package that wrote the session to Health Connect. */
     val sourcePackage: String,
@@ -52,8 +52,15 @@ data class ImportedHealthWorkout(
     val caloriesWindowStartMs: Long? = null,
     /** When the calories were last looked up, successfully or not, epoch ms. Orders the per-sync
      *  lookup budget (least recently checked first) and the periodic refresh; null is never. */
-    val caloriesCheckedAtEpochMs: Long? = null
+    val caloriesCheckedAtEpochMs: Long? = null,
+    /** [lastModifiedEpochMs] when the session's distance records were last read; a mismatch reads
+     *  them again, null is never. */
+    val distanceCheckedForModifiedMs: Long? = null
 ) {
+    val distance: Double? get() = CardioDistance.valid(distanceMeters)
+
+    val cardioSport: CardioSport? get() = CardioDistance.importedSport(exerciseType)
+
     val durationMinutes: Int get() = maxOf(1, ceil(durationSeconds / 60.0).toInt())
 
     val diaryDate: LocalDate?

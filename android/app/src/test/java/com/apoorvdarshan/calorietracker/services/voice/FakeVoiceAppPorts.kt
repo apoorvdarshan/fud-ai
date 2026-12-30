@@ -72,6 +72,7 @@ class FakeVoiceAppPorts : VoiceAppPorts {
     var adaptiveGoals = false
     var workoutDraft: WorkoutTextDraft? = null
     val workoutWrites = mutableListOf<String>()
+    var cardioDistanceKm: Double? = null
 
     override fun now(): Instant = instant
     override fun zone(): ZoneId = zoneId
@@ -208,7 +209,8 @@ class FakeVoiceAppPorts : VoiceAppPorts {
             workoutWrites.remove(draft.date)
         }
     }
-    override suspend fun logCardio(activity: String, minutes: Int, calories: Int?, date: LocalDate): WorkoutWrite {
+    override suspend fun logCardio(activity: String, minutes: Int, distanceKm: Double?, calories: Int?, date: LocalDate): WorkoutWrite {
+        cardioDistanceKm = distanceKm
         workoutWrites += "$activity:$minutes"
         return WorkoutWrite(activity, 1, date, calories) { workoutWrites.remove("$activity:$minutes") }
     }

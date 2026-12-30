@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">الجلسات</string>
     <string name="health_workouts_chart_description">تمارين Health Connect يوميًا من %1$s إلى %2$s. إجمالي الجلسات: %3$d.</string>
     <string name="health_workouts_footnote">نسخ للقراءة فقط من التطبيقات التي تشارك التمارين مع Health Connect. عدّلها أو احذفها في التطبيق الذي سجّلها. لا تغيّر أهداف حرق الطاقة ولا الحرق المحسوب للتمارين.</string>
-    <string name="health_workouts_distance_km">%1$s كم</string>
-    <string name="health_workouts_distance_mi">%1$s ميل</string>
     <plurals name="health_workouts_history_count">
         <item quantity="zero">%1$d جلسة مستوردة · اضغط للعرض</item>
         <item quantity="one">%1$d جلسة مستوردة · اضغط للعرض</item>

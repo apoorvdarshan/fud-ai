@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">Jarak</string>
+    <string name="cardio_duration">Durasi</string>
+    <string name="cardio_hours">Jam</string>
+    <string name="cardio_seconds">Detik</string>
+    <string name="cardio_pace">Pace</string>
+    <string name="cardio_speed">Kecepatan</string>
+    <string name="cardio_unit_km">km</string>
+    <string name="cardio_unit_mi">mi</string>
+    <string name="cardio_unit_m">m</string>
+    <string name="cardio_unit_yd">yd</string>
+    <string name="cardio_per_km">/km</string>
+    <string name="cardio_per_mi">/mi</string>
+    <string name="cardio_per_100_m">/100 m</string>
+    <string name="cardio_per_100_yd">/100 yd</string>
+    <string name="cardio_per_500_m">/500 m</string>
+    <string name="cardio_unit_kmh">km/jam</string>
+    <string name="cardio_unit_mph">mil/jam</string>
+    <string name="cardio_proposal_distance">Jarak: %1$s</string>
+    <string name="cardio_average_pace">Pace rata-rata</string>
+    <string name="cardio_average_speed">Kecepatan rata-rata</string>
+    <string name="cardio_four_week_average">Rata-rata 4 minggu</string>
+    <string name="cardio_week_more">%1$s lebih banyak dari rata-rata 4 minggu sebelumnya</string>
+    <string name="cardio_week_less">%1$s lebih sedikit dari rata-rata 4 minggu sebelumnya</string>
+    <string name="cardio_week_same">Sama dengan rata-rata 4 minggu sebelumnya</string>
+    <string name="cardio_no_distance">Tidak ada jarak dalam rentang ini</string>
+    <string name="cardio_chart_note">Setiap batang adalah satu minggu. Latihan yang kamu catat dan yang diimpor sama-sama dihitung. Latihan yang ada di keduanya dihitung sekali.</string>
+    <string name="cardio_pace_note">Makin tinggi garisnya, makin cepat.</string>
+    <string name="cardio_health_access">Jarak Latihan</string>
+    <string name="cardio_health_access_help">Menampilkan jarak latihan dari aplikasi lain beserta pace atau kecepatannya. Fud AI hanya membacanya.</string>
+</resources>

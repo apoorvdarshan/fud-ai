@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">세션</string>
     <string name="health_workouts_chart_description">%1$s부터 %2$s까지 일별 Health Connect 운동. 총 세션: %3$d.</string>
     <string name="health_workouts_footnote">Health Connect에 운동을 공유하는 앱에서 가져온 읽기 전용 사본입니다. 기록한 앱에서 수정하거나 삭제하세요. 에너지 소모 목표나 계산된 운동 소모량에는 영향을 주지 않습니다.</string>
-    <string name="health_workouts_distance_km">%1$s km</string>
-    <string name="health_workouts_distance_mi">%1$s mi</string>
     <plurals name="health_workouts_history_count">
         <item quantity="other">가져온 세션 %1$d개 · 탭하여 보기</item>
     </plurals>

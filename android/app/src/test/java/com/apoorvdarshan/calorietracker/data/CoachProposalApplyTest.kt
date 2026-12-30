@@ -105,6 +105,31 @@ class CoachProposalApplyTest {
     }
 
     @Test
+    fun aProposedDistanceIsSavedAndOneThatCannotBeRightIsLeftOut() = runBlocking {
+        val repository = WorkoutRepository(MemoryStore())
+        fun run(distance: Any?) = propose(
+            "propose_add_exercise_to_day",
+            mapOf("catalog_id" to "Running_Treadmill", "date" to "2026-10-16", "duration_minutes" to 25, "distance_km" to distance)
+        )
+        val proposal = run(5.25)
+        assertEquals(proposal, json.decodeFromString(CoachExerciseProposal.serializer(), Json.encodeToString(CoachExerciseProposal.serializer(), proposal)))
+        CoachProposalApplier.apply(proposal, repository, imageStore, library)
+        assertEquals(5_250.0, repository.planNow("2026-10-16").exercises.single().distance!!, 1e-9)
+
+        listOf(0, -3, 1_001, "far", null).forEach { bad ->
+            assertNull("$bad", run(bad).distanceMeters)
+            assertEquals(25, run(bad).durationMinutes)
+        }
+        // Not an exercise with a distance, and not a day that is still to come.
+        assertNull(propose("propose_add_exercise_to_day", mapOf("catalog_id" to "Leg_Press", "distance_km" to 5)).distanceMeters)
+        val collector = CoachProposalCollector()
+        tools(collector).execute(
+            "propose_add_exercise_to_day", mapOf("catalog_id" to "Running_Treadmill", "date" to "2026-10-20", "distance_km" to 5)
+        )
+        assertTrue(collector.proposals.isEmpty())
+    }
+
+    @Test
     fun applyingACustomExerciseProposalTwiceCreatesOneExercise() = runBlocking {
         val repository = WorkoutRepository(MemoryStore())
         val proposal = propose(

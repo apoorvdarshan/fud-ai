@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">次数</string>
     <string name="health_workouts_chart_description">%1$s 至 %2$s 每日 Health Connect 锻炼。总次数：%3$d。</string>
     <string name="health_workouts_footnote">来自与 Health Connect 共享锻炼的应用的只读副本。请在记录它们的应用中编辑或删除。它们不会改变能量消耗目标或已计算的锻炼消耗。</string>
-    <string name="health_workouts_distance_km">%1$s 公里</string>
-    <string name="health_workouts_distance_mi">%1$s 英里</string>
     <plurals name="health_workouts_history_count">
         <item quantity="other">已导入 %1$d 次锻炼 · 点按查看</item>
     </plurals>

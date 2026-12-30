@@ -82,13 +82,13 @@ object CoachProposalApplier {
         val sets = when {
             proposal.sets != null -> List(proposal.sets) { PlannedSet(reps = reps) }
             proposal.reps != null -> listOf(PlannedSet(reps = reps))
-            proposal.durationMinutes != null -> emptyList()
+            proposal.durationMinutes != null || proposal.distanceMeters != null -> emptyList()
             else -> listOf(PlannedSet())
         }
         val timer = proposal.durationMinutes?.let { minutes ->
             val seconds = minutes * 60.0
             ExerciseTimer(accumulatedSeconds = seconds, savedDurationSeconds = seconds)
         }
-        return PlannedExercise.from(item).copy(id = entryId, sets = sets, timer = timer)
+        return PlannedExercise.from(item).copy(id = entryId, sets = sets, timer = timer, distanceMeters = proposal.distanceMeters)
     }
 }

@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">Distância</string>
+    <string name="cardio_duration">Duração</string>
+    <string name="cardio_hours">Horas</string>
+    <string name="cardio_seconds">Segundos</string>
+    <string name="cardio_pace">Ritmo</string>
+    <string name="cardio_speed">Velocidade</string>
+    <string name="cardio_unit_km">km</string>
+    <string name="cardio_unit_mi">mi</string>
+    <string name="cardio_unit_m">m</string>
+    <string name="cardio_unit_yd">yd</string>
+    <string name="cardio_per_km">/km</string>
+    <string name="cardio_per_mi">/mi</string>
+    <string name="cardio_per_100_m">/100 m</string>
+    <string name="cardio_per_100_yd">/100 yd</string>
+    <string name="cardio_per_500_m">/500 m</string>
+    <string name="cardio_unit_kmh">km/h</string>
+    <string name="cardio_unit_mph">mph</string>
+    <string name="cardio_proposal_distance">Distância: %1$s</string>
+    <string name="cardio_average_pace">Ritmo médio</string>
+    <string name="cardio_average_speed">Velocidade média</string>
+    <string name="cardio_four_week_average">Média de 4 semanas</string>
+    <string name="cardio_week_more">%1$s a mais que a média das 4 semanas anteriores</string>
+    <string name="cardio_week_less">%1$s a menos que a média das 4 semanas anteriores</string>
+    <string name="cardio_week_same">Igual à média das 4 semanas anteriores</string>
+    <string name="cardio_no_distance">Nenhuma distância neste período</string>
+    <string name="cardio_chart_note">Cada barra é uma semana. Contam os treinos que você registrou e os importados. Um treino que está nos dois conta uma vez.</string>
+    <string name="cardio_pace_note">Quanto mais alta a linha, mais rápido.</string>
+    <string name="cardio_health_access">Distância dos treinos</string>
+    <string name="cardio_health_access_help">Mostra a distância dos treinos de outros apps, com o ritmo ou a velocidade. O Fud AI só a lê.</string>
+</resources>

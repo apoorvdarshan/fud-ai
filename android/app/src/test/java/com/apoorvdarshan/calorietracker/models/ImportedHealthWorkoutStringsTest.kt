@@ -3,7 +3,6 @@ package com.apoorvdarshan.calorietracker.models
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.services.voice.RepoFiles
-import com.apoorvdarshan.calorietracker.ui.workouts.importedWorkoutDistanceValue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -69,11 +68,5 @@ class ImportedHealthWorkoutStringsTest {
         assertEquals(R.string.health_exercise_workout, importedWorkoutTypeLabel(ExerciseSessionRecord.EXERCISE_TYPE_OTHER_WORKOUT))
         assertEquals(R.string.health_exercise_workout, importedWorkoutTypeLabel(9_999))
         assertEquals(R.string.health_exercise_running, importedWorkoutTypeLabel(ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL))
-    }
-
-    @Test
-    fun distanceFollowsTheLengthUnit() {
-        assertEquals(7.52, importedWorkoutDistanceValue(7_520.0, metric = true), 1e-9)
-        assertEquals(1.0, importedWorkoutDistanceValue(1_609.344, metric = false), 1e-9)
     }
 }

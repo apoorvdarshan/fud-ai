@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">المسافة</string>
+    <string name="cardio_duration">المدة</string>
+    <string name="cardio_hours">الساعات</string>
+    <string name="cardio_seconds">الثواني</string>
+    <string name="cardio_pace">الوتيرة</string>
+    <string name="cardio_speed">السرعة</string>
+    <string name="cardio_unit_km">كم</string>
+    <string name="cardio_unit_mi">ميل</string>
+    <string name="cardio_unit_m">م</string>
+    <string name="cardio_unit_yd">ياردة</string>
+    <string name="cardio_per_km">/كم</string>
+    <string name="cardio_per_mi">/ميل</string>
+    <string name="cardio_per_100_m">/100 م</string>
+    <string name="cardio_per_100_yd">/100 ياردة</string>
+    <string name="cardio_per_500_m">/500 م</string>
+    <string name="cardio_unit_kmh">كم/س</string>
+    <string name="cardio_unit_mph">ميل/س</string>
+    <string name="cardio_proposal_distance">المسافة: %1$s</string>
+    <string name="cardio_average_pace">متوسط الوتيرة</string>
+    <string name="cardio_average_speed">متوسط السرعة</string>
+    <string name="cardio_four_week_average">متوسط 4 أسابيع</string>
+    <string name="cardio_week_more">أكثر بمقدار %1$s من متوسط الأسابيع الأربعة السابقة</string>
+    <string name="cardio_week_less">أقل بمقدار %1$s من متوسط الأسابيع الأربعة السابقة</string>
+    <string name="cardio_week_same">مساوٍ لمتوسط الأسابيع الأربعة السابقة</string>
+    <string name="cardio_no_distance">لا توجد مسافة في هذه الفترة</string>
+    <string name="cardio_chart_note">كل عمود يمثل أسبوعًا واحدًا. تُحتسب التمارين التي سجلتها والمستوردة معًا، والتمرين الموجود في كليهما يُحتسب مرة واحدة.</string>
+    <string name="cardio_pace_note">كلما ارتفع الخط كانت السرعة أكبر.</string>
+    <string name="cardio_health_access">مسافة التمارين</string>
+    <string name="cardio_health_access_help">يعرض مسافة التمارين القادمة من التطبيقات الأخرى مع وتيرتها أو سرعتها. يقرؤها Fud AI فقط.</string>
+</resources>

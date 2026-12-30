@@ -18,6 +18,8 @@ struct WeeklyChallengeProfileSheet: View {
     @State private var displayName: String
     @State private var socialPlatform: WeeklyChallengeSocialPlatform?
     @State private var socialHandle: String
+    @State private var isPublic: Bool
+    @State private var failed = false
     @State private var acceptedRules = false
     @State private var eligibilityAccepted = false
     @State private var validationMessage: String?
@@ -27,6 +29,7 @@ struct WeeklyChallengeProfileSheet: View {
         profile: WeeklyChallengePublicProfile?,
         isSaving: Bool,
         serverErrorMessage: String?,
+        publicByDefault: Bool = true,
         onSave: @escaping (WeeklyChallengeProfileInput, Bool, Bool) async -> Bool
     ) {
         self.mode = mode
@@ -36,6 +39,7 @@ struct WeeklyChallengeProfileSheet: View {
         _displayName = State(initialValue: profile?.displayName ?? "")
         _socialPlatform = State(initialValue: profile?.socialPlatform)
         _socialHandle = State(initialValue: profile?.socialHandle ?? "")
+        _isPublic = State(initialValue: profile?.isPublic ?? publicByDefault)
     }
 
     var body: some View {
@@ -90,6 +94,13 @@ struct WeeklyChallengeProfileSheet: View {
                         .foregroundStyle(.secondary)
                 }
 
+                Section {
+                    Toggle(ChallengeGroupsL10n.text("Show me on the public leaderboard"), isOn: $isPublic)
+                        .accessibilityIdentifier("challenge.profile.public")
+                } footer: {
+                    Text(ChallengeGroupsL10n.text("When this is off, only people in your groups see your points."))
+                }
+
                 if mode == .join {
                     Section(WeeklyChallengeL10n.text("Eligibility & Community")) {
                         Toggle(
@@ -114,7 +125,9 @@ struct WeeklyChallengeProfileSheet: View {
                     }
                 }
 
-                if let message = validationMessage ?? serverErrorMessage {
+                // Without a connection the store has no message of its own.
+                if let message = validationMessage ?? serverErrorMessage
+                    ?? (failed ? String(localized: "Check your connection and try again.") : nil) {
                     Section {
                         Text(message)
                             .foregroundStyle(.red)
@@ -169,11 +182,15 @@ struct WeeklyChallengeProfileSheet: View {
         ) {
         case .failure(let error):
             validationMessage = error.message
-        case .success(let input):
+        case .success(var input):
+            input.publicLeaderboard = isPublic
             validationMessage = nil
+            failed = false
             Task {
                 if await onSave(input, acceptedRules, eligibilityAccepted) {
                     dismiss()
+                } else {
+                    failed = true
                 }
             }
         }

@@ -495,7 +495,7 @@ struct ProgressTabView: View {
                     .healthAgeReport($healthAgeReport)
                     .background(AppColors.appBackground)
                 } else {
-                    WeeklyChallengeView()
+                    ChallengeView()
                 }
             }
             .readableWidth()

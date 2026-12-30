@@ -219,9 +219,11 @@ private struct WeeklyChallengeSpokenParticipant: ViewModifier {
     }
 }
 
-private struct WeeklyChallengeYouTag: View {
+struct WeeklyChallengeYouTag: View {
+    var text = WeeklyChallengeL10n.text("You")
+
     var body: some View {
-        Text(WeeklyChallengeL10n.text("You"))
+        Text(text)
             .font(.system(.caption2, design: .rounded, weight: .bold))
             .foregroundStyle(AppColors.calorie)
             .padding(.horizontal, 6)

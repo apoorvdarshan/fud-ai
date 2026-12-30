@@ -45,6 +45,7 @@ struct ContentView: View {
         return "\(maintenanceDay)-\(foodStore.loggedRevision)-\(EmpiricalMaintenance.signature(of: weightStore.entries))-\(profile.tdee)-\(profile.effectiveCalories)"
     }
     @State private var progressOverviewMode: ProgressOverviewMode = .myProgress
+    @State private var showsGroupInvite = false
     @State private var quickActionRequest: QuickActionRequest?
     @State private var foodLogMethodRequest: FoodLogMethodRequest?
     private var workoutTabMode: WorkoutTabMode {
@@ -94,6 +95,7 @@ struct ContentView: View {
                 )?.calories ?? profile.maintenanceBreakdown.maintenanceCalories
                 maintenanceHistory = MaintenanceRecord.record(calories: calories, now: now)
             }
+            .sheet(isPresented: $showsGroupInvite) { ChallengeGroupsSheet() }
             // "Logged from your scale" and its Undo, wherever the user is in the app.
             .overlay(alignment: .top) {
                 ScaleNoticeBanner()
@@ -242,6 +244,8 @@ struct ContentView: View {
         guard let screen = assistantNavigator.takeScreenRequest() else { return }
         guard TabBarSettings.hiddenTab(for: screen, in: hiddenTabs) == nil else {
             assistantNavigator.clearWeightForecastRequest()
+            // With the Progress tab hidden an invite to a group opens on its own.
+            if screen == .weeklyChallenge, weeklyChallengeStore.groups.pendingInvite != nil { showsGroupInvite = true }
             return
         }
         switch screen {

@@ -895,6 +895,13 @@ struct calorietrackerApp: App {
             VoiceAssistantNavigator.shared.show(.settings, settingsSection: .chatGPTLink)
             return
         }
+        if let code = ChallengeGroupCode.code(from: url) {
+            // An invite to a challenge group. Before onboarding is done it waits for the main screen.
+            NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
+            weeklyChallengeStore.groups.pendingInvite = code
+            VoiceAssistantNavigator.shared.show(.weeklyChallenge)
+            return
+        }
         guard url.scheme == "fudai", url.host == "log-food",
               let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first(where: { $0.name == "method" })?.value,

@@ -85,6 +85,10 @@ enum WeeklyChallengeSample: String {
             let body = request.httpBody ?? Data()
             let updatedAt = ISO8601DateFormatter().string(from: sample.now)
             let json: Data
+            if url.pathComponents.contains("groups") {
+                let answer = try groupAnswer(url: url, weekStart: query["weekStart"] ?? thisWeek)
+                return (answer, HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+            }
             switch url.lastPathComponent {
             case "leaderboard":
                 json = try JSONEncoder().encode(board(
@@ -101,7 +105,8 @@ enum WeeklyChallengeSample: String {
                 let input = try JSONDecoder().decode(WeeklyChallengeProfileInput.self, from: body)
                 let profile = try JSONSerialization.jsonObject(with: JSONEncoder().encode(WeeklyChallengePublicProfile(
                     participantId: WeeklyChallengeSample.viewerID, displayName: input.displayName,
-                    socialPlatform: input.socialPlatform, socialHandle: input.socialHandle, createdAt: updatedAt, updatedAt: updatedAt
+                    socialPlatform: input.socialPlatform, socialHandle: input.socialHandle, createdAt: updatedAt, updatedAt: updatedAt,
+                    publicLeaderboard: input.publicLeaderboard
                 )))
                 json = try JSONSerialization.data(withJSONObject: [
                     "participantId": WeeklyChallengeSample.viewerID, "bearerToken": "sample", "profile": profile,
@@ -154,6 +159,46 @@ enum WeeklyChallengeSample: String {
                 ahead: mine.flatMap { $0 > 0 ? ranked[$0 - 1] : nil },
                 behind: mine.flatMap { $0 + 1 < ranked.count ? ranked[$0 + 1] : nil }
             )
+        }
+
+        /// Two groups with people of the public board. Changes are answered, not kept.
+        private func groupAnswer(url: URL, weekStart: String) throws -> Data {
+            let people = board(category: .overall, weekStart: weekStart, offset: 0).rankings
+            func group(_ id: String, _ name: String, code: String, size: Int, isOwner: Bool) -> (ChallengeGroup, [ChallengeGroupMember]) {
+                let others = people.filter { !$0.isViewer }.prefix(size - 2)
+                let ranked = people.filter { person in person.isViewer || others.contains { $0.id == person.id } }
+                var members = ranked.enumerated().map { index, person in
+                    ChallengeGroupMember(
+                        participantId: person.id, displayName: person.displayName, isViewer: person.isViewer,
+                        isOwner: isOwner ? person.isViewer : index == 0, rank: index + 1,
+                        totalPoints: person.points(in: .overall), points: person.points ?? .init()
+                    )
+                }
+                members.append(ChallengeGroupMember(
+                    participantId: "sample-quiet", displayName: "Zoe", isViewer: false, isOwner: false, rank: nil, totalPoints: 0, points: .init()
+                ))
+                let place = members.first(where: \.isViewer)?.rank
+                return (ChallengeGroup(
+                    groupId: id, name: name, code: code, memberCount: members.count, isOwner: isOwner, joinedAt: "", viewerRank: place
+                ), members)
+            }
+            let family = group("family", "Family", code: "KR7QMXH4PD", size: 5, isOwner: true)
+            let gym = group("gym", "Morning gym crew", code: "W3NBT8YCZE", size: 9, isOwner: false)
+            let shown = url.pathComponents.contains("gym") ? gym : family
+            switch url.lastPathComponent {
+            case "leaderboard":
+                return try JSONEncoder().encode(ChallengeGroupBoard(
+                    group: shown.0, weekStart: weekStart, updatedAt: ISO8601DateFormatter().string(from: sample.now), members: shown.1
+                ))
+            case "groups":
+                return try JSONEncoder().encode(["groups": [family.0, gym.0]])
+            case "preview":
+                return try JSONEncoder().encode(ChallengeGroupPreview(name: "Morning gym crew", memberCount: 9, alreadyMember: false))
+            case "join":
+                return try JSONEncoder().encode(["group": gym.0])
+            default:
+                return try JSONEncoder().encode(["group": shown.0])
+            }
         }
 
         /// Spreads a total over the habits in whole, believable amounts.

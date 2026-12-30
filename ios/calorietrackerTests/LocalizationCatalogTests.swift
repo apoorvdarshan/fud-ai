@@ -552,6 +552,7 @@ struct LocalizationCatalogTests {
             "calorietracker/InfoPlist.xcstrings",
             "calorietracker/LocalModels.xcstrings",
             "calorietracker/WeeklyChallenge.xcstrings",
+            "calorietracker/ChallengeGroups.xcstrings",
             "calorietracker/AppShortcuts.xcstrings",
             "calorietracker/BluetoothScale.xcstrings",
             "calorietracker/SettingsHelp.xcstrings",

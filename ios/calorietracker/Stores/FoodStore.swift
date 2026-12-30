@@ -519,13 +519,7 @@ class FoodStore {
         defaults.set(Array(deleted.map(\.uuidString)), forKey: Self.locallyDeletedFoodIdsKey)
         // The removed rows are already gone from `entries`, so any surviving row —
         // including a kept same-id duplicate — counts as a reference now.
-        for entry in removed {
-            for filename in entry.allImageFilenames
-            where !entries.contains(where: { $0.allImageFilenames.contains(filename) })
-                  && !favorites.contains(where: { $0.allImageFilenames.contains(filename) }) {
-                FoodImageStore.shared.delete(filename: filename)
-            }
-        }
+        deleteUnusedPhotos(removed.flatMap(\.allImageFilenames))
         onEntriesChanged?()
         return removed.map(\.id)
     }
@@ -578,18 +572,20 @@ class FoodStore {
         guard !isPersistenceBlocked else { return }
         // Delete on-disk JPEGs for any entry that's about to be removed —
         // otherwise Clear Food Log / Delete All Data orphan files in
-        // Application Support forever. Skip files that a favorite or a
-        // surviving entry still references (same filename, different id).
+        // Application Support forever. Skip files that a favorite, a repeating
+        // food or a surviving entry still references (same filename, different id).
         let surviving = Set(newEntries.map(\.id))
         var reserved = Set(newEntries.flatMap(\.allImageFilenames))
         reserved.formUnion(favorites.flatMap(\.allImageFilenames))
+        let repeatingPhotos = RepeatingFoodStore.photoFilenames(in: defaults)
+        reserved.formUnion(repeatingPhotos ?? [])
         // Resolve potential JPEG collisions once for the whole batch. A re-logged
         // meal can use another entry's filename, including an ingredient photo.
         var owners = [String: Set<UUID>]()
         for old in entries {
             for filename in old.allImageFilenames {
                 owners[filename, default: []].insert(old.id)
-                if surviving.contains(old.id) || reserved.contains(filename) { continue }
+                if repeatingPhotos == nil || surviving.contains(old.id) || reserved.contains(filename) { continue }
                 FoodImageStore.shared.delete(filename: filename)
             }
         }
@@ -743,13 +739,36 @@ class FoodStore {
 
     /// Used by deleteEntry / replaceAllEntries to decide whether the on-disk
     /// JPEG can safely be removed. A filename can be shared by a logged entry
-    /// + a favorite (same `id`, same generated `fudai-image-<uuid>.jpg`), or
-    /// by two logged entries that came from the same favorite re-log.
+    /// + a favorite (same `id`, same generated `fudai-image-<uuid>.jpg`), by
+    /// two logged entries that came from the same favorite re-log, or by a
+    /// repeating food and every entry it logged.
     private func isImageStillReferenced(filename: String, excludingEntryID: UUID) -> Bool {
         if entries.contains(where: { $0.id != excludingEntryID && $0.allImageFilenames.contains(filename) }) {
             return true
         }
-        return favorites.contains { $0.allImageFilenames.contains(filename) }
+        if favorites.contains(where: { $0.allImageFilenames.contains(filename) }) { return true }
+        return RepeatingFoodStore.photoFilenames(in: defaults)?.contains(filename) ?? true
+    }
+
+    /// Deletes the files among `filenames` that no entry, favorite or repeating food uses.
+    func deleteUnusedPhotos(_ filenames: some Collection<String>) {
+        guard !filenames.isEmpty, !isPersistenceBlocked,
+              var used = RepeatingFoodStore.photoFilenames(in: defaults) else { return }
+        used.formUnion(entries.flatMap(\.allImageFilenames))
+        used.formUnion(favorites.flatMap(\.allImageFilenames))
+        for filename in Set(filenames).subtracting(used) {
+            FoodImageStore.shared.delete(filename: filename)
+        }
+    }
+
+    /// Writes the photos `food` only holds in memory to files, for a food kept outside the
+    /// diary, and drops the bytes. Returns the names of the files it wrote.
+    func movePhotosToFiles(_ food: inout FoodEntry) -> Set<String> {
+        let previousFilenames = Set(food.allImageFilenames)
+        offloadImageToDiskIfNeeded(&food)
+        food.imageData = nil
+        food.additionalImageData = []
+        return Set(food.allImageFilenames).subtracting(previousFilenames)
     }
 
     private func startObservingExternalChanges() {

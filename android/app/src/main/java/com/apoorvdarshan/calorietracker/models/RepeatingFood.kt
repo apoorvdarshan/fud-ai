@@ -11,7 +11,8 @@ import java.util.UUID
 
 /**
  * A food that logs itself on a schedule (#805): a copy of a logged food, the days of the
- * week and the time of day it repeats at, and how far the schedule has been logged.
+ * week and the time of day it repeats at, and how far the schedule has been logged. The
+ * entries it logs share its photo files (#873); the photo cleanup counts it as an owner.
  *
  * Kept in its own list, apart from the food log. A field added later needs a default so
  * lists saved by this release keep loading. [id], [food], [minuteOfDay] and
@@ -21,7 +22,7 @@ import java.util.UUID
 @Serializable
 data class RepeatingFood(
     val id: String,
-    /** The food as it was logged, without photos. Its own id and timestamp are not used. */
+    /** The food as it was logged. Its own id and timestamp are not used. */
     val food: FoodEntry,
     /** ISO weekday numbers, Monday = 1 through Sunday = 7. All seven is every day. */
     val weekdays: List<Int> = RepeatingFoodRules.EVERY_DAY,
@@ -107,10 +108,9 @@ object RepeatingFoodRules {
     fun entryId(repeatingFoodId: String, day: LocalDate): UUID =
         UUID.nameUUIDFromBytes("fudai.repeatingFood|$repeatingFoodId|$day".toByteArray(Charsets.UTF_8))
 
-    /** [entry] as a repeating food keeps it: every nutrition field, no photos, no Health Connect origin. */
+    /** [entry] as a repeating food keeps it: every nutrition field and photo, no Health Connect origin. */
     fun template(entry: FoodEntry, mealType: MealType): FoodEntry =
-        entry.withoutImages(entry.allImageFilenames.toSet())
-            .duplicatedForLogging(logDate = entry.timestamp, mealType = mealType)
+        entry.duplicatedForLogging(logDate = entry.timestamp, mealType = mealType)
 
     fun create(
         entry: FoodEntry,
@@ -256,8 +256,7 @@ object RepeatingFoodRules {
     /** The diary entry [food] logs at [at], marked as coming from it. */
     private fun entry(food: RepeatingFood, id: UUID, at: Instant): FoodEntry {
         val template = food.food
-        return template.withoutImages(template.allImageFilenames.toSet())
-            .duplicatedForLogging(logDate = at, mealType = template.mealType)
+        return template.duplicatedForLogging(logDate = at, mealType = template.mealType)
             .copy(id = id, repeatingFoodId = food.id)
     }
 

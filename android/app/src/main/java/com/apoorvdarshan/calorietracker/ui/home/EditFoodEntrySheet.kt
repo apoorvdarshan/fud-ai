@@ -602,7 +602,7 @@ fun EditFoodEntrySheet(
                         onClick = onToggleFavorite
                     )
                     SheetHairline()
-                    RepeatFoodActionRow(container) { buildUpdated() }
+                    RepeatFoodActionRow(container, addedPhoto) { buildUpdated() }
                     SheetHairline()
                     // Share this meal as it's shown, unsaved serving and note edits included (issue #107)
                     SheetActionRow(stringResource(R.string.share_meal), Icons.Filled.IosShare) {

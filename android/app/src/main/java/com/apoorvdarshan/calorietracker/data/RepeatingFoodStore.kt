@@ -119,6 +119,16 @@ class RepeatingFoodStore(
     }
 
     companion object {
+        /**
+         * The photo files the repeating foods in [prefs] use, or null when some of the list
+         * cannot be read: any photo may then still be in use.
+         */
+        fun imageFilenames(prefs: Preferences): Set<String>? {
+            val stored = RepeatingFoodCodec.decode(prefs[KEY])
+            if (stored.needsPreservation) return null
+            return stored.itemsOrEmpty.flatMapTo(mutableSetOf()) { it.food.allImageFilenames }
+        }
+
         /** The preferences key the list is saved under, also its name in a Drive backup. */
         const val KEY_NAME = "repeatingFoods"
         private val KEY = stringPreferencesKey(KEY_NAME)
@@ -144,7 +154,9 @@ class RepeatingFoodRepository(
         }
     ),
     private val now: () -> Instant = Instant::now,
-    private val zone: () -> ZoneId = ZoneId::systemDefault
+    private val zone: () -> ZoneId = ZoneId::systemDefault,
+    /** Gets the photo files a repeating food stopped using, to delete those nothing else uses. */
+    private val releasePhotos: suspend (Collection<String>) -> Unit = {}
 ) {
     val foods: Flow<List<RepeatingFood>> = store.foods
 
@@ -167,8 +179,10 @@ class RepeatingFoodRepository(
     suspend fun repeat(entry: FoodEntry, days: Collection<DayOfWeek>, minuteOfDay: Int, mealType: MealType): RepeatingFood {
         val created = RepeatingFoodRules.create(entry, days, minuteOfDay, mealType, now(), zone())
         var saved = created
+        var replaced = emptyList<String>()
         store.update { foods ->
             val twin = foods.firstOrNull { it.hasSameSchedule(created) }
+            replaced = twin?.food?.allImageFilenames.orEmpty()
             when {
                 twin == null -> foods + created
                 twin.food.hasSameValues(created.food) -> foods.also { saved = twin }
@@ -179,6 +193,7 @@ class RepeatingFoodRepository(
                 }
             }
         }
+        releasePhotos(replaced - saved.food.allImageFilenames.toSet())
         logDue()
         return saved
     }
@@ -213,9 +228,15 @@ class RepeatingFoodRepository(
         logDue()
     }
 
-    /** Removes [id]. The entries it already logged stay in the diary. */
+    /** Removes [id]. The entries it already logged stay in the diary, with their photos. */
     suspend fun stop(id: String) {
-        store.update { foods -> foods.filterNot { it.id == id } }
+        var photos = emptyList<String>()
+        store.update { foods ->
+            val (stopped, kept) = foods.partition { it.id == id }
+            photos = stopped.flatMap { it.food.allImageFilenames }
+            kept
+        }
+        releasePhotos(photos)
     }
 
     /**
@@ -266,7 +287,8 @@ class RepeatingFoodRepository(
                 CorruptBlobArchive(File(context.filesDir, CorruptBlobArchive.DIRECTORY_NAME))
             ),
             diary = RepeatingFoodDiary { plan -> foods.addScheduledEntries(plan) },
-            fastActive = prefs.fastingSessions.map { sessions -> sessions.any { it.isActive } }
+            fastActive = prefs.fastingSessions.map { sessions -> sessions.any { it.isActive } },
+            releasePhotos = foods::deleteUnusedPhotos
         )
     }
 }

@@ -50,16 +50,23 @@ final class RepeatingFoodStore {
         calendar: Calendar = .current
     ) -> RepeatingFood? {
         reloadIfChangedElsewhere()
+        guard !RepeatingFoodRules.validWeekdays(weekdays).isEmpty else { return nil }
         let id = UUID()
+        var template = RepeatingFoodRules.template(from: entry, id: id, mealType: mealType)
+        // A photo just added on the edit page has no file yet.
+        let newPhotos = foodStore.movePhotosToFiles(&template)
         guard let food = RepeatingFood(
             id: id,
-            food: RepeatingFoodRules.template(from: entry, id: id, mealType: mealType),
+            food: template,
             weekdays: weekdays,
             minuteOfDay: minuteOfDay,
             lastLoggedDay: RepeatingFoodRules.startingLastLoggedDay(minuteOfDay: minuteOfDay, now: now, calendar: calendar),
             sourceEntryID: entry.id
         ) else { return nil }
-        guard change({ $0.append(food) }) else { return nil }
+        guard change({ $0.append(food) }) else {
+            foodStore.deleteUnusedPhotos(newPhotos)
+            return nil
+        }
         logDueFoods(into: foodStore, now: now, calendar: calendar)
         return food
     }
@@ -138,12 +145,39 @@ final class RepeatingFoodStore {
         return true
     }
 
-    /// Stops repeating. Entries already in the diary stay there.
+    /// Stops repeating. Entries already in the diary stay there, with their photos.
     @discardableResult
-    func remove(id: UUID) -> Bool {
+    func remove(id: UUID, sharingPhotosWith foodStore: FoodStore) -> Bool {
         reloadIfChangedElsewhere()
-        guard foods.contains(where: { $0.id == id }) else { return false }
-        return change { foods in foods.removeAll { $0.id == id } }
+        guard let food = foods.first(where: { $0.id == id }) else { return false }
+        guard change({ foods in foods.removeAll { $0.id == id } }) else { return false }
+        foodStore.deleteUnusedPhotos(food.food.allImageFilenames)
+        return true
+    }
+
+    // MARK: - Photos
+
+    /// The photo files the repeating foods saved in `defaults` use. Nil when they cannot all
+    /// be read: any photo may then still be in use.
+    static func photoFilenames(in defaults: UserDefaults) -> Set<String>? {
+        guard let stored = defaults.object(forKey: storageKey) else { return [] }
+        guard let data = stored as? Data,
+              let foods = try? JSONDecoder().decode([RepeatingFood].self, from: data) else { return nil }
+        return Set(foods.flatMap(\.food.allImageFilenames))
+    }
+
+    /// Foods made before photos were kept take them from the entry they were made from, if it
+    /// is still in the diary. Each food looks once.
+    private func takeMissingPhotos(from foodStore: FoodStore) {
+        guard foods.contains(where: { !$0.photosTaken }), !foodStore.isPersistenceBlocked else { return }
+        _ = change { foods in
+            for index in foods.indices where !foods[index].photosTaken {
+                let sourceID = foods[index].sourceEntryID
+                foods[index].takePhotos(from: foodStore.entries.first {
+                    $0.id == sourceID && !$0.allImageFilenames.isEmpty
+                })
+            }
+        }
     }
 
     // MARK: - Logging
@@ -157,6 +191,7 @@ final class RepeatingFoodStore {
     func logDueFoods(into foodStore: FoodStore, now: Date = .now, calendar: Calendar = .current) -> Int {
         reloadIfChangedElsewhere()
         guard !foods.isEmpty, !isPersistenceBlocked else { return 0 }
+        takeMissingPhotos(from: foodStore)
         var updated = foods
         let result = RepeatingFoodRules.logDue(
             &updated,

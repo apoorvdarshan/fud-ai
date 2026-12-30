@@ -138,14 +138,7 @@ class FoodRepository(
             current.toMutableList().also { it[index] = entry }
         }
         val removedImages = (previous ?: return).allImageFilenames.toSet() - entry.allImageFilenames.toSet()
-        if (imageStore != null && removedImages.isNotEmpty()) {
-            // Only consider this edit's removed files, preserving shared saved meals,
-            // other log entries and the recoverable analysis draft. A decode failure
-            // skips cleanup instead of treating unreadable owners as absent.
-            prefs.foodImageReferenceFilenames()?.let { referenced ->
-                removedImages.filterNot { it in referenced }.forEach(imageStore::delete)
-            }
-        }
+        deleteUnusedPhotos(removedImages)
         if (shouldSyncHealth()) {
             healthRetry.sync(entry, isUpdate = true)
         } else {
@@ -394,8 +387,21 @@ class FoodRepository(
     }
 
     /**
-     * Repairs image files orphaned by older Android builds. Food-log entries,
-     * saved meals, and a recoverable in-progress analysis draft are all owners;
+     * Deletes the files among [filenames] nothing uses any more, preserving saved meals,
+     * other log entries, repeating foods and the recoverable analysis draft. A decode
+     * failure skips cleanup instead of treating unreadable owners as absent.
+     */
+    suspend fun deleteUnusedPhotos(filenames: Collection<String>) {
+        val store = imageStore ?: return
+        if (filenames.isEmpty()) return
+        ensureFavoritesMigrated()
+        val referenced = prefs.foodImageReferenceFilenames() ?: return
+        filenames.filterNot { it in referenced }.forEach(store::delete)
+    }
+
+    /**
+     * Repairs image files orphaned by older Android builds. Food-log entries, saved
+     * meals, repeating foods and a recoverable in-progress analysis draft are all owners;
      * only filenames absent from every owner are removed, and none written since
      * [storedBefore], whose meal may not be saved yet.
      */

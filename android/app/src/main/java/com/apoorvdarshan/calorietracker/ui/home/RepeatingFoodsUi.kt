@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.home
 
 import android.widget.Toast
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -56,6 +59,7 @@ import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.MealType
 import com.apoorvdarshan.calorietracker.models.RepeatingFood
 import com.apoorvdarshan.calorietracker.models.RepeatingFoodRules
+import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.ui.components.AppIconTile
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
@@ -65,6 +69,7 @@ import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
 import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.UnitToggle
 import com.apoorvdarshan.calorietracker.ui.components.energyText
+import com.apoorvdarshan.calorietracker.ui.components.rememberFoodThumbnail
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
 import com.apoorvdarshan.calorietracker.ui.util.shortWeekdayMonthDayFormatter
@@ -74,6 +79,9 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
+import java.util.UUID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Words for a repeating food's schedule (#805). Pure, so the wording is tested without the UI. */
 object RepeatingFoodText {
@@ -114,10 +122,11 @@ private fun scheduleText(days: Set<DayOfWeek>, minuteOfDay: Int, weekStartsOnMon
 
 /**
  * "Repeat…" in a logged food's actions: opens the schedule editor, then starts repeating
- * the food as [current] shows it, unsaved edits included.
+ * the food as [current] shows it, unsaved edits included. [addedPhoto] was added on the edit
+ * page and has no file yet.
  */
 @Composable
-fun RepeatFoodActionRow(container: AppContainer, current: () -> FoodEntry) {
+fun RepeatFoodActionRow(container: AppContainer, addedPhoto: ByteArray?, current: () -> FoodEntry) {
     var editing by remember { mutableStateOf<FoodEntry?>(null) }
     val weekStartsOnMonday by container.prefs.weekStartsOnMonday.collectAsState(initial = true)
     val context = LocalContext.current
@@ -132,7 +141,12 @@ fun RepeatFoodActionRow(container: AppContainer, current: () -> FoodEntry) {
             weekStartsOnMonday = weekStartsOnMonday,
             onSave = { days, minute, meal ->
                 editing = null
-                container.repeatingFoods.launch { repeat(food, days, minute, meal) }
+                container.repeatingFoods.launch {
+                    val filename = addedPhoto?.let {
+                        withContext(Dispatchers.IO) { container.imageStore.storeBytes(it, UUID.randomUUID()) }
+                    }
+                    repeat(if (filename == null) food else food.copy(imageFilename = filename), days, minute, meal)
+                }
                 Toast.makeText(context, savedMessage, Toast.LENGTH_SHORT).show()
             },
             onDismiss = { editing = null }
@@ -375,6 +389,7 @@ fun RepeatingFoodsSheet(container: AppContainer, onDismiss: () -> Unit) {
                     items(foods, key = { it.id }) { food ->
                         RepeatingFoodRow(
                             food = food,
+                            imageStore = container.imageStore,
                             schedule = scheduleText(food.scheduledDays, food.minuteOfDay, weekStartsOnMonday),
                             pendingSkip = RepeatingFoodRules.pendingSkip(food, now, zone)
                                 ?.let { stringResource(R.string.repeating_skips_format, it.format(shortWeekdayMonthDayFormatter())) },
@@ -407,6 +422,7 @@ fun RepeatingFoodsSheet(container: AppContainer, onDismiss: () -> Unit) {
 @Composable
 private fun RepeatingFoodRow(
     food: RepeatingFood,
+    imageStore: FoodImageStore,
     schedule: String,
     pendingSkip: String?,
     onPausedChange: (Boolean) -> Unit,
@@ -427,7 +443,17 @@ private fun RepeatingFoodRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(food.food.emoji ?: "🍽", fontSize = 26.sp)
+        val photo = rememberFoodThumbnail(imageStore, food.food.thumbnailImageFilenames)
+        if (photo != null) {
+            Image(
+                bitmap = photo.asImageBitmap(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(44.dp).clip(SheetFieldShape)
+            )
+        } else {
+            Text(food.food.emoji ?: "🍽", fontSize = 26.sp)
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(food.food.name, fontSize = 16.sp, fontWeight = FontWeight.Medium, maxLines = 2)
             Text(energyText(food.food.calories), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = AppColors.Calorie)

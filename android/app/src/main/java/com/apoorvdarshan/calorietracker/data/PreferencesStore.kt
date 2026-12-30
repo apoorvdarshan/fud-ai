@@ -1868,53 +1868,8 @@ class PreferencesStore(
     suspend fun updateFavoriteFoodEntries(transform: (List<FoodEntry>) -> List<FoodEntry>): List<FoodEntry> =
         updateJsonList(Keys.FAVORITE_ENTRIES, FoodEntry.serializer(), transform)
 
-    /**
-     * Returns an atomic snapshot of every persisted food-image reference. A
-     * missing or unreadable diary returns null so cleanup never treats a
-     * lost/reset preferences file as an intentionally empty diary.
-     */
-    suspend fun foodImageReferenceFilenames(): Set<String>? {
-        val prefs = ds.data.first()
-        val rawFoods = prefs[Keys.FOOD_ENTRIES] ?: return null
-        val foods = runCatching {
-            json.decodeFromString(ListSerializer(FoodEntry.serializer()), rawFoods)
-        }.getOrNull() ?: return null
-        val favorites = prefs[Keys.FAVORITE_ENTRIES]?.let { raw ->
-            runCatching {
-                json.decodeFromString(ListSerializer(FoodEntry.serializer()), raw)
-            }.getOrNull() ?: return null
-        }.orEmpty()
-        val draft = prefs[Keys.PENDING_FOOD_ANALYSIS_DRAFT]?.let { raw ->
-            runCatching { json.decodeFromString<PendingFoodAnalysisDraft>(raw) }.getOrNull()
-                ?: return null
-        }
-
-        val workoutState = prefs[Keys.WORKOUT_STATE]?.let { raw ->
-            runCatching {
-                json.decodeFromString(com.apoorvdarshan.calorietracker.models.WorkoutPersistedState.serializer(), raw)
-            }.getOrNull() ?: return null
-        }
-
-        return buildSet {
-            foods.forEach { addAll(it.allImageFilenames) }
-            favorites.forEach { addAll(it.allImageFilenames) }
-            draft?.imageFilename?.let { add(it) }
-            draft?.additionalImageFilenames?.let { addAll(it) }
-            workoutState?.userExercises?.flatMap { it.imagePaths }?.forEach { add(it) }
-            workoutState?.customActivities?.flatMap { it.imagePaths }?.forEach { add(it) }
-            workoutState?.dayPlans?.values
-                ?.flatMap { it.exercises }
-                ?.flatMap { it.imagePaths }
-                ?.filter { com.apoorvdarshan.calorietracker.models.UserExercise.isUserPhotoFilename(it) }
-                ?.forEach { add(it) }
-            // A routine keeps its exercises' photos after the exercise itself is deleted.
-            workoutState?.routines
-                ?.flatMap { it.exercises }
-                ?.flatMap { it.imagePaths }
-                ?.filter { com.apoorvdarshan.calorietracker.models.UserExercise.isUserPhotoFilename(it) }
-                ?.forEach { add(it) }
-        }
-    }
+    /** [foodImageReferences] of what is stored now. */
+    suspend fun foodImageReferenceFilenames(): Set<String>? = foodImageReferences(ds.data.first(), json)
 
     // -- Pending food analysis draft --------------------------------------
     val pendingFoodAnalysisDraft: Flow<PendingFoodAnalysisDraft?> = ds.data.map { prefs ->
@@ -2355,6 +2310,55 @@ class PreferencesStore(
     companion object {
         /** A meal with many ingredients and every nutrient takes more than 1024. */
         const val DEFAULT_MAX_RESPONSE_TOKENS = 2_048
+
+        /**
+         * Returns an atomic snapshot of every persisted food-image reference. A
+         * missing or unreadable diary returns null so cleanup never treats a
+         * lost/reset preferences file as an intentionally empty diary.
+         */
+        internal fun foodImageReferences(prefs: Preferences, json: Json): Set<String>? {
+            val rawFoods = prefs[Keys.FOOD_ENTRIES] ?: return null
+            val foods = runCatching {
+                json.decodeFromString(ListSerializer(FoodEntry.serializer()), rawFoods)
+            }.getOrNull() ?: return null
+            val favorites = prefs[Keys.FAVORITE_ENTRIES]?.let { raw ->
+                runCatching {
+                    json.decodeFromString(ListSerializer(FoodEntry.serializer()), raw)
+                }.getOrNull() ?: return null
+            }.orEmpty()
+            val repeating = RepeatingFoodStore.imageFilenames(prefs) ?: return null
+            val draft = prefs[Keys.PENDING_FOOD_ANALYSIS_DRAFT]?.let { raw ->
+                runCatching { json.decodeFromString<PendingFoodAnalysisDraft>(raw) }.getOrNull()
+                    ?: return null
+            }
+
+            val workoutState = prefs[Keys.WORKOUT_STATE]?.let { raw ->
+                runCatching {
+                    json.decodeFromString(com.apoorvdarshan.calorietracker.models.WorkoutPersistedState.serializer(), raw)
+                }.getOrNull() ?: return null
+            }
+
+            return buildSet {
+                foods.forEach { addAll(it.allImageFilenames) }
+                favorites.forEach { addAll(it.allImageFilenames) }
+                addAll(repeating)
+                draft?.imageFilename?.let { add(it) }
+                draft?.additionalImageFilenames?.let { addAll(it) }
+                workoutState?.userExercises?.flatMap { it.imagePaths }?.forEach { add(it) }
+                workoutState?.customActivities?.flatMap { it.imagePaths }?.forEach { add(it) }
+                workoutState?.dayPlans?.values
+                    ?.flatMap { it.exercises }
+                    ?.flatMap { it.imagePaths }
+                    ?.filter { com.apoorvdarshan.calorietracker.models.UserExercise.isUserPhotoFilename(it) }
+                    ?.forEach { add(it) }
+                // A routine keeps its exercises' photos after the exercise itself is deleted.
+                workoutState?.routines
+                    ?.flatMap { it.exercises }
+                    ?.flatMap { it.imagePaths }
+                    ?.filter { com.apoorvdarshan.calorietracker.models.UserExercise.isUserPhotoFilename(it) }
+                    ?.forEach { add(it) }
+            }
+        }
 
         /** Fresh installs must never see the "existing user" post-update prompts. */
         internal fun markUpdatePromptsSeen(prefs: MutablePreferences) {

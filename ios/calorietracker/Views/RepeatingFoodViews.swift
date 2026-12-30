@@ -267,7 +267,7 @@ struct RepeatingScheduleEditor: View {
 
     private var foodSummary: some View {
         HStack(spacing: 12) {
-            RepeatingFoodIcon(emoji: target.food.emoji)
+            RepeatingFoodIcon(food: target.food)
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: target.food.name)
                     .font(.system(.body, design: .rounded, weight: .medium))
@@ -454,7 +454,7 @@ private struct RepeatingFoodManageRow: View {
         }
         .alert(Text("Stop repeating?", tableName: table), isPresented: $confirmStop) {
             Button(role: .destructive) {
-                withAnimation { _ = store?.remove(id: food.id) }
+                withAnimation { _ = store?.remove(id: food.id, sharingPhotosWith: foodStore) }
             } label: {
                 Text("Stop repeating", tableName: table)
             }
@@ -497,7 +497,7 @@ private struct RepeatingFoodRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            RepeatingFoodIcon(emoji: food.food.emoji)
+            RepeatingFoodIcon(food: food.food)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: food.food.name)
@@ -545,11 +545,13 @@ private struct RepeatingFoodRow: View {
 }
 
 private struct RepeatingFoodIcon: View {
-    let emoji: String?
+    let food: FoodEntry
 
     var body: some View {
         Group {
-            if let emoji {
+            if !food.thumbnailPhotoCandidates.isEmpty {
+                FoodEntryThumbnailView(photos: food.thumbnailPhotoCandidates, size: 44, showsAdditionalBadge: false)
+            } else if let emoji = food.emoji {
                 Text(verbatim: emoji)
                     .font(.system(size: 24))
             } else {

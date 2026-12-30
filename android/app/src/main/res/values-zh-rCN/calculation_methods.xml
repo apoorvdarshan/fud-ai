@@ -52,7 +52,7 @@
     <string name="calc_sec_workouts" formatted="false">锻炼</string>
     <string name="calc_workouts_name" formatted="false">锻炼热量</string>
     <string name="calc_workouts_body" formatted="false">根据运动项目、强度、时长和你的体重估算，只计算超出静息状态的能量。对于没有计时的力量训练，Fud AI 会根据组数和次数估算时长。这些热量仅供参考，绝不会改变你的热量目标。</string>
-    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3.5 × 体重(kg) ÷ 200 × 分钟数\n中等强度：步行 3.8 MET，跑步 8.5 MET，计时力量训练 5 MET</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3.5 × 体重(kg) ÷ 200 × 分钟数\n中等强度：步行 3.8 MET，徒步 5.3 MET，游泳 5.8 MET，跑步 8.5 MET，计时力量训练 5 MET</string>
     <string name="calc_sec_scores" formatted="false">健康评分</string>
     <string name="calc_diet_name" formatted="false">饮食质量</string>
     <string name="calc_diet_body" formatted="false">根据你所记录食物中的营养素打分，范围为 0 到 100。膳食纤维、不饱和脂肪、蛋白质、Omega-3、维生素和矿物质越多，评分越高；添加糖、饱和脂肪和钠越多，评分越低。需要有 3 天的记录包含足够详细的营养数据。它参照一般膳食指南，但不是官方的 Healthy Eating Index，后者按食物类别评分。</string>

@@ -584,7 +584,7 @@ object WorkoutBurnEstimator {
 
     /**
      * Representative gross-MET effort estimates from the 2024 Adult Compendium of Physical Activities:
-     * https://pacompendium.com/{bicycling,walking,running,sports,conditioning-exercise}/
+     * https://pacompendium.com/{bicycling,walking,running,sports,water-activities,conditioning-exercise}/
      * Effort labels are approximate; pace, watts, and individual efficiency are not measured.
      * Callers subtract resting energy via [netActiveCalories].
      */
@@ -597,12 +597,19 @@ object WorkoutBurnEstimator {
                 "Running_Treadmill", "Jogging_Treadmill", "Running_Outdoor" -> listOf(6.5, 8.5, 10.5)
                 "Rope_Jumping" -> listOf(8.3, 11.8, 12.3)
                 "Trail_Running_Walking" -> listOf(3.8, 6.0, 9.3)
+                // Compendium 17081, 17082 and 17012 (with a daypack).
+                "Hiking" -> listOf(3.8, 5.3, 7.8)
+                // Compendium 18255, 18292 and 18230.
+                "Swimming" -> listOf(4.8, 5.8, 9.8)
                 "Skating" -> listOf(7.5, 9.8, 12.3)
                 "Stairmaster", "Step_Mill" -> listOf(4.5, 6.8, 9.3)
                 "Elliptical_Trainer" -> listOf(5.0, 5.0, 9.0)
                 "Rowing_Stationary" -> listOf(5.0, 7.3, 11.0)
                 else -> listOf(3.5, 5.0, 7.5)
             }
+        } else if (exercise.itemId == "Diaphragmatic_Breathing") {
+            // Compendium 02170, yoga breathing: its only value for a breathing exercise.
+            listOf(2.0, 2.0, 2.0)
         } else {
             when (exercise.category.lowercase(Locale.ROOT)) {
                 "stretching" -> listOf(2.3, 2.3, 2.3)

@@ -227,8 +227,8 @@ def main() -> int:
     args = parser.parse_args()
     manifest = json.loads((SOURCE / "exercise-visual-manifest.json").read_text())
     entries = manifest["exercises"]
-    if len(entries) != 875 or len({entry["exerciseId"] for entry in entries}) != 875:
-        parser.error("manifest must contain exactly 875 unique exercise IDs")
+    if len(entries) != 879 or len({entry["exerciseId"] for entry in entries}) != 879:
+        parser.error("manifest must contain exactly 879 unique exercise IDs")
     if any(len(entry[gender + "Frames"]) != 4 for entry in entries for gender in ("male", "female")):
         parser.error("each exercise must have four frames for each gender")
     if args.exercise:

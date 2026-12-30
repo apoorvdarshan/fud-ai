@@ -328,8 +328,8 @@
 				F00D60000000000000000013 /* Copy Workout Frames */,
 				BA8E0E2C2F33F198007DD537 /* Embed Foundation Extensions */,
 				F00D10000000000000000005 /* Embed Watch Content */,
-				F00D60000000000000000014 /* Verify Workout Frames */,
 				F00D60000000000000000015 /* Set App Name */,
+				F00D60000000000000000014 /* Verify Workout Frames */,
 			);
 			buildRules = (
 			);

@@ -58,7 +58,7 @@
   "sec_workouts": "Tréninky",
   "workouts_name": "Kalorie z tréninku",
   "workouts_body": "Odhadují se podle cviku, tvé námahy, času a váhy a počítá se jen energie nad klidový výdej. U silových sérií bez časovače odhadne Fud AI čas podle sérií a opakování. Tyto kalorie jsou jen pro informaci a tvůj kalorický cíl nikdy nemění.",
-  "workouts_formula": "kcal = (MET − 1) × 3,5 × váha(kg) ÷ 200 × minuty\nStřední námaha: chůze 3,8 MET, běh 8,5 MET, silový cvik s časovačem 5 MET",
+  "workouts_formula": "kcal = (MET − 1) × 3,5 × váha(kg) ÷ 200 × minuty\nStřední námaha: chůze 3,8 MET, turistika 5,3 MET, plavání 5,8 MET, běh 8,5 MET, silový cvik s časovačem 5 MET",
 
   "sec_scores": "Zdravotní skóre",
   "diet_name": "Kvalita stravy",

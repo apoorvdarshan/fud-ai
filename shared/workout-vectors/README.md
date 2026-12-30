@@ -28,7 +28,7 @@ use four frames, with the exact motion adapted to each exercise:
 All v2 PNG sequences use the Barbell Full Squat visual language: realistic hand-drawn
 dark ink contours, natural anatomy and cel/painterly shading, charcoal-black training
 kit, restrained muted-red accents, transparent cutouts, and consistent framing weight.
-The production corpus contains exactly 875 exercises and 7,000 PNG frames: four male
+The production corpus contains exactly 879 exercises and 7,032 PNG frames: four male
 and four female frames for every exercise in the bundled FreeExerciseDB catalogue.
 
 Personal Info selects the male or female set. The existing `Other` convention uses
@@ -36,7 +36,7 @@ the male artwork until a dedicated inclusive visual set is designed.
 
 ## Platform packaging and runtime delivery
 
-The corpus is ~1.2 GB (7,000 PNGs at roughly 175 KB each). It is **never packaged
+The corpus is ~1.2 GB (7,032 PNGs at roughly 175 KB each). It is **never packaged
 into a store binary**: Google Play caps the base module at 200 MB and the IPA would
 grow by ~1.3 GB. Only `exercise-visual-manifest.json` (~0.75 MB) ships in the apps;
 this directory is the single canonical copy of the frames (no iOS image-set copies).
@@ -148,7 +148,7 @@ The sync command intentionally rejects partial corpora, unknown exercise IDs, an
 `*_v2_*.imageset` reappearing in the iOS asset catalog, an Xcode project whose app
 target no longer runs the Copy Workout Frames phase (checked by following the project's
 object references, not by string search) or that references this raw directory as a
-bundled folder, and anything other than the complete 875-exercise/7,000-frame set
+bundled folder, and anything other than the complete 879-exercise/7,032-frame set
 (`Running_Outdoor` and `Walking_Outdoor` are quick-log activities without
 illustrations). After changing a v2 sequence, regenerate both runtime manifests (frame
 names + digests), validate, then publish to the CDN:

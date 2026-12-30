@@ -52,7 +52,7 @@ npx fud-ai demo
 | **“What’s for dinner?”** | Coach reads your diary before it answers, so you get a useful reply. |
 | **Step on the scale** | Draws a smooth weight line and a forecast for your goal, and says when a jump is probably water. |
 | **“Did I get any zinc?”** | Counts fiber, iron, zinc, B vitamins, iodine and more, with goals or upper limits. |
-| **Go to the gym** | Logs sets, reps, weight and effort. 877 exercises, with photos. |
+| **Go to the gym** | Logs sets, reps, weight and effort. 881 exercises, with photos. |
 | **Eat the whole pizza** | The box says it serves 4. You say 1. Use slices, cups, or a unit you name yourself. We don’t judge. |
 
 <img src="docs/readme/iphone.webp" width="100%" alt="Five iPhone screens: Home, Live Voice, a meal, Progress and Coach">
@@ -72,7 +72,7 @@ npx fud-ai demo
 | **Health** | An estimated health age and a diet quality score, worked out on your phone. Not a medical assessment. |
 | **Coach** | Ask about your own numbers. Coach looks up your diary, weight, workouts, water and steps to answer. |
 | **Workouts** | Log sets, reps, weight and effort, then work out the calories you burned. |
-| **Exercise Library** | 877 exercises with photos, filters by muscle and equipment, and a page for each one. |
+| **Exercise Library** | 881 exercises with photos, filters by muscle and equipment, and a page for each one. |
 | **AI Models** | Use any of 18 providers with your own key, or a model on your phone. Add backups, and see the free options. |
 | **Voice Assistant** | Talk to the plain orb or one of eight characters, and give yours a name, a color and a personality. |
 
@@ -248,7 +248,7 @@ AI numbers are estimates, and they depend on the photo, your description and the
 - **Workout diary & logger** — plan exercises by day, swipe between weeks, and log sets, reps, weight, and RPE without starting a timer
 - **Gender-aware exercise illustrations** — selected exercise detail views use matched four-phase male/female v2 sequences in one consistent hand-drawn visual system, with the original exercise photos retained as the fallback for entries that do not yet have authored artwork
 - **Calculated workout burn** — estimate a day's calorie burn from the logged work, review or delete burn history in Progress, and optionally sync those records with Apple Health / Health Connect
-- **Exercise library** — switch in place to 877 exercises with photos, primary/secondary muscle and equipment filters, search, sort, and per-exercise detail pages; the last diary/library view persists
+- **Exercise library** — switch in place to 881 exercises with photos, primary/secondary muscle and equipment filters, search, sort, and per-exercise detail pages; the last diary/library view persists
 - **Coach workout context** — Coach can retrieve workout plans, preferences, completed sessions, sets, reps, RPE, and calculated burn when answering training questions
 
 </details>

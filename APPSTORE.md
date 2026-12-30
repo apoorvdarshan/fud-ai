@@ -61,7 +61,7 @@ COACH
 Ask about your targets, forecast, food log, workouts, and logged fasts.
 
 WORKOUTS
-Plan by day and log sets, reps, weight, and RPE without a timer. Create custom exercises, autofill sets from lift history, and quick-log Walk/Run. The 877-exercise library includes filters, search, sorting, and details.
+Plan by day and log sets, reps, weight, and RPE without a timer. Create custom exercises, autofill sets from lift history, and quick-log Walk/Run. The 881-exercise library includes filters, search, sorting, and details.
 
 EXPANDED NUTRIENTS
 Track macros plus fiber, sugar, fats, sodium, minerals, vitamins, folate, omega-3, and more when available.

@@ -58,7 +58,7 @@
   "sec_workouts": "Latihan",
   "workouts_name": "Kalori latihan",
   "workouts_body": "Diperkirakan dari gerakan, tingkat usahamu, waktu, dan berat badanmu, dengan hanya menghitung energi di atas kondisi istirahat. Untuk set kekuatan tanpa timer, Fud AI memperkirakan waktunya dari set dan repetisimu. Kalori ini hanya untuk informasi dan tidak pernah mengubah target kalorimu.",
-  "workouts_formula": "kkal = (MET − 1) × 3,5 × berat(kg) ÷ 200 × menit\nUsaha sedang: jalan kaki 3,8 MET, lari 8,5 MET, latihan kekuatan dengan timer 5 MET",
+  "workouts_formula": "kkal = (MET − 1) × 3,5 × berat(kg) ÷ 200 × menit\nUsaha sedang: jalan kaki 3,8 MET, mendaki 5,3 MET, renang 5,8 MET, lari 8,5 MET, latihan kekuatan dengan timer 5 MET",
 
   "sec_scores": "Skor kesehatan",
   "diet_name": "Kualitas pola makan",

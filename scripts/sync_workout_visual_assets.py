@@ -76,7 +76,7 @@ PBXPROJ_OBJECT_START = re.compile(
 FRAME_COUNT = 4
 FRAME_INDICES = tuple(range(FRAME_COUNT))
 GENDERS = ("male", "female")
-EXPECTED_EXERCISE_COUNT = 875
+EXPECTED_EXERCISE_COUNT = 879
 EXPECTED_ASSET_COUNT = EXPECTED_EXERCISE_COUNT * len(GENDERS) * FRAME_COUNT
 # Catalogue entries that are quick-log activities rather than illustrated exercises.
 FRAMELESS_EXERCISE_IDS = frozenset({"Running_Outdoor", "Walking_Outdoor"})

@@ -52,7 +52,7 @@
   "sec_workouts": "Entraînements",
   "workouts_name": "Calories d’entraînement",
   "workouts_body": "Estimées d’après l’exercice, votre effort, la durée et votre poids, en ne comptant que l’énergie dépensée en plus du repos. Pour les séries de musculation sans minuteur, Fud AI estime la durée d’après vos séries et répétitions. Ces calories sont données à titre indicatif et ne modifient jamais votre objectif calorique.",
-  "workouts_formula": "kcal = (MET − 1) × 3,5 × poids(kg) ÷ 200 × minutes\nEffort modéré : marche 3,8 MET, course 8,5 MET, musculation chronométrée 5 MET",
+  "workouts_formula": "kcal = (MET − 1) × 3,5 × poids(kg) ÷ 200 × minutes\nEffort modéré : marche 3,8 MET, randonnée 5,3 MET, natation 5,8 MET, course 8,5 MET, musculation chronométrée 5 MET",
   "sec_scores": "Scores de santé",
   "diet_name": "Qualité de l’alimentation",
   "diet_body": "Note de 0 à 100 les nutriments de vos aliments enregistrés. Plus de fibres, de lipides insaturés, de protéines, d’oméga-3, de vitamines et de minéraux font monter le score. Plus de sucres ajoutés, de lipides saturés et de sodium le font baisser. Il faut 3 jours assez détaillés. Le score suit des recommandations alimentaires générales, mais ce n’est pas le Healthy Eating Index officiel, qui compte des groupes d’aliments.",

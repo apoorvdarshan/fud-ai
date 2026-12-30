@@ -52,7 +52,7 @@
     <string name="calc_sec_workouts" formatted="false">ワークアウト</string>
     <string name="calc_workouts_name" formatted="false">ワークアウトの消費カロリー</string>
     <string name="calc_workouts_body" formatted="false">種目、強度、時間、体重から推定し、安静時を上回る分のエネルギーだけを数えます。タイマーを使わない筋トレのセットは、セット数とレップ数から時間を推定します。このカロリーは参考情報で、カロリー目標が変わることはありません。</string>
-    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3.5 × 体重(kg) ÷ 200 × 時間(分)\n中程度の強度: ウォーキング 3.8 MET、ランニング 8.5 MET、時間を計った筋トレ 5 MET</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3.5 × 体重(kg) ÷ 200 × 時間(分)\n中程度の強度: ウォーキング 3.8 MET、ハイキング 5.3 MET、水泳 5.8 MET、ランニング 8.5 MET、時間を計った筋トレ 5 MET</string>
     <string name="calc_sec_scores" formatted="false">健康スコア</string>
     <string name="calc_diet_name" formatted="false">食事の質</string>
     <string name="calc_diet_body" formatted="false">記録した食品の栄養素を0～100で採点します。食物繊維、不飽和脂肪酸、たんぱく質、オメガ3、ビタミン、ミネラルが多いほど上がり、添加糖、飽和脂肪酸、ナトリウムが多いほど下がります。栄養素の情報が十分にある日が3日必要です。一般的な食事指針に沿っていますが、食品群で評価する公式のHealthy Eating Indexとは別のものです。</string>

@@ -58,7 +58,7 @@
   "sec_workouts": "Workouts",
   "workouts_name": "Workout calories",
   "workouts_body": "Estimated from the exercise, your effort, the time and your weight, counting only energy above rest. For strength sets without a timer, Fud AI estimates the time from your sets and reps. These calories are for information and never change your calorie goal.",
-  "workouts_formula": "kcal = (MET − 1) × 3.5 × weight(kg) ÷ 200 × minutes\nModerate effort: walking 3.8 MET, running 8.5 MET, timed strength 5 MET",
+  "workouts_formula": "kcal = (MET − 1) × 3.5 × weight(kg) ÷ 200 × minutes\nModerate effort: walking 3.8 MET, hiking 5.3 MET, swimming 5.8 MET, running 8.5 MET, timed strength 5 MET",
 
   "sec_scores": "Health scores",
   "diet_name": "Diet quality",

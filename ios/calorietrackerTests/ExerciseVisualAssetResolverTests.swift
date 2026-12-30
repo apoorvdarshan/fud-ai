@@ -289,7 +289,7 @@ struct ExerciseVisualAssetResolverTests {
         let manifestData = try #require(NSDataAsset(name: "ExerciseVisualManifest")?.data)
         let document = try #require(try JSONSerialization.jsonObject(with: manifestData) as? [String: Any])
         let exercises = try #require(document["exercises"] as? [[String: Any]])
-        #expect(exercises.count == 875)
+        #expect(exercises.count == 879)
         var manifestFrames: [String: String?] = [:]
         for exercise in exercises {
             for (namesKey, digestsKey) in [("maleFrames", "maleFrameDigests"), ("femaleFrames", "femaleFrameDigests")] {
@@ -300,7 +300,7 @@ struct ExerciseVisualAssetResolverTests {
                 }
             }
         }
-        #expect(manifestFrames.count == 7_000)
+        #expect(manifestFrames.count == 7_032)
 
         // A frame outside the sample pack must never be bundled, in any configuration.
         let outsideSample = ExerciseAuthoredFrame(name: "Ab_Roller_male_v2_0", digest: nil, format: .png)

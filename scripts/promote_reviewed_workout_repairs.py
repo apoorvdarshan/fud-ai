@@ -47,7 +47,7 @@ import tempfile
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_EXERCISES = 875
+EXPECTED_EXERCISES = 879
 # Quick-log activities in the catalogue that intentionally have no illustration set.
 FRAMELESS_EXERCISE_IDS = frozenset({"Running_Outdoor", "Walking_Outdoor"})
 HASH = re.compile(r"^[0-9a-f]{64}$")

@@ -215,8 +215,8 @@ val workoutVectorsDirectory = rootProject.file("../shared/workout-vectors")
 val workoutVectorsManifest = File(workoutVectorsDirectory, "exercise-visual-manifest.json")
 val workoutVectorsSampleList = File(workoutVectorsDirectory, "sample-pack.txt")
 val workoutVectorsModeProperty = providers.gradleProperty("workoutVectors")
-// 875 illustrated exercises x 2 genders x 4 frames (scripts/sync_workout_visual_assets.py).
-val workoutVectorsExpectedFrameCount = 875 * 2 * 4
+// 879 illustrated exercises x 2 genders x 4 frames (scripts/sync_workout_visual_assets.py).
+val workoutVectorsExpectedFrameCount = 879 * 2 * 4
 
 fun workoutVectorSampleFiles(): List<File> {
     val ids = workoutVectorsSampleList.readLines()
@@ -424,7 +424,7 @@ androidComponents {
         val requested = workoutVectorsModeProperty.orNull
         // Gradle configures every variant even for `assembleDebug`, so the release variant
         // must not throw here when a debug corpus override is present. Release always uses
-        // manifest-only inputs (the 7,000-file corpus is never even wired into its task
+        // manifest-only inputs (the ~7,000-file corpus is never even wired into its task
         // graph) and only rejects the override if its own asset task runs, so
         // `assembleRelease -PworkoutVectors=all` fails while `assembleDebug
         // -PworkoutVectors=all` and `lintRelease -PworkoutVectors=none` both work.

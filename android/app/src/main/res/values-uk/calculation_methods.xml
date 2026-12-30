@@ -52,7 +52,7 @@
     <string name="calc_sec_workouts" formatted="false">Тренування</string>
     <string name="calc_workouts_name" formatted="false">Калорії за тренування</string>
     <string name="calc_workouts_body" formatted="false">Оцінюються за вправою, вашим зусиллям, часом і вагою; рахується лише енергія понад витрати у спокої. Для силових підходів без таймера Fud AI оцінює час за підходами й повтореннями. Ці калорії показано для довідки, і вони ніколи не змінюють вашу ціль калорій.</string>
-    <string name="calc_workouts_formula" formatted="false">ккал = (MET − 1) × 3,5 × вага(кг) ÷ 200 × хвилини\nПомірне зусилля: ходьба 3,8 MET, біг 8,5 MET, силові з таймером 5 MET</string>
+    <string name="calc_workouts_formula" formatted="false">ккал = (MET − 1) × 3,5 × вага(кг) ÷ 200 × хвилини\nПомірне зусилля: ходьба 3,8 MET, похід 5,3 MET, плавання 5,8 MET, біг 8,5 MET, силові з таймером 5 MET</string>
     <string name="calc_sec_scores" formatted="false">Оцінки здоров’я</string>
     <string name="calc_diet_name" formatted="false">Якість харчування</string>
     <string name="calc_diet_body" formatted="false">Оцінює нутрієнти в записаній їжі від 0 до 100. Що більше клітковини, ненасичених жирів, білка, омега-3, вітамінів і мінералів, то вища оцінка. Що більше доданого цукру, насичених жирів і натрію, то вона нижча. Потрібно 3 дні з достатньо докладними даними. Оцінка спирається на загальні рекомендації щодо харчування, але це не офіційний Healthy Eating Index, який враховує групи продуктів.</string>

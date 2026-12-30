@@ -58,7 +58,7 @@
   "sec_workouts": "Antrenamente",
   "workouts_name": "Caloriile din antrenamente",
   "workouts_body": "Se estimează după exercițiu, efort, timp și greutatea ta, numărând doar energia peste cea din repaus. Pentru seturile de forță fără cronometru, Fud AI estimează timpul din seturi și repetări. Aceste calorii sunt doar informative și nu îți schimbă niciodată obiectivul caloric.",
-  "workouts_formula": "kcal = (MET − 1) × 3,5 × greutate(kg) ÷ 200 × minute\nEfort moderat: mers 3,8 MET, alergare 8,5 MET, forță cronometrată 5 MET",
+  "workouts_formula": "kcal = (MET − 1) × 3,5 × greutate(kg) ÷ 200 × minute\nEfort moderat: mers 3,8 MET, drumeție 5,3 MET, înot 5,8 MET, alergare 8,5 MET, forță cronometrată 5 MET",
 
   "sec_scores": "Scoruri de sănătate",
   "diet_name": "Calitatea alimentației",

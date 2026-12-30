@@ -538,7 +538,11 @@ class AndroidVoiceAppPorts(
             "run" to "Running_Outdoor",
             "running" to "Running_Outdoor",
             "jog" to "Running_Outdoor",
-            "jogging" to "Running_Outdoor"
+            "jogging" to "Running_Outdoor",
+            "hike" to "Hiking",
+            "hiking" to "Hiking",
+            "swim" to "Swimming",
+            "swimming" to "Swimming"
         )
 
         /** The catalog exercise for a cardio activity, or null to log it as a custom timed activity. */

@@ -58,7 +58,7 @@
   "sec_workouts": "Antrenmanlar",
   "workouts_name": "Antrenman kalorileri",
   "workouts_body": "Egzersize, eforunuza, süreye ve kilonuza göre tahmin edilir; yalnızca dinlenirken harcanandan fazlası sayılır. Zamanlayıcısız kuvvet setlerinde Fud AI süreyi set ve tekrarlarınızdan tahmin eder. Bu kaloriler bilgi amaçlıdır ve kalori hedefinizi hiçbir zaman değiştirmez.",
-  "workouts_formula": "kcal = (MET − 1) × 3,5 × kilo(kg) ÷ 200 × dakika\nOrta efor: yürüyüş 3,8 MET, koşu 8,5 MET, süreli kuvvet egzersizi 5 MET",
+  "workouts_formula": "kcal = (MET − 1) × 3,5 × kilo(kg) ÷ 200 × dakika\nOrta efor: yürüyüş 3,8 MET, doğa yürüyüşü 5,3 MET, yüzme 5,8 MET, koşu 8,5 MET, süreli kuvvet egzersizi 5 MET",
 
   "sec_scores": "Sağlık puanları",
   "diet_name": "Beslenme kalitesi",

@@ -2701,6 +2701,36 @@
       "representativeFrameIndex": 2
     },
     {
+      "exerciseId": "Bird_Dog",
+      "format": "png",
+      "femaleFrameDigests": [
+        "1f82aa1518fc8e6b",
+        "3ba43254d6a8d180",
+        "0e4fcac757d67450",
+        "1899bb926fa334db"
+      ],
+      "femaleFrames": [
+        "Bird_Dog_female_v2_0",
+        "Bird_Dog_female_v2_1",
+        "Bird_Dog_female_v2_2",
+        "Bird_Dog_female_v2_3"
+      ],
+      "frameCount": 4,
+      "maleFrameDigests": [
+        "c564dd15a34cbcab",
+        "47f6a169ffb816ed",
+        "08ad14861caf970a",
+        "1747180d6728a058"
+      ],
+      "maleFrames": [
+        "Bird_Dog_male_v2_0",
+        "Bird_Dog_male_v2_1",
+        "Bird_Dog_male_v2_2",
+        "Bird_Dog_male_v2_3"
+      ],
+      "representativeFrameIndex": 2
+    },
+    {
       "exerciseId": "Board_Press",
       "format": "png",
       "femaleFrameDigests": [
@@ -6271,6 +6301,36 @@
       "representativeFrameIndex": 2
     },
     {
+      "exerciseId": "Diaphragmatic_Breathing",
+      "format": "png",
+      "femaleFrameDigests": [
+        "72744443cbd4ac14",
+        "aa646a3abe964398",
+        "82e817ffe08abc0d",
+        "44d638045e62278a"
+      ],
+      "femaleFrames": [
+        "Diaphragmatic_Breathing_female_v2_0",
+        "Diaphragmatic_Breathing_female_v2_1",
+        "Diaphragmatic_Breathing_female_v2_2",
+        "Diaphragmatic_Breathing_female_v2_3"
+      ],
+      "frameCount": 4,
+      "maleFrameDigests": [
+        "19cb46193b6e7720",
+        "29c0e510f2574daf",
+        "1d242bfe24c140b7",
+        "e65c638a85f52179"
+      ],
+      "maleFrames": [
+        "Diaphragmatic_Breathing_male_v2_0",
+        "Diaphragmatic_Breathing_male_v2_1",
+        "Diaphragmatic_Breathing_male_v2_2",
+        "Diaphragmatic_Breathing_male_v2_3"
+      ],
+      "representativeFrameIndex": 2
+    },
+    {
       "exerciseId": "Dip_Machine",
       "format": "png",
       "femaleFrameDigests": [
@@ -9747,6 +9807,36 @@
         "High_Cable_Curls_male_v2_1",
         "High_Cable_Curls_male_v2_2",
         "High_Cable_Curls_male_v2_3"
+      ],
+      "representativeFrameIndex": 2
+    },
+    {
+      "exerciseId": "Hiking",
+      "format": "png",
+      "femaleFrameDigests": [
+        "8914161c6759a6c9",
+        "cc30d41d1050d184",
+        "516cf1207ebc3eea",
+        "840bcfb927f251bc"
+      ],
+      "femaleFrames": [
+        "Hiking_female_v2_0",
+        "Hiking_female_v2_1",
+        "Hiking_female_v2_2",
+        "Hiking_female_v2_3"
+      ],
+      "frameCount": 4,
+      "maleFrameDigests": [
+        "5654cfd5a990dd09",
+        "89fa409f276823c3",
+        "6dfd02557f94c74f",
+        "0c9cd52867bf688f"
+      ],
+      "maleFrames": [
+        "Hiking_male_v2_0",
+        "Hiking_male_v2_1",
+        "Hiking_male_v2_2",
+        "Hiking_male_v2_3"
       ],
       "representativeFrameIndex": 2
     },
@@ -24387,6 +24477,36 @@
         "Svend_Press_male_v2_1",
         "Svend_Press_male_v2_2",
         "Svend_Press_male_v2_3"
+      ],
+      "representativeFrameIndex": 2
+    },
+    {
+      "exerciseId": "Swimming",
+      "format": "png",
+      "femaleFrameDigests": [
+        "51304f606b75ce3f",
+        "4b73d634bf6bb493",
+        "35cf2456d925654a",
+        "4ae4bca962a61d8d"
+      ],
+      "femaleFrames": [
+        "Swimming_female_v2_0",
+        "Swimming_female_v2_1",
+        "Swimming_female_v2_2",
+        "Swimming_female_v2_3"
+      ],
+      "frameCount": 4,
+      "maleFrameDigests": [
+        "42b76df43a1a4845",
+        "9a448dacc5b650a6",
+        "fba7d47936b5b233",
+        "565824c1f324851a"
+      ],
+      "maleFrames": [
+        "Swimming_male_v2_0",
+        "Swimming_male_v2_1",
+        "Swimming_male_v2_2",
+        "Swimming_male_v2_3"
       ],
       "representativeFrameIndex": 2
     },

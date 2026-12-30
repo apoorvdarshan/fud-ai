@@ -1,0 +1,57 @@
+/* The look of www.fud-ai.app (web/flash.css), dark. */
+@font-face { font-family: "Paytone One"; src: url("/fonts/paytone-one.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Onest"; src: url("/fonts/onest.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Paytone One"; src: url("/fonts/paytone-one-ext.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Onest"; src: url("/fonts/onest-ext.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  color-scheme: dark;
+  --paper: #000;
+  --card: #1c1c1e;
+  --well: #2b2a2d;
+  --ink: #f8f1e9;
+  --soft: #b9ada4;
+  --line: #6d676b;
+  --pink: #ff375f;
+  --on-pink: #1a1310;
+  --problem: #ff8ca3;
+  --display: "Paytone One", ui-rounded, system-ui, sans-serif;
+  --body: "Onest", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 1.25rem max(1.25rem, env(safe-area-inset-right)) 2rem max(1.25rem, env(safe-area-inset-left)); background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); }
+header, main { width: min(100%, 27rem); margin-inline: auto; }
+header { display: flex; align-items: center; gap: .6rem; font: 400 1.2rem/1 var(--display); }
+header img { border-radius: .55rem; }
+h1, h2, p, ul { margin: 0; }
+h1 { margin-block: 1.5rem 1.1rem; font: 400 clamp(1.75rem, 8vw, 2.2rem)/1.1 var(--display); letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+section { display: grid; gap: .6rem; }
+ul { display: grid; gap: .35rem; padding-inline-start: 1.2rem; }
+li::marker { color: var(--pink); }
+section p, #help, .care, footer { color: var(--soft); font-size: .94rem; }
+form { display: grid; margin-top: 1.5rem; }
+label { font-weight: 700; }
+input:not([type=hidden]) { width: 100%; min-height: 3.2rem; margin-block: .45rem .6rem; padding: .5rem .9rem; border: 2px solid var(--line); border-radius: .95rem; background: var(--card); color: var(--ink); font: 600 1.1rem/1.2 var(--body); }
+#code { font-size: 1.5rem; letter-spacing: .12em; text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+#code::placeholder { color: var(--line); opacity: 1; }
+input[aria-invalid=true] { border-color: var(--problem); }
+.problem { margin-bottom: .6rem; color: var(--problem); font-weight: 650; }
+.button, button { appearance: none; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 3.1rem; padding: .65rem 1.25rem; border: 2px solid var(--pink); border-radius: .95rem; background: var(--pink); color: var(--on-pink); font: 700 1rem/1.2 var(--body); text-align: center; text-decoration: none; cursor: pointer; }
+.button { margin-top: 1rem; border-color: var(--line); background: transparent; color: var(--ink); }
+button.quiet { border-color: transparent; background: var(--well); color: var(--ink); }
+.care { margin-top: 1.1rem; }
+section .care { margin: 0; color: var(--ink); }
+.choice { display: flex; flex-direction: row-reverse; gap: .7rem; margin-top: .9rem; }
+.choice button { flex: 1; }
+footer { margin-top: 1.7rem; }
+footer a { color: inherit; text-underline-offset: .2em; }
+a, summary { -webkit-tap-highlight-color: transparent; }
+details { margin-top: .6rem; }
+summary { width: fit-content; padding-block: .3rem; cursor: pointer; }
+details form { margin-top: .7rem; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: .3rem; }
+input:focus-visible { outline-offset: 1px; border-radius: .95rem; }
+.button:focus-visible, button:focus-visible { border-radius: .95rem; }
+@media (min-width: 40rem) { body { padding-top: 3rem; } }

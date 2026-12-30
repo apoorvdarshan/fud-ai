@@ -87,13 +87,14 @@ internal fun CardioRateLine(sport: CardioSport, meters: Double?, seconds: Double
     val rate = CardioText.rate(LocalResources.current, sport, meters, seconds, metric) ?: return
     Row(
         Modifier.fillMaxWidth().padding(top = 2.dp).semantics(mergeDescendants = true) {},
+        // Side by side at the start: the page's round + button floats over the end.
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             stringResource(CardioText.rateName(sport.rate)),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 15.sp,
-            modifier = Modifier.weight(1f)
+            fontSize = 15.sp
         )
         Text(rate, color = AppColors.Calorie, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold)
     }

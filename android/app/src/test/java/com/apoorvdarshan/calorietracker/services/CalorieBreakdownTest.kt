@@ -75,7 +75,7 @@ class CalorieBreakdownTest {
                 assertEquals(day.goal, day.maintenance + day.lines.sumOf { it.amount })
                 assertEquals("the number on Home", unit.displayValue(goal), day.goal)
                 assertEquals(day.goal - day.eaten, day.left)
-                assertEquals(day.burned!!.total, day.burned!!.resting!! + day.burned!!.active!!)
+                assertEquals(day.burned!!.total, day.burned.resting!! + day.burned.active!!)
                 assertEquals(day.homeMaintenance!! - day.eaten, day.homeDifference)
             }
         }

@@ -261,7 +261,7 @@ private fun PublicLeaderboardSwitch(on: Boolean, onChange: (Boolean) -> Unit, en
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.challenge_group_show_public), style = MaterialTheme.typography.labelLarge)
             Text(
                 text = stringResource(R.string.challenge_group_show_public_note),

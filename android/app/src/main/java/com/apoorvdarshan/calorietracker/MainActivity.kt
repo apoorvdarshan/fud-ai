@@ -308,8 +308,10 @@ open class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) handleChatGptIntent(intent)
         // Kept while onboarding or a restart of the app delays it.
         if (savedInstanceState == null) handleChallengeInvite(intent)
-        else savedInstanceState.getString("pendingChallengeInvite")
-            ?.let { container.navigator.pendingChallengeInvite.value = it }
+        else savedInstanceState.getString("pendingChallengeInvite")?.let {
+            container.navigator.pendingChallengeInvite.value = it
+            launchState.taskLaunch = true
+        }
         handleQuickActionIntent(intent)
         handleSignInReturn(intent)
         handlePlayStoreIntent(intent)

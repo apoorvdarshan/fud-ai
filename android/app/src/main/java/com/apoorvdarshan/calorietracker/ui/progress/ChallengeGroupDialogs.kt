@@ -154,8 +154,7 @@ private fun JoinDialog(initial: String, ui: ChallengeGroupsUiState, actions: Cha
             enabled = !ui.isMutating,
             modifier = Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.challenge_group_code)) },
-            // The same words as when it's wrong, which then stand below in red.
-            supportingText = if (found != null || ui.dialogError == ChallengeGroupsError.CODE_SHAPE) null else {
+            supportingText = if (found != null || ui.dialogError != null) null else {
                 { Text(stringResource(R.string.challenge_group_error_code_shape)) }
             },
             isError = ui.dialogError == ChallengeGroupsError.CODE || ui.dialogError == ChallengeGroupsError.CODE_SHAPE,

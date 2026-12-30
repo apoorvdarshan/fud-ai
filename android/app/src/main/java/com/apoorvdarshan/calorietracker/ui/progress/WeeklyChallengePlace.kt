@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -172,7 +173,11 @@ internal fun ChallengePlaceCard(ui: WeeklyChallengeUiState, actions: WeeklyChall
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        TextButton(onClick = actions.showOnPublicLeaderboard, enabled = !ui.isMutating) {
+                        TextButton(
+                            onClick = actions.showOnPublicLeaderboard, enabled = !ui.isMutating,
+                            // Lined up with the text above it.
+                            contentPadding = PaddingValues(vertical = 8.dp)
+                        ) {
                             Text(stringResource(R.string.challenge_group_show_public), color = AppColors.Calorie)
                         }
                     }

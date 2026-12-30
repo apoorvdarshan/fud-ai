@@ -2361,6 +2361,35 @@
     "id": "Bicycling_Stationary"
   },
   {
+    "name": "Bird Dog",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings",
+      "lower back",
+      "shoulders"
+    ],
+    "instructions": [
+      "Get on your hands and knees with your hands under your shoulders and your knees under your hips. Keep your back flat and look at the floor. This will be your starting position.",
+      "Tighten your stomach. Reach one arm straight forward and stretch the opposite leg straight back until both are level with your body.",
+      "Hold for 2 to 5 seconds. Keep your hips level and don't let your lower back sag.",
+      "Slowly bring your hand and knee back to the floor.",
+      "Repeat with the other arm and leg, alternating sides until the set is complete."
+    ],
+    "category": "strength",
+    "images": [
+      "Bird_Dog_0.jpg",
+      "Bird_Dog_1.jpg"
+    ],
+    "id": "Bird_Dog"
+  },
+  {
     "name": "Board Press",
     "force": "push",
     "level": "intermediate",
@@ -5458,6 +5487,29 @@
     "id": "Depth_Jump_Leap"
   },
   {
+    "name": "Diaphragmatic Breathing",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": null,
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Lie on your back with your knees bent and your feet flat on the floor. Put one hand on your upper chest and the other on your belly, just below your ribs.",
+      "Breathe in slowly through your nose for about 4 seconds. Let your belly push your lower hand up while the hand on your chest stays almost still.",
+      "Breathe out slowly through pursed lips for about 6 seconds and feel your belly sink again.",
+      "Continue for 5 to 10 minutes without forcing the breath. If you feel dizzy, stop and breathe normally."
+    ],
+    "category": "stretching",
+    "images": [
+      "Diaphragmatic_Breathing_0.jpg",
+      "Diaphragmatic_Breathing_1.jpg"
+    ],
+    "id": "Diaphragmatic_Breathing"
+  },
+  {
     "name": "Dip Machine",
     "force": "push",
     "level": "beginner",
@@ -8445,6 +8497,32 @@
       "High_Cable_Curls_1.jpg"
     ],
     "id": "High_Cable_Curls"
+  },
+  {
+    "name": "Hiking",
+    "force": null,
+    "level": "beginner",
+    "mechanic": null,
+    "equipment": null,
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Walk on trails or hills at a pace you can keep up for the whole route. Wear shoes with good grip and carry water.",
+      "Going uphill, take shorter steps, lean forward slightly from your ankles and push through your whole foot.",
+      "Going downhill, keep your knees slightly bent and take small, controlled steps. Trekking poles can take some of the load off your legs."
+    ],
+    "category": "cardio",
+    "images": [
+      "Hiking_0.jpg",
+      "Hiking_1.jpg"
+    ],
+    "id": "Hiking"
   },
   {
     "name": "Hip Circles (prone)",
@@ -21072,6 +21150,35 @@
       "Svend_Press_1.jpg"
     ],
     "id": "Svend_Press"
+  },
+  {
+    "name": "Swimming",
+    "force": null,
+    "level": "beginner",
+    "mechanic": null,
+    "equipment": null,
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "abdominals",
+      "chest",
+      "glutes",
+      "quadriceps",
+      "shoulders",
+      "triceps"
+    ],
+    "instructions": [
+      "Swim at a steady pace in any stroke you know. For front crawl, keep your body long and flat in the water and look at the bottom of the pool.",
+      "Reach one arm forward, pull it back under your body to your hip, then lift it out of the water as the other arm reaches forward. Kick lightly from your hips.",
+      "Turn your head to the side to breathe in and breathe out into the water. Rest at the wall whenever you need to."
+    ],
+    "category": "cardio",
+    "images": [
+      "Swimming_0.jpg",
+      "Swimming_1.jpg"
+    ],
+    "id": "Swimming"
   },
   {
     "name": "T-Bar Row with Handle",

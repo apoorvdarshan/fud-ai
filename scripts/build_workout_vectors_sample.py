@@ -11,7 +11,7 @@ local HTTP server while testing the download path of `WorkoutFrameStore`:
     python3 scripts/build_workout_vectors_sample.py --output /tmp/workout-vectors-sample
     python3 -m http.server -d /tmp/workout-vectors-sample 8765
 
-`--all` copies the complete 7,000-frame corpus instead (~1.2 GB; local QA only,
+`--all` copies the complete ~7,000-frame corpus instead (~1.2 GB; local QA only,
 never into an app bundle). The output contains only `<name>.png` frames; the
 manifest is already bundled.
 """

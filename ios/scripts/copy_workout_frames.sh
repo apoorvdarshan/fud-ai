@@ -35,8 +35,8 @@ BUNDLE="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
 DESTINATION="$BUNDLE/workout-vectors"
 MANIFEST_NAME="exercise-visual-manifest.json"
 SAMPLE_LIST="$SOURCE/sample-pack.txt"
-# 875 illustrated exercises x 2 genders x 4 frames (scripts/sync_workout_visual_assets.py).
-EXPECTED_FRAME_COUNT="${WORKOUT_VECTORS_EXPECTED_FRAMES:-7000}"
+# 879 illustrated exercises x 2 genders x 4 frames (scripts/sync_workout_visual_assets.py).
+EXPECTED_FRAME_COUNT="${WORKOUT_VECTORS_EXPECTED_FRAMES:-7032}"
 
 fail() {
     echo "error: workout frames: $*" >&2

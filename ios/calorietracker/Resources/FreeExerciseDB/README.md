@@ -8,8 +8,12 @@ The following exercise records and images are project-local additions and are no
 
 * `Behind_The_Back_Cable_Wrist_Curl`
 * `Cable_Reverse_Wrist_Curl_Palms_Down`
+* `Bird_Dog`
+* `Diaphragmatic_Breathing`
+* `Hiking`
+* `Swimming`
 
-Their paired JPEG assets were generated with OpenAI image generation, visually reviewed for exercise continuity, and normalized to the existing `850x567` exercise-image format.
+The two wrist curls had paired JPEG assets that were generated with OpenAI image generation, visually reviewed for exercise continuity, and normalized to the existing `850x567` exercise-image format.
 
 ### Why?
 

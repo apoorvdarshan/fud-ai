@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import the authoritative 875 workout illustration sequences.
+"""Import the authoritative 879 workout illustration sequences.
 
 The importer deliberately selects only the eight canonical files for each
 exercise. Existing complete repository sequences take precedence, followed by

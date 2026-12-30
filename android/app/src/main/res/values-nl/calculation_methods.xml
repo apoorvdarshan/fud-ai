@@ -52,7 +52,7 @@
     <string name="calc_sec_workouts" formatted="false">Trainingen</string>
     <string name="calc_workouts_name" formatted="false">Trainingscalorieën</string>
     <string name="calc_workouts_body" formatted="false">Geschat op basis van de oefening, je inspanning, de tijd en je gewicht. Alleen de energie boven je rustverbruik telt. Bij krachtsets zonder timer schat Fud AI de tijd uit je sets en herhalingen. Deze calorieën zijn ter informatie en veranderen nooit je caloriedoel.</string>
-    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × gewicht(kg) ÷ 200 × minuten\nGemiddelde inspanning: wandelen 3,8 MET, hardlopen 8,5 MET, kracht met timer 5 MET</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × gewicht(kg) ÷ 200 × minuten\nGemiddelde inspanning: wandelen 3,8 MET, hiken 5,3 MET, zwemmen 5,8 MET, hardlopen 8,5 MET, kracht met timer 5 MET</string>
     <string name="calc_sec_scores" formatted="false">Gezondheidsscores</string>
     <string name="calc_diet_name" formatted="false">Voedingskwaliteit</string>
     <string name="calc_diet_body" formatted="false">Geeft de voedingsstoffen in je gelogde eten een score van 0 tot 100. Meer vezels, onverzadigd vet, eiwit, omega-3, vitamines en mineralen verhogen de score. Meer toegevoegde suiker, verzadigd vet en natrium verlagen hem. Er zijn 3 dagen met genoeg details nodig. De score volgt algemene voedingsrichtlijnen, maar is niet de officiële Healthy Eating Index, die voedselgroepen telt.</string>

@@ -52,7 +52,7 @@
     <string name="calc_sec_workouts" formatted="false">Antrenmanlar</string>
     <string name="calc_workouts_name" formatted="false">Antrenman kalorileri</string>
     <string name="calc_workouts_body" formatted="false">Egzersize, eforunuza, süreye ve kilonuza göre tahmin edilir; yalnızca dinlenirken harcanandan fazlası sayılır. Zamanlayıcısız kuvvet setlerinde Fud AI süreyi set ve tekrarlarınızdan tahmin eder. Bu kaloriler bilgi amaçlıdır ve kalori hedefinizi hiçbir zaman değiştirmez.</string>
-    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × kilo(kg) ÷ 200 × dakika\nOrta efor: yürüyüş 3,8 MET, koşu 8,5 MET, süreli kuvvet egzersizi 5 MET</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × kilo(kg) ÷ 200 × dakika\nOrta efor: yürüyüş 3,8 MET, doğa yürüyüşü 5,3 MET, yüzme 5,8 MET, koşu 8,5 MET, süreli kuvvet egzersizi 5 MET</string>
     <string name="calc_sec_scores" formatted="false">Sağlık puanları</string>
     <string name="calc_diet_name" formatted="false">Beslenme kalitesi</string>
     <string name="calc_diet_body" formatted="false">Kaydettiğiniz yiyeceklerdeki besin öğelerine 0 ile 100 arasında puan verir. Daha fazla lif, doymamış yağ, protein, omega-3, vitamin ve mineral puanı yükseltir. Daha fazla ilave şeker, doymuş yağ ve sodyum düşürür. Yeterli ayrıntı içeren 3 gün gerekir. Genel beslenme önerilerini izler, ancak besin gruplarını sayan resmî Healthy Eating Index değildir.</string>

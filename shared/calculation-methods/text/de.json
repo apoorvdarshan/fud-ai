@@ -52,7 +52,7 @@
   "sec_workouts": "Training",
   "workouts_name": "Trainingskalorien",
   "workouts_body": "Geschätzt aus der Übung, deiner Anstrengung, der Zeit und deinem Gewicht. Dabei zählt nur die Energie über dem Ruheverbrauch. Bei Kraftsätzen ohne Timer schätzt Fud AI die Zeit aus deinen Sätzen und Wiederholungen. Diese Kalorien dienen nur zur Information und ändern nie dein Kalorienziel.",
-  "workouts_formula": "kcal = (MET − 1) × 3,5 × Gewicht(kg) ÷ 200 × Minuten\nMittlere Anstrengung: Gehen 3,8 MET, Laufen 8,5 MET, Krafttraining mit Timer 5 MET",
+  "workouts_formula": "kcal = (MET − 1) × 3,5 × Gewicht(kg) ÷ 200 × Minuten\nMittlere Anstrengung: Gehen 3,8 MET, Wandern 5,3 MET, Schwimmen 5,8 MET, Laufen 8,5 MET, Krafttraining mit Timer 5 MET",
   "sec_scores": "Gesundheitswerte",
   "diet_name": "Ernährungsqualität",
   "diet_body": "Bewertet die Nährstoffe in deinen erfassten Lebensmitteln von 0 bis 100. Mehr Ballaststoffe, ungesättigtes Fett, Protein, Omega-3, Vitamine und Mineralstoffe erhöhen den Wert. Mehr zugesetzter Zucker, gesättigtes Fett und Natrium senken ihn. Nötig sind 3 Tage mit genügend Angaben. Der Wert folgt allgemeinen Ernährungsempfehlungen, ist aber nicht der offizielle Healthy Eating Index, der Lebensmittelgruppen zählt.",

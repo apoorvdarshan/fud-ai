@@ -52,7 +52,7 @@
   "sec_workouts": "Entrenamientos",
   "workouts_name": "Calorías de los entrenamientos",
   "workouts_body": "Se estiman según el ejercicio, tu esfuerzo, el tiempo y tu peso, y solo cuentan la energía por encima del reposo. En las series de fuerza sin temporizador, Fud AI estima el tiempo a partir de tus series y repeticiones. Estas calorías son informativas y nunca cambian tu objetivo de calorías.",
-  "workouts_formula": "kcal = (MET − 1) × 3,5 × peso(kg) ÷ 200 × minutos\nEsfuerzo moderado: caminar 3,8 MET, correr 8,5 MET, fuerza con temporizador 5 MET",
+  "workouts_formula": "kcal = (MET − 1) × 3,5 × peso(kg) ÷ 200 × minutos\nEsfuerzo moderado: caminar 3,8 MET, senderismo 5,3 MET, nadar 5,8 MET, correr 8,5 MET, fuerza con temporizador 5 MET",
   "sec_scores": "Puntuaciones de salud",
   "diet_name": "Calidad de la dieta",
   "diet_body": "Puntúa de 0 a 100 los nutrientes de la comida que registras. Más fibra, grasa insaturada, proteínas, omega-3, vitaminas y minerales suben la puntuación. Más azúcar añadido, grasa saturada y sodio la bajan. Necesita 3 días con suficiente detalle. Sigue pautas alimentarias generales, pero no es el Healthy Eating Index oficial, que cuenta grupos de alimentos.",

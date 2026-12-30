@@ -52,7 +52,7 @@
     <string name="calc_sec_workouts" formatted="false">Məşqlər</string>
     <string name="calc_workouts_name" formatted="false">Məşq kaloriləri</string>
     <string name="calc_workouts_body" formatted="false">Hərəkətə, səyinizə, vaxta və çəkinizə görə təxmin edilir; yalnız istirahətdə sərf olunandan artıq enerji sayılır. Taymersiz güc setlərində Fud AI vaxtı set və təkrarlarınıza görə təxmin edir. Bu kalorilər məlumat üçündür və kalori hədəfinizi heç vaxt dəyişmir.</string>
-    <string name="calc_workouts_formula" formatted="false">kkal = (MET − 1) × 3,5 × çəki(kq) ÷ 200 × dəqiqə\nOrta səy: yeriş 3,8 MET, qaçış 8,5 MET, taymerli güc məşqi 5 MET</string>
+    <string name="calc_workouts_formula" formatted="false">kkal = (MET − 1) × 3,5 × çəki(kq) ÷ 200 × dəqiqə\nOrta səy: yeriş 3,8 MET, dağ yürüşü 5,3 MET, üzgüçülük 5,8 MET, qaçış 8,5 MET, taymerli güc məşqi 5 MET</string>
     <string name="calc_sec_scores" formatted="false">Sağlamlıq balları</string>
     <string name="calc_diet_name" formatted="false">Qidalanma keyfiyyəti</string>
     <string name="calc_diet_body" formatted="false">Qeyd etdiyiniz yeməklərdəki qida maddələrinə 0-dan 100-ə qədər bal verir. Lif, doymamış yağ, zülal, omeqa-3, vitamin və minerallar çox olduqca bal artır. Əlavə şəkər, doymuş yağ və natrium çox olduqca bal azalır. Kifayət qədər təfərrüatı olan 3 gün lazımdır. Ümumi qidalanma tövsiyələrinə əsaslanır, amma qida qruplarını sayan rəsmi Healthy Eating Index deyil.</string>

@@ -52,7 +52,7 @@
   "sec_workouts": "Allenamenti",
   "workouts_name": "Calorie degli allenamenti",
   "workouts_body": "Stimate in base all’esercizio, allo sforzo, alla durata e al tuo peso, contando solo l’energia oltre quella a riposo. Per le serie di forza senza timer, Fud AI stima la durata da serie e ripetizioni. Queste calorie sono solo informative e non cambiano mai il tuo obiettivo calorico.",
-  "workouts_formula": "kcal = (MET − 1) × 3,5 × peso(kg) ÷ 200 × minuti\nSforzo moderato: camminata 3,8 MET, corsa 8,5 MET, forza con timer 5 MET",
+  "workouts_formula": "kcal = (MET − 1) × 3,5 × peso(kg) ÷ 200 × minuti\nSforzo moderato: camminata 3,8 MET, escursionismo 5,3 MET, nuoto 5,8 MET, corsa 8,5 MET, forza con timer 5 MET",
   "sec_scores": "Punteggi di salute",
   "diet_name": "Qualità della dieta",
   "diet_body": "Valuta da 0 a 100 i nutrienti del cibo che registri. Più fibre, grassi insaturi, proteine, omega-3, vitamine e minerali alzano il punteggio. Più zuccheri aggiunti, grassi saturi e sodio lo abbassano. Servono 3 giorni con abbastanza dettagli. Segue linee guida alimentari generali, ma non è l’Healthy Eating Index ufficiale, che conta i gruppi alimentari.",

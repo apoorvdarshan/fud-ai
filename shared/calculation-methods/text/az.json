@@ -58,7 +58,7 @@
   "sec_workouts": "Məşqlər",
   "workouts_name": "Məşq kaloriləri",
   "workouts_body": "Hərəkətə, səyinizə, vaxta və çəkinizə görə təxmin edilir; yalnız istirahətdə sərf olunandan artıq enerji sayılır. Taymersiz güc setlərində Fud AI vaxtı set və təkrarlarınıza görə təxmin edir. Bu kalorilər məlumat üçündür və kalori hədəfinizi heç vaxt dəyişmir.",
-  "workouts_formula": "kkal = (MET − 1) × 3,5 × çəki(kq) ÷ 200 × dəqiqə\nOrta səy: yeriş 3,8 MET, qaçış 8,5 MET, taymerli güc məşqi 5 MET",
+  "workouts_formula": "kkal = (MET − 1) × 3,5 × çəki(kq) ÷ 200 × dəqiqə\nOrta səy: yeriş 3,8 MET, dağ yürüşü 5,3 MET, üzgüçülük 5,8 MET, qaçış 8,5 MET, taymerli güc məşqi 5 MET",
 
   "sec_scores": "Sağlamlıq balları",
   "diet_name": "Qidalanma keyfiyyəti",

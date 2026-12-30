@@ -52,7 +52,7 @@
     <string name="calc_sec_workouts" formatted="false">Treningi</string>
     <string name="calc_workouts_name" formatted="false">Kalorie z treningów</string>
     <string name="calc_workouts_body" formatted="false">Szacowane na podstawie ćwiczenia, wysiłku, czasu i Twojej wagi; liczy się tylko energia ponad spoczynkową. Przy seriach siłowych bez stopera Fud AI szacuje czas z serii i powtórzeń. Te kalorie mają charakter informacyjny i nigdy nie zmieniają Twojego celu kalorii.</string>
-    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × masa ciała(kg) ÷ 200 × minuty\nUmiarkowany wysiłek: chodzenie 3,8 MET, bieganie 8,5 MET, serie siłowe ze stoperem 5 MET</string>
+    <string name="calc_workouts_formula" formatted="false">kcal = (MET − 1) × 3,5 × masa ciała(kg) ÷ 200 × minuty\nUmiarkowany wysiłek: chodzenie 3,8 MET, wędrówka 5,3 MET, pływanie 5,8 MET, bieganie 8,5 MET, serie siłowe ze stoperem 5 MET</string>
     <string name="calc_sec_scores" formatted="false">Wyniki zdrowotne</string>
     <string name="calc_diet_name" formatted="false">Jakość diety</string>
     <string name="calc_diet_body" formatted="false">Ocenia składniki odżywcze w zapisanym jedzeniu od 0 do 100. Więcej błonnika, tłuszczów nienasyconych, białka, omega-3, witamin i minerałów podnosi wynik. Więcej cukru dodanego, tłuszczów nasyconych i sodu go obniża. Potrzeba 3 dni z wystarczająco szczegółowymi danymi. Wynik opiera się na ogólnych zaleceniach żywieniowych, ale to nie jest oficjalny Healthy Eating Index, który liczy grupy produktów.</string>

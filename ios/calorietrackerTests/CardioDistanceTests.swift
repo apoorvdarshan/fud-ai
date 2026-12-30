@@ -31,7 +31,7 @@ struct CardioDistanceTests {
         return exercise
     }
 
-    private func imported(_ activity: HKWorkoutActivityType = .running, _ key: String, meters: Double?, seconds: Int = 1_500) -> ImportedHealthWorkout {
+    private func imported(_ key: String, _ activity: HKWorkoutActivityType = .running, meters: Double?, seconds: Int = 1_500) -> ImportedHealthWorkout {
         ImportedHealthWorkout(
             id: UUID(), activityTypeRaw: activity.rawValue, activityTitle: "Running", startedAt: day(key),
             endedAt: day(key).addingTimeInterval(Double(seconds)), durationSeconds: seconds, totalEnergyBurned: nil,
@@ -45,7 +45,8 @@ struct CardioDistanceTests {
         let activities = try shared().activities.list
         #expect(activities.count == CardioDistance.sports.count)
         for activity in activities {
-            let sport = try #require(CardioDistance.sport(itemID: try #require(activity.id.string)))
+            let id = try #require(activity.id.string)
+            let sport = try #require(CardioDistance.sport(itemID: id))
             #expect(sport.rawValue == activity.sport.string)
             #expect(sport.rate.rawValue == activity.rate.string)
         }
@@ -56,12 +57,14 @@ struct CardioDistanceTests {
         let examples = try shared().examples.list
         #expect(!examples.isEmpty)
         for example in examples {
-            let rate = try #require(CardioRate(rawValue: try #require(example.rate.string)))
+            let name = try #require(example.rate.string)
+            let rate = try #require(CardioRate(rawValue: name))
             let value = CardioDistance.rateValue(
                 rate, meters: (example.distanceMeters.value as? NSNumber)?.doubleValue,
                 seconds: (example.seconds.value as? NSNumber)?.doubleValue, metric: example.imperial.value as? Bool == false
             )
-            #expect(CardioDistance.rateText(rate, value: try #require(value), locale: us) == example.shown.string)
+            let shown = try #require(value)
+            #expect(CardioDistance.rateText(rate, value: shown, locale: us) == example.shown.string)
         }
     }
 
@@ -322,11 +325,11 @@ struct CardioDistanceTests {
         #expect(!isAvailable([]))
         #expect(!isAvailable([imported("2026-07-20", meters: nil)]))
         #expect(!isAvailable([imported("2025-07-01", meters: 5_000)]))
-        #expect(!isAvailable([imported(.yoga, "2026-07-20", meters: 5_000)]))
+        #expect(!isAvailable([imported("2026-07-20", .yoga, meters: 5_000)]))
         #expect(isAvailable([imported("2025-08-01", meters: 5_000)]))
 
         let entries = CardioDistanceProgress.entries(plans: [:], sessions: [], imported: [
-            imported("2026-07-18", meters: 5_000), imported(.cycling, "2026-07-19", meters: 9_000), imported(.cycling, "2026-07-20", meters: 9_000),
+            imported("2026-07-18", meters: 5_000), imported("2026-07-19", .cycling, meters: 9_000), imported("2026-07-20", .cycling, meters: 9_000),
         ], now: day("2026-07-22"), calendar: calendar)
         #expect(CardioDistanceProgress.sports(entries, now: day("2026-07-22"), calendar: calendar) == [.ride, .run])
         #expect(ProgressMetric.available(bodyFatAvailable: false, workoutBurnAvailable: true, distanceAvailable: true, stepsAvailable: true)

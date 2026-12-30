@@ -149,7 +149,13 @@ struct CardioDistanceSection: View {
             .accessibilityLabel(weekName(point.week))
             .accessibilityValue("\(CardioDistance.rateText(sport.rate, value: point.rate)) \(CardioDistance.rateUnit(sport.rate, metric: isMetric))")
         }
-        .chartYScale(domain: .automatic(includesZero: false, reversed: sport.rate != .speed))
+        .chartYScale(domain: .automatic(includesZero: false, reversed: sport.rate != .speed, dataType: Double.self) { domain in
+            // Weeks that are nearly the same would otherwise repeat a label on the axis.
+            let rates = points.map(\.rate)
+            guard let low = rates.min(), let high = rates.max() else { return }
+            let margin = sport.rate == .speed ? 0.5 : 5
+            domain += [(low + high) / 2 - margin, (low + high) / 2 + margin]
+        })
         .modifier(CardioWeekAxes(weeks: weeks, calendar: calendar) { CardioDistance.rateText(sport.rate, value: $0) })
     }
 

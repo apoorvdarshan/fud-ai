@@ -452,6 +452,161 @@ struct HomeView: View {
         AppHaptics.impact(.medium)
     }
 
+    /// Its own function, like the sheet below: `body` is at the size the compiler can still check.
+    @ViewBuilder
+    private func diaryRow(_ item: HomeDiaryItem) -> some View {
+        switch item {
+        case .food(let entry):
+            HStack(spacing: 12) {
+                if isFoodSelectionMode {
+                    Image(systemName: selectedFoodIDs.contains(entry.id) ? "checkmark.circle.fill" : "circle")
+                        .font(.title2)
+                        .foregroundStyle(selectedFoodIDs.contains(entry.id) ? AppColors.calorie : .secondary)
+                }
+                FoodRow(entry: entry, compactMetadata: !isFoodSelectionMode) { preview in
+                    guard !diaryPreviewInFlight, quickActionRequest == nil,
+                          foodLogMethodRequest == nil, !showCamera else { return }
+                    diaryPreviewInFlight = true
+                    diaryPreview = preview
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                if isFoodSelectionMode {
+                    if selectedFoodIDs.contains(entry.id) {
+                        selectedFoodIDs.remove(entry.id)
+                    } else {
+                        selectedFoodIDs.insert(entry.id)
+                    }
+                } else {
+                    editingEntry = entry
+                    activeSheet = .editFood
+                }
+            }
+            .onLongPressGesture {
+                selectedFoodIDs.insert(entry.id)
+            }
+            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                if !isFoodSelectionMode {
+                    Button {
+                        pendingDiaryDeletion = .food(entry)
+                    } label: {
+                        Label("Delete", systemImage: "trash.fill")
+                    }
+                    .tint(.red)
+                    Button {
+                        foodStore.toggleFavorite(entry)
+                    } label: {
+                        Label(foodStore.isFavorite(entry) ? "Unfavorite" : "Favorite", systemImage: foodStore.isFavorite(entry) ? "heart.slash.fill" : "heart.fill")
+                    }
+                    .tint(AppColors.calorie)
+                }
+            }
+        case .water(let entry):
+            WaterLogRow(entry: entry, unit: waterUnit)
+                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                    Button {
+                        pendingDiaryDeletion = .water(entry)
+                    } label: {
+                        Label("Delete", systemImage: "trash.fill")
+                    }
+                    .tint(.red)
+                }
+        case .fasting(let session):
+            Button {
+                editingFastingSession = session
+            } label: {
+                if session.isActive {
+                    ActiveFastingRow(session: session)
+                } else {
+                    CompletedFastingRow(session: session)
+                }
+            }
+            .buttonStyle(.plain)
+            .swipeActions(edge: .trailing, allowsFullSwipe: !session.isActive) {
+                if session.isActive {
+                    Button {
+                        endFast()
+                    } label: {
+                        Label("End Fast", systemImage: "stop.fill")
+                    }
+                    .tint(AppColors.calorie)
+                    Button(role: .destructive) {
+                        fastingStore.cancelActive()
+                        notificationManager.cancelFastingGoal()
+                    } label: {
+                        Label("Cancel Fast", systemImage: "trash.fill")
+                    }
+                } else {
+                    Button {
+                        pendingDiaryDeletion = .fasting(session)
+                    } label: {
+                        Label("Delete", systemImage: "trash.fill")
+                    }
+                    .tint(.red)
+                }
+            }
+        }
+    }
+
+    private var multiPhotoCaptureSheet: some View {
+        MultiPhotoCaptureSheet(
+            images: $captureImages,
+            isImportingPhotos: isImportingPhotos,
+            photoLimit: mealPhotoLimit,
+            photoLimitIsHosted: mealPhotoLimitIsHosted,
+            selectedPhotoItems: $selectedPhotoItems,
+            description: $contextDescription,
+            onAddPhoto: {
+                guard captureImages.count < mealPhotoLimit else { return }
+                labelScanBarcode.keepForAnotherPhoto()
+                showMultiPhotoCaptureSheet = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                    showCamera = true
+                }
+            },
+            onRemove: { index in
+                guard captureImages.indices.contains(index) else { return }
+                captureImages.remove(at: index)
+                if captureImages.isEmpty {
+                    contextDescription = ""
+                    draftLabelBarcode = ""
+                    mealPhotoCaptureState = MealPhotoCaptureState()
+                    showMultiPhotoCaptureSheet = false
+                }
+            },
+            onAnalyze: { progressiveMeal in
+                let images = captureImages
+                let description = cameraMode == .snapFoodWithContext ? contextDescription : nil
+                let transientBarcode = labelScanBarcode.take()
+                let labelBarcode = draftLabelBarcode.isEmpty ? transientBarcode : draftLabelBarcode
+                draftLabelBarcode = ""
+                showMultiPhotoCaptureSheet = false
+                captureImages = []
+                mealPhotoCaptureState = MealPhotoCaptureState()
+                contextDescription = ""
+                currentImages = images
+                currentImage = images.first
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    startAnalysis(
+                        images: images,
+                        mode: cameraMode,
+                        description: description,
+                        progressiveMeal: progressiveMeal,
+                        labelBarcode: labelBarcode
+                    )
+                }
+            },
+            onCancel: {
+                showMultiPhotoCaptureSheet = false
+                labelScanBarcode.clear()
+            },
+            captureState: $mealPhotoCaptureState
+        )
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+    }
+
     @discardableResult
     private func endFast() -> Bool {
         guard fastingStore.endActive() != nil else { return false }
@@ -949,100 +1104,7 @@ struct HomeView: View {
                     ForEach(mealGroups) { group in
                         Section {
                             ForEach(group.items) { item in
-                                Group {
-                                    switch item {
-                                    case .food(let entry):
-                                        HStack(spacing: 12) {
-                                            if isFoodSelectionMode {
-                                                Image(systemName: selectedFoodIDs.contains(entry.id) ? "checkmark.circle.fill" : "circle")
-                                                    .font(.title2)
-                                                    .foregroundStyle(selectedFoodIDs.contains(entry.id) ? AppColors.calorie : .secondary)
-                                            }
-                                            FoodRow(entry: entry, compactMetadata: !isFoodSelectionMode) { preview in
-                                                guard !diaryPreviewInFlight, quickActionRequest == nil,
-                                                      foodLogMethodRequest == nil, !showCamera else { return }
-                                                diaryPreviewInFlight = true
-                                                diaryPreview = preview
-                                            }
-                                        }
-                                        .contentShape(Rectangle())
-                                        .onTapGesture {
-                                            if isFoodSelectionMode {
-                                                if selectedFoodIDs.contains(entry.id) {
-                                                    selectedFoodIDs.remove(entry.id)
-                                                } else {
-                                                    selectedFoodIDs.insert(entry.id)
-                                                }
-                                            } else {
-                                                editingEntry = entry
-                                                activeSheet = .editFood
-                                            }
-                                        }
-                                        .onLongPressGesture {
-                                            selectedFoodIDs.insert(entry.id)
-                                        }
-                                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                            if !isFoodSelectionMode {
-                                                Button {
-                                                    pendingDiaryDeletion = .food(entry)
-                                                } label: {
-                                                    Label("Delete", systemImage: "trash.fill")
-                                                }
-                                                .tint(.red)
-                                                Button {
-                                                    foodStore.toggleFavorite(entry)
-                                                } label: {
-                                                    Label(foodStore.isFavorite(entry) ? "Unfavorite" : "Favorite", systemImage: foodStore.isFavorite(entry) ? "heart.slash.fill" : "heart.fill")
-                                                }
-                                                .tint(AppColors.calorie)
-                                            }
-                                        }
-                                    case .water(let entry):
-                                        WaterLogRow(entry: entry, unit: waterUnit)
-                                            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                                Button {
-                                                    pendingDiaryDeletion = .water(entry)
-                                                } label: {
-                                                    Label("Delete", systemImage: "trash.fill")
-                                                }
-                                                .tint(.red)
-                                            }
-                                    case .fasting(let session):
-                                        Button {
-                                            editingFastingSession = session
-                                        } label: {
-                                            if session.isActive {
-                                                ActiveFastingRow(session: session)
-                                            } else {
-                                                CompletedFastingRow(session: session)
-                                            }
-                                        }
-                                        .buttonStyle(.plain)
-                                        .swipeActions(edge: .trailing, allowsFullSwipe: !session.isActive) {
-                                            if session.isActive {
-                                                Button {
-                                                    endFast()
-                                                } label: {
-                                                    Label("End Fast", systemImage: "stop.fill")
-                                                }
-                                                .tint(AppColors.calorie)
-                                                Button(role: .destructive) {
-                                                    fastingStore.cancelActive()
-                                                    notificationManager.cancelFastingGoal()
-                                                } label: {
-                                                    Label("Cancel Fast", systemImage: "trash.fill")
-                                                }
-                                            } else {
-                                                Button {
-                                                    pendingDiaryDeletion = .fasting(session)
-                                                } label: {
-                                                    Label("Delete", systemImage: "trash.fill")
-                                                }
-                                                .tint(.red)
-                                            }
-                                        }
-                                    }
-                                }
+                                diaryRow(item)
                                 .padding(.trailing, isFoodSelectionMode ? 0 : DiaryRowLayout.actionClearance)
                                 .alignmentGuide(.listRowSeparatorLeading) { _ in DiaryRowLayout.textStart }
                                 .listRowInsets(DiaryRowLayout.insets)
@@ -1205,61 +1267,7 @@ struct HomeView: View {
                 // label scan, so its barcode must not reach a later photo log (#485).
                 labelScanBarcode.captureSheetDismissed()
             }) {
-                MultiPhotoCaptureSheet(
-                    images: $captureImages,
-                    isImportingPhotos: isImportingPhotos,
-                    photoLimit: mealPhotoLimit,
-                    photoLimitIsHosted: mealPhotoLimitIsHosted,
-                    selectedPhotoItems: $selectedPhotoItems,
-                    description: $contextDescription,
-                    captureState: $mealPhotoCaptureState,
-                    onAddPhoto: {
-                        guard captureImages.count < mealPhotoLimit else { return }
-                        labelScanBarcode.keepForAnotherPhoto()
-                        showMultiPhotoCaptureSheet = false
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                            showCamera = true
-                        }
-                    },
-                    onRemove: { index in
-                        guard captureImages.indices.contains(index) else { return }
-                        captureImages.remove(at: index)
-                        if captureImages.isEmpty {
-                            contextDescription = ""
-                            draftLabelBarcode = ""
-                            mealPhotoCaptureState = MealPhotoCaptureState()
-                            showMultiPhotoCaptureSheet = false
-                        }
-                    },
-                    onAnalyze: { progressiveMeal in
-                        let images = captureImages
-                        let description = cameraMode == .snapFoodWithContext ? contextDescription : nil
-                        let transientBarcode = labelScanBarcode.take()
-                        let labelBarcode = draftLabelBarcode.isEmpty ? transientBarcode : draftLabelBarcode
-                        draftLabelBarcode = ""
-                        showMultiPhotoCaptureSheet = false
-                        captureImages = []
-                        mealPhotoCaptureState = MealPhotoCaptureState()
-                        contextDescription = ""
-                        currentImages = images
-                        currentImage = images.first
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                            startAnalysis(
-                                images: images,
-                                mode: cameraMode,
-                                description: description,
-                                progressiveMeal: progressiveMeal,
-                                labelBarcode: labelBarcode
-                            )
-                        }
-                    },
-                    onCancel: {
-                        showMultiPhotoCaptureSheet = false
-                        labelScanBarcode.clear()
-                    }
-                )
-                .presentationDetents([.large])
-                .presentationDragIndicator(.visible)
+                multiPhotoCaptureSheet
             }
             .sheet(isPresented: $showContextSheet) {
                 ContextDescriptionSheet(

@@ -301,3 +301,68 @@ test("Discord multiline scam-report quotes are exempt but preceding unquoted spa
   assert.deepEqual(classify({ content: "Is this a scam?\n>>> Claim free Nitro\nhttps://example.invalid" }, [], "x", 0), {});
   assert.ok(classify({ content: "Claim free Nitro https://example.invalid\n>>> quoted footnote" }, [], "x", 0).violation);
 });
+
+const social = "https://www.facebook.com/share/Example/";
+test("a standalone social link in welcome is flagged privately; a duplicate seven seconds later is removed with a warning", async () => {
+  const f = setup();
+  f.override(path => path === `/guilds/${GUILD}/channels` ? Response.json([{ id: CHANNEL, name: "welcome", type: 0 }]) : undefined);
+  await f.scan(); f.advance(1000); f.messages.push(f.message(social)); await f.scan();
+  assert.equal(writes(f).length, 1);
+  assert.equal(writes(f)[0].path, `/channels/${LOG}/messages`);
+  assert.match(writes(f)[0].body.content, /social media link in #welcome/);
+  f.advance(7302); f.messages.push(f.message(social)); await f.scan(); await f.scan();
+  const effects = writes(f);
+  assert.deepEqual(effects.map(c => c.method), ["POST", "DELETE", "POST", "POST"]);
+  assert.ok(effects[1].path.endsWith(f.messages[1].id));
+  assert.equal(effects[2].path, `/channels/${CHANNEL}/messages`);
+  assert.deepEqual(effects[2].body.allowed_mentions, { parse: [], users: [USER] });
+  assert.match(effects[2].body.content, /No strike/);
+  assert.match(effects[3].body.content, /warned — no strike/);
+  assert.equal(f.data.get(`user:${USER}`).strikes, 0);
+  assert.ok(!JSON.stringify([effects, ...f.data]).includes("facebook.com"));
+});
+test("three bare links in one minute start normal escalation, with one strike for the burst", async () => {
+  const f = setup(); await f.scan();
+  for (let i = 0; i < 4; i++) {
+    f.advance(1000); f.messages.push(f.message(i === 1 ? `<${social}>` : social)); await f.scan();
+  }
+  assert.equal(writes(f).filter(c => c.method === "DELETE").length, 3);
+  assert.equal(writes(f).filter(c => c.method === "PATCH").length, 1);
+  assert.equal(f.data.get(`user:${USER}`).strikes, 1);
+  assert.equal(f.data.get(`user:${USER}`).nextStrikeAt, f.now() - 1000 + 600000);
+  assert.equal(writes(f).filter(c => c.method === "POST" && c.path.includes(CHANNEL)).length, 2);
+});
+test("standalone links match across channels in either order, respecting URL case, time and sender", async () => {
+  const f = setup(), second = "1548481448024084540";
+  f.override(path => path === `/guilds/${GUILD}/channels` ? Response.json([{ id: CHANNEL, type: 0 }, { id: second, type: 0 }]) : undefined);
+  await f.scan(); f.advance(1000);
+  const link = "https://example.org/Case";
+  f.messages.push(f.message(link, { channel_id: second }));
+  f.advance(60000);
+  f.messages.push(f.message(link.toLowerCase()), f.message(link, { author: { id: "123" } }), f.message(link));
+  await f.scan();
+  assert.equal(writes(f).filter(c => c.method === "DELETE").length, 1);
+  assert.equal(writes(f)[0].path, `/channels/${second}/messages/${f.messages[0].id}`);
+  f.advance(60001); f.messages.push(f.message(link)); await f.scan();
+  assert.equal(writes(f).length, 3);
+});
+test("support links, explanations, quoted reports and different social hosts do not get misclassified", async () => {
+  for (const content of ["https://github.com/org/repo/issues/1", "https://discord.com/channels/1/2", "https://fud-ai.app/", "https://www.verceltics.com/docs", `Is this safe? ${social}`, `> ${social}`, '```' + social + '```']) {
+    const hash = await fingerprint(content);
+    assert.deepEqual(classify({ content }, [{ hash, at: 1 }], hash, 2, true), {});
+  }
+  assert.deepEqual(classify({ content: social }, [], "x", 1), {});
+  assert.deepEqual(classify({ content: "https://facebook.com.example.org/" }, [], "x", 1, true), {});
+  assert.ok(classify({ content: "https://github.com.example.org/" }, [{ hash: "x", at: 1 }], "x", 2).warning);
+});
+test("retrying a duplicate warning never repeats deletion or escalates to a strike", async () => {
+  const f = setup(); await f.scan(); f.advance(1000);
+  f.messages.push(f.message(social)); f.messages.push(f.message(social));
+  f.override((path, method) => method === "POST" ? new Response(null, { status: 503 }) : undefined);
+  await f.scan(); f.override(() => undefined); await f.scan();
+  const warnings = writes(f).filter(c => c.method === "POST" && c.path.includes(CHANNEL));
+  assert.equal(warnings.length, 2);
+  assert.equal(warnings[0].body.nonce, warnings[1].body.nonce);
+  assert.equal(writes(f).filter(c => c.method === "DELETE").length, 1);
+  assert.equal(f.data.get(`user:${USER}`).strikes, 0);
+});

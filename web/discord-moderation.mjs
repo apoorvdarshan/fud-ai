@@ -8,8 +8,22 @@ const snowflake = ms => ((BigInt(ms) - 1420070400000n) << 22n).toString();
 const timestamp = id => Number((BigInt(id) >> 22n) + 1420070400000n);
 const compare = (a, b) => BigInt(a.id) < BigInt(b.id) ? -1 : 1;
 
+function standaloneLink(text) {
+  const value = text.trim();
+  const raw = value.startsWith("<") && value.endsWith(">") ? value.slice(1, -1) : value;
+  if (!/^https?:\/\/[^\s<>]+$/i.test(raw)) return;
+  let url;
+  try { url = new URL(raw); } catch { return; }
+  // Keep support links out of the stricter rule. Match whole domain labels.
+  if (/(^|\.)(github\.com|discord\.com|discord\.gift|fud-ai\.app|verceltics\.com|apps\.apple\.com|play\.google\.com)\.?$/i.test(url.hostname)) return;
+  return url;
+}
+
 export async function fingerprint(text) {
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text.trim().toLowerCase().replace(/\s+/g, " ")));
+  // URL paths and query values can be case-sensitive.
+  const link = standaloneLink(text);
+  const normalized = link ? link.href : text.trim().toLowerCase().replace(/\s+/g, " ");
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(normalized));
   return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -24,7 +38,7 @@ export function moderationText(text) {
 }
 
 /** Deterministic rules, no model and no following links or instructions in chat. */
-export function classify(message, recent, hash, at) {
+export function classify(message, recent, hash, at, welcome = false) {
   const text = moderationText(message.content || "");
   const mentions = new Set((message.mentions || []).filter(u => !u.bot).map(u => u.id));
   if (mentions.size >= 6 || new Set(message.mention_roles || []).size >= 3) {
@@ -52,6 +66,14 @@ export function classify(message, recent, hash, at) {
   }
   if (links.length && promotional && repeated(3, 300_000)) {
     return { violation: "repeated promotional message (3 within 5 minutes)" };
+  }
+  const link = standaloneLink(text);
+  if (link) {
+    if (repeated(3, 60_000)) return { violation: "same external link posted three times in a minute" };
+    if (repeated(2, 60_000)) return { warning: "duplicate external link within 60 seconds" };
+    if (welcome && /(^|\.)(facebook\.com|fb\.com|fb\.me|fb\.watch|instagram\.com|threads\.(net|com)|tiktok\.com|x\.com|twitter\.com|t\.co|youtube\.com|youtu\.be|linkedin\.com|reddit\.com|t\.me|snapchat\.com)\.?$/i.test(link.hostname)) {
+      return { flag: "standalone social media link in #welcome; no strike" };
+    }
   }
   if (links.length && promotional) return { flag: "possible unsolicited promotion; no strike" };
   return {};
@@ -178,7 +200,7 @@ export class DiscordModeration {
       for (const message of messages.sort(compare)) {
         if (Date.now() > this.deadline - 10_000) break;
         if (BigInt(message.id) <= BigInt(cursor)) continue;
-        await this.process(message, channel.id, started);
+        await this.process(message, channel.id, started, channel.type === 0 && channel.name === "welcome");
         if (!await this.deliver()) return;
       }
     }
@@ -190,7 +212,7 @@ export class DiscordModeration {
     else await this.ctx.storage.delete("cleanupCursor");
   }
 
-  async process(message, channelId, started) {
+  async process(message, channelId, started, welcome = false) {
     const cursorKey = `cursor:${channelId}`;
     const at = timestamp(message.id);
     if (at < started || message.author.bot || message.webhook_id || ![0, 19].includes(message.type) || message.author.id === OWNER) {
@@ -201,19 +223,20 @@ export class DiscordModeration {
     const user = await this.ctx.storage.get(key) || { strikes: 0, lastStrike: 0, nextStrikeAt: 0, recent: [], lastSeen: now, lastFlag: 0 };
     user.recent = user.recent.filter(x => Math.abs(at - x.at) <= 300_000);
     const hash = await fingerprint(moderationText(message.content || ""));
-    const result = classify(message, user.recent, hash, at);
+    const result = classify(message, user.recent, hash, at, welcome);
     user.recent = [...user.recent, { hash, at }].slice(-30);
     user.lastSeen = now;
     let pending;
-    if ((result.violation || result.flag) && !await this.exempt(message.author.id)) {
-      if (result.violation) {
-        const strike = nextStrike(user, at, now);
+    if ((result.violation || result.warning || result.flag) && !await this.exempt(message.author.id)) {
+      if (result.violation || result.warning) {
+        const strike = result.violation ? nextStrike(user, at, now) : null;
         const previousStrike = { strikes: user.strikes, lastStrike: user.lastStrike, nextStrikeAt: user.nextStrikeAt };
         if (strike) {
           user.strikes = strike.count; user.lastStrike = now;
           user.nextStrikeAt = strike.until || now + RESET;
         }
-        pending = { messageId: message.id, channelId, userId: message.author.id, reason: result.violation,
+        pending = { messageId: message.id, channelId, userId: message.author.id, reason: result.violation || result.warning,
+          warning: Boolean(result.warning && at > user.nextStrikeAt),
           count: strike?.count || 0, until: strike?.until || 0, step: 0, attempts: 0, created: now, previousStrike };
       } else if (now - user.lastFlag > DAY) {
         user.lastFlag = now;
@@ -272,15 +295,20 @@ export class DiscordModeration {
         p.step = 2; await this.ctx.storage.put("pending", p);
       }
       if (p.step === 2) {
-        if (p.count) {
+        if (p.warning) {
+          await this.post(p.channelId, `<@${p.userId}> Please post a link only once. I removed the duplicate. No strike this time. Posting it again can lead to a timeout.`, `w${p.messageId}`, [p.userId]);
+        } else if (p.count) {
           const outcome = p.count === 3 ? "Banned from the server." : `Timeout until <t:${Math.floor(p.until / 1000)}:f>.`;
           await this.post(p.channelId, `<@${p.userId}> Spam removed: ${p.reason}. Strike ${p.count}/3. ${outcome} Strikes reset after 30 days without another strike. Questions or appeals: contact the server owner.`, `w${p.messageId}`, [p.userId]);
         }
         p.step = 3; await this.ctx.storage.put("pending", p);
       }
       if (p.step === 3) {
+        const outcome = p.flag ? "Flag only — no deletion, warning or strike"
+          : p.warning ? "Removed duplicate and warned — no strike"
+          : p.count ? `Enforced strike ${p.count}/3` : "Removed additional spam from the same incident — no extra strike";
         await this.post(this.env.DISCORD_MODERATION_LOG_CHANNEL_ID,
-          `${p.flag ? "Flag only — no deletion, warning or strike" : p.count ? `Enforced strike ${p.count}/3` : "Removed additional spam from the same incident — no extra strike"}: ${p.reason}. User ID: ${p.userId}. https://discord.com/channels/${this.guild.id}/${p.channelId}/${p.messageId}`,
+          `${outcome}: ${p.reason}. User ID: ${p.userId}. https://discord.com/channels/${this.guild.id}/${p.channelId}/${p.messageId}`,
           `l${p.messageId}`);
         await this.ctx.storage.delete("pending");
       }
@@ -302,8 +330,11 @@ export class DiscordModeration {
     await this.ctx.storage.put("lastFailure", { messageId: p.messageId, step: p.step, at: Date.now() });
     await this.rollbackStrike(p);
     try {
+      const outcome = p.flag ? "Private flag delivery failed."
+        : !p.count ? (p.step === 0 ? "Deletion unconfirmed; no strike." : "Message removed; notification incomplete. No strike.")
+        : p.step < 2 ? "Punishment was not confirmed; strike reservation was rolled back." : "Punishment succeeded; notification delivery was incomplete.";
       await this.post(this.env.DISCORD_MODERATION_LOG_CHANNEL_ID,
-        `Moderation incomplete: ${reason}. User ID: ${p.userId}, message ID: ${p.messageId}, failed step: ${p.step}. ${p.step < 2 ? "Punishment was not confirmed; strike reservation was rolled back." : "Punishment succeeded; notification delivery was incomplete."}`,
+        `Moderation incomplete: ${reason}. User ID: ${p.userId}, message ID: ${p.messageId}, failed step: ${p.step}. ${outcome}`,
         `f${p.messageId}`);
     } catch { console.warn("discord_moderation_failure_notice_unavailable"); }
     await this.ctx.storage.delete("pending");

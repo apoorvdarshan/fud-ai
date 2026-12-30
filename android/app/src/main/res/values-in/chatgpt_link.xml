@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">Hubungkan ke ChatGPT</string>
+    <string name="chatgpt_link_intro">Tanya ChatGPT soal diarimu, dan biarkan ia menambah atau mengubah makanan. Bisa dipakai di ChatGPT di ponsel dan komputermu.</string>
+    <string name="chatgpt_link_copied">Supaya ini berfungsi, Fud AI menyimpan salinan terenkripsi dari makanan, air, dan targetmu selama 90 hari terakhir di servernya. Foto, catatan, berat badan, dan latihan tidak pernah disalin.</string>
+    <string name="chatgpt_link_shared">Yang dibaca ChatGPT dikirim ke OpenAI. Matikan ini kapan saja dan salinannya akan dihapus.</string>
+    <string name="chatgpt_link_turn_on">Aktifkan</string>
+    <string name="chatgpt_link_step_open">Di ChatGPT, buka Plugins dan pilih Fud AI.</string>
+    <string name="chatgpt_link_step_code">Ketuk Connect dan ketik kode ini.</string>
+    <string name="chatgpt_link_warning">Ketik kode ini hanya di halaman Fud AI yang dibuka ChatGPT.</string>
+    <string name="chatgpt_link_valid_until">Kode berlaku sampai %1$s</string>
+    <string name="chatgpt_link_copy_code">Salin Kode</string>
+    <string name="chatgpt_link_new_code">Kode Baru</string>
+    <string name="chatgpt_link_open">Buka ChatGPT</string>
+    <string name="chatgpt_link_connected">Terhubung</string>
+    <string name="chatgpt_link_last_used">Terakhir dipakai ChatGPT: %1$s</string>
+    <string name="chatgpt_link_writes">Izinkan ChatGPT Membuat Perubahan</string>
+    <string name="chatgpt_link_changes">Perubahan oleh ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">Perubahan dari ChatGPT muncul di sini saat Fud AI terbuka.</string>
+    <string name="chatgpt_link_added">Ditambahkan</string>
+    <string name="chatgpt_link_changed">Diubah</string>
+    <string name="chatgpt_link_deleted">Dihapus</string>
+    <string name="chatgpt_link_turn_off">Matikan dan Hapus Salinan</string>
+</resources>

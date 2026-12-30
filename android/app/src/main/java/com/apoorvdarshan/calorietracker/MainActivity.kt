@@ -47,6 +47,7 @@ import com.apoorvdarshan.calorietracker.ui.components.MascotCafeIntro
 import com.apoorvdarshan.calorietracker.ui.components.PostUpdatePromptRules
 import com.apoorvdarshan.calorietracker.ui.home.ImportSharedMealSheet
 import com.apoorvdarshan.calorietracker.ui.navigation.FudAINavHost
+import com.apoorvdarshan.calorietracker.ui.settings.SettingsCategory
 import com.apoorvdarshan.calorietracker.ui.settings.message
 import com.apoorvdarshan.calorietracker.ui.theme.AppThemeColor
 import com.apoorvdarshan.calorietracker.ui.theme.FudAITheme
@@ -68,6 +69,8 @@ open class MainActivity : AppCompatActivity() {
     private var pendingQuickAction by mutableStateOf<QuickActionRequest?>(null)
     // Tile, launcher shortcut or widget: open straight into a voice conversation.
     private var pendingVoiceLaunch by mutableStateOf<Long?>(null)
+    // A link that opens a page in Settings.
+    private var pendingSettingsPage by mutableStateOf<SettingsCategory?>(null)
     /** This launch of the app; see [AppLaunchState]. */
     private val launchState: AppLaunchState by viewModels()
     /** Set when the app leaves the screen, so the next onResume starts a new launch. */
@@ -81,6 +84,16 @@ open class MainActivity : AppCompatActivity() {
             pendingSharedMeals = it
             launchState.taskLaunch = true
         }
+    }
+
+    /** `fudai://connect-chatgpt` opens Settings → Connect to ChatGPT and does nothing else. */
+    private fun handleChatGptIntent(intent: Intent?) {
+        val uri = intent?.data ?: return
+        if (uri.scheme != "fudai" || uri.host != "connect-chatgpt") return
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        intent.data = null
+        pendingSettingsPage = SettingsCategory.CHATGPT_LINK
+        launchState.taskLaunch = true
     }
 
     private fun handleQuickActionIntent(intent: Intent?) {
@@ -113,6 +126,7 @@ open class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleShareIntent(intent)
+        handleChatGptIntent(intent)
         handleQuickActionIntent(intent)
         handleSignInReturn(intent)
         handlePlayStoreIntent(intent)
@@ -182,6 +196,7 @@ open class MainActivity : AppCompatActivity() {
         // Water reminder slots that ended without notification permission come back with it (#815).
         lifecycleScope.launch { (application as FudAIApp).container.restoreRemindersAfterPermission() }
         if (!(application as FudAIApp).backgroundServicesEnabled) return
+        (application as FudAIApp).container.chatGptLink.setOnScreen(true)
         lifecycleScope.launch {
             // Adaptive Goals auto-runs the full goal calculation about once a week (Energy Burn,
             // when on, supplies the measured-burn anchor it consumes — separate toggle).
@@ -225,6 +240,7 @@ open class MainActivity : AppCompatActivity() {
             runCatching { (application as FudAIApp).container.cloudBackup.autoBackupIfNeeded() }
         }
         if (!isChangingConfigurations) (application as FudAIApp).container.sendChallengeScoreInBackground()
+        if (!isChangingConfigurations) (application as FudAIApp).container.chatGptLink.setOnScreen(false)
         // Going to the background re-arms (or cancels) "Your Wrapped is ready".
         lifecycleScope.launch {
             com.apoorvdarshan.calorietracker.ui.wrapped.WrappedNotifications.refresh(applicationContext, (application as FudAIApp).container)
@@ -274,6 +290,8 @@ open class MainActivity : AppCompatActivity() {
         if (resetOnboarding) intent?.removeExtra("reset_onboarding")
         // A fudai://add-meal link may have cold-launched us.
         handleShareIntent(intent)
+        // Android gives a recreated activity its first intent again.
+        if (savedInstanceState == null) handleChatGptIntent(intent)
         handleQuickActionIntent(intent)
         handleSignInReturn(intent)
         handlePlayStoreIntent(intent)
@@ -358,7 +376,7 @@ open class MainActivity : AppCompatActivity() {
             FudAITheme(darkTheme = darkTheme, themeColor = themeColor, grayDarkTheme = appearance == "darkGray") {
                 var seenIntro by remember { mutableStateOf(startSeenIntro) }
                 if (!seenIntro && intent.action == Intent.ACTION_MAIN && pendingVoiceLaunch == null &&
-                    pendingQuickAction == null && pendingSharedMeals.isEmpty()
+                    pendingQuickAction == null && pendingSharedMeals.isEmpty() && pendingSettingsPage == null
                 ) {
                     MascotCafeIntro(container, onWatched = {
                         welcome.edit().putBoolean("seenMascotCafeWelcome", true).apply()
@@ -391,7 +409,9 @@ open class MainActivity : AppCompatActivity() {
                             voiceLaunchRequest = pendingVoiceLaunch,
                             onVoiceLaunchHandled = { requestID ->
                                 if (pendingVoiceLaunch == requestID) pendingVoiceLaunch = null
-                            }
+                            },
+                            settingsPageRequest = pendingSettingsPage,
+                            onSettingsPageHandled = { pendingSettingsPage = null }
                         )
 
                         ComputerLinkPrompt(container)

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">Verbinden met ChatGPT</string>
+    <string name="chatgpt_link_intro">Vraag ChatGPT naar je dagboek en laat het eten toevoegen of wijzigen. Werkt in ChatGPT op je telefoon en computer.</string>
+    <string name="chatgpt_link_copied">Hiervoor bewaart Fud AI een versleutelde kopie van je eten, water en doelen van de laatste 90 dagen op zijn server. Foto’s, notities, gewicht en trainingen worden nooit gekopieerd.</string>
+    <string name="chatgpt_link_shared">Wat ChatGPT leest, gaat naar OpenAI. Je kunt dit altijd uitzetten; dan wordt de kopie verwijderd.</string>
+    <string name="chatgpt_link_turn_on">Aanzetten</string>
+    <string name="chatgpt_link_step_open">Open Plugins in ChatGPT en kies Fud AI.</string>
+    <string name="chatgpt_link_step_code">Tik op Connect en typ deze code.</string>
+    <string name="chatgpt_link_warning">Typ deze code alleen op de Fud AI-pagina die ChatGPT opent.</string>
+    <string name="chatgpt_link_valid_until">Code werkt tot %1$s</string>
+    <string name="chatgpt_link_copy_code">Code kopiëren</string>
+    <string name="chatgpt_link_new_code">Nieuwe code</string>
+    <string name="chatgpt_link_open">ChatGPT openen</string>
+    <string name="chatgpt_link_connected">Verbonden</string>
+    <string name="chatgpt_link_last_used">Laatst gebruikt door ChatGPT: %1$s</string>
+    <string name="chatgpt_link_writes">ChatGPT wijzigingen laten maken</string>
+    <string name="chatgpt_link_changes">Wijzigingen door ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">Wijzigingen van ChatGPT verschijnen hier als Fud AI open is.</string>
+    <string name="chatgpt_link_added">Toegevoegd</string>
+    <string name="chatgpt_link_changed">Gewijzigd</string>
+    <string name="chatgpt_link_deleted">Verwijderd</string>
+    <string name="chatgpt_link_turn_off">Uitzetten en kopie verwijderen</string>
+</resources>

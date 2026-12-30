@@ -36,6 +36,14 @@ val debugWorkoutVectorsBaseUrl = localProperties.getProperty("workout.vectors.ba
     ?.takeIf { it.isNotEmpty() }
     ?: workoutVectorsDefaultBaseUrl
 
+// Connect to ChatGPT (services/connect). Debug builds may use a pretend server instead:
+// chatgpt.link.base.url=http://10.0.2.2:8787 in local.properties or as a Gradle property.
+val chatGptLinkDefaultBaseUrl = "https://connect.fud-ai.app"
+val debugChatGptLinkBaseUrl = (localProperties.getProperty("chatgpt.link.base.url") ?: providers.gradleProperty("chatgpt.link.base.url").orNull)
+    ?.trim()
+    ?.takeIf { it.isNotEmpty() }
+    ?: chatGptLinkDefaultBaseUrl
+
 // RevenueCat SDK keys (public, not secrets). The Play key ships in release builds;
 // the Test Store key only ever goes into debug variants. Either may be overridden
 // from local.properties or the environment for local testing.
@@ -81,6 +89,7 @@ android {
 
         // Public CDN prefix the app fetches workout frames from on demand.
         buildConfigField("String", "WORKOUT_VECTORS_BASE_URL", "\"$workoutVectorsDefaultBaseUrl\"")
+        buildConfigField("String", "CHATGPT_LINK_BASE_URL", "\"$chatGptLinkDefaultBaseUrl\"")
         // RevenueCat public Google Play SDK key (goog_…). Public by design, like the
         // iOS appl_ key. Empty disables billing: Hosted AI plans stay hidden.
         buildConfigField("String", "REVENUECAT_API_KEY", "\"$revenueCatGoogleApiKey\"")
@@ -122,6 +131,7 @@ android {
             // Literal placeholder so locale app_name strings can't override the label.
             manifestPlaceholders["launcherAppName"] = "Fud AI Debug"
             buildConfigField("String", "WORKOUT_VECTORS_BASE_URL", "\"$debugWorkoutVectorsBaseUrl\"")
+            buildConfigField("String", "CHATGPT_LINK_BASE_URL", "\"$debugChatGptLinkBaseUrl\"")
             // .debug packages are unknown to Google Play, so debug builds use a
             // RevenueCat Test Store key (never shipped: the SDK crashes on purpose
             // if one reaches a release build).
@@ -133,6 +143,7 @@ android {
             versionNameSuffix = "-debug2"
             manifestPlaceholders["launcherAppName"] = "Fud AI Debug 2"
             buildConfigField("String", "WORKOUT_VECTORS_BASE_URL", "\"$debugWorkoutVectorsBaseUrl\"")
+            buildConfigField("String", "CHATGPT_LINK_BASE_URL", "\"$debugChatGptLinkBaseUrl\"")
             buildConfigField("String", "REVENUECAT_API_KEY", "\"$revenueCatTestStoreApiKey\"")
         }
     }

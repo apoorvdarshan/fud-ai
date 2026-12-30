@@ -121,7 +121,7 @@ class ComputerLinkActions internal constructor(
         }
         // Only a tap on the phone confirms anything.
         val args = ToolArgs(JsonObject(arguments.filter { (key, value) -> value !is JsonNull && key != "user_confirmed" }))
-        return try {
+        return answer(name) {
             when (name) {
                 "log_meal" -> logMeal(args)
                 "log_saved_food" -> execute("log_food", args.raw, ask)
@@ -136,16 +136,35 @@ class ComputerLinkActions internal constructor(
                 "update_profile" -> updateProfile(args, ask)
                 else -> execute(name, args.raw, ask)
             }
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (refused: Refused) {
-            refused.result
-        } catch (failure: ToolFailure) {
-            failure.result
-        } catch (error: Exception) {
-            Log.w(TAG, "$name failed", error)
-            ToolResults.error(ToolError.UNSUPPORTED, "That didn't work. Please try again.")
         }
+    }
+
+    /**
+     * A change the person already agreed to in ChatGPT, so nothing asks again. What it adds gets
+     * the ids it brought, and is skipped when the diary has them (shared/chatgpt-link/README.md).
+     */
+    internal suspend fun runAgreed(name: String, arguments: JsonObject): JsonObject = answer(name) {
+        val args = ToolArgs(JsonObject(arguments.filterValues { it !is JsonNull }))
+        when (name) {
+            "log_meal" -> logMeal(args, (args.raw["entry_ids"] as? JsonArray).orEmpty().map { uuid((it as? JsonPrimitive)?.contentOrNull) })
+            "log_water" -> logWater(args)
+            "update_food_entry" -> updateFood(args) { ComputerLinkAnswer.ALLOWED }
+            "delete_food_entry" -> execute(name, args.raw) { ComputerLinkAnswer.ALLOWED }
+            else -> fail(ToolError.UNSUPPORTED, "ChatGPT can't use $name.")
+        }
+    }
+
+    private suspend fun answer(name: String, action: suspend () -> JsonObject): JsonObject = try {
+        action()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (refused: Refused) {
+        refused.result
+    } catch (failure: ToolFailure) {
+        failure.result
+    } catch (error: Exception) {
+        Log.w(TAG, "$name failed", error)
+        ToolResults.error(ToolError.UNSUPPORTED, "That didn't work. Please try again.")
     }
 
     // MARK: - Asking
@@ -181,7 +200,7 @@ class ComputerLinkActions internal constructor(
 
     // MARK: - Food
 
-    private suspend fun logMeal(args: ToolArgs): JsonObject {
+    private suspend fun logMeal(args: ToolArgs, agreedIds: List<UUID>? = null): JsonObject {
         val foods = (args.raw["foods"] as? JsonArray)?.map { it as? JsonObject }
         if (foods == null || foods.size !in 1..20) fail(ToolError.INVALID_ARGUMENTS, "Give 1 to 20 foods.")
         val today = ports.foodToday()
@@ -198,13 +217,20 @@ class ComputerLinkActions internal constructor(
             VoiceArguments.parseMeal(it) ?: fail(ToolError.INVALID_ARGUMENTS, "meal must be breakfast, lunch, dinner or snack.")
         } ?: ports.mealForTime(DiaryDay.clock(timestamp, ports.now(), ports.zone()).atZone(ports.zone()).toLocalTime())
 
+        if (agreedIds != null && (agreedIds.size != foods.size || agreedIds.distinct().size != foods.size)) {
+            fail(ToolError.INVALID_ARGUMENTS, "Give one entry_id for each food.")
+        }
         // Every food is checked before the first one is saved.
-        val entries = foods.mapIndexed { index, food ->
+        val checked = foods.mapIndexed { index, food ->
             try {
                 food(ToolArgs(food ?: JsonObject(emptyMap()))).copy(timestamp = timestamp, mealType = meal)
             } catch (failure: ToolFailure) {
                 fail(failure.error, "Food ${index + 1}: ${failure.message}")
             }
+        }
+        val entries = if (agreedIds == null) checked else {
+            val logged = ports.foodEntries().mapTo(mutableSetOf()) { it.id }
+            checked.zip(agreedIds) { food, id -> food.copy(id = id) }.filterNot { it.id in logged }
         }
         val saved = JsonArray(entries.mapIndexed { index, entry ->
             if (!ports.addFoodEntry(entry)) {
@@ -229,6 +255,27 @@ class ComputerLinkActions internal constructor(
             })
         }
     }
+
+    /** Water whose id, date and time were already given in ChatGPT. */
+    private suspend fun logWater(args: ToolArgs): JsonObject {
+        val id = uuid(args.string("entry_id"))
+        val milliliters = VoiceArguments.waterMilliliters(args.requireNumber("amount"), args.requireString("unit"))
+        if (milliliters == null || milliliters > VoiceToolExecutor.MAX_WATER_ML) fail(ToolError.INVALID_ARGUMENTS, "That isn't an amount of water.")
+        val today = ports.foodToday()
+        val date = args.string("date")?.let { day(it, today) } ?: today
+        if (date > today) fail(ToolError.INVALID_ARGUMENTS, "The date can't be in the future.")
+        val time = args.string("time")?.let(VoiceArguments::parseTime)
+        val timestamp = DiaryDay.tonight(date, time, ports.now(), ports.zone()) ?: timestamp(date, time)
+        val isNew = ports.waterEntries().none { it.id == id }
+        if (isNew) ports.addWater(WaterEntry(id = id, date = timestamp, milliliters = milliliters))
+        return ToolResults.ok {
+            put("entry_id", id.toString())
+            if (isNew) put("water_ml", milliliters)
+        }
+    }
+
+    private fun uuid(raw: String?): UUID =
+        raw?.let { runCatching { UUID.fromString(it) }.getOrNull() } ?: fail(ToolError.INVALID_ARGUMENTS, "An entry id is a UUID.")
 
     private fun food(food: ToolArgs): FoodEntry {
         fun amount(key: String, most: Double): Double {

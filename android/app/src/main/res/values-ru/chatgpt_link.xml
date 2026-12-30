@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">Подключение к ChatGPT</string>
+    <string name="chatgpt_link_intro">Спрашивайте ChatGPT о своём дневнике и разрешите ему добавлять и менять еду. Работает в ChatGPT на телефоне и компьютере.</string>
+    <string name="chatgpt_link_copied">Для этого Fud AI хранит на своём сервере зашифрованную копию еды, воды и целей за последние 90 дней. Фото, заметки, вес и тренировки никогда не копируются.</string>
+    <string name="chatgpt_link_shared">То, что читает ChatGPT, попадает в OpenAI. Отключите это в любой момент, и копия будет удалена.</string>
+    <string name="chatgpt_link_turn_on">Включить</string>
+    <string name="chatgpt_link_step_open">В ChatGPT откройте Plugins и выберите Fud AI.</string>
+    <string name="chatgpt_link_step_code">Нажмите Connect и введите этот код.</string>
+    <string name="chatgpt_link_warning">Вводите этот код только на странице Fud AI, которую открывает ChatGPT.</string>
+    <string name="chatgpt_link_valid_until">Код действует до %1$s</string>
+    <string name="chatgpt_link_copy_code">Скопировать код</string>
+    <string name="chatgpt_link_new_code">Новый код</string>
+    <string name="chatgpt_link_open">Открыть ChatGPT</string>
+    <string name="chatgpt_link_connected">Подключено</string>
+    <string name="chatgpt_link_last_used">ChatGPT использовал в последний раз: %1$s</string>
+    <string name="chatgpt_link_writes">Разрешить ChatGPT вносить изменения</string>
+    <string name="chatgpt_link_changes">Изменения от ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">Изменения от ChatGPT появляются здесь, когда Fud AI открыт.</string>
+    <string name="chatgpt_link_added">Добавлено</string>
+    <string name="chatgpt_link_changed">Изменено</string>
+    <string name="chatgpt_link_deleted">Удалено</string>
+    <string name="chatgpt_link_turn_off">Отключить и удалить копию</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">Conectare la ChatGPT</string>
+    <string name="chatgpt_link_intro">Întreabă ChatGPT despre jurnalul tău și lasă-l să adauge sau să schimbe alimente. Funcționează în ChatGPT pe telefon și pe computer.</string>
+    <string name="chatgpt_link_copied">Pentru ca acest lucru să funcționeze, Fud AI păstrează pe serverul său o copie criptată a alimentelor, apei și obiectivelor din ultimele 90 de zile. Fotografiile, notele, greutatea și antrenamentele nu sunt copiate niciodată.</string>
+    <string name="chatgpt_link_shared">Ce citește ChatGPT ajunge la OpenAI. Poți dezactiva oricând, iar copia este ștearsă.</string>
+    <string name="chatgpt_link_turn_on">Activează</string>
+    <string name="chatgpt_link_step_open">În ChatGPT, deschide Plugins și alege Fud AI.</string>
+    <string name="chatgpt_link_step_code">Atinge Connect și scrie acest cod.</string>
+    <string name="chatgpt_link_warning">Scrie acest cod doar pe pagina Fud AI deschisă de ChatGPT.</string>
+    <string name="chatgpt_link_valid_until">Codul este valabil până la %1$s</string>
+    <string name="chatgpt_link_copy_code">Copiază codul</string>
+    <string name="chatgpt_link_new_code">Cod nou</string>
+    <string name="chatgpt_link_open">Deschide ChatGPT</string>
+    <string name="chatgpt_link_connected">Conectat</string>
+    <string name="chatgpt_link_last_used">Ultima utilizare de către ChatGPT: %1$s</string>
+    <string name="chatgpt_link_writes">Permite ca ChatGPT să facă modificări</string>
+    <string name="chatgpt_link_changes">Modificări făcute de ChatGPT</string>
+    <string name="chatgpt_link_changes_footer">Modificările de la ChatGPT apar aici când Fud AI este deschis.</string>
+    <string name="chatgpt_link_added">Adăugat</string>
+    <string name="chatgpt_link_changed">Modificat</string>
+    <string name="chatgpt_link_deleted">Șters</string>
+    <string name="chatgpt_link_turn_off">Dezactivează și șterge copia</string>
+</resources>

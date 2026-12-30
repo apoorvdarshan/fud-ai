@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatgpt_link_title">连接 ChatGPT</string>
+    <string name="chatgpt_link_intro">向 ChatGPT 询问你的日记，并让它添加或更改食物。可在手机和电脑上的 ChatGPT 中使用。</string>
+    <string name="chatgpt_link_copied">为实现此功能，Fud AI 会在其服务器上保存你最近 90 天的食物、饮水和目标的加密副本。照片、备注、体重和锻炼绝不会被复制。</string>
+    <string name="chatgpt_link_shared">ChatGPT 读取的内容会发送给 OpenAI。你可以随时关闭，副本将被删除。</string>
+    <string name="chatgpt_link_turn_on">开启</string>
+    <string name="chatgpt_link_step_open">在 ChatGPT 中打开 Plugins，选择 Fud AI。</string>
+    <string name="chatgpt_link_step_code">点按 Connect，然后输入此代码。</string>
+    <string name="chatgpt_link_warning">只在 ChatGPT 打开的 Fud AI 页面上输入此代码。</string>
+    <string name="chatgpt_link_valid_until">代码有效期至 %1$s</string>
+    <string name="chatgpt_link_copy_code">复制代码</string>
+    <string name="chatgpt_link_new_code">新代码</string>
+    <string name="chatgpt_link_open">打开 ChatGPT</string>
+    <string name="chatgpt_link_connected">已连接</string>
+    <string name="chatgpt_link_last_used">ChatGPT 上次使用：%1$s</string>
+    <string name="chatgpt_link_writes">允许 ChatGPT 进行更改</string>
+    <string name="chatgpt_link_changes">ChatGPT 的更改</string>
+    <string name="chatgpt_link_changes_footer">当 Fud AI 打开时，ChatGPT 的更改会显示在这里。</string>
+    <string name="chatgpt_link_added">已添加</string>
+    <string name="chatgpt_link_changed">已更改</string>
+    <string name="chatgpt_link_deleted">已删除</string>
+    <string name="chatgpt_link_turn_off">关闭并删除副本</string>
+</resources>

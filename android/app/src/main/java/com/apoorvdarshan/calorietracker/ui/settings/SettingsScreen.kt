@@ -671,6 +671,10 @@ fun SettingsScreen(
                 ComputerLinkSettings(container.computerLink)
             }
 
+            if (selectedCategory == SettingsCategory.CHATGPT_LINK) {
+                ChatGptLinkSettings(container.chatGptLink, ui.waterUnit)
+            }
+
             // Section 6 — Health & Data (matches iOS Section "Health & Data")
             if (selectedCategory == SettingsCategory.HEALTH_DATA) {
             SectionCard {

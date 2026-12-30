@@ -91,9 +91,9 @@ class FoodRepository(
             }
         }
 
-    suspend fun addEntry(entry: FoodEntry): Boolean {
-        // A running fast only stops food eaten now, not a meal planned for a later day.
-        if (!prefs.appendFoodEntry(entry, duringFast = FoodPlanning.isPlanned(entry))) return false
+    /** A running fast only stops food eaten now, not a meal planned for a later day. */
+    suspend fun addEntry(entry: FoodEntry, duringFast: Boolean = FoodPlanning.isPlanned(entry)): Boolean {
+        if (!prefs.appendFoodEntry(entry, duringFast)) return false
         // Don't hold Log on Health Connect: a stalled binder call froze the Review Food sheet.
         healthRetry.syncInBackground(entry, isUpdate = false)
         onFoodLogged?.invoke(entry)

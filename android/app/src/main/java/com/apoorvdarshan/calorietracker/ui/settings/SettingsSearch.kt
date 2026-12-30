@@ -192,6 +192,8 @@ private class SettingsIndex(res: Resources) {
         SettingsCategory.COMPUTER_LINK.add(S.computer_link_computers, S.computer_link_asks_first, S.computer_link_tailscale,
             S.computer_link_later, S.computer_link_app, S.computer_link_ai_app,
             aliases = "MCP Claude Code Codex agent remote control mac PC laptop desktop Linux terminal download")
+        SettingsCategory.CHATGPT_LINK.add(S.chatgpt_link_writes, S.chatgpt_link_changes, S.chatgpt_link_turn_off,
+            aliases = "OpenAI GPT plugin app code connect sync AI chat")
         with(SettingsCategory.APP_PREFERENCES) {
             add(S.settings_hide_voice_shortcut, S.settings_hide_barcode_photo, S.settings_haptics,
                 S.settings_appearance, S.settings_appearance_dark, S.settings_appearance_light, S.settings_app_language,

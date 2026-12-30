@@ -82,6 +82,7 @@ private struct SettingsIndex {
         add(.voiceAssistant, ["Color", "Personality"], "mascot", .mascot, table: "VoiceMascot",
             choices: [String(localized: "Name"), String(localized: "Customize")])
         add(.computerLink, ["Connected Computers", "Ask Before Deletes and Settings", "Also Use Tailscale", "Save for Later", "Fud AI for Mac and Windows", "Connect an AI App"], "MCP Claude Code Codex agent remote control mac PC laptop desktop Linux terminal download", table: "ComputerLink")
+        add(.chatGPTLink, ["Let ChatGPT Make Changes", "Changes by ChatGPT"], "OpenAI plugin GPT code link AI chat", table: "ChatGPTLink")
         add(.appPreferences, ["Appearance", "Theme Color", "Hide in-app voice shortcut", "Hide barcode product photos"], "light dark mode")
         add(.appPreferences, ["Nutrient Colors"], "colour macros protein carbs fat", .nutrientColors, table: NutrientColors.table)
         add(.appPreferences, ["Haptics"], "vibration", table: "Haptics")

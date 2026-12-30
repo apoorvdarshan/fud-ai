@@ -274,6 +274,8 @@ struct ProfileView: View {
                 VoiceAssistantSettingsView(target: target).readableWidth().background(AppColors.appBackground)
             } else if category == .computerLink {
                 ComputerLinkSettingsView().readableWidth().background(AppColors.appBackground)
+            } else if category == .chatGPTLink {
+                ChatGPTLinkSettingsView().readableWidth().background(AppColors.appBackground)
             } else {
                 let page = ProfileView(updateState: $updateState, unreadUpdate: unreadUpdate,
                                        refreshUpdateState: refreshUpdateState, settingsCategory: category, target: target)
@@ -1179,6 +1181,7 @@ struct ProfileView: View {
                         cloudBackupService.turnOffAfterDeleteAllData()
                         bluetoothScaleManager?.resetAfterDeleteAllData()
                         ComputerLink.shared.reset()
+                        await ChatGPTLink.shared.turnOff()
                         AIProviderSettings.deleteAllData()
                         SpeechSettings.deleteAllData()
                         FoodDataCentralSettings.setAPIKey(nil)

@@ -374,11 +374,12 @@ class FoodStore {
 
     // MARK: - CRUD
 
+    /// `evenDuringFast` is for food ChatGPT already told the person it saved.
     @discardableResult
-    func addEntry(_ entry: FoodEntry) -> Bool {
+    func addEntry(_ entry: FoodEntry, evenDuringFast: Bool = false) -> Bool {
         guard !isPersistenceBlocked else { return false }
         // A fast stops food eaten now, not a meal planned for a later day (#840).
-        guard MealPlanning.isPlanned(entry.timestamp, now: now())
+        guard evenDuringFast || MealPlanning.isPlanned(entry.timestamp, now: now())
                 || FastingStore.persistedActiveSession(defaults: defaults) == nil else { return false }
         var entry = entry
         let previousFilenames = Set(entry.allImageFilenames)

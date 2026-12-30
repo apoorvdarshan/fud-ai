@@ -74,6 +74,7 @@ import com.apoorvdarshan.calorietracker.services.FoodImageDecoder
 import com.apoorvdarshan.calorietracker.services.FoodImageStore
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import com.apoorvdarshan.calorietracker.services.ai.MissingNutrients
+import com.apoorvdarshan.calorietracker.services.scale.KitchenScaleAmount
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.FullScreenImageViewer
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
@@ -482,6 +483,12 @@ fun FoodResultSheet(
                         servingUnitOptions = ServingUnitOption.adding(unit, servingUnitOptions)
                         selectedServingUnitId = unit.id
                         servingQuantityText = ServingUnitOption.formatQuantity(servingGrams / unit.gramsPerUnit)
+                    },
+                    onScaleWeight = { grams ->
+                        val unit = KitchenScaleAmount.unitFor(selectedServingOption)
+                        servingGrams = grams
+                        selectedServingUnitId = unit.id
+                        servingQuantityText = ServingUnitOption.formatQuantity(grams / unit.gramsPerUnit)
                     },
                     gramUnit = stringResource(R.string.unit_g)
                 )

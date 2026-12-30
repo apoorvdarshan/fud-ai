@@ -18,7 +18,7 @@
 		<string>_fudai._tcp</string>
 	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Fud AI uses Bluetooth to read your weight from your smart scale while the app is open.</string>
+	<string>Fud AI uses Bluetooth to read your smart scale or kitchen scale while the app is open.</string>
 	<key>CFBundleDisplayName</key>
 	<string>$(APP_DISPLAY_NAME)</string>
 	<key>NSHealthShareUsageDescription</key>

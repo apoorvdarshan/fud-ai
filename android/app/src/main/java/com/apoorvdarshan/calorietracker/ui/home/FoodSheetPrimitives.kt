@@ -126,6 +126,7 @@ import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.OnCalorie
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import com.apoorvdarshan.calorietracker.ui.components.stacksForLargeText
+import com.apoorvdarshan.calorietracker.ui.scale.KitchenScaleButton
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.clockTimePattern
 import com.apoorvdarshan.calorietracker.ui.util.mediumDateFormatter
@@ -887,6 +888,8 @@ internal fun ServingQuantityCard(
     onMenuExpandedChange: (Boolean) -> Unit,
     /** Adds a unit the user names, such as "yogurt" (#843). It needs the food's weight, like grams. */
     onAddUnit: (ServingUnitOption) -> Unit,
+    /** The weight a kitchen scale gave, in grams. */
+    onScaleWeight: (Double) -> Unit,
     gramUnit: String
 ) {
     var addingUnit by rememberSaveable { mutableStateOf(false) }
@@ -1101,6 +1104,10 @@ internal fun ServingQuantityCard(
                 },
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             )
+        }
+
+        if (allowGramUnit) {
+            KitchenScaleButton(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp), selectedOption, onScaleWeight)
         }
 
         if (showGramTotal && !selectedOption.isGramUnit) {

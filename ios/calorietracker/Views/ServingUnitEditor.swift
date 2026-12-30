@@ -38,13 +38,16 @@ struct ServingUnitEditor: View {
     var body: some View {
         let isLarge = typeSize.isAccessibilitySize
         let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 8))
-        layout {
-            Text("Quantity")
-            if !isLarge { Spacer(minLength: 0) }
-            HStack(spacing: 10) {
-                quantityField
-                unitControl
+        VStack(alignment: .leading, spacing: 6) {
+            layout {
+                Text("Quantity")
+                if !isLarge { Spacer(minLength: 0) }
+                HStack(spacing: 10) {
+                    quantityField
+                    unitControl
+                }
             }
+            if allowsGramUnit { KitchenScaleButton(unit: selectedOption, onUse: useScale) }
         }
         .sheet(isPresented: $isAddingUnit) {
             AddServingUnitSheet(
@@ -153,6 +156,14 @@ struct ServingUnitEditor: View {
         unitOptions = ServingUnitOption.adding(unit, to: unitOptions)
         selectedUnitID = unit.id
         quantityText = Self.formatQuantity(servingSizeGrams / unit.gramsPerUnit)
+    }
+
+    /// The weight from a kitchen scale, in the chosen unit when that is a measure and in grams otherwise.
+    private func useScale(_ grams: Double) {
+        let unit = KitchenScaleAmount.unit(for: selectedOption)
+        servingSizeGrams = grams
+        selectedUnitID = unit.id
+        quantityText = Self.formatQuantity(grams / unit.gramsPerUnit)
     }
 
     private func syncQuantityTextToSelectedUnit() {

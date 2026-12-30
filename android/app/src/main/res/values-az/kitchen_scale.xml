@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Mətbəx tərəzisindən istifadə et</string>
+    <string name="kitchen_scale_title">Mətbəx tərəzisi</string>
+    <string name="kitchen_scale_searching">Mətbəx tərəzisi axtarılır…</string>
+    <string name="kitchen_scale_search_note">Tərəzini yandır və telefonuna yaxın saxla. Tərəzinin öz tətbiqi açıqdırsa, əvvəlcə onu bağla.</string>
+    <string name="kitchen_scale_not_found">Hələ mətbəx tərəzisi tapılmayıb.</string>
+    <string name="kitchen_scale_connecting">Tərəziyə qoşulur…</string>
+    <string name="kitchen_scale_tap_to_use">Bu tərəzidən istifadə etmək üçün toxun</string>
+    <string name="kitchen_scale_tare">Dara</string>
+    <string name="kitchen_scale_tare_note">Dara kasa və ya boşqab üçün burada sıfırdan başlayır. Tərəzinin öz ekranı dəyişmir.</string>
+    <string name="kitchen_scale_use_weight">%1$s istifadə et</string>
+    <string name="kitchen_scale_steady">Sabit</string>
+    <string name="kitchen_scale_settling">Sabitləşir…</string>
+    <string name="kitchen_scale_lost">Bağlantı kəsildi. Tərəzini yenidən yandır.</string>
+    <string name="kitchen_scale_unreadable">Bu tərəzi qoşuldu, amma Fud AI onun çəkisini oxuya bilmir.</string>
+    <string name="kitchen_scale_not_yet">%1$s hələ Fud AI ilə işləmir.</string>
+    <string name="kitchen_scale_other">Başqa tərəzidən istifadə et</string>
+    <string name="kitchen_scale_supported">İşləyən tərəzilər</string>
+    <string name="kitchen_scale_supported_note">Fud AI ilə yalnız bəzi mətbəx tərəziləri işləyir:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth sönülüdür. Mətbəx tərəzisindən istifadə etmək üçün onu yandır.</string>
+    <string name="kitchen_scale_problem_unauthorized">Mətbəx tərəzini oxumaq üçün Fud AI-yə Bluetooth icazəsi lazımdır.</string>
+    <string name="kitchen_scale_problem_unsupported">Bu cihazda Bluetooth yoxdur.</string>
+</resources>

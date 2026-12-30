@@ -63,6 +63,7 @@ import com.apoorvdarshan.calorietracker.models.applyingIngredientChanges
 import com.apoorvdarshan.calorietracker.models.withMicros
 import com.apoorvdarshan.calorietracker.services.ai.FoodAnalysis
 import com.apoorvdarshan.calorietracker.services.ai.MissingNutrients
+import com.apoorvdarshan.calorietracker.services.scale.KitchenScaleAmount
 import com.apoorvdarshan.calorietracker.ui.components.AppLayout
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialog
 import com.apoorvdarshan.calorietracker.ui.components.FudGlassDialogActions
@@ -461,6 +462,12 @@ fun EditFoodEntrySheet(
                         servingUnitOptions = ServingUnitOption.adding(unit, servingUnitOptions)
                         selectedServingUnitId = unit.id
                         servingQuantityText = ServingUnitOption.formatQuantity(servingGrams / unit.gramsPerUnit)
+                    },
+                    onScaleWeight = { grams ->
+                        val unit = KitchenScaleAmount.unitFor(selectedServingOption)
+                        servingGrams = grams
+                        selectedServingUnitId = unit.id
+                        servingQuantityText = ServingUnitOption.formatQuantity(grams / unit.gramsPerUnit)
                     },
                     gramUnit = stringResource(R.string.unit_g)
                 )

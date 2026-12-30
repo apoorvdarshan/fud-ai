@@ -73,6 +73,7 @@ import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.components.energyUnitLabel
 import com.apoorvdarshan.calorietracker.ui.components.rememberFoodThumbnail
+import com.apoorvdarshan.calorietracker.ui.scale.KitchenScaleButton
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import com.apoorvdarshan.calorietracker.ui.util.gramsText
 import kotlin.math.roundToInt
@@ -422,6 +423,7 @@ internal fun MealIngredientEditorDialog(
                 IngredientField(stringResource(R.string.sheet_name), name, { name = it })
                 val gramUnit = stringResource(R.string.unit_g)
                 IngredientNumberField(stringResource(R.string.ingredients_weight), numbers.grams, { numbers = numbers.withWeight(it) }, gramUnit, SumRule.ingredientWeight, calculator)
+                KitchenScaleButton { numbers = numbers.withWeight(MacroValueFormatter.string(it)) }
                 IngredientNumberField(stringResource(R.string.nutrition_label_calories), numbers.calories, { numbers = numbers.copy(calories = it).rebased() }, energyUnitLabel(), SumRule.energy, calculator)
                 IngredientNumberField(stringResource(R.string.nutrition_label_protein), numbers.protein, { numbers = numbers.copy(protein = it).rebased() }, gramUnit, SumRule.macro, calculator)
                 IngredientNumberField(stringResource(R.string.nutrition_label_carbs), numbers.carbs, { numbers = numbers.copy(carbs = it).rebased() }, gramUnit, SumRule.macro, calculator)

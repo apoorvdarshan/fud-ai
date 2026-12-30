@@ -119,6 +119,8 @@ nonisolated enum ScaleDecoder {
 
     /// Every format the advertisement fits, in the order they are tried.
     private static func readings(in adv: ScaleAdvertisement) -> [Reading] {
+        // A kitchen scale weighs food, never the user (see `KitchenScaleDecoder`).
+        guard !KitchenScaleDecoder.isKitchenScale(adv.localName) else { return [] }
         var found: [Reading] = []
         if let reading = xiaomi(adv) { found.append(reading) }
         guard let mfg = adv.manufacturerData.map({ [UInt8]($0) }), mfg.count >= 4 else { return found }
@@ -334,6 +336,7 @@ nonisolated enum ScaleDecoder {
 
     /// The family a connectable scale belongs to, judged by the services it advertises.
     static func connectedFamily(serviceUUIDs: [String], localName: String?) -> ScaleFamily? {
+        if KitchenScaleDecoder.isKitchenScale(localName) { return nil }
         if serviceUUIDs.contains("181D") || serviceUUIDs.contains("181B") { return .bluetoothStandard }
         if serviceUUIDs.contains("FFB0") { return .icomonConnected }
         let name = (localName ?? "").lowercased()
@@ -459,7 +462,7 @@ nonisolated enum ScaleDecoder {
     /// count in 0.01 kg put the weight at 3 and a stable flag at 5. Boards that count
     /// in 0.1 kg put a state at 4 (2 = final) and the weight at 5.
     fileprivate static func qnConnected(_ d: [UInt8], divisor: Double) -> ScaleFrame? {
-        guard d.count >= 10, d[0] == 0x10 else { return nil }
+        guard d.count >= 10, d[0] == 0x10, !KitchenScaleDecoder.isArboleafFrame(d) else { return nil }
         let raw: Int
         let stable: Bool?
         if divisor == 10, d[4] <= 0x02 {

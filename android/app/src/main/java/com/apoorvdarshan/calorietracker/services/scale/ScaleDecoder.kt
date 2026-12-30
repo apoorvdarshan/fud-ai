@@ -122,6 +122,8 @@ object ScaleDecoder {
 
     /** Every format the advertisement fits, in the order they are tried. */
     private fun readings(adv: ScaleAdvertisement): List<Reading> {
+        // A kitchen scale weighs food, never the user (see [KitchenScaleDecoder]).
+        if (KitchenScaleDecoder.isKitchenScale(adv.localName)) return emptyList()
         val found = mutableListOf<Reading>()
         xiaomi(adv)?.let(found::add)
         val name = adv.localName.orEmpty().trim()
@@ -342,6 +344,7 @@ object ScaleDecoder {
 
     /** The family a connectable scale belongs to, judged by the services it advertises. */
     fun connectedFamily(serviceUuids: List<String>, localName: String?): ScaleFamily? {
+        if (KitchenScaleDecoder.isKitchenScale(localName)) return null
         if ("181D" in serviceUuids || "181B" in serviceUuids) return ScaleFamily.BLUETOOTH_STANDARD
         if ("FFB0" in serviceUuids) return ScaleFamily.ICOMON_CONNECTED
         val name = localName.orEmpty().lowercase()
@@ -462,7 +465,7 @@ object ScaleDecoder {
      *  in 0.01 kg put the weight at 3 and a stable flag at 5. Boards that count in 0.1 kg
      *  put a state at 4 (2 = final) and the weight at 5. */
     private fun qnConnected(d: IntArray, divisor: Double): ScaleFrame? {
-        if (d.size < 10 || d[0] != 0x10) return null
+        if (d.size < 10 || d[0] != 0x10 || KitchenScaleDecoder.isArboleafFrame(d)) return null
         val raw: Int
         val stable: Boolean?
         if (divisor == 10.0 && d[4] <= 0x02) {

@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Utiliser une balance de cuisine</string>
+    <string name="kitchen_scale_title">Balance de cuisine</string>
+    <string name="kitchen_scale_searching">Recherche de votre balance de cuisine…</string>
+    <string name="kitchen_scale_search_note">Allumez la balance et gardez-la près de votre téléphone. Si sa propre app est ouverte, fermez-la d’abord.</string>
+    <string name="kitchen_scale_not_found">Aucune balance de cuisine trouvée pour l’instant.</string>
+    <string name="kitchen_scale_connecting">Connexion à la balance…</string>
+    <string name="kitchen_scale_tap_to_use">Touchez pour utiliser cette balance</string>
+    <string name="kitchen_scale_tare">Tare</string>
+    <string name="kitchen_scale_tare_note">Tare repart de zéro ici, pour un bol ou une assiette. L’affichage de la balance ne change pas.</string>
+    <string name="kitchen_scale_use_weight">Utiliser %1$s</string>
+    <string name="kitchen_scale_steady">Stable</string>
+    <string name="kitchen_scale_settling">Stabilisation…</string>
+    <string name="kitchen_scale_lost">Connexion perdue. Rallumez votre balance.</string>
+    <string name="kitchen_scale_unreadable">Cette balance est connectée, mais Fud AI ne peut pas lire son poids.</string>
+    <string name="kitchen_scale_not_yet">%1$s ne fonctionne pas encore avec Fud AI.</string>
+    <string name="kitchen_scale_other">Utiliser une autre balance</string>
+    <string name="kitchen_scale_supported">Balances compatibles</string>
+    <string name="kitchen_scale_supported_note">Seules certaines balances de cuisine fonctionnent avec Fud AI :</string>
+    <string name="kitchen_scale_problem_off">Le Bluetooth est désactivé. Activez-le pour utiliser votre balance de cuisine.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI a besoin de l’accès au Bluetooth pour lire votre balance de cuisine.</string>
+    <string name="kitchen_scale_problem_unsupported">Le Bluetooth n’est pas disponible sur cet appareil.</string>
+</resources>

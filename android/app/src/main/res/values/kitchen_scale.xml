@@ -1,0 +1,29 @@
+<resources>
+    <!-- The kitchen scale button under a food's amount, and its sheet. Shares its words with the iOS app's KitchenScale.xcstrings. -->
+    <string name="kitchen_scale_use">Use Kitchen Scale</string>
+    <string name="kitchen_scale_title">Kitchen Scale</string>
+    <string name="kitchen_scale_searching">Looking for your kitchen scale…</string>
+    <string name="kitchen_scale_search_note">Turn the scale on and keep it near your phone. If its own app is open, close that app first.</string>
+    <string name="kitchen_scale_not_found">No kitchen scale found yet.</string>
+    <string name="kitchen_scale_connecting">Connecting to your scale…</string>
+    <string name="kitchen_scale_tap_to_use">Tap to use this scale</string>
+    <!-- Button that counts the weight from zero, for a bowl or plate already on the scale. -->
+    <string name="kitchen_scale_tare">Tare</string>
+    <string name="kitchen_scale_tare_note">Tare starts from zero here, for a bowl or plate. Your scale\'s own display doesn\'t change.</string>
+    <!-- Button that puts the weight into the food's amount. The placeholder is a weight with its unit, such as 143 g. -->
+    <string name="kitchen_scale_use_weight">Use %1$s</string>
+    <!-- The weight on the scale has stopped changing. -->
+    <string name="kitchen_scale_steady">Steady</string>
+    <!-- The weight on the scale is still changing. -->
+    <string name="kitchen_scale_settling">Settling…</string>
+    <string name="kitchen_scale_lost">Connection lost. Turn your scale back on.</string>
+    <string name="kitchen_scale_unreadable">This scale connected, but Fud AI can\'t read its weight.</string>
+    <!-- The placeholder is the Bluetooth name of a coffee scale, such as Decent Scale. -->
+    <string name="kitchen_scale_not_yet">%1$s doesn\'t work with Fud AI yet.</string>
+    <string name="kitchen_scale_other">Use Another Scale</string>
+    <string name="kitchen_scale_supported">Scales That Work</string>
+    <string name="kitchen_scale_supported_note">Only some kitchen scales work with Fud AI:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth is off. Turn it on to use your kitchen scale.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI needs Bluetooth access to read your kitchen scale.</string>
+    <string name="kitchen_scale_problem_unsupported">Bluetooth isn\'t available on this device.</string>
+</resources>

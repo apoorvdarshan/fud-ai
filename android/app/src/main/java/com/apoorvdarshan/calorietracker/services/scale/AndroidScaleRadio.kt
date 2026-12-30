@@ -37,8 +37,13 @@ import java.util.UUID
  *
  * @param usesRadio false under instrumentation, where nothing may touch Bluetooth or ask
  *   for a permission.
+ * @param notifyCharacteristics what to subscribe to once connected, by service.
  */
-class AndroidScaleRadio(context: Context, private val usesRadio: Boolean = true) : ScaleRadio {
+class AndroidScaleRadio(
+    context: Context,
+    private val usesRadio: Boolean = true,
+    private val notifyCharacteristics: Map<String, List<String>> = ScaleDecoder.notifyCharacteristics,
+) : ScaleRadio {
     private val context = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
 
@@ -296,7 +301,7 @@ class AndroidScaleRadio(context: Context, private val usesRadio: Boolean = true)
                         "${short(it.uuid)}[${ScaleAdvertisementParser.propertyLetters(it.properties)}]"
                     }
                 )
-                val wanted = ScaleDecoder.notifyCharacteristics[serviceUuid] ?: continue
+                val wanted = notifyCharacteristics[serviceUuid] ?: continue
                 for (characteristic in characteristics) {
                     if (short(characteristic.uuid) in wanted && characteristic.properties and CAN_NOTIFY_OR_INDICATE != 0) {
                         pendingSubscriptions.addLast(characteristic)

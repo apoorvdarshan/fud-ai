@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Usar báscula de cocina</string>
+    <string name="kitchen_scale_title">Báscula de cocina</string>
+    <string name="kitchen_scale_searching">Buscando tu báscula de cocina…</string>
+    <string name="kitchen_scale_search_note">Enciende la báscula y tenla cerca del teléfono. Si su propia app está abierta, ciérrala primero.</string>
+    <string name="kitchen_scale_not_found">Aún no se encontró ninguna báscula de cocina.</string>
+    <string name="kitchen_scale_connecting">Conectando con la báscula…</string>
+    <string name="kitchen_scale_tap_to_use">Toca para usar esta báscula</string>
+    <string name="kitchen_scale_tare">Tara</string>
+    <string name="kitchen_scale_tare_note">Tara empieza de cero aquí, para un bol o un plato. La pantalla de la báscula no cambia.</string>
+    <string name="kitchen_scale_use_weight">Usar %1$s</string>
+    <string name="kitchen_scale_steady">Estable</string>
+    <string name="kitchen_scale_settling">Estabilizándose…</string>
+    <string name="kitchen_scale_lost">Se perdió la conexión. Vuelve a encender la báscula.</string>
+    <string name="kitchen_scale_unreadable">Esta báscula se conectó, pero Fud AI no puede leer su peso.</string>
+    <string name="kitchen_scale_not_yet">%1$s aún no funciona con Fud AI.</string>
+    <string name="kitchen_scale_other">Usar otra báscula</string>
+    <string name="kitchen_scale_supported">Básculas compatibles</string>
+    <string name="kitchen_scale_supported_note">Solo algunas básculas de cocina funcionan con Fud AI:</string>
+    <string name="kitchen_scale_problem_off">El Bluetooth está desactivado. Actívalo para usar tu báscula de cocina.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI necesita acceso al Bluetooth para leer tu báscula de cocina.</string>
+    <string name="kitchen_scale_problem_unsupported">El Bluetooth no está disponible en este dispositivo.</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">استخدام ميزان المطبخ</string>
+    <string name="kitchen_scale_title">ميزان المطبخ</string>
+    <string name="kitchen_scale_searching">جارٍ البحث عن ميزان المطبخ…</string>
+    <string name="kitchen_scale_search_note">شغّل الميزان وأبقِه قريبًا من هاتفك. إذا كان تطبيقه مفتوحًا، فأغلقه أولًا.</string>
+    <string name="kitchen_scale_not_found">لم يُعثر على ميزان مطبخ بعد.</string>
+    <string name="kitchen_scale_connecting">جارٍ الاتصال بالميزان…</string>
+    <string name="kitchen_scale_tap_to_use">اضغط لاستخدام هذا الميزان</string>
+    <string name="kitchen_scale_tare">تصفير الوزن</string>
+    <string name="kitchen_scale_tare_note">يبدأ «تصفير الوزن» من الصفر هنا، لوعاء أو طبق. لا تتغير شاشة الميزان نفسه.</string>
+    <string name="kitchen_scale_use_weight">استخدام %1$s</string>
+    <string name="kitchen_scale_steady">ثابت</string>
+    <string name="kitchen_scale_settling">بانتظار الثبات…</string>
+    <string name="kitchen_scale_lost">انقطع الاتصال. شغّل الميزان من جديد.</string>
+    <string name="kitchen_scale_unreadable">اتصل هذا الميزان، لكن Fud AI لا يستطيع قراءة وزنه.</string>
+    <string name="kitchen_scale_not_yet">لا يعمل %1$s مع Fud AI بعد.</string>
+    <string name="kitchen_scale_other">استخدام ميزان آخر</string>
+    <string name="kitchen_scale_supported">الموازين المدعومة</string>
+    <string name="kitchen_scale_supported_note">تعمل بعض موازين المطبخ فقط مع Fud AI:</string>
+    <string name="kitchen_scale_problem_off">البلوتوث متوقف. شغّله لاستخدام ميزان المطبخ.</string>
+    <string name="kitchen_scale_problem_unauthorized">يحتاج Fud AI إلى إذن البلوتوث لقراءة ميزان المطبخ.</string>
+    <string name="kitchen_scale_problem_unsupported">البلوتوث غير متاح على هذا الجهاز.</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Зважити на кухонних вагах</string>
+    <string name="kitchen_scale_title">Кухонні ваги</string>
+    <string name="kitchen_scale_searching">Пошук кухонних ваг…</string>
+    <string name="kitchen_scale_search_note">Увімкніть ваги й тримайте їх біля телефона. Якщо відкрито їхній власний застосунок, спершу закрийте його.</string>
+    <string name="kitchen_scale_not_found">Кухонних ваг поки не знайдено.</string>
+    <string name="kitchen_scale_connecting">Підключення до ваг…</string>
+    <string name="kitchen_scale_tap_to_use">Торкніться, щоб використати ці ваги</string>
+    <string name="kitchen_scale_tare">Тара</string>
+    <string name="kitchen_scale_tare_note">Тара починає відлік з нуля тут, наприклад для миски чи тарілки. Показ на самих вагах не змінюється.</string>
+    <string name="kitchen_scale_use_weight">Використати %1$s</string>
+    <string name="kitchen_scale_steady">Стабільно</string>
+    <string name="kitchen_scale_settling">Стабілізується…</string>
+    <string name="kitchen_scale_lost">З’єднання втрачено. Знову ввімкніть ваги.</string>
+    <string name="kitchen_scale_unreadable">Ваги підключено, але Fud AI не може прочитати їхні показання.</string>
+    <string name="kitchen_scale_not_yet">%1$s поки не працює з Fud AI.</string>
+    <string name="kitchen_scale_other">Інші ваги</string>
+    <string name="kitchen_scale_supported">Підтримувані ваги</string>
+    <string name="kitchen_scale_supported_note">З Fud AI працюють лише деякі кухонні ваги:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth вимкнено. Увімкніть його, щоб використовувати кухонні ваги.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI потрібен доступ до Bluetooth, щоб читати показання кухонних ваг.</string>
+    <string name="kitchen_scale_problem_unsupported">Bluetooth недоступний на цьому пристрої.</string>
+</resources>

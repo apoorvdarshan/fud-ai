@@ -388,6 +388,12 @@ struct HomeView: View {
         return reconstructedMaintenance.calories
     }
 
+    /// A planned day has nothing to explain yet.
+    private var explainDial: (title: String, open: () -> Void)? {
+        guard !isPlannedDay else { return nil }
+        return (CalorieBreakdownSheet.title(isToday: isToday), { showCalorieBreakdown = true })
+    }
+
     private var calorieBreakdownSheet: some View {
         CalorieBreakdownSheet(
             isToday: isToday,
@@ -904,6 +910,7 @@ struct HomeView: View {
 
     var body: some View {
         homeContent
+            .sheet(isPresented: $showCalorieBreakdown) { calorieBreakdownSheet }
             .alert(Text("replaceDraft", tableName: "LabelDraft"), isPresented: $confirmLabelReplacement) {
                 Button(role: .destructive) {
                     startLabelCapture(barcode: pendingLabelBarcode)
@@ -1011,7 +1018,7 @@ struct HomeView: View {
                             launchFillEpoch: launchFillEpoch,
                             forecast: isToday ? weightForecast : nil,
                             onForecastTap: { assistantNavigator.showWeightForecast() },
-                            onExplain: isPlannedDay ? nil : (CalorieBreakdownSheet.title(isToday: isToday), { showCalorieBreakdown = true })
+                            onExplain: explainDial
                         )
                             .frame(maxWidth: .infinity)
                             .contentShape(Rectangle())
@@ -1540,7 +1547,6 @@ struct HomeView: View {
             .sheet(isPresented: $showNutritionDetail) {
                 NutritionDetailView(date: selectedDate, homeTopNutrientsRaw: $homeTopNutrientsRaw)
             }
-            .sheet(isPresented: $showCalorieBreakdown) { calorieBreakdownSheet }
             .task { await openScreenshotNutritionIfRequested() }
             .sheet(isPresented: $showCustomWaterLog) {
                 WaterCustomAmountSheet(unit: waterUnit, onAdd: logWater)

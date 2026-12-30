@@ -1,5 +1,7 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import com.apoorvdarshan.calorietracker.models.CardioDistanceEntry
+import com.apoorvdarshan.calorietracker.models.CardioDistanceProgress
 import com.apoorvdarshan.calorietracker.ui.components.ScrollEdge
 import com.apoorvdarshan.calorietracker.ui.components.glassBackdrop
 import com.apoorvdarshan.calorietracker.ui.components.rememberGlassBackdrop
@@ -325,13 +327,25 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         ensureActive()
         stepsReadable = readable
     }
+    val workoutState by container.workoutRepository.state.collectAsState(initial = null)
+    val weekStartsOnMonday by container.prefs.weekStartsOnMonday.collectAsState(initial = true)
+    // null until worked out, so a restored Distance selection isn't reset early.
+    val distanceEntries by androidx.compose.runtime.produceState<List<CardioDistanceEntry>?>(
+        null, workoutState, importedWorkouts, foregroundEpoch
+    ) {
+        val state = workoutState ?: return@produceState
+        value = withContext(Dispatchers.Default) {
+            CardioDistanceProgress.entries(state.dayPlans, state.completedSessions, importedWorkouts)
+        }
+    }
     val availableMetrics = availableProgressMetrics(
         bodyFatAvailable = bodyFatAvailable,
         workoutHistoryAvailable = reliableWorkoutBurnSessions.isNotEmpty() || importedWorkouts.isNotEmpty(),
-        stepsAvailable = stepsReadable == true
+        stepsAvailable = stepsReadable == true,
+        distanceAvailable = distanceEntries?.let { CardioDistanceProgress.sports(it).isNotEmpty() } == true
     )
-    LaunchedEffect(availableMetrics, selectedMetric, stepsReadable) {
-        if (stepsReadable != null && selectedMetric !in availableMetrics) {
+    LaunchedEffect(availableMetrics, selectedMetric, stepsReadable, distanceEntries == null) {
+        if (stepsReadable != null && distanceEntries != null && selectedMetric !in availableMetrics) {
             selectedMetric = ProgressMetric.WEIGHT
         }
     }
@@ -586,6 +600,19 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                             )
                         }
                     }
+                    ProgressMetric.DISTANCE -> distanceEntries?.let { entries ->
+                        item {
+                            AppCard {
+                                CardioDistanceSection(
+                                    entries = entries,
+                                    start = rangeStartDate,
+                                    end = minOf(rangeEndDate, LocalDate.now()),
+                                    metric = heightUnit != "ftin",
+                                    firstDayOfWeek = if (weekStartsOnMonday) java.time.DayOfWeek.MONDAY else java.time.DayOfWeek.SUNDAY
+                                )
+                            }
+                        }
+                    }
                 }
 
                 // 4. The history affordance follows the selected metric instead of stacking
@@ -627,7 +654,7 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                             )
                         }
                     }
-                    ProgressMetric.STEPS -> Unit
+                    ProgressMetric.STEPS, ProgressMetric.DISTANCE -> Unit
                 }
 
                 ui.weightForecast?.let { forecast ->
@@ -788,6 +815,7 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
     if (showAllWorkouts) {
         AllWorkoutHistorySheet(
             entries = reliableWorkoutBurnSessions,
+            useMetricDistance = heightUnit != "ftin",
             onRequestDelete = { workoutPendingDelete = it },
             onDismiss = { showAllWorkouts = false }
         )

@@ -6,6 +6,7 @@ import java.math.RoundingMode
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.floor
+import kotlin.math.roundToLong
 
 /** How a sport's rate is shown. */
 enum class CardioRate { PACE, SPEED, PACE_100, PACE_500 }
@@ -76,6 +77,13 @@ object CardioDistance {
     /** [meters] when it can be a distance, else null. */
     fun valid(meters: Double?): Double? = meters?.takeIf { it.isFinite() && it > 0.0 && it <= MAX_METERS }
 
+    /** Meters from an AI tool's distance_km; null when it can't be a distance of [itemId]. */
+    fun fromKilometers(kilometers: Double?, itemId: String?): Double? =
+        if (itemId == null || sport(itemId) == null) null else valid(kilometers?.let { it * 1_000 })
+
+    /** What AI tools read as distance_km, with 2 decimals. */
+    fun kilometers(meters: Double?): Double? = valid(meters)?.let { (it / 10).roundToLong() / 100.0 }?.takeIf { it > 0 }
+
     private fun validSeconds(seconds: Double?): Double? = seconds?.takeIf { it.isFinite() && it > 0.0 }
 
     /** What a distance of [sport] is typed and shown in; null is a workout of no known sport. */
@@ -96,8 +104,13 @@ object CardioDistance {
     fun rateValue(rate: CardioRate, meters: Double?, seconds: Double?, metric: Boolean): Double? {
         val distance = valid(meters) ?: return null
         val time = validSeconds(seconds) ?: return null
-        val units = distance / paceMeters(rate, metric)
-        return if (rate == CardioRate.SPEED) units / (time / 3_600.0) else time / units
+        return rateOf(rate, distance, time, metric)
+    }
+
+    /** The same for the total of several workouts, which has no upper limit. */
+    internal fun rateOf(rate: CardioRate, meters: Double, seconds: Double, metric: Boolean): Double {
+        val units = meters / paceMeters(rate, metric)
+        return if (rate == CardioRate.SPEED) units / (seconds / 3_600.0) else seconds / units
     }
 
     /** "5:13", or "30.0" for a speed. */
@@ -131,7 +144,7 @@ object CardioDistance {
     fun sanitizeInput(proposed: String, previous: String, unit: CardioDistanceUnit): String {
         val output = StringBuilder()
         var decimals = -1
-        for (character in proposed.replace(',', '.')) {
+        for (character in proposed.replace(',', '.').replace('٫', '.')) {
             val digit = Character.digit(character, 10)
             if (digit >= 0) {
                 if (decimals >= unit.decimals) continue

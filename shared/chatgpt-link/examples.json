@@ -1,0 +1,21 @@
+{
+  "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "link": "lnk_example0000000000000",
+  "blobs": [
+    {
+      "kind": "day:2026-12-30",
+      "text": "{\"foods\":[{\"id\":\"0b1f6c1e-3c55-4a53-9d0f-0c7a5f1b2d3e\",\"name\":\"Porridge with crème fraîche 🥣\",\"meal\":\"breakfast\",\"time\":\"08:15\",\"grams\":320,\"calories\":410,\"protein_g\":14.5,\"carbs_g\":62,\"fat_g\":11.25,\"nutrients\":{\"fiber\":8.1,\"sodium\":120}}],\"water_ml\":750}",
+      "blob": "AQEBAQEBAQEBAQEBDOGDWgfhG0TuDxw6cQNw4ule7er3tXXtlvY0j6g80wXN41Fi3/JqVXUSlOhTkOhB6dcsPivdrTuTF0lb5Ripj2UdMtHhQqxNklQ0PgiIV3VUzOWwAb085kMjs9zZ0s84MugTssPH8MTZwtaiP2lUeFAx+I32fk0GixGF8Eo3A2y43akIDzE8xZgVkrQRnUygqafh+f202sbrKB9+7EuRPWNw4WrHpDyMZTKpAxueWXAbxi8aROb9vt9G57rytrgqSAVB+3x1UIg3sEPx7Vv53T2bpffaePwncmAH9piy+hhAtJ1lekp9USmmc0SNdWZYxGd72khzfr9NL6LrRf34CiK6JP4nHQJFrGGt+HA5EPVlvQVF"
+    },
+    {
+      "kind": "state",
+      "text": "{\"platform\":\"ios\",\"app\":\"9.7.0\",\"time_zone\":\"Asia/Kolkata\",\"day_start_minutes\":0,\"writes\":true,\"goals\":{\"calories\":2200,\"protein_g\":150,\"carbs_g\":220,\"fat_g\":70,\"nutrients\":{\"fiber\":30}},\"water\":{\"goal_ml\":2500}}",
+      "blob": "AgICAgICAgICAgIC4App19itVzS56IDCERC1YD7FjQ3kJFrLYGf/NFlba+7yjLEPemmJt7cPoIvIuT3xE/ZH8irCuRBt8GaQeXgXC6+3Mh9LdTL4hMh5oj8cMNbRlPjFy7HblBWH1d3W7ASLJvBtvVsaT3qAyDDjkws6h35Y+7AgGm/Au8iSTnOba888YV7m348hlH8Hg5oiP+/GIS1rEw9U7x7p4p6zKmpW9i4nIc9LBOseXGU3xVmIFDhvku2eLUCCCYvPwNvO9HtJFRBH/2jtgndROE0FmMu0IsT36gFRJw84kDNpe4pqX6yjeCdl"
+    },
+    {
+      "kind": "op:17",
+      "text": "{\"name\":\"log_meal\",\"arguments\":{\"foods\":[{\"name\":\"Two boiled eggs\",\"calories\":155,\"protein_g\":12.6,\"carbs_g\":1.1,\"fat_g\":10.6,\"grams\":100}],\"meal\":\"breakfast\",\"date\":\"2026-12-30\",\"time\":\"08:15\",\"entry_ids\":[\"7d9a2f40-1f0b-4c51-8f0e-2f9f7f0c1a11\"]},\"at\":\"2026-12-30T02:45:00Z\"}",
+      "blob": "AwMDAwMDAwMDAwMDlWlSt2b3cCz8MWkZkscxZnZ02tK7ilvE79goaXcAkym5ZVOxwfRV3xPQZmAKJlg4yfQj28SCJMVXkSl1p4qbPTToqIo3v0jtIqIhPOpidVGb+JPwKOM32GcdZxYB9A7UkdGVgMjGteF+HGMJrtPrul/VglSg/ufLikwCMc8LX7CheJuIT3jkuXIEjvQgBGWcMte1gnLhvwC/IG27XX0SzgKjD+18/SX1BqUTNKFZ4ZMjA5n+4VK3AjF1OOSkS9AIQ0te24yhy/qusCcYwaD/Fc6TUhZOpG/wCMjjbqPMvr2IbsKQ3ew7XQccR2XAtrKBxWENdjEFpc+cM4RIQ1Un6sNYDdUUaIG72yn8PQzydwR09OO6cl5p1TdRYGoYm1XYPXX+kA=="
+    }
+  ]
+}

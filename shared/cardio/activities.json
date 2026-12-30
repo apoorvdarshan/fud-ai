@@ -1,0 +1,202 @@
+{
+  "activities": [
+    {
+      "id": "Running_Outdoor",
+      "sport": "run",
+      "rate": "pace"
+    },
+    {
+      "id": "Running_Treadmill",
+      "sport": "run",
+      "rate": "pace"
+    },
+    {
+      "id": "Jogging_Treadmill",
+      "sport": "run",
+      "rate": "pace"
+    },
+    {
+      "id": "Trail_Running_Walking",
+      "sport": "run",
+      "rate": "pace"
+    },
+    {
+      "id": "Walking_Outdoor",
+      "sport": "walk",
+      "rate": "pace"
+    },
+    {
+      "id": "Walking_Treadmill",
+      "sport": "walk",
+      "rate": "pace"
+    },
+    {
+      "id": "Hiking",
+      "sport": "walk",
+      "rate": "pace"
+    },
+    {
+      "id": "Bicycling",
+      "sport": "ride",
+      "rate": "speed"
+    },
+    {
+      "id": "Bicycling_Stationary",
+      "sport": "ride",
+      "rate": "speed"
+    },
+    {
+      "id": "Recumbent_Bike",
+      "sport": "ride",
+      "rate": "speed"
+    },
+    {
+      "id": "Swimming",
+      "sport": "swim",
+      "rate": "pace100"
+    },
+    {
+      "id": "Rowing_Stationary",
+      "sport": "row",
+      "rate": "pace500"
+    },
+    {
+      "id": "Elliptical_Trainer",
+      "sport": "other",
+      "rate": "speed"
+    },
+    {
+      "id": "Skating",
+      "sport": "other",
+      "rate": "speed"
+    }
+  ],
+  "imported": {
+    "run": [
+      "running",
+      "treadmill running"
+    ],
+    "walk": [
+      "walking",
+      "hiking"
+    ],
+    "ride": [
+      "cycling",
+      "stationary cycling"
+    ],
+    "swim": [
+      "pool swimming",
+      "open water swimming"
+    ],
+    "row": [
+      "rowing",
+      "rowing machine"
+    ],
+    "other": [
+      "elliptical",
+      "skating",
+      "cross-country skiing",
+      "wheelchair"
+    ]
+  },
+  "examples": [
+    {
+      "rate": "pace",
+      "imperial": false,
+      "distanceMeters": 5000,
+      "seconds": 1500,
+      "shown": "5:00"
+    },
+    {
+      "rate": "pace",
+      "imperial": true,
+      "distanceMeters": 5000,
+      "seconds": 1500,
+      "shown": "8:03"
+    },
+    {
+      "rate": "pace",
+      "imperial": false,
+      "distanceMeters": 10000,
+      "seconds": 3125,
+      "shown": "5:13"
+    },
+    {
+      "rate": "pace",
+      "imperial": true,
+      "distanceMeters": 10000,
+      "seconds": 3125,
+      "shown": "8:23"
+    },
+    {
+      "rate": "pace",
+      "imperial": false,
+      "distanceMeters": 42195,
+      "seconds": 14400,
+      "shown": "5:41"
+    },
+    {
+      "rate": "pace",
+      "imperial": true,
+      "distanceMeters": 42195,
+      "seconds": 14400,
+      "shown": "9:09"
+    },
+    {
+      "rate": "speed",
+      "imperial": false,
+      "distanceMeters": 30000,
+      "seconds": 3600,
+      "shown": "30.0"
+    },
+    {
+      "rate": "speed",
+      "imperial": true,
+      "distanceMeters": 30000,
+      "seconds": 3600,
+      "shown": "18.6"
+    },
+    {
+      "rate": "speed",
+      "imperial": false,
+      "distanceMeters": 24140.16,
+      "seconds": 4000,
+      "shown": "21.7"
+    },
+    {
+      "rate": "speed",
+      "imperial": true,
+      "distanceMeters": 24140.16,
+      "seconds": 4000,
+      "shown": "13.5"
+    },
+    {
+      "rate": "pace100",
+      "imperial": false,
+      "distanceMeters": 1500,
+      "seconds": 1800,
+      "shown": "2:00"
+    },
+    {
+      "rate": "pace100",
+      "imperial": true,
+      "distanceMeters": 1500,
+      "seconds": 1800,
+      "shown": "1:50"
+    },
+    {
+      "rate": "pace500",
+      "imperial": false,
+      "distanceMeters": 2000,
+      "seconds": 480,
+      "shown": "2:00"
+    },
+    {
+      "rate": "pace500",
+      "imperial": true,
+      "distanceMeters": 2000,
+      "seconds": 480,
+      "shown": "2:00"
+    }
+  ]
+}

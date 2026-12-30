@@ -265,8 +265,8 @@ final class ChatGPTLink {
     }
 
     /// Only while the app is on screen, and less and less often.
-    private func tryAgainLater(after error: any Error) {
-        if case ChatGPTLinkClient.Failure.server(_, let seconds?) = error { notBefore = now().addingTimeInterval(seconds) }
+    private func tryAgainLater(after error: (any Error)? = nil) {
+        if case ChatGPTLinkClient.Failure.server(_, let seconds?)? = error { notBefore = now().addingTimeInterval(seconds) }
         guard isOnScreen, retry == nil else { return }
         let wait = max(retryDelay, notBefore.timeIntervalSince(now()))
         retryDelay = min(retryDelay * 2, Self.longestRetry)
@@ -305,7 +305,10 @@ final class ChatGPTLink {
     /// False when it has to be tried again later.
     private func syncOnce(gettingChanges: Bool) async -> Bool {
         guard let secret = secrets.current, let source, let sent = record?.sent else { return true }
-        guard now() >= notBefore else { return false }
+        guard now() >= notBefore else {
+            tryAgainLater()
+            return false
+        }
         let diary = diary(source)
         let upload = await Task.detached(priority: .utility) {
             try? ChatGPTLinkContents.upload(diary, sent: sent, key: secret.key, link: secret.link)

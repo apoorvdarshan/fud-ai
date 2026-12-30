@@ -429,6 +429,9 @@ pub struct Exercise {
     /// Saved time.
     pub seconds: Option<f64>,
     pub intensity: Option<String>,
+    /// Metres (shared/cardio). Only set for an exercise that has a distance.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub distance: Option<f64>,
     /// A running or paused stopwatch: the time before `running`.
     pub elapsed: f64,
     pub running: Option<i64>,
@@ -452,6 +455,11 @@ impl Exercise {
         self.seconds
             .filter(|seconds| seconds.is_finite() && *seconds > 0.0 && self.running.is_none())
             .unwrap_or(0.0)
+    }
+
+    /// `distance_km` as the AI gets it.
+    pub fn distance_km(&self) -> Option<f64> {
+        self.distance.map(|metres| (metres / 10.0).round() / 100.0)
     }
 
     pub fn elapsed_seconds(&self, now: i64) -> f64 {

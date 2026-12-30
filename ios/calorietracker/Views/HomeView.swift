@@ -263,6 +263,8 @@ struct HomeView: View {
     @State private var weightForecast: HomeWeightForecast?
     @State private var homeEnergy: (date: Date, energy: HealthDailyEnergy)?
     @State private var homeBurnRefreshGeneration = 0
+    @State private var showCalorieBreakdown = false
+    @Environment(StrengthWorkoutStore.self) private var strengthWorkoutStore
 
     /// Force a body re-evaluation whenever profileStore.profile changes by reading it
     /// at the top of body. SwiftUI's @Observable tracking sometimes misses the access
@@ -384,6 +386,29 @@ struct HomeView: View {
         if isToday { return userProfile.maintenanceBreakdown.maintenanceCalories }
         guard let reconstructedMaintenance, reconstructedMaintenance.date == selectedDate else { return 0 }
         return reconstructedMaintenance.calories
+    }
+
+    /// A planned day has nothing to explain yet.
+    private var explainDial: (title: String, open: () -> Void)? {
+        guard !isPlannedDay else { return nil }
+        return (CalorieBreakdownSheet.title(isToday: isToday), { showCalorieBreakdown = true })
+    }
+
+    private var calorieBreakdownSheet: some View {
+        CalorieBreakdownSheet(
+            isToday: isToday,
+            breakdown: CalorieBreakdown(
+                .init(
+                    profile: userProfile,
+                    currentMaintenance: MaintenanceRecord.effective(in: maintenanceHistory, on: .now)?.calories ?? 0,
+                    dayMaintenance: selectedMaintenance, eaten: selectedCalories, energy: selectedEnergy,
+                    loggedWorkouts: strengthWorkoutStore.caloriesBurned(on: selectedDate), deficitSource: homeDeficitSource
+                ),
+                unit: energyUnit
+            ),
+            isMaintenanceSaved: maintenanceRecord != nil,
+            close: { showCalorieBreakdown = false }
+        )
     }
 
     private var reconstructionKey: String? {
@@ -885,6 +910,7 @@ struct HomeView: View {
 
     var body: some View {
         homeContent
+            .sheet(isPresented: $showCalorieBreakdown) { calorieBreakdownSheet }
             .alert(Text("replaceDraft", tableName: "LabelDraft"), isPresented: $confirmLabelReplacement) {
                 Button(role: .destructive) {
                     startLabelCapture(barcode: pendingLabelBarcode)
@@ -991,7 +1017,8 @@ struct HomeView: View {
                             steps: isPlannedDay ? nil : dailySteps,
                             launchFillEpoch: launchFillEpoch,
                             forecast: isToday ? weightForecast : nil,
-                            onForecastTap: { assistantNavigator.showWeightForecast() }
+                            onForecastTap: { assistantNavigator.showWeightForecast() },
+                            onExplain: explainDial
                         )
                             .frame(maxWidth: .infinity)
                             .contentShape(Rectangle())
@@ -1614,7 +1641,7 @@ struct HomeView: View {
         let hadOpenDestination = showCamera || showBarcodeScanner || showPhotoPicker
             || showVoicePopover || showTextPopover || showManualPopover
             || savedMealsMode != nil || showContextSheet || showMultiPhotoCaptureSheet
-            || showFastingStart || editingFastingSession != nil
+            || showCalorieBreakdown || showFastingStart || editingFastingSession != nil
 
         showCamera = false
         showBarcodeScanner = false
@@ -1627,6 +1654,7 @@ struct HomeView: View {
         showMultiPhotoCaptureSheet = false
         showCopyFromDaySheet = false
         showNutritionDetail = false
+        showCalorieBreakdown = false
         showCustomWaterLog = false
         showError = false
         showFastingStart = false
@@ -1698,7 +1726,7 @@ struct HomeView: View {
         let hadOpenDestination = showCamera || showBarcodeScanner || showPhotoPicker
             || showVoicePopover || showTextPopover || showManualPopover
             || savedMealsMode != nil || showContextSheet || showMultiPhotoCaptureSheet
-            || showCopyFromDaySheet || showFastingStart || editingFastingSession != nil
+            || showCopyFromDaySheet || showCalorieBreakdown || showFastingStart || editingFastingSession != nil
 
         showCamera = false
         showBarcodeScanner = false
@@ -1711,6 +1739,7 @@ struct HomeView: View {
         showMultiPhotoCaptureSheet = false
         showCopyFromDaySheet = false
         showNutritionDetail = false
+        showCalorieBreakdown = false
         showCustomWaterLog = false
         showError = false
         showFastingStart = false

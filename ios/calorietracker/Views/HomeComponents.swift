@@ -515,6 +515,8 @@ struct CalorieGauge: View {
     /// Where weight is heading; opens Progress.
     var forecast: HomeWeightForecast? = nil
     var onForecastTap: () -> Void = {}
+    /// Opens the sums behind the dial. Nil on a planned day, which has none.
+    var onExplain: (title: String, open: () -> Void)? = nil
 
     private let diameter: CGFloat = 188
     private let lineWidth: CGFloat = 11
@@ -643,6 +645,12 @@ struct CalorieGauge: View {
         }
         // The largest text gets the card's whole width below the arc.
         .frame(width: dynamicTypeSize.isAccessibilitySize ? nil : diameter)
+        .overlay(alignment: .topTrailing) {
+            if let onExplain { CalorieBreakdownMark(title: onExplain.title, open: onExplain.open) }
+        }
+        .overlay {
+            if let onExplain { DiaryNutritionTapTarget(action: onExplain.open) }
+        }
     }
 
     private var hasEstimates: Bool { deficit.maintenance > 0 || deficit.balance != nil }

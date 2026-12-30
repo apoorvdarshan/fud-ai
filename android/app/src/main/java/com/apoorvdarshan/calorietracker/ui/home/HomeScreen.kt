@@ -184,6 +184,7 @@ DisposableEffect(lifecycleOwner, vm) {
     var selectedFoodIds by remember { mutableStateOf<Set<UUID>>(emptySet()) }
     val selectionMode = selectedFoodIds.isNotEmpty()
     var showNutritionDetail by remember { mutableStateOf(false) }
+    var showCalorieBreakdown by remember { mutableStateOf(false) }
     var showCustomWaterLog by remember { mutableStateOf(false) }
     var showFastingStart by remember { mutableStateOf(false) }
     var editingFast by remember { mutableStateOf<FastingSession?>(null) }
@@ -401,6 +402,7 @@ DisposableEffect(lifecycleOwner, vm) {
         addMenuDestination = null
         editingEntry = null
         showNutritionDetail = false
+        showCalorieBreakdown = false
         showCustomWaterLog = false
         showFastingStart = false
         editingFast = null
@@ -656,7 +658,11 @@ DisposableEffect(lifecycleOwner, vm) {
                         steps = (ui.dailySteps ?: demo?.steps)?.takeUnless { isPlanned },
                         forecast = ui.weightForecast?.takeIf { ui.date == today }
                             ?.let { homeForecast(it, WeightForecastFormat(usesPounds = !ui.weightMetric)) },
-                        onForecastTap = { container.navigator.showWeightForecast() }
+                        onForecastTap = { container.navigator.showWeightForecast() },
+                        explain = if (isPlanned || ui.profile == null) null else {
+                            val title = calorieBreakdownTitle(isToday)
+                            remember(title) { HomeExplain(title) { showCalorieBreakdown = true } }
+                        }
                     )
                     if (isPlanned) {
                         Text(
@@ -1263,6 +1269,10 @@ DisposableEffect(lifecycleOwner, vm) {
             },
             onDismiss = { editingEntry = null }
         )
+    }
+
+    if (showCalorieBreakdown && !isPlanned) {
+        CalorieBreakdownSheet(container, ui, isToday, onDismiss = { showCalorieBreakdown = false })
     }
 
     if (showNutritionDetail) {

@@ -62,6 +62,9 @@ class AppNavigator(
     /** A food entry waiting for Home to open its edit sheet. */
     val pendingFoodEntry = MutableStateFlow<UUID?>(null)
 
+    /** The code of an invite link that opened the app (empty without one), until the challenge page takes it. */
+    val pendingChallengeInvite = MutableStateFlow<String?>(null)
+
     private val _requests = MutableSharedFlow<NavRequest>(extraBufferCapacity = 8)
     val requests: SharedFlow<NavRequest> = _requests.asSharedFlow()
 

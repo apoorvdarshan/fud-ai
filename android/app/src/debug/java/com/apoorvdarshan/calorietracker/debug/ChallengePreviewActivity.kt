@@ -14,6 +14,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.apoorvdarshan.calorietracker.models.ChallengeGroup
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupLeaderboard
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupMember
+import com.apoorvdarshan.calorietracker.models.ChallengeGroupPreview
 import com.apoorvdarshan.calorietracker.models.EnergyUnit
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeAggregate
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeCategory
@@ -28,7 +32,14 @@ import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeDaySco
 import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeInputs
 import com.apoorvdarshan.calorietracker.services.challenge.WeeklyChallengeWeekScore
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
+import com.apoorvdarshan.calorietracker.ui.progress.ChallengeGroupDialog
+import com.apoorvdarshan.calorietracker.ui.progress.ChallengeGroupDialogActions
+import com.apoorvdarshan.calorietracker.ui.progress.ChallengeGroupDialogs
+import com.apoorvdarshan.calorietracker.ui.progress.ChallengeGroupsActions
+import com.apoorvdarshan.calorietracker.ui.progress.ChallengeGroupsError
+import com.apoorvdarshan.calorietracker.ui.progress.ChallengeGroupsUiState
 import com.apoorvdarshan.calorietracker.ui.progress.ChallengeProfileDialog
+import com.apoorvdarshan.calorietracker.ui.progress.ChallengeSide
 import com.apoorvdarshan.calorietracker.ui.progress.WeeklyChallengeActions
 import com.apoorvdarshan.calorietracker.ui.progress.WeeklyChallengePage
 import com.apoorvdarshan.calorietracker.ui.progress.WeeklyChallengeUiError
@@ -44,7 +55,9 @@ import java.time.LocalDate
  *   adb shell am start -n com.apoorvdarshan.calorietracker.debug/com.apoorvdarshan.calorietracker.debug.ChallengePreviewActivity --es state fourth
  *
  * state: fourth (4th of 26), first, page2 (23rd of 26, second page), unranked, lastweek, join,
- * monday (nobody ranked yet), offline, deleting; --ez kj true shows kJ
+ * monday (nobody ranked yet), offline, deleting, notpublic, signup (from Groups); --ez kj true shows kJ
+ * Private groups: groups (the list), nogroups, group (as its owner), member, groupoffline, and a dialog
+ * on the group: create, joincode, joinfound, codeerror, leavegroup, removemember
  */
 class ChallengePreviewActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,7 +74,12 @@ class ChallengePreviewActivity : AppCompatActivity() {
                         var page by remember { mutableStateOf(if (state == "page2") 1 else 0) }
                         var explains by remember { mutableStateOf(false) }
                         var countsHealth by remember { mutableStateOf(false) }
-                        var joining by remember { mutableStateOf(false) }
+                        var joining by remember { mutableStateOf(state == "signup") }
+                        val sampleGroups = remember { sampleGroups(state) }
+                        var side by remember {
+                            mutableStateOf(if (sampleGroups == null) ChallengeSide.PUBLIC else ChallengeSide.GROUPS)
+                        }
+                        var groups by remember { mutableStateOf(sampleGroups ?: ChallengeGroupsUiState(loaded = true)) }
                         WeeklyChallengePage(
                             ui = sample(state, lastWeek, category, page).let {
                                 it.copy(
@@ -77,10 +95,25 @@ class ChallengePreviewActivity : AppCompatActivity() {
                                 countHealthWorkouts = { countsHealth = it },
                                 join = { joining = true }
                             ),
-                            topInset = 40.dp
+                            topInset = 40.dp,
+                            side = side,
+                            onSide = { side = it },
+                            groups = groups,
+                            groupsActions = ChallengeGroupsActions(
+                                open = { groups = groups.copy(openGroupId = it) },
+                                close = { groups = groups.copy(openGroupId = null) },
+                                showLastWeek = { groups = groups.copy(showsLastWeek = it) },
+                                show = { groups = groups.copy(dialog = it, dialogError = null) }
+                            )
+                        )
+                        ChallengeGroupDialogs(
+                            groups,
+                            ChallengeGroupDialogActions(dismiss = { groups = groups.copy(dialog = null) })
                         )
                         if (joining) {
-                            ChallengeProfileDialog(null, false, null, { joining = false }, { _, _, _, _, _ -> joining = false })
+                            ChallengeProfileDialog(
+                                null, false, null, publicByDefault = state != "signup", onDismiss = { joining = false }, onSubmit = { _, _, _, _, _, _ -> joining = false }
+                            )
                         }
                     }
                 }
@@ -91,7 +124,7 @@ class ChallengePreviewActivity : AppCompatActivity() {
     private fun sample(state: String, lastWeek: Boolean, category: WeeklyChallengeCategory, page: Int): WeeklyChallengeUiState {
         val monday = WeeklyChallengeWeek.startFor(LocalDate.now())
         val today = if (state == "monday") monday else monday.plusDays(3)
-        val nothing = state == "unranked" || state == "monday"
+        val nothing = state == "unranked" || state == "notpublic" || state == "monday"
         val week = week(monday, when {
             nothing -> emptyList()
             state == "page2" -> listOf(day(0, 0, 0, false, 0), day(0, 0, 0, false, 0), day(0, 0, 0, false, 0), day(2, 1_640, 82, false, 1_200))
@@ -119,12 +152,58 @@ class ChallengePreviewActivity : AppCompatActivity() {
                 waterTrackingEnabled = state != "first", waterGoalMl = 2_000
             ),
             thisWeek = week, lastWeek = before,
-            profile = if (state == "join" || state == "deleting") null else WeeklyChallengePublicProfile("sample-viewer", "Sam Sample"),
+            profile = if (state == "join" || state == "deleting") null else WeeklyChallengePublicProfile("sample-viewer", "Sam Sample", publicLeaderboard = state != "notpublic"),
             overall = board(0), firstPage = board(0), board = board(page), page = page,
             blockedParticipants = if (state == "first") mapOf("sample-blocked" to "Blocked Sample") else emptyMap(),
             lastUpdatedEpochMillis = System.currentTimeMillis(),
             isOffline = state == "offline", error = if (state == "offline") WeeklyChallengeUiError.NETWORK else null,
             pendingRemoteDeletion = state == "deleting"
+        )
+    }
+
+    /** Null for the states of the public side. */
+    private fun sampleGroups(state: String): ChallengeGroupsUiState? {
+        if (state !in setOf(
+                "groups", "nogroups", "group", "member", "groupoffline", "create", "joincode", "joinfound", "codeerror",
+                "leavegroup", "removemember"
+            )
+        ) return null
+        val owns = state != "member"
+        val family = ChallengeGroup("sample-1", "Family 💪", "ABCDEFGHJK", memberCount = 5, isOwner = owns, viewerRank = 2)
+        val groups = listOf(
+            family,
+            ChallengeGroup("sample-2", "Lunch & learn at the Kreuzberg office", "KMNPQRSTVW", memberCount = 50, viewerRank = 31),
+            ChallengeGroup("sample-3", "Just me", "XYZ2345678", isOwner = true)
+        )
+        fun member(id: String, name: String, rank: Int?, points: Int, owner: Boolean = false) = ChallengeGroupMember(
+            id, name, isViewer = id == "sample-viewer", isOwner = owner, rank = rank, totalPoints = points,
+            points = WeeklyChallengePoints(nutrition = points)
+        )
+        val members = listOf(
+            member("sample-a", "Theo K.", 1, 412, owner = !owns),
+            member("sample-viewer", "Sam Sample", 2, 388, owner = owns),
+            member("sample-b", "Alexandria Isabella Montgomery-Fairweather", 3, 240),
+            member("sample-c", "Noor", 4, 96),
+            member("sample-d", "Wren", null, 0)
+        )
+        val monday = WeeklyChallengeWeek.startFor(LocalDate.now())
+        val opens = state !in setOf("groups", "nogroups", "create", "joincode", "joinfound", "codeerror")
+        return ChallengeGroupsUiState(
+            loaded = true, isJoined = true, today = monday.plusDays(3), hasList = true,
+            groups = if (state == "nogroups") emptyList() else groups,
+            openGroupId = "sample-1".takeIf { opens },
+            board = ChallengeGroupLeaderboard(family, monday.toString(), members = members).takeIf { opens },
+            isOffline = state == "groupoffline",
+            dialog = when (state) {
+                "create" -> ChallengeGroupDialog.Create
+                "joincode" -> ChallengeGroupDialog.Join()
+                "joinfound", "codeerror" -> ChallengeGroupDialog.Join("ABCDEFGHJK")
+                "leavegroup" -> ChallengeGroupDialog.Leave(family)
+                "removemember" -> ChallengeGroupDialog.Remove(family, members[3])
+                else -> null
+            },
+            dialogError = if (state == "codeerror") ChallengeGroupsError.CODE else null,
+            preview = if (state == "joinfound") "ABCDEFGHJK" to ChallengeGroupPreview("Family 💪", 5) else null
         )
     }
 

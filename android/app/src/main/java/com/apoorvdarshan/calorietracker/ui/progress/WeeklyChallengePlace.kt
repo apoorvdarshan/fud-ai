@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,31 +47,38 @@ import com.apoorvdarshan.calorietracker.ui.components.GlassDropdownMenu
 import com.apoorvdarshan.calorietracker.ui.components.GlassSegmentedControl
 import com.apoorvdarshan.calorietracker.ui.components.SlantedSegmentBar
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 
 /** This week or last week, its dates, and how long there is left. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun ChallengeWeekHeader(ui: WeeklyChallengeUiState, onSelect: (lastWeek: Boolean) -> Unit) {
-    val end = WeeklyChallengeWeek.endFor(ui.weekStart)
-    val daysLeft = ChronoUnit.DAYS.between(ui.today, end).toInt()
+internal fun ChallengeWeekHeader(
+    weekStart: LocalDate,
+    today: LocalDate,
+    showsLastWeek: Boolean,
+    isOffline: Boolean,
+    onSelect: (lastWeek: Boolean) -> Unit
+) {
+    val end = WeeklyChallengeWeek.endFor(weekStart)
+    val daysLeft = ChronoUnit.DAYS.between(today, end).toInt()
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         GlassSegmentedControl(
             options = listOf(false, true),
-            selected = ui.showsLastWeek,
+            selected = showsLastWeek,
             label = { stringResource(if (it) R.string.challenge_last_week else R.string.challenge_weekly_breakdown) },
             onSelect = onSelect
         )
         FlowRow(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
-                text = formatProgressPeriod(LocalContext.current, ui.weekStart, end, ui.today),
+                text = formatProgressPeriod(LocalContext.current, weekStart, end, today),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.padding(end = 12.dp)
             )
             Text(
                 text = when {
-                    ui.showsLastWeek -> stringResource(R.string.challenge_final_results)
+                    showsLastWeek -> stringResource(R.string.challenge_final_results)
                     daysLeft <= 0 -> stringResource(R.string.challenge_ends_today)
                     else -> pluralStringResource(R.plurals.challenge_ends_in_days, daysLeft, daysLeft)
                 },
@@ -78,16 +86,17 @@ internal fun ChallengeWeekHeader(ui: WeeklyChallengeUiState, onSelect: (lastWeek
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        if (ui.isOffline && ui.error == null) {
-            Text(
-                text = stringResource(R.string.challenge_offline_status),
-                modifier = Modifier.padding(horizontal = 4.dp),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.error
-            )
-        }
+        if (isOffline) ChallengeOfflineNote()
     }
 }
+
+@Composable
+internal fun ChallengeOfflineNote() = Text(
+    text = stringResource(R.string.challenge_offline_status),
+    modifier = Modifier.padding(horizontal = 4.dp),
+    style = MaterialTheme.typography.labelMedium,
+    color = MaterialTheme.colorScheme.error
+)
 
 /** The person's own place, points, and how far the next place is. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -98,6 +107,7 @@ internal fun ChallengePlaceCard(ui: WeeklyChallengeUiState, actions: WeeklyChall
     val rank = viewer?.rank
     val place = rank?.let { stringResource(R.string.challenge_rank_format, it) }
     val points = viewer?.score ?: ui.week.points.total
+    val isPublic = ui.profile?.publicLeaderboard != false
     FudGlassSurface(modifier = Modifier.fillMaxWidth(), cornerRadius = 24.dp, padding = 0.dp) {
         Box(Modifier.fillMaxWidth().background(AppColors.Calorie.copy(alpha = 0.09f))) {
             Column(
@@ -115,7 +125,7 @@ internal fun ChallengePlaceCard(ui: WeeklyChallengeUiState, actions: WeeklyChall
                             color = AppColors.Calorie
                         )
                     }
-                    if (place != null || points > 0) {
+                    if (place != null || points > 0 || !isPublic) {
                         FlowRow(
                             modifier = if (place == null) Modifier.padding(end = 44.dp) else Modifier,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -150,6 +160,22 @@ internal fun ChallengePlaceCard(ui: WeeklyChallengeUiState, actions: WeeklyChall
                     val next = if (rank == 1) board?.behind else board?.ahead
                     // Someone blocked is never named.
                     if (next == null || next.participantId !in ui.blockedParticipants) NextPlace(viewer, rank, next)
+                }
+                if (!isPublic) {
+                    Column {
+                        Text(
+                            text = stringResource(R.string.challenge_group_not_public_title),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = stringResource(R.string.challenge_group_not_public_note),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        TextButton(onClick = actions.showOnPublicLeaderboard, enabled = !ui.isMutating) {
+                            Text(stringResource(R.string.challenge_group_show_public), color = AppColors.Calorie)
+                        }
+                    }
                 }
             }
             PlaceMenu(ui, actions, Modifier.align(Alignment.TopEnd).padding(6.dp))

@@ -1,6 +1,8 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -25,13 +29,16 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -59,8 +66,12 @@ import kotlinx.coroutines.launch
 internal fun WeeklyChallengeScreen(container: AppContainer, topInset: Dp = 0.dp) {
     val vm: WeeklyChallengeViewModel = viewModel(factory = WeeklyChallengeViewModel.Factory(container))
     val ui by vm.ui.collectAsStateWithLifecycle()
+    val groupsVm: ChallengeGroupsViewModel = viewModel(factory = ChallengeGroupsViewModel.Factory(container))
+    val groups by groupsVm.ui.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    var side by rememberSaveable { mutableStateOf(ChallengeSide.PUBLIC) }
 
     var showJoin by remember { mutableStateOf(false) }
     var editProfile by remember { mutableStateOf<WeeklyChallengePublicProfile?>(null) }
@@ -69,23 +80,37 @@ internal fun WeeklyChallengeScreen(container: AppContainer, topInset: Dp = 0.dp)
     var reportTarget by remember { mutableStateOf<WeeklyChallengeLeaderboardRow?>(null) }
     var blockTarget by remember { mutableStateOf<WeeklyChallengeLeaderboardRow?>(null) }
 
-    DisposableEffect(lifecycleOwner) {
+    // Only the side on screen asks the server for anything.
+    DisposableEffect(lifecycleOwner, side) {
+        val setVisible: (Boolean) -> Unit = if (side == ChallengeSide.PUBLIC) vm::setVisible else groupsVm::setVisible
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_START -> vm.setVisible(true)
-                Lifecycle.Event.ON_STOP -> vm.setVisible(false)
+                Lifecycle.Event.ON_START -> setVisible(true)
+                Lifecycle.Event.ON_STOP -> setVisible(false)
                 else -> Unit
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-            vm.setVisible(true)
+            setVisible(true)
         }
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
-            vm.setVisible(false)
+            setVisible(false)
         }
     }
+
+    // An invite link: the join screen with its code filled in, after signing up if needed.
+    val invite by container.navigator.pendingChallengeInvite.collectAsStateWithLifecycle()
+    LaunchedEffect(invite, groups.loaded) {
+        val code = invite
+        if (code == null || !groups.loaded) return@LaunchedEffect
+        container.navigator.pendingChallengeInvite.value = null
+        side = ChallengeSide.GROUPS
+        vm.dismissError()
+        if (!ui.pendingRemoteDeletion) groupsVm.show(ChallengeGroupDialog.Join(code))
+    }
+    BackHandler(enabled = side == ChallengeSide.GROUPS && groups.openGroup != null) { groupsVm.closeGroup() }
 
     val exerciseAccess = rememberLauncherForActivityResult(container.health.permissionRequestContract()) { granted ->
         if (granted.containsAll(container.health.exerciseImportPermissions)) {
@@ -130,22 +155,59 @@ internal fun WeeklyChallengeScreen(container: AppContainer, topInset: Dp = 0.dp)
                 reportTarget = row
             },
             block = { row -> blockTarget = row },
-            retryDeletion = vm::retryPendingDeletion
+            retryDeletion = vm::retryPendingDeletion,
+            showOnPublicLeaderboard = vm::showOnPublicLeaderboard
         ),
-        topInset = topInset
+        topInset = topInset,
+        side = side,
+        onSide = { side = it },
+        groups = groups,
+        groupsActions = ChallengeGroupsActions(
+            refresh = groupsVm::refresh,
+            dismissError = groupsVm::dismissError,
+            open = groupsVm::openGroup,
+            close = groupsVm::closeGroup,
+            showLastWeek = groupsVm::showLastWeek,
+            show = { dialog ->
+                vm.dismissError()
+                groupsVm.show(dialog)
+            },
+            invite = { shareChallengeGroup(context, it) }
+        )
     )
 
-    if (showJoin) {
+    // Creating or joining a group without a challenge profile starts with the sign-up.
+    val signsUpForGroup = groups.loaded && !groups.isJoined && groups.dialog != null
+    if (showJoin || signsUpForGroup) {
         ChallengeProfileDialog(
             existing = null,
             isBusy = ui.isMutating,
             error = ui.error,
-            onDismiss = { showJoin = false },
-            onSubmit = { name, platform, handle, acceptedRules, eligibilityAccepted ->
-                vm.join(name, platform, handle, acceptedRules, eligibilityAccepted) {
+            publicByDefault = !signsUpForGroup,
+            onDismiss = {
+                showJoin = false
+                groupsVm.dismissDialog()
+            },
+            onSubmit = { name, platform, handle, acceptedRules, eligibilityAccepted, publicLeaderboard ->
+                vm.join(name, platform, handle, acceptedRules, eligibilityAccepted, publicLeaderboard) {
                     showJoin = false
                 }
             }
+        )
+    }
+    if (groups.isJoined) {
+        ChallengeGroupDialogs(
+            groups,
+            ChallengeGroupDialogActions(
+                dismiss = groupsVm::dismissDialog,
+                edited = groupsVm::edited,
+                create = groupsVm::create,
+                rename = { dialog, name -> groupsVm.rename(dialog.group, name) },
+                preview = groupsVm::preview,
+                join = groupsVm::join,
+                confirm = groupsVm::confirm,
+                report = { dialog, reason, details -> groupsVm.report(dialog.member, reason, details) }
+            )
         )
     }
     editProfile?.let { profile ->
@@ -154,14 +216,15 @@ internal fun WeeklyChallengeScreen(container: AppContainer, topInset: Dp = 0.dp)
             isBusy = ui.isMutating,
             error = ui.error,
             onDismiss = { editProfile = null },
-            onSubmit = { name, platform, handle, _, _ ->
-                vm.updateProfile(name, platform, handle) { editProfile = null }
+            onSubmit = { name, platform, handle, _, _, publicLeaderboard ->
+                vm.updateProfile(name, platform, handle, publicLeaderboard) { editProfile = null }
             }
         )
     }
     if (showLeave) {
         LeaveChallengeDialog(
             isBusy = ui.isMutating,
+            isInGroups = groups.groups.isNotEmpty(),
             onDismiss = { showLeave = false },
             onLeave = {
                 vm.leaveAndDelete()
@@ -173,7 +236,7 @@ internal fun WeeklyChallengeScreen(container: AppContainer, topInset: Dp = 0.dp)
         ReportParticipantDialog(
             row = row,
             isBusy = ui.isMutating,
-            error = ui.error,
+            error = ui.error?.messageRes(),
             onDismiss = { reportTarget = null },
             onReport = { reason, details ->
                 vm.report(row, reason, details) { reportTarget = null }
@@ -228,21 +291,36 @@ internal class WeeklyChallengeActions(
     val manageBlocked: () -> Unit = {},
     val report: (WeeklyChallengeLeaderboardRow) -> Unit = {},
     val block: (WeeklyChallengeLeaderboardRow) -> Unit = {},
-    val retryDeletion: () -> Unit = {}
+    val retryDeletion: () -> Unit = {},
+    val showOnPublicLeaderboard: () -> Unit = {}
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun WeeklyChallengePage(ui: WeeklyChallengeUiState, actions: WeeklyChallengeActions, topInset: Dp = 0.dp) {
-    val showsJoin = ui.loaded && !ui.isJoined && !ui.pendingRemoteDeletion
+internal fun WeeklyChallengePage(
+    ui: WeeklyChallengeUiState,
+    actions: WeeklyChallengeActions,
+    topInset: Dp = 0.dp,
+    side: ChallengeSide = ChallengeSide.PUBLIC,
+    onSide: (ChallengeSide) -> Unit = {},
+    groups: ChallengeGroupsUiState = ChallengeGroupsUiState(),
+    groupsActions: ChallengeGroupsActions = ChallengeGroupsActions()
+) {
+    val isPublic = side == ChallengeSide.PUBLIC
+    val showsJoin = isPublic && ui.loaded && !ui.isJoined && !ui.pendingRemoteDeletion
+    val openGroup = groups.openGroup.takeIf { !isPublic }
+    val isRefreshing = if (isPublic) ui.isRefreshing else groups.isRefreshing
+    // A group starts at its top, and the list is where it was after going back.
+    val pageScroll = rememberLazyListState()
+    val groupScroll = remember(openGroup?.groupId) { LazyListState() }
     val pull = rememberPullToRefreshState()
     PullToRefreshBox(
-        isRefreshing = ui.isRefreshing,
-        onRefresh = actions.refresh,
+        isRefreshing = isRefreshing,
+        onRefresh = if (isPublic) actions.refresh else groupsActions.refresh,
         state = pull,
         indicator = {
             PullToRefreshDefaults.Indicator(
-                state = pull, isRefreshing = ui.isRefreshing,
+                state = pull, isRefreshing = isRefreshing,
                 modifier = Modifier.align(Alignment.TopCenter).padding(top = topInset)
             )
         },
@@ -250,6 +328,7 @@ internal fun WeeklyChallengePage(ui: WeeklyChallengeUiState, actions: WeeklyChal
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
+            state = if (openGroup != null) groupScroll else pageScroll,
             contentPadding = PaddingValues(
                 start = 16.dp,
                 top = topInset + 12.dp,
@@ -258,11 +337,25 @@ internal fun WeeklyChallengePage(ui: WeeklyChallengeUiState, actions: WeeklyChal
             ),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            if (ui.isJoined) {
-                item(key = "week") { ChallengeWeekHeader(ui, actions.showLastWeek) }
+            if (openGroup != null) {
+                challengeGroup(openGroup, groups, groupsActions)
+                return@LazyColumn
+            }
+            if (ui.loaded) item(key = "side") { ChallengeSideSwitch(side, onSide) }
+            if (!isPublic && !ui.pendingRemoteDeletion) {
+                if (groups.loaded) challengeGroupList(groups, groupsActions)
+                return@LazyColumn
+            }
+            if (ui.isJoined && isPublic) {
+                item(key = "week") {
+                    ChallengeWeekHeader(
+                        ui.weekStart, ui.today, ui.showsLastWeek,
+                        isOffline = ui.isOffline && ui.error == null, actions.showLastWeek
+                    )
+                }
             }
             ui.error?.let { error ->
-                item(key = "error") { ChallengeErrorCard(error, actions.refresh, actions.dismissError) }
+                item(key = "error") { ChallengeErrorCard(error.messageRes(), actions.refresh, actions.dismissError) }
             }
             when {
                 !ui.loaded -> Unit
@@ -325,16 +418,19 @@ private fun LazyListScope.introduction(ui: WeeklyChallengeUiState) {
         ChallengeWeekCard(stringResource(R.string.challenge_points_so_far), ui.thisWeek.days, ui.today)
     }
     item(key = "points") { ChallengePointsCard(open = true, onToggle = null) }
-    item(key = "shared") {
-        FudGlassSurface(modifier = Modifier.fillMaxWidth(), cornerRadius = 22.dp, padding = 18.dp) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                ChallengeCardTitle(stringResource(R.string.challenge_what_others_see))
-                Text(
-                    text = stringResource(R.string.challenge_what_others_see_body),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+    item(key = "shared") { ChallengeSharedCard() }
+}
+
+@Composable
+internal fun ChallengeSharedCard() {
+    FudGlassSurface(modifier = Modifier.fillMaxWidth(), cornerRadius = 22.dp, padding = 18.dp) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChallengeCardTitle(stringResource(R.string.challenge_what_others_see))
+            Text(
+                text = stringResource(R.string.challenge_what_others_see_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -360,15 +456,15 @@ private fun PendingDeletionCard(isBusy: Boolean, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun ChallengeErrorCard(
-    error: WeeklyChallengeUiError,
+internal fun ChallengeErrorCard(
+    @StringRes message: Int,
     onRetry: () -> Unit,
     onDismiss: () -> Unit
 ) {
     FudGlassSurface(modifier = Modifier.fillMaxWidth(), cornerRadius = 18.dp, padding = 14.dp) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(error.messageRes()),
+                text = stringResource(message),
                 color = MaterialTheme.colorScheme.error
             )
             Row {

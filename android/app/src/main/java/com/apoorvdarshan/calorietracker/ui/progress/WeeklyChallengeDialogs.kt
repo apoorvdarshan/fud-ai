@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,6 +47,7 @@ import com.apoorvdarshan.calorietracker.models.WeeklyChallengeReportReason
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeReportValidator
 import com.apoorvdarshan.calorietracker.models.WeeklyChallengeSocialPlatform
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
+import com.apoorvdarshan.calorietracker.ui.components.GlassSwitch
 
 @Composable
 internal fun ChallengeProfileDialog(
@@ -53,18 +55,24 @@ internal fun ChallengeProfileDialog(
     isBusy: Boolean,
     error: WeeklyChallengeUiError?,
     onDismiss: () -> Unit,
+    /** How the switch starts for someone new. */
+    publicByDefault: Boolean = true,
     onSubmit: (
         name: String,
         platform: WeeklyChallengeSocialPlatform?,
         handle: String,
         acceptedRules: Boolean,
-        eligibilityAccepted: Boolean
+        eligibilityAccepted: Boolean,
+        publicLeaderboard: Boolean
     ) -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
     var displayName by remember(existing) { mutableStateOf(existing?.displayName.orEmpty()) }
     var socialPlatform by remember(existing) { mutableStateOf(existing?.socialPlatform) }
     var handle by remember(existing) { mutableStateOf(existing?.socialHandle.orEmpty()) }
+    var publicLeaderboard by remember(existing) {
+        mutableStateOf(existing?.publicLeaderboard ?: publicByDefault)
+    }
     var rulesAccepted by remember { mutableStateOf(false) }
     var eligibilityAccepted by remember { mutableStateOf(false) }
 
@@ -178,6 +186,7 @@ internal fun ChallengeProfileDialog(
                         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                     )
                 }
+                PublicLeaderboardSwitch(publicLeaderboard, { publicLeaderboard = it }, enabled = !isBusy)
                 Text(
                     text = stringResource(R.string.challenge_what_others_see),
                     style = MaterialTheme.typography.labelLarge,
@@ -220,7 +229,8 @@ internal fun ChallengeProfileDialog(
                         socialPlatform,
                         handle,
                         rulesAccepted,
-                        eligibilityAccepted
+                        eligibilityAccepted,
+                        publicLeaderboard
                     )
                 },
                 enabled = canSubmit
@@ -242,7 +252,29 @@ internal fun ChallengeProfileDialog(
 }
 
 @Composable
-private fun BusyActionLabel(label: String, isBusy: Boolean) {
+private fun PublicLeaderboardSwitch(on: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(value = on, enabled = enabled, role = Role.Switch, onValueChange = onChange)
+            .padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.challenge_group_show_public), style = MaterialTheme.typography.labelLarge)
+            Text(
+                text = stringResource(R.string.challenge_group_show_public_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        GlassSwitch(checked = on, onCheckedChange = null, enabled = enabled)
+    }
+}
+
+@Composable
+internal fun BusyActionLabel(label: String, isBusy: Boolean) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -289,13 +321,19 @@ private fun ConsentRow(
 @Composable
 internal fun LeaveChallengeDialog(
     isBusy: Boolean,
+    isInGroups: Boolean,
     onDismiss: () -> Unit,
     onLeave: () -> Unit
 ) {
     GlassAlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
         title = { Text(stringResource(R.string.challenge_leave_title)) },
-        text = { Text(stringResource(R.string.challenge_leave_message)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.challenge_leave_message))
+                if (isInGroups) Text(stringResource(R.string.challenge_group_leave_challenge_note))
+            }
+        },
         confirmButton = {
             TextButton(onClick = onLeave, enabled = !isBusy) {
                 Text(
@@ -316,7 +354,8 @@ internal fun LeaveChallengeDialog(
 internal fun ReportParticipantDialog(
     row: WeeklyChallengeLeaderboardRow,
     isBusy: Boolean,
-    error: WeeklyChallengeUiError?,
+    /** Why the last try failed. */
+    @StringRes error: Int?,
     onDismiss: () -> Unit,
     onReport: (WeeklyChallengeReportReason, String) -> Unit
 ) {
@@ -333,7 +372,7 @@ internal fun ReportParticipantDialog(
             ) {
                 error?.let {
                     Text(
-                        text = stringResource(it.messageRes()),
+                        text = stringResource(it),
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall
                     )

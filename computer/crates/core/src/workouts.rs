@@ -125,8 +125,12 @@ fn timed_met(exercise: &Exercise, intensity: &str) -> f64 {
             "Skating" => (7.5, 9.8, 12.3),
             "Stairmaster" | "Step_Mill" => (4.5, 6.8, 9.3),
             "Trail_Running_Walking" => (3.8, 6.0, 9.3),
+            "Hiking" => (3.8, 5.3, 7.8),
+            "Swimming" => (4.8, 5.8, 9.8),
             _ => (3.5, 5.0, 7.5),
         }
+    } else if exercise.catalog == "Diaphragmatic_Breathing" {
+        (2.0, 2.0, 2.0)
     } else if exercise.category.eq_ignore_ascii_case("stretching") {
         (2.3, 2.3, 2.3)
     } else if exercise.category.eq_ignore_ascii_case("plyometrics") {
@@ -416,15 +420,17 @@ pub fn log_workout(tx: &mut Tx, args: &Value, now: &Now) -> Answer {
     Ok(ok(json!({ "date": days::iso(day), "exercises": names })))
 }
 
-const CARDIO: [(&str, &str); 26] = [
+const CARDIO: [(&str, &str); 28] = [
     ("run", "Running_Outdoor"),
     ("running", "Running_Outdoor"),
     ("jog", "Running_Outdoor"),
     ("jogging", "Running_Outdoor"),
     ("walk", "Walking_Outdoor"),
     ("walking", "Walking_Outdoor"),
-    ("hike", "Trail_Running_Walking"),
-    ("hiking", "Trail_Running_Walking"),
+    ("hike", "Hiking"),
+    ("hiking", "Hiking"),
+    ("swim", "Swimming"),
+    ("swimming", "Swimming"),
     ("cycling", "Bicycling"),
     ("cycle", "Bicycling"),
     ("biking", "Bicycling"),

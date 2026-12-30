@@ -479,6 +479,33 @@ async fn planning_moving_copying_and_undo() {
 }
 
 #[tokio::test]
+async fn hiking_swimming_bird_dog_and_breathing() {
+    let folder = tempfile::tempdir().unwrap();
+    let diary = started(folder.path()).await;
+    for (query, id) in [
+        ("bird dog", "Bird_Dog"),
+        ("diaphragmatic breathing", "Diaphragmatic_Breathing"),
+        ("hiking", "Hiking"),
+        ("swim", "Swimming"),
+    ] {
+        let args = json!({ "query": query });
+        let found = good(diary.call("search_exercise_library", args).await);
+        assert_eq!(found["exercises"][0]["catalog_id"], id, "{found:#}");
+    }
+    // An hour at 82 kg, moderate: (5.3 - 1) and (5.8 - 1) MET.
+    for (ahead, activity, name, kcal) in
+        [(-1, "hike", "Hiking", 370), (-2, "swim", "Swimming", 413)]
+    {
+        let args = json!({ "activity": activity, "minutes": 60, "date": day(ahead) });
+        good(diary.call("log_cardio", args).await);
+        let later = good(diary.view("workouts", json!({ "date": day(ahead) })).await);
+        let exercise = &later["session"]["exercises"][0];
+        assert_eq!(exercise["name"], name, "{later:#}");
+        assert_eq!(later["session"]["calories"], kcal, "{later:#}");
+    }
+}
+
+#[tokio::test]
 async fn goals_workouts_and_conversations() {
     let folder = tempfile::tempdir().unwrap();
     let diary = started(folder.path()).await;

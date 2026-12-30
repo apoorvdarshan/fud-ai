@@ -13,6 +13,7 @@ import androidx.health.connect.client.changes.UpsertionChange
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BodyFatRecord
+import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HydrationRecord
 import androidx.health.connect.client.units.Volume
@@ -32,6 +33,7 @@ import androidx.health.connect.client.units.Energy
 import androidx.health.connect.client.units.Mass
 import androidx.health.connect.client.units.Percentage
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
+import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.models.FoodEntry
 import com.apoorvdarshan.calorietracker.models.FoodNutrient
 import com.apoorvdarshan.calorietracker.models.WeightEntry
@@ -220,6 +222,9 @@ class HealthConnectManager(
     private val stepsRead = HealthPermission.getReadPermission(StepsRecord::class)
     /** Optional: imports other apps' workouts (Garmin Connect, Strava, …) read-only. */
     private val exerciseRead = HealthPermission.getReadPermission(ExerciseSessionRecord::class)
+    /** Optional: the distance of those workouts. Kept out of [permissions], so neither having nor
+     *  missing it changes whether Health Connect counts as connected. */
+    private val distanceRead = HealthPermission.getReadPermission(DistanceRecord::class)
     private val backgroundRead = HealthPermission.PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND
     private val historyRead = HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY
 
@@ -235,11 +240,11 @@ class HealthConnectManager(
      *  backfilled elsewhere never reached Progress (#519). Kept out of [permissions] so a
      *  history-only grant doesn't count as "connected". */
     val connectPermissions: Set<String>
-        get() = permissions + if (supportsNutritionHistory()) setOf(historyRead) else emptySet()
+        get() = permissions + distanceRead + if (supportsNutritionHistory()) setOf(historyRead) else emptySet()
 
-    /** What Settings' optional Exercise access row requests: only the Exercise read, so
-     *  granting it never re-asks for permissions the user declined in the connect flow. */
-    val exerciseImportPermissions: Set<String> = setOf(exerciseRead)
+    /** What Settings' optional workout rows request: only the Exercise and Distance reads, so
+     *  granting them never re-asks for permissions the user declined in the connect flow. */
+    val exerciseImportPermissions: Set<String> = setOf(exerciseRead, distanceRead)
 
     val hydrationWritePermissions = setOf(HealthPermission.getWritePermission(HydrationRecord::class))
     suspend fun hasHydrationWrite(): Boolean = granted().containsAll(hydrationWritePermissions)
@@ -383,6 +388,14 @@ class HealthConnectManager(
     /** Exercise read access, or null when the permission probe itself failed — so a transient
      *  Health Connect outage is never mistaken for a revoked grant (which clears imports). */
     suspend fun exerciseReadGrant(): Boolean? = grantedOrNull()?.let { exerciseRead in it }
+
+    /** The same for the distance of those workouts. */
+    suspend fun distanceReadGrant(): Boolean? = grantedOrNull()?.let { distanceRead in it }
+
+    /** Other apps' workouts can be read, but not how far they went (e.g. connected before
+     *  distance was asked for). */
+    suspend fun isWorkoutDistanceMissing(): Boolean =
+        grantedOrNull()?.let { exerciseRead in it && distanceRead !in it } == true
 
     /** Energy read access, or null when the permission probe itself failed — a transient
      *  Health Connect outage must not tear Energy Burn down as though access was revoked. */
@@ -900,6 +913,27 @@ class HealthConnectManager(
         }
     }
 
+    /** The distance the recording app itself wrote during one imported session. */
+    suspend fun readSessionDistance(session: HealthExerciseSession): SessionDistanceLookup {
+        val c = client ?: return SessionDistanceLookup.Failed
+        return try {
+            val metric = DistanceRecord.DISTANCE_TOTAL
+            val total = c.aggregate(
+                AggregateRequest(
+                    metrics = setOf(metric),
+                    timeRangeFilter = TimeRangeFilter.between(session.startTime, session.endTime),
+                    dataOriginFilter = setOf(DataOrigin(session.originPackage))
+                )
+            )[metric]?.inMeters
+            SessionDistanceLookup.Resolved(CardioDistance.valid(total))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Health Connect session distance read failed: ${e.javaClass.simpleName}")
+            SessionDistanceLookup.Failed
+        }
+    }
+
     /** What [origin] itself wrote as active calories in [from, to), or worked out from its Total
      *  Calories Burned when it writes only those, as Samsung Health does. */
     private suspend fun readRecordedActiveCalories(
@@ -1276,7 +1310,8 @@ class HealthConnectManager(
          *  v5 = added ActiveCaloriesBurnedRecord write permission (workout burn sync).
          *  v6 = added StepsRecord read permission (daily steps on Home).
          *  ExerciseSessionRecord read (imported workouts) is optional and deliberately does
-         *  not bump this: Settings offers it on its own row instead of re-prompting everyone. */
+         *  not bump this: Settings offers it on its own row instead of re-prompting everyone.
+         *  DistanceRecord read (how far those went) is the same. */
         const val CURRENT_TYPES_VERSION = 6
     }
 }

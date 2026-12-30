@@ -206,6 +206,13 @@ internal fun recordedActiveCalories(active: Double?, fromTotals: Double?): Doubl
     return if (measured != null && (derived == null || measured * 2 > derived)) measured else derived
 }
 
+/** Outcome of one session's distance lookup. [Failed] keeps the stored value and retries later. */
+sealed interface SessionDistanceLookup {
+    /** [meters] is null when the recording app wrote no distance. */
+    data class Resolved(val meters: Double?) : SessionDistanceLookup
+    data object Failed : SessionDistanceLookup
+}
+
 /** Outcome of one session's calorie lookup. [Failed] keeps the stored value and retries later. */
 sealed interface SessionCalorieLookup {
     data class Resolved(val activeCalories: Int?) : SessionCalorieLookup

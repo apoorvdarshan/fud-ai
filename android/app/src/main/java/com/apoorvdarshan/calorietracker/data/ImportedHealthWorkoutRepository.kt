@@ -1,8 +1,10 @@
 package com.apoorvdarshan.calorietracker.data
 
+import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.models.ImportedHealthWorkout
 import com.apoorvdarshan.calorietracker.services.health.HealthExerciseSession
 import com.apoorvdarshan.calorietracker.services.health.SessionCalorieLookup
+import com.apoorvdarshan.calorietracker.services.health.SessionDistanceLookup
 import com.apoorvdarshan.calorietracker.services.health.calorieWindowOrder
 import com.apoorvdarshan.calorietracker.services.health.calorieWindowStarts
 import com.apoorvdarshan.calorietracker.services.health.withoutDuplicateSessions
@@ -28,6 +30,12 @@ interface ExerciseSessionSource {
 
     /** Active calories over [from, session end); [from] is the session start or later. */
     suspend fun activeCalories(session: HealthExerciseSession, from: Instant): SessionCalorieLookup
+
+    /** Whether the distance of those workouts may be read; null when the permission probe failed. */
+    suspend fun distanceReadable(): Boolean?
+
+    /** The distance the recording app wrote during [session]. */
+    suspend fun distance(session: HealthExerciseSession): SessionDistanceLookup
 
     /** The recording app's name on this phone, if Android can resolve it. */
     fun appLabel(packageName: String): String?
@@ -183,6 +191,8 @@ class ImportedHealthWorkoutRepository(
             }
         }
 
+        val distances = distances(sessions, previous, end)
+
         val labels = mutableMapOf<String, String?>()
         val zoneId = zone()
         val fetched = sessions.mapNotNull { session ->
@@ -197,7 +207,10 @@ class ImportedHealthWorkoutRepository(
                 check.checkedForModifiedMs,
                 check.windowStartMs,
                 check.checkedAtMs
-            )
+            )?.let { workout ->
+                val distance = distances[session.recordId] ?: return@let workout
+                workout.copy(distanceMeters = distance.meters, distanceCheckedForModifiedMs = distance.checkedForModifiedMs)
+            }
         }
 
         val written = store.updateImportedHealthWorkoutsIfSyncEnabled { current ->
@@ -205,6 +218,43 @@ class ImportedHealthWorkoutRepository(
         }
         if (written) HealthWorkoutImportResult.SYNCED else HealthWorkoutImportResult.SKIPPED
     }
+
+    /**
+     * The distance of each session whose sport has one. What an app wrote is read once per version
+     * of a session, newest first and at most [MAX_DISTANCE_LOOKUPS_PER_SYNC] at a time, and again
+     * only while a recent one still has none. Without a distance record the laps count, as they
+     * do without access to distances.
+     */
+    private suspend fun distances(
+        sessions: List<HealthExerciseSession>,
+        previous: Map<String, ImportedHealthWorkout>,
+        now: Instant
+    ): Map<String, DistanceCheck> {
+        val measured = sessions.filter { CardioDistance.importedSport(it.exerciseType) != null }
+        if (measured.isEmpty()) return emptyMap()
+        val readable = source.distanceReadable()
+        if (readable == false) return measured.associate { it.recordId to DistanceCheck(CardioDistance.valid(it.lapDistanceMeters), null) }
+        val lookUp = if (readable == true) {
+            measured.filter { needsDistanceLookup(previous[it.recordId], it, now) }
+                .sortedByDescending { it.startTime }
+                .take(MAX_DISTANCE_LOOKUPS_PER_SYNC)
+                .mapTo(HashSet()) { it.recordId }
+        } else {
+            emptySet()
+        }
+        return measured.associate { session ->
+            val laps = CardioDistance.valid(session.lapDistanceMeters)
+            val found = if (session.recordId in lookUp) source.distance(session) else SessionDistanceLookup.Failed
+            val stored = previous[session.recordId]
+            session.recordId to when (found) {
+                is SessionDistanceLookup.Resolved ->
+                    DistanceCheck(CardioDistance.valid(found.meters) ?: laps, session.lastModified.toEpochMilli())
+                SessionDistanceLookup.Failed -> DistanceCheck(stored?.distance ?: laps, stored?.distanceCheckedForModifiedMs)
+            }
+        }
+    }
+
+    private data class DistanceCheck(val meters: Double?, val checkedForModifiedMs: Long?)
 
     private data class CalorieCheck(
         val calories: Int?,
@@ -235,6 +285,9 @@ class ImportedHealthWorkoutRepository(
         /** Caps Health Connect aggregate calls per sync; the rest are looked up next time. */
         const val MAX_CALORIE_LOOKUPS_PER_SYNC = 60
 
+        /** The same for distances, which are read once and then kept. */
+        const val MAX_DISTANCE_LOOKUPS_PER_SYNC = 40
+
         private val newestFirst = compareByDescending<ImportedHealthWorkout> { it.startedAt }.thenBy { it.id }
     }
 }
@@ -258,6 +311,13 @@ internal fun needsCalorieLookup(
     return now.toEpochMilli() - checkedAt >= ImportedHealthWorkoutRepository.CALORIE_REFRESH_INTERVAL.toMillis()
 }
 
+/** Whether [session]'s distance must be read: never read for this version of the session, or not
+ *  there yet for one recent enough that its app may still be writing it. */
+internal fun needsDistanceLookup(stored: ImportedHealthWorkout?, session: HealthExerciseSession, now: Instant): Boolean =
+    stored?.distanceCheckedForModifiedMs != session.lastModified.toEpochMilli() ||
+        (stored.distance == null &&
+            session.endTime.isAfter(now.minus(ImportedHealthWorkoutRepository.CALORIE_RECHECK_WINDOW)))
+
 /** Maps a Health Connect session to the stored model; null for a session without a positive duration. */
 internal fun HealthExerciseSession.toImportedHealthWorkout(
     zone: ZoneId,
@@ -276,7 +336,7 @@ internal fun HealthExerciseSession.toImportedHealthWorkout(
         endedAt = endTime,
         durationSeconds = seconds.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
         activeCalories = activeCalories?.takeIf { it > 0 },
-        distanceMeters = lapDistanceMeters?.takeIf { it.isFinite() && it > 0.0 },
+        distanceMeters = CardioDistance.valid(lapDistanceMeters),
         sourcePackage = originPackage,
         sourceName = sourceName?.trim()?.takeIf { it.isNotEmpty() },
         deviceName = deviceName,

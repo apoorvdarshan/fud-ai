@@ -436,7 +436,7 @@ fun SettingsScreen(
             }
             return@rememberLauncherForActivityResult
         }
-        if (granted.any { it in container.health.permissions }) {
+        if (granted.any { it in container.health.permissions || it in container.health.exerciseImportPermissions }) {
             when (action) {
                 HealthConnectPermissionAction.SYNC -> vm.setHealthConnectEnabled(true)
                 HealthConnectPermissionAction.ENERGY_GOALS -> vm.setHealthEnergyGoalsEnabled(true)
@@ -737,6 +737,20 @@ fun SettingsScreen(
                         icon = Icons.Outlined.FitnessCenter,
                         color = AppMeaning.EnergyBurn,
                         help = R.string.settings_help_other_workouts
+                    ) {
+                        pendingHealthPermissionAction = HealthConnectPermissionAction.SYNC
+                        healthConnectLauncher.launch(container.health.exerciseImportPermissions)
+                    }
+                }
+                // The same for how far those workouts went, for people who gave Exercise before.
+                if (ui.healthConnectEnabled && ui.healthDistanceAccessMissing) {
+                    SettingsDivider()
+                    SettingRow(
+                        stringResource(R.string.cardio_health_access),
+                        "", subtitle = stringResource(R.string.settings_grant_permission),
+                        icon = Icons.Outlined.FitnessCenter,
+                        color = AppMeaning.EnergyBurn,
+                        help = R.string.cardio_health_access_help
                     ) {
                         pendingHealthPermissionAction = HealthConnectPermissionAction.SYNC
                         healthConnectLauncher.launch(container.health.exerciseImportPermissions)

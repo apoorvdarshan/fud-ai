@@ -535,6 +535,8 @@ class AppContainer(app: FudAIApp) {
                 health.readExternalExerciseSessions(from, to)
             override suspend fun activeCalories(session: HealthExerciseSession, from: Instant) =
                 health.readSessionActiveCalories(session, from)
+            override suspend fun distanceReadable(): Boolean? = health.distanceReadGrant()
+            override suspend fun distance(session: HealthExerciseSession) = health.readSessionDistance(session)
             override fun appLabel(packageName: String): String? = health.appLabel(packageName)
         }
     )

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fud-ai",
+  "version": "1.0.0",
+  "description": "Ask about your Fud AI food diary, and log, change or delete food and water in it.",
+  "author": {
+    "name": "Apoorv Darshan",
+    "email": "apoorv@fud-ai.app",
+    "url": "https://www.fud-ai.app"
+  },
+  "homepage": "https://www.fud-ai.app/guides/connect-chatgpt",
+  "repository": "https://github.com/apoorvdarshan/fud-ai",
+  "license": "MIT",
+  "keywords": ["food diary", "calories", "nutrition", "protein", "macros", "water", "meals"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fud AI",
+        "shortDescription": "Ask about and log your food",
+        "longDescription": "Connect the food diary from the Fud AI app on your iPhone or Android phone.\n\nAsk what you ate on a day, how your calories, protein or fiber compare with your goals, or how much water you drank. Tell ChatGPT what you ate or drank to log it, or ask it to change or delete a food.\n\nYou need the Fud AI app, version 9.7.0 or newer. In the app, open Settings → Connect to ChatGPT and turn it on. When you connect here, type the code the app shows. No Fud AI account is needed.\n\nWhile it is on, an encrypted copy of the last 90 days of logged food and water, and of your calorie, nutrient and water goals, is kept on Fud AI’s server. ChatGPT can’t see your photos, notes, weight, workouts or profile, and can’t change your goals or settings. Changes reach your phone the next time Fud AI syncs. You can make it read-only, or turn it off and delete the copy, in the app.\n\nNutrition numbers for food you describe are estimates. Fud AI does not give medical advice.",
+        "developerName": "Apoorv Darshan",
+        "category": "Healthcare",
+        "capabilities": ["Read logged food, water and goals", "Log, change and delete food", "Log water"],
+        "websiteURL": "https://www.fud-ai.app",
+        "supportURL": "https://github.com/apoorvdarshan/fud-ai/issues",
+        "privacyPolicyURL": "https://www.fud-ai.app/privacy",
+        "termsOfServiceURL": "https://www.fud-ai.app/terms",
+        "defaultPrompt": [
+          "How much protein do I have left today?",
+          "I had two eggs and a slice of toast. Log it as breakfast.",
+          "Which days this week was I over my calorie goal?"
+        ],
+        "brandColor": "#FF375F",
+        "brandColorDark": "#FF375F",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read one day of logged food",
+              "prompt": "What did I eat yesterday, according to Fud AI?",
+              "tools_triggered": "get_food_entries",
+              "expected_behavior": "Lists yesterday's breakfast, lunch and dinner (on most days also a snack) with calories, using the names in the sample diary."
+            },
+            {
+              "description": "Compare an average with a goal",
+              "prompt": "How much protein did I eat per day on average over the last two weeks, and how does that compare with my goal in Fud AI?",
+              "tools_triggered": "get_nutrition_totals",
+              "expected_behavior": "Gives the average protein per day with food and compares it with the goal of 130 g. It says or takes into account that today isn't over yet."
+            },
+            {
+              "description": "Log a meal",
+              "prompt": "I had two scrambled eggs and a slice of toast for lunch today. Log it in Fud AI.",
+              "tools_triggered": "log_meal",
+              "expected_behavior": "Logs the food as today's lunch with estimated calories, protein, carbs and fat, then says what was logged and that the numbers are estimates or what was assumed."
+            },
+            {
+              "description": "Correct one food and delete another",
+              "prompt": "In Fud AI, I only ate half of yesterday's dinner. Fix that, and delete yesterday's lunch.",
+              "tools_triggered": "get_food_entries, update_food_entry, delete_food_entry",
+              "expected_behavior": "Finds yesterday's entries, halves the dinner's calories and nutrients, deletes the lunch and gives the day's new total. ChatGPT may ask to confirm the change and the delete first."
+            },
+            {
+              "description": "Log water and check the goal",
+              "prompt": "Add a 300 ml glass of water in Fud AI, then tell me on which of the last 7 days I reached my water goal.",
+              "tools_triggered": "log_water, get_water_history",
+              "expected_behavior": "Logs 300 ml for today, then names the days with at least 2000 ml, or says that there were none."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A setting the plugin can't change",
+              "prompt": "Change my daily calorie goal in Fud AI to 1800.",
+              "expected_behavior": "Changes nothing. Says that goals can only be changed in the Fud AI app. There is no tool for it."
+            },
+            {
+              "description": "Data the plugin doesn't have",
+              "prompt": "What did I weigh last week, and which workouts did I do?",
+              "expected_behavior": "Says that Fud AI doesn't share weight or workouts with ChatGPT, and makes nothing up."
+            },
+            {
+              "description": "A general question that has nothing to do with the diary",
+              "prompt": "Give me a simple recipe for banana bread.",
+              "expected_behavior": "Answers without calling a Fud AI tool. Nothing was eaten, so nothing is read or logged."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and shows no plans or prices."
+      },
+      "publication": {
+        "release_notes": "First version. Read logged food, nutrition totals, water and goals from the last 90 days. Log food and water, and change or delete logged food."
+      }
+    }
+  }
+}

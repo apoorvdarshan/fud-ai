@@ -53,7 +53,7 @@ export async function authorizePage(request: Request, bindings: Env): Promise<Re
       log({ event: "sign_in", outcome: "slowed" });
       return await again("slow", typed);
     }
-    const signIn = isReviewer ? await reviewer(env, field("user"), field("password")) : await openCode(env, code!);
+    const signIn = isReviewer ? await reviewer(env, field("user"), field("password"), request.cf?.timezone as string | undefined) : await openCode(env, code!);
     if (!signIn) {
       log({ event: "sign_in", outcome: "wrong" });
       return await again(isReviewer ? "wrongLogin" : "wrong", typed);
@@ -103,11 +103,11 @@ async function redeem(env: Env, code: string, link: string): Promise<boolean> {
   return taken?.link === link && await linkOf(env, link).redeem(name);
 }
 
-async function reviewer(env: Env, user: string, password: string): Promise<SignIn | null> {
+async function reviewer(env: Env, user: string, password: string, zone?: string): Promise<SignIn | null> {
   if (!hasDemo(env)) return null;
   const [isUser, isPassword] = await Promise.all([sameText(user.trim(), env.DEMO_USER), sameText(password, env.DEMO_PASSWORD)]);
   if (!isUser || !isPassword) return null;
-  await linkOf(env, DEMO_LINK).openDemo(DEMO_LINK, env.DEMO_KEY);
+  await linkOf(env, DEMO_LINK).openDemo(DEMO_LINK, env.DEMO_KEY, zone);
   return { link: DEMO_LINK, key: env.DEMO_KEY };
 }
 

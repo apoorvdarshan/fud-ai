@@ -6,6 +6,8 @@ import catalog from "../../../ios/calorietracker/Resources/SharedAI/computer_lin
 import { CHATGPT, withCopy } from "../src/chatgpt";
 import { codeName } from "../src/crypto";
 import { DAY, HOUR } from "../src/link";
+import plugin from "../plugin/plugin.json";
+import { TOOLS } from "../src/tools";
 import { ChatGPT, Phone, STATE, type Json } from "./players";
 
 const ORIGIN = "https://connect.fud-ai.app";
@@ -416,6 +418,34 @@ describe("the reviewers' diary", () => {
     await one.tool("log_meal", MEAL);
     await runInDurableObject(env.LINKS.getByName("demo"), (_, { storage }) => storage.kv.put("link", { ...storage.kv.get<Json>("link"), demo: "2026-01-01" }));
     expect(await read()).not.toContain("Quiet soup");
+  });
+});
+
+describe("the plugin", () => {
+  it("has test cases that work on the reviewers' diary and use every tool", async () => {
+    const { positive, negative } = plugin.extensions["com.openai"].review.test_cases;
+    const used = new Set(positive.flatMap(({ tools_triggered }) => tools_triggered.split(", ")));
+    expect([...used].sort()).toEqual(TOOLS.map(({ name }) => name).sort());
+    expect([positive.length, negative.length]).toEqual([5, 3]);
+
+    // The zone comes from the reviewer's own address, so yesterday is their yesterday.
+    await env.LINKS.getByName("demo").openDemo("demo", env.DEMO_KEY, "Pacific/Auckland");
+    const chat = await newChat().connect({ choice: "reviewer", user: "reviewer", password: "test-only-password" });
+    const use = async (name: string, args: Json) => (await chat.tool(name, args)).structuredContent as Json;
+    const { today } = await use("get_food_entries", { from: dayAgo(1), to: TODAY });
+    expect(today).toBe(new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland" }).format());
+    const before = (days: number) => new Date(Date.parse(today) - days * DAY).toISOString().slice(0, 10), yesterday = { from: before(1), to: before(1) };
+    const { entries } = await use("get_food_entries", yesterday);
+    const [dinner, lunch] = ["dinner", "lunch"].map((meal) => entries.find((entry: Json) => entry.meal === meal));
+    expect(dinner && lunch).toBeTruthy();
+    const totals = await use("get_nutrition_totals", { from: before(13), to: today });
+    expect([totals.current_goals.protein_g, totals.average_per_day_with_food.protein_g > 50]).toEqual([130, true]);
+    expect((await use("log_meal", { ...MEAL, meal: "lunch" })).date).toBe(today);
+    expect((await use("update_food_entry", { entry_id: dinner.entry_id, servings: 0.5 })).entry.calories).toBe(Math.round(dinner.calories / 2));
+    expect((await use("delete_food_entry", { entry_id: lunch.entry_id })).name).toBe(lunch.name);
+    expect((await use("log_water", { amount: 300, unit: "ml" })).day_total_ml).toBe(800);
+    const water = await use("get_water_history", { from: before(6), to: today });
+    expect([water.goal_ml, water.days_goal_reached >= 1]).toEqual([2000, true]);
   });
 });
 

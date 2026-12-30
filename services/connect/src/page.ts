@@ -59,7 +59,7 @@ export function consentPage(page: ConsentPage): string {
   const plain = (text: string) => escape(text.replace("{app}", app));
   const hidden = `<input type="hidden" name="handle" value="${escape(page.handle)}">`;
   const invalid = trouble === "wrong" || trouble === "empty" ? ' aria-invalid="true"' : "";
-  return shell(language, plain(texts.title), `<h1>${fill(texts.title, values)}</h1>
+  return shell(language, plain(texts.title), `<h1>${fill(texts.title.replace("Fud AI", "Fud\u00a0AI"), values)}</h1>
 <section>
 <h2>${fill(texts.can, values)}</h2>
 <ul><li>${escape(texts.read)}</li>${page.scope.includes(WRITE) ? `<li>${escape(texts.write)}</li>` : ""}</ul>

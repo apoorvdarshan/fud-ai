@@ -438,7 +438,7 @@ fud-ai/
 ├── plugins/      # MCP server for AI apps
 ├── shared/       # Rules and examples both phone apps are tested against
 ├── web/          # fud-ai.app, on Cloudflare Workers
-└── services/     # Discord bot and hosted AI
+└── services/     # Discord bot, hosted AI and the ChatGPT connection
 ```
 
 <details>

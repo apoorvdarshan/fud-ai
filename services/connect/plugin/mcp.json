@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "fud-ai": {
+      "type": "streamable-http",
+      "url": "https://connect.fud-ai.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://connect.fud-ai.app/authorize",
+            "tokenUrl": "https://connect.fud-ai.app/oauth/token",
+            "client": { "mode": "cimd" },
+            "resource": "https://connect.fud-ai.app/mcp",
+            "baseScopes": ["diary:read", "diary:write"]
+          }
+        }
+      }
+    }
+  }
+}

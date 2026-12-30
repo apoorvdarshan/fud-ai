@@ -37,8 +37,9 @@ interface Record {
   seq: number;
   /** The open one-time code, by its keyed hash. */
   code?: string;
-  /** The day the sample diary was made for. */
+  /** The day the sample diary was made for, and the time zone of whoever signed in to it last. */
   demo?: string;
+  zone?: string;
 }
 
 export interface SyncBody { days: { day: string; blob: ArrayBuffer }[]; state?: ArrayBuffer; applied?: number }
@@ -171,9 +172,10 @@ export class Link extends DurableObject<Env> {
   }
 
   /** The sample diary for people who review the plugin. No phone sends it, so it is made here. */
-  openDemo(link: string, key: string): Promise<void> {
+  openDemo(link: string, key: string, zone?: string): Promise<void> {
     return this.inTurn(async () => {
       if (!this.record) this.ctx.storage.transactionSync(() => this.begin({ link, token: "", platform: "demo", created: Date.now(), seq: 0 }));
+      if (zone) this.save({ ...this.record!, zone });
       await this.refreshDemo(await Box.open(key, link), Date.now());
     });
   }
@@ -287,10 +289,10 @@ export class Link extends DurableObject<Env> {
   private async refreshDemo(box: Box, now: number): Promise<void> {
     const record = this.record;
     if (!record) return;
-    const state = demoState(), { today } = new Diary(state, new Map(), now).moment;
+    const state = demoState(record.zone), { today } = new Diary(state, new Map(), now).moment;
     const stored = this.ctx.storage.kv.get<ArrayBuffer>("state");
-    const readable = stored && await box.read("state", stored).then(() => true, () => false);
-    if (record.demo === today && readable) return;
+    const before = stored && await box.read("state", stored).then(readState, () => null);
+    if (record.demo === today && before?.time_zone === state.time_zone) return;
     const days = await Promise.all([...demoDays(today)].map(async ([day, contents]) => ({ day, blob: await box.seal(`day:${day}`, contents) })));
     const sealed = await box.seal("state", state);
     this.ctx.storage.transactionSync(() => {

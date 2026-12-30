@@ -1,5 +1,5 @@
 /** The made-up diary behind the reviewer sign-in: the last 30 days, counted from today. */
-import { addDays } from "./days";
+import { addDays, knownTimeZone } from "./days";
 import type { Amounts, Day, Food, State } from "./diary";
 
 export const DEMO_LINK = "demo";
@@ -35,9 +35,10 @@ const SNACKS: Dish[] = [
   ["Cottage cheese with cucumber", 200, 150, 22, 8, 3.6, { sugar: 6, sodium: 560, calcium: 170 }],
 ];
 
-export function demoState(): State {
+/** "Today" is the reviewer's own, so what they ask about yesterday is there. */
+export function demoState(timeZone = "America/Los_Angeles"): State {
   return {
-    time_zone: "America/Los_Angeles", day_start_minutes: 0, writes: true,
+    time_zone: knownTimeZone(timeZone), day_start_minutes: 0, writes: true,
     goals: { calories: 2100, protein_g: 130, carbs_g: 230, fat_g: 70, nutrients: { fiber: 30, sodium: 2300 } },
     water: { goal_ml: 2000 },
   };

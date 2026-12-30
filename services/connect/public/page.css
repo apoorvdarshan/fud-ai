@@ -54,4 +54,6 @@ details form { margin-top: .7rem; color: var(--ink); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: .3rem; }
 input:focus-visible { outline-offset: 1px; border-radius: .95rem; }
 .button:focus-visible, button:focus-visible { border-radius: .95rem; }
+/* A computer has no Fud AI to open. */
+@media (hover: hover) and (pointer: fine) { .button { display: none; } }
 @media (min-width: 40rem) { body { padding-top: 3rem; } }

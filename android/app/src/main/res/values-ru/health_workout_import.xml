@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">Занятия</string>
     <string name="health_workouts_chart_description">Тренировки из Health Connect по дням с %1$s по %2$s. Всего занятий: %3$d.</string>
     <string name="health_workouts_footnote">Копии только для чтения из приложений, которые передают тренировки в Health Connect. Изменяйте или удаляйте их в приложении, где они записаны. Они не влияют на цели по сжиганию энергии и рассчитанный расход тренировок.</string>
-    <string name="health_workouts_distance_km">%1$s км</string>
-    <string name="health_workouts_distance_mi">%1$s ми</string>
     <plurals name="health_workouts_history_count">
         <item quantity="one">%1$d импортированное занятие · коснитесь, чтобы посмотреть</item>
         <item quantity="few">%1$d импортированных занятия · коснитесь, чтобы посмотреть</item>

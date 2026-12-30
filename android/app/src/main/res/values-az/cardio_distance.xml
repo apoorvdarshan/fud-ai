@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">Məsafə</string>
+    <string name="cardio_duration">Müddət</string>
+    <string name="cardio_hours">Saat</string>
+    <string name="cardio_seconds">Saniyə</string>
+    <string name="cardio_pace">Temp</string>
+    <string name="cardio_speed">Sürət</string>
+    <string name="cardio_unit_km">km</string>
+    <string name="cardio_unit_mi">mi</string>
+    <string name="cardio_unit_m">m</string>
+    <string name="cardio_unit_yd">yd</string>
+    <string name="cardio_per_km">/km</string>
+    <string name="cardio_per_mi">/mi</string>
+    <string name="cardio_per_100_m">/100 m</string>
+    <string name="cardio_per_100_yd">/100 yd</string>
+    <string name="cardio_per_500_m">/500 m</string>
+    <string name="cardio_unit_kmh">km/saat</string>
+    <string name="cardio_unit_mph">mil/saat</string>
+    <string name="cardio_proposal_distance">Məsafə: %1$s</string>
+    <string name="cardio_average_pace">Orta temp</string>
+    <string name="cardio_average_speed">Orta sürət</string>
+    <string name="cardio_four_week_average">4 həftəlik orta</string>
+    <string name="cardio_week_more">Əvvəlki 4 həftənin ortasından %1$s çox</string>
+    <string name="cardio_week_less">Əvvəlki 4 həftənin ortasından %1$s az</string>
+    <string name="cardio_week_same">Əvvəlki 4 həftənin ortası ilə eyni</string>
+    <string name="cardio_no_distance">Bu aralıqda məsafə yoxdur</string>
+    <string name="cardio_chart_note">Hər sütun bir həftədir. Qeyd etdiyiniz və idxal olunan məşqlər birlikdə sayılır. Hər ikisində olan məşq bir dəfə sayılır.</string>
+    <string name="cardio_pace_note">Xətt nə qədər yuxarıdırsa, o qədər sürətlidir.</string>
+    <string name="cardio_health_access">Məşq məsafəsi</string>
+    <string name="cardio_health_access_help">Digər tətbiqlərdəki məşqlərin məsafəsini, tempini və ya sürətini göstərir. Fud AI onu yalnız oxuyur.</string>
+</resources>

@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">Einheiten</string>
     <string name="health_workouts_chart_description">Health Connect-Trainings pro Tag vom %1$s bis %2$s. Einheiten insgesamt: %3$d.</string>
     <string name="health_workouts_footnote">Schreibgeschützte Kopien aus Apps, die Trainings mit Health Connect teilen. Bearbeite oder lösche sie in der App, die sie aufgezeichnet hat. Sie ändern weder Energieverbrauchsziele noch berechnete Trainingsverbräuche.</string>
-    <string name="health_workouts_distance_km">%1$s km</string>
-    <string name="health_workouts_distance_mi">%1$s mi</string>
     <plurals name="health_workouts_history_count">
         <item quantity="one">%1$d importierte Einheit · zum Anzeigen tippen</item>
         <item quantity="other">%1$d importierte Einheiten · zum Anzeigen tippen</item>

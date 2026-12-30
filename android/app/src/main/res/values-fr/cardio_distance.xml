@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">Distance</string>
+    <string name="cardio_duration">Durée</string>
+    <string name="cardio_hours">Heures</string>
+    <string name="cardio_seconds">Secondes</string>
+    <string name="cardio_pace">Allure</string>
+    <string name="cardio_speed">Vitesse</string>
+    <string name="cardio_unit_km">km</string>
+    <string name="cardio_unit_mi">mi</string>
+    <string name="cardio_unit_m">m</string>
+    <string name="cardio_unit_yd">yd</string>
+    <string name="cardio_per_km">/km</string>
+    <string name="cardio_per_mi">/mi</string>
+    <string name="cardio_per_100_m">/100 m</string>
+    <string name="cardio_per_100_yd">/100 yd</string>
+    <string name="cardio_per_500_m">/500 m</string>
+    <string name="cardio_unit_kmh">km/h</string>
+    <string name="cardio_unit_mph">mph</string>
+    <string name="cardio_proposal_distance">Distance : %1$s</string>
+    <string name="cardio_average_pace">Allure moyenne</string>
+    <string name="cardio_average_speed">Vitesse moyenne</string>
+    <string name="cardio_four_week_average">Moyenne sur 4 semaines</string>
+    <string name="cardio_week_more">%1$s de plus que la moyenne des 4 semaines précédentes</string>
+    <string name="cardio_week_less">%1$s de moins que la moyenne des 4 semaines précédentes</string>
+    <string name="cardio_week_same">Identique à la moyenne des 4 semaines précédentes</string>
+    <string name="cardio_no_distance">Aucune distance sur cette période</string>
+    <string name="cardio_chart_note">Chaque barre correspond à une semaine. Les entraînements notés et importés comptent. Un entraînement présent dans les deux compte une fois.</string>
+    <string name="cardio_pace_note">Plus la ligne est haute, plus c\'est rapide.</string>
+    <string name="cardio_health_access">Distance des entraînements</string>
+    <string name="cardio_health_access_help">Affiche la distance des entraînements d’autres apps, avec leur allure ou leur vitesse. Fud AI ne fait que la lire.</string>
+</resources>

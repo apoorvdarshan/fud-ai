@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">दूरी</string>
+    <string name="cardio_duration">अवधि</string>
+    <string name="cardio_hours">घंटे</string>
+    <string name="cardio_seconds">सेकंड</string>
+    <string name="cardio_pace">पेस</string>
+    <string name="cardio_speed">गति</string>
+    <string name="cardio_unit_km">किमी</string>
+    <string name="cardio_unit_mi">मील</string>
+    <string name="cardio_unit_m">मी</string>
+    <string name="cardio_unit_yd">गज</string>
+    <string name="cardio_per_km">/किमी</string>
+    <string name="cardio_per_mi">/मील</string>
+    <string name="cardio_per_100_m">/100 मी</string>
+    <string name="cardio_per_100_yd">/100 गज</string>
+    <string name="cardio_per_500_m">/500 मी</string>
+    <string name="cardio_unit_kmh">किमी/घं</string>
+    <string name="cardio_unit_mph">मील/घं</string>
+    <string name="cardio_proposal_distance">दूरी: %1$s</string>
+    <string name="cardio_average_pace">औसत पेस</string>
+    <string name="cardio_average_speed">औसत गति</string>
+    <string name="cardio_four_week_average">4 सप्ताह का औसत</string>
+    <string name="cardio_week_more">पिछले 4 सप्ताह के औसत से %1$s ज़्यादा</string>
+    <string name="cardio_week_less">पिछले 4 सप्ताह के औसत से %1$s कम</string>
+    <string name="cardio_week_same">पिछले 4 सप्ताह के औसत के बराबर</string>
+    <string name="cardio_no_distance">इस अवधि में कोई दूरी नहीं</string>
+    <string name="cardio_chart_note">हर बार एक सप्ताह है। आपके दर्ज किए और इंपोर्ट किए गए, दोनों वर्कआउट गिने जाते हैं। जो दोनों में है, वह एक बार गिना जाता है।</string>
+    <string name="cardio_pace_note">रेखा जितनी ऊपर, उतना तेज़।</string>
+    <string name="cardio_health_access">वर्कआउट की दूरी</string>
+    <string name="cardio_health_access_help">दूसरे ऐप्स के वर्कआउट की दूरी और उनकी पेस या गति दिखाता है। Fud AI इसे सिर्फ़ पढ़ता है।</string>
+</resources>

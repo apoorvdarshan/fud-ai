@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">Sesiuni</string>
     <string name="health_workouts_chart_description">Antrenamente Health Connect pe zi între %1$s și %2$s. Total sesiuni: %3$d.</string>
     <string name="health_workouts_footnote">Copii doar în citire din aplicațiile care partajează antrenamente cu Health Connect. Editează-le sau șterge-le în aplicația care le-a înregistrat. Nu modifică obiectivele de ardere de energie și nici consumul calculat al antrenamentelor.</string>
-    <string name="health_workouts_distance_km">%1$s km</string>
-    <string name="health_workouts_distance_mi">%1$s mi</string>
     <plurals name="health_workouts_history_count">
         <item quantity="one">%1$d sesiune importată · atinge pentru a vedea</item>
         <item quantity="few">%1$d sesiuni importate · atinge pentru a vedea</item>

@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">Vzdálenost</string>
+    <string name="cardio_duration">Doba</string>
+    <string name="cardio_hours">Hodiny</string>
+    <string name="cardio_seconds">Sekundy</string>
+    <string name="cardio_pace">Tempo</string>
+    <string name="cardio_speed">Rychlost</string>
+    <string name="cardio_unit_km">km</string>
+    <string name="cardio_unit_mi">mi</string>
+    <string name="cardio_unit_m">m</string>
+    <string name="cardio_unit_yd">yd</string>
+    <string name="cardio_per_km">/km</string>
+    <string name="cardio_per_mi">/mi</string>
+    <string name="cardio_per_100_m">/100 m</string>
+    <string name="cardio_per_100_yd">/100 yd</string>
+    <string name="cardio_per_500_m">/500 m</string>
+    <string name="cardio_unit_kmh">km/h</string>
+    <string name="cardio_unit_mph">mph</string>
+    <string name="cardio_proposal_distance">Vzdálenost: %1$s</string>
+    <string name="cardio_average_pace">Průměrné tempo</string>
+    <string name="cardio_average_speed">Průměrná rychlost</string>
+    <string name="cardio_four_week_average">Průměr za 4 týdny</string>
+    <string name="cardio_week_more">O %1$s více než průměr předchozích 4 týdnů</string>
+    <string name="cardio_week_less">O %1$s méně než průměr předchozích 4 týdnů</string>
+    <string name="cardio_week_same">Stejně jako průměr předchozích 4 týdnů</string>
+    <string name="cardio_no_distance">V tomto období není žádná vzdálenost</string>
+    <string name="cardio_chart_note">Každý sloupec je jeden týden. Počítají se zapsané i importované tréninky. Trénink, který je v obou, se počítá jednou.</string>
+    <string name="cardio_pace_note">Čím výš je čára, tím rychleji.</string>
+    <string name="cardio_health_access">Vzdálenost tréninků</string>
+    <string name="cardio_health_access_help">Zobrazuje vzdálenost tréninků z jiných aplikací a jejich tempo nebo rychlost. Fud AI ji jen čte.</string>
+</resources>

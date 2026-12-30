@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">セッション</string>
     <string name="health_workouts_chart_description">%1$s〜%2$s の Health Connect ワークアウト（1日ごと）。合計セッション: %3$d。</string>
     <string name="health_workouts_footnote">Health Connect にワークアウトを共有しているアプリからの読み取り専用のコピーです。編集や削除は記録したアプリで行ってください。消費エネルギーの目標や計算済みのワークアウト消費には影響しません。</string>
-    <string name="health_workouts_distance_km">%1$s km</string>
-    <string name="health_workouts_distance_mi">%1$s マイル</string>
     <plurals name="health_workouts_history_count">
         <item quantity="other">インポートしたセッション %1$d 件 · タップして表示</item>
     </plurals>

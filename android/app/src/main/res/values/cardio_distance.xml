@@ -1,0 +1,32 @@
+<resources>
+    <!-- Distance, pace and speed (#879). The same words as iOS's CardioDistance.xcstrings. -->
+    <string name="cardio_distance">Distance</string>
+    <string name="cardio_duration">Duration</string>
+    <string name="cardio_hours">Hours</string>
+    <string name="cardio_seconds">Seconds</string>
+    <string name="cardio_pace">Pace</string>
+    <string name="cardio_speed">Speed</string>
+    <string name="cardio_unit_km">km</string>
+    <string name="cardio_unit_mi">mi</string>
+    <string name="cardio_unit_m">m</string>
+    <string name="cardio_unit_yd">yd</string>
+    <string name="cardio_per_km">/km</string>
+    <string name="cardio_per_mi">/mi</string>
+    <string name="cardio_per_100_m">/100 m</string>
+    <string name="cardio_per_100_yd">/100 yd</string>
+    <string name="cardio_per_500_m">/500 m</string>
+    <string name="cardio_unit_kmh">km/h</string>
+    <string name="cardio_unit_mph">mph</string>
+    <string name="cardio_proposal_distance">Distance: %1$s</string>
+    <string name="cardio_average_pace">Average pace</string>
+    <string name="cardio_average_speed">Average speed</string>
+    <string name="cardio_four_week_average">4-week average</string>
+    <string name="cardio_week_more">%1$s more than the average of the 4 weeks before</string>
+    <string name="cardio_week_less">%1$s less than the average of the 4 weeks before</string>
+    <string name="cardio_week_same">The same as the average of the 4 weeks before</string>
+    <string name="cardio_no_distance">No distance in this range</string>
+    <string name="cardio_chart_note">Each bar is one week. Workouts you logged and imported ones both count. A workout that is in both counts once.</string>
+    <string name="cardio_pace_note">Higher on this line is faster.</string>
+    <string name="cardio_health_access">Workout Distance</string>
+    <string name="cardio_health_access_help">Shows how far workouts from other apps went, with their pace or speed. Fud AI only reads it.</string>
+</resources>

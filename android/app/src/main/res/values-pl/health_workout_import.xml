@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">Sesje</string>
     <string name="health_workouts_chart_description">Treningi z Health Connect dziennie od %1$s do %2$s. Łącznie sesji: %3$d.</string>
     <string name="health_workouts_footnote">Kopie tylko do odczytu z aplikacji, które udostępniają treningi w Health Connect. Edytuj je lub usuwaj w aplikacji, która je zapisała. Nie zmieniają celów spalania energii ani obliczonego spalania z treningów.</string>
-    <string name="health_workouts_distance_km">%1$s km</string>
-    <string name="health_workouts_distance_mi">%1$s mi</string>
     <plurals name="health_workouts_history_count">
         <item quantity="one">%1$d zaimportowana sesja · dotknij, aby wyświetlić</item>
         <item quantity="few">%1$d zaimportowane sesje · dotknij, aby wyświetlić</item>

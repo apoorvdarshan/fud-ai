@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">距离</string>
+    <string name="cardio_duration">时长</string>
+    <string name="cardio_hours">小时</string>
+    <string name="cardio_seconds">秒</string>
+    <string name="cardio_pace">配速</string>
+    <string name="cardio_speed">速度</string>
+    <string name="cardio_unit_km">公里</string>
+    <string name="cardio_unit_mi">英里</string>
+    <string name="cardio_unit_m">米</string>
+    <string name="cardio_unit_yd">码</string>
+    <string name="cardio_per_km">/公里</string>
+    <string name="cardio_per_mi">/英里</string>
+    <string name="cardio_per_100_m">/100 米</string>
+    <string name="cardio_per_100_yd">/100 码</string>
+    <string name="cardio_per_500_m">/500 米</string>
+    <string name="cardio_unit_kmh">公里/小时</string>
+    <string name="cardio_unit_mph">英里/小时</string>
+    <string name="cardio_proposal_distance">距离：%1$s</string>
+    <string name="cardio_average_pace">平均配速</string>
+    <string name="cardio_average_speed">平均速度</string>
+    <string name="cardio_four_week_average">4 周平均</string>
+    <string name="cardio_week_more">比前 4 周平均多 %1$s</string>
+    <string name="cardio_week_less">比前 4 周平均少 %1$s</string>
+    <string name="cardio_week_same">与前 4 周平均相同</string>
+    <string name="cardio_no_distance">此时间段内没有距离</string>
+    <string name="cardio_chart_note">每根柱代表一周。你记录的和导入的锻炼都会计入，两边都有的只计一次。</string>
+    <string name="cardio_pace_note">线越高，速度越快。</string>
+    <string name="cardio_health_access">锻炼距离</string>
+    <string name="cardio_health_access_help">显示来自其他应用的锻炼距离，以及配速或速度。Fud AI 只读取这些数据。</string>
+</resources>

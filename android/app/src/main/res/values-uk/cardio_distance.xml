@@ -1,0 +1,31 @@
+<resources>
+    <string name="cardio_distance">Відстань</string>
+    <string name="cardio_duration">Тривалість</string>
+    <string name="cardio_hours">Години</string>
+    <string name="cardio_seconds">Секунди</string>
+    <string name="cardio_pace">Темп</string>
+    <string name="cardio_speed">Швидкість</string>
+    <string name="cardio_unit_km">км</string>
+    <string name="cardio_unit_mi">миль</string>
+    <string name="cardio_unit_m">м</string>
+    <string name="cardio_unit_yd">ярд.</string>
+    <string name="cardio_per_km">/км</string>
+    <string name="cardio_per_mi">/милю</string>
+    <string name="cardio_per_100_m">/100 м</string>
+    <string name="cardio_per_100_yd">/100 ярд.</string>
+    <string name="cardio_per_500_m">/500 м</string>
+    <string name="cardio_unit_kmh">км/год</string>
+    <string name="cardio_unit_mph">миль/год</string>
+    <string name="cardio_proposal_distance">Відстань: %1$s</string>
+    <string name="cardio_average_pace">Середній темп</string>
+    <string name="cardio_average_speed">Середня швидкість</string>
+    <string name="cardio_four_week_average">Середнє за 4 тижні</string>
+    <string name="cardio_week_more">На %1$s більше за середнє 4 попередніх тижнів</string>
+    <string name="cardio_week_less">На %1$s менше за середнє 4 попередніх тижнів</string>
+    <string name="cardio_week_same">Стільки ж, скільки в середньому за 4 попередні тижні</string>
+    <string name="cardio_no_distance">За цей період відстані немає</string>
+    <string name="cardio_chart_note">Кожен стовпчик — один тиждень. Враховуються і записані, і імпортовані тренування. Тренування, яке є і там, і там, рахується один раз.</string>
+    <string name="cardio_pace_note">Що вище лінія, то швидше.</string>
+    <string name="cardio_health_access">Відстань тренувань</string>
+    <string name="cardio_health_access_help">Показує відстань тренувань з інших застосунків, їхній темп або швидкість. Fud AI лише читає її.</string>
+</resources>

@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">Sessions</string>
     <string name="health_workouts_chart_description">Health Connect workouts per day from %1$s to %2$s. Total sessions: %3$d.</string>
     <string name="health_workouts_footnote">Read-only copies from apps that share workouts with Health Connect. Edit or delete them in the app that recorded them. They do not change Energy Burn goals or calculated workout burns.</string>
-    <string name="health_workouts_distance_km">%1$s km</string>
-    <string name="health_workouts_distance_mi">%1$s mi</string>
     <plurals name="health_workouts_history_count">
         <item quantity="one">%1$d imported session · tap to view</item>
         <item quantity="other">%1$d imported sessions · tap to view</item>

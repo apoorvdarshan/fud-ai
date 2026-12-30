@@ -5,8 +5,6 @@
     <string name="health_workouts_stat_sessions">Seanslar</string>
     <string name="health_workouts_chart_description">%1$s ile %2$s arasında günlük Health Connect antrenmanları. Toplam seans: %3$d.</string>
     <string name="health_workouts_footnote">Antrenmanlarını Health Connect ile paylaşan uygulamalardan salt okunur kopyalar. Bunları kaydeden uygulamada düzenleyin veya silin. Enerji Yakım Hedeflerini ya da hesaplanan antrenman yakımını değiştirmezler.</string>
-    <string name="health_workouts_distance_km">%1$s km</string>
-    <string name="health_workouts_distance_mi">%1$s mil</string>
     <plurals name="health_workouts_history_count">
         <item quantity="one">%1$d içe aktarılan seans · görüntülemek için dokunun</item>
         <item quantity="other">%1$d içe aktarılan seans · görüntülemek için dokunun</item>

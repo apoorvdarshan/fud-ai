@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -28,7 +29,6 @@ import com.apoorvdarshan.calorietracker.models.ImportedHealthWorkout
 import com.apoorvdarshan.calorietracker.models.importedWorkoutTypeLabel
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
-import java.text.NumberFormat
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -59,7 +59,7 @@ internal fun ImportedHealthWorkoutDayCard(
     }
 }
 
-/** One imported session: type, active calories, duration · time range · distance, and the recording app. */
+/** One imported session: type, active calories, duration · time range · distance · pace, and the recording app. */
 @Composable
 internal fun ImportedHealthWorkoutRow(
     workout: ImportedHealthWorkout,
@@ -73,7 +73,12 @@ internal fun ImportedHealthWorkoutRow(
     val duration = stringResource(R.string.outdoor_activity_minutes, workout.durationMinutes)
     val timeRange = "${timeFormatter.format(workout.startedAt.atZone(zone))} – " +
         timeFormatter.format(workout.endedAt.atZone(zone))
-    val distance = workout.distanceMeters?.let { importedWorkoutDistanceText(it, useMetricDistance) }
+    val resources = LocalResources.current
+    val sport = workout.cardioSport
+    val distance = workout.distance?.let { CardioText.distance(resources, it, sport, useMetricDistance) }
+    val rate = sport?.let {
+        CardioText.rate(resources, it, workout.distance, workout.durationSeconds.toDouble(), useMetricDistance)
+    }
     val secondary = MaterialTheme.colorScheme.onSurfaceVariant
     Column(
         modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
@@ -96,7 +101,7 @@ internal fun ImportedHealthWorkoutRow(
             }
         }
         Text(
-            listOfNotNull(duration, timeRange, distance).joinToString(" · "),
+            listOfNotNull(duration, timeRange, distance, rate).joinToString(" · "),
             fontSize = 13.sp,
             color = secondary
         )
@@ -114,20 +119,3 @@ internal fun ImportedHealthWorkoutRow(
         )
     }
 }
-
-/** "5.2 km" / "3.2 mi". */
-@Composable
-private fun importedWorkoutDistanceText(meters: Double, metric: Boolean): String {
-    val format = remember {
-        NumberFormat.getNumberInstance(Locale.getDefault()).apply { maximumFractionDigits = 1 }
-    }
-    val value = format.format(importedWorkoutDistanceValue(meters, metric))
-    return stringResource(
-        if (metric) R.string.health_workouts_distance_km else R.string.health_workouts_distance_mi,
-        value
-    )
-}
-
-/** Distance in kilometers, or miles when the user measures in feet and inches. */
-internal fun importedWorkoutDistanceValue(meters: Double, metric: Boolean): Double =
-    if (metric) meters / 1_000.0 else meters / 1_609.344

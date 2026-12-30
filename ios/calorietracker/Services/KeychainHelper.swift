@@ -5,7 +5,11 @@ struct KeychainHelper {
     private static let service = "com.apoorvdarshan.calorietracker"
 
     @discardableResult
-    static func save(key: String, value: String) -> Bool {
+    static func save(key: String, value: String) -> Bool { save(key: key, value: value, thisDeviceOnly: false) }
+
+    /// `thisDeviceOnly` keeps the value off a new phone.
+    @discardableResult
+    static func save(key: String, value: String, thisDeviceOnly: Bool) -> Bool {
         var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -13,7 +17,8 @@ struct KeychainHelper {
         ]
         let attributes: [String: Any] = [
             kSecValueData as String: Data(value.utf8),
-            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
+            kSecAttrAccessible as String: thisDeviceOnly
+                ? kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly : kSecAttrAccessibleAfterFirstUnlock,
         ]
         // A failed update must leave the previous credential in place.
         let status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)

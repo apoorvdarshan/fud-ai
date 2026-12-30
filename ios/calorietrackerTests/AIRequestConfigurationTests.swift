@@ -6,9 +6,9 @@ import UIKit
 @Suite(.serialized)
 struct AIRequestConfigurationTests {
     @Test func settingsHubKeepsEveryFocusedCategory() {
-        #expect(ProfileSettingsCategory.allCases.count == 17)
-        #expect(Set(ProfileSettingsCategory.allCases.map(\.rawValue)).count == 17)
-        #expect(ProfileSettingsCategory.preferenceCases.count == 12)
+        #expect(ProfileSettingsCategory.allCases.count == 18)
+        #expect(Set(ProfileSettingsCategory.allCases.map(\.rawValue)).count == 18)
+        #expect(ProfileSettingsCategory.preferenceCases.count == 13)
         #expect(ProfileSettingsCategory.preferenceCases.contains(.voiceAssistant))
         // Tracking and notifications are one category (#432).
         #expect(ProfileSettingsCategory.preferenceCases.contains(.trackingNotifications))

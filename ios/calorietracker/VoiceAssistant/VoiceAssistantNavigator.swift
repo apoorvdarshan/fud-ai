@@ -203,7 +203,7 @@ extension ProfileSettingsCategory {
         case .helpFeedback: "help_feedback"
         case .community: "community"
         case .legal: "legal"
-        case .support, .computerLink: nil
+        case .support, .computerLink, .chatGPTLink: nil
         }
     }
 }

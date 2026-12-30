@@ -88,6 +88,24 @@ final class ComputerLinkActions {
         }
     }
 
+    /// A change the person already agreed to in ChatGPT, so nothing asks again. What it adds gets
+    /// the ids it brought, and is skipped when the diary has them. Food is saved during a fast too:
+    /// ChatGPT has said that it was.
+    func runAgreed(_ name: String, _ arguments: [String: Any]) async -> Result {
+        let given = arguments.filter { !($0.value is NSNull) }
+        switch name {
+        case "log_meal":
+            let ids = (given["entry_ids"] as? [String] ?? []).compactMap(UUID.init(uuidString:))
+            guard !ids.isEmpty, ids.count == (given["foods"] as? [Any])?.count, Set(ids).count == ids.count else {
+                return failure(.invalidArguments, "Give one entry_id for each food.")
+            }
+            return logMeal(given, agreedIDs: ids)
+        case "log_water": return logWater(given)
+        case "update_food_entry", "delete_food_entry": return await run(name, given) { _, _ in .allowed }
+        default: return failure(.unsupported, "ChatGPT can't use \(name).")
+        }
+    }
+
     // MARK: - Asking
 
     private func execute(_ name: String, _ arguments: Result, _ ask: Ask) async -> Result {
@@ -114,7 +132,7 @@ final class ComputerLinkActions {
 
     // MARK: - Food
 
-    private func logMeal(_ arguments: Result) -> Result {
+    private func logMeal(_ arguments: Result, agreedIDs: [UUID]? = nil) -> Result {
         guard let foods = arguments["foods"] as? [Result], (1...20).contains(foods.count) else {
             return failure(.invalidArguments, "Give 1 to 20 foods.")
         }
@@ -130,7 +148,7 @@ final class ComputerLinkActions {
         guard MealPlanning.canOpen(timestamp, now: now(), calendar: calendar) else {
             return failure(.invalidArguments, "Food can be planned up to \(MealPlanning.daysAhead) days after today.")
         }
-        guard MealPlanning.isPlanned(timestamp, now: now(), calendar: calendar) || stores.fasting.activeSession == nil else {
+        guard agreedIDs != nil || MealPlanning.isPlanned(timestamp, now: now(), calendar: calendar) || stores.fasting.activeSession == nil else {
             return failure(.unsupported, "A fast is running. End the fast before logging food.")
         }
         let meal = VoiceAssistantParsing.mealType(arguments["meal"])
@@ -139,14 +157,14 @@ final class ComputerLinkActions {
         // Every food is checked before the first one is saved.
         var entries: [FoodEntry] = []
         for (index, food) in foods.enumerated() {
-            switch entry(from: food, at: timestamp, meal: meal) {
+            switch entry(from: food, id: agreedIDs?[index] ?? UUID(), at: timestamp, meal: meal) {
             case .success(let entry): entries.append(entry)
             case .failure(let problem): return failure(.invalidArguments, "Food \(index + 1): \(problem.message)")
             }
         }
         var saved: [String] = []
-        for entry in entries {
-            guard stores.food.addEntry(entry) else {
+        for entry in entries where agreedIDs == nil || self.food(entry.id.uuidString) == nil {
+            guard stores.food.addEntry(entry, evenDuringFast: agreedIDs != nil) else {
                 return VoiceAssistantToolExecutor.failure(
                     .unsupported, "Saved \(saved.count) of \(entries.count) foods, then saving stopped.", extra: ["entry_ids": saved]
                 )
@@ -158,7 +176,7 @@ final class ComputerLinkActions {
 
     private struct Problem: Error { let message: String }
 
-    private func entry(from food: Result, at timestamp: Date, meal: MealType) -> Swift.Result<FoodEntry, Problem> {
+    private func entry(from food: Result, id: UUID, at timestamp: Date, meal: MealType) -> Swift.Result<FoodEntry, Problem> {
         guard let name = VoiceAssistantParsing.string(food["name"]) else { return .failure(.init(message: "name is required.")) }
         guard let calories = VoiceAssistantParsing.number(food["calories"]), (0...10_000).contains(calories) else {
             return .failure(.init(message: "calories must be between 0 and 10,000."))
@@ -184,7 +202,7 @@ final class ComputerLinkActions {
         case .failure(let problem): return .failure(problem)
         }
         guard let entry = MealShare.entry(from: shared) else { return .failure(.init(message: "it couldn't be read.")) }
-        return .success(entry.duplicatedForLogging(at: timestamp, mealType: meal))
+        return .success(entry.duplicatedForLogging(id: id, at: timestamp, mealType: meal))
     }
 
     private func nutrients(_ value: Any?) -> Swift.Result<(fields: [String: Double], supplemental: [String: Double]), Problem> {
@@ -245,6 +263,29 @@ final class ComputerLinkActions {
     private func food(_ id: Any?) -> FoodEntry? {
         guard let id = VoiceAssistantParsing.string(id).flatMap(UUID.init(uuidString:)) else { return nil }
         return stores.food.entries.first { $0.id == id }
+    }
+
+    private func logWater(_ arguments: Result) -> Result {
+        guard let id = VoiceAssistantParsing.string(arguments["entry_id"]).flatMap(UUID.init(uuidString:)),
+              let amount = VoiceAssistantParsing.number(arguments["amount"]),
+              let unit = VoiceAssistantParsing.string(arguments["unit"]),
+              let milliliters = VoiceAssistantParsing.milliliters(amount: amount, unit: unit), milliliters <= 10_000 else {
+            return failure(.invalidArguments, "Give an entry_id and a positive amount with unit ml, l, oz, cup or glass (up to 10 liters).")
+        }
+        guard let day = try? VoiceAssistantParsing.diaryDay(arguments["date"], now: now(), calendar: calendar)
+                ?? DiaryDay.today(now: now(), calendar: calendar),
+              let time = try? Optional(VoiceAssistantParsing.time(arguments["time"])) else {
+            return failure(.invalidArguments, "date must be yyyy-MM-dd and time HH:mm (24-hour).")
+        }
+        let date = VoiceAssistantParsing.diaryLogDate(day: day, time: time, defaultDay: day, now: now(), calendar: calendar)
+        guard !MealPlanning.isPlannedDay(date, now: now(), calendar: calendar) else {
+            return failure(.invalidArguments, "Water can't be logged on a future day; only food can be planned.")
+        }
+        let isNew = !stores.water.entries.contains { $0.id == id }
+        guard stores.water.add(id: id, milliliters: milliliters, on: date) != nil else {
+            return failure(.unsupported, "The water log couldn't be saved.")
+        }
+        return ["ok": true, "entry_ids": isNew ? [id.uuidString] : [], "milliliters": milliliters]
     }
 
     private func totals(on day: Date) -> Result {

@@ -274,6 +274,8 @@ struct ProfileView: View {
                 VoiceAssistantSettingsView(target: target).readableWidth().background(AppColors.appBackground)
             } else if category == .computerLink {
                 ComputerLinkSettingsView().readableWidth().background(AppColors.appBackground)
+            } else if category == .chatGPTLink {
+                ChatGPTLinkSettingsView().readableWidth().background(AppColors.appBackground)
             } else {
                 let page = ProfileView(updateState: $updateState, unreadUpdate: unreadUpdate,
                                        refreshUpdateState: refreshUpdateState, settingsCategory: category, target: target)
@@ -1157,6 +1159,7 @@ struct ProfileView: View {
                         await weeklyChallengeStore.deleteRemoteProfileForFullReset()
                         // The same for the weight study: a failed deletion is tried again on the next launch.
                         await WeightStudyStore.shared.deleteShared()
+                        await ChatGPTLink.shared.turnOff()
 
                         // Apple Health samples remain untouched; users manage those
                         // from the Health app's Sources > Fud AI screen.

@@ -482,14 +482,7 @@ struct calorietrackerApp: App {
                 guard !SimulatorTestEnvironment.isRunningTests else { return }
                 AppThemeColor.applyAppIconIfNeeded(for: AppThemeColor.color(for: newValue))
             }
-            .onOpenURL { url in
-                guard url.scheme == "fudai", url.host == "log-food",
-                      let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
-                        .queryItems?.first(where: { $0.name == "method" })?.value,
-                      let method = FoodLogMethod(rawValue: raw)
-                else { return }
-                FoodLogMethodCoordinator.request(method)
-            }
+            .onOpenURL { open($0) }
             .onReceive(NotificationCenter.default.publisher(for: .userProfileDidChange)) { _ in
                 refreshWidgetSnapshot()
             }
@@ -539,6 +532,7 @@ struct calorietrackerApp: App {
         }
         .onChange(of: scenePhase, initial: true) { previousPhase, phase in
             VoiceAssistantWindowManager.shared.setSceneActive(phase == .active)
+            ChatGPTLink.shared.setOnScreen(phase != .background)
             // The Talk to Fud AI control shows the picked mascot. Copy it on every
             // activation too, so a restored backup or an update reaches the control.
             if phase == .active { VoiceMascotControl.sync() }
@@ -893,9 +887,26 @@ struct calorietrackerApp: App {
         }
     }
 
+    /// `fudai://connect-chatgpt` opens a settings page, and `fudai://log-food` starts logging.
+    private func open(_ url: URL) {
+        if url.scheme == "fudai", url.host == "connect-chatgpt" {
+            guard hasCompletedOnboarding else { return }
+            NotificationCenter.default.post(name: .deferShortcutIntro, object: nil)
+            VoiceAssistantNavigator.shared.show(.settings, settingsSection: .chatGPTLink)
+            return
+        }
+        guard url.scheme == "fudai", url.host == "log-food",
+              let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "method" })?.value,
+              let method = FoodLogMethod(rawValue: raw)
+        else { return }
+        FoodLogMethodCoordinator.request(method)
+    }
+
     private func wireUpFoodStoreCallback() {
         foodStore.onEntriesChanged = { [notificationManager, foodStore, weightStore, bodyFatStore, foodHealthSync] in
             foodHealthSync.diaryChanged()
+            ChatGPTLink.shared.diaryChanged()
             if UserDefaults.standard.bool(forKey: "notificationsEnabled"),
                let profile = UserProfile.load() {
                 notificationManager.rescheduleDataDependentNotifications(
@@ -907,6 +918,7 @@ struct calorietrackerApp: App {
             }
         }
         waterStore.onEntriesChanged = { [foodStore] in
+            ChatGPTLink.shared.diaryChanged()
             guard let profile = UserProfile.load() else { return }
             WidgetSnapshotWriter.publish(foods: foodStore.entries, profile: profile)
         }

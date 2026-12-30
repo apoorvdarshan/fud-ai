@@ -204,11 +204,12 @@ struct ContentView: View {
         }
     }
 
-    /// Lets approved computers use the app while it is on screen (Settings → Connect to Computer).
+    /// Lets approved computers use the app while it is on screen (Settings → Connect to Computer),
+    /// and gives ChatGPT's link the diary (Settings → Connect to ChatGPT).
     private func attachComputerLink() {
         let stores = assistantStores, measurements = bodyMeasurementStore
         let profileStore = profileStore, foodStore = foodStore, fastingStore = fastingStore, notificationManager = notificationManager
-        ComputerLink.shared.makeActions = {
+        let makeActions = { (calendar: Calendar) in
             ComputerLinkActions(
                 stores: stores, measurements: measurements,
                 workoutDiaryEnabled: { !profileStore.profile.trainsOutsideApp },
@@ -225,9 +226,14 @@ struct ContentView: View {
                         fastingStore.endActive()
                         notificationManager.cancelFastingGoal()
                     }
-                }
+                },
+                calendar: calendar
             )
         }
+        ComputerLink.shared.makeActions = { makeActions(.autoupdatingCurrent) }
+        ChatGPTLink.shared.attach(.init(
+            food: foodStore, water: waterStore, profile: { profileStore.profile }, makeActions: makeActions
+        ))
         ComputerLink.shared.setOnScreen(scenePhase != .background)
     }
 
@@ -339,6 +345,8 @@ struct ContentView: View {
     }
 
     private func consumePendingLaunchRoutes() {
+        // A link that opened the app asked before this view was there.
+        applyAssistantScreenRequest()
         // Siri, the Action Button and the Control Center control open the assistant.
         if scenePhase == .active, VoiceAssistantLaunchRequest.consumePending() {
             voiceAssistant.start()

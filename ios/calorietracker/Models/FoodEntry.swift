@@ -747,10 +747,11 @@ struct FoodEntry: Identifiable, nonisolated Codable {
 
     /// New entry for the given log date (new id), copying nutrition and media from this entry.
     /// Uses current time's meal type by default.
-    func duplicatedForLogging(at logDate: Date, mealType: MealType = .currentMeal) -> FoodEntry {
+    func duplicatedForLogging(id: UUID = UUID(), at logDate: Date, mealType: MealType = .currentMeal) -> FoodEntry {
         let resolvedMealType = mealType
         let copiedPhotos = parentImageData
         return FoodEntry(
+            id: id,
             name: name,
             calories: calories,
             protein: protein,

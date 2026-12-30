@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.PersistableBundle
-import android.text.format.DateFormat
+import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -66,10 +65,6 @@ import com.apoorvdarshan.calorietracker.ui.components.AppStatusTag
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
 import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Date
 
 private const val CHATGPT_URL = "https://chatgpt.com"
 
@@ -107,8 +102,14 @@ private fun CodePage(link: ChatGptLink, state: ChatGptLink.State) {
     val code = state.code
     var copied by remember(code) { mutableStateOf(false) }
     SectionCard {
+        Texts { Step(1, stringResource(R.string.chatgpt_link_step_open)) }
+        SettingsDivider()
+        ActionRow(R.string.chatgpt_link_open, Icons.AutoMirrored.Outlined.OpenInNew, "open") {
+            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, CHATGPT_URL.toUri())) }
+        }
+    }
+    SectionCard {
         Texts {
-            Step(1, stringResource(R.string.chatgpt_link_step_open))
             Step(2, stringResource(R.string.chatgpt_link_step_code))
             if (code != null) {
                 Text(
@@ -125,7 +126,6 @@ private fun CodePage(link: ChatGptLink, state: ChatGptLink.State) {
                     Modifier.fillMaxWidth(), color = settingsGrey, textAlign = TextAlign.Center
                 )
             }
-            SettingsNotice(stringResource(R.string.chatgpt_link_warning))
             if (state.couldNotConnect) SettingsNotice(stringResource(R.string.weight_study_failed))
         }
         if (code != null) {
@@ -143,7 +143,7 @@ private fun CodePage(link: ChatGptLink, state: ChatGptLink.State) {
         SettingsDivider()
         ActionRow(R.string.chatgpt_link_new_code, Icons.Outlined.Refresh, "newCode", busy = state.isBusy) { link.newCode() }
         SettingsDivider()
-        OpenChatGpt()
+        Texts { SettingsNotice(stringResource(R.string.chatgpt_link_warning)) }
     }
     TurnOff(link)
 }
@@ -162,19 +162,16 @@ private fun ConnectedPage(link: ChatGptLink, state: ChatGptLink.State, waterUnit
             stringResource(R.string.chatgpt_link_writes), state.writes, icon = Icons.Outlined.Edit,
             switchModifier = Modifier.testTag("settings.chatGptLink.writes"), onChange = { link.setWrites(it) }
         )
-        SettingsDivider()
-        OpenChatGpt()
     }
-    if (state.changes.isEmpty()) {
-        SettingsFootnote(stringResource(R.string.chatgpt_link_changes_footer))
-    } else {
-        SectionCard(title = stringResource(R.string.chatgpt_link_changes), footer = stringResource(R.string.chatgpt_link_changes_footer)) {
+    if (state.changes.isNotEmpty()) {
+        SectionCard(title = stringResource(R.string.chatgpt_link_changes)) {
             state.changes.forEachIndexed { index, change ->
                 if (index > 0) SettingsDivider()
                 ChangeRow(change, waterUnit)
             }
         }
     }
+    SettingsFootnote(stringResource(R.string.chatgpt_link_changes_footer))
     TurnOff(link)
 }
 
@@ -200,15 +197,7 @@ private fun ChangeRow(change: ChatGptLinkChange, waterUnit: WaterUnit) {
 }
 
 @Composable
-private fun OpenChatGpt() {
-    val context = LocalContext.current
-    ActionRow(R.string.chatgpt_link_open, Icons.AutoMirrored.Outlined.OpenInNew, "open") {
-        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, CHATGPT_URL.toUri())) }
-    }
-}
-
-@Composable
-private fun TurnOff(link: ChatGptLink) = SectionCard(footer = stringResource(R.string.chatgpt_link_shared)) {
+private fun TurnOff(link: ChatGptLink) = SectionCard {
     val label = stringResource(R.string.chatgpt_link_turn_off)
     SettingRow(
         label, "", icon = Icons.Outlined.DeleteOutline, color = MaterialTheme.colorScheme.error,
@@ -250,15 +239,18 @@ private fun Body(
     textAlign: TextAlign? = null
 ) = Text(text, modifier, fontSize = 15.sp, lineHeight = 21.sp, color = color, textAlign = textAlign)
 
-/** The phone's own 12- or 24-hour clock. */
+/** In the phone's own 12- or 24-hour clock. */
 @Composable
-private fun time(at: Instant): String =
-    DateFormat.getTimeFormat(LocalContext.current).format(Date.from(at))
+private fun time(at: Instant): String = text(at, DateUtils.FORMAT_SHOW_TIME)
 
 @Composable
 private fun dateTime(at: Instant): String =
-    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
-        .withLocale(LocalConfiguration.current.locales[0]).format(at.atZone(ZoneId.systemDefault()))
+    text(at, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_SHOW_TIME)
+
+/** Kept apart from the text around it: in Arabic, "ChatGPT" before a date would mix up its parts. */
+@Composable
+private fun text(at: Instant, flags: Int): String =
+    "\u2068" + DateUtils.formatDateTime(LocalContext.current, at.toEpochMilli(), flags) + "\u2069"
 
 /** Whoever has the code can read the diary, so the phone doesn't show it in the clipboard preview. */
 private fun Context.copyCode(code: String) {

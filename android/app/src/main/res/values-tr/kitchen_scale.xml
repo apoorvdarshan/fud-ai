@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Mutfak Tartısını Kullan</string>
+    <string name="kitchen_scale_title">Mutfak Tartısı</string>
+    <string name="kitchen_scale_searching">Mutfak tartın aranıyor…</string>
+    <string name="kitchen_scale_search_note">Tartıyı aç ve telefonunun yakınında tut. Kendi uygulaması açıksa önce onu kapat.</string>
+    <string name="kitchen_scale_not_found">Henüz mutfak tartısı bulunamadı.</string>
+    <string name="kitchen_scale_connecting">Tartına bağlanılıyor…</string>
+    <string name="kitchen_scale_tap_to_use">Bu tartıyı kullanmak için dokun</string>
+    <string name="kitchen_scale_tare">Dara</string>
+    <string name="kitchen_scale_tare_note">Dara, kâse veya tabak için burada sıfırdan başlatır. Tartının kendi ekranı değişmez.</string>
+    <string name="kitchen_scale_use_weight">%1$s kullan</string>
+    <string name="kitchen_scale_steady">Sabit</string>
+    <string name="kitchen_scale_settling">Sabitleniyor…</string>
+    <string name="kitchen_scale_lost">Bağlantı koptu. Tartını yeniden aç.</string>
+    <string name="kitchen_scale_unreadable">Bu tartı bağlandı ama Fud AI ağırlığını okuyamıyor.</string>
+    <string name="kitchen_scale_not_yet">%1$s henüz Fud AI ile çalışmıyor.</string>
+    <string name="kitchen_scale_other">Başka Tartı Kullan</string>
+    <string name="kitchen_scale_supported">Desteklenen Tartılar</string>
+    <string name="kitchen_scale_supported_note">Yalnızca bazı mutfak tartıları Fud AI ile çalışır:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth kapalı. Mutfak tartını kullanmak için aç.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI’ın mutfak tartını okumak için Bluetooth erişimine ihtiyacı var.</string>
+    <string name="kitchen_scale_problem_unsupported">Bu cihazda Bluetooth kullanılamıyor.</string>
+</resources>

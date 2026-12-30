@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Usar balança de cozinha</string>
+    <string name="kitchen_scale_title">Balança de cozinha</string>
+    <string name="kitchen_scale_searching">Procurando sua balança de cozinha…</string>
+    <string name="kitchen_scale_search_note">Ligue a balança e deixe-a perto do celular. Se o app dela estiver aberto, feche-o primeiro.</string>
+    <string name="kitchen_scale_not_found">Nenhuma balança de cozinha encontrada ainda.</string>
+    <string name="kitchen_scale_connecting">Conectando à balança…</string>
+    <string name="kitchen_scale_tap_to_use">Toque para usar esta balança</string>
+    <string name="kitchen_scale_tare">Tara</string>
+    <string name="kitchen_scale_tare_note">Tara começa do zero aqui, para uma tigela ou um prato. O visor da balança não muda.</string>
+    <string name="kitchen_scale_use_weight">Usar %1$s</string>
+    <string name="kitchen_scale_steady">Estável</string>
+    <string name="kitchen_scale_settling">Estabilizando…</string>
+    <string name="kitchen_scale_lost">Conexão perdida. Ligue a balança de novo.</string>
+    <string name="kitchen_scale_unreadable">Esta balança se conectou, mas o Fud AI não consegue ler o peso.</string>
+    <string name="kitchen_scale_not_yet">%1$s ainda não funciona com o Fud AI.</string>
+    <string name="kitchen_scale_other">Usar outra balança</string>
+    <string name="kitchen_scale_supported">Balanças compatíveis</string>
+    <string name="kitchen_scale_supported_note">Só algumas balanças de cozinha funcionam com o Fud AI:</string>
+    <string name="kitchen_scale_problem_off">O Bluetooth está desativado. Ative-o para usar sua balança de cozinha.</string>
+    <string name="kitchen_scale_problem_unauthorized">O Fud AI precisa de acesso ao Bluetooth para ler sua balança de cozinha.</string>
+    <string name="kitchen_scale_problem_unsupported">O Bluetooth não está disponível neste dispositivo.</string>
+</resources>

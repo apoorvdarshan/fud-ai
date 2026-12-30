@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Küchenwaage verwenden</string>
+    <string name="kitchen_scale_title">Küchenwaage</string>
+    <string name="kitchen_scale_searching">Küchenwaage wird gesucht…</string>
+    <string name="kitchen_scale_search_note">Schalte die Waage ein und lass sie in der Nähe deines Telefons. Ist ihre eigene App offen, schließe sie zuerst.</string>
+    <string name="kitchen_scale_not_found">Noch keine Küchenwaage gefunden.</string>
+    <string name="kitchen_scale_connecting">Verbindung zur Waage wird hergestellt…</string>
+    <string name="kitchen_scale_tap_to_use">Tippen, um diese Waage zu verwenden</string>
+    <string name="kitchen_scale_tare">Tara</string>
+    <string name="kitchen_scale_tare_note">Tara beginnt hier bei null, etwa für eine Schüssel oder einen Teller. Die Anzeige der Waage selbst ändert sich nicht.</string>
+    <string name="kitchen_scale_use_weight">%1$s übernehmen</string>
+    <string name="kitchen_scale_steady">Stabil</string>
+    <string name="kitchen_scale_settling">Pendelt sich ein…</string>
+    <string name="kitchen_scale_lost">Verbindung unterbrochen. Schalte die Waage wieder ein.</string>
+    <string name="kitchen_scale_unreadable">Diese Waage ist verbunden, aber Fud AI kann ihr Gewicht nicht lesen.</string>
+    <string name="kitchen_scale_not_yet">%1$s funktioniert noch nicht mit Fud AI.</string>
+    <string name="kitchen_scale_other">Andere Waage verwenden</string>
+    <string name="kitchen_scale_supported">Unterstützte Waagen</string>
+    <string name="kitchen_scale_supported_note">Nur einige Küchenwaagen funktionieren mit Fud AI:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth ist aus. Schalte es ein, um deine Küchenwaage zu verwenden.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI braucht Bluetooth-Zugriff, um deine Küchenwaage zu lesen.</string>
+    <string name="kitchen_scale_problem_unsupported">Bluetooth ist auf diesem Gerät nicht verfügbar.</string>
+</resources>

@@ -88,6 +88,7 @@ import com.apoorvdarshan.calorietracker.services.ondevice.LocalWhisperRuntime
 import com.apoorvdarshan.calorietracker.services.ondevice.RetiredOfflineVoiceFiles
 import com.apoorvdarshan.calorietracker.models.WeightEntry
 import com.apoorvdarshan.calorietracker.services.scale.AndroidScaleRadio
+import com.apoorvdarshan.calorietracker.services.scale.KitchenScaleDecoder
 import com.apoorvdarshan.calorietracker.services.scale.BluetoothScaleManager
 import com.apoorvdarshan.calorietracker.services.scale.ScaleBody
 import com.apoorvdarshan.calorietracker.services.scale.ScaleBodyFat
@@ -463,6 +464,11 @@ class AppContainer(app: FudAIApp) {
 
     /** Bluetooth Low Energy for [bluetoothScale]. Left alone under instrumentation. */
     val scaleRadio = AndroidScaleRadio(app, usesRadio = app.backgroundServicesEnabled)
+
+    /** Bluetooth Low Energy for the kitchen scale sheet, which has a connection of its own. */
+    val kitchenScaleRadio by lazy {
+        AndroidScaleRadio(app, app.backgroundServicesEnabled, KitchenScaleDecoder.notifyCharacteristics)
+    }
 
     /** Hears the chosen Bluetooth scale while the app is open, and logs the weigh-in. */
     val bluetoothScale = BluetoothScaleManager(

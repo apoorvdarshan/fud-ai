@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Keukenweegschaal gebruiken</string>
+    <string name="kitchen_scale_title">Keukenweegschaal</string>
+    <string name="kitchen_scale_searching">Je keukenweegschaal zoeken…</string>
+    <string name="kitchen_scale_search_note">Zet de weegschaal aan en houd hem dicht bij je telefoon. Is de app van de weegschaal open, sluit die dan eerst.</string>
+    <string name="kitchen_scale_not_found">Nog geen keukenweegschaal gevonden.</string>
+    <string name="kitchen_scale_connecting">Verbinden met je weegschaal…</string>
+    <string name="kitchen_scale_tap_to_use">Tik om deze weegschaal te gebruiken</string>
+    <string name="kitchen_scale_tare">Tarra</string>
+    <string name="kitchen_scale_tare_note">Tarra begint hier vanaf nul, voor een kom of bord. Het scherm van je weegschaal zelf verandert niet.</string>
+    <string name="kitchen_scale_use_weight">%1$s gebruiken</string>
+    <string name="kitchen_scale_steady">Stabiel</string>
+    <string name="kitchen_scale_settling">Wordt stabiel…</string>
+    <string name="kitchen_scale_lost">Verbinding verbroken. Zet je weegschaal weer aan.</string>
+    <string name="kitchen_scale_unreadable">Deze weegschaal is verbonden, maar Fud AI kan het gewicht niet lezen.</string>
+    <string name="kitchen_scale_not_yet">%1$s werkt nog niet met Fud AI.</string>
+    <string name="kitchen_scale_other">Andere weegschaal gebruiken</string>
+    <string name="kitchen_scale_supported">Ondersteunde weegschalen</string>
+    <string name="kitchen_scale_supported_note">Alleen sommige keukenweegschalen werken met Fud AI:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth staat uit. Zet het aan om je keukenweegschaal te gebruiken.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI heeft toegang tot Bluetooth nodig om je keukenweegschaal te lezen.</string>
+    <string name="kitchen_scale_problem_unsupported">Bluetooth is niet beschikbaar op dit apparaat.</string>
+</resources>

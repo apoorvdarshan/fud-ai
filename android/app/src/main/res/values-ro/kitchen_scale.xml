@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Folosește cântarul de bucătărie</string>
+    <string name="kitchen_scale_title">Cântar de bucătărie</string>
+    <string name="kitchen_scale_searching">Se caută cântarul de bucătărie…</string>
+    <string name="kitchen_scale_search_note">Pornește cântarul și ține-l aproape de telefon. Dacă aplicația lui este deschisă, închide-o mai întâi.</string>
+    <string name="kitchen_scale_not_found">Încă nu s-a găsit niciun cântar de bucătărie.</string>
+    <string name="kitchen_scale_connecting">Conectare la cântar…</string>
+    <string name="kitchen_scale_tap_to_use">Atinge pentru a folosi acest cântar</string>
+    <string name="kitchen_scale_tare">Tara</string>
+    <string name="kitchen_scale_tare_note">Tara pornește de la zero aici, pentru un bol sau o farfurie. Afișajul cântarului nu se schimbă.</string>
+    <string name="kitchen_scale_use_weight">Folosește %1$s</string>
+    <string name="kitchen_scale_steady">Stabil</string>
+    <string name="kitchen_scale_settling">Se stabilizează…</string>
+    <string name="kitchen_scale_lost">Conexiune pierdută. Pornește din nou cântarul.</string>
+    <string name="kitchen_scale_unreadable">Cântarul s-a conectat, dar Fud AI nu îi poate citi greutatea.</string>
+    <string name="kitchen_scale_not_yet">%1$s nu funcționează încă cu Fud AI.</string>
+    <string name="kitchen_scale_other">Folosește alt cântar</string>
+    <string name="kitchen_scale_supported">Cântare compatibile</string>
+    <string name="kitchen_scale_supported_note">Doar unele cântare de bucătărie funcționează cu Fud AI:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth este oprit. Pornește-l pentru a folosi cântarul de bucătărie.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI are nevoie de acces la Bluetooth pentru a citi cântarul de bucătărie.</string>
+    <string name="kitchen_scale_problem_unsupported">Bluetooth nu este disponibil pe acest dispozitiv.</string>
+</resources>

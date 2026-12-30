@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">किचन स्केल इस्तेमाल करें</string>
+    <string name="kitchen_scale_title">किचन स्केल</string>
+    <string name="kitchen_scale_searching">आपका किचन स्केल खोजा जा रहा है…</string>
+    <string name="kitchen_scale_search_note">स्केल चालू करें और उसे फ़ोन के पास रखें। अगर उसका अपना ऐप खुला है, तो पहले उसे बंद करें।</string>
+    <string name="kitchen_scale_not_found">अभी तक कोई किचन स्केल नहीं मिला।</string>
+    <string name="kitchen_scale_connecting">स्केल से कनेक्ट हो रहा है…</string>
+    <string name="kitchen_scale_tap_to_use">यह स्केल इस्तेमाल करने के लिए टैप करें</string>
+    <string name="kitchen_scale_tare">टेयर</string>
+    <string name="kitchen_scale_tare_note">टेयर यहाँ शून्य से शुरू करता है, जैसे कटोरे या प्लेट के लिए। स्केल का अपना डिस्प्ले नहीं बदलता।</string>
+    <string name="kitchen_scale_use_weight">%1$s इस्तेमाल करें</string>
+    <string name="kitchen_scale_steady">स्थिर</string>
+    <string name="kitchen_scale_settling">स्थिर हो रहा है…</string>
+    <string name="kitchen_scale_lost">कनेक्शन टूट गया। अपना स्केल फिर से चालू करें।</string>
+    <string name="kitchen_scale_unreadable">यह स्केल कनेक्ट हो गया, लेकिन Fud AI इसका वज़न नहीं पढ़ सकता।</string>
+    <string name="kitchen_scale_not_yet">%1$s अभी Fud AI के साथ काम नहीं करता।</string>
+    <string name="kitchen_scale_other">दूसरा स्केल इस्तेमाल करें</string>
+    <string name="kitchen_scale_supported">काम करने वाले स्केल</string>
+    <string name="kitchen_scale_supported_note">Fud AI के साथ सिर्फ़ कुछ किचन स्केल काम करते हैं:</string>
+    <string name="kitchen_scale_problem_off">ब्लूटूथ बंद है। किचन स्केल इस्तेमाल करने के लिए इसे चालू करें।</string>
+    <string name="kitchen_scale_problem_unauthorized">किचन स्केल पढ़ने के लिए Fud AI को ब्लूटूथ की अनुमति चाहिए।</string>
+    <string name="kitchen_scale_problem_unsupported">इस डिवाइस पर ब्लूटूथ उपलब्ध नहीं है।</string>
+</resources>

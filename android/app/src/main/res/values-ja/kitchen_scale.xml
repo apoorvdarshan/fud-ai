@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">キッチンスケールを使う</string>
+    <string name="kitchen_scale_title">キッチンスケール</string>
+    <string name="kitchen_scale_searching">キッチンスケールを探しています…</string>
+    <string name="kitchen_scale_search_note">スケールの電源を入れ、スマートフォンの近くに置いてください。スケールのアプリが開いている場合は、先に閉じてください。</string>
+    <string name="kitchen_scale_not_found">キッチンスケールがまだ見つかりません。</string>
+    <string name="kitchen_scale_connecting">スケールに接続中…</string>
+    <string name="kitchen_scale_tap_to_use">タップしてこのスケールを使う</string>
+    <string name="kitchen_scale_tare">風袋引き</string>
+    <string name="kitchen_scale_tare_note">風袋引きをすると、ボウルや皿の分を除いてこの画面で0から量れます。スケール本体の表示は変わりません。</string>
+    <string name="kitchen_scale_use_weight">%1$sを使う</string>
+    <string name="kitchen_scale_steady">安定</string>
+    <string name="kitchen_scale_settling">安定するのを待っています…</string>
+    <string name="kitchen_scale_lost">接続が切れました。スケールの電源を入れ直してください。</string>
+    <string name="kitchen_scale_unreadable">このスケールに接続しましたが、Fud AIは重さを読み取れません。</string>
+    <string name="kitchen_scale_not_yet">%1$sはまだFud AIに対応していません。</string>
+    <string name="kitchen_scale_other">別のスケールを使う</string>
+    <string name="kitchen_scale_supported">対応しているスケール</string>
+    <string name="kitchen_scale_supported_note">Fud AIで使えるキッチンスケールは一部だけです：</string>
+    <string name="kitchen_scale_problem_off">Bluetoothがオフです。キッチンスケールを使うにはオンにしてください。</string>
+    <string name="kitchen_scale_problem_unauthorized">キッチンスケールを読み取るには、Fud AIにBluetoothの使用を許可してください。</string>
+    <string name="kitchen_scale_problem_unsupported">このデバイスではBluetoothを使えません。</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">使用厨房秤</string>
+    <string name="kitchen_scale_title">厨房秤</string>
+    <string name="kitchen_scale_searching">正在查找厨房秤…</string>
+    <string name="kitchen_scale_search_note">打开厨房秤并放在手机附近。如果它自带的 App 已打开，请先关闭。</string>
+    <string name="kitchen_scale_not_found">尚未找到厨房秤。</string>
+    <string name="kitchen_scale_connecting">正在连接厨房秤…</string>
+    <string name="kitchen_scale_tap_to_use">轻点以使用此秤</string>
+    <string name="kitchen_scale_tare">去皮</string>
+    <string name="kitchen_scale_tare_note">去皮会在此处从零开始计算，适合扣除碗或盘子的重量。秤自身的显示不会改变。</string>
+    <string name="kitchen_scale_use_weight">使用 %1$s</string>
+    <string name="kitchen_scale_steady">已稳定</string>
+    <string name="kitchen_scale_settling">正在稳定…</string>
+    <string name="kitchen_scale_lost">连接已断开。请重新打开厨房秤。</string>
+    <string name="kitchen_scale_unreadable">此秤已连接，但 Fud AI 无法读取其重量。</string>
+    <string name="kitchen_scale_not_yet">%1$s 目前还不能与 Fud AI 搭配使用。</string>
+    <string name="kitchen_scale_other">使用其他秤</string>
+    <string name="kitchen_scale_supported">支持的厨房秤</string>
+    <string name="kitchen_scale_supported_note">只有部分厨房秤可与 Fud AI 搭配使用：</string>
+    <string name="kitchen_scale_problem_off">蓝牙已关闭。请打开蓝牙以使用厨房秤。</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI 需要蓝牙权限才能读取厨房秤。</string>
+    <string name="kitchen_scale_problem_unsupported">此设备不支持蓝牙。</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Použít kuchyňskou váhu</string>
+    <string name="kitchen_scale_title">Kuchyňská váha</string>
+    <string name="kitchen_scale_searching">Hledá se kuchyňská váha…</string>
+    <string name="kitchen_scale_search_note">Zapněte váhu a mějte ji blízko telefonu. Pokud je otevřená její vlastní aplikace, nejdřív ji zavřete.</string>
+    <string name="kitchen_scale_not_found">Zatím nebyla nalezena žádná kuchyňská váha.</string>
+    <string name="kitchen_scale_connecting">Připojování k váze…</string>
+    <string name="kitchen_scale_tap_to_use">Klepnutím použijete tuto váhu</string>
+    <string name="kitchen_scale_tare">Tárovat</string>
+    <string name="kitchen_scale_tare_note">Tárování začne počítat od nuly tady v aplikaci, třeba pro misku nebo talíř. Displej váhy se nezmění.</string>
+    <string name="kitchen_scale_use_weight">Použít %1$s</string>
+    <string name="kitchen_scale_steady">Ustáleno</string>
+    <string name="kitchen_scale_settling">Ustaluje se…</string>
+    <string name="kitchen_scale_lost">Spojení se přerušilo. Znovu zapněte váhu.</string>
+    <string name="kitchen_scale_unreadable">Váha se připojila, ale Fud AI nedokáže přečíst její údaj.</string>
+    <string name="kitchen_scale_not_yet">%1$s zatím s Fud AI nefunguje.</string>
+    <string name="kitchen_scale_other">Použít jinou váhu</string>
+    <string name="kitchen_scale_supported">Podporované váhy</string>
+    <string name="kitchen_scale_supported_note">S Fud AI fungují jen některé kuchyňské váhy:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth je vypnutý. Zapněte ho, abyste mohli použít kuchyňskou váhu.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI potřebuje přístup k Bluetooth, aby mohla číst kuchyňskou váhu.</string>
+    <string name="kitchen_scale_problem_unsupported">Bluetooth není na tomto zařízení k dispozici.</string>
+</resources>

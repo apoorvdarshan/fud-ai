@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Pakai Timbangan Dapur</string>
+    <string name="kitchen_scale_title">Timbangan Dapur</string>
+    <string name="kitchen_scale_searching">Mencari timbangan dapur…</string>
+    <string name="kitchen_scale_search_note">Nyalakan timbangan dan letakkan di dekat ponsel. Kalau aplikasinya sendiri terbuka, tutup dulu.</string>
+    <string name="kitchen_scale_not_found">Belum ada timbangan dapur yang ditemukan.</string>
+    <string name="kitchen_scale_connecting">Menghubungkan ke timbangan…</string>
+    <string name="kitchen_scale_tap_to_use">Ketuk untuk memakai timbangan ini</string>
+    <string name="kitchen_scale_tare">Tara</string>
+    <string name="kitchen_scale_tare_note">Tara memulai dari nol di sini, untuk mangkuk atau piring. Tampilan timbangan sendiri tidak berubah.</string>
+    <string name="kitchen_scale_use_weight">Pakai %1$s</string>
+    <string name="kitchen_scale_steady">Stabil</string>
+    <string name="kitchen_scale_settling">Menunggu stabil…</string>
+    <string name="kitchen_scale_lost">Koneksi terputus. Nyalakan lagi timbanganmu.</string>
+    <string name="kitchen_scale_unreadable">Timbangan ini terhubung, tetapi Fud AI tidak bisa membaca beratnya.</string>
+    <string name="kitchen_scale_not_yet">%1$s belum bisa dipakai dengan Fud AI.</string>
+    <string name="kitchen_scale_other">Pakai Timbangan Lain</string>
+    <string name="kitchen_scale_supported">Timbangan yang Didukung</string>
+    <string name="kitchen_scale_supported_note">Hanya beberapa timbangan dapur yang bisa dipakai dengan Fud AI:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth mati. Nyalakan untuk memakai timbangan dapur.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI perlu akses Bluetooth untuk membaca timbangan dapurmu.</string>
+    <string name="kitchen_scale_problem_unsupported">Bluetooth tidak tersedia di perangkat ini.</string>
+</resources>

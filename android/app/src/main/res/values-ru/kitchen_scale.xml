@@ -1,0 +1,23 @@
+<resources>
+    <string name="kitchen_scale_use">Взвесить на кухонных весах</string>
+    <string name="kitchen_scale_title">Кухонные весы</string>
+    <string name="kitchen_scale_searching">Поиск кухонных весов…</string>
+    <string name="kitchen_scale_search_note">Включите весы и держите их рядом с телефоном. Если открыто их собственное приложение, сначала закройте его.</string>
+    <string name="kitchen_scale_not_found">Кухонные весы пока не найдены.</string>
+    <string name="kitchen_scale_connecting">Подключение к весам…</string>
+    <string name="kitchen_scale_tap_to_use">Коснитесь, чтобы использовать эти весы</string>
+    <string name="kitchen_scale_tare">Тара</string>
+    <string name="kitchen_scale_tare_note">Тара начинает отсчёт с нуля здесь, например для миски или тарелки. Показания на самих весах не меняются.</string>
+    <string name="kitchen_scale_use_weight">Использовать %1$s</string>
+    <string name="kitchen_scale_steady">Стабильно</string>
+    <string name="kitchen_scale_settling">Стабилизируется…</string>
+    <string name="kitchen_scale_lost">Соединение потеряно. Снова включите весы.</string>
+    <string name="kitchen_scale_unreadable">Весы подключены, но Fud AI не может прочитать их показания.</string>
+    <string name="kitchen_scale_not_yet">%1$s пока не работает с Fud AI.</string>
+    <string name="kitchen_scale_other">Другие весы</string>
+    <string name="kitchen_scale_supported">Поддерживаемые весы</string>
+    <string name="kitchen_scale_supported_note">С Fud AI работают только некоторые кухонные весы:</string>
+    <string name="kitchen_scale_problem_off">Bluetooth выключен. Включите его, чтобы использовать кухонные весы.</string>
+    <string name="kitchen_scale_problem_unauthorized">Fud AI нужен доступ к Bluetooth, чтобы читать показания кухонных весов.</string>
+    <string name="kitchen_scale_problem_unsupported">Bluetooth недоступен на этом устройстве.</string>
+</resources>

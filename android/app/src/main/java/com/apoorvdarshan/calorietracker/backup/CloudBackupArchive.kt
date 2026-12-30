@@ -1,6 +1,7 @@
 package com.apoorvdarshan.calorietracker.backup
 
 import com.apoorvdarshan.calorietracker.data.BLUETOOTH_SCALE_PAIRED_KEY
+import com.apoorvdarshan.calorietracker.data.KITCHEN_SCALE_KEY
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -53,6 +54,7 @@ object CloudBackupPolicy {
         // The Bluetooth scale chosen on this phone. Its address is only valid on the
         // device that found it, so another phone has to find the scale itself.
         BLUETOOTH_SCALE_PAIRED_KEY,
+        KITCHEN_SCALE_KEY,
         // Counting other apps' water follows this phone's Health Connect records. On another
         // phone those records are missing, and the sync would drop the restored drinks.
         HEALTH_WATER_START_KEY,

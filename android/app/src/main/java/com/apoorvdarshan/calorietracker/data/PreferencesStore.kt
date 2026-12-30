@@ -216,6 +216,9 @@ internal data class StartupPreferences(
  */
 const val BLUETOOTH_SCALE_PAIRED_KEY = "bluetoothScalePairedScale"
 
+/** The same for the last kitchen scale used. */
+const val KITCHEN_SCALE_KEY = "kitchenScaleRemembered"
+
 enum class CameraFlashMode { AUTO, ON, OFF }
 
 /** What the user deleted from the weight history, as the Health Connect import needs it. */
@@ -868,10 +871,12 @@ class PreferencesStore(
             // The scale and the water import set up on this phone are not part of a backup, and
             // a restore is no reason to make the user set them up again.
             val pairedScale = prefs[Keys.BLUETOOTH_SCALE_PAIRED]
+            val kitchenScale = prefs[Keys.KITCHEN_SCALE]
             val healthWaterStart = prefs[healthWaterStartKey]
             val healthWaterRemoved = prefs[healthWaterRemovedKey]
             prefs.clear()
             pairedScale?.let { prefs[Keys.BLUETOOTH_SCALE_PAIRED] = it }
+            kitchenScale?.let { prefs[Keys.KITCHEN_SCALE] = it }
             healthWaterStart?.let { prefs[healthWaterStartKey] = it }
             healthWaterRemoved?.let { prefs[healthWaterRemovedKey] = it }
             for ((name, value) in values) {
@@ -1986,6 +1991,13 @@ class PreferencesStore(
         ds.edit { if (json == null) it.remove(Keys.BLUETOOTH_SCALE_PAIRED) else it[Keys.BLUETOOTH_SCALE_PAIRED] = json }
     }
 
+    /// The last kitchen scale used on this phone, as the JSON `KitchenScale` writes. Kept out of
+    /// backups like the one above.
+    val kitchenScale: Flow<String?> = ds.data.map { it[Keys.KITCHEN_SCALE] }
+    suspend fun setKitchenScale(json: String?) {
+        ds.edit { if (json == null) it.remove(Keys.KITCHEN_SCALE) else it[Keys.KITCHEN_SCALE] = json }
+    }
+
     /// The one-time introduction of the Bluetooth scale. Set only by its own buttons, so a
     /// killed app shows it again on the next launch.
     val hasSeenBluetoothScaleIntro: Flow<Boolean> = ds.data.map { it[Keys.HAS_SEEN_BLUETOOTH_SCALE_INTRO] ?: false }
@@ -2220,6 +2232,7 @@ class PreferencesStore(
         val DELETED_SCALE_WEIGH_INS = stringPreferencesKey("deletedScaleWeighIns")
         val BLUETOOTH_SCALE_ENABLED = booleanPreferencesKey("bluetoothScaleEnabled")
         val BLUETOOTH_SCALE_PAIRED = stringPreferencesKey(BLUETOOTH_SCALE_PAIRED_KEY)
+        val KITCHEN_SCALE = stringPreferencesKey(KITCHEN_SCALE_KEY)
         val HAS_SEEN_BLUETOOTH_SCALE_INTRO = booleanPreferencesKey("updateIntro.bluetoothScale.seen")
         val HAS_SEEN_WEIGHT_STUDY_INTRO = booleanPreferencesKey("weightStudy.introSeen")
         val HAS_SEEN_PLUS_INTRO = booleanPreferencesKey("updateIntro.plus.seen")

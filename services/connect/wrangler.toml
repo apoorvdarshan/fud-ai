@@ -39,9 +39,10 @@ class_name = "Guesses"
 tag = "v1"
 new_sqlite_classes = ["Link", "OneTimeCode", "Guesses"]
 
-# ChatGPT's sign-ins. Wrangler creates it on the first deploy and writes its id here; commit that.
+# ChatGPT's sign-ins.
 [[kv_namespaces]]
 binding = "OAUTH_KV"
+id = "dcbbef53d3bc4876bc80dcc713c1b600"
 
 # Namespace ids only need to be unique within the account; web/wrangler.toml has 61001 to 61007.
 # Creating links and typing codes, by address.

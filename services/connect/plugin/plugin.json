@@ -19,7 +19,7 @@
         "shortDescription": "Ask about and log your food",
         "longDescription": "Connect the food diary from the Fud AI app on your iPhone or Android phone.\n\nAsk what you ate on a day, how your calories, protein or fiber compare with your goals, or how much water you drank. Tell ChatGPT what you ate or drank to log it, or ask it to change or delete a food.\n\nYou need the Fud AI app, version 9.7.0 or newer. In the app, open Settings → Connect to ChatGPT and turn it on. When you connect here, type the code the app shows. No Fud AI account is needed.\n\nWhile it is on, an encrypted copy of the last 90 days of logged food and water, and of your calorie, nutrient and water goals, is kept on Fud AI’s server. ChatGPT can’t see your photos, notes, weight, workouts or profile, and can’t change your goals or settings. Changes reach your phone the next time Fud AI syncs. You can make it read-only, or turn it off and delete the copy, in the app.\n\nNutrition numbers for food you describe are estimates. Fud AI does not give medical advice.",
         "developerName": "Apoorv Darshan",
-        "category": "Healthcare",
+        "category": "Other",
         "capabilities": ["Read logged food, water and goals", "Log, change and delete food", "Log water"],
         "websiteURL": "https://www.fud-ai.app",
         "supportURL": "https://github.com/apoorvdarshan/fud-ai/issues",

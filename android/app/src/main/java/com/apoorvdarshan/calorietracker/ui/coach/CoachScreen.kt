@@ -17,7 +17,6 @@ import com.apoorvdarshan.calorietracker.ui.components.liquidGlass
 import com.apoorvdarshan.calorietracker.ui.components.rememberGlassBackdrop
 import com.apoorvdarshan.calorietracker.ui.components.GlassAlertDialog
 import android.Manifest
-import android.content.res.Configuration
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
@@ -151,7 +150,6 @@ import java.io.ByteArrayOutputStream
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Base64
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -179,7 +177,6 @@ fun CoachScreen(container: AppContainer) {
     val listState = remember { LazyListState() }
     var showResetConfirm by remember { mutableStateOf(false) }
     val ctx = LocalContext.current
-    val configuration = LocalConfiguration.current
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -312,12 +309,9 @@ fun CoachScreen(container: AppContainer) {
                 hideKeyboard()
                 input = ""
                 attachedImageBytes = null
-                val englishConfiguration = Configuration(configuration).apply {
-                    setLocale(Locale.ENGLISH)
-                }
-                val englishContext = ctx.createConfigurationContext(englishConfiguration)
                 listState.requestScrollToItem(0)
-                vm.send(englishContext.getString(promptResourceId))
+                // Coach answers in the language of the message.
+                vm.send(ctx.getString(promptResourceId))
             }
 
             // Top region — empty state OR message list

@@ -1,0 +1,169 @@
+{
+  "defaults": {
+    "goal": 1700, "saved": true, "plan": 2250, "fromLogs": true, "profile": 2300, "change": -550,
+    "current": 2250, "day": 2250, "eaten": 1200, "active": null, "total": null, "bmr": 1600,
+    "workouts": null, "deficit": "estimated", "adaptive": false, "energyBurn": false, "unit": "kcal"
+  },
+  "examples": [
+    {
+      "name": "Losing weight, with a plan learned from logs and a watch",
+      "input": {"active": 500, "total": 1500, "adaptive": true, "workouts": 320},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["change", -550]], "goal": 1700,
+        "calculated": true, "weekly": true, "energyBurn": "off", "eaten": 1200, "left": 500,
+        "burned": {"resting": 1000, "active": 500, "total": 1500, "fromProfile": false, "difference": 300},
+        "workouts": null, "homeMaintenance": 2250, "homeDifference": 1050
+      }
+    },
+    {
+      "name": "Maintaining has nothing to add",
+      "input": {"goal": 2250, "change": 0, "fromLogs": false},
+      "expected": {
+        "maintenance": 2250, "source": "starting", "lines": [], "goal": 2250,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 1200, "left": 1050,
+        "burned": null, "workouts": null, "homeMaintenance": 2250, "homeDifference": 1050
+      }
+    },
+    {
+      "name": "Gaining, no saved goal, so it follows the profile and ignores an old plan",
+      "input": {"goal": 2575, "saved": false, "change": 275, "adaptive": true, "energyBurn": true},
+      "expected": {
+        "maintenance": 2300, "source": "profile", "lines": [["change", 275]], "goal": 2575,
+        "calculated": true, "weekly": true, "energyBurn": "off", "eaten": 1200, "left": 1375,
+        "burned": null, "workouts": null, "homeMaintenance": 2250, "homeDifference": 1050
+      }
+    },
+    {
+      "name": "The lowest calculated goal",
+      "input": {"goal": 800, "plan": 1300, "fromLogs": null, "change": -1100, "current": 1300, "day": 1300, "eaten": 900},
+      "expected": {
+        "maintenance": 1300, "source": "plan", "lines": [["change", -1100], ["minimum", 600]], "goal": 800,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 900, "left": -100,
+        "burned": null, "workouts": null, "homeMaintenance": 1300, "homeDifference": 400
+      }
+    },
+    {
+      "name": "The highest calculated goal",
+      "input": {"goal": 6000, "plan": 5800, "change": 550, "current": 5800, "day": 5800},
+      "expected": {
+        "maintenance": 5800, "source": "logs", "lines": [["change", 550], ["maximum", -350]], "goal": 6000,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 1200, "left": 4800,
+        "burned": null, "workouts": null, "homeMaintenance": 5800, "homeDifference": 4600
+      }
+    },
+    {
+      "name": "A plan ten off its own sum is rounding",
+      "input": {"goal": 1710},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["change", -550], ["rounding", 10]], "goal": 1710,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 1200, "left": 510,
+        "burned": null, "workouts": null, "homeMaintenance": 2250, "homeDifference": 1050
+      }
+    },
+    {
+      "name": "Eleven off is a goal set by hand",
+      "input": {"goal": 1711, "adaptive": true},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["own", -539]], "goal": 1711,
+        "calculated": false, "weekly": false, "energyBurn": "off", "eaten": 1200, "left": 511,
+        "burned": null, "workouts": null, "homeMaintenance": 2250, "homeDifference": 1050
+      }
+    },
+    {
+      "name": "A goal set by hand without a plan is held against Home's maintenance",
+      "input": {"goal": 2000, "plan": null, "fromLogs": null, "current": 2410, "day": 2410, "energyBurn": true},
+      "expected": {
+        "maintenance": 2410, "source": "current", "lines": [["own", -410]], "goal": 2000,
+        "calculated": false, "weekly": false, "energyBurn": "off", "eaten": 1200, "left": 800,
+        "burned": null, "workouts": null, "homeMaintenance": 2410, "homeDifference": 1210
+      }
+    },
+    {
+      "name": "A saved formula goal without a plan",
+      "input": {"goal": 1750, "plan": null, "fromLogs": null},
+      "expected": {
+        "maintenance": 2300, "source": "profile", "lines": [["change", -550]], "goal": 1750,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 1200, "left": 550,
+        "burned": null, "workouts": null, "homeMaintenance": 2250, "homeDifference": 1050
+      }
+    },
+    {
+      "name": "Energy Burn before there are enough logs, and only active energy measured",
+      "input": {"fromLogs": false, "energyBurn": true, "active": 410},
+      "expected": {
+        "maintenance": 2250, "source": "starting", "lines": [["change", -550]], "goal": 1700,
+        "calculated": true, "weekly": false, "energyBurn": "untilLogs", "eaten": 1200, "left": 500,
+        "burned": {"resting": null, "active": 410, "total": null, "fromProfile": false, "difference": null},
+        "workouts": null, "homeMaintenance": 2250, "homeDifference": 1050
+      }
+    },
+    {
+      "name": "Energy Burn after the logs took over, deficit from burned calories, resting energy from the profile",
+      "input": {"energyBurn": true, "active": 410, "deficit": "burned", "eaten": 2300},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["change", -550]], "goal": 1700,
+        "calculated": true, "weekly": false, "energyBurn": "replacedByLogs", "eaten": 2300, "left": -600,
+        "burned": {"resting": 1600, "active": 410, "total": 2010, "fromProfile": true, "difference": -290},
+        "workouts": null, "homeMaintenance": null, "homeDifference": null
+      }
+    },
+    {
+      "name": "Nothing measured, so the logged workouts are shown, and a hidden deficit stays hidden",
+      "input": {"workouts": 320, "deficit": "hidden"},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["change", -550]], "goal": 1700,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 1200, "left": 500,
+        "burned": null, "workouts": 320, "homeMaintenance": null, "homeDifference": null
+      }
+    },
+    {
+      "name": "An empty diary has no difference yet",
+      "input": {"eaten": 0, "active": 100, "total": 700},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["change", -550]], "goal": 1700,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 0, "left": 1700,
+        "burned": {"resting": 600, "active": 100, "total": 700, "fromProfile": false, "difference": null},
+        "workouts": null, "homeMaintenance": null, "homeDifference": null
+      }
+    },
+    {
+      "name": "A past day keeps its own maintenance and today's goal",
+      "input": {"day": 2140, "eaten": 1900, "active": 700, "total": 2400},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["change", -550]], "goal": 1700,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 1900, "left": -200,
+        "burned": {"resting": 1700, "active": 700, "total": 2400, "fromProfile": false, "difference": 500},
+        "workouts": null, "homeMaintenance": 2140, "homeDifference": 240
+      }
+    },
+    {
+      "name": "Only a total, or a total below the active energy, is shown without its parts",
+      "input": {"active": 900, "total": 800, "eaten": 800, "day": 0},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["change", -550]], "goal": 1700,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 800, "left": 900,
+        "burned": {"resting": null, "active": null, "total": 800, "fromProfile": false, "difference": 0},
+        "workouts": null, "homeMaintenance": null, "homeDifference": null
+      }
+    },
+    {
+      "name": "Kilojoules still add up",
+      "input": {"goal": 1701, "plan": 2251, "day": 2251, "eaten": 1201, "active": 501, "total": 1502, "unit": "kj"},
+      "expected": {
+        "maintenance": 9418, "source": "logs", "lines": [["change", -2301]], "goal": 7117,
+        "calculated": true, "weekly": false, "energyBurn": "off", "eaten": 5025, "left": 2092,
+        "burned": {"resting": 4188, "active": 2096, "total": 6284, "fromProfile": false, "difference": 1259},
+        "workouts": null, "homeMaintenance": 9418, "homeDifference": 4393
+      }
+    },
+    {
+      "name": "No goal has nothing left",
+      "input": {"goal": 0, "eaten": 300, "deficit": "hidden", "workouts": 0},
+      "expected": {
+        "maintenance": 2250, "source": "logs", "lines": [["own", -2250]], "goal": 0,
+        "calculated": false, "weekly": false, "energyBurn": "off", "eaten": 300, "left": null,
+        "burned": null, "workouts": null, "homeMaintenance": null, "homeDifference": null
+      }
+    }
+  ]
+}

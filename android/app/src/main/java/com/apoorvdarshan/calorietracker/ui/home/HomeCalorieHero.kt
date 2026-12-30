@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.ui.home
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,6 +25,7 @@ import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MonitorWeight
 import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material.icons.filled.SouthEast
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
@@ -40,6 +42,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -48,6 +51,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -80,7 +84,9 @@ internal fun CalorieHero(
     steps: Int?,
     /** Where weight is heading. Opens Progress. */
     forecast: HomeForecast? = null,
-    onForecastTap: () -> Unit = {}
+    onForecastTap: () -> Unit = {},
+    /** Opens the sums behind the dial. Null on a planned day, which has none. */
+    explain: HomeExplain? = null
 ) {
     val energyUnit = LocalEnergyUnit.current
     val burn = when {
@@ -124,7 +130,7 @@ internal fun CalorieHero(
         ProvideTextStyle(style) {
             if (sideBySide) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    CalorieDial(current, goal, dialFill)
+                    CalorieDial(current, goal, dialFill, explain)
                     val gap = if (density.fontScale > 1.15f) 4.dp else 8.dp
                     Column(Modifier.width(IntrinsicSize.Max), verticalArrangement = Arrangement.spacedBy(gap)) {
                         estimates.forEach { EnergyValue(it, wrap = !fits(it.text, FontWeight.Bold)) }
@@ -142,7 +148,7 @@ internal fun CalorieHero(
                 }
             } else {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    CalorieDial(current, goal, dialFill)
+                    CalorieDial(current, goal, dialFill, explain)
                     if (estimates.isNotEmpty()) SummaryRow { estimates.forEach { EnergyValue(it) } }
                     if (hasActivity) SummaryRow { HomeActivitySummary(burn, stepLabel) }
                     if (forecast != null) ForecastValue(forecast, onForecastTap)
@@ -155,7 +161,7 @@ internal fun CalorieHero(
 private val DialWidth = 188.dp
 
 @Composable
-private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
+private fun CalorieDial(current: Int, goal: Int, fill: () -> Float, explain: HomeExplain?) {
     val energyUnit = LocalEnergyUnit.current
     val shownCurrent = energyUnit.displayValue(current)
     val shownGoal = energyUnit.displayValue(goal)
@@ -174,9 +180,27 @@ private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
     val trackColor = textColor.copy(alpha = 0.1f)
 
     Box(
-        modifier = Modifier.width(DialWidth),
+        modifier = Modifier.width(DialWidth).then(
+            // The mark below is what TalkBack finds; the dial's own numbers stay readable.
+            if (explain == null) Modifier else Modifier.pointerInput(explain) { detectTapGestures { explain.open() } }
+        ),
         contentAlignment = Alignment.TopCenter
     ) {
+        if (explain != null) {
+            Icon(
+                Icons.Outlined.Info, contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .testTag("home.calorieBreakdown")
+                    .size(16.dp)
+                    .semantics {
+                        contentDescription = explain.title
+                        role = Role.Button
+                        onClick { explain.open(); true }
+                    }
+            )
+        }
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
@@ -259,6 +283,9 @@ private fun CalorieDial(current: Int, goal: Int, fill: () -> Float) {
         }
     }
 }
+
+/** What a tap on the dial opens, and what TalkBack calls it. */
+internal class HomeExplain(val title: String, val open: () -> Unit)
 
 private data class HomeEstimate(val value: String, val label: String, val direction: CalorieBalanceDirection? = null) {
     val text = "$value $label"

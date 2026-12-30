@@ -411,7 +411,9 @@ const WITH_DISTANCE: [&str; 14] = [
 fn distance(row: &Value, catalog: &str) -> Option<f64> {
     parse::number(&row["distance_km"])
         .map(|km| km * 1000.0)
-        .filter(|metres| *metres > 0.0 && *metres <= 1_000_000.0 && WITH_DISTANCE.contains(&catalog))
+        .filter(|metres| {
+            *metres > 0.0 && *metres <= 1_000_000.0 && WITH_DISTANCE.contains(&catalog)
+        })
 }
 
 fn check_on(data: &Data) -> Result<(), Stop> {
@@ -1118,6 +1120,7 @@ fn as_plan(exercises: &[Exercise], fresh_day: bool) -> Vec<Exercise> {
             })
             .collect(),
         seconds: None,
+        distance: None,
         elapsed: 0.0,
         running: None,
         calories: None,

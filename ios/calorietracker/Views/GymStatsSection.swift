@@ -21,7 +21,7 @@ struct GymStatsSection: View {
                 calendar: calendar, unit: weightUnit
             )
             if !muscles.isEmpty {
-                GymMusclesCard(sets: muscles, weeks: GymStats.weekCount(of: dateRange, calendar: calendar))
+                GymMusclesCard(sets: muscles, weeks: GymStats.weekCount(days, in: dateRange, calendar: calendar))
             }
             if !exercises.isEmpty {
                 GymExercisesCard(exercises: exercises) { openExercise = $0 }

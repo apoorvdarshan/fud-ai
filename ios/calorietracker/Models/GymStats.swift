@@ -137,10 +137,13 @@ nonisolated enum GymStats {
         return sets
     }
 
-    /// The weeks a time range counts for: its days ÷ 7, at least one.
-    static func weekCount(of range: ClosedRange<Date>, calendar: Calendar) -> Double {
-        let days = calendar.dateComponents([.day], from: range.lowerBound, to: range.upperBound).day ?? 0
-        return max(1, Double(days + 1) / 7)
+    /// The weeks `range` counts for: its days ÷ 7, at least one, from the first day ever logged and up to today,
+    /// so someone who just started isn't averaged over weeks before that.
+    static func weekCount(_ days: [GymDay], in range: ClosedRange<Date>, now: Date = .now, calendar: Calendar) -> Double {
+        let start = max(range.lowerBound, days.first?.date ?? range.lowerBound)
+        let end = min(range.upperBound, calendar.startOfDay(for: now))
+        let count = calendar.dateComponents([.day], from: start, to: end).day ?? 0
+        return max(1, Double(count + 1) / 7)
     }
 
     /// The exercises trained in `range`, the latest first, each as it was logged last.

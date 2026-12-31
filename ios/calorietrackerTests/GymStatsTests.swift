@@ -121,10 +121,21 @@ struct GymStatsTests {
         #expect(GymStats.exercises(days, in: calendar.sharedDate("2026-11-10")...calendar.sharedDate("2026-11-12")).map(\.exercise.itemID) == ["Squat"])
     }
 
-    @Test func aWeeklyAverageUsesTheDaysOfTheRange() {
+    @Test func aWeeklyAverageCountsFromTheFirstWorkoutUpToToday() throws {
+        // The first workout is on 2026-11-02, today is 2026-12-02.
+        let days = try sharedDays(shared())
         func weeks(_ from: String, _ to: String) -> Double {
-            GymStats.weekCount(of: calendar.sharedDate(from)...calendar.sharedDate(to), calendar: calendar)
+            GymStats.weekCount(
+                days, in: calendar.sharedDate(from)...calendar.sharedDate(to),
+                now: calendar.sharedDate("2026-12-02T10:00"), calendar: calendar
+            )
         }
+        #expect(weeks("2025-12-03", "2026-12-02") == 31.0 / 7)
+        #expect(weeks("2026-10-05", "2026-11-15") == 2)
+        #expect(weeks("2026-10-05", "2026-11-03") == 1)
+        #expect(weeks("2026-11-19", "2026-12-20") == 2)
+        // A break after the first workout still counts.
+        #expect(weeks("2026-11-12", "2026-11-25") == 2)
         #expect(weeks("2026-11-02", "2026-11-08") == 1)
         #expect(weeks("2026-11-02", "2026-11-29") == 4)
         #expect(weeks("2026-11-02", "2026-11-02") == 1)

@@ -118,7 +118,6 @@ struct GymExerciseStatsSections: View {
         let margin = max(43_200, last.timeIntervalSince(first) * 0.03)
         return Chart(points) { point in
             LineMark(x: .value("Date", point.date.middleOfDay), y: .value("Amount", shown(point)))
-                .interpolationMethod(.monotone)
                 .foregroundStyle(AppColors.energyBurn)
                 .accessibilityHidden(true)
             PointMark(x: .value("Date", point.date.middleOfDay), y: .value("Amount", shown(point)))

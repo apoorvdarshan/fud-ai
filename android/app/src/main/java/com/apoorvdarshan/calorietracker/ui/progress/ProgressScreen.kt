@@ -369,12 +369,13 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
         }
     }
     var openGymExercise by remember { mutableStateOf<WorkoutExerciseHistoryRequest?>(null) }
+    val trainsOutsideApp by container.trainsOutsideApp.collectAsState()
     val availableMetrics = availableProgressMetrics(
         bodyFatAvailable = bodyFatAvailable,
         workoutHistoryAvailable = reliableWorkoutBurnSessions.isNotEmpty() || importedWorkouts.isNotEmpty(),
         stepsAvailable = stepsReadable == true,
         distanceAvailable = distanceEntries?.let { CardioDistanceProgress.sports(it).isNotEmpty() } == true,
-        strengthAvailable = gymDays?.let { GymStats.hasRecentWork(it) } == true
+        strengthAvailable = !trainsOutsideApp && gymDays?.let { GymStats.hasRecentWork(it) } == true
     )
     LaunchedEffect(availableMetrics, selectedMetric, stepsReadable, distanceEntries == null, gymDays == null) {
         if (stepsReadable != null && distanceEntries != null && gymDays != null && selectedMetric !in availableMetrics) {

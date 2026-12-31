@@ -223,6 +223,11 @@ class HomeViewModel(
     private var retryAction: (() -> Unit)? = null
     private val failedDraftStore by lazy { FailedMealDraftStore(container.appContext.noBackupFilesDir) }
     private var failedMealInput: FailedMealDraft? = null
+    /** The meal that is being analyzed, or that failed and wasn't sent again. */
+    internal val unsentMeal: FailedMealDraft? get() = failedMealInput
+    private val writtenMeal by lazy {
+        WrittenMealDraft(container.appContext.getSharedPreferences("food-entry-draft", android.content.Context.MODE_PRIVATE))
+    }
     /** Barcode carried from the "Scan label" prompt into the next label photo (#485). */
     private val labelScanBarcode = LabelScanBarcodeHandoff()
     /** The barcode whose error dialog currently offers "Scan label". */
@@ -609,6 +614,7 @@ viewModelScope.launch {
 
     fun analyzeText(description: String) {
         cacheFailedMealInput(FailedMealDraft(text = description))
+        writtenMeal.keep(description)
         retryAction = { analyzeText(description) }
         labelScanBarcode.clear()
         analysisJob = launchAnalysis { _ ->
@@ -631,6 +637,7 @@ viewModelScope.launch {
             discardPendingDraftSafely(previousDraftImages)
             try {
                 val analysis = container.analyzeFoodText(description, reporter)
+                writtenMeal.answered(description)
                 finishAnalysisProgress(AnalysisOutcome.COMPLETE, run)
                 savePendingDraft(analysis, imageBytes = null, source = FoodSource.TEXT_INPUT)
             } catch (e: CancellationException) {

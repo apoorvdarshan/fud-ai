@@ -1352,6 +1352,15 @@ final class calorietrackerUITests: XCTestCase {
         cancel.tap()
         XCTAssertTrue(add.waitForExistence(timeout: 5))
         XCTAssertFalse(fact.exists)
+
+        // What was written is still there after Cancel (#884).
+        add.tap()
+        XCTAssertTrue(describe.waitForExistence(timeout: 5))
+        describe.tap()
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        text.tap()
+        XCTAssertTrue(description.waitForExistence(timeout: 5))
+        XCTAssertEqual(description.value as? String, "Oatmeal with blueberries")
     }
 
     @MainActor

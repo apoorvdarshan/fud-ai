@@ -1018,7 +1018,7 @@ DisposableEffect(lifecycleOwner, vm) {
             initialText = draftPrefs.getString("text", "").orEmpty(),
             onEdit = { draftPrefs.edit().putString("text", it).apply() },
             onDismiss = { showText = false },
-            onSubmit = { showText = false; draftPrefs.edit().remove("text").apply(); vm.analyzeText(it) }
+            onSubmit = { showText = false; vm.analyzeText(it) }
         )
     }
 
@@ -1293,11 +1293,25 @@ DisposableEffect(lifecycleOwner, vm) {
         )
     }
 
+    /**
+     * A photo scan with a note was cancelled or failed: the note and its photos wait in the photo
+     * screen, as they were, unless other photos wait there already. Written meals need nothing
+     * here, because their words stay in the text box until the AI has answered.
+     */
+    fun keepUnsentNote() {
+        val meal = vm.unsentMeal ?: return
+        val note = meal.text?.takeIf { it.isNotBlank() } ?: return
+        if (meal.images.isEmpty() || captureDraft.busy.value || captureDraft.images.value.isNotEmpty() || captureNote.isNotEmpty()) return
+        captureNote = note
+        draftPrefs.edit().putString("note", note).putString("barcode", meal.labelBarcode).apply()
+        captureProgressiveMeal = meal.progressive
+        captureDraft.append(meal.images)
+    }
     if (ui.analyzing) {
         AnalyzingOverlay(
             imageBytes = ui.pendingImageBytes,
             progress = ui.analysisProgress,
-            onCancel = vm::cancelAnalysis
+            onCancel = { keepUnsentNote(); vm.cancelAnalysis() }
         )
     }
     ui.pendingAnalysis?.let { analysis ->
@@ -1399,7 +1413,7 @@ DisposableEffect(lifecycleOwner, vm) {
                     }
                 },
                 dismissText = stringResource(R.string.action_cancel),
-                onDismiss = { vm.dismissPending() }
+                onDismiss = { keepUnsentNote(); vm.dismissPending() }
             )
         }
     }
@@ -1411,7 +1425,7 @@ DisposableEffect(lifecycleOwner, vm) {
                 primaryText = stringResource(R.string.action_retry),
                 onPrimary = vm::retryPendingAnalysis,
                 dismissText = stringResource(R.string.action_cancel),
-                onDismiss = vm::dismissPending
+                onDismiss = { keepUnsentNote(); vm.dismissPending() }
             )
         }
     }

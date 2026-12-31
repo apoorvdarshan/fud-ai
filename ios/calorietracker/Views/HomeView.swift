@@ -865,7 +865,6 @@ struct HomeView: View {
                 },
                 onSubmit: { description in
                     showTextPopover = false
-                    textEntryDraft = ""
                     currentImage = nil
                     currentImages = []
                     currentEmoji = nil
@@ -1505,13 +1504,13 @@ struct HomeView: View {
                     }
                 }
                 Button("Retry") { retryLastRequest() }
-                Button("Cancel", role: .cancel) { retryRequest = nil }
+                Button("Cancel", role: .cancel) { keepUnsentNote(); retryRequest = nil }
             } message: {
                 Text(errorMessage)
             }
             .alert("Your meal is still here", isPresented: $showWaitingMeal) {
                 Button("Retry") { retryLastRequest() }
-                Button("Cancel", role: .cancel) { retryRequest = nil }
+                Button("Cancel", role: .cancel) { keepUnsentNote(); retryRequest = nil }
             }
             .onChange(of: assistantNavigator.currentScreen) { _, screen in
                 if screen == .home { offerWaitingMeal() }
@@ -1858,6 +1857,7 @@ struct HomeView: View {
                 await presentAnalysisError(error, runID: progress.runID)
             }
         }
+        BackgroundScan.keepRunning(analysisTask)
     }
 
     /// Starts tracking an analysis and returns the reporter the analysis layer calls
@@ -1902,6 +1902,7 @@ struct HomeView: View {
         labelScanBarcode.clear()
         analysisTask?.cancel()
         analysisTask = nil
+        keepUnsentNote()
         retryRequest = nil
         // The run ends as cancelled. A later error of the cancelled task cannot turn
         // it into a failure, and the next analysis starts a fresh run.
@@ -1910,6 +1911,19 @@ struct HomeView: View {
             activeSheet = nil
         }
         foodLogPhase = .result
+    }
+
+    /// A photo scan with a note was cancelled or failed: the note and its photos wait in the
+    /// photo screen, as they were, unless other photos wait there already. Written meals need
+    /// nothing here, because their words stay in the text box until the AI has answered.
+    private func keepUnsentNote() {
+        guard case let .analysis(images, _, note?, progressiveMeal, labelBarcode) = retryRequest,
+              !note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              captureImages.isEmpty, contextDescription.isEmpty else { return }
+        contextDescription = note
+        draftLabelBarcode = labelBarcode ?? ""
+        mealPhotoCaptureState.progressiveMeal = progressiveMeal
+        captureImages = images
     }
 
     /// Wait for a popover, full-screen cover, or saved-meals sheet to finish dismissing
@@ -2035,11 +2049,14 @@ struct HomeView: View {
                 presentBarcodeLookupError(error, barcode: trimmedBarcode)
             }
         }
+        BackgroundScan.keepRunning(analysisTask)
     }
 
     private func startTextAnalysis(_ description: String) {
         labelScanBarcode.clear()
         retryRequest = .text(description)
+        // Spoken words are kept too, but never over something typed earlier.
+        if textEntryDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { textEntryDraft = description }
 
         analysisTask?.cancel()
         // The progress starts before the sheet appears, so the first frame already
@@ -2062,6 +2079,7 @@ struct HomeView: View {
                 try Task.checkCancellation()
                 currentEmoji = result.emoji
                 retryRequest = nil
+                if textEntryDraft == description { textEntryDraft = "" }
                 finishAnalysisProgress(.complete, runID: progress.runID)
                 presentFoodResult(result)
             } catch is CancellationError {
@@ -2071,6 +2089,7 @@ struct HomeView: View {
                 await presentAnalysisError(error, runID: progress.runID)
             }
         }
+        BackgroundScan.keepRunning(analysisTask)
     }
 
     /// Opens the plans by themselves, once, after the food of the last free scan is logged. Not

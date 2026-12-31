@@ -108,11 +108,11 @@ struct CoachAppDataSource {
     }
 
     private var importedWorkouts: CoachAppData.HealthWorkouts {
-        .init(isConnected: isHealthConnected, workouts: healthWorkouts.workouts.map { workout in
+        .init(isConnected: isHealthConnected || healthWorkouts.showsCOROS, workouts: healthWorkouts.workouts.map { workout in
             let time = calendar.dateComponents([.hour, .minute], from: workout.startedAt)
             return .init(
                 day: workout.diaryDateKey,
-                time: CoachAppData.clock((time.hour ?? 0) * 60 + (time.minute ?? 0)),
+                time: workout.hasUnknownTime == true ? "" : CoachAppData.clock((time.hour ?? 0) * 60 + (time.minute ?? 0)),
                 activity: workout.activityTitle,
                 minutes: workout.durationMinutes,
                 calories: workout.totalEnergyBurned,

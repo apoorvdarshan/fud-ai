@@ -99,17 +99,24 @@ struct AISignInRows: View {
             problem = nil
             Task {
                 problem = await signIn.signIn(with: target) { page throws(AISignInProblem) in
-                    // The system's own browser window, so the password stays out of the app.
-                    do {
-                        return try await browser.authenticate(using: page, callback: .customScheme("fudai"), additionalHeaderFields: [:])
-                    } catch let error as ASWebAuthenticationSessionError where error.code == .canceledLogin {
-                        throw .cancelled
-                    } catch {
-                        throw .failed
-                    }
+                    try await browser.signIn(at: page)
                 }
                 changed()
             }
+        }
+    }
+}
+
+extension WebAuthenticationSession {
+    /// Opens `page` in the system's own browser window, so the password stays out of the app, and
+    /// returns the `fudai://` link it ends on.
+    func signIn(at page: URL) async throws(AISignInProblem) -> URL {
+        do {
+            return try await authenticate(using: page, callback: .customScheme("fudai"), additionalHeaderFields: [:])
+        } catch let error as ASWebAuthenticationSessionError where error.code == .canceledLogin {
+            throw .cancelled
+        } catch {
+            throw .failed
         }
     }
 }

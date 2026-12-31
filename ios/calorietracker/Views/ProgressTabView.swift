@@ -336,7 +336,8 @@ struct ProgressTabView: View {
                             if !importedHealthWorkouts.isEmpty {
                                 ImportedHealthWorkoutChartSection(
                                     workouts: filteredImportedHealthWorkouts,
-                                    dateRange: dateRange
+                                    dateRange: dateRange,
+                                    withCOROS: importedHealthWorkoutStore.showsCOROS
                                 )
                             }
                         case .distance:
@@ -377,12 +378,12 @@ struct ProgressTabView: View {
                             }
                             if !importedHealthWorkouts.isEmpty {
                                 ProgressHistoryLink(
-                                    title: String(localized: "Apple Health Workouts"),
+                                    title: ImportedHealthWorkoutFormatting.listTitle(withCOROS: importedHealthWorkoutStore.showsCOROS),
                                     count: importedHealthWorkouts.count,
                                     systemImage: "applewatch",
                                     color: AppColors.energyBurn
                                 ) { showImportedHealthWorkoutHistory = true }
-                                .accessibilityHint("Opens imported Apple Health workout history")
+                                .accessibilityHint(importedHealthWorkoutStore.showsCOROS ? Text(verbatim: "") : Text("Opens imported Apple Health workout history"))
                             }
                         case .distance, .steps:
                             EmptyView()

@@ -77,16 +77,24 @@ private let workoutHistoryFormatter: DateFormatter = {
     return formatter
 }()
 
-/// Read-only Apple Health / Apple Watch sessions shown in the workout diary.
+/// Read-only sessions from Apple Health and from COROS shown in the workout diary, a card for each.
 struct ImportedHealthWorkoutDaySection: View {
     let workouts: [ImportedHealthWorkout]
 
     var body: some View {
+        VStack(spacing: AppLayout.cardSpacing) {
+            card(String(localized: "Apple Health"), workouts.filter { $0.corosID == nil })
+            card("COROS", workouts.filter { $0.corosID != nil })
+        }
+    }
+
+    @ViewBuilder
+    private func card(_ title: String, _ workouts: [ImportedHealthWorkout]) -> some View {
         if !workouts.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 12) {
                     AppIconTile("applewatch", color: AppColors.energyBurn)
-                    AppCardHeader(title: String(localized: "Apple Health"))
+                    AppCardHeader(title: title)
                     AppStatusTag(text: String(localized: "Imported"), color: .secondary)
                 }
 
@@ -105,10 +113,13 @@ struct ImportedHealthWorkoutRow: View {
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
     private var timeRangeText: String {
+        let duration = ImportedHealthWorkoutFormatting.durationText(seconds: workout.durationSeconds)
+        if workout.hasUnknownTime == true { return duration }
         let formatter = DateFormatter()
         formatter.dateStyle = .none
         formatter.timeStyle = .short
-        return "\(formatter.string(from: workout.startedAt)) – \(formatter.string(from: workout.endedAt))"
+        let times = "\(formatter.string(from: workout.startedAt)) – \(formatter.string(from: workout.endedAt))"
+        return String(localized: "\(duration) · \(times)")
     }
 
     var body: some View {
@@ -123,7 +134,7 @@ struct ImportedHealthWorkoutRow: View {
                         .foregroundStyle(AppColors.calorie)
                 }
             }
-            Text("\(ImportedHealthWorkoutFormatting.durationText(seconds: workout.durationSeconds)) · \(timeRangeText)")
+            Text(verbatim: timeRangeText)
                 .font(.system(.caption, design: .rounded))
                 .foregroundStyle(.secondary)
             if let distance = CardioDistance.summary(
@@ -143,7 +154,7 @@ struct ImportedHealthWorkoutRow: View {
     }
 }
 
-/// Read-only history for Apple Watch / Health workouts imported into Fud AI.
+/// Read-only history for Apple Watch / Health and COROS workouts imported into Fud AI.
 struct ImportedHealthWorkoutHistoryView: View {
     let workouts: [ImportedHealthWorkout]
 
@@ -163,7 +174,7 @@ struct ImportedHealthWorkoutHistoryView: View {
                 }
             }
             .progressHistoryList()
-            .navigationTitle("Apple Health Workouts")
+            .navigationTitle(ImportedHealthWorkoutFormatting.listTitle(withCOROS: workouts.contains { $0.corosID != nil }))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

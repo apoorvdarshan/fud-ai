@@ -48,7 +48,14 @@ struct AISignInAttempt {
 
     /// Takes the code out of `fudai://ai-sign-in/<provider>?code=…&state=…`.
     func code(from link: URL, now: Date) throws(AISignInProblem) -> String {
-        guard link.scheme == "fudai", link.host() == "ai-sign-in", link.path() == "/\(provider.rawValue)" else {
+        try Self.code(from: link, provider: provider.rawValue, state: state, startedAt: startedAt, now: now)
+    }
+
+    /// COROS's sign-in comes back the same way.
+    static func code(
+        from link: URL, provider: String, state: String, startedAt: Date, now: Date
+    ) throws(AISignInProblem) -> String {
+        guard link.scheme == "fudai", link.host() == "ai-sign-in", link.path() == "/\(provider)" else {
             throw .failed
         }
         let query = URLComponents(url: link, resolvingAgainstBaseURL: false)?.queryItems ?? []
@@ -56,7 +63,7 @@ struct AISignInAttempt {
         let code = value("error") == nil ? value("code") : nil
         // OpenRouter leaves the state out when the person says no; a code never comes without it.
         guard value("state").map({ PKCE.same($0, state) }) ?? (code == nil),
-              (0...Self.lifetime).contains(now.timeIntervalSince(startedAt)) else { throw .expired }
+              (0...lifetime).contains(now.timeIntervalSince(startedAt)) else { throw .expired }
         guard let code else { throw .refused }
         return code
     }

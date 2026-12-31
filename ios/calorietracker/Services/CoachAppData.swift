@@ -135,6 +135,7 @@ nonisolated enum CoachAppData {
     struct HealthWorkouts: Codable, Equatable, Sendable {
         struct Workout: Codable, Equatable, Sendable {
             var day: String
+            /// Empty when only the day is known.
             var time: String
             var activity: String
             var minutes: Int
@@ -326,10 +327,10 @@ nonisolated enum CoachAppData {
         answer["workouts"] = workouts.suffix(maximumRows).map { workout -> [String: Any] in
             var row: [String: Any] = [
                 "date": workout.day,
-                "time": workout.time,
                 "activity": workout.activity,
                 "minutes": workout.minutes,
             ]
+            row["time"] = workout.time.isEmpty ? nil : workout.time
             row["calories"] = workout.calories
             row["distance_km"] = workout.distanceMeters.map { ($0 / 10).rounded() / 100 }
             row["source"] = workout.source

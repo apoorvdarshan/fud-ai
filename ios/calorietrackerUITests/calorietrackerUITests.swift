@@ -391,6 +391,31 @@ final class calorietrackerUITests: XCTestCase {
     }
 
     @MainActor
+    func testStrengthOnProgressOpensAnExerciseWithItsRecords() {
+        let app = makeApp(defaults: ["--ui-testing-gym-stats", "-weightUnit", "kg"])
+        app.launch()
+        let progress = app.tabBars.buttons["Progress"]
+        XCTAssertTrue(progress.waitForExistence(timeout: 15))
+        progress.tap()
+        let strength = app.buttons["Strength"]
+        XCTAssertTrue(strength.waitForExistence(timeout: 10))
+        strength.tap()
+
+        let metric = app.segmentedControls["progress.strength.metric"]
+        reveal(metric.buttons["Volume"], in: app)
+        metric.buttons["Volume"].tap()
+        XCTAssertTrue(app.staticTexts["Volume is weight × reps, added up."].waitForExistence(timeout: 5))
+        let bench = app.buttons["progress.strength.exercise.0"]
+        reveal(bench, in: app)
+        bench.tap()
+
+        XCTAssertTrue(app.navigationBars["Bench press"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Estimated one-rep max"].exists)
+        let heaviest = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Heaviest weight' AND label CONTAINS '80 kg × 5'")).firstMatch
+        XCTAssertTrue(heaviest.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testHomeCalendarOpensAsAPopup() {
         let app = makeApp()
         app.launch()

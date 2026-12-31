@@ -168,6 +168,7 @@ struct ProgressTabView: View {
             bodyFatAvailable: showsBodyFatSection,
             workoutBurnAvailable: !workoutCalorieSessions.isEmpty,
             importedWorkoutsAvailable: !importedHealthWorkouts.isEmpty,
+            strengthAvailable: GymStats.isAvailable(strengthWorkoutStore.gymDays),
             distanceAvailable: CardioDistanceProgress.isAvailable(
                 plans: strengthWorkoutStore.dayPlans,
                 sessions: strengthWorkoutStore.completedSessions,
@@ -340,6 +341,8 @@ struct ProgressTabView: View {
                                     withCOROS: importedHealthWorkoutStore.showsCOROS
                                 )
                             }
+                        case .strength:
+                            GymStatsSection(dateRange: dateRange)
                         case .distance:
                             CardioDistanceSection(dateRange: dateRange)
                         case .steps:
@@ -385,7 +388,7 @@ struct ProgressTabView: View {
                                 ) { showImportedHealthWorkoutHistory = true }
                                 .accessibilityHint(importedHealthWorkoutStore.showsCOROS ? Text(verbatim: "") : Text("Opens imported Apple Health workout history"))
                             }
-                        case .distance, .steps:
+                        case .strength, .distance, .steps:
                             EmptyView()
                         }
                     }

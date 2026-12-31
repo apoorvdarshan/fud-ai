@@ -128,7 +128,7 @@ struct CardioDistanceSection: View {
             .accessibilityLabel(weekName(week))
             .accessibilityValue(CardioDistance.distance(week.meters, sport: sport, metric: isMetric))
         }
-        .modifier(CardioWeekAxes(weeks: weeks, calendar: calendar) { $0.formatted(.number.precision(.fractionLength(0...1))) })
+        .modifier(ProgressWeekAxes(starts: weeks.map(\.start), calendar: calendar) { $0.formatted(.number.precision(.fractionLength(0...1))) })
     }
 
     private func rateChart(_ weeks: [CardioDistanceWeek], sport: CardioSport) -> some View {
@@ -156,7 +156,7 @@ struct CardioDistanceSection: View {
             let margin = sport.rate == .speed ? 0.5 : 5
             domain += [(low + high) / 2 - margin, (low + high) / 2 + margin]
         })
-        .modifier(CardioWeekAxes(weeks: weeks, calendar: calendar) { CardioDistance.rateText(sport.rate, value: $0) })
+        .modifier(ProgressWeekAxes(starts: weeks.map(\.start), calendar: calendar) { CardioDistance.rateText(sport.rate, value: $0) })
     }
 
     private func weekName(_ week: CardioDistanceWeek) -> String {
@@ -165,22 +165,22 @@ struct CardioDistanceSection: View {
 }
 
 /// The look of `progressChartAxes`, with a date under the middle of a week's bar.
-private struct CardioWeekAxes: ViewModifier {
-    let weeks: [CardioDistanceWeek]
+struct ProgressWeekAxes: ViewModifier {
+    let starts: [Date]
     let calendar: Calendar
     let value: (Double) -> String
 
     private var end: Date {
-        weeks.last.flatMap { calendar.date(byAdding: .weekOfYear, value: 1, to: $0.start) } ?? .now
+        starts.last.flatMap { calendar.date(byAdding: .weekOfYear, value: 1, to: $0) } ?? .now
     }
 
     private var middles: [Date] {
-        let step = max(1, Int((Double(weeks.count) / 5).rounded(.up)))
-        return stride(from: (step - 1) / 2, to: weeks.count, by: step).map { weeks[$0].start.addingTimeInterval(3.5 * 86_400) }
+        let step = max(1, Int((Double(starts.count) / 5).rounded(.up)))
+        return stride(from: (step - 1) / 2, to: starts.count, by: step).map { starts[$0].addingTimeInterval(3.5 * 86_400) }
     }
 
     private var labelFormat: Date.FormatStyle {
-        guard let first = weeks.first?.start, let last = weeks.last?.start, weeks.count > 22,
+        guard let first = starts.first, let last = starts.last, starts.count > 22,
               !calendar.isDate(first, equalTo: last, toGranularity: .year)
         else { return .dateTime.month(.abbreviated).day() }
         return .dateTime.month(.abbreviated).year()
@@ -188,7 +188,7 @@ private struct CardioWeekAxes: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .chartXScale(domain: (weeks.first?.start ?? .now)...end)
+            .chartXScale(domain: (starts.first ?? .now)...end)
             .chartXAxis {
                 AxisMarks(values: middles) { mark in
                     AxisValueLabel(collisionResolution: .greedy(minimumSpacing: 5), horizontalSpacing: 0) {

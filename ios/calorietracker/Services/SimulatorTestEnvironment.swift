@@ -83,6 +83,19 @@ enum SimulatorTestEnvironment {
             let store = StrengthWorkoutStore()
             _ = store.addPlannedExercise(StrengthPlannedExercise(item: item), on: .now)
         }
+        if CommandLine.arguments.contains("--ui-testing-reset"),
+           CommandLine.arguments.contains("--ui-testing-gym-stats") {
+            let store = StrengthWorkoutStore()
+            for week in 0..<5 {
+                let day = Date.now.addingTimeInterval(Double(week) * -7 * 86_400)
+                var bench = StrengthPlannedExercise(
+                    item: ExerciseLibraryItem(id: "ui-test-bench", name: "Bench press", category: "strength", primaryMuscles: ["Chest"])
+                )
+                bench.sets = [StrengthPlannedSet(weight: "\(80 - week)", weightUnit: WeightUnit.kg.rawValue, reps: "5")]
+                _ = store.addPlannedExercise(bench, on: day)
+                store.completeWorkout(on: day, startedAt: day, elapsedSeconds: 3_600, weightUnit: .kg)
+            }
+        }
     }()
     #endif
 }

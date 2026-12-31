@@ -23,6 +23,7 @@ final class StrengthWorkoutStore {
     private(set) var completedSessions: [StrengthWorkoutSession] = [] {
         didSet {
             liftHistoryByDay = nil
+            gymDaysCache = nil
             liftSummaryCache.removeAll(keepingCapacity: true)
         }
     }
@@ -83,6 +84,7 @@ final class StrengthWorkoutStore {
     @ObservationIgnored private var liftSummaryCacheKey: String?
     @ObservationIgnored private var liftSummaryCache: [String: String] = [:]
     @ObservationIgnored private var liftHistoryByDay: [String: [StrengthWorkoutSession]]?
+    @ObservationIgnored private var gymDaysCache: (dayKey: String, library: Int, days: [GymDay])?
 
     private var historySessionsByDay: [String: [StrengthWorkoutSession]] {
         let sessions = completedSessions
@@ -90,6 +92,21 @@ final class StrengthWorkoutStore {
         let grouped = Dictionary(grouping: sessions, by: \.stableDiaryDateKey)
         liftHistoryByDay = grouped
         return grouped
+    }
+
+    /// What gym stats are worked out from. Kept until a workout, the exercise list or the day changes,
+    /// so scrolling Progress never reads years of workouts again.
+    var gymDays: [GymDay] {
+        let sessions = completedSessions
+        guard !sessions.isEmpty else { return [] }
+        let dayKey = Self.dateKey(for: .now), library = exerciseLibrarySourceFingerprint
+        if let gymDaysCache, gymDaysCache.dayKey == dayKey, gymDaysCache.library == library { return gymDaysCache.days }
+        let workouts = historySessionsByDay.compactMapValues(Self.preferredHistorySession(of:))
+        // A saved workout doesn't say which exercises are cardio; the exercise list does.
+        lazy var cardio = Set(exerciseLibrary.exercises.filter { $0.category.caseInsensitiveCompare("cardio") == .orderedSame }.map(\.id))
+        let days = GymStats.days(workouts: workouts, isCardio: { cardio.contains($0) })
+        gymDaysCache = (dayKey, library, days)
+        return days
     }
 
     /// Set when the persisted state was written by a build with a newer
@@ -851,7 +868,10 @@ final class StrengthWorkoutStore {
     }
 
     private func preferredHistorySession(on dateKey: String) -> StrengthWorkoutSession? {
-        guard let sessions = historySessionsByDay[dateKey] else { return nil }
+        historySessionsByDay[dateKey].flatMap(Self.preferredHistorySession(of:))
+    }
+
+    private static func preferredHistorySession(of sessions: [StrengthWorkoutSession]) -> StrengthWorkoutSession? {
         let burns = sessions.filter { $0.caloriesBurned != nil }
         if let latestBurn = burns.max(by: {
             let left = $0.healthSyncVersion ?? 0

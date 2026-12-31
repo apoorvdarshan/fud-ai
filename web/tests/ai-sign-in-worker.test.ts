@@ -14,8 +14,8 @@ function assets() {
   return { env, requests };
 }
 
-it("serves the return page for both providers without passing the code on", async () => {
-  for (const provider of ["openrouter", "huggingface"]) {
+it("serves the return page for every provider without passing the code on", async () => {
+  for (const provider of ["openrouter", "huggingface", "coros"]) {
     const { env, requests } = assets();
     const url = `https://www.fud-ai.app/ai-sign-in/${provider}?code=secret-code&state=s`;
     expect(canonicalRedirect(new Request(url))).toBeNull();

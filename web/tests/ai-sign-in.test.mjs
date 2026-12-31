@@ -23,7 +23,7 @@ function visit(url) {
 }
 
 it("hands the code and state to the app, by itself and with the button", () => {
-  for (const provider of ["openrouter", "huggingface"]) {
+  for (const provider of ["openrouter", "huggingface", "coros"]) {
     const page = visit(`/ai-sign-in/${provider}?code=abc-123&state=xyz_9`);
     expect(page.open.href).toBe(`fudai://ai-sign-in/${provider}?code=abc-123&state=xyz_9`);
     expect(page.automatic()).toBe(page.open.href);
@@ -66,7 +66,7 @@ it("does nothing on any other address", () => {
 });
 
 it("has no inline script, no third-party address and no visitor counter", () => {
-  expect(html.match(/<script\b[^>]*>/g)).toEqual(['<script src="/ai-sign-in.js?v=1">']);
+  expect(html.match(/<script\b[^>]*>/g)).toEqual(['<script src="/ai-sign-in.js?v=2">']);
   expect(html).not.toMatch(/https?:\/\/|visits|analytics|<style|\son\w+=/);
   expect(html).toContain('<meta name="robots" content="noindex" />');
   expect(source).not.toMatch(/fetch|XMLHttpRequest|sendBeacon|innerHTML|localStorage|sessionStorage|cookie|console/);

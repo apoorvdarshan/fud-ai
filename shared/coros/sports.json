@@ -1,0 +1,290 @@
+{
+ "unknown": {
+  "ios": "other",
+  "android": "OTHER_WORKOUT"
+ },
+ "sports": [
+  {
+   "code": 100,
+   "name": "Outdoor Run",
+   "ios": "running",
+   "android": "RUNNING"
+  },
+  {
+   "code": 101,
+   "name": "Indoor Run",
+   "ios": "running",
+   "android": "RUNNING_TREADMILL"
+  },
+  {
+   "code": 102,
+   "name": "Trail Run",
+   "ios": "running",
+   "android": "RUNNING"
+  },
+  {
+   "code": 103,
+   "name": "Track Run",
+   "ios": "running",
+   "android": "RUNNING"
+  },
+  {
+   "code": 104,
+   "name": "Hike",
+   "ios": "hiking",
+   "android": "HIKING"
+  },
+  {
+   "code": 105,
+   "name": "Mountain Climb",
+   "ios": "hiking",
+   "android": "HIKING"
+  },
+  {
+   "code": 106,
+   "name": "Multi-Pitch",
+   "ios": "climbing",
+   "android": "ROCK_CLIMBING"
+  },
+  {
+   "code": 200,
+   "name": "Outdoor Bike",
+   "ios": "cycling",
+   "android": "BIKING"
+  },
+  {
+   "code": 201,
+   "name": "Indoor Bike",
+   "ios": "cycling",
+   "android": "BIKING_STATIONARY"
+  },
+  {
+   "code": 202,
+   "name": "E-Bike",
+   "ios": "cycling",
+   "android": "BIKING"
+  },
+  {
+   "code": 203,
+   "name": "Gravel",
+   "ios": "cycling",
+   "android": "BIKING"
+  },
+  {
+   "code": 204,
+   "name": "MTB",
+   "ios": "cycling",
+   "android": "BIKING"
+  },
+  {
+   "code": 205,
+   "name": "E-MTB",
+   "ios": "cycling",
+   "android": "BIKING"
+  },
+  {
+   "code": 299,
+   "name": "Helmet Bike",
+   "ios": "cycling",
+   "android": "BIKING"
+  },
+  {
+   "code": 300,
+   "name": "Pool Swim",
+   "ios": "swimming",
+   "android": "SWIMMING_POOL"
+  },
+  {
+   "code": 301,
+   "name": "Open Water",
+   "ios": "swimming",
+   "android": "SWIMMING_OPEN_WATER"
+  },
+  {
+   "code": 400,
+   "name": "Gym Cardio",
+   "ios": "mixedCardio",
+   "android": "OTHER_WORKOUT"
+  },
+  {
+   "code": 401,
+   "name": "GPS Cardio",
+   "ios": "mixedCardio",
+   "android": "OTHER_WORKOUT"
+  },
+  {
+   "code": 402,
+   "name": "Strength",
+   "ios": "traditionalStrengthTraining",
+   "android": "STRENGTH_TRAINING"
+  },
+  {
+   "code": 500,
+   "name": "Ski",
+   "ios": "downhillSkiing",
+   "android": "SKIING"
+  },
+  {
+   "code": 501,
+   "name": "Snowboard",
+   "ios": "snowboarding",
+   "android": "SNOWBOARDING"
+  },
+  {
+   "code": 502,
+   "name": "XC Ski",
+   "ios": "crossCountrySkiing",
+   "android": "SKIING"
+  },
+  {
+   "code": 503,
+   "name": "Alpine Touring",
+   "ios": "crossCountrySkiing",
+   "android": "SKIING"
+  },
+  {
+   "code": 700,
+   "name": "Rowing",
+   "ios": "rowing",
+   "android": "ROWING"
+  },
+  {
+   "code": 701,
+   "name": "Indoor Row",
+   "ios": "rowing",
+   "android": "ROWING_MACHINE"
+  },
+  {
+   "code": 702,
+   "name": "Whitewater",
+   "ios": "paddleSports",
+   "android": "PADDLING"
+  },
+  {
+   "code": 704,
+   "name": "Flatwater",
+   "ios": "paddleSports",
+   "android": "PADDLING"
+  },
+  {
+   "code": 705,
+   "name": "Windsurfing",
+   "ios": "waterSports",
+   "android": "OTHER_WORKOUT"
+  },
+  {
+   "code": 706,
+   "name": "Speedsurfing",
+   "ios": "waterSports",
+   "android": "OTHER_WORKOUT"
+  },
+  {
+   "code": 800,
+   "name": "Indoor Climb",
+   "ios": "climbing",
+   "android": "ROCK_CLIMBING"
+  },
+  {
+   "code": 801,
+   "name": "Bouldering",
+   "ios": "climbing",
+   "android": "ROCK_CLIMBING"
+  },
+  {
+   "code": 802,
+   "name": "Outdoor Climb",
+   "ios": "climbing",
+   "android": "ROCK_CLIMBING"
+  },
+  {
+   "code": 900,
+   "name": "Walk",
+   "ios": "walking",
+   "android": "WALKING"
+  },
+  {
+   "code": 901,
+   "name": "Jump Rope",
+   "ios": "jumpRope",
+   "android": "OTHER_WORKOUT"
+  },
+  {
+   "code": 902,
+   "name": "Stair Climbing",
+   "ios": "stairClimbing",
+   "android": "STAIR_CLIMBING"
+  },
+  {
+   "code": 903,
+   "name": "Elliptical",
+   "ios": "elliptical",
+   "android": "ELLIPTICAL"
+  },
+  {
+   "code": 904,
+   "name": "Yoga",
+   "ios": "yoga",
+   "android": "YOGA"
+  },
+  {
+   "code": 905,
+   "name": "Pilates",
+   "ios": "pilates",
+   "android": "PILATES"
+  },
+  {
+   "code": 906,
+   "name": "Boxing",
+   "ios": "boxing",
+   "android": "BOXING"
+  },
+  {
+   "code": 1000,
+   "name": "Badminton",
+   "ios": "badminton",
+   "android": "BADMINTON"
+  },
+  {
+   "code": 1001,
+   "name": "Ping Pong",
+   "ios": "tableTennis",
+   "android": "TABLE_TENNIS"
+  },
+  {
+   "code": 1003,
+   "name": "Soccer",
+   "ios": "soccer",
+   "android": "SOCCER"
+  },
+  {
+   "code": 1004,
+   "name": "Pickleball",
+   "ios": "pickleball",
+   "android": "OTHER_WORKOUT"
+  },
+  {
+   "code": 1005,
+   "name": "Tennis",
+   "ios": "tennis",
+   "android": "TENNIS"
+  },
+  {
+   "code": 1101,
+   "name": "Skateboard",
+   "ios": "skatingSports",
+   "android": "SKATING"
+  },
+  {
+   "code": 1200,
+   "name": "HIIT",
+   "ios": "highIntensityIntervalTraining",
+   "android": "HIGH_INTENSITY_INTERVAL_TRAINING"
+  },
+  {
+   "code": 10000,
+   "name": "Triathlon",
+   "ios": "swimBikeRun",
+   "android": "OTHER_WORKOUT"
+  }
+ ]
+}

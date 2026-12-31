@@ -1,0 +1,271 @@
+{
+ "replies": [
+  {
+   "name": "one run",
+   "text": "Sport Records — 2026-12-01 to 2026-12-31 (1 records)\n========================\n\n1. Outdoor Run — 2026-12-12\n   Location: Morning Run\n   Start Coordinates: 41.300000, 2.100000\n   Time Window: startTimestamp=1797058800 | endTimestamp=1797062700\n   Duration: 1:04:21 | Distance: 11.01 km\n   Average Pace: 5:50 /km | Avg HR: 148 bpm | Calories: 618 kcal\n   LabelId: 480000000000000001 | SportType: 100",
+   "outcome": "records",
+   "complete": true,
+   "records": [
+    {
+     "id": "480000000000000001",
+     "sportType": 100,
+     "date": "2026-12-12",
+     "durationSeconds": 3861,
+     "startTimestamp": 1797058800,
+     "endTimestamp": 1797062700,
+     "distanceMeters": 11010,
+     "calories": 618
+    }
+   ]
+  },
+  {
+   "name": "metres, a missing start time, zero distance and zero calories",
+   "text": "Sport Records — 2026-12-01 to 2026-12-31 (2 records)\n========================\n\n1. Pool Swim — 2026-12-14\n   Time Window: startTimestamp=1797231600 | endTimestamp=1797234300\n   Duration: 42:10\n   Distance: 850 m\n   LabelId: 480000000000000002\n   SportType: 300\n\n2. Strength — 2026-12-15\n   Duration: 38:05 | Distance: 0.00 km\n   Avg HR: 101 bpm | Calories: 0 kcal\n   LabelId: 480000000000000003 | SportType: 402",
+   "outcome": "records",
+   "complete": true,
+   "records": [
+    {
+     "id": "480000000000000002",
+     "sportType": 300,
+     "date": "2026-12-14",
+     "durationSeconds": 2530,
+     "startTimestamp": 1797231600,
+     "endTimestamp": 1797234300,
+     "distanceMeters": 850,
+     "calories": null
+    },
+    {
+     "id": "480000000000000003",
+     "sportType": 402,
+     "date": "2026-12-15",
+     "durationSeconds": 2285,
+     "startTimestamp": null,
+     "endTimestamp": null,
+     "distanceMeters": null,
+     "calories": null
+    }
+   ]
+  },
+  {
+   "name": "a workout in progress is left out",
+   "text": "Sport Records — 2026-12-01 to 2026-12-31 (2 records)\n========================\n\n1. Outdoor Run — 2026-12-12\n   Location: Morning Run\n   Start Coordinates: 41.300000, 2.100000\n   Time Window: startTimestamp=1797058800 | endTimestamp=1797062700\n   Duration: 1:04:21 | Distance: 11.01 km\n   Average Pace: 5:50 /km | Avg HR: 148 bpm | Calories: 618 kcal\n   LabelId: 480000000000000001 | SportType: 100\n\n2. Outdoor Bike — 2026-12-16\n   Status: This activity is still in progress\n   Time Window: startTimestamp=1797400800 | endTimestamp=1797402600\n   Duration: 30:00 | Distance: 10.20 km\n   LabelId: 480000000000000004 | SportType: 200",
+   "outcome": "records",
+   "complete": true,
+   "records": [
+    {
+     "id": "480000000000000001",
+     "sportType": 100,
+     "date": "2026-12-12",
+     "durationSeconds": 3861,
+     "startTimestamp": 1797058800,
+     "endTimestamp": 1797062700,
+     "distanceMeters": 11010,
+     "calories": 618
+    }
+   ]
+  },
+  {
+   "name": "a record without ids is skipped and the window isn't complete",
+   "text": "Sport Records — 2026-12-01 to 2026-12-31 (2 records)\n========================\n\n1. Outdoor Run — 2026-12-17\n   Duration: 20:00 | Distance: 4.00 km\n\n2. Outdoor Run — 2026-12-12\n   Location: Morning Run\n   Start Coordinates: 41.300000, 2.100000\n   Time Window: startTimestamp=1797058800 | endTimestamp=1797062700\n   Duration: 1:04:21 | Distance: 11.01 km\n   Average Pace: 5:50 /km | Avg HR: 148 bpm | Calories: 618 kcal\n   LabelId: 480000000000000001 | SportType: 100",
+   "outcome": "records",
+   "complete": false,
+   "records": [
+    {
+     "id": "480000000000000001",
+     "sportType": 100,
+     "date": "2026-12-12",
+     "durationSeconds": 3861,
+     "startTimestamp": 1797058800,
+     "endTimestamp": 1797062700,
+     "distanceMeters": 11010,
+     "calories": 618
+    }
+   ]
+  },
+  {
+   "name": "unknown sport, end before start",
+   "text": "Sport Records — 2026-12-01 to 2026-12-31 (1 records)\n========================\n\n1. Sport(9807) — 2026-12-18\n   Time Window: startTimestamp=1797577200 | endTimestamp=1797570000\n   Duration: 2:12:38 | Distance: 12.03 km\n   LabelId: 480000000000000006 | SportType: 9807",
+   "outcome": "records",
+   "complete": true,
+   "records": [
+    {
+     "id": "480000000000000006",
+     "sportType": 9807,
+     "date": "2026-12-18",
+     "durationSeconds": 7958,
+     "startTimestamp": 1797577200,
+     "endTimestamp": 1797585158,
+     "distanceMeters": 12030,
+     "calories": null
+    }
+   ]
+  },
+  {
+   "name": "a hyphen instead of a dash, no blank lines",
+   "text": "Sport Records - 2026-12-01 to 2026-12-31 (2 records)\n========================\n1. Outdoor Run - 2026-12-12\n   Location: Morning Run\n   Start Coordinates: 41.300000, 2.100000\n   Time Window: startTimestamp=1797058800 | endTimestamp=1797062700\n   Duration: 1:04:21 | Distance: 11.01 km\n   Average Pace: 5:50 /km | Avg HR: 148 bpm | Calories: 618 kcal\n   LabelId: 480000000000000001 | SportType: 100\n2. Pool Swim - 2026-12-14\n   Time Window: startTimestamp=1797231600 | endTimestamp=1797234300\n   Duration: 42:10\n   Distance: 850 m\n   LabelId: 480000000000000002\n   SportType: 300",
+   "outcome": "records",
+   "complete": true,
+   "records": [
+    {
+     "id": "480000000000000001",
+     "sportType": 100,
+     "date": "2026-12-12",
+     "durationSeconds": 3861,
+     "startTimestamp": 1797058800,
+     "endTimestamp": 1797062700,
+     "distanceMeters": 11010,
+     "calories": 618
+    },
+    {
+     "id": "480000000000000002",
+     "sportType": 300,
+     "date": "2026-12-14",
+     "durationSeconds": 2530,
+     "startTimestamp": 1797231600,
+     "endTimestamp": 1797234300,
+     "distanceMeters": 850,
+     "calories": null
+    }
+   ]
+  },
+  {
+   "name": "the text is a JSON string",
+   "text": "\"Sport Records — 2026-12-01 to 2026-12-31 (1 records)\\n========================\\n\\n1. Outdoor Run — 2026-12-12\\n   Location: Morning Run\\n   Start Coordinates: 41.300000, 2.100000\\n   Time Window: startTimestamp=1797058800 | endTimestamp=1797062700\\n   Duration: 1:04:21 | Distance: 11.01 km\\n   Average Pace: 5:50 /km | Avg HR: 148 bpm | Calories: 618 kcal\\n   LabelId: 480000000000000001 | SportType: 100\"",
+   "outcome": "records",
+   "complete": true,
+   "records": [
+    {
+     "id": "480000000000000001",
+     "sportType": 100,
+     "date": "2026-12-12",
+     "durationSeconds": 3861,
+     "startTimestamp": 1797058800,
+     "endTimestamp": 1797062700,
+     "distanceMeters": 11010,
+     "calories": 618
+    }
+   ]
+  },
+  {
+   "name": "nothing found",
+   "text": "No sport records found from 2026-12-01 to 2026-12-31.",
+   "outcome": "empty",
+   "complete": true,
+   "records": []
+  },
+  {
+   "name": "zero records",
+   "text": "Sport Records — 2026-12-01 to 2026-12-31 (0 records)",
+   "outcome": "empty",
+   "complete": true,
+   "records": []
+  },
+  {
+   "name": "null",
+   "text": "null",
+   "outcome": "empty",
+   "complete": true,
+   "records": []
+  },
+  {
+   "name": "not ready",
+   "text": "Data not available yet",
+   "outcome": "empty",
+   "complete": true,
+   "records": []
+  },
+  {
+   "name": "records announced but unreadable",
+   "text": "Sport Records (2 records)\n\n| run | 10 km |",
+   "outcome": "unreadable",
+   "complete": false,
+   "records": []
+  },
+  {
+   "name": "only unreadable records",
+   "text": "Sport Records — 2026-12-01 to 2026-12-31 (1 records)\n========================\n\n1. Outdoor Run — 2026-12-17\n   Duration: 20:00 | Distance: 4.00 km",
+   "outcome": "unreadable",
+   "complete": false,
+   "records": []
+  },
+  {
+   "name": "another format",
+   "text": "{\"activities\":[{\"id\":1}]}",
+   "outcome": "unreadable",
+   "complete": false,
+   "records": []
+  },
+  {
+   "name": "an error meant for an AI",
+   "text": "Tool call anomalies detected. High risk of session context pollution. Resolution Strategy: start a new conversation.",
+   "outcome": "failed",
+   "complete": false,
+   "records": []
+  },
+  {
+   "name": "rate limit",
+   "text": "Rate limit exceeded. Try again later.",
+   "outcome": "limited",
+   "complete": false,
+   "records": []
+  },
+  {
+   "name": "credentials",
+   "text": "Client authentication credentials missing, expired, or identity mismatched",
+   "outcome": "refused",
+   "complete": false,
+   "records": []
+  }
+ ],
+ "bodies": [
+  {
+   "name": "plain JSON",
+   "body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"null\"}], \"isError\": false}}",
+   "text": "null",
+   "isError": false
+  },
+  {
+   "name": "event stream",
+   "body": "event: message\ndata: {\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"a\"}, {\"type\": \"text\", \"text\": \"b\"}]}}\n\n",
+   "text": "a\nb",
+   "isError": false
+  },
+  {
+   "name": "tool error",
+   "body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"x\"}], \"isError\": true}}",
+   "text": "x",
+   "isError": true
+  },
+  {
+   "name": "protocol error",
+   "body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32602, \"message\": \"bad\"}}",
+   "text": null,
+   "isError": true
+  }
+ ],
+ "regions": {
+  "us": [
+   "US",
+   "CA",
+   "IN",
+   "JP",
+   "BR",
+   "AU",
+   "TW",
+   "HK"
+  ],
+  "eu": [
+   "DE",
+   "FR",
+   "ES",
+   "GB",
+   "CH",
+   "NO",
+   "IS",
+   "PL"
+  ],
+  "cn": [
+   "CN"
+  ]
+ }
+}

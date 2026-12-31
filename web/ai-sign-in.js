@@ -1,9 +1,9 @@
-// Hands the result of an OpenRouter or Hugging Face sign-in to the app. The one-time code
+// Hands the result of an OpenRouter, Hugging Face or COROS sign-in to the app. The one-time code
 // only works together with a secret that never leaves the phone. It goes into the app's link
 // and nowhere else: not into the page's HTML, a request, or storage.
 (function () {
   "use strict";
-  var provider = /^\/ai-sign-in\/(openrouter|huggingface)$/.exec(location.pathname);
+  var provider = /^\/ai-sign-in\/(openrouter|huggingface|coros)$/.exec(location.pathname);
   if (!provider) return;
 
   var given = new URLSearchParams(location.search);

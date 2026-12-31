@@ -66,7 +66,8 @@ struct calorietrackerApp: App {
     @State private var foodHealthSync: FoodHealthSync
     @State private var fastingStore = FastingStore()
     @State private var strengthWorkoutStore = StrengthWorkoutStore()
-    @State private var importedHealthWorkoutStore = ImportedHealthWorkoutStore()
+    @State private var importedHealthWorkoutStore: ImportedHealthWorkoutStore
+    @State private var corosConnection: COROSConnection
     @State private var weeklyChallengeStore = WeeklyChallengeStore.app()
     @State private var cloudBackupService = CloudBackupService()
     @State private var bluetoothScaleManager = BluetoothScaleManager()
@@ -96,6 +97,9 @@ struct calorietrackerApp: App {
         let automaticFoodEmoji = AutomaticFoodEmoji(store: foodStore)
         foodStore.onFoodLogged = { entry in automaticFoodEmoji.entryLogged(entry) }
         _waterStore = State(initialValue: waterStore)
+        let importedHealthWorkoutStore = ImportedHealthWorkoutStore()
+        _importedHealthWorkoutStore = State(initialValue: importedHealthWorkoutStore)
+        _corosConnection = State(initialValue: COROSConnection(store: importedHealthWorkoutStore))
         let waterHealthSync = WaterHealthSync(writer: healthKitManager, entries: { waterStore.entries })
         _waterHealthSync = State(initialValue: waterHealthSync)
         _waterHealthImport = State(initialValue: WaterHealthImport(reader: healthKitManager, store: waterStore))
@@ -307,6 +311,7 @@ struct calorietrackerApp: App {
             .environment(fastingStore)
             .environment(strengthWorkoutStore)
             .environment(importedHealthWorkoutStore)
+            .environment(corosConnection)
             .environment(weeklyChallengeStore)
             .environment(cloudBackupService)
             .environment(bluetoothScaleManager)
@@ -539,6 +544,7 @@ struct calorietrackerApp: App {
             // Food planned for today counts from here on, whatever day the app was left on.
             if phase == .active { foodStore.refreshDay() }
             if phase == .active { Task.detached(priority: .utility) { await AIModelListUpdate.checkIfDue() } }
+            if phase == .active, hasCompletedOnboarding, !SimulatorTestEnvironment.isRunningTests { corosConnection.syncIfDue() }
             // Run for the phase the app starts in too, so a launch that is already in
             // front is listening without waiting for the next change of phase.
             listenToScale(inFront: phase != .background, onboarded: hasCompletedOnboarding)

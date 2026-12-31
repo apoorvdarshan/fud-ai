@@ -272,6 +272,8 @@ enum ImportedHealthWorkoutAggregation {
 struct ImportedHealthWorkoutChartSection: View {
     let workouts: [ImportedHealthWorkout]
     let dateRange: ClosedRange<Date>
+    /// Whether any of them, also outside the range, come from COROS.
+    var withCOROS = false
 
     @AppStorage(EnergyUnit.storageKey) private var energyUnit = EnergyUnit.defaultUnit
 
@@ -290,13 +292,13 @@ struct ImportedHealthWorkoutChartSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            AppCardHeader(title: String(localized: "Apple Health Workouts"))
+            AppCardHeader(title: ImportedHealthWorkoutFormatting.listTitle(withCOROS: withCOROS))
 
             if days.isEmpty {
                 AppEmptyState(
                     systemImage: "applewatch",
                     color: AppColors.energyBurn,
-                    title: String(localized: "No Apple Health workouts in this range")
+                    title: withCOROS ? String(localized: "No workouts logged") : String(localized: "No Apple Health workouts in this range")
                 )
             } else {
                 StatColumns([
@@ -318,7 +320,7 @@ struct ImportedHealthWorkoutChartSection: View {
                 .progressChartAxes(dates: days.map(\.date))
             }
 
-            ProgressCardNote("Imported from Apple Health and Apple Watch. Read-only here — edit or delete them in the Health app. These sessions do not affect Energy Burn goals.")
+            if !withCOROS { ProgressCardNote("Imported from Apple Health and Apple Watch. Read-only here — edit or delete them in the Health app. These sessions do not affect Energy Burn goals.") }
         }
         .appCard()
     }

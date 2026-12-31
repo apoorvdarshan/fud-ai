@@ -2,7 +2,7 @@ import Foundation
 import HealthKit
 
 /// A read-only workout session imported from Apple Health (Apple Watch, iPhone,
-/// or third-party apps). Kept separate from Fud AI's strength diary and calculated
+/// or third-party apps) or COROS. Kept separate from Fud AI's strength diary and calculated
 /// burn estimates so Energy Burn / goal math is never double-counted.
 struct ImportedHealthWorkout: Identifiable, Codable, Equatable, Hashable {
     /// Stable HealthKit sample UUID used for deduplication.
@@ -18,6 +18,10 @@ struct ImportedHealthWorkout: Identifiable, Codable, Equatable, Hashable {
     var diaryDateKey: String
     /// Read it through `distance`. Optional so workouts imported earlier still decode.
     var distanceMeters: Double? = nil
+    /// COROS's own id. Nil for a workout from Apple Health, also when the COROS app wrote it there.
+    var corosID: String? = nil
+    /// Only the day is known. `startedAt` is noon then, and no clock time is shown.
+    var hasUnknownTime: Bool? = nil
 
     var durationMinutes: Int { max(1, Int(ceil(Double(durationSeconds) / 60))) }
 
@@ -165,6 +169,11 @@ enum ImportedHealthWorkoutFormatting {
     /// `activityTitle` is saved with each workout in English; this is the name to show.
     static func localizedTitle(_ activityTitle: String) -> String {
         String(localized: String.LocalizationValue(activityTitle), table: "HealthWorkoutNames")
+    }
+
+    /// The name of a list of imported workouts.
+    static func listTitle(withCOROS: Bool) -> String {
+        withCOROS ? String(localized: "Workouts") : String(localized: "Apple Health Workouts")
     }
 
     static func durationText(seconds: Int) -> String {

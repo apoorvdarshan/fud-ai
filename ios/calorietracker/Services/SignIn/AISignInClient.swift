@@ -89,11 +89,15 @@ struct AISignInClient {
     private func form(_ endpoint: String, _ fields: [String: String]) -> URLRequest {
         var request = URLRequest(url: URL(string: "https://huggingface.co/oauth/\(endpoint)")!)
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.httpBody = Self.formBody(fields.merging(["client_id": Self.huggingFaceClientID]) { $1 })
+        return request
+    }
+
+    static func formBody(_ fields: [String: String]) -> Data {
         let unreserved = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
-        request.httpBody = Data(fields.merging(["client_id": Self.huggingFaceClientID]) { $1 }
+        return Data(fields
             .map { "\($0)=\($1.addingPercentEncoding(withAllowedCharacters: unreserved) ?? "")" }
             .joined(separator: "&").utf8)
-        return request
     }
 
     private func post(_ request: URLRequest) async throws(AISignInProblem) -> (Data, Int) {
@@ -137,7 +141,7 @@ struct AISignInClient {
         return URLSession(configuration: configuration, delegate: NoRedirects(), delegateQueue: nil)
     }()
 
-    private static func sendOverNetwork(_ request: URLRequest) async throws -> (Data, Int) {
+    static func sendOverNetwork(_ request: URLRequest) async throws -> (Data, Int) {
         let (data, response) = try await network.data(for: request)
         return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
     }

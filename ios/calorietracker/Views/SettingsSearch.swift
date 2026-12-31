@@ -5,7 +5,7 @@ import SwiftUI
 enum SettingsTarget: Hashable {
     case top, targets, notifications, water, fasting, logging, units
     case text, keys, freeOptions, downloads, advanced, instructions, fallback
-    case provider, voice, behavior, minutes, launch, mascot, transfer, deletion, storage, scale, allergens
+    case provider, voice, behavior, minutes, launch, mascot, transfer, deletion, storage, scale, coros, allergens
     case products, quickActions, addMenu, tabBar, nutrients, measurements, meals, energyBurn, homeDeficit
     case nutrientColors
     /// The rows that add a backup model.
@@ -100,6 +100,7 @@ private struct SettingsIndex {
         add(.appPreferences, ["Tab Bar"], "tabs navigation order", .tabBar)
         add(.workout, ["Walk & Run", "Training Split", "RPE Scale", "Rest Timer"], "running walking exercise sets strength")
         add(.healthData, ["Apple Health", "Write Water to Apple Health", "Count Water from Other Apps"], "healthkit sync permissions watch workouts import")
+        add(.healthData, ["COROS", "Connect COROS"], "watch workouts import sync", .coros, table: "COROS")
         add(.healthData, ["Bluetooth Scale", "Find My Scale", "Supported Scales"], "weight pairing", .scale, table: "BluetoothScale")
         if WeightStudy.isShown {
             add(.dataManagement, ["Weight Study", "Share My Daily Numbers"], "research formula opt in", table: WeightStudyText.table)

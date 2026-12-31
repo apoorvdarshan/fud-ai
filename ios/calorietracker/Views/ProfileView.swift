@@ -40,6 +40,7 @@ struct ProfileView: View {
     @Environment(FastingStore.self) private var fastingStore
     @Environment(StrengthWorkoutStore.self) private var strengthWorkoutStore
     @Environment(ImportedHealthWorkoutStore.self) private var importedHealthWorkoutStore
+    @Environment(COROSConnection.self) private var corosConnection: COROSConnection?
     @Environment(BodyMeasurementStore.self) private var bodyMeasurementStore
     @Environment(NotificationManager.self) private var notificationManager
     @Environment(HealthKitManager.self) private var healthKitManager
@@ -871,6 +872,9 @@ struct ProfileView: View {
                     .listRowBackground(AppColors.appCard)
                 }
 
+                COROSSettingsSection()
+                    .id(SettingsTarget.coros)
+
                 BluetoothScaleSettingsSection()
                     .id(SettingsTarget.scale)
                 }
@@ -1169,6 +1173,7 @@ struct ProfileView: View {
                         fastingStore.clear()
                         strengthWorkoutStore.clearAll()
                         WorkoutRestTimerController.shared.skip()
+                        corosConnection?.disconnect(keepingWorkouts: false)
                         importedHealthWorkoutStore.clearAll()
                         FoodCaptureArchive.deleteAll()
                         FoodImageStore.shared.deleteAll()

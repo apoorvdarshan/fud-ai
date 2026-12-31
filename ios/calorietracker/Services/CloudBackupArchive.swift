@@ -35,6 +35,9 @@ enum CloudBackupPolicy {
         // the device that found it, so another phone has to find the scale itself.
         BluetoothScaleManager.pairedScaleKey,
         KitchenScaleManager.rememberedKey,
+        // When this phone last asked COROS. The workouts themselves are backed up, the sign-in never is.
+        COROSConnection.lastTryKey,
+        COROSConnection.waitUntilKey,
         // Joining the weight study is an answer given on this phone.
         WeightStudyStore.sharingKey,
         WeightStudyStore.introSeenKey,

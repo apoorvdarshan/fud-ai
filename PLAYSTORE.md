@@ -6,7 +6,7 @@ Google Play Console listing copy prepared for Fud AI Android v9.7.0 / versionCod
 - [x] Health Connect declaration includes **Exercise (READ)** with the §7 `READ_EXERCISE` rationale (submitted with 8.0, 2026-10-24). Play lists a new health permission in the declaration only once a release containing it is uploaded, and a store-release upload that adds one fails until the declaration is updated, so upload such a release through Play Console first.
 - [ ] Verify the Health Connect declaration includes **Hydration (WRITE)** using the rationale below before publishing 9.0.
 - [x] Health Connect declaration includes **Hydration (READ)** (`READ_HYDRATION`, #852), saved 2026-12-27 for 9.4.0. The field showed only through a production draft's "Go to declaration" link; an internal testing draft didn't show it. The draft used up versionCode 57, so 9.4.0 ships as 58.
-- [ ] Add **Distance (READ)** (`READ_DISTANCE`, #879) to the Health Connect declaration with the §7 rationale before publishing 9.7.0. It shows only through a production draft's "Go to declaration" link.
+- [x] Health Connect declaration includes **Distance (READ)** (`READ_DISTANCE`, #879), saved 2026-12-31 for 9.7.0 and waiting in Publishing overview; the next Play commit sends it for review. The draft that opened the form used up versionCode 61, so 9.7.0 ships as 62.
 
 **Where to paste each field in Play Console:**
 - App name / Short description / Full description → Grow → Store presence → **Main store listing** (default English) and Grow → Store presence → **Custom store listings** → Manage translations (per-language overrides)

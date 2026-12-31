@@ -83,18 +83,19 @@ internal fun ProgressPlot(
     plot: @Composable BoxWithConstraintsScope.() -> Unit
 ) {
     // Half a label of room above and below the plot puts each label level with its line.
-    val labelHeight = 14.sp
-    val inset = with(LocalDensity.current) { labelHeight.toDp() / 2 }
+    // Worked out from the font size, as large text scales a line height that way too.
+    val labelHeight = with(LocalDensity.current) { 11.sp.toDp() } * (14f / 11f)
+    val inset = labelHeight / 2
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Column {
-            Row(Modifier.fillMaxWidth().height(190.dp)) {
+            Row(Modifier.fillMaxWidth().height(maxOf(190.dp, labelHeight * ticks.size))) {
                 BoxWithConstraints(Modifier.weight(1f).fillMaxSize().padding(vertical = inset), content = plot)
                 Column(
                     Modifier.width(axisWidth).fillMaxSize().padding(start = 6.dp),
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
                     ticks.reversed().forEach { tick ->
-                        Text(tickText(tick), fontSize = 11.sp, lineHeight = labelHeight, color = progressGrey, maxLines = 1, softWrap = false)
+                        Text(tickText(tick), fontSize = 11.sp, lineHeight = 14.sp, color = progressGrey, maxLines = 1, softWrap = false)
                     }
                 }
             }

@@ -96,6 +96,8 @@ import com.apoorvdarshan.calorietracker.services.scale.ScaleJournal
 import com.apoorvdarshan.calorietracker.models.BodyFatEntry
 import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.services.scale.ScaleSettings
+import com.apoorvdarshan.calorietracker.services.coros.Coros
+import com.apoorvdarshan.calorietracker.services.coros.CorosClient
 import com.apoorvdarshan.calorietracker.services.signin.AiSignIn
 import com.apoorvdarshan.calorietracker.services.signin.AiSignInClient
 import com.apoorvdarshan.calorietracker.services.speech.SpeechService
@@ -257,6 +259,7 @@ open class FudAIApp : Application() {
             val provider = container.prefs.selectedAIProvider.first()
             container.keyStore.apiKey(provider)
             container.aiSignIn.dropOldAttempt()
+            container.coros.dropOldAttempt()
             FoodAnalysisService.defaultClient
         }.join()
         appScope.launch(Dispatchers.IO) { prepareWaitingFacts() }.join()
@@ -408,6 +411,16 @@ class AppContainer(app: FudAIApp) {
     val aiSignIn: AiSignIn by lazy {
         AiSignIn({ keyStore }, AiSignInClient(), CoroutineScope(SupervisorJob() + Dispatchers.IO))
     }
+
+    /** Settings → COROS: workouts from a COROS watch account. */
+    val coros: Coros by lazy {
+        val scope = CoroutineScope(
+            SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, throwable ->
+                Log.e("AppContainer", "COROS task failed: ${throwable.javaClass.simpleName}")
+            }
+        )
+        Coros({ keyStore }, prefs, CorosClient(), scope)
+    }
     val imageStore = FoodImageStore(app)
     val notifications = NotificationService(app)
     val health = HealthConnectManager(app, restingCaloriesPerDay = { prefs.userProfile.first()?.bmr })
@@ -529,7 +542,7 @@ class AppContainer(app: FudAIApp) {
     val waterRepository = WaterRepository(prefs, health)
     val fastingRepository = FastingRepository(prefs)
     val workoutRepository = WorkoutRepository(prefs, workoutHealthSync)
-    /** Read-only workouts other apps (Garmin Connect, Strava, …) shared with Health Connect. */
+    /** Read-only workouts other apps (Garmin Connect, Strava, …) shared with Health Connect, and those from COROS. */
     val importedHealthWorkoutRepository = ImportedHealthWorkoutRepository(
         store = prefs,
         source = object : ExerciseSessionSource {
@@ -544,7 +557,8 @@ class AppContainer(app: FudAIApp) {
             override suspend fun distanceReadable(): Boolean? = health.distanceReadGrant()
             override suspend fun distance(session: HealthExerciseSession) = health.readSessionDistance(session)
             override fun appLabel(packageName: String): String? = health.appLabel(packageName)
-        }
+        },
+        corosWorkouts = prefs.corosWorkouts
     )
     /** The rest countdown after a logged set; main-thread scoped so the UI and its end agree. */
     val workoutRestTimer = WorkoutRestTimerController(

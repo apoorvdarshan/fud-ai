@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
  * Sign In with OpenRouter and Hugging Face, as an alternative to pasting a key. OpenRouter hands
@@ -78,15 +77,16 @@ class AiSignIn(
      * ended the one that started the sign-in. Anything else is ignored.
      */
     fun answer(link: String?) {
-        val answer = Answer.parse(link) ?: return
-        _status.value = Status.Working(answer.provider)
+        val answer = SignInAnswer.parse(link) ?: return
+        val provider = AiSignInProvider.entries.firstOrNull { it.path == answer.path } ?: return
+        _status.value = Status.Working(provider)
         scope.launch {
             _status.value = try {
-                finish(answer)
+                finish(provider, answer)
                 _revision.update { it + 1 }
-                Status.Done(answer.provider)
+                Status.Done(provider)
             } catch (e: AiSignInException) {
-                Status.Failed(answer.provider, e.problem)
+                Status.Failed(provider, e.problem)
             }
         }
     }
@@ -96,8 +96,8 @@ class AiSignIn(
         _status.update { if (it is Status.Done || it is Status.Failed) Status.Idle else it }
     }
 
-    private suspend fun finish(answer: Answer) {
-        val pending = keys.pendingSignIn()?.takeIf { it.provider == answer.provider }
+    private suspend fun finish(provider: AiSignInProvider, answer: SignInAnswer) {
+        val pending = keys.pendingSignIn()?.takeIf { it.provider == provider }
             ?: throw AiSignInException(AiSignInProblem.EXPIRED)
         // OpenRouter leaves the state out when the person says no; a code never comes without it.
         val matches = answer.state?.let { Pkce.same(it, pending.state) } ?: (answer.code == null)
@@ -107,7 +107,7 @@ class AiSignIn(
         keys.clearPendingSignIn()
         if (!pending.isValid(now())) throw AiSignInException(AiSignInProblem.EXPIRED)
         val code = answer.code ?: throw AiSignInException(AiSignInProblem.REFUSED)
-        val saved = when (answer.provider) {
+        val saved = when (provider) {
             AiSignInProvider.OPENROUTER -> keys.saveOpenRouterSignIn(client.openRouterKey(code, pending.verifier))
             AiSignInProvider.HUGGING_FACE -> keys.saveHuggingFaceSignIn(client.huggingFaceSession(code, pending.verifier))
         }
@@ -209,21 +209,6 @@ class AiSignIn(
     /** Forgets a sign-in nobody came back from. Runs after the app has started. */
     fun dropOldAttempt() {
         if (keys.pendingSignIn()?.isValid(now()) == false) keys.clearPendingSignIn()
-    }
-
-    private class Answer(val provider: AiSignInProvider, val code: String?, val state: String?) {
-        companion object {
-            fun parse(link: String?): Answer? {
-                if (link == null || !link.startsWith("$LINK/")) return null
-                // OkHttp reads the query of web addresses only.
-                val url = link.replaceFirst("fudai://", "https://").toHttpUrlOrNull() ?: return null
-                val path = url.pathSegments.singleOrNull() ?: return null
-                val provider = AiSignInProvider.entries.firstOrNull { it.path == path } ?: return null
-                fun value(name: String) = url.queryParameter(name)?.takeIf { it.isNotBlank() }
-                val refused = value("error") != null
-                return Answer(provider, value("code").takeUnless { refused }, value("state"))
-            }
-        }
     }
 
     companion object {

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Adu antrenamentele de pe ceasul tău COROS.</string>
+    <string name="coros_connect">Conectează COROS</string>
+    <string name="coros_region">Regiunea contului</string>
+    <string name="coros_region_eu">Europa</string>
+    <string name="coros_region_cn">China continentală</string>
+    <string name="coros_region_us">Statele Unite și alte regiuni</string>
+    <string name="coros_consent_title">Conectezi contul tău COROS?</string>
+    <string name="coros_consent_saved">Fud AI salvează pe acest telefon antrenamentele tale din ultimele 90 de zile și pe cele noi: activitatea, data și ora, durata, distanța și caloriile.</string>
+    <string name="coros_consent_read_only">Pagina COROS poate enumera mai multe. Fud AI doar citește antrenamentele tale și nu modifică niciodată nimic în COROS.</string>
+    <string name="coros_continue">Continuă</string>
+    <string name="coros_connected">Conectat</string>
+    <string name="coros_sync_now">Sincronizează acum</string>
+    <string name="coros_last_synced">Ultima sincronizare: %1$s</string>
+    <string name="coros_sync_note">Antrenamentele noi apar când deschizi Fud AI, cel mult o dată pe oră. Un antrenament care este și în %1$s apare o singură dată.</string>
+    <string name="coros_none_yet">Încă niciun antrenament COROS în ultimele 90 de zile.</string>
+    <string name="coros_disconnect">Deconectează</string>
+    <string name="coros_disconnect_title">Deconectezi COROS?</string>
+    <string name="coros_disconnect_body">Păstrezi antrenamentele COROS de pe acest telefon sau le elimini și pe ele?</string>
+    <string name="coros_keep_workouts">Păstrează antrenamentele</string>
+    <string name="coros_remove_workouts">Elimină antrenamentele</string>
+    <string name="coros_sign_in_again">Conectează-te din nou</string>
+    <string name="coros_error_expired">Conectarea ta la COROS a expirat. Conectează-te din nou ca să primești antrenamente noi.</string>
+    <string name="coros_error_offline">Nu s-a putut contacta COROS. Verifică conexiunea și încearcă din nou.</string>
+    <string name="coros_error_unexpected">COROS nu a răspuns cum era de așteptat. Antrenamentele salvate sunt în siguranță. Încearcă din nou mai târziu.</string>
+    <string name="coros_error_sign_in">Conectarea la COROS nu a reușit. Verifică dacă regiunea contului este corectă și încearcă din nou.</string>
+</resources>

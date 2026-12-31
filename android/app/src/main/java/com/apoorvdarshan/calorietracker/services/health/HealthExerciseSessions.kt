@@ -69,12 +69,15 @@ internal const val DUPLICATE_SESSION_SHARED_FRACTION = 0.8
  * [DUPLICATE_SESSION_SHARED_FRACTION] of the longer session's time. One person cannot do two
  * workouts at once, so the recording app and exercise type do not matter.
  */
-internal fun isSameWorkout(a: HealthExerciseSession, b: HealthExerciseSession): Boolean {
-    val shared = Duration.between(maxOf(a.startTime, b.startTime), minOf(a.endTime, b.endTime)).toMillis()
+internal fun isSameWorkout(a: HealthExerciseSession, b: HealthExerciseSession): Boolean =
+    isSameWorkout(a.startTime, a.endTime, b.startTime, b.endTime)
+
+internal fun isSameWorkout(aStart: Instant, aEnd: Instant, bStart: Instant, bEnd: Instant): Boolean {
+    val shared = Duration.between(maxOf(aStart, bStart), minOf(aEnd, bEnd)).toMillis()
     if (shared <= 0) return false
     val longer = maxOf(
-        Duration.between(a.startTime, a.endTime).toMillis(),
-        Duration.between(b.startTime, b.endTime).toMillis()
+        Duration.between(aStart, aEnd).toMillis(),
+        Duration.between(bStart, bEnd).toMillis()
     )
     return shared >= DUPLICATE_SESSION_SHARED_FRACTION * longer
 }

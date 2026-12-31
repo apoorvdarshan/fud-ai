@@ -35,6 +35,9 @@ object CloudBackupPolicy {
         "healthFoodRestoreDone",
         // Copies of other apps' Health Connect workouts; re-imported from Health Connect.
         "importedHealthWorkoutsV1",
+        // The same for COROS, whose sign-in stays on this phone.
+        "corosWorkoutsV1",
+        "corosSyncTimes",
         "widget_snapshot_v1",
         "lastNotifiedUpdateVersion",
         "cloudBackupFileId",

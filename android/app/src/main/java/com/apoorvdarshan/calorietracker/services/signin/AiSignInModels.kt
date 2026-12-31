@@ -2,6 +2,7 @@ package com.apoorvdarshan.calorietracker.services.signin
 
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import kotlinx.serialization.Serializable
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
@@ -73,6 +74,21 @@ object Pkce {
     fun same(a: String, b: String): Boolean = MessageDigest.isEqual(a.toByteArray(), b.toByteArray())
 
     private fun sha256(value: String): ByteArray = MessageDigest.getInstance("SHA-256").digest(value.toByteArray())
+}
+
+/** What our return page hands to the app: `fudai://ai-sign-in/<path>?code=…&state=…`, or `error` instead of the code. */
+internal class SignInAnswer(val path: String, val code: String?, val state: String?, val error: String?) {
+    companion object {
+        /** Null for any other link. */
+        fun parse(link: String?): SignInAnswer? {
+            if (link == null || !link.startsWith("${AiSignIn.LINK}/")) return null
+            // OkHttp reads the query of web addresses only.
+            val url = link.replaceFirst("fudai://", "https://").toHttpUrlOrNull() ?: return null
+            fun value(name: String) = url.queryParameter(name)?.takeIf { it.isNotBlank() }
+            val error = value("error")
+            return SignInAnswer(url.pathSegments.singleOrNull() ?: return null, value("code").takeIf { error == null }, value("state"), error)
+        }
+    }
 }
 
 /** Why a sign-in didn't work out. Nothing is saved in any of these cases. */

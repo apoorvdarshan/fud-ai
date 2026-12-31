@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_title" translatable="false">COROS</string>
+    <string name="coros_intro">Bring in workouts from your COROS watch.</string>
+    <string name="coros_connect">Connect COROS</string>
+    <string name="coros_region">Account region</string>
+    <string name="coros_region_eu">Europe</string>
+    <string name="coros_region_cn">Mainland China</string>
+    <string name="coros_region_us">United States and other regions</string>
+    <string name="coros_consent_title">Connect your COROS account?</string>
+    <string name="coros_consent_saved">Fud AI saves your workouts from the last 90 days, and new ones, on this phone: activity, date and time, length, distance and calories.</string>
+    <string name="coros_consent_read_only">COROS’s page may list more than that. Fud AI only reads your workouts and never changes anything in COROS.</string>
+    <string name="coros_continue">Continue</string>
+    <string name="coros_connected">Connected</string>
+    <string name="coros_sync_now">Sync Now</string>
+    <string name="coros_last_synced">Last synced %1$s</string>
+    <string name="coros_sync_note">New workouts come in when you open Fud AI, at most once an hour. A workout that is also in %1$s shows only once.</string>
+    <string name="coros_none_yet">No COROS workouts in the last 90 days yet.</string>
+    <string name="coros_disconnect">Disconnect</string>
+    <string name="coros_disconnect_title">Disconnect COROS?</string>
+    <string name="coros_disconnect_body">Keep the COROS workouts already on this phone, or remove them too?</string>
+    <string name="coros_keep_workouts">Keep Workouts</string>
+    <string name="coros_remove_workouts">Remove Workouts</string>
+    <string name="coros_sign_in_again">Sign In Again</string>
+    <string name="coros_error_expired">Your COROS sign-in ended. Sign in again to get new workouts.</string>
+    <string name="coros_error_offline">Couldn’t reach COROS. Check your connection and try again.</string>
+    <string name="coros_error_unexpected">COROS didn’t answer as expected. Your saved workouts are safe. Try again later.</string>
+    <string name="coros_error_sign_in">Couldn’t sign in to COROS. Check that the account region is right and try again.</string>
+</resources>

@@ -51,7 +51,8 @@ internal enum class SettingsTarget(val route: String? = null) {
     MEASUREMENTS(FudAIRoutes.BODY_MEASUREMENTS), ALLERGENS(FudAIRoutes.ALLERGEN_SENSITIVITIES),
     NUTRIENTS(FudAIRoutes.OPTIONAL_NUTRIENT_GOALS), METHODS(FudAIRoutes.CALCULATION_METHODS),
     PRODUCTS(FudAIRoutes.PRODUCT_INFO), QUICK_ACTIONS(FudAIRoutes.QUICK_ACTIONS), ADD_MENU(FudAIRoutes.ADD_MENU),
-    TAB_BAR(FudAIRoutes.TAB_BAR), NUTRIENT_COLORS(FudAIRoutes.NUTRIENT_COLORS), SCALE(FudAIRoutes.BLUETOOTH_SCALE)
+    TAB_BAR(FudAIRoutes.TAB_BAR), NUTRIENT_COLORS(FudAIRoutes.NUTRIENT_COLORS), SCALE(FudAIRoutes.BLUETOOTH_SCALE),
+    COROS(FudAIRoutes.COROS)
 }
 
 internal val LocalSettingsTarget = compositionLocalOf { SettingsTarget.TOP }
@@ -219,6 +220,8 @@ private class SettingsIndex(res: Resources) {
         SettingsCategory.HEALTH_DATA.add(S.settings_health_connect, S.settings_health_water_sync, S.settings_health_water_import,
             S.health_import_title, S.settings_workout_health_access, S.settings_health_exercise_access, S.settings_health_history_access,
             S.settings_manage_health_access, S.settings_permissions)
+        SettingsCategory.HEALTH_DATA.add(S.coros_title, S.coros_connect, S.coros_disconnect, S.coros_region,
+            target = SettingsTarget.COROS, aliases = "watch workouts sync import")
         SettingsCategory.HEALTH_DATA.add(S.bluetooth_scale_title, target = SettingsTarget.SCALE, aliases = "weight pairing")
         with(SettingsCategory.DATA_MANAGEMENT) {
             if (WeightStudy.isShown) {

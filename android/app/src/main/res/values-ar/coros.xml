@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">استورد التمارين من ساعة COROS.</string>
+    <string name="coros_connect">ربط COROS</string>
+    <string name="coros_region">منطقة الحساب</string>
+    <string name="coros_region_eu">أوروبا</string>
+    <string name="coros_region_cn">البر الرئيسي الصيني</string>
+    <string name="coros_region_us">الولايات المتحدة ومناطق أخرى</string>
+    <string name="coros_consent_title">هل تريد ربط حسابك في COROS؟</string>
+    <string name="coros_consent_saved">يحفظ Fud AI على هذا الهاتف تمارينك من آخر 90 يومًا والتمارين الجديدة: النشاط والتاريخ والوقت والمدة والمسافة والسعرات.</string>
+    <string name="coros_consent_read_only">قد تذكر صفحة COROS أكثر من ذلك. يقرأ Fud AI تمارينك فقط ولا يغيّر أي شيء في COROS.</string>
+    <string name="coros_continue">متابعة</string>
+    <string name="coros_connected">متصل</string>
+    <string name="coros_sync_now">المزامنة الآن</string>
+    <string name="coros_last_synced">آخر مزامنة: %1$s</string>
+    <string name="coros_sync_note">تصل التمارين الجديدة عند فتح Fud AI، مرة واحدة في الساعة كحد أقصى. التمرين الموجود أيضًا في %1$s يظهر مرة واحدة فقط.</string>
+    <string name="coros_none_yet">لا توجد تمارين من COROS في آخر 90 يومًا بعد.</string>
+    <string name="coros_disconnect">قطع الاتصال</string>
+    <string name="coros_disconnect_title">هل تريد قطع الاتصال بـ COROS؟</string>
+    <string name="coros_disconnect_body">هل تريد الاحتفاظ بتمارين COROS الموجودة على هذا الهاتف أم إزالتها أيضًا؟</string>
+    <string name="coros_keep_workouts">الاحتفاظ بالتمارين</string>
+    <string name="coros_remove_workouts">إزالة التمارين</string>
+    <string name="coros_sign_in_again">تسجيل الدخول مجددًا</string>
+    <string name="coros_error_expired">انتهى تسجيل دخولك إلى COROS. سجّل الدخول مجددًا للحصول على التمارين الجديدة.</string>
+    <string name="coros_error_offline">تعذّر الوصول إلى COROS. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="coros_error_unexpected">لم يردّ COROS كما هو متوقع. تمارينك المحفوظة بأمان. حاول مرة أخرى لاحقًا.</string>
+    <string name="coros_error_sign_in">تعذّر تسجيل الدخول إلى COROS. تأكد من صحة منطقة الحساب وحاول مرة أخرى.</string>
+</resources>

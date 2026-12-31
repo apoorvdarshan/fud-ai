@@ -151,7 +151,7 @@ private val AiSignInProvider.noteRes: Int
     }
 
 /** The browser the person already uses, never a web view, so their password stays out of the app. */
-private fun Context.openTab(url: String): Boolean = runCatching {
+internal fun Context.openTab(url: String): Boolean = runCatching {
     CustomTabsIntent.Builder().setShareState(CustomTabsIntent.SHARE_STATE_OFF).build().launchUrl(this, url.toUri())
 }.isSuccess
 

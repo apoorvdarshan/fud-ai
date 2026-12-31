@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Importa gli allenamenti dal tuo orologio COROS.</string>
+    <string name="coros_connect">Collega COROS</string>
+    <string name="coros_region">Regione dell’account</string>
+    <string name="coros_region_eu">Europa</string>
+    <string name="coros_region_cn">Cina continentale</string>
+    <string name="coros_region_us">Stati Uniti e altre regioni</string>
+    <string name="coros_consent_title">Collegare il tuo account COROS?</string>
+    <string name="coros_consent_saved">Fud AI salva su questo telefono i tuoi allenamenti degli ultimi 90 giorni e quelli nuovi: attività, data e ora, durata, distanza e calorie.</string>
+    <string name="coros_consent_read_only">La pagina di COROS potrebbe elencare altro. Fud AI legge solo i tuoi allenamenti e non modifica mai nulla in COROS.</string>
+    <string name="coros_continue">Continua</string>
+    <string name="coros_connected">Collegato</string>
+    <string name="coros_sync_now">Sincronizza ora</string>
+    <string name="coros_last_synced">Ultima sincronizzazione: %1$s</string>
+    <string name="coros_sync_note">I nuovi allenamenti arrivano quando apri Fud AI, al massimo una volta all’ora. Un allenamento presente anche in %1$s compare una sola volta.</string>
+    <string name="coros_none_yet">Ancora nessun allenamento COROS negli ultimi 90 giorni.</string>
+    <string name="coros_disconnect">Scollega</string>
+    <string name="coros_disconnect_title">Scollegare COROS?</string>
+    <string name="coros_disconnect_body">Vuoi conservare gli allenamenti COROS già su questo telefono o rimuovere anche quelli?</string>
+    <string name="coros_keep_workouts">Conserva allenamenti</string>
+    <string name="coros_remove_workouts">Rimuovi allenamenti</string>
+    <string name="coros_sign_in_again">Accedi di nuovo</string>
+    <string name="coros_error_expired">Il tuo accesso a COROS è scaduto. Accedi di nuovo per ricevere i nuovi allenamenti.</string>
+    <string name="coros_error_offline">Impossibile raggiungere COROS. Controlla la connessione e riprova.</string>
+    <string name="coros_error_unexpected">COROS non ha risposto come previsto. I tuoi allenamenti salvati sono al sicuro. Riprova più tardi.</string>
+    <string name="coros_error_sign_in">Accesso a COROS non riuscito. Controlla che la regione dell’account sia corretta e riprova.</string>
+</resources>

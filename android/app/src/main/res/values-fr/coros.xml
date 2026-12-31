@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Importez les entraînements de votre montre COROS.</string>
+    <string name="coros_connect">Connecter COROS</string>
+    <string name="coros_region">Région du compte</string>
+    <string name="coros_region_eu">Europe</string>
+    <string name="coros_region_cn">Chine continentale</string>
+    <string name="coros_region_us">États-Unis et autres régions</string>
+    <string name="coros_consent_title">Connecter votre compte COROS ?</string>
+    <string name="coros_consent_saved">Fud AI enregistre sur ce téléphone vos entraînements des 90 derniers jours et les nouveaux : activité, date et heure, durée, distance et calories.</string>
+    <string name="coros_consent_read_only">La page de COROS peut en mentionner davantage. Fud AI lit seulement vos entraînements et ne modifie jamais rien dans COROS.</string>
+    <string name="coros_continue">Continuer</string>
+    <string name="coros_connected">Connecté</string>
+    <string name="coros_sync_now">Synchroniser</string>
+    <string name="coros_last_synced">Dernière synchronisation : %1$s</string>
+    <string name="coros_sync_note">Les nouveaux entraînements arrivent à l’ouverture de Fud AI, au plus une fois par heure. Un entraînement également présent dans %1$s n’apparaît qu’une fois.</string>
+    <string name="coros_none_yet">Pas encore d’entraînement COROS ces 90 derniers jours.</string>
+    <string name="coros_disconnect">Déconnecter</string>
+    <string name="coros_disconnect_title">Déconnecter COROS ?</string>
+    <string name="coros_disconnect_body">Garder les entraînements COROS déjà sur ce téléphone, ou les supprimer aussi ?</string>
+    <string name="coros_keep_workouts">Garder les entraînements</string>
+    <string name="coros_remove_workouts">Supprimer les entraînements</string>
+    <string name="coros_sign_in_again">Se reconnecter</string>
+    <string name="coros_error_expired">Votre connexion à COROS a expiré. Reconnectez-vous pour recevoir les nouveaux entraînements.</string>
+    <string name="coros_error_offline">Impossible de joindre COROS. Vérifiez votre connexion et réessayez.</string>
+    <string name="coros_error_unexpected">COROS n’a pas répondu comme prévu. Vos entraînements enregistrés sont en sécurité. Réessayez plus tard.</string>
+    <string name="coros_error_sign_in">Connexion à COROS impossible. Vérifiez que la région du compte est la bonne et réessayez.</string>
+</resources>

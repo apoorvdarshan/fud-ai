@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">COROS saatindeki antrenmanları içe aktar.</string>
+    <string name="coros_connect">COROS’u bağla</string>
+    <string name="coros_region">Hesap bölgesi</string>
+    <string name="coros_region_eu">Avrupa</string>
+    <string name="coros_region_cn">Çin anakarası</string>
+    <string name="coros_region_us">ABD ve diğer bölgeler</string>
+    <string name="coros_consent_title">COROS hesabın bağlansın mı?</string>
+    <string name="coros_consent_saved">Fud AI, son 90 güne ait antrenmanlarını ve yenilerini bu telefona kaydeder: aktivite, tarih ve saat, süre, mesafe ve kalori.</string>
+    <string name="coros_consent_read_only">COROS’un sayfasında daha fazlası yazabilir. Fud AI yalnızca antrenmanlarını okur ve COROS’ta hiçbir şeyi değiştirmez.</string>
+    <string name="coros_continue">Devam Et</string>
+    <string name="coros_connected">Bağlı</string>
+    <string name="coros_sync_now">Şimdi eşitle</string>
+    <string name="coros_last_synced">Son eşitleme: %1$s</string>
+    <string name="coros_sync_note">Yeni antrenmanlar Fud AI’ı açtığında, en fazla saatte bir gelir. %1$s içinde de olan bir antrenman yalnızca bir kez görünür.</string>
+    <string name="coros_none_yet">Son 90 günde henüz COROS antrenmanı yok.</string>
+    <string name="coros_disconnect">Bağlantıyı kes</string>
+    <string name="coros_disconnect_title">COROS bağlantısı kesilsin mi?</string>
+    <string name="coros_disconnect_body">Bu telefondaki COROS antrenmanları kalsın mı, yoksa onlar da silinsin mi?</string>
+    <string name="coros_keep_workouts">Antrenmanları tut</string>
+    <string name="coros_remove_workouts">Antrenmanları sil</string>
+    <string name="coros_sign_in_again">Yeniden giriş yap</string>
+    <string name="coros_error_expired">COROS oturumun sona erdi. Yeni antrenmanları almak için yeniden giriş yap.</string>
+    <string name="coros_error_offline">COROS’a ulaşılamadı. Bağlantını kontrol edip yeniden dene.</string>
+    <string name="coros_error_unexpected">COROS beklendiği gibi yanıt vermedi. Kayıtlı antrenmanların güvende. Daha sonra yeniden dene.</string>
+    <string name="coros_error_sign_in">COROS’a giriş yapılamadı. Hesap bölgesinin doğru olduğunu kontrol edip yeniden dene.</string>
+</resources>

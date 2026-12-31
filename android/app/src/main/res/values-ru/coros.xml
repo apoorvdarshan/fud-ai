@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Загружайте тренировки с часов COROS.</string>
+    <string name="coros_connect">Подключить COROS</string>
+    <string name="coros_region">Регион аккаунта</string>
+    <string name="coros_region_eu">Европа</string>
+    <string name="coros_region_cn">Материковый Китай</string>
+    <string name="coros_region_us">США и другие регионы</string>
+    <string name="coros_consent_title">Подключить ваш аккаунт COROS?</string>
+    <string name="coros_consent_saved">Fud AI сохраняет на этом телефоне ваши тренировки за последние 90 дней и новые: вид активности, дату и время, длительность, расстояние и калории.</string>
+    <string name="coros_consent_read_only">На странице COROS может быть указано больше. Fud AI только читает ваши тренировки и никогда ничего не меняет в COROS.</string>
+    <string name="coros_continue">Продолжить</string>
+    <string name="coros_connected">Подключено</string>
+    <string name="coros_sync_now">Синхронизировать</string>
+    <string name="coros_last_synced">Последняя синхронизация: %1$s</string>
+    <string name="coros_sync_note">Новые тренировки загружаются при открытии Fud AI, не чаще раза в час. Тренировка, которая есть и в %1$s, показывается один раз.</string>
+    <string name="coros_none_yet">За последние 90 дней тренировок COROS пока нет.</string>
+    <string name="coros_disconnect">Отключить</string>
+    <string name="coros_disconnect_title">Отключить COROS?</string>
+    <string name="coros_disconnect_body">Оставить тренировки COROS на этом телефоне или тоже удалить их?</string>
+    <string name="coros_keep_workouts">Оставить тренировки</string>
+    <string name="coros_remove_workouts">Удалить тренировки</string>
+    <string name="coros_sign_in_again">Войти снова</string>
+    <string name="coros_error_expired">Вход в COROS истёк. Войдите снова, чтобы получать новые тренировки.</string>
+    <string name="coros_error_offline">Не удалось связаться с COROS. Проверьте подключение и попробуйте снова.</string>
+    <string name="coros_error_unexpected">COROS ответил не так, как ожидалось. Сохранённые тренировки в безопасности. Попробуйте позже.</string>
+    <string name="coros_error_sign_in">Не удалось войти в COROS. Проверьте, верно ли указан регион аккаунта, и попробуйте снова.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">COROSウォッチからワークアウトを取り込みます。</string>
+    <string name="coros_connect">COROSを接続</string>
+    <string name="coros_region">アカウントの地域</string>
+    <string name="coros_region_eu">ヨーロッパ</string>
+    <string name="coros_region_cn">中国本土</string>
+    <string name="coros_region_us">アメリカとその他の地域</string>
+    <string name="coros_consent_title">COROSアカウントを接続しますか？</string>
+    <string name="coros_consent_saved">Fud AIは、過去90日間と今後のワークアウトをこのスマートフォンに保存します。保存するのは、種目、日時、時間、距離、カロリーです。</string>
+    <string name="coros_consent_read_only">COROSのページには、これ以外の項目が表示されることがあります。Fud AIはワークアウトを読み取るだけで、COROS側を変更することはありません。</string>
+    <string name="coros_continue">続ける</string>
+    <string name="coros_connected">接続済み</string>
+    <string name="coros_sync_now">今すぐ同期</string>
+    <string name="coros_last_synced">最終同期：%1$s</string>
+    <string name="coros_sync_note">新しいワークアウトは、Fud AIを開いたときに最大1時間に1回取り込まれます。%1$sにもあるワークアウトは1回だけ表示されます。</string>
+    <string name="coros_none_yet">過去90日間のCOROSワークアウトはまだありません。</string>
+    <string name="coros_disconnect">接続を解除</string>
+    <string name="coros_disconnect_title">COROSの接続を解除しますか？</string>
+    <string name="coros_disconnect_body">このスマートフォンにあるCOROSワークアウトを残しますか？それとも削除しますか？</string>
+    <string name="coros_keep_workouts">ワークアウトを残す</string>
+    <string name="coros_remove_workouts">ワークアウトを削除</string>
+    <string name="coros_sign_in_again">もう一度サインイン</string>
+    <string name="coros_error_expired">COROSへのサインインの有効期限が切れました。新しいワークアウトを取り込むには、もう一度サインインしてください。</string>
+    <string name="coros_error_offline">COROSに接続できませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="coros_error_unexpected">COROSから想定どおりの応答がありませんでした。保存済みのワークアウトは無事です。しばらくしてからもう一度お試しください。</string>
+    <string name="coros_error_sign_in">COROSにサインインできませんでした。アカウントの地域が正しいか確認して、もう一度お試しください。</string>
+</resources>

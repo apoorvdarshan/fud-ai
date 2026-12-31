@@ -105,13 +105,14 @@ class CoachAppDataSource(private val container: AppContainer) : CoachAppDataRead
         val english = container.appContext.createConfigurationContext(
             Configuration(container.appContext.resources.configuration).apply { setLocale(Locale.ENGLISH) }
         )
+        val workouts = container.importedHealthWorkoutRepository.workouts.first()
         return CoachAppData.HealthWorkouts(
-            isConnected = prefs.healthConnectEnabled.first(),
-            workouts = container.importedHealthWorkoutRepository.workouts.first().map { workout ->
+            isConnected = prefs.healthConnectEnabled.first() || container.coros.isConnected() || workouts.isNotEmpty(),
+            workouts = workouts.map { workout ->
                 val start = workout.startedAt.atZone(zone)
                 CoachAppData.HealthWorkouts.Workout(
                     day = workout.diaryDateKey,
-                    time = CoachAppData.clock(start.hour * 60 + start.minute),
+                    time = if (workout.startTimeKnown) CoachAppData.clock(start.hour * 60 + start.minute) else null,
                     activity = english.getString(importedWorkoutTypeLabel(workout.exerciseType)),
                     minutes = workout.durationMinutes,
                     calories = workout.activeCalories,

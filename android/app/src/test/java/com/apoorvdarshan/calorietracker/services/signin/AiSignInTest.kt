@@ -524,7 +524,7 @@ class AiSignInTest {
 }
 
 /** Keeps everything in memory, like the encrypted file does on disk. */
-private class FakePreferences : SharedPreferences {
+internal class FakePreferences : SharedPreferences {
     private val values = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     override fun getAll(): MutableMap<String, *> = values.toMutableMap()

@@ -779,6 +779,8 @@ fun SettingsScreen(
                     onClick = ::openHealthConnectAccess
                 )
             }
+            // Straight from COROS, so also without Health Connect.
+            CorosSettingsCard(container.coros) { nav.navigate(FudAIRoutes.COROS) { launchSingleTop = true } }
             // Reads the weight straight from a Bluetooth scale; no Health Connect involved.
             val bluetoothScale by container.bluetoothScale.state.collectAsState()
             SectionCard(footer = stringResource(R.string.bluetooth_scale_summary)) {

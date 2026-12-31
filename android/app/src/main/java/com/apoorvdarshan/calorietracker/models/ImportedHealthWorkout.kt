@@ -20,6 +20,7 @@ internal fun workoutDiaryBurnCalories(calculated: Int?, imported: List<ImportedH
  * A read-only exercise session another app (Garmin Connect, Coros, Strava, Samsung Health,
  * Fitbit, …) wrote to Health Connect. Port of iOS ImportedHealthWorkout: kept apart from
  * Fud AI's own diary and calculated burns, so Energy Burn and goal math never count it.
+ * Workouts from a connected COROS account take this form too ([isFromCoros]).
  */
 @Serializable
 data class ImportedHealthWorkout(
@@ -55,8 +56,14 @@ data class ImportedHealthWorkout(
     val caloriesCheckedAtEpochMs: Long? = null,
     /** [lastModifiedEpochMs] when the session's distance records were last read; a mismatch reads
      *  them again, null is never. */
-    val distanceCheckedForModifiedMs: Long? = null
+    val distanceCheckedForModifiedMs: Long? = null,
+    /** False when only the day is known: [startedAt] is then noon, and no clock time is shown. */
+    val startTimeKnown: Boolean = true
 ) {
+    /** Came from the person's COROS account, not from Health Connect. */
+    val isFromCoros: Boolean get() = sourcePackage == COROS_SOURCE
+
+
     val distance: Double? get() = CardioDistance.valid(distanceMeters)
 
     val cardioSport: CardioSport? get() = CardioDistance.importedSport(exerciseType)
@@ -72,6 +79,11 @@ data class ImportedHealthWorkout(
             val app = sourceName ?: sourcePackage
             return deviceName?.takeIf { it != app }?.let { "$app · $it" } ?: app
         }
+
+    companion object {
+        /** [sourcePackage] of a workout from COROS (services/coros). No app has this package. */
+        const val COROS_SOURCE = "coros"
+    }
 }
 
 /** Sessions shown on one Workouts diary day, earliest first. */

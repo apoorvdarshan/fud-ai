@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Impor olahraga dari jam tangan COROS-mu.</string>
+    <string name="coros_connect">Hubungkan COROS</string>
+    <string name="coros_region">Wilayah akun</string>
+    <string name="coros_region_eu">Eropa</string>
+    <string name="coros_region_cn">Tiongkok Daratan</string>
+    <string name="coros_region_us">Amerika Serikat dan wilayah lain</string>
+    <string name="coros_consent_title">Hubungkan akun COROS-mu?</string>
+    <string name="coros_consent_saved">Fud AI menyimpan olahragamu dari 90 hari terakhir dan yang baru di ponsel ini: aktivitas, tanggal dan waktu, durasi, jarak, dan kalori.</string>
+    <string name="coros_consent_read_only">Halaman COROS mungkin menyebutkan lebih dari itu. Fud AI hanya membaca olahragamu dan tidak pernah mengubah apa pun di COROS.</string>
+    <string name="coros_continue">Lanjut</string>
+    <string name="coros_connected">Terhubung</string>
+    <string name="coros_sync_now">Sinkronkan Sekarang</string>
+    <string name="coros_last_synced">Terakhir disinkronkan: %1$s</string>
+    <string name="coros_sync_note">Olahraga baru masuk saat kamu membuka Fud AI, paling sering sekali per jam. Olahraga yang juga ada di %1$s hanya muncul sekali.</string>
+    <string name="coros_none_yet">Belum ada olahraga COROS dalam 90 hari terakhir.</string>
+    <string name="coros_disconnect">Putuskan</string>
+    <string name="coros_disconnect_title">Putuskan COROS?</string>
+    <string name="coros_disconnect_body">Simpan olahraga COROS yang sudah ada di ponsel ini, atau hapus juga?</string>
+    <string name="coros_keep_workouts">Simpan Olahraga</string>
+    <string name="coros_remove_workouts">Hapus Olahraga</string>
+    <string name="coros_sign_in_again">Masuk Lagi</string>
+    <string name="coros_error_expired">Sesi masuk COROS-mu sudah berakhir. Masuk lagi untuk mendapatkan olahraga baru.</string>
+    <string name="coros_error_offline">Tidak dapat menghubungi COROS. Periksa koneksimu dan coba lagi.</string>
+    <string name="coros_error_unexpected">COROS tidak menjawab seperti yang diharapkan. Olahraga yang tersimpan aman. Coba lagi nanti.</string>
+    <string name="coros_error_sign_in">Tidak dapat masuk ke COROS. Pastikan wilayah akun sudah benar dan coba lagi.</string>
+</resources>

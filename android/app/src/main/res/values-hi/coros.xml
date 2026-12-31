@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">अपनी COROS घड़ी से वर्कआउट लाएँ।</string>
+    <string name="coros_connect">COROS कनेक्ट करें</string>
+    <string name="coros_region">अकाउंट का क्षेत्र</string>
+    <string name="coros_region_eu">यूरोप</string>
+    <string name="coros_region_cn">मुख्यभूमि चीन</string>
+    <string name="coros_region_us">अमेरिका और दूसरे क्षेत्र</string>
+    <string name="coros_consent_title">अपना COROS अकाउंट कनेक्ट करें?</string>
+    <string name="coros_consent_saved">Fud AI आपके पिछले 90 दिनों के और नए वर्कआउट इस फ़ोन पर सेव करता है: गतिविधि, तारीख और समय, अवधि, दूरी और कैलोरी।</string>
+    <string name="coros_consent_read_only">COROS के पेज पर इससे ज़्यादा लिखा हो सकता है। Fud AI सिर्फ़ आपके वर्कआउट पढ़ता है और COROS में कभी कुछ नहीं बदलता।</string>
+    <string name="coros_continue">जारी रखें</string>
+    <string name="coros_connected">कनेक्ट है</string>
+    <string name="coros_sync_now">अभी सिंक करें</string>
+    <string name="coros_last_synced">पिछला सिंक: %1$s</string>
+    <string name="coros_sync_note">नए वर्कआउट Fud AI खोलने पर आते हैं, घंटे में ज़्यादा से ज़्यादा एक बार। जो वर्कआउट %1$s में भी है, वह एक ही बार दिखता है।</string>
+    <string name="coros_none_yet">पिछले 90 दिनों में अभी कोई COROS वर्कआउट नहीं है।</string>
+    <string name="coros_disconnect">डिस्कनेक्ट करें</string>
+    <string name="coros_disconnect_title">COROS डिस्कनेक्ट करें?</string>
+    <string name="coros_disconnect_body">इस फ़ोन पर मौजूद COROS वर्कआउट रखें या उन्हें भी हटाएँ?</string>
+    <string name="coros_keep_workouts">वर्कआउट रखें</string>
+    <string name="coros_remove_workouts">वर्कआउट हटाएँ</string>
+    <string name="coros_sign_in_again">फिर से साइन इन करें</string>
+    <string name="coros_error_expired">आपका COROS साइन-इन खत्म हो गया। नए वर्कआउट पाने के लिए फिर से साइन इन करें।</string>
+    <string name="coros_error_offline">COROS से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="coros_error_unexpected">COROS ने उम्मीद के मुताबिक जवाब नहीं दिया। आपके सेव किए वर्कआउट सुरक्षित हैं। बाद में फिर से कोशिश करें।</string>
+    <string name="coros_error_sign_in">COROS में साइन इन नहीं हो सका। देखें कि अकाउंट का क्षेत्र सही है और फिर से कोशिश करें।</string>
+</resources>

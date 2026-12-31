@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">COROS saatınızdakı məşqləri gətirin.</string>
+    <string name="coros_connect">COROS-u qoşun</string>
+    <string name="coros_region">Hesabın regionu</string>
+    <string name="coros_region_eu">Avropa</string>
+    <string name="coros_region_cn">Materik Çin</string>
+    <string name="coros_region_us">ABŞ və digər regionlar</string>
+    <string name="coros_consent_title">COROS hesabınız qoşulsun?</string>
+    <string name="coros_consent_saved">Fud AI son 90 günün məşqlərini və yenilərini bu telefonda saxlayır: fəaliyyət, tarix və vaxt, müddət, məsafə və kalori.</string>
+    <string name="coros_consent_read_only">COROS səhifəsində bundan çoxu sadalana bilər. Fud AI yalnız məşqlərinizi oxuyur və COROS-da heç nəyi dəyişmir.</string>
+    <string name="coros_continue">Davam Et</string>
+    <string name="coros_connected">Qoşulub</string>
+    <string name="coros_sync_now">İndi sinxronlaşdır</string>
+    <string name="coros_last_synced">Son sinxronizasiya: %1$s</string>
+    <string name="coros_sync_note">Yeni məşqlər Fud AI-ı açanda, saatda ən çox bir dəfə gəlir. %1$s-də də olan məşq yalnız bir dəfə görünür.</string>
+    <string name="coros_none_yet">Son 90 gündə hələ COROS məşqi yoxdur.</string>
+    <string name="coros_disconnect">Əlaqəni kəs</string>
+    <string name="coros_disconnect_title">COROS ilə əlaqə kəsilsin?</string>
+    <string name="coros_disconnect_body">Bu telefondakı COROS məşqləri qalsın, yoxsa onlar da silinsin?</string>
+    <string name="coros_keep_workouts">Məşqləri saxla</string>
+    <string name="coros_remove_workouts">Məşqləri sil</string>
+    <string name="coros_sign_in_again">Yenidən daxil ol</string>
+    <string name="coros_error_expired">COROS girişiniz bitib. Yeni məşqləri almaq üçün yenidən daxil olun.</string>
+    <string name="coros_error_offline">COROS-a qoşulmaq olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
+    <string name="coros_error_unexpected">COROS gözlənilən cavabı vermədi. Saxlanmış məşqləriniz təhlükəsizdir. Sonra yenidən cəhd edin.</string>
+    <string name="coros_error_sign_in">COROS-a daxil olmaq olmadı. Hesabın regionunun düzgün olduğunu yoxlayın və yenidən cəhd edin.</string>
+</resources>

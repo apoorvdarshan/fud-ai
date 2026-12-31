@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Pobieraj treningi z zegarka COROS.</string>
+    <string name="coros_connect">Połącz COROS</string>
+    <string name="coros_region">Region konta</string>
+    <string name="coros_region_eu">Europa</string>
+    <string name="coros_region_cn">Chiny kontynentalne</string>
+    <string name="coros_region_us">USA i inne regiony</string>
+    <string name="coros_consent_title">Połączyć Twoje konto COROS?</string>
+    <string name="coros_consent_saved">Fud AI zapisuje na tym telefonie Twoje treningi z ostatnich 90 dni i nowe: aktywność, datę i godzinę, czas trwania, dystans i kalorie.</string>
+    <string name="coros_consent_read_only">Strona COROS może wymieniać więcej. Fud AI tylko odczytuje Twoje treningi i nigdy niczego nie zmienia w COROS.</string>
+    <string name="coros_continue">Kontynuuj</string>
+    <string name="coros_connected">Połączono</string>
+    <string name="coros_sync_now">Synchronizuj teraz</string>
+    <string name="coros_last_synced">Ostatnia synchronizacja: %1$s</string>
+    <string name="coros_sync_note">Nowe treningi pojawiają się po otwarciu Fud AI, najwyżej raz na godzinę. Trening, który jest też w %1$s, widać tylko raz.</string>
+    <string name="coros_none_yet">Brak treningów COROS z ostatnich 90 dni.</string>
+    <string name="coros_disconnect">Rozłącz</string>
+    <string name="coros_disconnect_title">Rozłączyć COROS?</string>
+    <string name="coros_disconnect_body">Zachować treningi COROS zapisane na tym telefonie czy też je usunąć?</string>
+    <string name="coros_keep_workouts">Zachowaj treningi</string>
+    <string name="coros_remove_workouts">Usuń treningi</string>
+    <string name="coros_sign_in_again">Zaloguj się ponownie</string>
+    <string name="coros_error_expired">Logowanie do COROS wygasło. Zaloguj się ponownie, aby pobierać nowe treningi.</string>
+    <string name="coros_error_offline">Nie udało się połączyć z COROS. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="coros_error_unexpected">COROS nie odpowiedział zgodnie z oczekiwaniami. Zapisane treningi są bezpieczne. Spróbuj ponownie później.</string>
+    <string name="coros_error_sign_in">Nie udało się zalogować do COROS. Sprawdź, czy region konta jest właściwy, i spróbuj ponownie.</string>
+</resources>

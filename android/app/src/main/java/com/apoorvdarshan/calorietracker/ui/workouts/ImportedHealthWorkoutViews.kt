@@ -1,5 +1,6 @@
 package com.apoorvdarshan.calorietracker.ui.workouts
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,7 +35,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-/** Read-only Health Connect sessions for the selected diary day (iOS ImportedHealthWorkoutDaySection). */
+/** Read-only sessions from Health Connect and COROS for the selected diary day (iOS ImportedHealthWorkoutDaySection). */
 @Composable
 internal fun ImportedHealthWorkoutDayCard(
     workouts: List<ImportedHealthWorkout>,
@@ -47,7 +48,7 @@ internal fun ImportedHealthWorkoutDayCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             AppIconTile(Icons.Filled.Watch, color = AppMeaning.EnergyBurn)
-            AppCardHeader(stringResource(R.string.settings_health_connect), Modifier.weight(1f))
+            AppCardHeader(importedWorkoutsTitle(workouts, R.string.settings_health_connect), Modifier.weight(1f))
             AppStatusTag(
                 stringResource(R.string.health_workouts_imported_badge),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -57,6 +58,14 @@ internal fun ImportedHealthWorkoutDayCard(
             ImportedHealthWorkoutRow(workout = workout, useMetricDistance = useMetricDistance)
         }
     }
+}
+
+/** [healthTitle], or the names of the sources once some of [workouts] came from COROS. */
+@Composable
+internal fun importedWorkoutsTitle(workouts: List<ImportedHealthWorkout>, @StringRes healthTitle: Int): String = when {
+    workouts.none { it.isFromCoros } -> stringResource(healthTitle)
+    workouts.all { it.isFromCoros } -> stringResource(R.string.coros_title)
+    else -> stringResource(R.string.settings_health_connect) + " · " + stringResource(R.string.coros_title)
 }
 
 /** One imported session: type, active calories, duration · time range · distance · pace, and the recording app. */
@@ -71,7 +80,7 @@ internal fun ImportedHealthWorkoutRow(
     val timeFormatter = remember { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(Locale.getDefault()) }
     val dateFormatter = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()) }
     val duration = stringResource(R.string.outdoor_activity_minutes, workout.durationMinutes)
-    val timeRange = "${timeFormatter.format(workout.startedAt.atZone(zone))} – " +
+    val timeRange = if (!workout.startTimeKnown) null else "${timeFormatter.format(workout.startedAt.atZone(zone))} – " +
         timeFormatter.format(workout.endedAt.atZone(zone))
     val resources = LocalResources.current
     val sport = workout.cardioSport

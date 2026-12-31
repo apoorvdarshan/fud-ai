@@ -7,7 +7,7 @@ import com.apoorvdarshan.calorietracker.FudAIApp
 import com.apoorvdarshan.calorietracker.MainActivity
 
 /**
- * Receives `fudai://ai-sign-in/<provider>` from our return page. The browser tab sits on top of
+ * Receives `fudai://ai-sign-in/<provider>` (COROS too) from our return page. The browser tab sits on top of
  * [MainActivity] in the same task, so opening that directly would start a second copy of the app.
  * This has no screen: it passes the answer on, then clears the tab away.
  */
@@ -15,7 +15,11 @@ class AiSignInReturnActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Not on a restart: the answer works once.
-        if (savedInstanceState == null) (application as FudAIApp).container.aiSignIn.answer(intent?.dataString)
+        if (savedInstanceState == null) {
+            val container = (application as FudAIApp).container
+            val link = intent?.dataString
+            if (!container.coros.answer(link)) container.aiSignIn.answer(link)
+        }
         startActivity(
             Intent(this, MainActivity::class.java)
                 .setAction(Intent.ACTION_MAIN)

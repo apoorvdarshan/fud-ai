@@ -218,6 +218,8 @@ open class MainActivity : AppCompatActivity() {
             // None of this is needed to show the first screen.
             FirstFrame.drawn.first { it }
             launch { AiModelListUpdate.checkIfDue(applicationContext) }
+            // Apart from the steps below, so a slow COROS doesn't hold them up.
+            launch { if (container.coros.syncIfDue()) container.sendChallengeScoreInBackground() }
             // Keep the Hosted AI plan current (renewals, cancellations, pending purchases)
             // before Adaptive Goals, which may run through Hosted AI. The quota refresh
             // runs alongside so it does not hold up the work below.
@@ -240,6 +242,7 @@ open class MainActivity : AppCompatActivity() {
             returningFromBackground = false
             launchState.newLaunch()
             (application as FudAIApp).container.aiSignIn.cameBack()
+            (application as FudAIApp).container.coros.cameBack()
         }
     }
 

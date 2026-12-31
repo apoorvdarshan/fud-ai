@@ -1281,6 +1281,8 @@ class SettingsViewModel(val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             container.weightStudy.deleteShared()
             container.chatGptLink.turnOff().join()
+            // Before the wipe, so a sync that is under way can't save workouts after it.
+            container.coros.disconnect(removeWorkouts = true).join()
             val challengeDeleted = container.weeklyChallengeRepository.prepareForDeleteEverything()
             // Stops the countdown and clears its saved state and alarm, which live outside DataStore.
             container.workoutRestTimer.skip()

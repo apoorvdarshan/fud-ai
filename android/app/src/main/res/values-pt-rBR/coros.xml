@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Traga os treinos do seu relógio COROS.</string>
+    <string name="coros_connect">Conectar COROS</string>
+    <string name="coros_region">Região da conta</string>
+    <string name="coros_region_eu">Europa</string>
+    <string name="coros_region_cn">China continental</string>
+    <string name="coros_region_us">Estados Unidos e outras regiões</string>
+    <string name="coros_consent_title">Conectar sua conta COROS?</string>
+    <string name="coros_consent_saved">O Fud AI salva neste celular seus treinos dos últimos 90 dias e os novos: atividade, data e hora, duração, distância e calorias.</string>
+    <string name="coros_consent_read_only">A página da COROS pode listar mais do que isso. O Fud AI só lê seus treinos e nunca altera nada na COROS.</string>
+    <string name="coros_continue">Continuar</string>
+    <string name="coros_connected">Conectado</string>
+    <string name="coros_sync_now">Sincronizar agora</string>
+    <string name="coros_last_synced">Última sincronização: %1$s</string>
+    <string name="coros_sync_note">Os treinos novos chegam quando você abre o Fud AI, no máximo uma vez por hora. Um treino que também está no %1$s aparece só uma vez.</string>
+    <string name="coros_none_yet">Ainda não há treinos da COROS nos últimos 90 dias.</string>
+    <string name="coros_disconnect">Desconectar</string>
+    <string name="coros_disconnect_title">Desconectar a COROS?</string>
+    <string name="coros_disconnect_body">Manter os treinos da COROS que já estão neste celular ou remover também?</string>
+    <string name="coros_keep_workouts">Manter treinos</string>
+    <string name="coros_remove_workouts">Remover treinos</string>
+    <string name="coros_sign_in_again">Entrar novamente</string>
+    <string name="coros_error_expired">Seu login na COROS expirou. Entre novamente para receber novos treinos.</string>
+    <string name="coros_error_offline">Não foi possível acessar a COROS. Verifique sua conexão e tente novamente.</string>
+    <string name="coros_error_unexpected">A COROS não respondeu como esperado. Seus treinos salvos estão seguros. Tente novamente mais tarde.</string>
+    <string name="coros_error_sign_in">Não foi possível entrar na COROS. Confira se a região da conta está certa e tente novamente.</string>
+</resources>

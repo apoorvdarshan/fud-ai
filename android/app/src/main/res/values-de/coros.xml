@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Übernimm Workouts von deiner COROS-Uhr.</string>
+    <string name="coros_connect">COROS verbinden</string>
+    <string name="coros_region">Region des Kontos</string>
+    <string name="coros_region_eu">Europa</string>
+    <string name="coros_region_cn">Festlandchina</string>
+    <string name="coros_region_us">USA und andere Regionen</string>
+    <string name="coros_consent_title">Dein COROS-Konto verbinden?</string>
+    <string name="coros_consent_saved">Fud AI speichert deine Workouts der letzten 90 Tage und neue auf diesem Handy: Aktivität, Datum und Uhrzeit, Dauer, Strecke und Kalorien.</string>
+    <string name="coros_consent_read_only">Auf der Seite von COROS steht vielleicht mehr. Fud AI liest nur deine Workouts und ändert nie etwas in COROS.</string>
+    <string name="coros_continue">Weiter</string>
+    <string name="coros_connected">Verbunden</string>
+    <string name="coros_sync_now">Jetzt synchronisieren</string>
+    <string name="coros_last_synced">Zuletzt synchronisiert: %1$s</string>
+    <string name="coros_sync_note">Neue Workouts kommen beim Öffnen von Fud AI dazu, höchstens einmal pro Stunde. Ein Workout, das auch in %1$s steht, erscheint nur einmal.</string>
+    <string name="coros_none_yet">Noch keine COROS-Workouts in den letzten 90 Tagen.</string>
+    <string name="coros_disconnect">Trennen</string>
+    <string name="coros_disconnect_title">COROS trennen?</string>
+    <string name="coros_disconnect_body">Die COROS-Workouts auf diesem Handy behalten oder auch entfernen?</string>
+    <string name="coros_keep_workouts">Workouts behalten</string>
+    <string name="coros_remove_workouts">Workouts entfernen</string>
+    <string name="coros_sign_in_again">Erneut anmelden</string>
+    <string name="coros_error_expired">Deine COROS-Anmeldung ist abgelaufen. Melde dich erneut an, um neue Workouts zu erhalten.</string>
+    <string name="coros_error_offline">COROS ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="coros_error_unexpected">COROS hat nicht wie erwartet geantwortet. Deine gespeicherten Workouts sind sicher. Versuche es später erneut.</string>
+    <string name="coros_error_sign_in">Anmeldung bei COROS fehlgeschlagen. Prüfe, ob die Region des Kontos stimmt, und versuche es erneut.</string>
+</resources>

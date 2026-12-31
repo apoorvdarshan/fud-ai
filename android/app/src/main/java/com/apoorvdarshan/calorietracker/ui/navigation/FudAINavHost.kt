@@ -63,6 +63,7 @@ import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleSettingsScreen
 import com.apoorvdarshan.calorietracker.ui.scale.ScaleNoticeHost
 import com.apoorvdarshan.calorietracker.ui.settings.AllergenSensitivitiesScreen
 import com.apoorvdarshan.calorietracker.ui.settings.CalculationMethodsScreen
+import com.apoorvdarshan.calorietracker.ui.settings.CorosSettingsScreen
 import com.apoorvdarshan.calorietracker.ui.settings.NutrientColorsScreen
 import com.apoorvdarshan.calorietracker.ui.settings.OptionalNutrientGoalsScreen
 import com.apoorvdarshan.calorietracker.ui.settings.SettingsCategory
@@ -472,6 +473,9 @@ internal fun FudAINavHost(
                 }
                 composable(FudAIRoutes.BLUETOOTH_SCALE) {
                     BluetoothScaleSettingsScreen(container = container, onBack = { nav.popBackStack() })
+                }
+                composable(FudAIRoutes.COROS) {
+                    CorosSettingsScreen(container.coros, onBack = { nav.popBackStack() })
                 }
                 composable(FudAIRoutes.WORKOUTS) { TabInset { WorkoutsScreen(container = container) } }
             }

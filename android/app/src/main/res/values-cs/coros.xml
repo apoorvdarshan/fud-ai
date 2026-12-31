@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Přeneste si tréninky z hodinek COROS.</string>
+    <string name="coros_connect">Připojit COROS</string>
+    <string name="coros_region">Oblast účtu</string>
+    <string name="coros_region_eu">Evropa</string>
+    <string name="coros_region_cn">Pevninská Čína</string>
+    <string name="coros_region_us">USA a ostatní oblasti</string>
+    <string name="coros_consent_title">Připojit váš účet COROS?</string>
+    <string name="coros_consent_saved">Fud AI v tomto telefonu ukládá vaše tréninky za posledních 90 dní a nové tréninky: aktivitu, datum a čas, délku, vzdálenost a kalorie.</string>
+    <string name="coros_consent_read_only">Stránka COROS může uvádět víc. Fud AI jen čte vaše tréninky a v COROS nikdy nic nemění.</string>
+    <string name="coros_continue">Pokračovat</string>
+    <string name="coros_connected">Připojeno</string>
+    <string name="coros_sync_now">Synchronizovat</string>
+    <string name="coros_last_synced">Poslední synchronizace: %1$s</string>
+    <string name="coros_sync_note">Nové tréninky se načtou při otevření Fud AI, nejvýš jednou za hodinu. Trénink, který je i v %1$s, se zobrazí jen jednou.</string>
+    <string name="coros_none_yet">Za posledních 90 dní zatím žádné tréninky z COROS.</string>
+    <string name="coros_disconnect">Odpojit</string>
+    <string name="coros_disconnect_title">Odpojit COROS?</string>
+    <string name="coros_disconnect_body">Chcete si nechat tréninky COROS uložené v tomto telefonu, nebo je také odstranit?</string>
+    <string name="coros_keep_workouts">Ponechat tréninky</string>
+    <string name="coros_remove_workouts">Odstranit tréninky</string>
+    <string name="coros_sign_in_again">Přihlásit se znovu</string>
+    <string name="coros_error_expired">Vaše přihlášení ke COROS skončilo. Pro nové tréninky se přihlaste znovu.</string>
+    <string name="coros_error_offline">Nepodařilo se spojit s COROS. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="coros_error_unexpected">COROS neodpověděl podle očekávání. Vaše uložené tréninky jsou v bezpečí. Zkuste to později.</string>
+    <string name="coros_error_sign_in">Přihlášení ke COROS se nezdařilo. Zkontrolujte, zda je oblast účtu správná, a zkuste to znovu.</string>
+</resources>

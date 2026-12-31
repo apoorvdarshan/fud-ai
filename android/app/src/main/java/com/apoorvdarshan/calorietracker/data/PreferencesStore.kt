@@ -1,5 +1,8 @@
 package com.apoorvdarshan.calorietracker.data
 
+import com.apoorvdarshan.calorietracker.services.coros.CorosStore
+import com.apoorvdarshan.calorietracker.services.coros.CorosSyncTimes
+import com.apoorvdarshan.calorietracker.services.coros.CorosWorkout
 import com.apoorvdarshan.calorietracker.services.ondevice.LocalModelId
 
 import com.apoorvdarshan.calorietracker.services.hosted.AiAccessMode
@@ -231,7 +234,7 @@ class WeightDeletions(
 class PreferencesStore(
     private val context: Context,
     private val isLocalModelExecutable: (LocalModelId) -> Boolean = { false }
-) : WorkoutStateStore, NutritionSyncStore, ImportedHealthWorkoutStore {
+) : WorkoutStateStore, NutritionSyncStore, ImportedHealthWorkoutStore, CorosStore {
 
     // coerceInputValues: an enum value this build does not know (e.g. a meal
     // type added by a newer release) falls back to the property default
@@ -801,6 +804,23 @@ class PreferencesStore(
             applied = true
         }
         return applied
+    }
+
+    /// Workouts copied from the person's COROS account (#878), and when they last were.
+    /// Copied again on a new phone, so Drive backups skip them like the ones above.
+    override val corosWorkouts: Flow<List<CorosWorkout>> = jsonListFlow(Keys.COROS_WORKOUTS, CorosWorkout.serializer())
+
+    override suspend fun updateCorosWorkouts(transform: (List<CorosWorkout>) -> List<CorosWorkout>) {
+        updateJsonList(Keys.COROS_WORKOUTS, CorosWorkout.serializer(), transform)
+    }
+
+    private fun corosSyncTimes(prefs: Preferences): CorosSyncTimes =
+        prefs[Keys.COROS_SYNC_TIMES]?.let { runCatching { json.decodeFromString<CorosSyncTimes>(it) }.getOrNull() } ?: CorosSyncTimes()
+
+    override val corosSyncTimes: Flow<CorosSyncTimes> = ds.data.map(::corosSyncTimes).distinctUntilChanged()
+
+    override suspend fun updateCorosSyncTimes(transform: (CorosSyncTimes) -> CorosSyncTimes) {
+        ds.edit { it[Keys.COROS_SYNC_TIMES] = json.encodeToString(CorosSyncTimes.serializer(), transform(corosSyncTimes(it))) }
     }
 
     /// Food entries whose Health Connect write was never confirmed, retried on the next
@@ -2183,6 +2203,8 @@ class PreferencesStore(
         val HEALTH_FOOD_RESTORE_DONE = booleanPreferencesKey("healthFoodRestoreDone")
         val PENDING_NUTRITION_HEALTH_WRITES = stringPreferencesKey("pendingNutritionHealthWrites")
         val IMPORTED_HEALTH_WORKOUTS = stringPreferencesKey("importedHealthWorkoutsV1")
+        val COROS_WORKOUTS = stringPreferencesKey("corosWorkoutsV1")
+        val COROS_SYNC_TIMES = stringPreferencesKey("corosSyncTimes")
         val DELETED_WEIGHT_ENTRY_IDS = stringPreferencesKey("deletedWeightEntryIds")
         val DELETED_SCALE_WEIGH_INS = stringPreferencesKey("deletedScaleWeighIns")
         val BLUETOOTH_SCALE_ENABLED = booleanPreferencesKey("bluetoothScaleEnabled")

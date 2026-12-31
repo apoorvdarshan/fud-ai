@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">导入 COROS 手表上的锻炼。</string>
+    <string name="coros_connect">连接 COROS</string>
+    <string name="coros_region">账号所在地区</string>
+    <string name="coros_region_eu">欧洲</string>
+    <string name="coros_region_cn">中国大陆</string>
+    <string name="coros_region_us">美国和其他地区</string>
+    <string name="coros_consent_title">要连接你的 COROS 账号吗？</string>
+    <string name="coros_consent_saved">Fud AI 会在这部手机上保存你最近 90 天的锻炼和新的锻炼：项目、日期和时间、时长、距离和卡路里。</string>
+    <string name="coros_consent_read_only">COROS 的页面可能会列出更多内容。Fud AI 只读取你的锻炼，绝不会更改 COROS 中的任何内容。</string>
+    <string name="coros_continue">继续</string>
+    <string name="coros_connected">已连接</string>
+    <string name="coros_sync_now">立即同步</string>
+    <string name="coros_last_synced">上次同步：%1$s</string>
+    <string name="coros_sync_note">打开 Fud AI 时会导入新的锻炼，每小时最多一次。同时存在于 %1$s 的锻炼只显示一次。</string>
+    <string name="coros_none_yet">最近 90 天还没有 COROS 锻炼。</string>
+    <string name="coros_disconnect">断开连接</string>
+    <string name="coros_disconnect_title">要断开 COROS 吗？</string>
+    <string name="coros_disconnect_body">保留这部手机上已有的 COROS 锻炼，还是一并移除？</string>
+    <string name="coros_keep_workouts">保留锻炼</string>
+    <string name="coros_remove_workouts">移除锻炼</string>
+    <string name="coros_sign_in_again">重新登录</string>
+    <string name="coros_error_expired">你的 COROS 登录已过期。请重新登录以获取新的锻炼。</string>
+    <string name="coros_error_offline">无法连接到 COROS。请检查网络连接后重试。</string>
+    <string name="coros_error_unexpected">COROS 的响应不符合预期。你已保存的锻炼没有受影响。请稍后重试。</string>
+    <string name="coros_error_sign_in">无法登录 COROS。请检查账号所在地区是否正确，然后重试。</string>
+</resources>

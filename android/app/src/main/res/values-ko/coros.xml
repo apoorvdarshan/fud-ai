@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">COROS 시계의 운동을 가져옵니다.</string>
+    <string name="coros_connect">COROS 연결</string>
+    <string name="coros_region">계정 지역</string>
+    <string name="coros_region_eu">유럽</string>
+    <string name="coros_region_cn">중국 본토</string>
+    <string name="coros_region_us">미국 및 기타 지역</string>
+    <string name="coros_consent_title">COROS 계정을 연결할까요?</string>
+    <string name="coros_consent_saved">Fud AI는 최근 90일간의 운동과 새 운동을 이 휴대폰에 저장합니다: 종목, 날짜와 시각, 운동 시간, 거리, 칼로리.</string>
+    <string name="coros_consent_read_only">COROS 페이지에는 더 많은 항목이 표시될 수 있습니다. Fud AI는 운동만 읽으며 COROS의 내용을 절대 변경하지 않습니다.</string>
+    <string name="coros_continue">계속</string>
+    <string name="coros_connected">연결됨</string>
+    <string name="coros_sync_now">지금 동기화</string>
+    <string name="coros_last_synced">마지막 동기화: %1$s</string>
+    <string name="coros_sync_note">새 운동은 Fud AI를 열 때 최대 한 시간에 한 번 가져옵니다. %1$s에도 있는 운동은 한 번만 표시됩니다.</string>
+    <string name="coros_none_yet">최근 90일간 COROS 운동이 아직 없습니다.</string>
+    <string name="coros_disconnect">연결 해제</string>
+    <string name="coros_disconnect_title">COROS 연결을 해제할까요?</string>
+    <string name="coros_disconnect_body">이 휴대폰에 있는 COROS 운동을 유지할까요, 아니면 함께 삭제할까요?</string>
+    <string name="coros_keep_workouts">운동 유지</string>
+    <string name="coros_remove_workouts">운동 삭제</string>
+    <string name="coros_sign_in_again">다시 로그인</string>
+    <string name="coros_error_expired">COROS 로그인이 만료되었습니다. 새 운동을 가져오려면 다시 로그인하세요.</string>
+    <string name="coros_error_offline">COROS에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
+    <string name="coros_error_unexpected">COROS가 예상대로 응답하지 않았습니다. 저장된 운동은 안전합니다. 나중에 다시 시도하세요.</string>
+    <string name="coros_error_sign_in">COROS에 로그인할 수 없습니다. 계정 지역이 맞는지 확인하고 다시 시도하세요.</string>
+</resources>

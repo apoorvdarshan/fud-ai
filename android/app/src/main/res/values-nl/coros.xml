@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings → COROS. The texts come from shared/coros/strings.json. -->
+    <string name="coros_intro">Haal workouts van je COROS-horloge binnen.</string>
+    <string name="coros_connect">COROS verbinden</string>
+    <string name="coros_region">Accountregio</string>
+    <string name="coros_region_eu">Europa</string>
+    <string name="coros_region_cn">Vasteland van China</string>
+    <string name="coros_region_us">Verenigde Staten en andere regio’s</string>
+    <string name="coros_consent_title">Je COROS-account verbinden?</string>
+    <string name="coros_consent_saved">Fud AI bewaart je workouts van de laatste 90 dagen en nieuwe workouts op deze telefoon: activiteit, datum en tijd, duur, afstand en calorieën.</string>
+    <string name="coros_consent_read_only">Op de pagina van COROS kan meer staan. Fud AI leest alleen je workouts en verandert nooit iets in COROS.</string>
+    <string name="coros_continue">Ga verder</string>
+    <string name="coros_connected">Verbonden</string>
+    <string name="coros_sync_now">Nu synchroniseren</string>
+    <string name="coros_last_synced">Laatst gesynchroniseerd: %1$s</string>
+    <string name="coros_sync_note">Nieuwe workouts komen binnen als je Fud AI opent, hooguit één keer per uur. Een workout die ook in %1$s staat, zie je maar één keer.</string>
+    <string name="coros_none_yet">Nog geen COROS-workouts in de laatste 90 dagen.</string>
+    <string name="coros_disconnect">Verbinding verbreken</string>
+    <string name="coros_disconnect_title">Verbinding met COROS verbreken?</string>
+    <string name="coros_disconnect_body">De COROS-workouts op deze telefoon bewaren of ook verwijderen?</string>
+    <string name="coros_keep_workouts">Workouts bewaren</string>
+    <string name="coros_remove_workouts">Workouts verwijderen</string>
+    <string name="coros_sign_in_again">Opnieuw inloggen</string>
+    <string name="coros_error_expired">Je COROS-login is verlopen. Log opnieuw in om nieuwe workouts te krijgen.</string>
+    <string name="coros_error_offline">COROS is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="coros_error_unexpected">COROS gaf geen verwacht antwoord. Je opgeslagen workouts zijn veilig. Probeer het later opnieuw.</string>
+    <string name="coros_error_sign_in">Inloggen bij COROS is niet gelukt. Controleer of de accountregio klopt en probeer het opnieuw.</string>
+</resources>

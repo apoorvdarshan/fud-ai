@@ -2,20 +2,27 @@ package com.apoorvdarshan.calorietracker.data
 
 import com.apoorvdarshan.calorietracker.models.CardioDistance
 import com.apoorvdarshan.calorietracker.models.ImportedHealthWorkout
+import com.apoorvdarshan.calorietracker.models.importedWorkoutTypeLabel
+import com.apoorvdarshan.calorietracker.services.coros.CorosWorkout
 import com.apoorvdarshan.calorietracker.services.health.HealthExerciseSession
 import com.apoorvdarshan.calorietracker.services.health.SessionCalorieLookup
 import com.apoorvdarshan.calorietracker.services.health.SessionDistanceLookup
 import com.apoorvdarshan.calorietracker.services.health.calorieWindowOrder
 import com.apoorvdarshan.calorietracker.services.health.calorieWindowStarts
+import com.apoorvdarshan.calorietracker.services.health.isSameWorkout
 import com.apoorvdarshan.calorietracker.services.health.withoutDuplicateSessions
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
+import kotlin.math.abs
 
 /** Health Connect side of the workout import: HealthConnectManager in the app, a fake in tests. */
 interface ExerciseSessionSource {
@@ -82,15 +89,17 @@ enum class HealthWorkoutImportResult {
 class ImportedHealthWorkoutRepository(
     private val store: ImportedHealthWorkoutStore,
     private val source: ExerciseSessionSource,
+    /** Workouts from a COROS account, which join the others in [workouts] and nowhere else. */
+    private val corosWorkouts: Flow<List<CorosWorkout>> = flowOf(emptyList()),
     private val now: () -> Instant = Instant::now,
     private val zone: () -> ZoneId = ZoneId::systemDefault
 ) {
     private val mutex = Mutex()
 
-    /** Newest first. */
-    val workouts: Flow<List<ImportedHealthWorkout>> = store.importedHealthWorkouts.map { list ->
-        list.sortedWith(newestFirst)
-    }
+    /** Everything imported, from Health Connect and COROS, one row per workout. Newest first. */
+    val workouts: Flow<List<ImportedHealthWorkout>> = combine(store.importedHealthWorkouts, corosWorkouts) { health, coros ->
+        withCorosWorkouts(health, coros, zone()).sortedWith(newestFirst)
+    }.flowOn(Dispatchers.Default)
 
     /**
      * Removes the imported copies once a successful permission probe shows Exercise access is
@@ -362,3 +371,42 @@ internal fun reconcileImportedWorkouts(
     val olderKept = current.filter { it.startedAt.isBefore(queryStart) && it.id !in fetchedIds }
     return (olderKept + fetched.distinctBy { it.id }).sortedByDescending { it.startedAt }
 }
+
+/**
+ * [health] and [coros] with one row per workout. A workout in both keeps its Health Connect row,
+ * which takes the distance and calories it is missing from COROS.
+ */
+internal fun withCorosWorkouts(
+    health: List<ImportedHealthWorkout>,
+    coros: List<CorosWorkout>,
+    zone: ZoneId
+): List<ImportedHealthWorkout> {
+    if (coros.isEmpty()) return health
+    val rows = health.toMutableList()
+    val free = health.indices.groupByTo(HashMap()) { health[it].startedAt.epochSecond / 86_400 }
+    // Those with a time first: they know for sure which row is theirs.
+    for (workout in coros.mapNotNull { it.toImported(zone) }.sortedByDescending { it.startTimeKnown }) {
+        val day = workout.startedAt.epochSecond / 86_400
+        val nearby = (day - 1..day + 1).mapNotNull { free[it] }
+        val match = nearby.firstNotNullOfOrNull { indices -> indices.firstOrNull { isSameWorkout(rows[it], workout) } }
+        if (match == null) {
+            rows += workout
+            continue
+        }
+        nearby.forEach { it.remove(match) }
+        rows[match] = rows[match].let {
+            it.copy(distanceMeters = it.distance ?: workout.distance, activeCalories = it.activeCalories ?: workout.activeCalories)
+        }
+    }
+    return rows
+}
+
+private fun isSameWorkout(health: ImportedHealthWorkout, coros: ImportedHealthWorkout): Boolean =
+    if (coros.startTimeKnown) {
+        isSameWorkout(health.startedAt, health.endedAt, coros.startedAt, coros.endedAt)
+    } else {
+        health.diaryDateKey == coros.diaryDateKey &&
+            // Types that share a name are one kind of activity, such as a run and one on a treadmill.
+            importedWorkoutTypeLabel(health.exerciseType) == importedWorkoutTypeLabel(coros.exerciseType) &&
+            abs(health.durationSeconds - coros.durationSeconds) <= maxOf(health.durationSeconds, coros.durationSeconds) * 0.1
+    }

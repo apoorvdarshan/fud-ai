@@ -86,6 +86,7 @@ import com.apoorvdarshan.calorietracker.models.WorkoutSession
 import com.apoorvdarshan.calorietracker.ui.navigation.BottomNavScrollPadding
 import com.apoorvdarshan.calorietracker.ui.scale.BluetoothScaleWeighInSheet
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.workouts.importedWorkoutsTitle
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -647,7 +648,7 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                         if (importedWorkouts.isNotEmpty()) item {
                             val count = importedWorkouts.size
                             ProgressHistoryLink(
-                                stringResource(R.string.health_workouts_title),
+                                importedWorkoutsTitle(importedWorkouts, R.string.health_workouts_title),
                                 pluralStringResource(R.plurals.health_workouts_history_count, count, count),
                                 onClick = { showImportedWorkouts = true },
                                 icon = Icons.Filled.Watch, color = AppMeaning.EnergyBurn

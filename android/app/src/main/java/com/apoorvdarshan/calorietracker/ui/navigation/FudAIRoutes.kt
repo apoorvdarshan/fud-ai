@@ -18,6 +18,7 @@ object FudAIRoutes {
     const val BODY_MEASUREMENTS = "settings/body-measurements"
     const val ALLERGEN_SENSITIVITIES = "settings/allergen-sensitivities"
     const val BLUETOOTH_SCALE = "settings/bluetooth-scale"
+    const val COROS = "settings/coros"
     const val WORKOUTS = "workouts"
     const val WEEKLY_CHALLENGE = "progress/challenges"
     const val EXERCISE_LIBRARY = "workouts/library"

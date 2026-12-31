@@ -32,6 +32,7 @@ import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
 import com.apoorvdarshan.calorietracker.ui.components.LocalEnergyUnit
 import com.apoorvdarshan.calorietracker.ui.components.energyText
 import com.apoorvdarshan.calorietracker.ui.theme.AppColors
+import com.apoorvdarshan.calorietracker.ui.workouts.importedWorkoutsTitle
 import java.text.NumberFormat
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -88,7 +89,7 @@ internal fun preferredDailyWorkoutBurns(entries: List<WorkoutSession>): List<Pai
         .sortedBy(Pair<LocalDate, Int>::first)
 
 /**
- * Sessions other apps shared with Health Connect over the selected window
+ * Sessions other apps shared with Health Connect, and those from COROS, over the selected window
  * (iOS ImportedHealthWorkoutChartSection). Display-only: these calories never feed
  * Energy Burn goals or Fud AI's own calculated burns.
  */
@@ -100,9 +101,13 @@ internal fun ImportedWorkoutProgressSection(
 ) {
     val days = remember(workouts, start, end) { importedWorkoutDays(workouts, start, end) }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        AppCardHeader(stringResource(R.string.health_workouts_title))
+        val title = importedWorkoutsTitle(workouts, R.string.health_workouts_title)
+        // The texts about Health Connect don't fit workouts from COROS alone.
+        val hasHealth = remember(workouts) { workouts.any { !it.isFromCoros } }
+        AppCardHeader(title)
         if (days.isEmpty()) {
-            AppEmptyState(Icons.Filled.Watch, stringResource(R.string.health_workouts_no_range), color = AppMeaning.EnergyBurn)
+            val empty = if (hasHealth) R.string.health_workouts_no_range else R.string.workout_day_empty_title
+            AppEmptyState(Icons.Filled.Watch, stringResource(empty), color = AppMeaning.EnergyBurn)
         } else {
             val summary = remember(days) { importedWorkoutSummary(days) }
             StatColumns(
@@ -118,15 +123,16 @@ internal fun ImportedWorkoutProgressSection(
             }
             DailyBarChart(
                 values = days.map { it.date to it.sessionCount },
-                contentDescription = stringResource(
+                contentDescription = if (workouts.none { it.isFromCoros }) stringResource(
                     R.string.health_workouts_chart_description,
                     dateFormatter.format(days.first().date),
                     dateFormatter.format(days.last().date),
                     summary.sessions
-                )
+                ) else "$title, ${dateFormatter.format(days.first().date)} – ${dateFormatter.format(days.last().date)}, " +
+                    "${stringResource(R.string.health_workouts_stat_sessions)}: ${summary.sessions}"
             )
         }
-        ProgressNote(stringResource(R.string.health_workouts_footnote))
+        if (hasHealth) ProgressNote(stringResource(R.string.health_workouts_footnote))
     }
 }
 

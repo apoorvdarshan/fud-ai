@@ -8,6 +8,8 @@ import androidx.security.crypto.MasterKey
 import com.apoorvdarshan.calorietracker.models.AIProvider
 import com.apoorvdarshan.calorietracker.models.SpeechProvider
 import com.apoorvdarshan.calorietracker.services.ai.CustomHeader
+import com.apoorvdarshan.calorietracker.services.coros.CorosSession
+import com.apoorvdarshan.calorietracker.services.coros.PendingCorosSignIn
 import com.apoorvdarshan.calorietracker.services.signin.HuggingFaceSession
 import com.apoorvdarshan.calorietracker.services.signin.PendingAiSignIn
 import com.apoorvdarshan.calorietracker.services.signin.Pkce
@@ -115,6 +117,35 @@ class KeyStore internal constructor(private val prefs: SharedPreferences) {
         prefs.edit().remove(PENDING_SIGN_IN).commit()
     }
 
+    // COROS (shared/coros/README.md), under the same rules.
+
+    fun corosSession(): CorosSession? = json(COROS_SIGN_IN)
+
+    @Synchronized
+    fun saveCorosSession(session: CorosSession): Boolean =
+        prefs.edit().putString(COROS_SIGN_IN, Json.encodeToString(session)).commit()
+
+    /** Swaps [old] for [new], unless something else is saved by now, or nothing. */
+    @Synchronized
+    fun replaceCorosSession(old: CorosSession, new: CorosSession): Boolean = corosSession() == old && saveCorosSession(new)
+
+    /** Forgets the sign-in, and one that is open in the browser, and returns what was saved. */
+    @Synchronized
+    fun removeCorosSession(): CorosSession? {
+        val old = corosSession()
+        prefs.edit().remove(COROS_SIGN_IN).remove(PENDING_COROS_SIGN_IN).commit()
+        return old
+    }
+
+    fun pendingCorosSignIn(): PendingCorosSignIn? = json(PENDING_COROS_SIGN_IN)
+
+    fun savePendingCorosSignIn(pending: PendingCorosSignIn): Boolean =
+        prefs.edit().putString(PENDING_COROS_SIGN_IN, Json.encodeToString(pending)).commit()
+
+    fun clearPendingCorosSignIn() {
+        prefs.edit().remove(PENDING_COROS_SIGN_IN).commit()
+    }
+
     private inline fun <reified T> json(key: String): T? =
         load(key)?.let { runCatching { Json.decodeFromString<T>(it) }.getOrNull() }
 
@@ -192,6 +223,8 @@ class KeyStore internal constructor(private val prefs: SharedPreferences) {
         /** A hash of the key that came from the sign-in, so a key pasted later doesn't count as one. */
         private const val OPENROUTER_SIGN_IN = "ai_sign_in_openrouter"
         private const val PENDING_SIGN_IN = "ai_sign_in_pending"
+        private const val COROS_SIGN_IN = "coros_sign_in"
+        private const val PENDING_COROS_SIGN_IN = "coros_sign_in_pending"
         private const val CUSTOM_HEADERS = "custom_ai_headers"
         private const val STT_PREFIX = "speechApiKey_"
         private const val QWEN_LIVE_KEY = "qwen_live_api_key"

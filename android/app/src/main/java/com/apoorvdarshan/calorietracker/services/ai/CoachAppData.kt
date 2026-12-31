@@ -146,7 +146,8 @@ object CoachAppData {
         @Serializable
         data class Workout(
             val day: String,
-            val time: String,
+            /** Null when only the day is known. */
+            val time: String? = null,
             val activity: String,
             val minutes: Int,
             val calories: Int? = null,
@@ -303,11 +304,11 @@ object CoachAppData {
         // The newest when there are too many to list.
         answer["workouts"] = workouts.takeLast(MAXIMUM_ROWS).map { workout ->
             linkedMapOf<String, Any?>(
-                "date" to workout.day,
-                "time" to workout.time,
-                "activity" to workout.activity,
-                "minutes" to workout.minutes
+                "date" to workout.day
             ).apply {
+                workout.time?.let { put("time", it) }
+                put("activity", workout.activity)
+                put("minutes", workout.minutes)
                 workout.calories?.let { put("calories", it) }
                 workout.distanceMeters?.let { put("distance_km", rounded(it / 10) / 100) }
                 workout.source?.let { put("source", it) }

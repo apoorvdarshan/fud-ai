@@ -17,7 +17,6 @@ import com.apoorvdarshan.calorietracker.models.ExerciseLiftSet
 import com.apoorvdarshan.calorietracker.models.Gender
 import com.apoorvdarshan.calorietracker.models.ExerciseTimerAction
 import com.apoorvdarshan.calorietracker.models.WorkoutIntensity
-import com.apoorvdarshan.calorietracker.models.ExerciseLiftDay
 import com.apoorvdarshan.calorietracker.models.ExerciseLiftHistory
 import com.apoorvdarshan.calorietracker.models.PlannedExercise
 import com.apoorvdarshan.calorietracker.models.WorkoutDate
@@ -100,7 +99,9 @@ class WorkoutsViewModel(app: Application) : AndroidViewModel(app) {
     private var exerciseImageStore: FoodImageStore? = null
     private var restTimer: WorkoutRestTimerController? = null
     private var repositoryJob: Job? = null
-    private var latestPersistedState = WorkoutPersistedState()
+    /** Everything saved, for the exercise screen. */
+    var latestPersistedState = WorkoutPersistedState()
+        private set
     private var lastExerciseLiftSets: Map<String, List<ExerciseLiftSet>> = emptyMap()
     private var exerciseLiftSummaryInputs: ExerciseLiftSummaryInputs? = null
     private var bodyWeightKg = 70.0
@@ -526,14 +527,6 @@ class WorkoutsViewModel(app: Application) : AndroidViewModel(app) {
         lastExerciseLiftSets[liftSummaryKey(itemId, name)]
             ?.let { ExerciseLiftHistory.formatSummary(it, workoutWeightUnit, repsText) }
             ?.takeIf { it.isNotEmpty() }
-
-    fun exerciseLiftHistory(itemId: String, name: String): List<ExerciseLiftDay> =
-        ExerciseLiftHistory.history(
-            latestPersistedState,
-            itemId,
-            name,
-            WorkoutDate.key(diaryUiState.selectedDate)
-        )
 
     fun openDiaryExercise(exercise: PlannedExercise) {
         openExerciseSnapshot = exercise.asExerciseItem()

@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Fuerza</string>
+    <string name="gym_volume">Volumen</string>
+    <string name="gym_no_training">No hay entrenamiento de fuerza en este periodo</string>
+    <string name="gym_chart_note">Cada barra es una semana.</string>
+    <string name="gym_volume_note">El volumen es la suma de peso × repeticiones.</string>
+    <string name="gym_muscle_sets">Series por músculo a la semana</string>
+    <string name="gym_muscle_note">La media de este periodo. Solo cuentan los músculos principales de cada ejercicio.</string>
+    <string name="gym_exercises">Ejercicios</string>
+    <string name="gym_show_all">Mostrar todo</string>
+    <string name="gym_estimated_max">Máximo estimado a una repetición</string>
+    <string name="gym_estimated_max_note">Lo máximo que probablemente podrías levantar una vez, calculado a partir del peso y las repeticiones. Solo cuentan las series de hasta 12 repeticiones.</string>
+    <string name="gym_records">Récords</string>
+    <string name="gym_heaviest_weight">Peso más alto</string>
+    <string name="gym_best_estimated_max">Mejor máximo estimado a una repetición</string>
+    <string name="gym_most_reps">Más repeticiones en una serie</string>
+    <string name="gym_best_volume">Mayor volumen en un día</string>
+</resources>

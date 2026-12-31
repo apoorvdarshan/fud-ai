@@ -35,8 +35,8 @@ class SharedExample(val value: JsonElement) {
     override fun toString(): String = value.toString()
 
     companion object {
-        fun load(topic: String): SharedExample {
-            val path = "shared/$topic/examples.json"
+        fun load(topic: String, file: String = "examples.json"): SharedExample {
+            val path = "shared/$topic/$file"
             var dir = File("").absoluteFile
             while (!File(dir, path).exists()) dir = dir.parentFile ?: error("$path not found")
             return SharedExample(Json.parseToJsonElement(File(dir, path).readText()))

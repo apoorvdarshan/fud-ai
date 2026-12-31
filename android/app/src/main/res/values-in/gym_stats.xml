@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Kekuatan</string>
+    <string name="gym_volume">Volume</string>
+    <string name="gym_no_training">Tidak ada latihan kekuatan dalam rentang ini</string>
+    <string name="gym_chart_note">Setiap batang adalah satu minggu.</string>
+    <string name="gym_volume_note">Volume adalah jumlah dari berat × repetisi.</string>
+    <string name="gym_muscle_sets">Set untuk tiap otot per minggu</string>
+    <string name="gym_muscle_note">Rata-rata untuk rentang waktu ini. Hanya otot utama dari suatu gerakan yang dihitung.</string>
+    <string name="gym_exercises">Gerakan</string>
+    <string name="gym_show_all">Tampilkan semua</string>
+    <string name="gym_estimated_max">Perkiraan maksimum satu repetisi</string>
+    <string name="gym_estimated_max_note">Berat terbesar yang mungkin bisa kamu angkat sekali, dihitung dari berat dan repetisi. Hanya set hingga 12 repetisi yang dihitung.</string>
+    <string name="gym_records">Rekor</string>
+    <string name="gym_heaviest_weight">Beban terberat</string>
+    <string name="gym_best_estimated_max">Perkiraan maksimum satu repetisi terbaik</string>
+    <string name="gym_most_reps">Repetisi terbanyak dalam satu set</string>
+    <string name="gym_best_volume">Volume terbanyak dalam sehari</string>
+</resources>

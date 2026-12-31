@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Güc</string>
+    <string name="gym_volume">Həcm</string>
+    <string name="gym_no_training">Bu aralıqda güc məşqi yoxdur</string>
+    <string name="gym_chart_note">Hər sütun bir həftədir.</string>
+    <string name="gym_volume_note">Həcm çəki × təkrarların cəmidir.</string>
+    <string name="gym_muscle_sets">Həftədə hər əzələ üçün setlər</string>
+    <string name="gym_muscle_note">Bu aralığın ortası. Hərəkətin yalnız əsas əzələləri sayılır.</string>
+    <string name="gym_exercises">Hərəkətlər</string>
+    <string name="gym_show_all">Hamısını göstər</string>
+    <string name="gym_estimated_max">Bir təkrar üçün təxmini maksimum</string>
+    <string name="gym_estimated_max_note">Bir dəfəyə, ehtimal ki, qaldıra biləcəyiniz ən böyük çəki; çəki və təkrarlardan hesablanır. Yalnız 12 təkrara qədər olan setlər sayılır.</string>
+    <string name="gym_records">Rekordlar</string>
+    <string name="gym_heaviest_weight">Ən ağır çəki</string>
+    <string name="gym_best_estimated_max">Bir təkrar üçün ən yaxşı təxmini maksimum</string>
+    <string name="gym_most_reps">Bir setdə ən çox təkrar</string>
+    <string name="gym_best_volume">Bir gündə ən böyük həcm</string>
+</resources>

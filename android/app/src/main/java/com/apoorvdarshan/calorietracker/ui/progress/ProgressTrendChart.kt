@@ -41,6 +41,8 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -143,7 +145,8 @@ internal fun DrawScope.drawInspector(x: Float, y: Float?, surface: Color) {
  * The line for weight and body fat: the readings, the goal as a dashed line, and the value under
  * the finger while it is dragged sideways. [readings] are in the unit shown, oldest first;
  * [margin] is the least room above and below them. With a [trend], the smooth line over the
- * readings, the readings themselves are paler.
+ * readings, the readings themselves are paler. With [everyReading], every one
+ * of them has a dot and straight lines join them, however many there are.
  */
 @Composable
 internal fun TrendChart(
@@ -152,7 +155,10 @@ internal fun TrendChart(
     margin: Double,
     valueText: (Double) -> String,
     tickText: (Double) -> String = ::formatTick,
-    trend: List<TrendPoint> = emptyList()
+    trend: List<TrendPoint> = emptyList(),
+    everyReading: Boolean = false,
+    color: Color = AppColors.Calorie,
+    contentDescription: String? = null
 ) {
     val ticks = remember(readings, goal) {
         val values = readings.map { it.value } + listOfNotNull(goal)
@@ -178,9 +184,9 @@ internal fun TrendChart(
     val inspectorDateFormat = remember(zone) { mediumDateFormatter().withZone(zone) }
     // Dense ranges plot bucket averages so the line stays a readable curve;
     // dots only render while there is air between them.
-    val points = remember(readings) { downsampleTrend(readings) }
+    val points = remember(readings, everyReading) { if (everyReading) readings else downsampleTrend(readings) }
     val trendPoints = remember(trend) { downsampleTrend(trend) }
-    val readingColor = if (trend.isEmpty()) AppColors.Calorie else AppColors.Calorie.copy(alpha = ReadingsAlpha)
+    val readingColor = if (trend.isEmpty()) color else color.copy(alpha = ReadingsAlpha)
     var selectedIndex by remember(points) { mutableStateOf<Int?>(null) }
     val selectedPoint = selectedIndex?.let(points::getOrNull)
     val haptic = LocalHapticFeedback.current
@@ -205,7 +211,9 @@ internal fun TrendChart(
         )
 
         Canvas(
-            Modifier.fillMaxSize().pointerInput(points, plotWidth) {
+            Modifier.fillMaxSize().semantics {
+                if (contentDescription != null) this.contentDescription = contentDescription
+            }.pointerInput(points, plotWidth) {
                 scrubHorizontally(
                     onMove = { x ->
                         val nearest = points.indices.minByOrNull { abs(xOf(points[it], plotWidth) - x) }
@@ -231,18 +239,18 @@ internal fun TrendChart(
             val offsets = points.map { Offset(xOf(it, size.width), y(it.value)) }
             // The smoothed curve can pass the value range a touch between points: it stays in the plot.
             clipRect {
-                drawPath(
+                if (!everyReading) drawPath(
                     smoothTrendAreaPath(offsets, size.height),
                     brush = Brush.verticalGradient(
                         listOf(AppColors.Calorie.copy(alpha = 0.14f), AppColors.Calorie.copy(alpha = 0f))
                     )
                 )
                 drawPath(
-                    smoothTrendPath(offsets), readingColor,
+                    if (everyReading) straightPath(offsets) else smoothTrendPath(offsets), readingColor,
                     style = Stroke(width = (if (trend.isEmpty()) 2.5 else 1.5).dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 )
-                if (points.size <= 14) {
-                    val radius = (if (trend.isEmpty()) 3.2 else 2.6).dp.toPx()
+                if (everyReading || points.size <= 14) {
+                    val radius = (if (points.size > 26) 1.8 else if (trend.isEmpty()) 3.2 else 2.6).dp.toPx()
                     offsets.forEach { drawCircle(readingColor, radius = radius, center = it) }
                 }
                 if (trendPoints.isNotEmpty()) drawPath(

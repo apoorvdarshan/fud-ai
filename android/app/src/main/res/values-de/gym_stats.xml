@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Kraft</string>
+    <string name="gym_volume">Volumen</string>
+    <string name="gym_no_training">Kein Krafttraining in diesem Zeitraum</string>
+    <string name="gym_chart_note">Jeder Balken ist eine Woche.</string>
+    <string name="gym_volume_note">Volumen ist Gewicht × Wiederholungen, zusammengezählt.</string>
+    <string name="gym_muscle_sets">Sätze pro Muskel und Woche</string>
+    <string name="gym_muscle_note">Der Durchschnitt für diesen Zeitraum. Nur die Hauptmuskeln einer Übung zählen.</string>
+    <string name="gym_exercises">Übungen</string>
+    <string name="gym_show_all">Alle anzeigen</string>
+    <string name="gym_estimated_max">Geschätztes Maximum für eine Wiederholung</string>
+    <string name="gym_estimated_max_note">So viel könntest du wahrscheinlich einmal heben, berechnet aus Gewicht und Wiederholungen. Nur Sätze mit bis zu 12 Wiederholungen zählen.</string>
+    <string name="gym_records">Rekorde</string>
+    <string name="gym_heaviest_weight">Schwerstes Gewicht</string>
+    <string name="gym_best_estimated_max">Bestes geschätztes Maximum für eine Wiederholung</string>
+    <string name="gym_most_reps">Meiste Wiederholungen in einem Satz</string>
+    <string name="gym_best_volume">Meistes Volumen an einem Tag</string>
+</resources>

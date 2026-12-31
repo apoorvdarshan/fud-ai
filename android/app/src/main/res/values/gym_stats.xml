@@ -1,0 +1,19 @@
+<resources>
+    <!-- Strength stats over time (#881), by shared/gym-stats/README.md. Same wording as GymStats.xcstrings on iPhone. -->
+    <string name="gym_strength">Strength</string>
+    <string name="gym_volume">Volume</string>
+    <string name="gym_no_training">No strength training in this range</string>
+    <string name="gym_chart_note">Each bar is one week.</string>
+    <string name="gym_volume_note">Volume is weight × reps, added up.</string>
+    <string name="gym_muscle_sets">Sets for each muscle per week</string>
+    <string name="gym_muscle_note">The average for this time range. Only the main muscles of an exercise count.</string>
+    <string name="gym_exercises">Exercises</string>
+    <string name="gym_show_all">Show all</string>
+    <string name="gym_estimated_max">Estimated one-rep max</string>
+    <string name="gym_estimated_max_note">The most you could probably lift once, worked out from weight and reps. Only sets of up to 12 reps count.</string>
+    <string name="gym_records">Records</string>
+    <string name="gym_heaviest_weight">Heaviest weight</string>
+    <string name="gym_best_estimated_max">Best estimated one-rep max</string>
+    <string name="gym_most_reps">Most reps in a set</string>
+    <string name="gym_best_volume">Most volume in a day</string>
+</resources>

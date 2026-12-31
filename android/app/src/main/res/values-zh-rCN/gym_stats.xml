@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">力量</string>
+    <string name="gym_volume">训练量</string>
+    <string name="gym_no_training">此时间段内没有力量训练</string>
+    <string name="gym_chart_note">每根柱代表一周。</string>
+    <string name="gym_volume_note">训练量是重量 × 次数的总和。</string>
+    <string name="gym_muscle_sets">每周各肌肉的组数</string>
+    <string name="gym_muscle_note">此时间段的平均值。只计入动作的主要肌群。</string>
+    <string name="gym_exercises">动作</string>
+    <string name="gym_show_all">显示全部</string>
+    <string name="gym_estimated_max">估算单次最大重量</string>
+    <string name="gym_estimated_max_note">你大概能举起一次的最大重量，根据重量和次数算出。只计入不超过 12 次的组。</string>
+    <string name="gym_records">最佳记录</string>
+    <string name="gym_heaviest_weight">最大重量</string>
+    <string name="gym_best_estimated_max">最佳估算单次最大重量</string>
+    <string name="gym_most_reps">单组最多次数</string>
+    <string name="gym_best_volume">单日最大训练量</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Síla</string>
+    <string name="gym_volume">Objem</string>
+    <string name="gym_no_training">V tomto období není žádný silový trénink</string>
+    <string name="gym_chart_note">Každý sloupec je jeden týden.</string>
+    <string name="gym_volume_note">Objem je součet váhy × opakování.</string>
+    <string name="gym_muscle_sets">Série na každý sval za týden</string>
+    <string name="gym_muscle_note">Průměr za toto období. Počítají se jen hlavní svaly cviku.</string>
+    <string name="gym_exercises">Cviky</string>
+    <string name="gym_show_all">Zobrazit vše</string>
+    <string name="gym_estimated_max">Odhadované maximum na jedno opakování</string>
+    <string name="gym_estimated_max_note">Největší váha, kterou se ti nejspíš podaří zvednout jednou, spočítaná z váhy a opakování. Počítají se jen série do 12 opakování.</string>
+    <string name="gym_records">Rekordy</string>
+    <string name="gym_heaviest_weight">Nejtěžší váha</string>
+    <string name="gym_best_estimated_max">Nejlepší odhadované maximum na jedno opakování</string>
+    <string name="gym_most_reps">Nejvíc opakování v sérii</string>
+    <string name="gym_best_volume">Největší objem za den</string>
+</resources>

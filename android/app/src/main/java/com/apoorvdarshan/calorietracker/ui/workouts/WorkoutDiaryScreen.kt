@@ -750,8 +750,9 @@ internal fun WorkoutDiaryScreen(
         WorkoutExerciseHistorySheet(
             request = request,
             selectedDate = state.selectedDate,
+            before = state.selectedDate,
             weightUnit = state.weightUnit,
-            history = viewModel.exerciseLiftHistory(request.itemId, request.name),
+            workouts = viewModel.latestPersistedState,
             onDismiss = { historyRequest = null }
         )
     }

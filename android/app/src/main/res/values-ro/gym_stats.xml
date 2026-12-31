@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Forță</string>
+    <string name="gym_volume">Volum</string>
+    <string name="gym_no_training">Niciun antrenament de forță în acest interval</string>
+    <string name="gym_chart_note">Fiecare bară este o săptămână.</string>
+    <string name="gym_volume_note">Volumul este suma greutate × repetări.</string>
+    <string name="gym_muscle_sets">Serii pentru fiecare mușchi pe săptămână</string>
+    <string name="gym_muscle_note">Media pentru acest interval. Se numără doar mușchii principali ai unui exercițiu.</string>
+    <string name="gym_exercises">Exerciții</string>
+    <string name="gym_show_all">Arată tot</string>
+    <string name="gym_estimated_max">Maxim estimat pentru o repetare</string>
+    <string name="gym_estimated_max_note">Cea mai mare greutate pe care ai putea-o ridica probabil o dată, calculată din greutate și repetări. Se numără doar seriile de cel mult 12 repetări.</string>
+    <string name="gym_records">Recorduri</string>
+    <string name="gym_heaviest_weight">Cea mai mare greutate</string>
+    <string name="gym_best_estimated_max">Cel mai bun maxim estimat pentru o repetare</string>
+    <string name="gym_most_reps">Cele mai multe repetări într-o serie</string>
+    <string name="gym_best_volume">Cel mai mare volum într-o zi</string>
+</resources>

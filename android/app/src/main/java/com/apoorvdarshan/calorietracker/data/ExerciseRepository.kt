@@ -33,6 +33,10 @@ class ExerciseRepository private constructor(
     val availableMechanics: List<String> by lazy { sortedUnique(exercises.map { it.mechanic }) }
     val availableCategories: List<String> by lazy { sortedUnique(exercises.map { it.category }) }
 
+    val cardioIds: Set<String> by lazy {
+        exercises.filter { it.category.equals("cardio", ignoreCase = true) }.mapTo(mutableSetOf()) { it.id }
+    }
+
     /** Categories ordered by exercise count (desc), then name (asc) — mirrors iOS availableCategoryCounts. */
     val availableCategoriesByCount: List<String> by lazy {
         exercises.groupingBy { it.category }.eachCount()

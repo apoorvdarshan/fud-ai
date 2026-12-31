@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">القوة</string>
+    <string name="gym_volume">الحجم</string>
+    <string name="gym_no_training">لا توجد تمارين قوة في هذه الفترة</string>
+    <string name="gym_chart_note">كل عمود يمثل أسبوعًا واحدًا.</string>
+    <string name="gym_volume_note">الحجم هو مجموع الوزن × التكرارات.</string>
+    <string name="gym_muscle_sets">مجموعات كل عضلة في الأسبوع</string>
+    <string name="gym_muscle_note">المتوسط خلال هذه الفترة. تُحتسب العضلات الأساسية للتمرين فقط.</string>
+    <string name="gym_exercises">التمارين</string>
+    <string name="gym_show_all">عرض الكل</string>
+    <string name="gym_estimated_max">الحد الأقصى المقدّر لتكرار واحد</string>
+    <string name="gym_estimated_max_note">أقصى وزن يُحتمل أن ترفعه مرة واحدة، محسوبًا من الوزن والتكرارات. تُحتسب فقط المجموعات التي لا تزيد على 12 تكرارًا.</string>
+    <string name="gym_records">الأرقام القياسية</string>
+    <string name="gym_heaviest_weight">أثقل وزن</string>
+    <string name="gym_best_estimated_max">أفضل حد أقصى مقدّر لتكرار واحد</string>
+    <string name="gym_most_reps">أكثر تكرارات في مجموعة</string>
+    <string name="gym_best_volume">أكبر حجم في يوم</string>
+</resources>

@@ -1,9 +1,15 @@
 package com.apoorvdarshan.calorietracker.ui.workouts
 
 import android.content.res.Resources
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import com.apoorvdarshan.calorietracker.R
 import com.apoorvdarshan.calorietracker.data.ExerciseItem
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 /** Presentation only: filter selections, saved workouts and imports retain their canonical keys. */
@@ -89,6 +95,16 @@ internal class ExerciseLabels(
             )
         }
     }
+}
+
+/** The labels in the app's language, read off the main thread; the English names until then. */
+@Composable
+internal fun rememberExerciseLabels(): ExerciseLabels {
+    val resources = LocalResources.current
+    val locales = LocalConfiguration.current.locales.toLanguageTags()
+    return produceState(ExerciseLabels(), resources, locales) {
+        value = withContext(Dispatchers.IO) { ExerciseLabels.load(resources) }
+    }.value
 }
 
 internal val LocalExerciseLabels = staticCompositionLocalOf { ExerciseLabels() }

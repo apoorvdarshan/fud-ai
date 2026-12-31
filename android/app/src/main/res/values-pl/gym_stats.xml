@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Siła</string>
+    <string name="gym_volume">Objętość</string>
+    <string name="gym_no_training">Brak treningu siłowego w tym okresie</string>
+    <string name="gym_chart_note">Każdy słupek to jeden tydzień.</string>
+    <string name="gym_volume_note">Objętość to suma ciężaru × powtórzeń.</string>
+    <string name="gym_muscle_sets">Serie na każdy mięsień w tygodniu</string>
+    <string name="gym_muscle_note">Średnia z tego okresu. Liczą się tylko główne mięśnie ćwiczenia.</string>
+    <string name="gym_exercises">Ćwiczenia</string>
+    <string name="gym_show_all">Pokaż wszystkie</string>
+    <string name="gym_estimated_max">Szacowane maksimum na jedno powtórzenie</string>
+    <string name="gym_estimated_max_note">Największy ciężar, jaki prawdopodobnie da się podnieść raz, wyliczony z ciężaru i powtórzeń. Liczą się tylko serie do 12 powtórzeń.</string>
+    <string name="gym_records">Rekordy</string>
+    <string name="gym_heaviest_weight">Największy ciężar</string>
+    <string name="gym_best_estimated_max">Najlepsze szacowane maksimum na jedno powtórzenie</string>
+    <string name="gym_most_reps">Najwięcej powtórzeń w serii</string>
+    <string name="gym_best_volume">Największa objętość w ciągu dnia</string>
+</resources>

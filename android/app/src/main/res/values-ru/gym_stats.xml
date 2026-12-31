@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Сила</string>
+    <string name="gym_volume">Объём</string>
+    <string name="gym_no_training">За этот период силовых тренировок нет</string>
+    <string name="gym_chart_note">Каждый столбик — одна неделя.</string>
+    <string name="gym_volume_note">Объём — это сумма веса × повторений.</string>
+    <string name="gym_muscle_sets">Подходы на каждую мышцу в неделю</string>
+    <string name="gym_muscle_note">Среднее за этот период. Учитываются только основные мышцы упражнения.</string>
+    <string name="gym_exercises">Упражнения</string>
+    <string name="gym_show_all">Показать все</string>
+    <string name="gym_estimated_max">Расчётный максимум на одно повторение</string>
+    <string name="gym_estimated_max_note">Самый большой вес, который вы, вероятно, смогли бы поднять один раз. Считается по весу и повторениям. Учитываются только подходы до 12 повторений.</string>
+    <string name="gym_records">Рекорды</string>
+    <string name="gym_heaviest_weight">Самый большой вес</string>
+    <string name="gym_best_estimated_max">Лучший расчётный максимум на одно повторение</string>
+    <string name="gym_most_reps">Больше всего повторений в подходе</string>
+    <string name="gym_best_volume">Наибольший объём за день</string>
+</resources>

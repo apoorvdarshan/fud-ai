@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Kracht</string>
+    <string name="gym_volume">Volume</string>
+    <string name="gym_no_training">Geen krachttraining in deze periode</string>
+    <string name="gym_chart_note">Elke balk is één week.</string>
+    <string name="gym_volume_note">Volume is gewicht × herhalingen, bij elkaar opgeteld.</string>
+    <string name="gym_muscle_sets">Sets per spier per week</string>
+    <string name="gym_muscle_note">Het gemiddelde voor deze periode. Alleen de belangrijkste spieren van een oefening tellen mee.</string>
+    <string name="gym_exercises">Oefeningen</string>
+    <string name="gym_show_all">Alles tonen</string>
+    <string name="gym_estimated_max">Geschat maximum voor één herhaling</string>
+    <string name="gym_estimated_max_note">Het meeste dat je waarschijnlijk één keer kunt tillen, berekend uit gewicht en herhalingen. Alleen sets tot en met 12 herhalingen tellen mee.</string>
+    <string name="gym_records">Records</string>
+    <string name="gym_heaviest_weight">Zwaarste gewicht</string>
+    <string name="gym_best_estimated_max">Beste geschatte maximum voor één herhaling</string>
+    <string name="gym_most_reps">Meeste herhalingen in een set</string>
+    <string name="gym_best_volume">Meeste volume op een dag</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">स्ट्रेंथ</string>
+    <string name="gym_volume">वॉल्यूम</string>
+    <string name="gym_no_training">इस अवधि में कोई स्ट्रेंथ ट्रेनिंग नहीं</string>
+    <string name="gym_chart_note">हर बार एक सप्ताह है।</string>
+    <string name="gym_volume_note">वॉल्यूम यानी वज़न × रेप्स का जोड़।</string>
+    <string name="gym_muscle_sets">हर सप्ताह हर मांसपेशी के सेट</string>
+    <string name="gym_muscle_note">इस अवधि का औसत। एक्सरसाइज़ की सिर्फ़ मुख्य मांसपेशियां गिनी जाती हैं।</string>
+    <string name="gym_exercises">एक्सरसाइज़</string>
+    <string name="gym_show_all">सभी दिखाएं</string>
+    <string name="gym_estimated_max">एक रेप का अनुमानित अधिकतम</string>
+    <string name="gym_estimated_max_note">एक बार में आप शायद ज़्यादा से ज़्यादा इतना उठा सकते हैं, जो वज़न और रेप्स से निकाला गया है। सिर्फ़ 12 रेप्स तक के सेट गिने जाते हैं।</string>
+    <string name="gym_records">रिकॉर्ड</string>
+    <string name="gym_heaviest_weight">सबसे भारी वज़न</string>
+    <string name="gym_best_estimated_max">एक रेप का सबसे अच्छा अनुमानित अधिकतम</string>
+    <string name="gym_most_reps">एक सेट में सबसे ज़्यादा रेप्स</string>
+    <string name="gym_best_volume">एक दिन में सबसे ज़्यादा वॉल्यूम</string>
+</resources>

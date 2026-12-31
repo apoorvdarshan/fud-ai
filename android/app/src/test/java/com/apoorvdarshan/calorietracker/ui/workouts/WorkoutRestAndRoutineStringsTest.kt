@@ -6,9 +6,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** The rest timer and routines (#433) ship in English plus all 19 app languages. */
+/** The rest timer, routines (#433) and strength stats (#881) ship in English plus all 19 app languages. */
 class WorkoutRestAndRoutineStringsTest {
-    private val files = listOf("workout_rest_timer.xml", "workout_routines.xml")
+    private val files = listOf("workout_rest_timer.xml", "workout_routines.xml", "gym_stats.xml")
     private val languageFolders = listOf(
         "values-ar", "values-az", "values-cs", "values-de", "values-es", "values-fr", "values-hi", "values-in",
         "values-it", "values-ja", "values-ko", "values-nl", "values-pl", "values-pt-rBR", "values-ro",

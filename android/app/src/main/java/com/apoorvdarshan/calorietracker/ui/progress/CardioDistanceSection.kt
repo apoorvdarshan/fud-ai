@@ -1,12 +1,9 @@
 package com.apoorvdarshan.calorietracker.ui.progress
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -19,7 +16,6 @@ import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Pool
 import androidx.compose.material.icons.filled.Rowing
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,21 +26,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,7 +47,6 @@ import com.apoorvdarshan.calorietracker.ui.components.AppCardHeader
 import com.apoorvdarshan.calorietracker.ui.components.AppChip
 import com.apoorvdarshan.calorietracker.ui.components.AppEmptyState
 import com.apoorvdarshan.calorietracker.ui.components.AppMeaning
-import com.apoorvdarshan.calorietracker.ui.util.mediumDateFormatter
 import com.apoorvdarshan.calorietracker.ui.workouts.CardioText
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -169,8 +156,9 @@ private fun DistanceChart(weeks: List<CardioDistanceWeek>, sport: CardioSport, m
     val values = weeks.map { it.meters / unit.meters }
     val ticks = remember(values) { niceAxisTicks(0.0, values.max(), count = 5, coverBounds = true) }
     WeekChart(
-        weeks, ticks, ::formatTick,
+        weeks.map { it.start }, ticks, ::formatTick,
         title = stringResource(R.string.cardio_distance),
+        hasValue = { weeks[it].meters > 0 },
         valueText = { CardioText.distance(resources, weeks[it].meters, sport, metric) }
     ) { centre, slot, selected ->
         drawBars(values.map { it / ticks.last() }, centre, slot, color, selected)
@@ -186,8 +174,10 @@ private fun RateChart(weeks: List<CardioDistanceWeek>, sport: CardioSport, metri
     val rates = weeks.map { it.rate(rate, metric) }
     val ticks = remember(rates) { cardioRateTicks(rate, rates.filterNotNull()) }
     WeekChart(
-        weeks, ticks, tickText = { CardioDistance.rateText(rate, abs(it), resources.configuration.locales[0]) },
+        weeks.map { it.start }, ticks,
+        tickText = { CardioDistance.rateText(rate, abs(it), resources.configuration.locales[0]) },
         title = stringResource(CardioText.rateName(rate)),
+        hasValue = { weeks[it].meters > 0 },
         valueText = { index -> rates[index]?.let { CardioText.rate(resources, rate, it, metric) } }
     ) { centre, _, selected ->
         val points = rates.mapIndexedNotNull { index, value ->
@@ -226,63 +216,4 @@ internal fun cardioRateTicks(rate: CardioRate, rates: List<Double>): List<Double
     val first = floor(from / step).toLong()
     val last = ceil(to / step).toLong()
     return (last downTo first).map { -it * step }
-}
-
-/** One place per week on the shared plot. A tap or a sideways drag shows a week's value. */
-@Composable
-private fun WeekChart(
-    weeks: List<CardioDistanceWeek>,
-    ticks: List<Double>,
-    tickText: (Double) -> String,
-    title: String,
-    valueText: (Int) -> String?,
-    draw: DrawScope.(centre: (Int) -> Float, slot: Float, selected: Int?) -> Unit
-) {
-    val grid = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.09f)
-    val axisWidth = chartAxisWidth(44.dp)
-    val density = LocalDensity.current
-    val haptic = LocalHapticFeedback.current
-    val dateFormat = remember { mediumDateFormatter() }
-    var selectedIndex by remember(weeks) { mutableStateOf<Int?>(null) }
-    val selected = selectedIndex?.takeIf { it in weeks.indices && valueText(it) != null }
-    val spoken = title + ". " + weeks.indices.filter { weeks[it].meters > 0 }
-        .mapNotNull { index -> valueText(index)?.let { "${dateFormat.format(weeks[index].start)}: $it" } }
-        .joinToString("; ")
-    ProgressPlot(
-        ticks, axisWidth, tickText,
-        dates = { BarDateLabels(weeks.map { it.start }, Modifier.padding(end = axisWidth)) }
-    ) {
-        val plotWidth = with(density) { maxWidth.toPx() }
-        val (startX, barWidth, gap) = calorieBarGeometry(plotWidth, weeks.size, with(density) { MaxBarWidth.toPx() })
-        fun centre(index: Int) = startX + index * (barWidth + gap) + barWidth / 2f
-        fun select(x: Float) {
-            val index = calorieBarIndexAt(x, startX, barWidth, gap, weeks.size) ?: return
-            if (index != selectedIndex) {
-                selectedIndex = index
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            }
-        }
-        Canvas(
-            Modifier.fillMaxSize()
-                .semantics { contentDescription = spoken }
-                .pointerInput(weeks, plotWidth) {
-                    detectTapGestures { offset ->
-                        val index = calorieBarIndexAt(offset.x, startX, barWidth, gap, weeks.size)
-                        if (index == null || index == selectedIndex) selectedIndex = null else select(offset.x)
-                    }
-                }
-                .pointerInput(weeks, plotWidth) { scrubHorizontally(onMove = ::select, onEnd = { selectedIndex = null }) }
-        ) {
-            val span = ticks.last() - ticks.first()
-            ticks.forEach { tick ->
-                val y = size.height - ((tick - ticks.first()) / span).toFloat() * size.height
-                drawLine(grid, Offset(0f, y), Offset(size.width, y), strokeWidth = 1f)
-            }
-            draw(::centre, barWidth + gap, selected)
-            selected?.let { drawInspector(centre(it), y = null, surface = Color.Unspecified) }
-        }
-        selected?.let { index ->
-            ProgressChartBubble(dateFormat.format(weeks[index].start), valueText(index).orEmpty(), centre(index))
-        }
-    }
 }

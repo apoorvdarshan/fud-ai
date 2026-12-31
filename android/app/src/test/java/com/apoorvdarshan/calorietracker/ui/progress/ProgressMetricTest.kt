@@ -58,6 +58,16 @@ class ProgressMetricTest {
     }
 
     @Test
+    fun strengthComesAfterWorkoutsAndOnlyWithACountedSet() {
+        assertEquals(
+            listOf(ProgressMetric.WEIGHT, ProgressMetric.WORKOUTS, ProgressMetric.STRENGTH, ProgressMetric.DISTANCE),
+            availableProgressMetrics(
+                bodyFatAvailable = false, workoutHistoryAvailable = true, distanceAvailable = true, strengthAvailable = true
+            )
+        )
+    }
+
+    @Test
     fun progressStatsSwitchToTwoRowsAtAccessibilityFontScale() {
         assertFalse(shouldUseTwoRowProgressStats(1.0f))
         assertFalse(shouldUseTwoRowProgressStats(1.19f))

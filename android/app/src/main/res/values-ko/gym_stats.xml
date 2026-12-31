@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">근력</string>
+    <string name="gym_volume">볼륨</string>
+    <string name="gym_no_training">이 기간에는 근력 운동이 없습니다</string>
+    <string name="gym_chart_note">막대 하나가 한 주입니다.</string>
+    <string name="gym_volume_note">볼륨은 무게 × 횟수를 모두 더한 값입니다.</string>
+    <string name="gym_muscle_sets">근육별 주당 세트 수</string>
+    <string name="gym_muscle_note">이 기간의 평균입니다. 운동의 주요 근육만 셉니다.</string>
+    <string name="gym_exercises">운동 종목</string>
+    <string name="gym_show_all">모두 보기</string>
+    <string name="gym_estimated_max">예상 1회 최대 무게</string>
+    <string name="gym_estimated_max_note">한 번 들 수 있을 것으로 보이는 최대 무게로, 무게와 횟수로 계산합니다. 12회 이하의 세트만 셉니다.</string>
+    <string name="gym_records">최고 기록</string>
+    <string name="gym_heaviest_weight">가장 무거운 무게</string>
+    <string name="gym_best_estimated_max">최고 예상 1회 최대 무게</string>
+    <string name="gym_most_reps">한 세트 최다 횟수</string>
+    <string name="gym_best_volume">하루 최대 볼륨</string>
+</resources>

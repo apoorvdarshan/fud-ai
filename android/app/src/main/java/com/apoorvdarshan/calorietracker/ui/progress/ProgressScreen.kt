@@ -2,6 +2,15 @@ package com.apoorvdarshan.calorietracker.ui.progress
 
 import com.apoorvdarshan.calorietracker.models.CardioDistanceEntry
 import com.apoorvdarshan.calorietracker.models.CardioDistanceProgress
+import com.apoorvdarshan.calorietracker.data.ExerciseRepository
+import com.apoorvdarshan.calorietracker.models.GymDay
+import com.apoorvdarshan.calorietracker.models.GymOverview
+import com.apoorvdarshan.calorietracker.models.GymStats
+import com.apoorvdarshan.calorietracker.models.WorkoutWeightUnit
+import com.apoorvdarshan.calorietracker.ui.workouts.LocalExerciseLabels
+import com.apoorvdarshan.calorietracker.ui.workouts.WorkoutExerciseHistoryRequest
+import com.apoorvdarshan.calorietracker.ui.workouts.WorkoutExerciseHistorySheet
+import com.apoorvdarshan.calorietracker.ui.workouts.rememberExerciseLabels
 import com.apoorvdarshan.calorietracker.ui.components.ScrollEdge
 import com.apoorvdarshan.calorietracker.ui.components.glassBackdrop
 import com.apoorvdarshan.calorietracker.ui.components.rememberGlassBackdrop
@@ -36,6 +45,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -165,7 +175,10 @@ fun ProgressScreen(container: AppContainer, showChallengesInitially: Boolean = f
         Box(Modifier.fillMaxSize().glassBackdrop(backdrop, MaterialTheme.colorScheme.background)) {
             destinationState.SaveableStateProvider(destination.name) {
                 when (destination) {
-                    ProgressDestination.MY_PROGRESS -> MyProgressContent(container, topInset = headerHeight)
+                    // The Strength section names exercises and muscles.
+                    ProgressDestination.MY_PROGRESS -> CompositionLocalProvider(LocalExerciseLabels provides rememberExerciseLabels()) {
+                        MyProgressContent(container, topInset = headerHeight)
+                    }
                     ProgressDestination.WEEKLY_CHALLENGE -> WeeklyChallengeScreen(container, topInset = headerHeight)
                     ProgressDestination.HEALTH -> MyProgressContent(container, healthOnly = true, topInset = headerHeight)
                 }
@@ -339,14 +352,32 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
             CardioDistanceProgress.entries(state.dayPlans, state.completedSessions, importedWorkouts)
         }
     }
+    // null until worked out, like the distances.
+    val gymDays by androidx.compose.runtime.produceState<List<GymDay>?>(null, workoutState, foregroundEpoch) {
+        val state = workoutState ?: return@produceState
+        value = if (healthOnly || state.completedSessions.isEmpty()) emptyList() else withContext(Dispatchers.Default) {
+            GymStats.days(state, GymStats.cardioIds(state, ExerciseRepository.get(container.appContext).cardioIds))
+        }
+    }
+    val firstDayOfWeek = if (weekStartsOnMonday) java.time.DayOfWeek.MONDAY else java.time.DayOfWeek.SUNDAY
+    val gymOverview by androidx.compose.runtime.produceState<GymOverview?>(
+        null, gymDays, selectedMetric, rangeStartDate, rangeEndDate, firstDayOfWeek
+    ) {
+        val days = gymDays?.takeIf { selectedMetric == ProgressMetric.STRENGTH } ?: return@produceState
+        value = withContext(Dispatchers.Default) {
+            GymStats.overview(days, rangeStartDate, minOf(rangeEndDate, LocalDate.now()), firstDayOfWeek)
+        }
+    }
+    var openGymExercise by remember { mutableStateOf<WorkoutExerciseHistoryRequest?>(null) }
     val availableMetrics = availableProgressMetrics(
         bodyFatAvailable = bodyFatAvailable,
         workoutHistoryAvailable = reliableWorkoutBurnSessions.isNotEmpty() || importedWorkouts.isNotEmpty(),
         stepsAvailable = stepsReadable == true,
-        distanceAvailable = distanceEntries?.let { CardioDistanceProgress.sports(it).isNotEmpty() } == true
+        distanceAvailable = distanceEntries?.let { CardioDistanceProgress.sports(it).isNotEmpty() } == true,
+        strengthAvailable = gymDays?.let { GymStats.hasRecentWork(it) } == true
     )
-    LaunchedEffect(availableMetrics, selectedMetric, stepsReadable, distanceEntries == null) {
-        if (stepsReadable != null && distanceEntries != null && selectedMetric !in availableMetrics) {
+    LaunchedEffect(availableMetrics, selectedMetric, stepsReadable, distanceEntries == null, gymDays == null) {
+        if (stepsReadable != null && distanceEntries != null && gymDays != null && selectedMetric !in availableMetrics) {
             selectedMetric = ProgressMetric.WEIGHT
         }
     }
@@ -601,6 +632,12 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                             )
                         }
                     }
+                    ProgressMetric.STRENGTH -> gymOverview?.let { overview ->
+                        strengthSection(
+                            overview, WorkoutWeightUnit.fromStorage(weightUnit),
+                            onOpen = { openGymExercise = it }
+                        )
+                    }
                     ProgressMetric.DISTANCE -> distanceEntries?.let { entries ->
                         item {
                             AppCard {
@@ -609,7 +646,7 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                                     start = rangeStartDate,
                                     end = minOf(rangeEndDate, LocalDate.now()),
                                     metric = heightUnit != "ftin",
-                                    firstDayOfWeek = if (weekStartsOnMonday) java.time.DayOfWeek.MONDAY else java.time.DayOfWeek.SUNDAY
+                                    firstDayOfWeek = firstDayOfWeek
                                 )
                             }
                         }
@@ -655,7 +692,7 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
                             )
                         }
                     }
-                    ProgressMetric.STEPS, ProgressMetric.DISTANCE -> Unit
+                    ProgressMetric.STEPS, ProgressMetric.DISTANCE, ProgressMetric.STRENGTH -> Unit
                 }
 
                 ui.weightForecast?.let { forecast ->
@@ -819,6 +856,16 @@ private fun MyProgressContent(container: AppContainer, healthOnly: Boolean = fal
             useMetricDistance = heightUnit != "ftin",
             onRequestDelete = { workoutPendingDelete = it },
             onDismiss = { showAllWorkouts = false }
+        )
+    }
+    openGymExercise?.let { request ->
+        WorkoutExerciseHistorySheet(
+            request = request,
+            selectedDate = LocalDate.now(),
+            before = LocalDate.now().plusDays(1),
+            weightUnit = WorkoutWeightUnit.fromStorage(weightUnit),
+            workouts = workoutState ?: return@let,
+            onDismiss = { openGymExercise = null }
         )
     }
     if (showImportedWorkouts) {

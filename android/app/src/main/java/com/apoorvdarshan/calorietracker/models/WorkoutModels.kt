@@ -779,15 +779,13 @@ object ExerciseLiftHistory {
         limit: Int = 90
     ): List<ExerciseLiftDay> {
         val before = WorkoutDate.requireKey(beforeDateKey)
-        val dateKeys = state.completedSessions
-            .map { it.diaryDateKey }
-            .distinct()
-            .filter { it < before }
-            .sortedDescending()
+        val sessionsByDay = state.completedSessions
+            .filter { it.diaryDateKey < before }
+            .groupBy { it.diaryDateKey }
         val results = mutableListOf<ExerciseLiftDay>()
-        for (key in dateKeys) {
+        for (key in sessionsByDay.keys.sortedDescending()) {
             if (results.size >= limit) break
-            val sets = liftSets(state, itemId, name, key)
+            val sets = liftSets(sessionsByDay.getValue(key), itemId, name)
             if (sets.isNotEmpty()) results += ExerciseLiftDay(key, sets)
         }
         return results
@@ -805,27 +803,25 @@ object ExerciseLiftHistory {
     }
 
     private fun liftSets(
-        state: WorkoutPersistedState,
+        sessionsOfDay: List<WorkoutSession>,
         itemId: String,
-        name: String,
-        dateKey: String
+        name: String
     ): List<ExerciseLiftSet> {
-        return preferredHistorySession(state, dateKey)
+        return preferredSession(sessionsOfDay)
             ?.exercises
             ?.firstOrNull { matches(itemId, name, it.itemId, it.name) }
             ?.let { performedSets(it.sets) }
             .orEmpty()
     }
 
-    private fun preferredHistorySession(state: WorkoutPersistedState, dateKey: String): WorkoutSession? {
-        val sessions = state.completedSessions.filter { it.diaryDateKey == dateKey }
-        if (sessions.isEmpty()) return null
-        val burns = sessions.filter { it.caloriesBurned != null }
+    /** The one saved workout that speaks for a day. */
+    fun preferredSession(sessionsOfDay: List<WorkoutSession>): WorkoutSession? {
+        val burns = sessionsOfDay.filter { it.caloriesBurned != null }
         if (burns.isNotEmpty()) {
             return burns.maxWith(
                 compareBy<WorkoutSession> { it.healthSyncVersion ?: 0 }.thenBy { it.completedAt }
             )
         }
-        return sessions.maxByOrNull { it.completedAt }
+        return sessionsOfDay.maxByOrNull { it.completedAt }
     }
 }

@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">筋力</string>
+    <string name="gym_volume">ボリューム</string>
+    <string name="gym_no_training">この期間の筋力トレーニングはありません</string>
+    <string name="gym_chart_note">1本の棒が1週間です。</string>
+    <string name="gym_volume_note">ボリュームは重量×回数の合計です。</string>
+    <string name="gym_muscle_sets">筋肉ごとの週あたりのセット数</string>
+    <string name="gym_muscle_note">この期間の平均です。種目のメインの筋肉だけを数えます。</string>
+    <string name="gym_exercises">種目</string>
+    <string name="gym_show_all">すべて表示</string>
+    <string name="gym_estimated_max">推定1回最大重量</string>
+    <string name="gym_estimated_max_note">1回だけならおそらく持ち上げられる最大の重さで、重量と回数から計算します。12回までのセットだけを数えます。</string>
+    <string name="gym_records">自己ベスト</string>
+    <string name="gym_heaviest_weight">最も重い重量</string>
+    <string name="gym_best_estimated_max">推定1回最大重量のベスト</string>
+    <string name="gym_most_reps">1セットの最多回数</string>
+    <string name="gym_best_volume">1日の最多ボリューム</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="gym_strength">Kuvvet</string>
+    <string name="gym_volume">Hacim</string>
+    <string name="gym_no_training">Bu aralıkta kuvvet antrenmanı yok</string>
+    <string name="gym_chart_note">Her çubuk bir haftadır.</string>
+    <string name="gym_volume_note">Hacim, ağırlık × tekrar toplamıdır.</string>
+    <string name="gym_muscle_sets">Haftada kas başına set</string>
+    <string name="gym_muscle_note">Bu aralığın ortalaması. Yalnızca bir egzersizin ana kasları sayılır.</string>
+    <string name="gym_exercises">Egzersizler</string>
+    <string name="gym_show_all">Tümünü göster</string>
+    <string name="gym_estimated_max">Tahmini tek tekrar maksimumu</string>
+    <string name="gym_estimated_max_note">Muhtemelen bir kez kaldırabileceğiniz en yüksek ağırlık; ağırlık ve tekrardan hesaplanır. Yalnızca en fazla 12 tekrarlı setler sayılır.</string>
+    <string name="gym_records">Rekorlar</string>
+    <string name="gym_heaviest_weight">En ağır kilo</string>
+    <string name="gym_best_estimated_max">En iyi tahmini tek tekrar maksimumu</string>
+    <string name="gym_most_reps">Bir sette en çok tekrar</string>
+    <string name="gym_best_volume">Bir günde en yüksek hacim</string>
+</resources>

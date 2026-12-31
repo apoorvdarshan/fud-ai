@@ -123,6 +123,7 @@ class LastFreeScanUiTest {
         scan()
         assertNull(router.prompt.value)
         log()
+        letHomeTakeTheFocusBack()
         waitFor(mealsLogged(2))
         compose.onNodeWithText(context.getString(R.string.hosted_free_done_body)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.hosted_use_own_key)).assertIsDisplayed()
@@ -182,6 +183,21 @@ class LastFreeScanUiTest {
     private fun log() {
         compose.onNodeWithText(context.getString(R.string.action_log)).performClick()
         compose.waitUntil(10_000) { home.ui.value.pendingAnalysis == null && !home.ui.value.foodSaveInProgress }
+    }
+
+    /**
+     * Home counts 0.8 s on the test clock, but the closing sheet gives the focus back in real time.
+     * On a slow emulator the test clock can win, so it runs slower than real time until then.
+     */
+    private fun letHomeTakeTheFocusBack() {
+        compose.mainClock.autoAdvance = false
+        repeat(200) {
+            if (!compose.activity.hasWindowFocus()) {
+                compose.mainClock.advanceTimeByFrame()
+                Thread.sleep(50)
+            }
+        }
+        compose.mainClock.autoAdvance = true
     }
 
     /** Longer than Home waits before it opens the plans. */

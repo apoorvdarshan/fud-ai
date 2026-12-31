@@ -168,7 +168,7 @@ struct ProgressTabView: View {
             bodyFatAvailable: showsBodyFatSection,
             workoutBurnAvailable: !workoutCalorieSessions.isEmpty,
             importedWorkoutsAvailable: !importedHealthWorkouts.isEmpty,
-            strengthAvailable: GymStats.isAvailable(strengthWorkoutStore.gymDays),
+            strengthAvailable: !profileStore.profile.trainsOutsideApp && GymStats.isAvailable(strengthWorkoutStore.gymDays),
             distanceAvailable: CardioDistanceProgress.isAvailable(
                 plans: strengthWorkoutStore.dayPlans,
                 sessions: strengthWorkoutStore.completedSessions,

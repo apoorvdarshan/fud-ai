@@ -40,4 +40,4 @@ Weeks follow the app's first day of the week, and the section follows Progress's
 
 Weights are shown in the unit chosen in the app, with at most 1 decimal; volume without decimals.
 
-"I work out outside Fud AI" changes nothing here: old workouts keep their stats.
+With "I work out outside Fud AI" on, the section is hidden. The workouts stay saved, so it comes back when that is turned off.

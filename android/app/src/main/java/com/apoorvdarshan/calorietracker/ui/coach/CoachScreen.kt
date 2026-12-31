@@ -180,6 +180,7 @@ fun CoachScreen(container: AppContainer) {
     val listState = remember { LazyListState() }
     var showResetConfirm by remember { mutableStateOf(false) }
     val ctx = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -315,7 +316,7 @@ fun CoachScreen(container: AppContainer) {
                 attachedImageBytes = null
                 listState.requestScrollToItem(0)
                 // Coach answers in the language of the message.
-                vm.send(ctx.getString(promptResourceId))
+                vm.send(resources.getString(promptResourceId))
             }
 
             // Top region — empty state OR message list

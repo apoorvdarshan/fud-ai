@@ -1,0 +1,457 @@
+{
+ "tolerance": 0.001,
+ "days": [
+  {
+   "date": "2026-11-02",
+   "exercises": [
+    {
+     "itemID": "Bench",
+     "name": "Bench Press",
+     "targetMuscles": [
+      "Chest"
+     ],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "60",
+       "weightUnit": "kg",
+       "reps": "10"
+      },
+      {
+       "weight": "80",
+       "weightUnit": "kg",
+       "reps": "5"
+      },
+      {
+       "weight": "80",
+       "weightUnit": "kg",
+       "reps": ""
+      }
+     ]
+    },
+    {
+     "itemID": "Pullup",
+     "name": "Pull-Up",
+     "targetMuscles": [
+      "Lats"
+     ],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "",
+       "weightUnit": "kg",
+       "reps": "8"
+      },
+      {
+       "weight": "",
+       "weightUnit": "kg",
+       "reps": "6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-08",
+   "exercises": [
+    {
+     "itemID": "Bench",
+     "name": "Bench Press",
+     "targetMuscles": [
+      "Chest"
+     ],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "80",
+       "weightUnit": "kg",
+       "reps": "5"
+      },
+      {
+       "weight": "85",
+       "weightUnit": "kg",
+       "reps": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "exercises": [
+    {
+     "itemID": "Squat",
+     "name": "Squat",
+     "targetMuscles": [
+      "Quadriceps",
+      "Glutes"
+     ],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "225",
+       "weightUnit": "lbs",
+       "reps": "5"
+      },
+      {
+       "weight": "135",
+       "weightUnit": "lbs",
+       "reps": "15"
+      }
+     ]
+    },
+    {
+     "itemID": "Run",
+     "name": "Running",
+     "targetMuscles": [
+      "Quadriceps"
+     ],
+     "cardio": true,
+     "sets": [
+      {
+       "weight": "",
+       "weightUnit": "kg",
+       "reps": "30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "exercises": [
+    {
+     "itemID": "Bench",
+     "name": "Bench Press",
+     "targetMuscles": [
+      "Chest"
+     ],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "82,5",
+       "weightUnit": "kg",
+       "reps": "5"
+      },
+      {
+       "weight": "0",
+       "weightUnit": "kg",
+       "reps": "12"
+      },
+      {
+       "weight": "90",
+       "weightUnit": "kg",
+       "reps": "0"
+      },
+      {
+       "weight": "40",
+       "weightUnit": "kg",
+       "reps": "20"
+      }
+     ]
+    },
+    {
+     "itemID": "",
+     "name": "My  Curl",
+     "targetMuscles": [
+      "Biceps"
+     ],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "12.5",
+       "weightUnit": "kg",
+       "reps": "10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "exercises": [
+    {
+     "itemID": "",
+     "name": "my curl",
+     "targetMuscles": [
+      "Biceps"
+     ],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "15",
+       "weightUnit": "kg",
+       "reps": "8"
+      },
+      {
+       "weight": "abc",
+       "weightUnit": "kg",
+       "reps": "3"
+      }
+     ]
+    },
+    {
+     "itemID": "Pullup",
+     "name": "Pull-Up",
+     "targetMuscles": [
+      "Lats"
+     ],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "",
+       "weightUnit": "kg",
+       "reps": "9"
+      }
+     ]
+    },
+    {
+     "itemID": "Odd",
+     "name": "No Muscle",
+     "targetMuscles": [],
+     "cardio": false,
+     "sets": [
+      {
+       "weight": "10",
+       "weightUnit": "kg",
+       "reps": "10"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "weeks": [
+  {
+   "firstDay": "monday",
+   "from": "2026-11-02",
+   "to": "2026-12-02",
+   "expected": [
+    {
+     "start": "2026-11-02",
+     "workouts": 2,
+     "sets": 6,
+     "volumeKg": 1485.0
+    },
+    {
+     "start": "2026-11-09",
+     "workouts": 1,
+     "sets": 2,
+     "volumeKg": 1428.816
+    },
+    {
+     "start": "2026-11-16",
+     "workouts": 0,
+     "sets": 0,
+     "volumeKg": 0
+    },
+    {
+     "start": "2026-11-23",
+     "workouts": 1,
+     "sets": 4,
+     "volumeKg": 1337.5
+    },
+    {
+     "start": "2026-11-30",
+     "workouts": 1,
+     "sets": 4,
+     "volumeKg": 220.0
+    }
+   ]
+  },
+  {
+   "firstDay": "sunday",
+   "from": "2026-11-02",
+   "to": "2026-12-02",
+   "expected": [
+    {
+     "start": "2026-11-01",
+     "workouts": 1,
+     "sets": 4,
+     "volumeKg": 1000.0
+    },
+    {
+     "start": "2026-11-08",
+     "workouts": 2,
+     "sets": 4,
+     "volumeKg": 1913.816
+    },
+    {
+     "start": "2026-11-15",
+     "workouts": 0,
+     "sets": 0,
+     "volumeKg": 0
+    },
+    {
+     "start": "2026-11-22",
+     "workouts": 1,
+     "sets": 4,
+     "volumeKg": 1337.5
+    },
+    {
+     "start": "2026-11-29",
+     "workouts": 1,
+     "sets": 4,
+     "volumeKg": 220.0
+    }
+   ]
+  }
+ ],
+ "musclesSets": {
+  "Chest": 7,
+  "Lats": 3,
+  "Quadriceps": 2,
+  "Glutes": 2,
+  "Biceps": 3
+ },
+ "exercises": {
+  "Bench": {
+   "chart": "estimatedMax",
+   "points": [
+    {
+     "date": "2026-11-02",
+     "value": 93.3333
+    },
+    {
+     "date": "2026-11-08",
+     "value": 93.3333
+    },
+    {
+     "date": "2026-11-25",
+     "value": 96.25
+    }
+   ],
+   "records": {
+    "heaviest": {
+     "weightKg": 85.0,
+     "reps": 1,
+     "date": "2026-11-08"
+    },
+    "bestEstimated": {
+     "weightKg": 96.25,
+     "date": "2026-11-25"
+    },
+    "mostReps": {
+     "reps": 20,
+     "weightKg": 40.0,
+     "date": "2026-11-25"
+    },
+    "bestVolume": {
+     "volumeKg": 1212.5,
+     "date": "2026-11-25"
+    }
+   }
+  },
+  "Pullup": {
+   "chart": "reps",
+   "points": [
+    {
+     "date": "2026-11-02",
+     "value": 8
+    },
+    {
+     "date": "2026-12-01",
+     "value": 9
+    }
+   ],
+   "records": {
+    "mostReps": {
+     "reps": 9,
+     "weightKg": null,
+     "date": "2026-12-01"
+    }
+   }
+  },
+  "Squat": {
+   "chart": "estimatedMax",
+   "points": [
+    {
+     "date": "2026-11-11",
+     "value": 119.068
+    }
+   ],
+   "records": {
+    "heaviest": {
+     "weightKg": 102.0583,
+     "reps": 5,
+     "date": "2026-11-11"
+    },
+    "bestEstimated": {
+     "weightKg": 119.068,
+     "date": "2026-11-11"
+    },
+    "mostReps": {
+     "reps": 15,
+     "weightKg": 61.235,
+     "date": "2026-11-11"
+    },
+    "bestVolume": {
+     "volumeKg": 1428.816,
+     "date": "2026-11-11"
+    }
+   }
+  },
+  "my curl": {
+   "chart": "estimatedMax",
+   "points": [
+    {
+     "date": "2026-11-25",
+     "value": 16.6667
+    },
+    {
+     "date": "2026-12-01",
+     "value": 19.0
+    }
+   ],
+   "records": {
+    "heaviest": {
+     "weightKg": 15.0,
+     "reps": 8,
+     "date": "2026-12-01"
+    },
+    "bestEstimated": {
+     "weightKg": 19.0,
+     "date": "2026-12-01"
+    },
+    "mostReps": {
+     "reps": 10,
+     "weightKg": 12.5,
+     "date": "2026-11-25"
+    },
+    "bestVolume": {
+     "volumeKg": 125.0,
+     "date": "2026-11-25"
+    }
+   }
+  },
+  "Odd": {
+   "chart": "estimatedMax",
+   "points": [
+    {
+     "date": "2026-12-01",
+     "value": 13.3333
+    }
+   ],
+   "records": {
+    "heaviest": {
+     "weightKg": 10.0,
+     "reps": 10,
+     "date": "2026-12-01"
+    },
+    "bestEstimated": {
+     "weightKg": 13.3333,
+     "date": "2026-12-01"
+    },
+    "mostReps": {
+     "reps": 10,
+     "weightKg": 10.0,
+     "date": "2026-12-01"
+    },
+    "bestVolume": {
+     "volumeKg": 100.0,
+     "date": "2026-12-01"
+    }
+   }
+  }
+ }
+}

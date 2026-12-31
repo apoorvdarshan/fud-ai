@@ -5,6 +5,33 @@ with early Android summaries reconstructed from the corresponding changes.
 They describe those versions, not necessarily the current product. Tags with the
 same marketing version can share a feature summary while identifying different builds.
 
+## android-v9.7.0
+
+• Challenge groups: make a private group for friends and family in the Weekly Challenge (18+) and invite them with a link.
+• Distance and time for walks, runs, rides, hikes and swims, with your pace or speed and a weekly chart in Progress.
+• Tap the calorie dial on Home to see how the day's number is worked out: your goal, what you ate and that day's activity.
+• COROS watches: sign in to your COROS account and your workouts come in by themselves. Settings → Health & Data.
+• Use Kitchen Scale: read a food's weight from a supported Bluetooth kitchen scale.
+• New exercises: Swimming, Hiking, Bird Dog and Diaphragmatic Breathing.
+• What you wrote about a meal is still there if the AI fails or you tap Cancel.
+• Coach answers in the language you write in.
+• Fixed: repeating foods keep their photo.
+
+## ios-v9.7.0
+
+• Challenge groups: make a private group for friends and family in the Weekly Challenge (18+) and invite them with a link.
+• Distance and time for walks, runs, rides, hikes and swims, with your pace or speed and a weekly chart in Progress.
+• Tap the calorie dial on Home to see how the day's number is worked out: your goal, what you ate and that day's activity.
+• COROS watches: sign in to your COROS account and your workouts come in by themselves. Settings → Health & Data.
+• Use Kitchen Scale: read a food's weight from a supported Bluetooth kitchen scale.
+• New exercises: Swimming, Hiking, Bird Dog and Diaphragmatic Breathing.
+• What you wrote about a meal is still there if the AI fails or you tap Cancel.
+• A food scan can finish while you use another app for a moment.
+• Apple Watch: rings for calories and protein.
+• Coach answers in the language you write in.
+
+Fixed: repeating foods keep their photo, and the progressive meal choice stays on when you add photos.
+
 ## android-v9.6.0
 
 • Speak instead of typing: a microphone on the note for meal photos, on Reprocess with AI, and on your custom instructions for the AI.

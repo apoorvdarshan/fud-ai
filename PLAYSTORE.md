@@ -1,6 +1,6 @@
 # Play Store Listing
 
-Google Play Console listing copy prepared for Fud AI Android v9.6.0 / versionCode 60. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
+Google Play Console listing copy prepared for Fud AI Android v9.7.0 / versionCode 62. Each field is in a code block for easy copy-paste. This file does not indicate that the release or listing has been submitted or published.
 
 **Pending Play Console updates**
 - [x] Health Connect declaration includes **Exercise (READ)** with the §7 `READ_EXERCISE` rationale (submitted with 8.0, 2026-10-24). Play lists a new health permission in the declaration only once a release containing it is uploaded, and a store-release upload that adds one fails until the declaration is updated, so upload such a release through Play Console first.
@@ -82,20 +82,21 @@ English-only on Play Console — non-English Play Store browsers (ar, az-AZ, cs-
 
 ---
 
-## 4. What's New (v9.6.0 / versionCode 60)
+## 4. What's New (v9.7.0 / versionCode 62)
 
 **500 char hard cap per language.** English is the fallback for other store locales.
 
 ```
 <en-US>
-• Speak your note for meal photos, Reprocess with AI and custom instructions
-• Type sums like 250−30 for ingredients and nutrition
-• Nutrients widget, and a color for each nutrient
-• Google Drive backup keeps working, with clearer errors
-• Quick slides on the tab bar land on the right tab
-• Fixed unreadable answers from Gemma on the phone
-• Matching food emojis: your own AI key, if set, gets the food's name. Turn off in App Settings
-• Day Starts At, Indonesian, and water from other apps
+• Challenge groups for friends and family (18+)
+• Distance, time and pace for walks, runs, rides, hikes and swims
+• Tap the calorie dial to see how the day's number is worked out
+• Workouts from your COROS account
+• Weigh food with a supported Bluetooth kitchen scale
+• Your meal text stays if the AI fails or you cancel
+• New: Swimming, Hiking, Bird Dog, Diaphragmatic Breathing
+• Coach answers in your language
+• Repeating foods keep their photo
 </en-US>
 ```
 
@@ -127,6 +128,7 @@ These are one-time setup in Play Console → Policy → App content. Don't drift
 - **News app**: No
 - **COVID-19 contact tracing**: No
 - **Data safety**: Core tracking has no Fud AI account, analytics, advertising, or behavioral tracking. Do not declare Advertising ID. Most app data, including fasting history, is local, and API keys are stored in EncryptedSharedPreferences. The optional 18+ Weekly Challenge is a first-party collection for app functionality: declare **Personal info → Name** (the chosen display name), **Personal info → User IDs** (the random participant ID and optional X or Instagram handle), and **Health and fitness → Fitness info** (weekly aggregate activity calories and qualifying activity, nutrition, consistency, and hydration day counts). These fields are optional to collect because joining is optional, encrypted in transit, not shared with third parties, and deletable from Leave Challenge or Delete All Data. No date of birth is read or uploaded; the age gate stores only acceptance. Do not declare raw food names, meals, weight, workout details, or Health Connect records as challenge-backend collection because those never leave the device for this feature. User-initiated AI/STT requests send selected photos/text/audio directly to the configured provider; Coach requests may include explicitly logged fasting context when relevant; barcode lookup sends the barcode to Open Food Facts, and only when the user adds their own USDA FoodData Central API key (Settings → Product information, off by default) are barcodes that Open Food Facts and saved labels cannot match sent directly from the device to USDA FoodData Central, with the key only in the X-Api-Key header (a user-initiated lookup like the Open Food Facts one; the key stays in EncryptedSharedPreferences); optional shared-meal links place selected meal data in the URL; optional Health Connect sync reads/writes the declared health types. **Optional Exercise read (`READ_EXERCISE`):** exercise sessions other apps wrote to Health Connect (activity type, start/end time, duration, lap distance, active calories over the session, recording app and device names) are read and kept on the device only, for read-only display in Workouts and Progress. They are never uploaded to Fud AI, a server, an AI provider, or Fud AI's optional Google Drive backup, are not shared, and are not used for advertising; they are removed from the app the next time it opens after Exercise access (or all Health Connect access) is revoked, and by Delete All Data. Because nothing leaves the device, this adds no new Data safety collection or sharing; keep Health Connect exercise data out of the challenge-backend declaration as well. Complete the Play form according to Google's current definitions for these direct user-initiated transfers rather than broadly claiming that no data is processed. **7.2 billing:** declare **Financial info → Purchase history** (RevenueCat processes Google Play purchases for Plus/Pro, credit packs, and tips; collected, optional because buying is, app functionality, not shared for advertising) and **Device or other IDs** for the anonymous RevenueCat app user ID (app functionality; Fud AI's Worker stores only its SHA-256 hash in the hosted-AI quota ledger). In Hosted AI mode (optional, Plus/Pro only) food photos, prompt text, voice audio, and Coach messages go to Fud AI's server (fud-ai.app), which forwards them to Gemini/Deepgram and does not store them: declare **Photos**, **Audio → Voice or sound recordings**, **App activity → Other user-generated content** and **Health and fitness → Health info** (diary and body data in a Coach or voice request) as collected, optional, for app functionality. Don't answer "processed ephemerally": the providers may keep requests for a short time, and short meal links are stored for 7 days. **Sent on 30 December 2026** through the Play Developer API: nine types, all collected, none shared, all optional except Device or other IDs; no accounts; deletion at https://www.fud-ai.app/privacy#delete-data. Network requests use HTTPS except a user-configured local/custom endpoint may use the URL the user supplies. Delete All Data removes local app data and first requests deletion of the remote challenge profile; if offline, the encrypted deletion credential is retained and deletion retries on the next launch. It does not delete Health Connect records.
+- **Data safety, 9.7.0**: the answers sent on 30 December 2026 still fit. Challenge group names and the optional Connect to ChatGPT copy (food, water and goals of the last 90 days, encrypted, deleted when it is turned off) fall under the user-generated content and Health info already declared. COROS workouts go from COROS to the phone and stay there, so they add nothing.
 - **Government app**: No
 - **Financial features**: No
 - **Health features**: Yes — nutrition, body measurements, energy-based goals, workout calories, optional daily steps, water and fasting tracking, and optional 18+ Challenges. Challenge qualification is calculated locally; only bounded aggregates are uploaded, never raw logs or weight loss. Health Connect permissions cover READ/WRITE nutrition, weight, body fat, and active calories; READ total calories burned, steps, and optional exercise imports; and separately optional WRITE hydration. Water amounts and timestamps can be written only when water sync and the permission are enabled. Fasting history is not written. Match the permission declarations to the in-app Manage Access flow and Privacy Policy.

@@ -44,9 +44,11 @@ enum COROSReply: Equatable {
             let lowered = text.lowercased()
             if let error = Self.error(lowered), error != .limited {
                 self = error
-            } else if lowered == "null" || announced == 0 || lowered.contains("not available yet")
-                        || lowered.contains(#/^no .*(record|activit|workout|data).* found/#) {
+            } else if announced == 0 || lowered.contains(#/^no .*(record|activit|workout).* found/#) {
                 self = .workouts([], complete: true, listed: 0)
+            } else if lowered == "null" || lowered.contains("not available yet") || lowered.contains(#/^no .*data.* found/#) {
+                // COROS may just not be ready, so this must not delete anything.
+                self = .workouts([], complete: false, listed: 0)
             } else {
                 self = Self.error(lowered) ?? .unreadable
             }

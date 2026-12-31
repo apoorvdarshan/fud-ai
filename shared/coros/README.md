@@ -54,11 +54,11 @@ The body is JSON, or an event stream whose last `data:` line is that JSON. Join 
 - Start and end: `startTimestamp` / `endTimestamp` in seconds. No end, or an end before the start: start + duration. No start: 12:00 on the record's date, marked as an unknown time so no clock time is shown.
 - `Distance` in km or m, valid as in `shared/cardio`. `Calories` above 0. Missing is left out, never guessed.
 - A record that says it is in progress is skipped until it is done.
-- "No … found", `null`, `(0 records)`, "not available yet": an empty answer.
+- "No … records (activities, workouts) found" and `(0 records)`: there are none. `null`, "No data found" and "not available yet" are empty too, but could mean COROS isn't ready, so they count as not complete and never delete anything.
 - `isError`, a JSON-RPC `error`, or an error text: the sync failed. A text about expired or missing credentials counts as a refusal of the token.
 - Text that is neither records nor empty: the sync failed with the "didn't answer as expected" message. Nothing saved is touched.
 
-A successful window replaces what was saved for the same dates only if every record in it could be read, so a workout deleted in COROS goes away; otherwise it only adds and updates.
+A successful window replaces what was saved for the same dates only if it is complete: every record in it could be read, so a workout deleted in COROS goes away; otherwise it only adds and updates.
 
 ## Sports
 

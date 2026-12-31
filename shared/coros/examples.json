@@ -164,14 +164,21 @@
    "name": "null",
    "text": "null",
    "outcome": "empty",
-   "complete": true,
+   "complete": false,
    "records": []
   },
   {
    "name": "not ready",
    "text": "Data not available yet",
    "outcome": "empty",
-   "complete": true,
+   "complete": false,
+   "records": []
+  },
+  {
+   "name": "no data",
+   "text": "No data found for the specified period.",
+   "outcome": "empty",
+   "complete": false,
    "records": []
   },
   {

@@ -35,6 +35,7 @@ class CorosReply(
         private fun words(pattern: String) = Regex(pattern, RegexOption.IGNORE_CASE)
         private val refused = words("""credential|unauthori[sz]ed|authenticat|(invalid|expired|missing) (access )?token|token (is |has )?(invalid|expired|missing)""")
         private val limited = words("""limit|quota|too many requests""")
+        private val none = words("""^no\b.*\b(record|activit|workout).*\bfound\b|\(0 records\)""")
         private val empty = words("""^no\b.*\bfound\b|\(0 records\)|not available yet|^null$""")
         private val failed = words("""error|fail|anomal|exception|invalid|denied|forbidden|unavailable|timed? ?out""")
 
@@ -71,7 +72,8 @@ class CorosReply(
                 return when {
                     refused.containsMatchIn(text) -> CorosReply(Outcome.REFUSED)
                     limited.containsMatchIn(text) -> CorosReply(Outcome.LIMITED)
-                    empty.containsMatchIn(text) -> CorosReply(Outcome.EMPTY, complete = true)
+                    // "null" or "not available yet" can mean COROS is not ready, so it must not delete anything.
+                    empty.containsMatchIn(text) -> CorosReply(Outcome.EMPTY, complete = none.containsMatchIn(text))
                     failed.containsMatchIn(text) -> CorosReply(Outcome.FAILED)
                     else -> CorosReply(Outcome.UNREADABLE)
                 }

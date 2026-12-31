@@ -1,5 +1,5 @@
 {
-  "revision": 2026122702,
+  "revision": 2026123101,
   "chat": [
     {
       "id": "Apple Intelligence (On-Device)",
@@ -254,7 +254,9 @@
         "accounts/fireworks/models/minimax-m3p1-flash",
         "accounts/fireworks/models/deepseek-v4p1-flash-1214",
         "accounts/fireworks/models/kimi-k3p1-pro",
-        "accounts/fireworks/models/glm-5p3-flash"
+        "accounts/fireworks/models/glm-5p3-flash",
+        "accounts/fireworks/models/kimi-k3p2-flash",
+        "accounts/fireworks/models/glm-5p4"
       ],
       "textModels": [
         "accounts/fireworks/models/kimi-k3",
@@ -263,10 +265,20 @@
         "accounts/fireworks/models/kimi-k3p1-pro",
         "accounts/fireworks/models/minimax-m3",
         "accounts/fireworks/models/glm-5p3",
-        "accounts/fireworks/models/glm-5p3-flash"
+        "accounts/fireworks/models/glm-5p3-flash",
+        "accounts/fireworks/models/kimi-k3p2-flash",
+        "accounts/fireworks/models/glm-5p4"
       ],
-      "thinkingModels": ["accounts/fireworks/models/glm-5p3-flash"],
-      "reasoningEffort": { "accounts/fireworks/models/glm-5p3-flash": "low" },
+      "thinkingModels": [
+        "accounts/fireworks/models/glm-5p3-flash",
+        "accounts/fireworks/models/kimi-k3p2-flash",
+        "accounts/fireworks/models/glm-5p4"
+      ],
+      "reasoningEffort": {
+        "accounts/fireworks/models/glm-5p3-flash": "low",
+        "accounts/fireworks/models/kimi-k3p2-flash": "low",
+        "accounts/fireworks/models/glm-5p4": "low"
+      },
       "replacements": {
         "accounts/fireworks/models/qwen3p7-plus": "accounts/fireworks/models/kimi-k3",
         "accounts/fireworks/models/muse-glimmer-30b": "accounts/fireworks/models/kimi-k3",

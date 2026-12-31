@@ -1078,7 +1078,8 @@ class AppFlowsTest {
         openTab("settings")
         val category = "settings.category.WORKOUT"
         waitFor(hasTestTag(category))
-        compose.onNodeWithTag(category).performScrollTo().performClick()
+        scrollAboveTabs(hasTestTag(category))
+        compose.onNodeWithTag(category).performClick()
 
         val timer = "settings.workout.restTimer"
         waitFor(hasTestTag(timer))

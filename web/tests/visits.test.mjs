@@ -9,6 +9,7 @@ const today = "2026-12-15";
 // Runs visits.js on a stub page. fetch is a mock, so nothing reaches the live counter.
 async function visit({ url = "https://www.fud-ai.app/", lang = "en", saved, storage = true, ok = true, reply = { visits: 1234 } } = {}) {
   const box = { hidden: true, textContent: "" };
+  const year = { textContent: "2000" };
   const store = new Map(saved ? [["visit-day", saved]] : []);
   const blocked = () => { throw new Error("SecurityError"); };
   const fetch = vi.fn(async () => {
@@ -17,7 +18,7 @@ async function visit({ url = "https://www.fud-ai.app/", lang = "en", saved, stor
   });
   const { protocol, hostname } = new URL(url);
   runInNewContext(source, {
-    document: { documentElement: { lang }, getElementById: (id) => (id === "visits" ? box : null) },
+    document: { documentElement: { lang }, getElementById: (id) => (id === "visits" ? box : null), querySelectorAll: (selector) => (selector === "[data-year]" ? [year] : []) },
     location: { protocol, hostname },
     localStorage: storage
       ? { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) }
@@ -27,7 +28,7 @@ async function visit({ url = "https://www.fud-ai.app/", lang = "en", saved, stor
   });
   await new Promise((resolve) => setTimeout(resolve));
   const requests = fetch.mock.calls.map(([target, init]) => `${init.method} ${target}`);
-  return { box, store, requests };
+  return { box, year, store, requests };
 }
 
 it("counts the first visit of the day, remembers the day and shows the total", async () => {
@@ -87,4 +88,11 @@ it("sits in the shared footer", () => {
   const footer = readFileSync(new URL("../index.html", import.meta.url), "utf8").match(/<footer class="shell site-footer"[\s\S]+?<\/footer>/)?.[0];
   expect(footer).toContain('<span id="visits" hidden></span></div>');
   expect(footer).toMatch(/<script src="\/visits\.js\?v=\d+" defer><\/script>/);
+});
+
+it("keeps the footer's copyright year current, even where visits aren't counted", async () => {
+  for (const url of ["https://www.fud-ai.app/", "http://localhost:8787/"]) {
+    const { year } = await visit({ url });
+    expect(year.textContent).toBe("2026");
+  }
 });

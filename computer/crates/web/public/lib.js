@@ -27,7 +27,8 @@ export {
 /** { system: "macos" | "windows" | "linux", version, program } in the desktop app's own window, null in a browser. */
 export const desktop = window.fudDesktop || null;
 if (desktop) document.documentElement.dataset.desktop = desktop.system;
-/** The newer desktop app there is, { version, url }, or null. It can come at any time. */
+/** The newer desktop app there is, { version, url, installs, step }, or null. It can come at any time.
+ *  With `installs` the app can put it in place itself. While it does, `step` is { percent }, or {} after the download. */
 export function useUpdate() {
   const [update, set] = useState(() => desktop?.update || null);
   useEffect(() => { const look = () => set(window.fudDesktop?.update || null); look(); addEventListener("fud-desktop-update", look); return () => removeEventListener("fud-desktop-update", look); }, []);

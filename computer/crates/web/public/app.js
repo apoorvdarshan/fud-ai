@@ -1,6 +1,6 @@
 // The shell: signing in with the opening link, the menu, the pages, and the sheets every page can open.
 import { html, render, useState, useEffect, useRef, api, t, emit, on, listen, route, navigate, useRoute, useAppState, useView, applyLook, setAppState, prefetch, dayText, openSheet, refresh, format, desktop, extension, useUpdate } from "/lib.js";
-import { Icon, IconButton, Spinner, Empty, Button, Skeleton, Mascot, toast } from "/ui.js";
+import { Icon, IconButton, Spinner, Empty, Button, Skeleton, Mascot, UpdateAction, toast } from "/ui.js";
 import { Sheets, Keys } from "/sheets.js";
 
 const PAGES = {
@@ -44,7 +44,7 @@ function useUpdateNote() {
   const update = useUpdate();
   const [closed, setClosed] = useState(() => { try { return localStorage.getItem("update-closed"); } catch { return null; } });
   const close = () => { setClosed(update.version); try { localStorage.setItem("update-closed", update.version); } catch { /* until the next start */ } };
-  return () => update && update.version !== closed && html`<div class="update" role="status"><b>${t("Fud AI {version} is out", { version: update.version })}</b><${Button} small kind="soft" icon="download" href=${update.url}>${t("Download")}<//><${IconButton} icon="close" size=${15} label=${t("Close")} onClick=${close} /></div>`;
+  return () => update && (update.step || update.version !== closed) && html`<div class="update" role="status"><b>${t("Fud AI {version} is out", { version: update.version })}</b><${UpdateAction} update=${update} kind="soft" />${!update.step && html`<${IconButton} icon="close" size=${15} label=${t("Close")} onClick=${close} />`}</div>`;
 }
 
 function Shell({ state }) {

@@ -2,6 +2,10 @@
 //! shows the same local web app as `fud-ai web`. Started with `mcp` it is the MCP server for AI apps.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+// It takes a copy that isn't signed for the old one, and downloads from anywhere.
+#[cfg(all(feature = "rehearsal", not(debug_assertions)))]
+compile_error!("`rehearsal` is only for trying the update, never for a release");
+
 #[cfg(any(target_os = "macos", windows, target_os = "linux"))]
 mod app;
 #[cfg(any(target_os = "macos", windows, target_os = "linux"))]
@@ -12,6 +16,8 @@ mod links;
 mod look;
 #[cfg(any(target_os = "macos", windows, target_os = "linux"))]
 mod place;
+#[cfg(target_os = "macos")]
+mod renew;
 #[cfg(any(target_os = "macos", windows, target_os = "linux"))]
 mod server;
 #[cfg(target_os = "macos")]

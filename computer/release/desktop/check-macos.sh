@@ -29,13 +29,17 @@ archs=" $(lipo -archs "$program") "
 [[ "$archs" == *" arm64 "* && "$archs" == *" x86_64 "* ]] || { echo "Not for both kinds of Mac:$archs" >&2; exit 1; }
 [[ "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" == "$version" ]]
 if [[ "$signed" == signed ]]; then
-  codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.OU] = "23RV7FYH36" and notarized' "$app"
-  codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.OU] = "23RV7FYH36" and notarized' "$dmg"
+  # The rules of crates/desktop/src/renew.rs. Without them an older app doesn't install this one.
+  rule='anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "23RV7FYH36" and notarized'
+  codesign --verify --deep --strict -R="identifier \"app.fud-ai.computer\" and $rule" "$app"
+  codesign --verify --deep --strict -R="identifier \"app.fud-ai.computer.image\" and $rule" "$dmg"
   xcrun stapler validate "$app"
   xcrun stapler validate "$dmg"
   spctl --assess --type execute --verbose=2 "$app"
   spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg"
 fi
+
+if grep -q FUD_AI_REHEARSAL "$program"; then echo "Built for trying the update" >&2; exit 1; fi
 
 bash "$here/../smoke.sh" "$program" "$version"
 

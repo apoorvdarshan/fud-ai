@@ -27,7 +27,7 @@
 //   <${BarChart} label bars=${[{ date, label, value, color }]} goal line=${[y…]} format height onSelect/>
 //     Dates give the x axis; null values leave a gap. Both answer the pointer and the arrow keys.
 // Small things: Icon{name,size} IconTile{icon,color,size} FoodThumb{item,size} Emoji Tag{icon,color} Notice{icon,kind} Empty{icon,title,text,action,mascot} Skeleton{height,lines} Spinner Kbd Mascot{name}
-import { html, render, useEffect, useLayoutEffect, useRef, useState, useMemo, t, format, dayOf, parseNumber, on, setToaster } from "/lib.js";
+import { html, render, useEffect, useLayoutEffect, useRef, useState, useMemo, desktop, t, format, dayOf, parseNumber, on, setToaster } from "/lib.js";
 import { icons } from "/icons.js";
 
 const cx = (...names) => names.filter(Boolean).join(" ");
@@ -120,6 +120,13 @@ export const Button = ({ kind = "primary", icon, busy, disabled, wide, small, ch
   const inner = html`${busy ? html`<${Spinner} size=${18} />` : icon && html`<${Icon} name=${icon} size=${small ? 16 : 18} />`}${children && html`<span>${children}</span>`}`;
   if (href) return html`<a class=${names} href=${href} target="_blank" rel="noreferrer" ...${rest}>${inner}</a>`;
   return html`<button type=${type} class=${names} disabled=${disabled || busy} aria-busy=${busy ? "true" : undefined} onClick=${onClick} ...${rest}>${inner}</button>`;
+};
+/** What can be done about a newer desktop app, or how far it is with that. */
+export const UpdateAction = ({ update, kind }) => {
+  if (!update.step) return update.installs ? html`<${Button} small kind=${kind} onClick=${desktop.startUpdate}>${t("Update and Restart")}<//>` : html`<${Button} small kind=${kind} icon="download" href=${update.url}>${t("Download")}<//>`;
+  const { percent } = update.step;
+  if (percent == null) return html`<span class="update-step">${t("Checking it. Fud AI opens again by itself.")}</span>`;
+  return html`<span class="update-step">${t("Downloading…")} <span aria-hidden="true">${percent}%</span></span><${Button} small kind="soft" onClick=${desktop.stopUpdate}>${t("Cancel")}<//>`;
 };
 export const IconButton = ({ icon, name, label, onClick, size = 20, kind, disabled, pressed, class: extra, ...rest }) => html`<button type="button" class=${cx("icon-btn", kind, extra)} aria-label=${label} title=${label} aria-pressed=${pressed} disabled=${disabled} onClick=${onClick} ...${rest}><${Icon} name=${icon || name} size=${size} /></button>`;
 export const Chip = ({ selected, icon, color, onClick, children }) => html`<button type="button" class=${cx("chip", selected && "on")} aria-pressed=${!!selected} onClick=${onClick}>${icon && html`<span style=${{ color: selected ? undefined : colorOf(color) }}><${Icon} name=${icon} size=${16} /></span>`}${children}</button>`;

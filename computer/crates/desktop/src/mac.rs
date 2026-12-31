@@ -98,28 +98,20 @@ pub fn menu(proxy: EventLoopProxy<Said>) -> anyhow::Result<Menu> {
     Ok(menu)
 }
 
-fn alert(title: &str, text: &str, button: &Option<Button>) -> Option<Retained<NSAlert>> {
+fn alert(title: &str, text: &str, label: Option<&str>) -> Option<Retained<NSAlert>> {
     let alert = NSAlert::new(MainThreadMarker::new()?);
     alert.setMessageText(&NSString::from_str(title));
     alert.setInformativeText(&NSString::from_str(text));
-    if let Some(button) = button {
-        alert.addButtonWithTitle(&NSString::from_str(&button.label));
+    if let Some(label) = label {
+        alert.addButtonWithTitle(&NSString::from_str(label));
         alert.addButtonWithTitle(&NSString::from_str(&t!("Not Now")));
     }
     Some(alert)
 }
 
-fn answer(response: NSModalResponse, button: &Option<Button>) {
-    if let Some(button) = button
-        && response == NSAlertFirstButtonReturn
-    {
-        crate::links::open_outside(button.url);
-    }
-}
-
 /// A message on the window. The app goes on.
-pub fn tell(title: &str, text: &str, button: Option<Button>) {
-    let Some(alert) = alert(title, text, &button) else {
+fn sheet(title: &str, text: &str, label: Option<&str>, press: impl Fn() + 'static) {
+    let Some(alert) = alert(title, text, label) else {
         return;
     };
     let app = NSApplication::sharedApplication(alert.window().mtm());
@@ -128,15 +120,38 @@ pub fn tell(title: &str, text: &str, button: Option<Button>) {
         .iter()
         .find(|window| window.canBecomeMainWindow() && window.attachedSheet().is_none());
     if let Some(window) = window {
-        let done = RcBlock::new(move |response| answer(response, &button));
+        let has_button = label.is_some();
+        let done = RcBlock::new(move |response: NSModalResponse| {
+            if has_button && response == NSAlertFirstButtonReturn {
+                press();
+            }
+        });
         alert.beginSheetModalForWindow_completionHandler(&window, Some(&done));
     }
 }
 
+pub fn tell(title: &str, text: &str, button: Option<Button>) {
+    let (label, url) = button.map(|it| (it.label, it.url)).unzip();
+    sheet(title, text, label.as_deref(), move || {
+        url.into_iter().for_each(crate::links::open_outside)
+    });
+}
+
+/// Says that there is a newer version, and lets the person put it in place.
+pub fn offer_update(title: &str, text: &str, proxy: EventLoopProxy<Said>) {
+    sheet(title, text, Some(&t!("Update and Restart")), move || {
+        let _ = proxy.send_event(Said::Update);
+    });
+}
+
 /// A message of its own. Waits for the answer, so not while the window's events run.
 pub fn ask(title: &str, text: &str, button: Option<Button>) {
-    if let Some(alert) = alert(title, text, &button) {
-        answer(alert.runModal(), &button);
+    let label = button.as_ref().map(|button| button.label.as_str());
+    if let Some(alert) = alert(title, text, label)
+        && alert.runModal() == NSAlertFirstButtonReturn
+        && let Some(button) = button
+    {
+        crate::links::open_outside(button.url);
     }
 }
 

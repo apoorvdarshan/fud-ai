@@ -12,6 +12,10 @@ publish = false
 name = "fud-ai-desktop"
 path = "src/main.rs"
 
+[features]
+# To try the update on a Mac: ../../release/desktop/try-update-macos.sh. Doesn't build for a release.
+rehearsal = []
+
 [target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
 fud-types.workspace = true
 fud-assistant.workspace = true
@@ -33,6 +37,9 @@ muda = { version = "0.22", default-features = false }
 objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "NSAlert", "NSApplication", "NSButton", "NSControl", "NSResponder", "NSView", "NSWindow", "NSWorkspace"] }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSURL"] }
+rustix = { version = "1", features = ["fs"] }
+sha2 = "0.10"
+tempfile.workspace = true
 
 # The system's own GTK 3 and WebKitGTK 4.1, in the versions of tao and wry.
 [target.'cfg(target_os = "linux")'.dependencies]

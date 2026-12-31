@@ -21,6 +21,8 @@ use wry::{
     WebViewBuilder,
 };
 
+#[cfg(target_os = "macos")]
+use crate::renew::{Installed, Renewal, Step};
 use crate::{
     check::Check,
     links::{free_path, is_own, open_outside},
@@ -28,7 +30,7 @@ use crate::{
     place::{Place, SMALLEST, Screen},
     server::Server,
     system::{self, Button},
-    update,
+    update::{self, Newer},
 };
 
 /// What the other parts tell the window.
@@ -38,9 +40,16 @@ pub enum Said {
     /// The web view's own process ended. Windows doesn't tell.
     #[cfg_attr(windows, allow(dead_code))]
     Crashed,
-    Newer(String),
-    Looked(anyhow::Result<Option<String>>),
+    Newer(Newer),
+    Looked(anyhow::Result<Option<Newer>>),
     NotSaved(String),
+    /// The person wants the newer version now.
+    #[cfg(target_os = "macos")]
+    Update,
+    #[cfg(target_os = "macos")]
+    UpdateStep(Step),
+    #[cfg(target_os = "macos")]
+    UpdateEnded,
     #[cfg_attr(windows, allow(dead_code))]
     Menu(String),
     /// The system's own look changed, and with it what it gave the title bar.
@@ -60,7 +69,11 @@ struct App {
     server: Option<Server>,
     proxy: EventLoopProxy<Said>,
     place: Place,
-    newer: Option<String>,
+    newer: Option<Newer>,
+    #[cfg(target_os = "macos")]
+    renewal: Option<(Renewal, Step)>,
+    #[cfg(target_os = "macos")]
+    installed: Option<Installed>,
     check: Option<Rc<Check>>,
 }
 
@@ -105,7 +118,7 @@ pub fn run(check: Option<Check>) -> i32 {
     #[cfg(target_os = "linux")]
     system::name_windows();
     #[cfg(target_os = "macos")]
-    if check.is_some() {
+    if check.is_some() || cfg!(feature = "rehearsal") {
         use tao::platform::macos::EventLoopExtMacOS;
         events.set_activate_ignoring_other_apps(false);
     }
@@ -135,6 +148,10 @@ pub fn run(check: Option<Check>) -> i32 {
             Some(check) => check.failed(&problem),
             None => system::ask(&t!("Fud AI couldn't open"), &problem, None),
         }
+    }
+    #[cfg(target_os = "macos")]
+    if let Some(installed) = app.and_then(|mut app: App| app.installed.take()) {
+        installed.open();
     }
     code
 }
@@ -182,8 +199,8 @@ impl App {
         }
 
         let teller = proxy.clone();
-        server.runtime.spawn(update::watch(move |version| {
-            let _ = teller.send_event(Said::Newer(version));
+        server.runtime.spawn(update::watch(move |newer| {
+            let _ = teller.send_event(Said::Newer(newer));
         }));
         if check.is_none() {
             let models = fud_assistant::keep_models_fresh(config_folder());
@@ -199,6 +216,10 @@ impl App {
             proxy,
             place,
             newer: None,
+            #[cfg(target_os = "macos")]
+            renewal: None,
+            #[cfg(target_os = "macos")]
+            installed: None,
             check,
         };
         app.paint();
@@ -231,6 +252,20 @@ impl App {
                     self.place.look = look;
                     self.paint();
                 }
+                #[cfg(target_os = "macos")]
+                match message["update"].as_str() {
+                    Some("start") => self.update(),
+                    Some("stop")
+                        if matches!(self.renewal, Some((_, Step::Download(_)))) =>
+                    {
+                        self.end_update(flow)
+                    }
+                    _ => {}
+                }
+                #[cfg(feature = "rehearsal")]
+                if let Some(word) = message["rehearsal"].as_str() {
+                    println!("{word}");
+                }
                 if let Some(check) = &self.check {
                     if let Some(page) = message["page"].as_str() {
                         check.hears(page);
@@ -241,12 +276,29 @@ impl App {
                     }
                 }
             }
-            Said::Loaded => self.tell_page(),
+            Said::Loaded => {
+                self.tell_page();
+                #[cfg(feature = "rehearsal")]
+                if let Ok(script) = std::env::var("FUD_AI_REHEARSAL_SCRIPT") {
+                    let _ = self.view.evaluate_script(&script);
+                }
+            }
             Said::Crashed => self.reload(),
-            Said::Newer(version) => {
-                self.newer = Some(version);
+            Said::Newer(newer) => {
+                self.newer = Some(newer);
                 self.tell_page();
             }
+            #[cfg(target_os = "macos")]
+            Said::Update => self.update(),
+            #[cfg(target_os = "macos")]
+            Said::UpdateStep(step) => {
+                if let Some((_, at)) = &mut self.renewal {
+                    *at = step;
+                    self.tell_page();
+                }
+            }
+            #[cfg(target_os = "macos")]
+            Said::UpdateEnded => self.end_update(flow),
             Said::Looked(answer) => self.say_newest(answer),
             Said::NotSaved(name) => self.say(
                 &t!("{name} couldn't be saved"),
@@ -308,15 +360,86 @@ impl App {
 
     /// Also after a reload, which forgets it.
     fn tell_page(&self) {
-        if let Some(version) = &self.newer {
-            let update = json!({ "version": version, "url": update::DOWNLOAD });
+        if let Some(newer) = &self.newer {
+            #[allow(unused_mut)]
+            let mut update = json!({
+                "version": newer.version,
+                "url": update::DOWNLOAD,
+                "installs": newer.app.is_some(),
+            });
+            #[cfg(target_os = "macos")]
+            {
+                update["step"] = match &self.renewal {
+                    Some((_, Step::Download(percent))) => json!({ "percent": percent }),
+                    Some((_, Step::Check)) => json!({}),
+                    None => Value::Null,
+                };
+            }
             let _ = self.view.evaluate_script(&format!(
                 "window.fudDesktop.update = {update}; window.dispatchEvent(new Event('fud-desktop-update'));"
             ));
         }
     }
 
+    #[cfg(target_os = "macos")]
+    fn update(&mut self) {
+        let (None, Some(server)) = (&self.renewal, &self.server) else {
+            return;
+        };
+        let Some(Newer {
+            version,
+            app: Some(app),
+        }) = self.newer.clone()
+        else {
+            return;
+        };
+        let (steps, end) = (self.proxy.clone(), self.proxy.clone());
+        let renewal = Renewal::start(
+            &server.runtime,
+            app,
+            version,
+            move |step| {
+                let _ = steps.send_event(Said::UpdateStep(step));
+            },
+            move || {
+                let _ = end.send_event(Said::UpdateEnded);
+            },
+        );
+        self.renewal = Some((renewal, Step::Download(0)));
+        self.tell_page();
+    }
+
+    /// Stops the download, or takes what came out of the update.
+    #[cfg(target_os = "macos")]
+    fn end_update(&mut self, flow: &mut ControlFlow) {
+        // The one that says it ended can come after the person stopped it.
+        let (Some((renewal, _)), Some(server)) = (self.renewal.take(), &self.server) else {
+            return;
+        };
+        match renewal.end(&server.runtime) {
+            Ok(Some(installed)) => {
+                self.installed = Some(installed);
+                *flow = ControlFlow::Exit;
+            }
+            Ok(None) => self.tell_page(),
+            Err(failure) => {
+                failure.log();
+                self.tell_page();
+                let page = t!("You can also get it from the download page.");
+                self.say(
+                    &t!("Fud AI couldn't update itself"),
+                    &format!("{} {page}", failure.text),
+                    Some(download_page()),
+                );
+            }
+        }
+    }
+
     fn look_for_newest(&self) {
+        #[cfg(target_os = "macos")]
+        if self.renewal.is_some() {
+            return self.show();
+        }
         if let Some(server) = &self.server {
             let proxy = self.proxy.clone();
             server.runtime.spawn(async move {
@@ -325,18 +448,20 @@ impl App {
         }
     }
 
-    fn say_newest(&mut self, answer: anyhow::Result<Option<String>>) {
+    fn say_newest(&mut self, answer: anyhow::Result<Option<Newer>>) {
         let version = update::VERSION;
         match answer {
             Ok(Some(newer)) => {
-                self.say(
-                    &t!("Fud AI {newer} is out"),
-                    &t!("You have {version}. Your diary stays as it is when you update."),
-                    Some(Button {
-                        label: t!("Open Download Page"),
-                        url: update::DOWNLOAD,
-                    }),
-                );
+                let title = t!("Fud AI {} is out", newer.version);
+                let text = t!("You have {version}. Your diary stays as it is when you update.");
+                let is_replaceable = newer.app.is_some();
+                #[cfg(target_os = "macos")]
+                if is_replaceable {
+                    self.offer_update(&title, &text);
+                }
+                if !is_replaceable {
+                    self.say(&title, &text, Some(download_page()));
+                }
                 self.newer = Some(newer);
                 self.tell_page();
             }
@@ -351,6 +476,12 @@ impl App {
                 None,
             ),
         }
+    }
+
+    #[cfg(target_os = "macos")]
+    fn offer_update(&self, title: &str, text: &str) {
+        self.window.set_minimized(false);
+        system::offer_update(title, text, self.proxy.clone());
     }
 
     fn say(&self, title: &str, text: &str, button: Option<Button>) {
@@ -368,8 +499,20 @@ impl App {
             self.place.save();
         }
         if let Some(server) = self.server.take() {
+            // Quitting stops a download. What is past that is short, and is in place then.
+            #[cfg(target_os = "macos")]
+            if let Some((renewal, _)) = self.renewal.take() {
+                let _ = renewal.end(&server.runtime);
+            }
             server.stop();
         }
+    }
+}
+
+fn download_page() -> Button {
+    Button {
+        label: t!("Open Download Page"),
+        url: update::DOWNLOAD,
     }
 }
 

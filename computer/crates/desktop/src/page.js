@@ -2,6 +2,8 @@
 (desktop, isCheck) => {
   window.fudDesktop = desktop;
   const say = (message) => window.ipc.postMessage(JSON.stringify(message));
+  desktop.startUpdate = () => say({ update: "start" });
+  desktop.stopUpdate = () => say({ update: "stop" });
 
   // The window takes the page's colour and look. The page writes its look here before it draws.
   const tell = () => {

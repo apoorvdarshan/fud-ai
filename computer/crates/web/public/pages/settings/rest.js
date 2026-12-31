@@ -1,6 +1,6 @@
 // The phone, AI apps, appearance and units, data, about and support.
 import { html, useState, api, attempt, openSheet, useAppState, applyLook, desktop, useUpdate, t, format, today, addDays, THEMES } from "/lib.js";
-import { Button, Card, Empty, Field, Icon, IconTile, List, Notice, Row, Segmented, Select, Sheet, Spinner, confirm, toast } from "/ui.js";
+import { Button, Card, Empty, Field, Icon, IconTile, List, Notice, Row, Segmented, Select, Sheet, Spinner, UpdateAction, confirm, toast } from "/ui.js";
 import { Waiting, moment, phoneName, usesPhone } from "/pages/progress/parts.js";
 import { Code, PhoneSays, Switch, Title, save, useSettings } from "/pages/settings/bits.js";
 import { LINKS } from "/pages/settings/catalog.js";
@@ -153,7 +153,7 @@ export function AboutSection() {
   const state = useAppState(), update = useUpdate(), version = desktop?.version || state.version;
   return html`
     <${Card}><div class="line st-now"><img src="/img/icon-192.png" alt="" width="64" height="64" /><div class="grow"><h2>Fud AI</h2><p class="muted">${version ? t("Version {n} on this computer", { n: version }) : t("On this computer")}</p><p class="muted small">${t("Free and open source. No account, no ads, nothing to buy.")}</p></div></div>
-      ${update && html`<div class="st-update"><b>${t("Fud AI {version} is out", { version: update.version })}</b><${Button} small icon="download" href=${update.url}>${t("Download")}<//></div>`}<//>
+      ${update && html`<div class="st-update"><b>${t("Fud AI {version} is out", { version: update.version })}</b><${UpdateAction} update=${update} /></div>`}<//>
     <div class="st-groups">
       <${Links} label=${t("Help")} rows=${[["warning", t("Report a bug"), LINKS.bug, t("On GitHub"), "burn"], ["plus-circle", t("Request a feature"), LINKS.feature, t("On GitHub"), "food"], ["support", "Discord", LINKS.discord, t("Ask questions and meet others"), "fast"], ["text", t("Contact"), LINKS.contact, "apoorv@fud-ai.app", "water"]]} />
       <${Links} label=${t("Phone apps")} rows=${[["phone", t("Fud AI for iPhone"), LINKS.ios, "App Store"], ["phone", t("Fud AI for Android"), LINKS.android, "Google Play", "food"], ["star", t("Star Fud AI on GitHub"), LINKS.source, t("The source code is there too"), "burn"]]} />

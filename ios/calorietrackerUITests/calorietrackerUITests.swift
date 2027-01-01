@@ -12,11 +12,13 @@ final class calorietrackerUITests: XCTestCase {
     /// Every test starts in a fresh Debug simulator data domain. UI mode also
     /// isolates startup from live accounts, billing, cloud sync and update prompts.
     @MainActor
-    private func makeApp(onboarded: Bool = true, defaults: [String] = []) -> XCUIApplication {
+    private func makeApp(
+        onboarded: Bool = true, defaults: [String] = [], language: String = "en", locale: String = "en_US"
+    ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = [
             "--ui-testing", "--ui-testing-reset",
-            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
             "-WorkoutVectorsBaseURL", "none",
             // The native first-meal review prompt is outside these local-flow tests.
             "-didPromptReviewAfterFirstLog", "YES",
@@ -826,6 +828,34 @@ final class calorietrackerUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Support Fud AI"].waitForExistence(timeout: 5))
         reveal(app.staticTexts["Rate the App"], in: app)
         XCTAssertFalse(app.buttons["nav.voice"].exists)
+    }
+
+    @MainActor
+    func testCoachSendsTheChineseSuggestionShownAfterAReply() throws {
+        let server = try LimitedAIServer(echoCoachMessage: true)
+        defer { server.stop() }
+        let app = makeApp(defaults: [
+            "-selectedAIProvider", "Ollama (Local)", "-selectedAIModel", "qwen3-vl",
+            "-customBaseURL_Ollama (Local)", "http://127.0.0.1:\(server.port)/v1",
+        ], language: "zh-Hans", locale: "zh_CN")
+        app.launch()
+        let coach = app.tabBars.buttons["教练"]
+        XCTAssertTrue(coach.waitForExistence(timeout: 15))
+        coach.tap()
+
+        // The first question comes from the empty conversation, the next from the horizontal row.
+        let first = app.buttons["我的平均摄入量是多少?"]
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        first.tap()
+        XCTAssertTrue(app.staticTexts["Echo: 我的平均摄入量是多少?"].waitForExistence(timeout: 10))
+
+        let question = "我的体重稳定吗?"
+        let chip = app.buttons[question]
+        XCTAssertTrue(chip.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        chip.tap()
+        // The echo comes from the outgoing request, not the button's accessibility label.
+        XCTAssertTrue(app.staticTexts["Echo: \(question)"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts[question].exists)
     }
 
     @MainActor

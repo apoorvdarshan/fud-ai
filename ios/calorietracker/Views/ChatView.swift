@@ -331,8 +331,9 @@ struct ChatView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(suggestedPrompts, id: \.self) { chip in
-                    AppChip(title: LocalizedDisplayText.text(chip), isSelected: false) {
-                        draft = chip
+                    let title = LocalizedDisplayText.text(chip)
+                    AppChip(title: title, isSelected: false) {
+                        draft = title
                         send()
                     }
                     .disabled(isSending)

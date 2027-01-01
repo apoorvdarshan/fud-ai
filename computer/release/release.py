@@ -189,7 +189,8 @@ def manifests(archives: Path, out: Path) -> None:
               + f"{about['installer']}ManifestType: installer\nManifestVersion: 1.28.0\n")
         write(folder / f"{package}.locale.en-US.yaml", schema.format("defaultLocale") + head
               + "PackageLocale: en-US\nPublisher: Apoorv Darshan\nPublisherUrl: https://www.fud-ai.app\n"
-              + f"PublisherSupportUrl: {REPOSITORY}/issues\nPackageName: {about['name']}\nPackageUrl: {SITE}\nLicense: MIT\nLicenseUrl: {REPOSITORY}/blob/main/plugins/fud-ai/server/LICENSE\n"
+              + f"PublisherSupportUrl: {REPOSITORY}/issues\nPrivacyUrl: {SITE}/privacy\n"
+              + f"PackageName: {about['name']}\nPackageUrl: {SITE}\nLicense: MIT\nLicenseUrl: {REPOSITORY}/blob/main/plugins/fud-ai/server/LICENSE\n"
               + f"ShortDescription: {about['description']}\nMoniker: {about['moniker']}\nTags:\n" + "".join(f"  - {tag}\n" for tag in about["tags"])
               + f"ReleaseNotesUrl: {REPOSITORY}/releases/tag/computer-v{number}\nManifestType: defaultLocale\nManifestVersion: 1.28.0\n")
 

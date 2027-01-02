@@ -196,7 +196,7 @@ struct Extra {
     address_hint: &'static str,
 }
 
-const EXTRA: [Extra; 47] = [
+const EXTRA: [Extra; 48] = [
     key(
         "vercel",
         "Vercel AI Gateway",
@@ -320,6 +320,16 @@ const EXTRA: [Extra; 47] = [
             "https://inference.ai.exchange/keys",
             &["ARCHITECT_API_KEY"],
             "https://router.inference.ai.exchange/v1",
+        ),
+        "Many models with one account.",
+    ),
+    with_note(
+        key(
+            "aiapi-network",
+            "AI API (aiapi.network)",
+            "https://aiapi.network/keys",
+            &["AIAPI_NETWORK_API_KEY"],
+            "https://api.aiapi.network/v1",
         ),
         "Many models with one account.",
     ),
@@ -1177,6 +1187,14 @@ mod tests {
         let poolside = find("poolside").unwrap();
         assert_eq!(poolside.default_model, "poolside/laguna-xs-2.1");
         assert_eq!(poolside.sees(&poolside.default_model), Some(false));
+        // One that thinks before it answers.
+        let aiapi = find("aiapi-network").unwrap();
+        assert_eq!(aiapi.default_model, "glm-5.3-flash");
+        assert_eq!(aiapi.sees(&aiapi.default_model), Some(true));
+        assert_eq!(
+            aiapi.token_limit(&aiapi.default_model),
+            ANSWER_TOKENS + THINKING_TOKENS
+        );
         assert_eq!(
             find("gemini").unwrap().default_model,
             "gemini-flash-lite-latest"

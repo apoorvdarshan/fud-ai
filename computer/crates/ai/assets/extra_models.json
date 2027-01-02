@@ -53,6 +53,10 @@
       "photoModels": ["gemini-3.5-flash-lite", "gpt-6-luna", "qwen4-35b-a3b"]
     },
     {
+      "id": "aiapi-network",
+      "photoModels": ["glm-5.3-flash", "glm-5.4", "gpt-6.1-terra"]
+    },
+    {
       "id": "ollama-cloud",
       "photoModels": ["gemma4:31b", "glm-5.3-flash", "deepseek-v4.1-flash:1214", "mimo-v2.6-flash"],
       "textModels": ["gpt-oss:20b"]

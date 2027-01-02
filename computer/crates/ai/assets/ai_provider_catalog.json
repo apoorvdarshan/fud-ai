@@ -1,5 +1,5 @@
 {
-  "revision": 2026123101,
+  "revision": 2027010201,
   "chat": [
     {
       "id": "Apple Intelligence (On-Device)",
@@ -239,11 +239,12 @@
         "moonshotai/Kimi-K3",
         "google/gemma-3-27b-it",
         "Qwen/Qwen3.5-9B",
+        "zai-org/GLM-5.4",
         "zai-org/GLM-5.3-Flash",
         "tencent/Hy4.1-flash"
       ],
-      "thinkingModels": ["zai-org/GLM-5.3-Flash"],
-      "reasoningEffort": { "zai-org/GLM-5.3-Flash": "low", "tencent/Hy4.1-flash": "none" }
+      "thinkingModels": ["zai-org/GLM-5.4", "zai-org/GLM-5.3-Flash"],
+      "reasoningEffort": { "zai-org/GLM-5.4": "low", "zai-org/GLM-5.3-Flash": "low", "tencent/Hy4.1-flash": "none" }
     },
     {
       "id": "Fireworks AI",
